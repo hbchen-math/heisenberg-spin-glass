@@ -1,0 +1,219 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ve}{\mathcal E}
+\newcommand{\bi}{\boldsymbol\sigma}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\title[Martingales of exchange energies]{A martingale variational principle and an entropy bound for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N014}\par\smallskip
+{\raggedright\Large\bfseries A martingale variational principle and an entropy bound for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The energy at a prescribed entropy deficit is the largest expected integral of the trace of the square root of a quadratic variation matrix. The martingale records only the exchange energies. Its constraint is a temperature-independent convex body of quantum marginals. We prove uniform convergence of these constrained values given convergence of the pressure. A bound on the entropy of a permutation average of a purification gives a strict integrated improvement over the quadratic entropy estimate. The formula retains a collective representability constraint.
+\par\endgroup\smallskip
+
+
+\section{The variational problem}\label{sec:var}
+Let $n\ge2$, $m:=\binom n2$ and $\mathcal H_n:=(\C^2)^{\otimes n}$. Index the coordinates of $\R^m$ by unordered pairs $e=\{i,j\}$. With $U_e$ the exchange of the two qubits, set
+\begin{equation*}
+ A_e:=\bi_i\cdot\bi_j=2U_e-I,\qquad P_n(g):=\frac1n\E\log\Tr\exp\left(\frac{g}{\sqrt n}\sum_e G_e A_e\right),
+\end{equation*}
+where the $G_e$ are independent standard real Gaussians. We use ordinary trace and $g=\beta/4$ for spin $\bi/2$. Write $b:=\log2$. For a density matrix $\rho$ let $S(\rho):=-\Tr\rho\log\rho$ and $R(\rho):=b-S(\rho)/n$. Define the compact convex set
+\begin{equation}\label{eq:body}
+ K_n:=\left\{ (x,r)\in\R^m\times[0,b]:\ \exists\,\rho\succeq0,\ \Tr\rho=1,\ x_e=\Tr\rho A_e\ (e\le m),\ R(\rho)\le r\right\}.
+\end{equation}
+Here $e\le m$ uses any enumeration of the pairs. Convexity follows from concavity of the entropy. Simultaneous rotation of the spins fixes each $A_e$, so averaging a witness over all rotations preserves $x$ and can only decrease $R$. Averaging with its entrywise conjugate does the same since every $A_e$ is real.
+
+For $r\in[0,b]$ consider all continuous martingales $(M_t,D_t)_{t\in[0,1]}$ in $K_n$ with $D_0\le r$ and absolutely continuous matrix bracket $\mathrm d\langle M\rangle_t=V_t\dd t$, on arbitrary filtered probability spaces with the usual conditions. Let
+\begin{equation}\label{eq:profile}
+ \ve_n(r):=\sup\frac{1}{n^{3/2}}\E\int_0^1\tr\sqrt{V_t}\dd t .
+\end{equation}
+The trace in \eqref{eq:profile} is on the pair index space. By boundedness of the martingale and Cauchy--Schwarz the integral is integrable. The initial value of $M$ is free. For $x\in[0,3/4]$ put $F(x):=h_2(x)+x\log3$, where $h_2(x):=-x\log x-(1-x)\log(1-x)$ with the continuous conventions. The function $F$ increases strictly from $0$ to $\log4$.
+
+\begin{theorem}\label{thm:main}
+For every $n$ and $g\ge0$,
+\begin{equation}\label{eq:dual}
+ P_n(g)=b+\max_{0\le r\le b}\{g\ve_n(r)-r\},\qquad
+ \ve_n(r)=\inf_{u>0}\frac{P_n(u)-b+r}{u}.
+\end{equation}
+Assume that $P(g):=\lim_{n\to\infty}P_n(g)$ exists for all finite $g\ge0$. Then $\ve_n$ converges uniformly to a continuous nondecreasing concave function $\ve$ on $[0,b]$, and
+\begin{align}
+ P(g)&=b+\max_{0\le r\le b}\{g\ve(r)-r\},\label{eq:limit}\\
+ \ve(r)^2&\le 3r-\frac83\int_0^r F^{-1}(u)\dd u.\label{eq:strict}
+\end{align}
+The finite-size estimate underlying \eqref{eq:strict} requires no convergence assumption.
+\end{theorem}
+
+The convergence assumption is precisely that of the unsourced model. We use the thermodynamic limit in \BookPlace{Ch04-t4.1.1}{Theorem~4.1.1} only to deduce convergence of the whole profile. Equation~\eqref{eq:profile} has no disorder term and needs no thermal source, stationarity hypothesis or selection of competing solutions. The dimension of its martingale is $m+1$. The difficulty is the dependence on $n$ in \eqref{eq:body}, whose direct definition still uses $2^n$-dimensional density matrices. A uniform characterization of the large-$n$ admissible martingales by a fixed collection of local tests is open.
+
+\section{The coupling and the entropy constraint}\label{sec:coupling}
+\begin{proof}[Proof of \eqref{eq:dual}]
+For any admissible martingale take the predictable positive semidefinite square root $L_t:=\sqrt{V_t}$, its Moore--Penrose inverse $L_t^+$ and the range projection $Q_t:=L_tL_t^+$. A predictable density of the bracket is obtained from left differences up to a null set. On a product extension with an independent $m$-dimensional standard Brownian motion $W'$, put
+\begin{equation*}
+ W_t:=\int_0^t L_s^+\dd M_s+\int_0^t (I-Q_s)\dd W'_s.
+\end{equation*}
+The first bracket density equals $Q_s$ and the second equals $I-Q_s$. The cross bracket vanishes by independence. Hence $W$ is standard Brownian motion by L\'evy's characterization. Since $\mathrm d\langle M,W\rangle_t=L_t\dd t$, the product rule yields
+\begin{equation}\label{eq:pairing}
+ \E W_1\cdot M_1=\E\int_0^1\tr L_t\dd t.
+\end{equation}
+The Gibbs variational inequality at $W_1$ and \eqref{eq:body} give, pointwise and for every $u>0$,
+\begin{equation*}
+ \frac1n\log\Tr\exp\left(\frac{u}{\sqrt n}\sum_e W_1^e A_e\right)\ge b-D_1+\frac{u}{n^{3/2}} W_1\cdot M_1.
+\end{equation*}
+No measurable choice of a witness for $(M_1,D_1)$ is needed. Taking expectations gives the upper estimate for $\ve_n$ in \eqref{eq:dual}.
+
+Conversely let $W$ be standard Brownian motion with its usual filtration. For $u>0$ set
+\begin{equation}\label{eq:posterior}
+ H(w):=n^{-1/2}\sum_e w_e A_e,\qquad
+ \rho(w):=\frac{\exp(uH(w))}{\Tr\exp(uH(w))},\qquad \rho_t:=\E[\rho(W_1)\mid W_t].
+\end{equation}
+Use the martingales $M_t^e:=\Tr\rho_t A_e$ and $D_t:=\E[R(\rho(W_1))\mid W_t]$. They take values in $K_n$ by convexity. Heat extension gives continuous versions up to $t=1$. The vector $x(w):=(\Tr\rho(w) A_e)_e$ is $\sqrt n/u$ times the gradient of $\log\Tr\exp(u H(w))$. Its derivative is symmetric positive semidefinite by convexity. All first derivatives are bounded at fixed $n,u$ by the trace derivative formula and trace H\"older. Consequently
+\begin{equation*}
+ \mathrm dM_t=\E[\nabla x(W_1)\mid W_t]\dd W_t .
+\end{equation*}
+The coefficient is positive semidefinite and is therefore the positive square root of the bracket density. Both the coupling identity and the Gibbs inequality hold with equality. In particular,
+\begin{equation}\label{eq:touch}
+ r_n(u):=D_0=b-P_n(u)+uP'_n(u),\qquad \ve_n(r_n(u))=P'_n(u).
+\end{equation}
+This proves the first equality in \eqref{eq:dual}, including $g=0$ by the constant trace state. The continuous function $r_n(u)$ is nondecreasing by convexity and tends to zero as $u\downarrow0$. These facts follow also by differentiating under expectation, justified by the first two moments of $\|H(W_1)\|_{\rm op}$. Thus \eqref{eq:touch} proves the second equality for every $0<r<r_n(\infty):=\lim_{u\to\infty}r_n(u)$. At zero let $u\downarrow0$ in the upper bound and use $P'_n(0)=0$. For $r\ge r_n(\infty)$ use monotonicity and \eqref{eq:touch} for the lower bound and send $u\to\infty$ in the upper bound. Both limits equal $\E\lambda_{\max}(H(W_1))/n$ by spectral decomposition.
+\end{proof}
+
+\begin{proof}[Proof of convergence and \eqref{eq:limit}]
+The dual formula makes $\ve_n$ concave and nondecreasing. Gaussian integration by parts gives
+\begin{equation*}
+ 0\le P'_n(u)\le \frac{u}{n^2}\E\sum_e\Tr\rho(W_1)A_e^2\le \tfrac32(1+1/n)u.
+\end{equation*}
+Indeed the derivative of $x_e$ in $w_e$ equals $u/\sqrt n$ times the centered logarithmic-mean quadratic form of $A_e$ in $\rho(w)$, bounded above by its ordinary second moment. The last inequality uses $\sum_e A_e^2=\tfrac32 n(n+1)I-4\boldsymbol L^2$ with $\boldsymbol L:=\tfrac12\sum_i\bi_i$, since $A_e^2=3I-2A_e$. Integration and \eqref{eq:dual} yield $0\le\ve_n(r)\le\sqrt{3(1+1/n)r}$. By concavity and $\ve_n(0)=0$ this also bounds $\ve_n(s+r)-\ve_n(s)$ whenever $s+r\le b$. Thus the profiles are uniformly bounded and equicontinuous. Each uniform subsequential limit satisfies \eqref{eq:limit}. A continuous nondecreasing concave function on $[0,b]$ is recovered from its affine upper supports with slopes in $(0,\infty)$ by taking their infimum, using limiting slopes at the endpoints or on a plateau. Hence all such limits coincide.
+\end{proof}
+
+\section{An entropy estimate from transpositions}\label{sec:swap}
+For a full-rank density matrix $\rho$, define
+\begin{equation*}
+ \mathcal K_\rho(X):=\int_0^1\rho^s X\rho^{1-s}\dd s,\qquad
+ V(\rho):=\frac1{n^2}\sum_e\left(\Tr A_e\mathcal K_\rho(A_e)-(\Tr\rho A_e)^2\right).
+\end{equation*}
+The second quantity is the sum of the logarithmic-mean variances in the exchange directions with normalization $n^{-2}$.
+
+\begin{lemma}\label{lem:swap}
+For an absolute constant $C$ and every such $\rho$,
+\begin{equation}\label{eq:entropy}
+ V(\rho)\le\frac32-\frac43F^{-1}(R(\rho))+C\frac{\log(n+1)}{n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Reduction to an entropy estimate.}
+Write
+\begin{equation*}
+ y:=\frac4{n^2}\Tr\rho\boldsymbol L^2,\qquad
+ \delta:=\frac1m\sum_e(1-\Tr\sqrt\rho U_e\sqrt\rho U_e).
+\end{equation*}
+For positive $p,q$, their logarithmic mean $\ell(p,q)$ satisfies
+\begin{equation*}
+ \frac{p+q}{2}-\ell(p,q)\ge\frac23\left(\frac{p+q}{2}-\sqrt{pq}\right).
+\end{equation*}
+Indeed divide by $\sqrt{pq}$ and put $x:=\log(p/q)/2$. In $\cosh x-\sinh(x)/x$, the coefficient of $x^{2j}$ for $j\ge1$ is $2j/(2j+1)$ times that in $\cosh x$. In an eigenbasis of $\rho$, apply the inequality to each matrix entry of $A_e=2U_e-I$. The diagonal contributes zero to the difference. Using the sum of $A_e^2$ from Section~\ref{sec:coupling} gives
+\begin{equation}\label{eq:loss}
+ V(\rho)\le\frac32(1+1/n)-y-\frac43(1-1/n)\delta.
+\end{equation}
+Let $\bar\rho$ be the average over all permutations of the qubits. Let $\Omega$ be the average of the pure state of the vectorized matrix $\sqrt\rho$ under the simultaneous permutation of its two copies. The vector has norm one in Hilbert--Schmidt norm. Its first marginal is $\rho$, so the first marginal of $\Omega$ is $\bar\rho$. The convexity of $S(\omega_1)-S(\omega_{12})$ in a bipartite density matrix $\omega_{12}$, by \cite[Theorem 1]{LR}, gives
+\begin{equation}\label{eq:holevo}
+ S(\bar\rho)-S(\rho)\le S(\Omega).
+\end{equation}
+We estimate the two averaged entropies in opposite directions.
+
+\smallskip
+\noindent\emph{Step 2. The doubled spin.}
+On $(\C^d)^{\otimes n}$ use the collective matrix units $E_{ab}:=\sum_{i=1}^n (|a\rangle\langle b|)_i$, and let $K$ be the sum of all transpositions of the $n$ factors. Direct multiplication yields
+\begin{equation*}
+ 2K=\sum_{a,b=1}^d E_{ab}E_{ba}-dn I,\qquad [E_{ab},E_{cl}]=\mathbf 1_{b=c} E_{al}-\mathbf 1_{l=a} E_{cb}.
+\end{equation*}
+Decompose orthogonally into irreducible subspaces for the $E_{ab}$, possible since they are closed under adjoints. On each take a simultaneous eigenvector $v$ of the $E_{aa}$ of lexicographically largest weight $\lambda$. Its entries are nonnegative integers summing to $n$, and $E_{ab}v=0$ for $a<b$. Then $\|E_{ba}v\|^2=(\lambda_a-\lambda_b)\|v\|^2$ for $a<b$, so $\lambda$ is nonincreasing. The scalar value of $K$ is
+\begin{equation}\label{eq:casimir}
+ c_\lambda:=\frac12\sum_{a=1}^d \lambda_a(\lambda_a-2a+1).
+\end{equation}
+Indeed apply the first identity to $v$, and use that $K$ commutes with every $E_{ab}$ and that $v$ generates its irreducible summand.
+
+The number of summands of weight $\lambda$ is at most the weight space dimension $n!/\prod_a\lambda_a!$. Each summand has dimension at most $(dn+1)^{d(d-1)/2}$. To see this, order products of matrix units with $a>b$ on the left, diagonal terms next, and $a<b$ on the right, choosing also a fixed order within each group. Commuting adjacent terms produces only shorter products besides the reordered term, which proves spanning by induction. Applied to $v$, only the first group is needed. Each factor there increases the weighted sum of the weight coordinates, with weights $1,\ldots,d$, by at least one, and this sum is at most $dn$. This proves the dimension estimate.
+
+Take $d=4$ and let $p_\lambda$ be the masses of $\Omega$ on the orthogonal sums grouped by $\lambda$. Dephasing between these sums cannot reduce entropy, since it is an average of unitary conjugations. With $x_\lambda:=1-\lambda_1/n$, the multinomial bound gives
+\begin{equation*}
+ S(\Omega)\le C\log(n+1)+n\sum_\lambda p_\lambda F(x_\lambda).
+\end{equation*}
+Indeed there are at most $(n+1)^4$ weights and the entropy of $\lambda/n$ is at most $F(x_\lambda)$ by averaging its last three coordinates. Under the regrouping of the two qubits at each position, the transpositions act as $U_e\otimes U_e$. Thus $\Tr\Omega K=m(1-\delta)$. By \eqref{eq:casimir}, $2c_\lambda\le\sum_a\lambda_a^2-n\le n\lambda_1-n$, so $1-c_\lambda/m\ge x_\lambda$. Concavity and monotonicity give
+\begin{equation}\label{eq:four}
+ S(\Omega)/n\le F(\min(\delta,3/4))+C\log(n+1)/n.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. The physical spin.}
+For $d=2$, every permutation-invariant operator is a polynomial in the $E_{ab}$. In fact invariant tensors are spanned by symmetrizations of products of individual matrix units on distinct sites. Such sums over distinct sites are obtained from products of collective matrix units by subtracting coincidences, which involve fewer sites. An irreducible summand from Step 2 with $\lambda=(n/2+j,n/2-j)$ has a basis given by the nonzero vectors $E_{21}^a v$, $a=0,\ldots,2j$. Indeed the commutator formula yields
+\begin{equation*}
+ E_{12}E_{21}^a v=a(2j-a+1)E_{21}^{a-1}v,
+\end{equation*}
+which gives the norms recursively and shows the actions after normalization are identical in all copies with the same $j$. Each such summand has exactly one basis vector in each weight $L^3=-j,-j+1,\ldots,j$ and $\boldsymbol L^2=j(j+1)I$ there, by \eqref{eq:casimir} and $2U_e=A_e+I$. Subtracting dimensions of consecutive $L^3$ weight spaces shows that the multiplicity is
+\begin{equation*}
+ d_j:=\binom n{n/2-j}-\binom n{n/2-j-1}
+ =\frac{2j+1}{n/2+j+1}\binom n{n/2-j}.
+\end{equation*}
+The second binomial is zero for negative lower index. By the polynomial description, $\bar\rho$ acts identically in the $d_j$ copies. With $q_j$ the sector masses we have
+\begin{equation*}
+ S(\bar\rho)\ge\sum_j q_j\log d_j\ge n\sum_j q_j h_2(1/2-j/n)-C\log(n+1).
+\end{equation*}
+The binomial estimate follows by bounding the largest probability of the binomial law with success parameter $(n/2-j)/n$ below by $1/(n+1)$. For $t\in[0,1]$, the power series of $b-h_2((1-t)/2)$ is $\sum_{k\ge1}t^{2k}/(2k(2k-1))\le bt^2$. Since $\sum_j q_j j(j+1)=\Tr\rho\boldsymbol L^2$, this proves
+\begin{equation}\label{eq:two}
+ b-S(\bar\rho)/n\le by+C\log(n+1)/n.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 4. Conclusion.}
+Combining \eqref{eq:holevo}, \eqref{eq:four} and \eqref{eq:two} yields $R(\rho)\le by+F(\min(\delta,3/4))+C\log(n+1)/n$. If $z:=\delta+3y/4\ge F^{-1}(b)$ then $z\ge F^{-1}(R(\rho))$. Otherwise $z<F^{-1}(b)<1/4$ and $F'(x)\ge\log9$ on $(0,1/4]$. In particular $F(z)\ge F(\delta)+by$, and the inverse on $[0,b]$ is Lipschitz. In either case $z\ge F^{-1}(R(\rho))-C\log(n+1)/n$. Substitution into \eqref{eq:loss} proves the lemma.
+\end{proof}
+
+\section{Integration in the entropy variable}\label{sec:integration}
+\begin{proof}[Proof of \eqref{eq:strict}]
+Use the posterior in \eqref{eq:posterior} and write $\mathrm d\rho_t=\sum_e X_e(t)\dd W_t^e$. The coefficients are Hermitian and traceless. Define $r(t):=\E R(\rho_t)$, so $r(1)=r_n(u)$. It\^o's formula gives
+\begin{equation}\label{eq:ito}
+ r'(t)=\frac1{2n}\E\sum_e\Tr X_e(t)\mathcal K_{\rho_t}^{-1}(X_e(t))\qquad\text{for a.e. }t.
+\end{equation}
+Indeed the derivative of the matrix logarithm has entrywise multipliers $1/\ell(p,q)$ in a density eigenbasis, obtained by differentiating the resolvent integral for the logarithm. This is precisely $\mathcal K_\rho^{-1}$. Stop when the least eigenvalue reaches $1/k$, apply the identity in expectation, and send $k\to\infty$. The continuous positive definite path has a positive random minimum eigenvalue on $[0,1]$. Boundedness of $R$ and monotone convergence for the nonnegative drift justify the integral version of \eqref{eq:ito}, including absolute continuity.
+
+By the coupling in Section~\ref{sec:coupling}, centering $A_e$ by $\Tr\rho_t A_e$ and using Cauchy--Schwarz with $\mathcal K_{\rho_t}^{1/2}$ and its inverse,
+\begin{equation*}
+ P'_n(u)=\frac1{n^{3/2}}\int_0^1\E\sum_e\Tr A_e X_e(t)\dd t
+ \le\int_0^1\sqrt{2r'(t)\E V(\rho_t)}\dd t .
+\end{equation*}
+Since $F^{-1}$ is convex, Lemma~\ref{lem:swap} and Jensen give $\E V(\rho_t)\le 3/2-(4/3)F^{-1}(r(t))+C\log(n+1)/n$. Another Cauchy--Schwarz inequality and the chain rule for $r(t)$ give
+\begin{equation}\label{eq:finite}
+ P'_n(u)^2\le\int_0^{r_n(u)}\left(3-\frac83 F^{-1}(s)+C\frac{\log(n+1)}n\right)\dd s.
+\end{equation}
+Here the integrand is positive on $[0,b]$, so discarding the lower endpoint $r(0)\ge0$ is valid. Equation~\eqref{eq:touch}, the range argument following it and monotonicity of the right side extend \eqref{eq:finite} to $\ve_n(r)^2$ with endpoint $r$ for every $r\in[0,b]$. Passing to the limit proves \eqref{eq:strict}.
+\end{proof}
+
+At a differentiability point $g>0$ of $P$, the maximizing deficit in \eqref{eq:limit} is $r=b-P(g)+gP'(g)$ and $P'(g)=\ve(r)$ by the affine lower support at every maximizer. Thus \eqref{eq:strict} constrains the derivative and the pressure at the same temperature. The variational formula for the free energy per spin is $-P(\beta/4)/\beta$ for $\beta>0$. At $\beta=0$ the pressure is $b$.
+
+\begin{thebibliography}{9}
+\bibitem{LR} E.~H. Lieb and M.~B. Ruskai, \emph{Proof of the strong subadditivity of quantum-mechanical entropy}, Les rencontres physiciens-math\'ematiciens de Strasbourg, RCP25, vol.~19 (1973), expos\'e no.~5.
+\end{thebibliography}
+\end{document}
+

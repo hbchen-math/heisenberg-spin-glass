@@ -1,0 +1,384 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\Ge}{\Gamma}
+\newcommand{\Gz}{\Gamma^0}
+\newcommand{\RM}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\HS}{\mathcal S}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\score}{\mathsf p}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Dg}{\mathfrak D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Mat}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dg}{\mathfrak d}
+\newcommand{\Di}{\mathcal L}
+\newcommand{\bal}{\mathfrak b}
+\newcommand{\cl}{\mathfrak a}
+\newcommand{\Qobs}{\mathfrak q}
+\newcommand{\rcap}{\mathfrak r}
+\newcommand{\cE}{\mathcal E}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\e}{\mathcal E}
+\title[Covariance transport for assignments]{Covariance transport for vector assignments in coupled species}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A174}\par\smallskip
+{\raggedright\Large\bfseries Covariance transport for vector assignments in coupled species\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+In the prescribed-mean comparison for the Heisenberg glass, the means in different species may drift under a refinement of the pooled table. We show that a quadratic penalty controls the loss in the classical assignment gain for every finite reversible stochastic matrix of variances. The coefficient is independent of the number of species, their proportions and all lower bounds on variances. The proof compares the coupled process to a split one by transporting self-overlap matrices in pairs. A further estimate treats residual assignments when the centers of the Gaussian bonds are kept at the pooled means.
+\par\endgroup\smallskip
+
+
+\section{A bound for assignments}\label{sec:main}
+Let $\pi=(\pi_a)_{a\in I}$ be a positive probability vector on a finite set. Fix a nonnegative stochastic matrix $K$ with $\pi_aK_{ab}=\pi_b K_{ba}$. We do not assume positive semidefiniteness. Write
+\begin{equation*}
+ D_{ab}=K_{ab}/\pi_b,\qquad m_{ab}=\pi_a K_{ab}.
+\end{equation*}
+Both matrices are symmetric. On $N$ vertices of species proportions tending to $\pi$ take a centered Gaussian symmetric matrix $J^K$ with independent entries on and above the diagonal and variances
+\begin{equation*}
+ \E(J^K_{ij})^2=(1+\ind_{i=j})D_{ab}/N,\qquad
+ i\in a,\quad j\in b.
+\end{equation*}
+For a symmetric matrix $J$ and a symmetric $k$ by $k$ matrix $A$ write
+\begin{equation*}
+ H_{J,A}(u)=\tfrac12\tr(u^\top Ju A),\qquad H_J(u)=H_{J,I_k}(u)
+\end{equation*}
+on arrays $u$ of row vectors in $\R^k$. Denote the homogeneous matrix ($D\equiv1$) by $J_N$ and put $L=\limsup_N \E\|J_N\|_{\op}<\infty$. The net bound on the sphere gives finiteness, including a uniform second moment. At fixed $D$ the same bound, with a constant allowed to depend on $\max D$, applies to $J^K$.
+
+Classes $c$ have block sizes $n_c$ and site proportions $\lambda_c$ summing to one within each species. A finite law of letters $z$ in each class prescribes the proportions of those letters among the occurrences in the class, separately within each species. Classes, proportions and laws are common across species. An assignment chooses which occurrence gets which letter, respecting all counts. The letter determines all $n_c$ rows at once. For a table $u(c,z,j)$ of vectors at the positions $1\le j\le n_c$ write
+\begin{equation*}
+ M(u)=\sum_c\frac{\lambda_c}{n_c}
+ \sum_{j=1}^{n_c}\E_z\, u(c,z,j)^\top u(c,z,j),\qquad
+ \|u\|^2=\tr M(u).
+\end{equation*}
+For a tuple of tables $w=(w_a)_a$ use the corresponding rows of $w_a$ on species $a$. Set
+\begin{equation*}
+ e^K_N(w)=\frac1N\E\max H_{J^K}(w),\qquad
+ e(d)=\lim_{N\to\infty}\frac1N\E\max H_{J_N}(d),
+\end{equation*}
+where the latter is the one-species problem. We use the existence of the homogeneous limit for finite centered tables from \textup{[\BookPlace{P028-s4}{P028}, Section~4]}. Counts need only converge in proportion. By homogeneity the bound on the size of the vectors in that result can be any fixed bound. The Gaussian diagonals make a vanishing difference per site. We call a table centered if $\E_z u(c,z,j)=0$ in each class and position.
+
+\begin{theorem}\label{thm:main}
+Let $d$ and $v_a$ be centered tables and suppose $\sum_a\pi_a v_a=0$ pointwise. For $w_a=d+v_a$ one has
+\begin{equation}\label{eq:main}
+ \liminf_N e^K_N(w)
+ \ge e(d)-\frac L2\bigg(\sum_a\pi_a\|v_a\|^2+
+ \sum_{a,b}m_{ab}\|v_a-v_b\|^2\bigg).
+\end{equation}
+The error is at most $(5L/2)\sum_a\pi_a\|v_a\|^2$. If $K$ is positive semidefinite in $L^2(\pi)$ this constant can be reduced to $3L/2$. In the latter case $e^K_N((d)_a)\to e(d)$.
+\end{theorem}
+
+\subsection{Rounding}
+For the proof one can work on exact counts at rational proportions. We give the details to allow arbitrary limiting species proportions. If two bounded lists at the same $N$ have species, class and letter proportions differing by at most $\tau$ in total variation, match all common occurrences first, after a deterministic permutation. For any assignment in the first list one can keep its letters on all but $O(\tau N)$ rows in the second, with constants depending on the finite lists. Indeed for each class in each species first discard missing occurrences, then change the excess of each letter to fill the deficits. The Frobenius norm of the difference is $O(\sqrt{\tau N})$. The expectation of the normalized change of the quadratic form is $O(\sqrt\tau)$ uniformly over assignments by the operator norm bound. Changing the table values by at most $\tau$ costs $O(\tau)$. For the matrix on the matched rows use the same standard Gaussians with the new variance coefficients. The net bound gives expected operator norm of their difference on this submatrix at most $C\max_{ab}|\sqrt{D_{ab}}-\sqrt{D'_{ab}}|$. The unmatched rows of either array may first be set to zero at cost $O(\sqrt\tau)$. These bounds apply in both directions. The same proof with zero padding and a change of normalization applies to sizes differing by $o(N)$.
+
+Approximate $m$ by nonnegative symmetric rational matrices of mass one, taking row sums as the new $\pi$. Approximate the common class and letter proportions by rational ones. Center each table with the new conditional averages and subtract the new species average of the centered $v_a$ from each such table. The changes tend to zero on the finite support. At each approximation compare to the nearest allowable multiple of the common denominator, then pass to the limit of the approximations. Thus it suffices to prove \eqref{eq:main} at exact rational counts. One need not preserve positive semidefiniteness in rationals for the upper bound. Indeed below we give the upper bound at arbitrary proportions by a direct comparison.
+
+\subsection{Pairwise transport}
+First suppose all $M_a=M(w_a)$ are positive definite. For each ordered pair take the unique positive definite matrix $B_{ab}$ solving
+\begin{equation}\label{eq:transport}
+ B_{ab}M_aB_{ab}=M_b .
+\end{equation}
+It is obtained by conjugating the positive root of $M_a^{1/2}M_b M_a^{1/2}$ by $M_a^{-1/2}$. In particular $B_{ba}=B_{ab}^{-1}$. For two assignments indexed by $\sigma,\tau$ put
+\begin{equation*}
+ C_a=\frac1{N_a}(w^\sigma_a)^\top w^\tau_a,\qquad N_a=\pi_a N,
+\end{equation*}
+where $w^\sigma_a$ denotes the full $N_a$ by $k$ array on this species. Write $C:C'=\tr(C^\top C')$. Direct calculation gives covariance $(N/2)\sum_{a,b}m_{ab} C_a:C_b$ for the coupled Gaussian process. Consider the split Gaussian process
+\begin{equation*}
+ Y_\sigma=\sum_{a,b}\sqrt{K_{ab}}\,H_{J^{ab},B_{ab}}(w^\sigma_a)
+\end{equation*}
+with independent homogeneous matrices of size $N_a$ on the ordered pairs $(a,b)$. Its covariance is
+\begin{equation*}
+ \frac N2\sum_{a,b}m_{ab}\, C_a:(B_{ab}C_a B_{ab}).
+\end{equation*}
+The second covariance dominates the first. The difference equals
+\begin{equation*}
+ \frac N4\sum_{a,b}m_{ab}
+ \big\| B_{ab}^{1/2} C_a B_{ab}^{1/2}-
+ B_{ab}^{-1/2} C_b B_{ab}^{-1/2}\big\|_{\rm F}^2 .
+\end{equation*}
+It vanishes for $\sigma=\tau$ by \eqref{eq:transport}. Hence the Gaussian comparison for expected maxima gives
+\begin{equation}\label{eq:split}
+ e^K_N(w)\ge \frac1N \E\max_\sigma Y_\sigma
+ \ge \sum_a\frac{\pi_a}{N_a}\E\max_{\sigma_a}
+ H_{J_{N_a},A_a}(w^{\sigma_a}_a),\qquad
+ A_a=\sum_b K_{ab}B_{ab}.
+\end{equation}
+For the last step condition for each $a$ on $\sum_b\sqrt{K_{ab}}J^{ab}$, a homogeneous matrix. Gaussian regression gives the displayed matrix $A_a$, and conditional Jensen gives the inequality because the assignments can be chosen independently among species.
+
+Each maximum on the right has a homogeneous limit after normalization, by using the centered table $w_a A_a^{1/2}$. Consequently their weighted sum in the limit can instead be taken along common sizes $M$ in all species. Use exact multiples for the common tables. Use the same $J_M$ for all expectations at this new size.
+
+
+\begin{lemma}\label{lem:pair}
+For a positive definite $B$ and two arrays $W,Z$ of the same dimensions satisfying $BW^\top WB=Z^\top Z$, one has
+\begin{equation}\label{eq:pair}
+ |H_{J,B}(W)+H_{J,B^{-1}}(Z)-H_J(W)-H_J(Z)|
+ \le\|J\|_{\op}\|W-Z\|_{\rm F}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Diagonalize $B$ in a common orthonormal basis on the right. For eigenvalue $\ell>0$ let $x,\ell y$ be the respective columns of $W,Z$ in this basis. Then $|x|=|y|=\alpha$. Their contribution to twice the signed difference on the left is
+\begin{equation*}
+ (\ell-1)(x^\top Jx-\ell y^\top Jy).
+\end{equation*}
+In absolute value this is at most
+\begin{align*}
+ \|J\|_{\op}\big((\ell-1)^2\alpha^2+2|\ell-1|\min(1,\ell)\alpha|x-y|\big)
+ &\le 2\|J\|_{\op}\big((\ell-1)^2\alpha^2+\ell |x-y|^2\big)\\
+ &=2\|J\|_{\op}|x-\ell y|^2 .
+\end{align*}
+For the first estimate write the expression in parentheses as $\min(1,\ell)(x^\top Jx-y^\top Jy)$ plus the remaining term of coefficient $1-\ell$. Summing over columns proves \eqref{eq:pair}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+At common size $M$ assign all letters using one maximizer for $H_{J_M}(d)$. Write $W_a$ for the resulting array of $w_a$. Linearity in $A_a$, symmetry of $m$ and Lemma~\ref{lem:pair} give
+\begin{align*}
+ \sum_a\pi_a H_{J_M,A_a}(W_a)
+ &\ge \sum_a\pi_a H_{J_M}(W_a)
+ -\frac M2\|J_M\|_{\op}\sum_{a,b}m_{ab}\|v_a-v_b\|^2\\
+ &\ge \max H_{J_M}(d)-\frac M2\|J_M\|_{\op}
+ \bigg(\sum_a\pi_a\|v_a\|^2+\sum_{a,b}m_{ab}\|v_a-v_b\|^2\bigg).
+\end{align*}
+In the second line the cross terms with $d$ vanish by the pointwise condition. Taking limits in \eqref{eq:split} and then in the common-size bound proves \eqref{eq:main}. For singular matrices enlarge each letter by an independent uniform sign vector $\xi\in\{-1,1\}^k$ and replace $d$ by $d+\eps\xi$. This adds $\eps^2 I_k$ to all $M_a$ and preserves the $v_a$. Assignments of the original letters can be extended by splitting their counts, and the extra term in each row has size at most $\eps\sqrt k$. The operator norm bound therefore permits $\eps\downarrow0$ after the size limits. The bound by $5L/2$ follows from $\|I-K\|_{\op}\le2$ in $L^2(\pi)$ and that by $3L/2$ from $\|I-K\|_{\op}\le1$ in the positive semidefinite case.
+
+For the last assertion take $w_a=d$ in every species. The coupled covariance dominates the one-species covariance on the same set of restricted assignments, up to a uniform $o(N)$ due to rounding. Indeed their difference divided by $N/2$ is
+\begin{equation*}
+ \sum_{a,b}m_{ab} C_a:C_b-\Big\|\sum_a\pi_a C_a\Big\|_{\rm F}^2+o(1)\ge-o(1),
+\end{equation*}
+by $K\succeq0$ and $K\ind=\ind$. Here $\ind$ denotes the constant function one. The displayed difference is $o(1)$ on the diagonal because all self-overlaps tend to $M(d)$. The error in squared distances is thus bounded above by $o(N)$. Adding independent centered Gaussians of variance $o(N)$ to the homogeneous process, chosen to cover this error, restores the exact distance comparison at an expected maximum cost $o(N)$ since there are at most $\exp(CN)$ assignments. The homogeneous maximum can only increase upon dropping the separate species counts. This proves the required upper bound.
+\end{proof}
+
+\section{Application to prescribed means}\label{sec:profile}
+
+We state separately what is needed from a block pressure. For a law of classes $c$ with prescribed species means $y_a(c,j)$ let $P_K(c,y)$ be a pressure with its Gaussian interaction centered at those means, of amplitude $b\in[0,b_0]$. Suppose it satisfies the classical refinement bound
+\begin{equation}\label{eq:input}
+ P_K(c,y)\ge P_K((c,z),y')+b\liminf_N e^K_N(y'-y)
+\end{equation}
+whenever $\E_z[y'_a\mid c]=y_a$. The assignments are separate in the species. Given pooled means $x$ in a compact convex set put
+\begin{equation}\label{eq:G}
+ G_K(c,x)=
+ \sup_{\sum_a\pi_a y_a=x}\Big(P_K(c,y)-A\sum_a\pi_a\|y_a-x\|^2\Big),
+\end{equation}
+with the $y_a$ in the same set. The constraint holds in each class and position.
+\begin{corollary}\label{cor:profile}
+Under \eqref{eq:input}, if $A\ge 5b_0L/2$, then for every refinement $\E_z[z\mid c]=x$,
+\begin{equation}\label{eq:transfer}
+ G_K(c,x)\ge G_K((c,z),z)+b e(z-x).
+\end{equation}
+One can take $A\ge 3b_0L/2$ for positive semidefinite $K$. Taking a supremum over the kernels with any kernel-dependent price preserves the bound when the same kernels and prices are allowed on both sides.
+\end{corollary}
+\begin{proof}
+For any child competitor use $y_a=\E_z[y'_a\mid c]$ at the parent. Write $d=z-x$, $v_a=y'_a-z-(y_a-x)$. Then $y'_a-y_a=d+v_a$ and $\sum_a\pi_a v_a=0$. The identity $\|y'_a-z\|^2=\|y_a-x\|^2+\|v_a\|^2$ pays for the loss in Theorem~\ref{thm:main} when one applies \eqref{eq:input}.
+\end{proof}
+
+There is also a kernel-dependent admissible price replacing the quadratic term in \eqref{eq:G}. With $m_a^0=y_a-x$ it is
+\begin{equation*}
+ \frac{b_0L}2
+ \bigg(\sum_a\pi_a\|m_a^0\|^2+
+ \sum_{a,b}m_{ab}\|m_a^0-m_b^0\|^2\bigg).
+\end{equation*}
+This follows by the same conditional orthogonality. It recovers the complete split constant $b_0L/2$ when $K=I$.
+
+
+\section{Gaussian smoothing and a quantum instance}\label{sec:smooth}
+We verify \eqref{eq:input} for a hard pressure below. The smoothing argument will also be useful for final tables with a conditional residual.
+
+\begin{lemma}\label{lem:smooth}
+Suppose $D_{ab}>0$ for all $a,b$. Fix finite centered tables $u_a$ with exact counts, and let $h$ be an independent matrix of independent centered Gaussian rows of covariance $T_a$ on species $a$, where $T_a\succeq0$ can be singular. Write $\langle u,h\rangle=\tr(u^\top h)$ and define
+\begin{equation*}
+ F(J)=\E_h\max_u \big(H_J(u)+\langle u,h\rangle\big),\qquad J=J^K .
+\end{equation*}
+The maximum ranges over assignments. For $\alpha>0$ let $A^\alpha(J)$ be the supremum of the same expected payoff per site over conditional laws of assignments given $h$ satisfying
+\begin{equation}\label{eq:Gram}
+ f=\E_{h,{\rm ass}}uu^\top,\qquad \|f\|_{\rm F}\le\alpha N.
+\end{equation}
+Then $A^\alpha$ is feasible eventually and is $\alpha\sqrt{\max D/(2N)}$-Lipschitz in the standard Gaussians forming $J$. One has
+\begin{equation}\label{eq:smooth}
+ \lim_N\E\big(F(J)/N-A^\alpha(J)\big)=0.
+\end{equation}
+If $P$ is the orthogonal projection onto the space of arrays constant within each species, class and position, $A^\alpha$ depends only on $(I-P)J(I-P)$.
+\end{lemma}
+\begin{proof}
+Uniform assignments are feasible eventually by sampling without replacement, since each table is centered. The squared norm of the normalized linear coefficients in each trial is at most $(\max D)\|f\|_{\rm F}^2/(2N^3)$. Each assignment has $Pu=0$. Conditional laws form a weak-star compact subset of the product of finitely many copies of $L^\infty$ of the field law, and their Gram matrices and expected field payoffs are continuous there. Thus a countable dense set of feasible pairs yields measurable approximate choices.
+
+We recall the fixed-degree smoothing proof of \textup{[\BookPlace{P028-s2}{P028}, Section~2]}, keeping the variance factors. At maximizing assignments with uniform tie breaking let $f^0$ denote the Gram matrix averaged over $h$ and the tie choice. At points of differentiability of the Lipschitz function $F$, its partial derivative in a standard Gaussian off the diagonal is $\sqrt{D_{ab}/N}\, f^0_{ij}$ and on the diagonal it is $\sqrt{D_{aa}/(2N)}\, f^0_{ii}$. This follows by the supporting hyperplane inequality before field averaging. For $r\in(0,1)$ average $f^0(rJ+\sqrt{1-r^2}J')$ over an independent copy $J'$ to obtain $f^r$. The homogeneous Hermite components $F_l$ in the standard Gaussians satisfy
+\begin{equation}\label{eq:Hermite}
+ \frac1{N^2}\sum_{ij}D_{a(i)a(j)}\E|f^r_{ij}|^2
+ =\frac2N\sum_{l\ge1}l r^{2(l-1)}\E F_l^2 .
+\end{equation}
+The expression at $r=1$ is bounded by the entry bounds on $f^0$.
+
+For each fixed $l\ge1$, $\E F_l^2=o(N)$. Here are details of the orbit estimate. By invariance of $F$ under occurrence permutations in each class and species, its component is a sum over finitely many orbits of products of orthonormal Hermite polynomials. A vertex is an occurrence with colors giving class and species. Each edge records two positions and its multiplicity is the Hermite degree in the corresponding Gaussian. For an orbit with $v$ vertices, the normalized sum over injective labelings has coefficient factor comparable to $N^{-v/2}$. Lower the degree at one chosen edge by one. Let $R_{ij}$ be the sum of the resulting products with these two oriented ends labeled by physical sites $i,j$, multiplied by $N^{-v/2}$. Integration by parts writes the orbit coefficient divided by $\sqrt N$ as a bounded multiple of $N^{-1}\E\sum_{ij} f^0_{ij} R_{ij}$. The factor $\sqrt{D_{ab}}$ is fixed on this orbit. Orthogonality gives $\E\|R\|_{\rm F}^2=O(1)$ since only the fixed ends can become isolated.
+
+If there is a loop choose it, allowing a diagonal Gaussian as well. There are only $O(N)$ possible entries, so boundedness of $f^0_{ij}$ suffices. If there is a leaf choose its edge, facing out from the leaf. Dropping injectivity at the leaf changes the matrix by $O(N^{-1/2})$ in mean square Frobenius norm, since the colliding labelings lose one free occurrence and the multiplicities for fixed ends are bounded. The resulting rows are identical on that class, species and position and zero elsewhere. Their pairing vanishes because $f^0P=0$.
+
+Otherwise choose a cycle edge, allowing a two-edge cycle. After deletion a path still connects its ends and there are no isolated vertices. In $\E\tr((RR^\top)^2)$, the four labelings have ends $(i,j),(q,j),(q,p),(i,p)$. Every surviving Gaussian coordinate in a nonzero term occurs in at least two labelings, so each occurrence label appears at least twice. If there were $2v$ distinct labels, each would occur exactly twice. Along the remaining path of the first labeling, the other labeling of each vertex must be the same as for its neighbor, since a common Gaussian coordinate requires both labels. But the two ends have different partners, namely the fourth and second labelings. Thus at most $2v-1$ labels are free. Bounded moments at fixed degree give $\E\|R\|_{\op}^4=O(N^{-1})$. The trace bound $\tr f^0=O(N)$ finishes the estimate of this orbit.
+
+Taking a degree cutoff in \eqref{eq:Hermite} and then increasing it gives $N^{-2}\E\|f^r\|_{\rm F}^2\to0$ for every fixed $r<1$, using positivity of the finitely many $D_{ab}$. Use maximizing assignments at the correlated matrix, keeping $h$ unchanged, and average over $J'$ conditionally on $J,h$. Gaussian regression multiplies only the expected quadratic payoff by $r$. The normalized loss is at most $C(1-r)$. On failure of \eqref{eq:Gram} use uniform assignments instead. This costs $o(1)$ by Cauchy--Schwarz and bounded second moments of $\|J\|_{\op}+N^{-1/2}\|h\|_{\rm F}$. Let $r\uparrow1$ to prove \eqref{eq:smooth}.
+\end{proof}
+
+\subsection{Hard quantum profiles}
+Consider qubits with $\bS=\s/2$ and an optional fixed finite auxiliary space per occurrence. Allow additional independent quenched marks $\omega$, independent of $J$ and identically distributed within each class and species. Fix a sum $\mathcal L$ of bounded occurrence operators, continuous or measurable in its marks, unchanged by the new letters $z$. Allow an additional penalty
+\begin{equation*}
+ B_O=\sum_l \frac1{2m_l}\Big|\sum_{d\in l}O_d\Big|^2
+\end{equation*}
+where $l$ ranges over classes including species, $m_l$ counts occurrences in $l$, and $O_d$ is a bounded finite list of Hermitian occurrence operators. The sum of squares is componentwise. All local data are equivariant under within-class permutations. At fixed $J$ write $\langle\cdot\rangle$ for the expectation in a measurable family of states $\rho_\omega$, averaged over the independent marks. Set $Y_i=\bS_i-y_i I$, $C_{ip,jq}=\RM\langle Y_i^p Y_j^q\rangle$. Take the expected per-site supremum of
+\begin{equation}\label{eq:quant}
+ \E_\omega \Ent(\rho_\omega)+
+ \bigg\langle b\sum_{i<j}J_{ij}Y_i\cdot Y_j+\mathcal L-B_O\bigg\rangle
+\end{equation}
+subject to $\langle\bS_i\rangle=y_i$ and $\|C\|_{\rm F}\le\alpha N$. Here $\Ent$ is von Neumann entropy. The choice of family is made at fixed $J$. Define $P_K$ by any joint size limits followed by $\alpha\downarrow0$, as in \textup{[\BookPlace{P028}{P028}]}. For finite lists one may just take subsequences at countably many positive tolerances.
+
+\begin{proposition}\label{prop:quant}
+For the profiles of \eqref{eq:quant} the comparison \eqref{eq:input} holds at exact finite centered tables, with the child penalty using the refined classes. It also holds for rounded tables with vanishing errors in the class means.
+\end{proposition}
+\begin{proof}
+We first take strictly positive $D$. At child tolerance $\alpha$ the random normalized supremum at each assignment is $C_0\alpha/\sqrt N$-Lipschitz in the standard Gaussians by the cap, with $C_0$ depending on fixed $b,D$. The expected maximal deviation from expectation over all assignments is $O(\alpha)$ by Gaussian concentration since their number is at most exponential. The expectations are equal by permutation invariance. All choices can be made measurably up to arbitrary error by taking a countable dense subset of the bounded finite-dimensional vectors of objective intercepts and coefficients of feasible families.
+
+For a parent tolerance $\alpha_0$ and $\alpha<\alpha_0/4$, use Lemma~\ref{lem:smooth} with $h=0$ and cap $\alpha N$ on the classical assignments of $u=y'-y$. For each assignment choose a near optimal child family at the same $J$. Average these families over the assignment law at fixed $J$. Concavity improves entropy, and merging the penalty classes decreases $B_O$ by the sum of squares identity. Expanding $Y=(\bS-y'I)+u I$ in each trial gives precisely the classical energy in addition to the child energy, up to the Gaussian diagonal at cost $o(1)$ per site. All mixed terms vanish after averaging over $\omega$ at each assignment.
+
+The averaged spin means differ from the targets by the rows of $U=\E_{\rm ass}u$. Since $UU^\top\preceq f$ and its rank is at most three, $\|U\|_{\rm F}^2\le\sqrt3\,\alpha N$. The full real second moment about the target equals the assignment average of the child matrices plus $\E_{\rm ass}\operatorname{vec}(u)\operatorname{vec}(u)^\top$. This last term has Frobenius norm at most $3\alpha N$. Indeed each coordinate diagonal block is dominated by $f$, and Gram factorization bounds the squared Frobenius norm of a cross block by the product of the two diagonal block norms. Centering at the actual averaged means can only reduce the Frobenius norm.
+
+Correct the qubits independently. At site $i$ with actual mean $m_i$ and target $y_i$ let $p_i=\min(1,|m_i-y_i|/(1/2-|y_i|))$. With probability $p_i$ discard the qubit and insert one with mean $m_i+(y_i-m_i)/p_i$, omitting the replacement when $p_i=0$. The required vector is in the ball by the definition of $p_i$. A pure target has identical child means by extremality and needs no correction. Thus $N^{-1}\sum_i p_i=O(\sqrt\alpha)$ at a fixed list. The distinct-site connected blocks are multiplied by $(1-p_i)(1-p_j)$. The diagonal costs $O(\sqrt N)$ in Frobenius norm, so the corrected state fits the parent cap eventually.
+
+Entropy loss is bounded by $\log(2)\sum_i p_i$ by concavity and subadditivity. The expected cost on bounded local operators and on $B_O$ is $O(\sum_i p_i)$ by expanding the squares and retaining terms meeting a replaced site. For the off-diagonal energy use the Gram inner product and
+\begin{equation*}
+ \left|\sum_{ij} J_{ij}(U_i',V_j')\right|
+ \le\|J\|_{\op}
+ \Big(\sum_i\|U_i'\|^2\sum_i\|V_i'\|^2\Big)^{1/2}
+\end{equation*}
+on Hilbert vectors. Decomposing $1-(1-p_i)(1-p_j)=p_i+(1-p_i)p_j$ bounds the change of connected energy per site by $C\|J\|_{\op}(N^{-1}\sum_i p_i^2)^{1/2}$, up to removal of a negligible diagonal. The mean displacement energy contributes at most $C\|J\|_{\op}\|U\|_{\rm F}^2/N$. All these losses vanish in the successive size and $\alpha\downarrow0$ limits. Taking $\alpha_0\downarrow0$ proves the claim.
+
+Rounding counts in a fixed positive support changes the conditional mean of $u$ by $o(1)$. Subtract this conditional mean for the smoothing step, so the indicator annihilation in Lemma~\ref{lem:smooth} remains exact. The added deterministic rows give $o(N)$ changes in the Gram norm and the expected energy by the norm bound. At pure parent means every supported letter has the same pure mean. Finally replace $D$ by $(1-t)D+t$ if some entries vanish. Using the same standard Gaussians, the operator norm of the change has expectation $O(\sqrt t)$ by the net bound at fixed $D$. Both the hard suprema and the classical maxima change by $O(\sqrt t)$ per site, uniformly in size and tolerance. Let $t\downarrow0$.
+\end{proof}
+
+
+\section{Residual assignments at pooled centers}\label{sec:pooled}
+Suppose a final table $w_a$ is given conditionally on $(c,z)$, with all means in the ball of radius $R$. In this section $w_a$ denotes final means. Use
+\begin{align*}
+ y'_a&=\E[w_a\mid c,z], & y_a&=\E[y'_a\mid c], &
+ d&=z-x,\qquad x=\E[z\mid c],\\
+ m_a^0&=y_a-x, & v_a&=y'_a-z-m_a^0, &
+ u_a&=w_a-y'_a .
+\end{align*}
+Assume $\sum_a\pi_a y'_a=z$. The field covariance matrices needed below are
+\begin{equation*}
+ T_a=\sum_b K_{ab}M(m_b^0),\qquad U_a^0=\sum_b K_{ab}M(v_b).
+\end{equation*}
+Write $e^K_{N,x}(w)$ for the normalized expected maximum of $H_{J^K}(w-x)$ on assignments of the final letters within $(a,c)$ with the corresponding marginal counts. Use $e^K_{N,z}(w)$ for the maximum with the letters $z$ fixed in advance and assignments of the final table only within $(a,c,z)$, with interaction $H_{J^K}(w-z)$. Use compatible counts in both.
+
+\begin{theorem}\label{thm:pooled}
+With $\mathcal D_K(v)=\sum_a\pi_a\|v_a\|^2+
+\sum_{a,b}m_{ab}\|v_a-v_b\|^2$,
+\begin{multline}\label{eq:pooled}
+ \liminf_N \big(e^K_{N,x}(w)-e^K_{N,z}(w)\big)
+ \ge e(d)-\frac L2\mathcal D_K(v)\\
+ -2R\sum_a\pi_a\tr\Big(\sqrt{T_a+U_a^0}-\sqrt{T_a}\Big).
+\end{multline}
+\end{theorem}
+
+\begin{proof}
+As before first take exact counts and $D>0$. The law of $J=J^K$ is invariant under orthogonal transformations preserving each species subspace. For any block diagonal projection $P'$ respecting species, the two matrices
+\begin{equation*}
+ (I-P')J(I-P'),\qquad (I-P')JP'
+\end{equation*}
+are independent. This follows by diagonalizing the projection separately in each species. For any deterministic array $q=P'q$, the latter block applied to $q$ has the law of $(I-P')h$, where $h$ has independent centered Gaussian rows of covariance $\sum_b K_{ab} q_b^\top q_b/N_b$ on species $a$.
+
+For fixed $z$ let $P_z$ project onto constants in each species, refined class and position. In the child problem $w-z=u+m^0+v$, with $P_z u=0$ in every assignment and $P_z(m^0+v)=m^0+v$. The value of $H_J(m^0+v)$ is constant across these assignments with mean zero. By the preceding projection identity $e^K_{N,z}(w)$ equals the normalized expected maximum of
+\begin{equation*}
+ H_J(u)+\langle u,h\rangle
+\end{equation*}
+with independent row fields of covariance $T_a+U_a^0$, using conditional orthogonality of $m^0$ and $v$. Replacing the field covariance by $T_a$ costs at most the last term in \eqref{eq:pooled} in magnitude. In fact one can multiply a common matrix of standard normals by the respective square roots in each species. Since $\|u_a\|_{\rm F}\le 2R\sqrt{N_a}$, the cost on that species divided by $N_a$ is at most $2R\|\sqrt{T_a+U_a^0}-\sqrt{T_a}\|_{\rm F}$. The square root is operator monotone, so this is bounded by the trace expression.
+
+Let $P$ project onto constants in species, original class and position, and let $J_0=(I-P)J(I-P)$. Choose a maximizing assignment of the letters $z$ for $H_J(d+v)$, using $J_0$ alone as $P(d+v)=0$. The parent expansion is
+\begin{align*}
+ H_J(w-x)
+ &=H_J(m^0)+H_J(d+v)+H_J(u)\\
+ &\quad+\langle d+v+u,Jm^0\rangle+\langle u,J_0(d+v)\rangle .
+\end{align*}
+The mean of $H_J(m^0)$ vanishes, and $\langle d+v,Jm^0\rangle$ has zero conditional mean given $J_0$. Extend $(I-P)Jm^0$ by independent Gaussian components on $P$ to a field $h$ of row covariances $T_a$ independent of $J_0$. This does not change its pairing with $u$.
+
+At fixed $J_0,z$ apply Lemma~\ref{lem:smooth} in the refined classes to choose a near optimal conditional law of $u$ given $h$ under the cap. For any fixed $z$ the normalized capped value is a function of $J_0$ since $P\preceq P_z$. Its expectation is independent of $z$ by permutation invariance. The expected maximum deviation over all choices of $z$ is $O(\alpha)$ by Gaussian concentration. Hence the contribution of $H_J(u)+\langle u,Jm^0\rangle$ per site in expectation is bounded below by the child gain less the field replacement cost and $O(\alpha)+o(1)$. The averaged residual $\bar u=\E_{h,{\rm ass}}u$ satisfies $\bar u\bar u^\top\preceq f$ and $\|\bar u\|_{\rm F}^2\le\sqrt k\,\alpha N$. Thus
+\begin{equation*}
+ \frac1N |\langle\bar u,J_0(d+v)\rangle|
+ \le 2R k^{1/4}\sqrt\alpha\,\|J_0\|_{\op}.
+\end{equation*}
+The contribution of $H_J(d+v)$ is estimated by Theorem~\ref{thm:main}. Dropping the labels $z$ gives an admissible parent assignment. Taking limits in size and then $\alpha\downarrow0$ proves \eqref{eq:pooled}.
+
+The argument with $(1-t)D+t$ from Proposition~\ref{prop:quant} handles zero entries. General finite tables follow by rational approximation as in Section~\ref{sec:main}. In preserving the pooling identity one may use $z$ as an abstract label, set its new vector equal to the rounded conditional species average of the final table, and take $x$ to be the new average vector given $c$. These changes tend to zero.
+\end{proof}
+
+The parent charge
+\begin{equation*}
+ b_0\Big(\frac L2\mathcal D_K(m^0)+2R\sum_a\pi_a\tr\sqrt{T_a}\Big)
+\end{equation*}
+telescopes under refinement. Indeed the new shift $m_a^0+v_a$ has second moment $M(m_a^0)+M(v_a)$, and the same orthogonality holds for pairwise differences. Thus the increase of the charge is exactly the allowance in \eqref{eq:pooled} multiplied by $b_0$. This gives the full transfer in a profile defined by optimizing over final tables with the residual pressure at their own means and classical assignments at the pooled centers, whenever the residual pressure is unchanged by retaining redundant class labels.
+
+All estimates here concern the refinement step. No comparison of conditional thermal kernels is deduced from the assignment inequalities.
+
+\end{document}

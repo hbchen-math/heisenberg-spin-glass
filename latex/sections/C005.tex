@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+\usepackage[textwidth=450pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\title{A positive kernel exact on equal lags}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{C005}\par\smallskip
+{\raggedright\Large\bfseries A positive kernel exact on equal lags\par}\medskip
+
+
+
+In an ordered four-mark trace, the part with two disjoint arcs of lengths $x,y$ involves an integral over the gap between them. We separate a positive kernel whose error vanishes quadratically as the lags approach each other away from $1/2$. This is useful when the test is concentrated in a short range of lags.
+
+Let $\rho$ be a positive definite density matrix of trace one on a finite-dimensional space. Use ordinary trace and Schatten norms $\|\cdot\|_p$. For $0<x,y<1/2$ put $a_x=1-2x$, $a_y=1-2y$ and $a=1-x-y$. Given Hermitian matrices $M,N$, define
+\begin{equation*}
+ K((x,M),(y,N))=\int_0^a \tr(M\rho^v N\rho^{a-v})\dd v .
+\end{equation*}
+For spin pairs take $M=M_A(x)=\sum_{i,j=1}^3 A_{ij}\sigma^i\rho^x\sigma^j$ with $A$ real symmetric, and likewise $N=M_{A'}(y)$. The Pauli operators may act on a single tensor factor of a larger space. The coefficient symmetry makes $M,N$ Hermitian, and the displayed integral is precisely the relative translation integral for the two disjoint arcs.
+
+\begin{lemma}
+There is a positive semidefinite real kernel $S$, bilinear in the matrix arguments for fixed lags, such that
+\begin{equation*}
+ |K((x,M),(y,N))-S((x,M),(y,N))|
+ \le \tfrac12(\sqrt{a_x}-\sqrt{a_y})^2\,\|M\|_{1/x}\|N\|_{1/y}.
+\end{equation*}
+The coefficient is optimal among positive semidefinite kernels agreeing with $K$ on the diagonal.
+\end{lemma}
+\begin{proof}
+Diagonalize $\rho$ with eigenvalues $p_i$. The coefficient of $M_{ij}N_{ji}$ in $K$ is
+\begin{equation*}
+ W_{ij}(a)=a\int_0^1 (p_i^t p_j^{1-t})^a\dd t
+   =(p_i p_j)^{a/2}\frac{\sinh(ba)}b,\qquad
+ b=\tfrac12|\log(p_i/p_j)|.
+\end{equation*}
+At $b=0$ the quotient is $a$. Cauchy--Schwarz in $t$ and log concavity in the positive variable $a$ give, respectively,
+\begin{equation*}
+ \frac{\sqrt{a_x a_y}}a W_{ij}(a)
+ \le\sqrt{W_{ij}(a_x)W_{ij}(a_y)}
+ \le W_{ij}(a).
+\end{equation*}
+For log concavity the second logarithmic derivative is $-b^2/\sinh^2(ba)$ with limit $-a^{-2}$. Define $S$ by the middle coefficient. This gives the real Gram kernel of the arrays $(\sqrt{W_{ij}(a_x)}M_{ij})_{ij}$ in the Hilbert--Schmidt inner product, since $N_{ji}=\overline{N_{ij}}$ and the weights are symmetric in their indices.
+
+For the error put $w_{ij}=p_i^tp_j^{1-t}$ and estimate
+\begin{align*}
+ \sum_{i,j} w_{ij}^{a}|M_{ij}|\,|N_{ji}|
+ &\le \left(\sum_{i,j} w_{ij}^{a_x}|M_{ij}|^2\right)^{1/2}
+       \left(\sum_{i,j} w_{ij}^{a_y}|N_{ji}|^2\right)^{1/2}\\
+ &\le \|M\|_{1/x}\|N\|_{1/y}.
+\end{align*}
+The first factor is $\|\rho^{ta_x/2}M\rho^{(1-t)a_x/2}\|_2$, bounded by the asserted norm by Schatten H\"older since $a_x/2+x=1/2$. Interchanging the two indices gives the other bound. Integrating in $t$ and multiplying by $a-\sqrt{a_xa_y}$ proves the claim.
+
+To see optimality take $M=\rho^x$, $N=\rho^y$. Their indicated norms equal one, the two diagonal values of $K$ are $a_x,a_y$ and the cross value is $a$. Any positive semidefinite kernel with these diagonal values has cross value at most $\sqrt{a_xa_y}$. These same tests arise from spin pairs at $\rho=I/\dim\mathcal H$ using a single coordinate projector for $A=A'$.
+\end{proof}
+
+For example take a measurable family $M(x)$ integrated against a positive measure $\lambda$ on $(0,1/2)$. Put $\mu(\mathrm d x)=\|M(x)\|_{1/x}\lambda(\mathrm d x)$ and suppose $0<m=\mu((0,1/2))<\infty$. The Gram term is integrable since $S((x,M),(x,M))\le a_x\|M\|_{1/x}^2$ by the same estimate. Dropping its nonnegative integral gives
+\begin{equation*}
+ \iint K((x,M(x)),(y,M(y)))\,\lambda(\mathrm d x)\lambda(\mathrm d y)
+ \ge -m^2\operatorname{Var}_{\mu/m}(\sqrt{1-2x}).
+\end{equation*}
+Any sign of a real scalar lag weight can be included in $M(x)$. The variance penalty concerns only the disjoint region. Bounds on nested and alternating orders and on any choice of a thermal response are separate questions.
+\end{document}

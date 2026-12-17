@@ -1,0 +1,462 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+
+\title[Fixed recursion masses]{A susceptibility restriction for a one-spin upper bound\\
+with prescribed Gaussian recursion masses}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A060}\par\smallskip
+{\raggedright\Large\bfseries A susceptibility restriction for a one-spin upper bound with prescribed Gaussian recursion masses\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the common-bond quantum Heisenberg glass we maximize over
+the covariance increments at any fixed positive recursion masses
+and over a real thermal kernel. The lag integral of that kernel
+is bounded above by the inverse Pauli coupling. We prove the
+upper inequality throughout an interpolation in the bond variance.
+The bound uses the single-site equations and the supporting
+inequalities at the upper limit of the pressures. We derive a
+version for a single mass, with linear growth as the temperature
+decreases, and record the loss at each intermediate point.
+\par\endgroup\smallskip
+
+
+\section{Prescribed masses}
+
+Let $\s=(\sigma^1,\sigma^2,\sigma^3)$ be the Pauli matrices
+and $G_{ij}$ independent standard real Gaussian variables.
+For $g>0$ put $T=g^2$ and $h=1/g$. Define
+\[
+ p_N(g)=\frac{1}{N}\E\log\Tr\exp\left(
+ \frac{g}{\sqrt N}\sum_{i<j}G_{ij}\s_i\cdot\s_j\right).
+\]
+In the spin convention $\s/2$ this means $\beta=4g$.
+A real thermal kernel is a function
+\[
+ B(t)=\int_{[0,\infty)}
+ \frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)}\,\mu(\dd\omega),
+\]
+where $\mu$ is a finite real positive semidefinite matrix measure.
+Bars denote integration over the unit interval. Use the set
+\[
+ \cB_h=\{B:\ \mu([0,\infty))\preceq I,\quad \bar B\preceq h I\}.
+\]
+Each member is understood to have the preceding representation.
+The set is compact in $L^2$ by weak compactness of the measures
+after adjoining a zero kernel at frequency infinity.
+
+
+Take $0<\alpha=u_1<\cdots<u_m=u\le1$ and write
+\[
+ J_i\succeq0,\qquad D=\sum_iJ_i,\qquad
+ P(v)=\sum_{u_i\le v}J_i,\quad 0\le v\le1 .
+\]
+A mass-one jump is counted in $D$. For real matrices write $:$
+for the Frobenius pairing, $|\cdot|$ for its norm,
+$\ip\cdot\cdot$ for the integrated pairing and $\|\cdot\|$
+for its $L^2$ norm over either lag or mass.
+
+Write $\phi(B,x)$ for the log of the ordered one-spin trace
+in field $x\cdot\s$ with pair coefficient $B/2$. Thus each of $l$
+pairs inserts two Pauli marks in decreasing time order with
+coefficient $B_{ab}(t-t')/2$ at marks $a,b$, periodically
+extended. Use the time gaps for the field exponentials,
+integrate all times, sum the axes, and sum the traces with weights
+$1/l!$ before taking the log. Let $\cR_{TP}$ act on such functions
+by the Gaussian integrations from mass $u_m$ back to $u_1$,
+\[
+    f(x)\longmapsto \frac1{u_i}\log\E
+       \exp\big(u_i f(x+G_{T J_i})\big)
+\]
+with $G_{T J_i}$ centered Gaussian of covariance $T J_i$.
+Evaluate at $x=0$. In the notation of \textup{[\BookPlace{P183-s1}{P183}, Section 1]},
+\[
+ \Psi(T(B+D),TP)=\cR_{TP}\phi(TB,\cdot).
+\]
+A jump at one is integrated inside the trace by Gaussian pairing.
+In any $L^p$ norm of a path we use its values below one.
+
+
+\begin{theorem}\label{th:main}
+At every $g>0$ and for any such list,
+\begin{align}
+ \limsup_N p_N(g)
+ &\le\max_{B\in\cB_h,\ J_i\succeq0}
+     \left\{\Psi(T(B+D),TP)
+       -\frac T4\big(\|B+D\|^2-\|P\|^2\big)\right\}.
+ \label{eq:main}
+\end{align}
+The maximum can be restricted to $|D|\le2\sqrt3/\alpha$.
+The result uses the joint support and one-spin equations
+of \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1]}.
+\end{theorem}
+
+\begin{corollary}\label{co:mass}
+For any $0<u\le1$ one has
+\begin{align}
+ \limsup_N p_N(g)\le\max_{B\in\cB_h,\ D\succeq0}
+ \bigg\{&\frac1u\log\E e^{u\phi(TB,g\sqrt D Z)}
+ \nonumber\\[-2pt]
+ &-\frac T4\left(\|B\|^2+2\bar B:D+u|D|^2\right)\bigg\},
+ \label{eq:one}
+\end{align}
+where $Z$ is standard Gaussian in $\R^3$.
+Taking $u=\min(1,1/g)$ gives an upper bound of order $1+g$.
+\end{corollary}
+
+Only the one-mass version is needed if the sole aim is to
+minimize the right side over all fixed lists, since one may set
+any of the increments to zero in the maximum. The list version
+also specifies the loss for simultaneous variations of several
+Gaussian levels.
+
+
+\section{The pressure along the interpolation}
+
+Use $F^+(s,L,r)$ for the upper limit of the expected normalized
+pressures of \textup{[\BookPlace{P183-s1}{P183}, Section 1]} with bond coefficient
+$\sqrt{s/N}$, total kernel $L$ and exterior covariance path $r$.
+The raw thermal kernel is $L-r(1-)$, and the field recursion has
+independent Gaussian fields at different sites. Put $k=T-s$ and
+\begin{align}
+ U(s)&=\max_{B\in\cB_h,\ J_i\succeq0}
+  G(s,B,J),\nonumber\\
+ G(s,B,J)&=F^+(s,k(B+D),kP)
+       -\frac k4\big(\|B+D\|^2-\|P\|^2\big).
+ \label{eq:env}
+\end{align}
+Here $P$ in the input to $F^+$ is always restricted to $[0,1)$.
+At $s=0$ the pressure factorizes, and at $s=T$ the pressure is
+independent of $B,J$.
+
+We introduce a small reserve. Choose a fixed finite real thermal
+kernel $W$ with positive weights on a countable collection of
+modes spanning a dense subspace of the even real symmetric
+kernels in $L^2$. Include a constant positive definite summand.
+For example take positive integer frequencies together with
+zero and use rank-one real matrices spanning all symmetric
+matrices at every frequency. On the half interval the hyperbolic
+cosines span polynomials in $\cosh(1/2-t)$, which proves density.
+Use $I$ as an increment at every mass $u_i$ and
+denote the resulting path by $P^0$, with $D^0=mI$.
+For $\delta>0$, replace only the pressure term in
+\eqref{eq:env} by
+\[
+ F^+\big(s,k(B+D)+\delta(W+D^0),\,kP+\delta P^0\big).
+\]
+Write $G_\delta,U_\delta$ for the modified functions.
+
+For $0\le\delta\le1$ and $s<T$ the gain in the pressure term
+from zero trial covariance to $kP$ is at most
+$k\tr D/2$. Indeed on the segment scaling the added increments
+the field derivative at finite volume is the integrated real
+two-mark function paired with the added endpoint, minus
+a pairing of two positive semidefinite matrices, all divided by
+two. The integrated real function is at most $I$ by the
+spectral representation and equal time identity. This also
+holds at mass one by the pairing identity. Integration and
+passage to upper limits give the bound. Moreover
+\[
+ |D|^2-\|P\|^2\ge\alpha |D|^2,\qquad
+ \bar B:D\ge0 .
+\]
+Comparison at the same $B$ with zero increments therefore
+gives $|D|\le2\sqrt3/\alpha$ at any maximum.
+The same comparison permits restriction to that compact set
+before proving attainment, since outside it the zero trial
+strictly improves the value. At $s=T$ it is harmless.
+The uniform Lipschitz estimate of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}
+gives attainment, a uniform Lipschitz bound in $s$ for
+$U_\delta$, and uniform convergence $U_\delta\to U$.
+
+\begin{lemma}\label{le:stationary}
+Let $0<s<T$ be a differentiability point of $U_\delta$,
+where $\delta>0$. At a maximizing choice there are a
+thermal response $C=X+\ii Y$ and a covariance path $Q$,
+with $X,Y$ real, having the following properties.
+Write $Q_e=Q(1-)$, $n=X-B-D$, $E=Q-P$ and
+\[
+ S(v)=\int_v^1 E(w)\dd w-\bar n .
+\]
+Then $C-Q_e$ is physical in the complex sense of \textup{[\BookPlace{P183}{P183}]},
+$\Rea C(0)=I$, $\tr Q_e\le1$, and
+
+\begin{align}
+ (C,Q)&=\cT\big(k(B+D)+\delta(W+D^0)+sC,\,
+                   kP+\delta P^0+sQ\big), \label{eq:tag}\\
+ \ip n{B'-B}&\le0\qquad (B'\in\cB_h),\label{eq:therm}\\
+ S(u_i)&\succeq0,\qquad S(u_i):J_i=0\quad(1\le i\le m),
+       \label{eq:path}\\
+ 4U_\delta'(s)&=\|n\|^2-\|Y\|^2-\|E\|^2 .
+ \label{eq:d}
+\end{align}
+Here the two outputs of $\cT$ are the tilted expected
+uncentered one-site two-mark kernel and the cut second moments
+of the conditional spin mean in the same Gaussian recursion.
+\end{lemma}
+
+\begin{proof}
+Use \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1, part 3]} at the stated input.
+The lower supporting differential in the time, total real
+kernel $L$, and covariance path $r$ of the pressure term is
+\[
+ \tfrac14\big(\|X\|^2-\|Y\|^2-\|Q\|^2\big)\dd s+
+       \tfrac12\ip X{\dd L}-\tfrac12\ip Q{\dd r}.
+\]
+We recall that the kernel pairing in the variance slope is
+bilinear, accounting for the minus sign of the imaginary square.
+The same selection gives \eqref{eq:tag} and the physicality
+and mass properties in the statement. We take the direction in
+$s$ with $B,J$ fixed, all signed variations of finitely many
+weights in $W$ and the signed variations of the increment
+matrices in $P^0$. For the latter, a positive definite preload
+has a decomposition with positive coefficients on a spanning list
+of rank-one matrices. A mass-one variation is a static real
+thermal variation. All finite lists can be used simultaneously
+by the countable-direction assertion in that theorem.
+
+Adding the deterministic cost, the time coefficient with
+$B,J$ fixed becomes the right side of \eqref{eq:d} divided by four.
+Since $U_\delta$ dominates this particular choice with equality
+at $s$, its derivative is that coefficient. At fixed $s$ the
+spatial lower differential after the cost is
+\begin{equation}\label{eq:sp}
+ \frac k2\left(\ip n{\dd B}-\sum_i S(u_i):\dd J_i\right).
+\end{equation}
+Testing the segment to any other positive semidefinite increment
+gives the nonpositive sign of this differential in that direction.
+This uses the original unrestricted maximum. Testing increases
+and the change to zero gives \eqref{eq:path}.
+
+For $B'\in\cB_h$ approximate $B'-B$ in $L^2$ by finite signed
+combinations $L_j$ of the reserved modes. The actual segment
+toward $B'$ and the segment using $L_j$ differ in pressure by
+at most $C k\theta\|L_j-(B'-B)\|$ at distance parameter
+$\theta>0$ sufficiently small for that $j$. For the second
+segment physicality of the input follows from the reserve,
+and the quadratic term has its ordinary Taylor expansion.
+Divide the resulting lower estimate by $\theta$ and take
+$\theta\downarrow0$ first. Taking $j\to\infty$ gives
+\eqref{eq:therm} by maximality on the actual segment.
+\end{proof}
+
+
+\section{Removing the reserve}
+
+\begin{proposition}\label{pr:loss}
+The function $U$ is nonincreasing. More precisely, if
+$\delta_j\downarrow0$ and differentiability points
+$s_j$ of $U_{\delta_j}$ tend to $s\in(0,T)$, the choices in
+Lemma~\ref{le:stationary} admit subsequential limits. At
+any such limit, write $B,J,C,Q,n,E,S$ for the limiting data.
+If $u<1$, set
+\[
+ D'=\frac1{1-u}\int_u^1 Q(v)\dd v,\qquad
+ Q'=Q\text{ on }[0,u),\quad Q'=D'\text{ on }[u,1].
+\]
+If $u=1$ use $Q'=Q$ on $[0,1)$ and
+$Q'(1)=D'=Q^+$ of \textup{[\BookPlace{A079-t1.1}{A079}, Theorem 1.1]}.
+Then along the converging subsequence
+\begin{align}
+ \lim_j 4 U_{\delta_j}'(s_j)
+   &=\ip n{X-D'-B}-\|Y\|^2-\|Q-Q'\|^2
+            -\int_{[0,u]} S(v):\dd Q'(v)\nonumber\\
+   &\le0 .\label{eq:loss}
+\end{align}
+The convention is $Q'(0-)=0$.
+\end{proposition}
+
+\begin{proof}
+Use compactness in $L^2$ of the physical kernels with bounded
+mass, compactness of the increments and Helly selection on the
+monotone paths. The limiting input maximizes \eqref{eq:env}.
+The constraints \eqref{eq:therm} and \eqref{eq:path} pass to the
+limit. The one-spin equations and $C-Q_e$ physical pass as in
+\textup{[\BookPlace{P183-s2}{P183}, Section 2]}, including any loss of an endpoint.
+
+
+We give the sign argument to specify exactly which thermal
+directions are needed from \textup{[\BookPlace{A023}{A023}]}. Write $A=D-\bar P$.
+The matrix $S$ is concave in semidefinite order between
+successive masses, since there $P$ is constant and the derivative
+is $P-Q$ almost everywhere. Before the first mass $S$ is
+nonincreasing. Thus $S\succeq0$ through $u$, so that the
+initial averaged field Hessian satisfies
+\[
+ H_0=\bar X-\bar Q=\bar B+A-S(0)\preceq hI+A .
+\]
+At the last mass let $H(u)$ be the averaged Hessian just after
+the cut. For $u=1$ use the extra reveal of \textup{[\BookPlace{A079}{A079}]}.
+The inverse estimate through the cut in \textup{[\BookPlace{A023-s2}{A023}, Section 2]}
+gives
+\[
+ H(u)^{-1}\succeq H_0^{-1}+kA+s(H_0-H(u)).
+\]
+Indeed the input covariance increments through this cut, weighted
+by their masses, have sum $kA+s(H_0-H(u))$. For a unit eigenvector
+of $H(u)$ of eigenvalue $a$ let $b$ be the quadratic form of
+$H_0$ on that vector. We have $b\ge a>0$. The last inequality
+and Cauchy--Schwarz give
+\[
+ \frac{b-a}{ab}\ge T(b-a)+k(a-h),
+\]
+which excludes $a>h$. When $u<1$,
+\[
+ \bar X-D'\preceq \bar X-uQ(u)-\int_u^1Q(v)\dd v=H(u)
+\]
+by monotonicity. For $u=1$ the left side is $H(1)$.
+
+The kernel $X-D'$ is real physical by the endpoint condition
+for $u<1$, and by the reveal for $u=1$. Its matrix mass is
+$I-D'\preceq I$ by the equal time Pauli identity. Hence it
+belongs to $\cB_h$, and \eqref{eq:therm} suffices for this
+single test even though \textup{[\BookPlace{A023}{A023}]} allows all finite masses.
+Finally,
+\[
+ \int_{[0,u]} S(v):\dd Q'(v)
+  =\int_{[0,u]} S(v):\dd(Q'-P)(v)
+  =\|Q'-P\|^2-\bar n:(D'-D).
+\]
+The first equality uses \eqref{eq:path}. The second follows
+by Fubini and the preservation of all tail integrals from
+$v\le u$ by the final averaging. Use
+$\|E\|^2=\|Q'-P\|^2+\|Q-Q'\|^2$ in \eqref{eq:d} to get
+\eqref{eq:loss}. Each term has the required sign.
+
+On a compact time interval inside $(0,T)$, the upper bound
+on $U_\delta'$ at all differentiability points is thus
+$o(1)$ as $\delta\downarrow0$, by contradiction and extraction.
+Integration, uniform convergence and continuity at both endpoints
+prove the assertion for $U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} and
+Corollary~\ref{co:mass}]
+Apply $U(T)\le U(0)$. For $m=1$ use
+$\|P\|^2=(1-u)|D|^2$. To bound the growth when $g\ge1$,
+\textup{[\BookPlace{P183-s2}{P183}, Section 2]} and $B\succeq0$ pointwise give
+\[
+ \phi(TB,x)\le\log2+|x|+C T\|B\|_{L^1}
+             \le\log2+|x|+3C g .
+\]
+
+By the Gaussian Lipschitz estimate the positive contribution of
+the field to the log moment is at most
+$g\sqrt{\tr D}+u T\tr D/2$.
+At $u=1/g$ subtracting $g|D|^2/4$ gives an upper bound
+by a constant times $g$, uniformly in $D$. The bounded
+range $g\le1$ uses $u=1$ and the compact restriction on $D$.
+\end{proof}
+
+\section{What a further minimization requires}
+The argument optimizes the increments with the masses fixed
+in the entire interpolation. At a maximum of an envelope that
+has already been minimized in the masses, several supporting
+responses can coexist. Even if they are selected at the same
+input, with $\widehat n,\widehat E$ their averages, the mean
+of the time coefficients times four is
+\[
+ \|\widehat n\|^2-\|\widehat E\|^2
+ +\Var n-\Var E-\E\|Y\|^2 .
+\]
+A first variation giving \eqref{eq:therm}--\eqref{eq:path}
+only for the averages cannot justify dropping $\Var n$.
+The inverse Hessian calculation would also need a common
+response or a suitable inequality for the distribution.
+Thus this result leaves open the order with a path-specific
+minimization in the masses.
+
+
+\end{document}

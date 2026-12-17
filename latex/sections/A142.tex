@@ -1,0 +1,376 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\title[Block observations on a replica tree]{Block observations and the exchange derivative on a quantum replica tree}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A142}\par\smallskip
+{\raggedright\Large\bfseries Block observations and the exchange derivative on a quantum replica tree\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We duplicate a finite Gaussian log recursion over the leaves of
+a regular tree, dividing each mass by the number of descendant
+leaves. A weak field at a node controls the discrepancy between
+the empirical spin products of two descendant blocks and the
+products of their conditional spin means. With sufficiently rapid
+branching the squared errors tend to zero even in the normalization
+of the common exchange derivative. We decompose that derivative
+and show why the analogous conclusion for the full two-site
+term requires a further estimate. An example with a fixed
+hierarchical Gram matrix has zero error for the block means and
+a nonvanishing contribution from directions orthogonal to them.
+\par\endgroup\smallskip
+
+
+\section{The tree and the Gibbs law}
+
+Let $0=m_0<m_1<\cdots<m_d<1=m_{d+1}$.
+A regular rooted tree has $r_j$ children at the step from
+depth $j-1$ to depth $j$, $1\le j\le d+1$. Put
+\[
+ B_j=\prod_{i=1}^j r_i,\qquad B_0=1,\qquad L=B_{d+1},
+ \qquad n_j=L/B_j,\qquad a_j=m_j/n_j .
+\]
+Thus $B_j$ is the number of vertices at depth $j$, $n_j$ is
+the number of leaves below one such vertex, and $a_{d+1}=1$.
+We use $\ell\prec v$ to mean that the leaf $\ell$ belongs to
+the subtree of $v$. Variables at depth zero, including any common
+disorder, are quenched. At depth $j$ the independent reference
+variables at all vertices are integrated together by
+\[
+            F_{j-1}=a_j^{-1}\log\E_j\exp(a_j F_j).
+\]
+The terminal value $F_{d+1}$ is an ordinary log trace on a product
+of $L$ systems, each of $N$ sites. The pressure is $\E F_0/(NL)$.
+One may have no additional randomness at depth $d+1$.
+
+If the exponent is the sum of the leaf exponents, each using its
+own path of independent increments and identical functions of
+that path, this pressure is exactly the original single-system
+pressure with masses $m_j$. In fact after all later integrations,
+the contribution of vertex $v$ at depth $j$ is $n_j$ times the
+original single-system log value at this depth on the path to $v$.
+This is true at the leaves and follows backwards by independence,
+$a_jn_j=m_j$ and addition of $r_j$ equal contributions at the
+preceding vertex.
+
+We allow more general exponents. On each site of each leaf use
+commuting Hermitian marks $S_{i\ell}^c$, $1\le c\le b$ and
+$\|S_{i\ell}^c\|_{\op}\le M$. Write $S_{i\ell}$ for the column
+of marks. We assume the exponent $H$ is the sum of diagonal
+interactions in these marks and a hopping term, a sum of operators
+of norm at most $M$ each changing just the mark at one site of
+one leaf and commuting with the other marks, one term per site
+and leaf. This covers the four-level commuting lift of
+\BookPlace{A033-s1}{A033, Section~1} for fixed hopping strength. Diagonal
+interactions may include constraints between leaves.
+All reference variables are independent, with fixed finite
+dimensions for fixed $N,L$. We assume integrability of the log
+recursions and the derivatives used below, as holds for Gaussian
+fields and interactions of at most linear growth at fixed size.
+
+Use the forward law obtained by tilting at each depth $j\ge1$ by
+$\exp(a_j(F_j-F_{j-1}))$, then measuring the commuting marks
+in the terminal density $\rho=e^H/\Tr e^H$. Denote full expectation
+by $\wE$ and conditional expectation through depth $j$ by $\wE_j$.
+In particular $\wE_{d+1}X=\Tr(\rho X)$ for a measured observable.
+Write $X_{i\ell}$ for the resulting real spin columns. At depth $j$
+put
+\[
+       Y^v_i=\frac1{n_j}\sum_{\ell\prec v} X_{i\ell},
+             \qquad p^v_i=\wE_j Y^v_i .
+\]
+We introduce a Gaussian probe at each vertex $v$ at depth $j\le d$,
+with independent standard normals $g^v_{ic}$ integrated at that
+depth and no other dependence of $H$ on these variables. Its term
+in the exponent is
+\begin{equation}\label{probe}
+           u\sum_{i,c}g^v_{ic} A^v_{ic},\qquad
+                 A^v_{ic}=\sum_{\ell\prec v}S^c_{i\ell},
+                  \quad 0<u\le1 .
+\end{equation}
+The full probe at one depth changes the pressure by at most $C u$
+with $C$ depending only on $M,b$. A finite list of different
+amplitudes is also allowed.
+
+\begin{lemma}\label{hess}
+For a scalar coefficient at depth $j$ entering linearly in the
+exponent with Hermitian observable $A$, independent of that
+coefficient, the averaged response in Gaussian integration by
+parts is
+\begin{equation}\label{tel}
+ \wE(A;A)_\rho-\sum_{l=j}^{d}(a_{l+1}-a_l)\,
+            \wE(\wE_l A)^2,\quad
+ (A;A)_\rho=\int_0^1\Tr(\rho^{1-t}A\rho^t A)\dd t .
+\end{equation}
+Here $A$ is a terminal observable independent of the auxiliary
+variable and $\wE_l A$ uses its terminal quantum expectation.
+Specifically, for coefficient $u g$ with $g$ standard normal
+at this depth, $\wE[g\Tr(\rho A)]$ is $u$ times \eqref{tel}.
+\end{lemma}
+\begin{proof}
+The terminal second derivative is the Duhamel variance.
+Differentiating a log integration at a later depth $l>j$ adds
+$a_l$ times the conditional variance of the lower derivative.
+At depth $j$, Gaussian integration by parts differentiates
+both the first derivative and the forward density at this
+level. Its logarithmic derivative contributes the extra
+$a_j$ times the square of the projected first derivative.
+Adding and telescoping proves \eqref{tel}. The same formula
+for $j=0$ uses no forward density at that level.
+\end{proof}
+
+\section{What a small field determines}
+
+\begin{theorem}\label{block}
+For every $v$ at depth $j\le d$,
+\begin{equation}\label{blockb}
+  \frac1N\sum_i \wE|Y^v_i-p^v_i|^2
+        \le \frac{C}{u\,m_{j+1}r_{j+1}} .
+\end{equation}
+For two vertices $v,w$ at that depth, write
+\[
+ D_{vw}=\frac1N\sum_i\wE[Y_i^v (Y_i^w)\topT],\qquad
+ R_{vw}=\frac1N\sum_i\wE[p_i^v (p_i^w)\topT].
+\]
+Then
+\begin{equation}\label{rd}
+                  |D_{vw}-R_{vw}|\le\frac{C}{u m_{j+1}r_{j+1}},
+\end{equation}
+where matrices use the Frobenius norm.
+\end{theorem}
+\begin{proof}
+The tilted mean of $|g^v_{ic}|$ is bounded by a constant. Given
+the earlier history and other variables of that depth, its
+one-dimensional density relative to the standard Gaussian has
+logarithmic derivative bounded by $a_j u M n_j\le M$, since
+the derivative of $F_j$ is the conditional expectation of
+$u A^v_{ic}$. Comparison with the values at the origin gives
+the bound. This also proves the claimed pressure cost by
+differentiating in $u$ and summing over that depth.
+
+The difference $\Tr\rho A^2-(A;A)_\rho$ for $A=A^v_{ic}$
+lies between zero and $C n_j$. Indeed the spectral theorem gives
+\[
+ 0\le\Tr\rho A^2-(A;A)_\rho
+      \le\tfrac1{12}\Tr\rho[A,[A,H]] .
+\]
+For eigenvalues with exponent difference $2x$ the scalar estimate
+is $\coth x-1/x\le x/3$ for $x>0$, by the partial fractions
+of $\coth$ or its exponential series. In the double commutator
+only $n_j$ local hopping terms contribute with bounded norms.
+
+Replacing the first term of \eqref{tel} by $\wE\Tr\rho A^2$
+would give at least $a_{j+1}\wE(A-\wE_j A)^2$. Indeed all the
+subtracted conditional second moments for $l>j$ are at most
+$\wE A^2$, and the remainder contains the additional
+nonnegative $a_j\wE(\wE_j A)^2$. By Lemma \ref{hess} and the
+Gaussian moment bound this gives
+\[
+    a_{j+1}\wE(A-\wE_j A)^2\le C n_j+C n_j/u .
+\]
+Divide by $n_j^2$ and use $a_{j+1} n_j=m_{j+1}r_{j+1}$.
+Summation gives \eqref{blockb}. In $D_{vw}-R_{vw}$ both terms
+linear in the centered variables vanish by conditioning.
+Cauchy--Schwarz proves \eqref{rd}.
+\end{proof}
+
+Suppose that the terminal law and the conditional integrations are
+unchanged by permuting the descendant subtrees of any vertex,
+together with their variables. Then $\wE_j X_{i\ell}=p^v_i$
+for every $\ell\prec v$. Thus the $bL$ by $bL$ overlap matrix
+between two independent samples conditional through depth $j$,
+averaged also over the common history, is
+\[
+           Q^j_{\ell\ell'}=R_{vw}\qquad
+                           (\ell\prec v,\ \ell'\prec w).
+\]
+Let $\bar D^j$ be the corresponding matrix formed from $D_{vw}$.
+For $u$ at all depths, \eqref{rd} gives
+\begin{equation}\label{square}
+  \sum_{j=0}^d \frac{a_{j+1}-a_j}{L}\,
+           |Q^j-\bar D^j|^2
+       \le C\sum_{j=0}^d\frac{B_j}{u^2 m_{j+1} r_{j+1}} .
+\end{equation}
+This follows by multiplying the entrywise block error squared
+by $L a_{j+1}=m_{j+1}B_j r_{j+1}$. For a given finite mass
+grid and $u>0$, one can make this quantity as small as desired,
+choosing the branching numbers successively from the root.
+If hard constraints make the measured block moments deterministic,
+they supply the numbers $\bar D^j$. This argument controls
+dispersion of the \emph{averaged} overlaps in the squared norm.
+It does not bound the difference of two squared norms by the
+same error.
+
+\section{The conditional exchange term}
+
+Add common quenched Gaussian exchange at variance $t/N$,
+\[
+             \sqrt{\frac tN}\sum_{i<k}G_{ik}
+              \sum_{\ell=1}^L S_{i\ell}\cdot S_{k\ell}.
+\]
+For the measured spin matrix $X$ of size $N$ by $bL$, with rows
+formed by concatenating all leaf vectors, put
+\[
+               D=\frac1N XX\topT .
+\]
+Let $P_j$ be the orthogonal projection in the column space
+$\R^{bL}$ averaging over descendant leaves of each depth-$j$
+vertex, separately on each component. Define
+\[
+    D_j^0=\frac1N XP_j X\topT,\qquad
+    D_j^1=\frac1N X(I-P_j)X\topT,\qquad
+    \widehat X_j=\wE_j X.
+\]
+Both $D_j^0,D_j^1$ are positive semidefinite.
+The subtraction in the derivative in $t$ of the normalized
+pressure, with the negative sign removed, is exactly
+\begin{equation}\label{neg}
+  \frac1{4L}\sum_{j=0}^d(a_{j+1}-a_j)
+        \wE\sum_{i\ne k} |(\wE_j D)_{ik}|^2 .
+\end{equation}
+This follows by Lemma \ref{hess} at depth zero. For fixed $L$,
+including diagonal entries changes the expression by at most
+$C L/N$. The full term involves the squared norms of $\wE_j D$,
+whereas the quantity determined in \eqref{square} is
+$Q^j=N^{-1}\wE[\widehat X_j\topT\widehat X_j]$.
+Even if $\widehat X_j=\widehat X_j P_j$, the positive matrix
+$\wE_j D_j^1$ need not vanish.
+
+\begin{proposition}\label{example}
+There are two permutation-symmetric laws with identical deterministic
+leaf Gram matrix and vanishing error for the root block average,
+but different limits of \eqref{neg} as $N$ and then $L$ tend to
+infinity. The respective limits are $1/4$ and zero.
+\end{proposition}
+\begin{proof}
+Use one scalar sign per leaf, even $L\ge2$ and $d=0$. The last
+level has mass one and no further randomness before measurement.
+Take a deterministic matrix $X_0$ with each balanced row of
+$L$ signs appearing equally often, with $N$ a multiple of
+$\binom{L}{L/2}$. Every row sums to zero. With $P=P_0$,
+\[
+               X_0\topT X_0/N=\frac L{L-1}(I-P).
+\]
+This follows by permutation symmetry, trace $L$, and the zero
+row sums. Take a uniform random row permutation as a quenched
+variable. In the first law apply this permutation to $X_0$
+and then sample a uniform permutation of the columns at
+measurement. In the second law ignore the quenched variable
+and apply independent uniform row and column permutations at
+measurement. Both laws are invariant under site and leaf
+relabeling after averaging, and both are invariant under leaf
+permutations conditionally. In each case $XP=0$ and
+$\widehat X_0=0$, and the full leaf Gram matrix is as displayed.
+A common probe \eqref{probe} is zero on all these configurations.
+
+For the first law, $D$ is fixed given the quenched variable
+and $|D|^2=L^2/(L-1)$ by the Gram identity. Its diagonal entries
+are $L/N$. For the second law, $\wE_0 D$ has diagonal $L/N$ and
+off-diagonal $-L/(N(N-1))$, since each column also sums to zero.
+Equation \eqref{neg} thus gives, respectively,
+\[
+              \frac L{4(L-1)}-\frac{L}{4N},
+                  \qquad \frac L{4N(N-1)} .
+\]
+This proves the assertion.
+\end{proof}
+
+These finite laws can be obtained as limits of diagonal Gibbs
+laws by giving vanishing weight to configurations outside the
+specified permutation orbit. The example concerns what follows
+from the moment constraints and symmetry. It does not assert
+that either orbit is selected in a model with just the original
+Heisenberg interactions. A comparison based on the single-site
+averages of descendants must still estimate the conditional
+two-site matrices in \eqref{neg}, or supply another reason for
+their contribution to cancel.
+\end{document}

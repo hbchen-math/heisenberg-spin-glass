@@ -1,0 +1,369 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.96in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={A path minimum at the selected thermal kernel}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O069}\par\smallskip
+{\raggedright\Large\bfseries A path minimum at the selected thermal kernel\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We give a conditional argument identifying the entire overlap path of a cavity selection as a global minimizer at fixed bath and fixed terminal covariance. It uses the classical prescribed-law formula, its convexity input and the tagged cavity construction of the preceding sections. With small positive external fields at finitely many levels, the pressure controls a classical problem at each cut. By choosing later amplitudes much smaller than earlier ones, the early covariance derivatives determine the classical minimizing path up to the cut. A limit through dense grids removes the field, including for overlap paths with interior jumps. The choice of the bath remains open.
+\par\endgroup\smallskip
+
+\paragraph{Scope.}
+For independent standard real Gaussian $g_{ij}$ put $\boldsymbol S_i=\boldsymbol\sigma_i/2$, $H_N=-N^{-1/2}\sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j$ and $p(\beta)=\lim_N N^{-1}\E\log\Tr e^{-\beta H_N}$. We assume the inputs listed in Section~\ref{sec:jacuts}. We isolate the finite-grid extension in Lemma~\ref{lem:jaselect}, whose proof relies on the perturbation and synchronization arguments in the preceding sections. The path conclusion can also be read conditionally on that lemma, including its marked moment assertions. The proof of existence in \textup{[\BookPlace{Ch04}{Chapter~4}]} uses none of these additional inputs.
+
+The main consequence for the pressure is Theorem~\ref{thm:ja-dual}. Its thermal notation differs from that of \textup{[\BookPlace{Ch04-t4.13.1}{Chapter~4}, Theorem~4.13.1]}. In this section $C$ is the full two-time correlation and $B=C-Q$ is the centered kernel at the top cut. The two constructions need not select the same data.
+
+\section{Classical minimizers at every cut, including jumps}\label{sec:jacuts}
+
+This section gives a simultaneous choice of the cavity data and the classical minimizing paths. In \textup{[\BookPlace{O040-s6}{O040}, Section~6]} the obstruction to this statement was a sum over jumps. We eliminate it by using hierarchically ordered strengths of the external fields. At a fixed cut the fields revealed later have to be small compared with the covariance changes used to test the earlier fields. A single vanishing scale for the whole perturbation would not give the estimate below.
+
+\subsection{Notation and result}
+
+Use the spin and trace normalization of \textup{[\BookPlace{Ch04}{Chapter~4}]}, $a=\beta^2/2$, $K=\{x\in\R^3:|x|\le1/2\}$ and $D_\nu=\int xx^{\mathsf T}\,\dd\nu(x)$. We use the following inputs.
+\begin{itemize}
+\item The uniform limit $R_\beta$ of the centered constrained pressures in \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem~4.1.2]} and their uniform concentration. We use \textup{[\BookPlace{O040}{O040}, (5.10)]} to allow a fixed correlation cutoff tending to zero after the size limit.
+\item The fixed-law classical formula and the finite-volume recentering with an external field in \textup{[\BookPlace{O040-t2.1}{O040}, Theorems~2.1 and~4.1]}. The former uses the classical convexity argument in \textup{[\BookPlace{C001}{C001}]}.
+\item The ordered insertions, overlap selection and one-spin comparison of \textup{[\BookPlace{O052-s3}{O052}, Sections~3 and~8--11]}, the extension to a private field in \textup{[\BookPlace{O046-s8}{O046}, Sections~8 and~10]} and the cut construction of \textup{[\BookPlace{O040-s5}{O040}, Sections~5--6]}. We give the changes for finitely many private levels, including the effect of conditioning the field marks.
+\end{itemize}
+Accordingly the results here depend on the arguments in those sections.
+
+For an increasing covariance path $b$ with finitely many jumps at masses in $[0,1)$ write $\mathsf R_b$ for the Gaussian recursion with independent increments of covariances $\Delta b(s)$ integrated out in reverse order by $s^{-1}\log\E\exp(s\,\cdot)$, using expectation at zero. Extend $b$ constantly after one. The same notation is used for a path on $[0,\infty)$ constant beyond a finite time and for several independent columns integrated together at each level. For a trial path $r$ on this half-line, eventually equal to $D_\nu$, put
+\begin{align*}
+ \mathcal L_\nu(A)&=\inf_{h\in C(K)}
+ \left\{\mathsf R_A\left(z\mapsto\max_{x\in K}(\beta z\cdot x+h(x))\right)-\nu(h)\right\},\\
+ \mathcal J_\nu(r;b)&=\mathcal L_\nu(b+r)
+ -\frac a2\int_0^\infty (|D_\nu|^2-|r(v)|^2)\,\dd v,\qquad
+ G(\nu,b)=\inf_r\mathcal J_\nu(r;b).
+\end{align*}
+Here and below covariance paths are right-continuous and increasing in positive semidefinite order, starting at zero just before time zero. We use step approximation for the recursion at general paths. Then $G(\nu,0)=\beta e(\nu)$, the prescribed-law classical ground energy including the coefficient $\beta$. For the quantum model let
+\begin{equation}\label{eq:jaenr}
+ P(b)=\lim_N\frac1N\E_g\mathsf R_b
+ \log\Tr\exp\left(-\beta H_N+\beta\sum_i z_i\cdot\boldsymbol S_i\right)
+ =\max_\nu\{R_\beta(\nu)+G(\nu,b)\}.
+\end{equation}
+Thus $P(0)=p(\beta)$. For $b=0$ the selected data of \textup{[\BookPlace{O046}{O046}, \BookPlace{O040}{O040}]} consist of a thermal kernel $C$ and an increasing positive semidefinite path $q$ on $[0,1)$, with $Q=q(1-)$ and physical $B=C-Q$. Let $f(z)=\log\mathcal Z(B,z)$ be the one-spin log trace with bath $B$ and field term $\beta z\cdot\boldsymbol S$. Explicitly $\mathcal Z(B,z)=Z_0(B,\beta z)$ in the ordered series of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}. Denote by $f_D$ its tail recursion after the cut at $D$ in the closed support $\mathcal D_q$ of $q(U)$ for uniform $U$. Let $X_D$ be the field at the cut under the successive exponential tilts for $\mathsf R_q f$. Put
+\begin{equation*}
+ \nu_D=\mathcal L\big(\beta^{-1}\nabla f_D(X_D)\big),\qquad
+ I_D(x)=\sup_z\{\beta z\cdot x-f_D(z)\}.
+\end{equation*}
+Here $\mathcal L$ without a subscript denotes law. The path $q_D$ stops at $D$ in the total order and is constant thereafter. Write $[C,C]=\int_0^1\sum_{i,j} C^{ij}(v)^2\,\dd v$ with bilinear contraction, and use $\|q\|_2$ on $[0,1]$.
+
+\begin{theorem}\label{thm:jacuts}
+For each $\beta>0$ there is a selection satisfying the tagged cavity equations and
+\begin{equation*}
+ P(0)=\mathsf R_q f-\frac a2\big([C,C]-\|q\|_2^2\big).
+\end{equation*}
+With this same selection, for every $D\in\mathcal D_q$,
+\begin{align}
+ D_{\nu_D}&=D,\qquad
+ P(0)=R_\beta(\nu_D)+\beta e(\nu_D),\label{eq:jacontact}\\
+ \beta e(\nu_D)&=\mathcal L_{\nu_D}(q_D)
+ -\frac a2\big(|D|^2-\|q_D\|_2^2\big),\label{eq:jaopt}\\
+ R_\beta(\nu_D)&=-\nu_D(I_D)-\frac a2\big([C,C]-|D|^2-\|q\|_2^2+\|q_D\|_2^2\big).
+ \label{eq:jares}
+\end{align}
+In particular the stopped path is a \emph{global} classical minimizer, without a continuity hypothesis on $q$ in the interior. At $Q$ the residual equals the centered one-spin critical value
+\begin{equation}\label{eq:jatop}
+ R_\beta(\nu_Q)=\int\inf_h \log Z_x(B,h)\,\dd\nu_Q(x)-\frac a2[B,B],
+\end{equation}
+where $Z_x$ is the centered series of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}. The assertion is existential. It does not say that arbitrary solutions of the tagged equations give the pressure.
+\end{theorem}
+
+\subsection{Classical slopes}
+
+Fix an integer $k\ge1$ and masses $0=s_0<s_1<\dots<s_k<1$ and positive definite increments $B_j=\Delta b(s_j)$. A transfer $V_{ij,H}$ increases $B_i$ by $H$ and decreases $B_j$ by $H$, with $i<j$ and $H$ symmetric. Thus the path variation equals $H$ on $[s_i,s_j)$ and is zero elsewhere. Write $B=(B_0,\ldots,B_k)$ for the tuple in this paragraph only.
+
+\begin{lemma}\label{lem:jaslope}
+At every such $b$, $G(\nu,b)$ is differentiable in the increment coordinates. One can choose step trials $r_n$ eventually equal to $D_\nu$ with
+\begin{equation*}
+ \mathcal J_\nu(r_n;b)\to G(\nu,b),\qquad
+ \partial_{V_{ij,H}}G(\nu,b)
+   =-a\lim_n\int_{s_i}^{s_j} H:r_n(v)\,\dd v
+\end{equation*}
+simultaneously for all transfers.
+\end{lemma}
+
+\begin{proof}
+First $G$ is concave in the covariance increments by \textup{[\BookPlace{O040-t4.1}{O040}, Theorem~4.1]}. Both $G$ and $P$ are convex in the tuple of matrix amplitudes $U_j$ with $B_j=U_jU_j^{\mathsf T}$. At fixed standard Gaussian inputs this holds for the classical maximum and the quantum log trace, and integration by the logarithmic recursions preserves convexity by H\"older. Both are locally bounded uniformly in $\nu$ at a fixed grid by the Gaussian translation estimate in \textup{[\BookPlace{O040-s2}{O040}, Section~2]}, or by the norm bound and Gaussian exponential moments applied per column. Thus on a bounded amplitude box both have a uniform Lipschitz constant, by using a slightly larger box. At positive definite increments, composing with the smooth square-root map gives a lower supporting differential for $G$ from any subgradient in the amplitudes. Concavity gives an upper supporting differential. Comparing in both directions gives differentiability.
+
+For the second assertion use the soft maximum with parameter $\lambda>1$ in \textup{[\BookPlace{O040}{O040}, (2.3)]}. Its fixed-law initial value with the diagonal correction,
+\begin{equation*}
+ \Phi_\lambda(A)=a\lambda A(\lambda):D_\nu-\mathcal L_{\nu,\lambda}(A),
+\end{equation*}
+is convex with a supporting differential $a\int_0^\lambda r'(v):\delta A(v)\,\dd v$, where $\delta A(v)$ here denotes a variation of the path value, and $0\preceq r'\preceq D_\nu$ is increasing. In this formula the endpoint convention is $A(\lambda)$ fixed, with a possible last jump at $\lambda$. This is precisely the rescaled supporting inequality in the proof of \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1, Steps~2--3]}. One can work throughout on finite grids containing the $s_j$ and $\lambda$, with the interval lengths in the pairing. The derivative and support argument there uses these lengths as weights, or follows by subdivision and approximation by rational lengths.
+
+Minimize the soft trial on such a grid over $0\preceq r\preceq D_\nu$ increasing on $[0,\lambda)$ and $r(\lambda)=D_\nu$. Take a support $r'$ at $b+r$ for a minimizer $r$. Substitution of $r'$ for $r$ in the soft trial gives a change at most $-a\|r'-r\|_{L^2[0,\lambda]}^2/2$ by the supporting inequality. Hence $r'=r$. Varying $b$ by a transfer while retaining this $r$ gives an upper supporting plane for the grid value with transfer slopes $-a\int_{s_i}^{s_j}H:r$. The endpoint contribution is unchanged. Let $\lambda\to\infty$ on grids sufficiently fine to approximate the soft infima at the base point. The soft-to-hard error on the trials and the errors in the infima tend to zero by \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1, Step~4]}. For the comparison at a displaced $b$ the soft grid value there is at least the unrestricted soft infimum at that $b$, which tends to $G(\nu,b)$. Every limit point of the finitely many slopes for a basis of transfers is thus an upper supporting differential along these directions. Differentiability proves the lemma.
+\end{proof}
+
+
+\subsection{Selecting at a finite grid}
+
+We spell out what is needed of the finite grid selection. We always work at a differentiability point of $P$ in the positive definite increments. These points have full Lebesgue measure by convexity in the amplitudes and smoothness of the inverse change of coordinates on symmetric positive definite matrices.
+
+\begin{lemma}\label{lem:jaselect}
+There is a selection $(C_b,q_b)$ for which the tagged equations of \textup{[\BookPlace{O046}{O046}, (8.5)]} hold with field path $b+q_b$ and bath $C_b-q_b(1-)$. In particular
+\begin{align}
+ P(b)&=\mathsf R_{b+q_b}\log\mathcal Z(C_b-q_b(1-),\cdot)
+ -\tfrac a2\big([C_b,C_b]-\|q_b\|_2^2\big),\label{eq:japress}\\
+ \partial_{V_{ij,H}}P(b)&=-a\int_{s_i}^{s_j}H:q_b(v)\,\dd v.\label{eq:jader}
+\end{align}
+The selected systems also have the one- and two-site conditional moment description of \textup{[\BookPlace{O040-s5.1}{O040}, Section~5.1]}, now with the field path $b+q_b$ and the genealogy recording equality of each field prefix.
+\end{lemma}
+
+\begin{proof}
+We explain the finite tree extension of the upper selection in \textup{[\BookPlace{O046-t8.1}{O046}, Theorem~8.1]}. As there, the quenched variables include the first field increment. Attach independent later increments at nodes of the successive levels of a Ruelle probability cascade at $s_1,\ldots,s_k$. Let $L^j_{\ell r}$ indicate that replicas $\ell,r$ have the same prefix at level $j$, with $L^0=1$. Multiply each leaf weight by its partition function and renormalize.
+
+The marked genealogy rule is the same as in the proof of \textup{[\BookPlace{O046-t8.1}{O046}, Theorem~8.1, Step~1]} iterated from the leaves. More explicitly, if $F_k$ is the terminal log trace and $F_{j-1}=s_j^{-1}\log\E_j e^{s_jF_j}$, a sampled line has conditional mark density $e^{s_j(F_j-F_{j-1})}$ at level $j$ relative to its original law. Given the genealogy, different children use independent transitions. The genealogy has its original law and the expected log ratio of the weighted sums is $F_0$. In the Poisson proof each child subtree contributes its total mass raised to the power $s_j$ when reordering at level $j$. This factor is independent of the rescaled marks by induction, and its expectation is finite since $s_j<s_{j+1}$. This yields the same tilted transitions even when several children are sampled. In particular, the genealogy has its cascade extension rule conditionally on the sampled marks and spin outcomes given the old genealogy. We use the usual finite restrictions of the continuous cascade as in \textup{[\BookPlace{O052-s9}{O052}, Section~9]}. Thus the label indicators alone have their Ghirlanda--Guerra identities also against the tests of those outcomes.
+
+Use one set of generic Gaussian perturbations at each of the $k+1$ levels, constant on its descendant leaves, and the common test qubits from \textup{[\BookPlace{O046-s8}{O046}, Section~8]}. For the integration by parts identities one can differentiate the weighted sum directly. A coordinate at level $j$ inserts on descendants of its node. For the variable of replica one, differentiating numerators thus inserts with coefficients $L^j_{1r}$ for replicas $r=1,\ldots,n$ and differentiating the common normalization subtracts $nL^j_{1,n+1}$ times the extra-replica insertion. This is the proof of \textup{[\BookPlace{O046}{O046}, (8.10)]} with that replacement of the indicator. To justify this calculation one may first use finitely many leaves, then exhaust the countable set. The normalized insertions and their derivatives are bounded by the ordered trace estimates after summing the Gibbs probabilities. For products with one unbounded Gaussian, integrability and passage to the limit follow by a second integration by parts for its square with the same probability weights. At fixed size the sums over tuples and perturbation types are finite. In particular the variance derivative for a coefficient of a Hermitian matrix $A$ at level $j$ is
+\begin{equation*}
+ \frac1{2N}\left(\E\langle(A,A)_\rho\rangle
+ -\E\langle L^j_{12}\langle A\rangle_{\rho_1}\langle A\rangle_{\rho_2}\rangle\right).
+\end{equation*}
+Here $(A,A)_\rho$ is the Duhamel square, and the brackets outside the state averages include label sampling. This gives the same uniform variance bounds as in the one-level proof.
+
+For the concentration step, the second derivative of the log recursion in a parameter multiplying a mark-dependent operator $A$ is the tilted expectation of the thermal Duhamel variance plus
+\begin{equation*}
+ \sum_{j=1}^k s_j\,\widehat\E |M_j-M_{j-1}|^2,\qquad
+ M_j=\widehat\E[\langle A\rangle_\rho\mid\text{prefix through }j],
+\end{equation*}
+at fixed shared variables, by differentiation of the successive recursions. The sum dominates $s_1$ times the total variance of the terminal state average. The shared-variable Poincar\'e bound is unchanged. For the fourth moment bound on a normalized Gaussian perturbation operator $H_\theta$ at a node, integrate the descendants first. The resulting log payoff is convex in the node variables and its variation from setting that term to zero is bounded by the absolute coefficient times $\|H_\theta\|_{\rm op}$. Jensen's inequality in its Gaussian variables bounds the conditional tilted density by the exponential of $s_j$ times this variation bound. This proves the fourth moment estimate of \textup{[\BookPlace{O046-s8}{O046}, Section~8, Step~2]} at each level. For the commutator estimates the logarithm of the density of a whole line is $\sum_{j=1}^k s_j(F_j-F_{j-1})$. Each first and mixed second Gaussian derivative is bounded by a grid constant times the coefficient norm and product of coefficient norms, respectively, by differentiating the log recursions. Thus all the ordered insertion estimates there apply at fixed grid. In particular the first two derivatives needed for the products of finitely many tilted mark densities satisfy the same bounds with constants also depending on the number of replicas.
+
+We may now repeat the joint synchronization argument of \textup{[\BookPlace{O046-s8}{O046}, Section~8, Step~3]}. In the block matrix use one extra diagonal coordinate per indicator. Every nonempty product of indicators of the same pair is the deepest one in that product. The generic tests at its level give all the mixed identities. The resulting array is
+\begin{equation*}
+ (R_{\ell r},L^1_{\ell r},\ldots,L^k_{\ell r})
+ =\big(q_b(U_{\ell r}),\one_{\{U_{\ell r}\ge s_1\}},\ldots,
+                  \one_{\{U_{\ell r}\ge s_k\}}\big).
+\end{equation*}
+The zero-frequency atom bound and the thermal compactness use the same one-line estimates. In the cavity ratios the covariance of the new external column across replicas is now $\sum_j B_j L^j_{\ell r}$. All Wick bounds in Step~4 there are unchanged with the total field variance as bound. Thus the limiting field path is $q_b+b$. Step~5 there uses a finite parameter list at each fixed stage, now enlarged to include the perturbations at all levels. Its pressure error bound and successive-size comparisons hold by the variance derivative above, with a constant depending on the grid. Slope matching for level $j$ matches the mixed moments with $L^j$, which determine the joint law by nestedness. The upper selection and the tagged equations of Step~6 give \eqref{eq:japress}. Including the two-site bulk as in \textup{[\BookPlace{O040-s5.1}{O040}, Section~5.1]} gives the required two-site statement since the two independent added columns yield tilted transitions that factorize conditionally on the common genealogy.
+
+Finally the same variance derivative applied to the external field increments gives $a H:(\bar C_b-\int_{s_j}^1 q_b)$ at increment $j$ in the selection, with $\bar C_b=\int_0^1 C_b(v)\,\dd v$. The convergence of these derivatives to those of $P$ follows by convex secants in matrix amplitudes. Indeed on a neighborhood of the base point the perturbed pressures differ uniformly from the unperturbed ones by a vanishing amount, and the latter converge pointwise by \eqref{eq:jaenr}. Differentiability in symmetric amplitudes suffices since the square-root map is smooth here. Subtraction proves \eqref{eq:jader}.
+\end{proof}
+
+
+\subsection{Approximate contact at an intermediate level}
+
+Write $\nu_{b,m}$ for the law of the conditional one-spin mean at time $s_m$ in the tilted recursion of Lemma~\ref{lem:jaselect}, including the increment there. Thus $D_{\nu_{b,m}}=q_b(s_m)$ by the tagged equations and right continuity. Put $t_m=\sum_{j>m}\sqrt{\Tr B_j}$. In what follows the grid is fixed when fields shrink. Constants with a grid subscript may depend on $\beta$ and the grid, but are uniform in the increments for $\sum_j\Tr B_j\le1$.
+
+\begin{lemma}\label{lem:jacontact}
+At each $0\le m\le k$,
+\begin{equation}\label{eq:jaloss}
+ 0\le P(b)-R_\beta(\nu_{b,m})-G(\nu_{b,m},b)\le c_{\rm grid}\,t_m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality is \eqref{eq:jaenr}. To prove the second consider the selected finite systems in Lemma~\ref{lem:jaselect}. For one leaf with field array $z$ let $F_k$ be its log trace after free test log traces have been subtracted. Let $F_0$ denote the log recursion conditional on the shared data. Fix deterministic empirical laws $\nu_N\to\nu_{b,m}$, and let
+\begin{equation*}
+ A_k= N R_\beta(\nu_{b,m})+
+ \max_{L_y=\nu_N}\left\{ N\beta U_N(g,y)+\beta\sum_i z_i\cdot y_i\right\},
+ \qquad U_N(g,y)=N^{-3/2}\sum_{i<j}g_{ij}\,y_i\cdot y_j .
+\end{equation*}
+Use the same recursion, including the unused perturbation coordinates, to define $A_0$. The two initial values divided by $N$ concentrate about their means with variance $O_{\rm grid}(1/N)$ by the shared Gaussian Lipschitz bounds. Their expectations converge to $P(b)$ and $R_\beta(\nu_{b,m})+G(\nu_{b,m},b)$, respectively.
+
+For any event $E$ of positive limiting probability in the joint sample of finitely many replicas, write $\E_*$ for conditional expectation. On the first sampled line,
+\begin{equation}\label{eq:jaentropy}
+ \E_*(A_0-F_0)\ge \E_*(A_k-F_k)-s_1^{-1}\log(1/\mathbb P(E)).
+\end{equation}
+Indeed, for the tilted transitions $\Gamma_j$ of $F$ one has
+\begin{equation*}
+ A_{j-1}-F_{j-1}
+ =s_j^{-1}\log\int\exp\big(s_j(A_j-F_j)\big)\,\dd\Gamma_j .
+\end{equation*}
+Use the conditional law of the next mark given the prefix under $E$ as a trial in each log integral. The sum of its expected conditional relative entropies is bounded by $\log(1/\mathbb P(E))$ by data processing and the chain rule on the shared data and one line. This proves \eqref{eq:jaentropy}. In particular no lower bound uniform in the number of replicas or the band width is needed.
+
+We record the norm bounds used after conditioning. If $z^{(j)}$ denotes the $j$th field increment across the sites on a sampled line, then
+\begin{equation}\label{eq:jamark}
+ \limsup_N \E_*\frac{|z^{(j)}|^2}{N}\le c_{\rm grid}\Tr B_j .
+\end{equation}
+At level $j$ write $z^{(j)}$ as the image of a standard Gaussian vector $g'$ of dimension $3N$. Conditionally on the prefix and the other variables of that level its tilted density relative to the Gaussian law is at most $\exp(\beta\sqrt{N\Tr B_j}|g'|/2)$. This follows by convexity of the tail log recursion and its Lipschitz bound, comparing with zero just as in Lemma~\ref{lem:jaselect}. Above $|g'|\ge c_\beta\sqrt N$ with $c_\beta$ sufficiently large the Gaussian tail absorbs this tilt, and the second moment on that tail divided by $N$ tends to zero even after division by any fixed positive probability. The level zero case uses no tilt. The same argument for each normalized generic perturbation operator, whose untilted norm is $1$-Lipschitz and has mean $O(\sqrt N)$ by \textup{[\BookPlace{O052-s8}{O052}, Section~8]}, shows that the total perturbing norm divided by $N$ tends to zero in conditional expectation. Here the expected norm bound is uniform for the normalized Hermitian Gaussian sums by the paired trace bound with the sum of squared coefficients at most one. One can first fix the finite list, and choose the size thresholds so the sum of the second moments on the exceptional tails is vanishing before conditioning. Deterministic probe couplings have vanishing norm per site. Finally $\|J\|_{\rm op}$ for $J_{ij}=g_{ij}/\sqrt N$ off the diagonal and $J_{ii}=0$ has the same bounded limiting second moment estimate as without conditioning by Gaussian concentration. The bounds are independent of the event in the successive limits. Each applies to any one of the sampled lines.
+
+Take $l$ replicas, all sharing their field labels through level $m$ and with all pair trace overlaps in a band of width $\epsilon$ around $\Tr q_b(s_m)$. Use the sampled-site event of \textup{[\BookPlace{O040-t5.1}{O040}, Lemma~5.1]}, including this label condition. More precisely measure the spins only on an independent common uniform subset of size $\ell_N\to\infty$, $\ell_N/N\to0$, with the six effects $(I\pm\sigma^a)/6$ and outcomes $\pm3e_a/2$. Compute the overlaps from these outcomes on the subset. Use continuity widths. As there, the sampled event differs with probability $o(1)$ from the full measured event. Its limiting probability is positive at fixed $l,\epsilon$, by taking all common overlaps in a subinterval immediately to the right of $s_m$ on which $\Tr q_b$ lies in the band.
+
+Condition the physical states on these measurements, reset measured sites to maximally mixed states, and form their equal mixture $\sigma$. Put $x_i=\Tr\sigma\boldsymbol S_i$. In the order $N\to\infty$, $\epsilon\downarrow0$, $l\to\infty$ we have
+\begin{equation}\label{eq:japin}
+ \E_* |c(\sigma)|^2/N^2\to0,\qquad
+ \E_* W_1(L_x,\nu_{b,m})\to0 .
+\end{equation}
+Here $c$ is the off-site connected spin covariance matrix. These are the four-copy expansion and two-tag argument of \textup{[\BookPlace{O040-t5.1}{O040}, Lemma~5.1]}. For the second assertion, on the event the genealogy shares all external increments through $s_m$. After $s_m$ the conditional-mean martingale has expected squared displacement from its value at $s_m$ equal to the increase of $\Tr q_b$, by the tagged equations. This is at most $\epsilon$ through the last branching level in the band, even when the field path has further variation. Integrating independent continuations after the last branching level, or after the last level of the band, therefore gives the conditional-mean moments at $s_m$ up to $O_l(\sqrt\epsilon)$ by Cauchy--Schwarz. This argument conditions only on the limiting genealogy. The extension from steps follows by the bounded martingale estimates of \textup{[\BookPlace{O040-s5.2}{O040}, Section~5.2]}. Two distinct tags use independent tilted transitions. As in that proof repeated choices of the same replica in a monomial of fixed degree cost $O(1/l)$.
+
+Let $\mathcal V_z(\rho)$ be the physical entropy plus the expectation of the physical exponent including field $z$, divided by $N$. On the first line, with terminal field $z$, the unperturbed physical log trace per site differs from $F_k/N$ by a term vanishing in conditional mean by the norm bounds. Before the measurements the physical reduction has variational loss at most twice the perturbing norm per site by subadditivity and the free test variational principle. After the measurements this loss still vanishes in conditional expectation for each line at its own field. Indeed unconditionally the additional expected entropy loss is bounded by $\ell_N(\log 2+\log 6)/N$ per spin, the bond cost by $c_\beta\E\|J\|_{\rm op}\sqrt{\ell_N/N}$ and the field cost by $c_\beta\sqrt{\ell_N}\E |z|/N$. All vanish by \eqref{eq:jamark}. The variational loss is nonnegative, so conditioning costs at most a fixed probability divisor at fixed $l,\epsilon$. On the event the field difference between any of these lines and the first is restricted to the levels after $m$. Changing the field in the log trace or the variational expression costs at most $\beta |z-z'|/(2\sqrt N)$. Concavity of entropy and \eqref{eq:jamark} now give
+\begin{equation*}
+ \limsup_N\E_*\left(F_k/N-\mathcal V_z(\sigma)\right)\le c_{\rm grid}\,t_m .
+\end{equation*}
+
+For completeness, at $|c(\sigma)|\le\delta N$ split its payoff into the classical bond term at $x$, the field term at $x$ and its centered part, bounded by $T_{N,\delta}(g,x)$ of \textup{[\BookPlace{O040}{O040}, (1.1)]}. For fixed $\delta$ the supremum of the fluctuation of $T_{N,\delta}$ over profiles is Lipschitz in the shared disorder with constant $O_\beta(1/\sqrt N)$. Its conditional upper limit is thus bounded by the same $O_\beta(\delta\sqrt{\log(C/\delta)})$ as in \textup{[\BookPlace{O040}{O040}, (1.3)]}. Use \textup{[\BookPlace{O040}{O040}, (5.10)]} and uniform convergence to $R_\beta$. Matching $x$ to the nearest permutation of the list $\nu_N$ costs at most
+\begin{equation*}
+ c_\beta(1+\|J\|_{\rm op}+|z|/\sqrt N)\sqrt{W_1(L_x,\nu_N)}
+\end{equation*}
+for the classical terms per site. The exceptional covariance event costs a vanishing amount in the successive limits by \eqref{eq:japin}, the second moment bounds and Cauchy--Schwarz. Thus the upper limit of $\E_*(\mathcal V_z(\sigma)-A_k/N)$ is at most zero after finally sending $\delta\downarrow0$. Combining with \eqref{eq:jaentropy} and the shared concentration of the initial values proves \eqref{eq:jaloss}.
+\end{proof}
+
+
+\subsection{Ordering the amplitudes and passing to the limit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jacuts}]
+\emph{Step 1. Choosing all early slopes at once.}
+At the fixed grid let $\tau_0>0$ tend to zero and set $\tau_{j+1}=\tau_j^6$. Use symmetric amplitudes
+\begin{equation*}
+ U_j=\tau_j(I+W_j),\qquad B_j=U_j^2,
+\end{equation*}
+with independent $W_j$ uniform in a fixed small coordinate cube about zero in the space of symmetric matrices. All $I+W_j$ have eigenvalues between $1/2$ and $2$. In an orthonormal basis of this space, use steps $h_j=\tau_j^3$ in each coordinate of $U_j$. The box average of the difference between the forward and backward secant slopes of $P$ at these two steps is $O_{\rm grid}(h_j/\tau_j)$. Indeed integrate in that coordinate and use convexity and the uniform amplitude Lipschitz bound from Lemma~\ref{lem:jaslope}. By nonnegativity, summing the differences divided by $h_j/\tau_j$ gives a common differentiability point where all are bounded by $c_{\rm grid}h_j/\tau_j$ before division. Use Lemma~\ref{lem:jaselect} there.
+
+For every $m$, the function $R_\beta(\nu_{b,m})+G(\nu_{b,m},\cdot)$ is below $P$ on the entire amplitude box, with deficit at the chosen point at most $c_{\rm grid}t_m$. Here $\nu_{b,m}$ is held fixed when varying the argument. Comparing its supporting plane with the two secants of $P$ in each earlier coordinate gives for $j\le m$
+\begin{equation*}
+ \big\|\partial_{U_j}P-\partial_{U_j}G(\nu_{b,m},b)\big\|
+ \le c_{\rm grid}\left(h_j/\tau_j+t_m/h_j\right).
+\end{equation*}
+This uses convexity in the amplitudes for the lower supports of $G$. The differential $V\mapsto U_j V+VU_j$ has inverse norm at most $1/\tau_j$ on symmetric matrices, by diagonalization. Since $t_m\le c_{\rm grid}\tau_j^6$ for $j\le m$ (and $t_k=0$), all these derivative differences in the \emph{covariance} coordinates are $o(1)$ at the fixed grid. By \eqref{eq:jader} and Lemma~\ref{lem:jaslope}, we may therefore choose, for every $m$, a step trial $r_{b,m}$ with endpoint $q_b(s_m)$ such that
+\begin{align}
+ 0\le\mathcal J_{\nu_{b,m}}(r_{b,m};b)-G(\nu_{b,m},b)&=o(1),\label{eq:jatrial}\\
+ \left|\int_{s_i}^{s_j}(r_{b,m}(v)-q_b(v))\,\dd v\right|&=o(1)
+ \qquad(0\le i<j\le m).\label{eq:jasl}
+\end{align}
+The availability of the transfer directions is important. They remove the same-replica time correlation from the gradient, and their integrals identify the entire path before the cut.
+
+\smallskip
+\noindent\emph{Step 2. Limiting field and cut laws.}
+Use grids $s_j=j/(k+1)$, $0\le j\le k$, letting $k\to\infty$. At each $k$ choose the amplitudes small enough that the two errors in \eqref{eq:jatrial}--\eqref{eq:jasl}, the right side of \eqref{eq:jaloss} and the total amplitude $\sum_j\sqrt{\Tr B_j}$ are at most $1/k$. All size and selection limits at this grid have already been taken. Write $b_n,C_n,q_n$ along a sequence of these grids. By boundedness of the overlap paths and compactness of thermal kernels, after extraction $q_n\to q$ in $L^1$ and at every interior continuity point, $C_n\to C$ in $L^2$, and $Q_n=q_n(1-)\to Q'\succeq Q=q(1-)$. The spectral mass bounds, and the endpoint commutator bounds if needed, hold uniformly after the selection limits. Indeed in the latter estimates the shared bonds have their original variances, generic perturbations and tests disappear at fixed grid, and the field incident at a typical site has bounded second moment under the tilted law by \eqref{eq:jamark} and site symmetry. We can also take the amplitudes smaller to make this last contribution vanish at each successive grid. The physical bath limits $C-Q'$ and $C-Q$ follow by compactness and addition of a constant positive semidefinite mode.
+
+The vanishing-field passage of \textup{[\BookPlace{O046-t10.1}{O046}, Theorem~10.1, Step~2]} applies with $b_n$ in place of the two-level field. Only convergence of the off-diagonal covariances almost everywhere and convergence of the diagonal covariances are used there. To recall the endpoint issue, in finitely many independently sampled labels the limiting extra diagonal covariance is $Q'-Q$. The corresponding independent Gaussian per sample integrates into the one-spin trace and each marked numerator, changing the bath from $C-Q'$ to $C-Q$. Repeated sample indices in a fixed product have weight tending to zero as the sample size increases. The uniform moment bounds on the traces and their reciprocals give passage through the normalizations. Thus the tagged equations and \eqref{eq:japress} pass to $(C,q)$ at zero field, and the one- and two-tag moment rules hold in this limit. In this passage all pressures tend to $P(0)$ by \eqref{eq:jaenr} or the field variance derivative.
+
+Fix an interior continuity point $s$ of $q$. Take any grid times $s_{m_n}$ tending to $s$ and put $\nu_n=\nu_{b_n,m_n}$, $D_n=q_n(s_{m_n})$. By monotonicity $D_n\to D=q(s)$. We have
+\begin{equation}\label{eq:jacutconv}
+ \nu_n\longrightarrow\nu_D .
+\end{equation}
+Here is one verification that avoids any convergence assumption on terminal magnetizations. For a monomial of degree $l\ge2$ consider the product of one tag coordinate in each of $l$ replicas, conditioned on all pair genealogy overlaps lying in $(s-\epsilon,s+\epsilon)$, with continuity endpoints. This event has positive probability for fixed $\epsilon$, by the cascade rule. Its marked moment converges to that for the zero-field data by the finite-sample argument just given, with the bounded genealogy indicator inserted. In the tilted genealogy representation the product differs in expectation from the monomial at the cut $s_{m_n}$ by at most
+\begin{equation*}
+ c_l\sqrt{\Tr\big(q_n(s+\epsilon)-q_n(s-\epsilon)\big)} .
+\end{equation*}
+Indeed integrate after the last common band and use the martingale increment bound in the proof of \eqref{eq:japin}. The same holds for the limiting data at $s$. Send $\epsilon$ to zero after taking the limit. The first moment follows by the martingale property or by using a second replica with constant observable. Compactness gives \eqref{eq:jacutconv}. Equations \eqref{eq:jaloss}, \eqref{eq:jaenr} and continuity of $G$ at zero field give \eqref{eq:jacontact} at that cut. The field error is uniform over laws by the amplitude bound, or directly by comparing the terminal payoffs with and without the fields and using the Gaussian translation estimate.
+
+\smallskip
+\noindent\emph{Step 3. The limiting classical trial.}
+Put $r_n=r_{b_n,m_n}$. Its values lie between zero and $D_n$. By \eqref{eq:jasl} its integral over any fixed interval in $(0,s)$ tends to that of $q$, by rounding the two endpoints to grid points. Monotonicity and compactness then give $r_n\to q$ in $L^1(0,s)$ and at interior continuity points there. Since $q(s-)=D$, monotonicity and the upper bound $D_n$ force $r_n(v)\to D$ for every $v>s$. In particular the paths stopped at time two converge to $q_D$ in $L^1[0,2]$ and at their endpoint.
+
+One must still control the possibly unbounded terminal times of the classical trials. Write $r_n^-$ for the trial stopped after any increment at time two. At a step at mass $u>2$ one may test the maximum inside the recursion at any fixed spin $x$. Gaussian integration adds $au\,\Delta r_n(u):xx^{\mathsf T}$ to its tilt. Taking the maximum after integration and iterating backwards gives
+\begin{equation*}
+ \mathcal L_{\nu_n}(b_n+r_n)
+ \ge\mathcal L_{\nu_n}(b_n+r_n^-)
+   +a\sum_{u>2}u\,\Delta r_n(u):D_n
+\end{equation*}
+by absorbing the added quadratic tilt in the infimum. The penalty difference between the original path and the stopped path with its own endpoint is
+\begin{equation*}
+ \frac a2\sum_{u>2}u\,\Delta r_n(u):(r_n(u)+r_n(u-)),
+\end{equation*}
+by telescoping. This is at most the preceding gain since $r_n\preceq D_n$. Consequently
+\begin{equation*}
+ \mathcal J_{\nu_n}(r_n;b_n)\ge
+ \mathcal L_{\nu_n}(b_n+r_n^-)
+ -\frac a2\int_0^2\big(|r_n(2)|^2-|r_n(v)|^2\big)\,\dd v .
+\end{equation*}
+
+We detail the required continuity of $\mathcal L$. On a fixed time interval with bounded covariance mass it is uniformly continuous in the path $L^1$ norm together with its endpoint, uniformly in the law. Indeed approximate by the soft maximum with parameter $\lambda$ larger than the interval, using \textup{[\BookPlace{O040-s2}{O040}, Section~2, Steps~3--4]}. At fixed $\lambda$ the corrected initial condition is Lipschitz in $L^1$, and the endpoint term is continuous. For the dependence on the law, let $\Gamma$ be a coupling of $\nu$ and $\nu'$. The soft maximum for $\nu$ can equally use joint spins $(x,y)$ of reference law $\Gamma$ with field coupling to $x$ and arbitrary bounded measurable tilts on the joint space. Averaging each tilt over $y$ given $x$ improves the infimum by Jensen. The converse follows from tilts depending only on $x$. Measurable tilts give the same infimum by bounded approximation by continuous ones. Interpolate the field coupling to $(1-t)x+ty$, first for a fixed joint tilt. To obtain a uniform estimate it suffices to use finite joint laws. At each $t$ the optimizing tilt exists modulo constants, and the final tilted draw has joint law $\Gamma$ by stationarity. The derivative of the optimal value has absolute value bounded by
+\begin{equation*}
+ \beta\left(\widehat\E |z|^2\right)^{1/2}
+        \left(\int |x-y|^2\,\dd\Gamma\right)^{1/2}
+\end{equation*}
+by differentiating at the optimizing tilt. In finite support the normalized tilt is confined to a compact set uniformly in $t$ by the positive atom weights and the linear growth in $z$, so the derivative bound also follows by one-sided comparisons. The first factor is uniformly bounded at fixed time interval by Gaussian translation. For general $\Gamma$, quantize $x,y$ on a finite mesh before comparing the two endpoints. Quantization costs at most the mesh times a constant by the same field moment bound, now for every fixed joint tilt by interpolation, and conditional averaging reduces each quantized problem to a finite law. This proves the continuity in the law and hence joint continuity, upon removing the soft maximum.
+
+We conclude by \eqref{eq:jatrial} that $\beta e(\nu_D)\ge\mathcal J_{\nu_D}(q_D;0)$. The reverse inequality is the classical formula. This proves \eqref{eq:jaopt}. Every point of $\mathcal D_q$ is a limit of values at interior continuity points. The tilted mean martingale gives $W_2(\nu_D,\nu_{D'})^2\le|\Tr(D-D')|$ along this ordered set. Stopped paths and endpoints are continuous in the cut by the same order. This proves \eqref{eq:jacontact}--\eqref{eq:jaopt} simultaneously on the whole support, including both sides of every jump.
+
+\smallskip
+\noindent\emph{Step 4. Evaluating the residual.}
+By conjugacy at the conditional mean, \textup{[\BookPlace{O040}{O040}, (6.3)]} gives $\mathcal L_{\nu_D}(q_D)=\mathsf R_q f+\nu_D(I_D)$. Subtracting \eqref{eq:jaopt} from the pressure identity using \eqref{eq:jacontact} proves \eqref{eq:jares}. For the last cut the translation of the pair insertion series by $x$ gives
+\begin{equation*}
+ \log Z_x(B,h)=
+ f\big((h-2a\bar B x)/\beta\big)-h\cdot x+a\,\bar B:xx^{\mathsf T},
+ \qquad \bar B=\int_0^1 B(u)\,\dd u .
+\end{equation*}
+Indeed the two linear terms in each shifted pair integrate to the same field $-a\bar B x$ and the scalar term exponentiates. Absolute convergence justifies this regrouping. Taking the infimum gives $-I_Q(x)-a\bar B:xx^{\mathsf T}$. Integration yields \eqref{eq:jatop}, since $[C,C]=[B,B]+2\bar B:Q+|Q|^2$. The minimizing field at a sampled terminal mean $x=\nabla f(z)/\beta$ is $h=\beta z+2a\bar B x$. The normalized centered two-mark function there is $T_{B,z}-xx^{\mathsf T}$ by the same translation. Its average is $C-Q=B$ by the tagged equations. This is the critical equation, with no need for a uniform distance of the terminal means from the boundary.
+\end{proof}
+
+By \textup{[\BookPlace{O040-t6.1}{O040}, Theorem~6.1]}, for this selection each interior jump has zero individual contribution to the area formula. The preceding argument identifies the centered quantum term on the selected laws even if such jumps occur. It uses differentiability only at arbitrarily small positive external covariances and does not assert differentiability of the pressure at zero field.
+
+
+\section{A maximum over laws and a minimum over paths}\label{sec:ja-dual}
+
+For $D\in\mathcal D_q$ let $\mathcal A_D$ denote increasing right-continuous positive semidefinite paths $r$ on $[0,\infty)$ which are eventually equal to $D$, with $r(0-)=0$. Let $\mathcal A_D^1$ denote those which are equal to $D$ from time one onwards. Define
+\begin{equation*}
+ \mathcal V_D(r)=\mathsf R_r f_D-\frac a2\int_0^\infty\big(|D|^2-|r(u)|^2\big)\,\dd u.
+\end{equation*}
+The two optimizations below have no constrained quantum pressure in their objectives.
+
+\begin{theorem}\label{thm:ja-dual}
+Under the inputs of Theorem~\ref{thm:jacuts}, for its selection and simultaneously at all cuts,
+\begin{equation}\label{eq:ja-dual}
+ \max_{\mu:\,D_\mu=D}\{\beta e(\mu)-\mu(I_D)\}
+ =\mathcal V_D(q_D)=\min_{r\in\mathcal A_D}\mathcal V_D(r)
+ =\min_{r\in\mathcal A_D^1}\mathcal V_D(r).
+\end{equation}
+The law $\nu_D$ attains the maximum. In particular, at the top cut, with $B=C-Q$ and $f=\log\mathcal Z(B,\cdot)$,
+\begin{equation}\label{eq:ja-min}
+ p(\beta)=\min_{r\in\mathcal A_Q^1}
+ \left\{\mathsf R_r f-\frac{\beta^2}4\left([C,C]-\int_0^1 |r(u)|^2\,\dd u\right)\right\}.
+\end{equation}
+The minimizing path is $q$ extended by $Q$ from time one.
+\end{theorem}
+
+\begin{proof}
+We show weak duality for every candidate law and every path in these sets. By convexity, the log recursion payoff $f_D$ is the supremum of its affine minorants. All gradient norms are bounded by $\beta/2$. By the bounded difference from the free spin payoff in \textup{[\BookPlace{O040-s6}{O040}, Section~6, Step~1]}, $I_D$ is finite and bounded on $K$. For $n\ge1$ use the continuous tilt
+\begin{equation*}
+ h_n(x)=\min_{|y|\le n}\{f_D(y)-\beta y\cdot x\}.
+\end{equation*}
+These tilts decrease to $-I_D$. The terminal maximum $g_n(z)=\max_{x\in K}(\beta z\cdot x+h_n(x))$ equals $f_D(z)$ for $|z|\le n$, by choosing $y=z$ for the upper bound and $x=\nabla f_D(z)/\beta$ for the lower bound. Both are $\beta/2$-Lipschitz and $g_n(0)=f_D(0)$. Thus $\mathsf R_r g_n\to\mathsf R_r f_D$. Indeed for a step path dominated convergence applies recursively by the common linear growth. For paths constant after a fixed time $T$, the same bound is uniform under step approximation by the Gaussian translation estimate of \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1, Step~4]}. More explicitly, interpolate the two terminal functions. The tilted endpoint second moment is bounded by a constant depending on $T,\beta,\Tr D$, so the expected error is at most $\beta\E_{\rm tilt}|z|^2/n$.
+
+Testing the definition of $\mathcal L_\mu$ at these tilts gives $\mathcal L_\mu(r)\le\mathsf R_r f_D+\mu(I_D)$. The classical formula therefore gives
+\begin{equation*}
+ \beta e(\mu)-\mu(I_D)
+ \le\mathcal L_\mu(r)-\mu(I_D)-\frac a2\int_0^\infty\big(|D|^2-|r(u)|^2\big)\,\dd u
+ \le\mathcal V_D(r).
+\end{equation*}
+At $(\nu_D,q_D)$ the first inequality is equality by \eqref{eq:jaopt}. The second is equality by \textup{[\BookPlace{O040}{O040}, (6.3)]} and $\mathsf R_{q_D} f_D=\mathsf R_q f$. The path $q_D$ is in $\mathcal A_D^1$. This proves \eqref{eq:ja-dual}. At $D=Q$, subtract $a([C,C]-|Q|^2)/2$ and use the selected value in Theorem~\ref{thm:jacuts} to obtain \eqref{eq:ja-min}.
+\end{proof}
+
+Equivalently, allow paths on $[0,1)$ with $r(1-)\preceq Q$. An extra jump $Q-r(1-)$ at mass one gives the log of an ordinary Gaussian average of the terminal partition function. Pairing those Gaussian variables in the ordered series adds the constant kernel $Q-r(1-)$ to $B$, with no change in the path integral cost. Thus the right side of \eqref{eq:ja-min} is also
+\begin{equation*}
+ \min_{r(1-)\preceq Q}
+ \left\{\mathsf R_r\log\mathcal Z(C-r(1-),\cdot)
+ -\frac{\beta^2}4\left([C,C]-\int_0^1|r(u)|^2\,\dd u\right)\right\},
+\end{equation*}
+over the increasing positive semidefinite paths just described. The Gaussian pairing is justified by the finite absolute exponential moments of the field and the ordered trace majorant. The equal-time normalization gives $Q=I/4-\operatorname{Re}B(0+)$. Indeed the full correlation has real part $I/4$ at zero by the spin anticommutator. Hence specifying the selected centered kernel is sufficient to determine this variational problem. The proof does not optimize over the choice of $B$.
+
+
+\end{document}

@@ -1,0 +1,118 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ath}{arctanh}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\clip}{\operatorname{clip}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\title[An exponential cutoff for the Heisenberg glass]{An exponential cutoff for positive diagrams of the Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N006}\par\smallskip
+{\raggedright\Large\bfseries An exponential cutoff for positive diagrams of the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a variant of the positive expansion using a polynomial of the Hamiltonian. At inverse temperature $\beta$ the largest required number of Wick pairs is at most $n^2 e^{n\beta}$. The price for the smaller cutoff is a finer table of Pauli contractions that records the lengths of the trace words. The final weights are nonnegative rational numbers independent of $\beta$.
+\par\endgroup\smallskip
+
+
+\section{The polynomial and the diagram rule}\label{sec:rule}
+Use the conventions of \textup{[\BookPlace{N018-s1}{N018}, Section 1]}. Thus $d=n(n-1)/2$ for $n\ge2$, $G$ is a vector of $d$ independent standard real Gaussians and
+\begin{equation*}
+ H(G)=\sum_{i<j}G_{ij} A_{ij},\qquad
+ A_{ij}=\sum_{\alpha=1}^3\sigma_i^\alpha\sigma_j^\alpha,\qquad
+ p_n(\beta)=\frac1n\E\log\Tr\exp\left(\frac{\beta H(G)}{4\sqrt n}\right).
+\end{equation*}
+Write $M=n\lceil\sqrt n\rceil$, $m=n^2$ and $x_j=M(2j/m-1)$. Let $\clip(y)=\max(-n/2,\min(y,n/2))$ and put
+\begin{equation}\label{eq:bernstein}
+ P_n(x)=\sum_{j=0}^m \clip(x_j)\binom mj
+ \left(\frac{M+x}{2M}\right)^j\left(\frac{M-x}{2M}\right)^{m-j}.
+\end{equation}
+This odd polynomial with rational coefficients takes values in $[-n/2,n/2]$ on $[-M,M]$.
+
+Let $\mathcal L_n$ be a linear functional on formal products of normalized traces $\tau_n(X^l)$, with $\tau_n(X^0)=1$. For positive lengths $l_1,\ldots,l_h$ of odd total degree set the value to zero. For total degree $2q>0$, follow the rule of \textup{[\BookPlace{N018-s1.1}{N018}, Section 1.1]} for pairings, vertex partitions, axes and half traces, but use the single prescribed partition into consecutive blocks of lengths $l_1,\ldots,l_h$. A block of length one gives zero. Denote the resulting sum with $v$ vertices by $C_{l_1,\ldots,l_h;v}$. Define
+\begin{equation}\label{eq:linear}
+ \mathcal L_n\left(\prod_{i=1}^h\tau_n(X^{l_i})\right)
+ =\frac{d^q\sum_{v=2}^{2q}(n)_v C_{l_1,\ldots,l_h;v}}
+ {(32n)^q\prod_{i=0}^{q-1}(d+2i)}.
+\end{equation}
+Here $(n)_v=n(n-1)\cdots(n-v+1)$ and $\mathcal L_n(1)=1$. In the next formula expand the exponential and logarithm only to degree $2k$ in $t$, then use linearity of each formal trace before applying $\mathcal L_n$. Put
+\begin{equation}\label{eq:b}
+ \widehat b_{n,k}=[z^{2k-1}]
+ \left.\frac{\mathrm d}{\mathrm dt}\mathcal L_n
+ \left(\log\tau_n\exp(2tP_n(X)/n)\right)\right|_{t=\ath z}.
+\end{equation}
+All signs are retained in this finite calculation.
+
+\begin{theorem}\label{thm:main}
+The numbers $\widehat b_{n,k}$ are nonnegative rational numbers satisfying $\sum_k\widehat b_{n,k}\le1$. For every $n\ge2$ and $\beta\ge0$,
+\begin{equation}\label{eq:answer}
+ \left|p_n(\beta)-\log2-\frac12\sum_{k\le e^{n\beta}}
+ \widehat b_{n,k}\left(\beta-\frac{\log k}{n}\right)\right|
+ \le\beta\sqrt{\frac2d}+\frac{1+\log4}{2n}+C\beta\sqrt n e^{-cn},
+\end{equation}
+where $c,C>0$ are absolute constants. The required diagrams have $q\le n^2 e^{n\beta}$. Under the pressure convergence in \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}, the limit of the sum with the factor $1/2$ is $p(\beta)-\log2$. The measures $\tfrac12\sum_k\widehat b_{n,k}\delta_{(\log k)/n}$ converge weakly to the same $\nu$ as in \textup{[\BookPlace{N018-t1.1}{N018}, Theorem 1.1]}.
+\end{theorem}
+
+\section{Control of the polynomial approximation}\label{sec:control}
+
+Write $G=R\theta$ in polar coordinates and $X=\sqrt d H(\theta)/(4\sqrt n)$. Then $\|X\|\le3d/(4\sqrt n)\le M$. We claim
+\begin{equation}\label{eq:tail}
+ \PP(\|X\|\ge7n/16)\le C e^{-cn}.
+\end{equation}
+To see this, put $K=H(G)/(4\sqrt n)$. Since $A_{ij}^2=3I-2A_{ij}$ and $\sum_{i<j} A_{ij}=\tfrac12\sum_\alpha(\sum_i\sigma_i^\alpha)^2-3nI/2$, we have $\sum_{i<j}A_{ij}^2\preceq3(d+n)I$. Gaussian integration by parts gives, for $t\ge0$,
+\begin{align*}
+ \frac{\mathrm d}{\mathrm dt}\E\tau_n e^{tK}
+ &=\frac{t}{16n}\sum_{i<j}\int_0^1\E\tau_n
+       \big(e^{stK} A_{ij} e^{(1-s)tK} A_{ij}\big)\dd s\\
+ &\le\frac{t}{16n}\sum_{i<j}\E\tau_n(e^{tK}A_{ij}^2)
+ \le\frac{3t(n+1)}{32}\E\tau_n e^{tK}.
+\end{align*}
+In an eigenbasis of $K$, the inequality uses $e^{s x+(1-s)y}\le s e^x+(1-s)e^y$. The finite Gaussian exponential moments of $\sum_e|G_e|$ justify all operations. Integration, symmetry and the trace bound for the largest eigenvalue yield
+\begin{equation*}
+ \PP(\|K\|\ge un)\le 2\exp\left(n\log2-\frac{16u^2 n^2}{3(n+1)}\right).
+\end{equation*}
+Here the exponent follows by minimizing $3t^2(n+1)/64-tun$. Markov's inequality applied to $e^{-R^2/10}$ gives $\PP(R<9\sqrt d/10)\le e^{81d/1000}(6/5)^{-d/2}$. Since $K=RX/\sqrt d$ and $16(63/160)^2/3>\log2$, this proves \eqref{eq:tail} with $u=63/160$.
+
+For $|x|\le7n/16$ let $Y$ be a sum of $m$ independent signs with mean $x/M$ per sign, scaled by $M/m$. Thus $\E Y=x$ and $P_n(x)=\E\clip(Y)$. The log moment generating function of a centered sign is bounded by $t^2/2$ since its second derivative is a tilted variance at most one. Therefore
+\begin{equation*}
+ |P_n(x)-x|\le M\PP(|Y-x|\ge n/16)
+ \le 2M e^{-mn^2/(512M^2)}\le2M e^{-n/2048}.
+\end{equation*}
+On $[-M,M]$ the error is at most $2M$. Spectral calculus and \eqref{eq:tail} now give
+\begin{equation}\label{eq:clip}
+ n^{-1}\E_\theta\|P_n(X)-X\|\le C\sqrt n e^{-cn}.
+\end{equation}
+
+\section{The positive expansion}\label{sec:expansion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the random $X$ of Section~\ref{sec:control}, \eqref{eq:linear} is precisely its angular expected product of normalized traces. Indeed the product is homogeneous of degree $2q$ before radial normalization. Wick pairing introduces the factor $2^{-q}$ for edge orientations, scaling gives $(d/(16n))^q$, and dividing by $\E R^{2q}$ gives the remaining denominator. Thus \eqref{eq:b} computes the Taylor coefficients of $U'(\ath z)$ for $U(t)=\E_\theta\log\tau_n e^{tB_\theta}$ with $B_\theta=2P_n(X)/n$. Its law is invariant under negation and the spectrum lies in $[-1,1]$.
+
+The proof of \textup{[\BookPlace{N018-t3.1}{N018}, Lemma 3.1]} after the coefficient calculation uses just this symmetry and spectral diameter at most two, so $\widehat b_{n,k}$ are Hausdorff moments and their sum is $\E_\theta\lambda_{\max}(B_\theta)\le1$. The rationality follows from \eqref{eq:bernstein}--\eqref{eq:b}. The cutoff inequality of \textup{[\BookPlace{N018-t4.1}{N018}, Lemma 4.1]} with $s=n\beta$, divided by $2n$, bounds the difference of the sum in \eqref{eq:answer} from $U(n\beta/2)/n$ by $(1+\log4)/(2n)$. The change of log trace per spin on replacing $P_n(X)$ by $X$ costs at most $\beta\E_\theta\|P_n(X)-X\|/n$ by eigenvalue perturbation. Restoring $R$ costs at most $\beta\sqrt{2/d}$ by the last estimate of \textup{[\BookPlace{N018}{N018}, proof of Theorem 1.1]}. This proves \eqref{eq:answer}. An order $2k$ product in \eqref{eq:b} uses at most $2km$ powers of $X$, which proves the bound on $q$.
+
+Finally the total mass of the displayed measure in Theorem~\ref{thm:main} is $\E_\theta\lambda_{\max}(P_n(X))/n$. Its first moment is at most $\log2$ by the lower trace bound and the nonnegative difference in \textup{[\BookPlace{N018-t4.1}{N018}, Lemma 4.1]}, as in the proof of \textup{[\BookPlace{N018-t1.1}{N018}, Theorem 1.1]}. Tightness and uniqueness via the positive-part integrals give the weak convergence.
+\end{proof}
+
+In particular, every cutoff $K_n$ with $\log K_n=o(n)$ gives only $\log2$ at fixed $\beta$ if the sum in \eqref{eq:answer} is restricted to $k\le K_n$. Indeed, weak convergence and $\nu(\{0\})=0$ from \textup{[\BookPlace{N018-s5}{N018}, Section 5]} give $\sum_{k\le K_n}\widehat b_{n,k}\to0$.
+
+The order bound concerns the largest diagram in the sum. The number of contractions needed at that order can be much larger. The estimate in \eqref{eq:answer} compares with $p_n$, and a rate for $p_n\to p$ is still required for an effective thermodynamic error bound.
+
+
+\end{document}

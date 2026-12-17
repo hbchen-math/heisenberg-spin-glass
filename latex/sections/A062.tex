@@ -1,0 +1,630 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark*}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T_g}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\mathcal W}
+\newcommand{\one}{\boldsymbol1}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\title[Stable cumulants and the local response]{Fractional cycle bounds for stable cumulants of every
+order and the second derivative of the scalar response}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A062}\par\smallskip
+{\raggedright\Large\bfseries Fractional cycle bounds for stable cumulants of every order and the second derivative of the scalar response\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound every multilinear cumulant of a real stable multiaffine polynomial
+by a maximum over the subtour elimination polytope.
+The proof inserts a vertex in a weighted graph and balances the
+degree of that vertex by optimizing a real differentiation interval.
+For the quantum Heisenberg scalar response, this gives an exact positive
+multiplication term in its second lag derivative plus a remainder with
+locally H\"older continuous rows in \(L^2\).
+In the cold equation it yields a regular Neumann problem for a hypothetical
+null direction and a necessary mass inequality if its Fourier transform
+has constant sign.
+\par\endgroup\smallskip
+
+
+\section{The cumulant estimate}
+
+Let \(P\) be a real stable multiaffine polynomial, with \(P(0)=1\).
+Stability means nonvanishing when all variables have positive imaginary
+part. For \(I\) a set of distinct indices put
+\[
+ \kappa_I=\left(\prod_{i\in I}\partial_i\right)\log P(0),\qquad
+ q_{ij}=-\kappa_{\{i,j\}}\qquad(i\ne j).
+\]
+The pair deficits \(q_{ij}\) are nonnegative by the Rayleigh inequality.
+For \(n\ge2\) write \(\mathcal T_n\) for the polytope of nonnegative
+edge weights \(e=(e_{ij})_{i<j}\) on \(n\) labeled vertices such that
+\begin{equation}\label{eq:cuts}
+ \sum_{j\ne i}e_{ij}=2,\qquad
+ \sum_{\substack{i\in S\\ j\notin S}}e_{ij}\ge2
+ \quad(\varnothing\ne S\subsetneq\{1,\ldots,n\}),
+\end{equation}
+where \(e_{ji}=e_{ij}\). For \(n=2\) the only weight is \(2\).
+For \(n\ge3\) each weight is at most one by the two-vertex cuts.
+These are the constraints of the subtour elimination relaxation for
+the symmetric traveling salesman problem.
+
+\begin{theorem}\label{th:stable}
+On any \(n\) distinct indices, labeled \(1,\dots,n\),
+\[
+ |\kappa_{\{1,\ldots,n\}}|\le C_n
+ \max_{e\in\mathcal T_n}\prod_{i<j}q_{ij}^{e_{ij}/2},
+ \qquad C_2=1,\qquad C_n=(n-1)^2 2^{n-1} C_{n-1}.
+\]
+It suffices to take the finite set of extreme points. We use \(0^0=1\).
+\end{theorem}
+
+\begin{proof}
+Specialize unused variables to zero. For completeness the centering
+substitution in variable \(i\), with \(m_i=\partial_i P(0)\), replaces
+\(z_i\) by \(z_i/(1-m_i z_i)\) and multiplies by \(1-m_i z_i\).
+It preserves stability and multiaffinity, removes the first derivative
+there, and leaves all cumulants on distinct indices of order at least
+two unchanged. Center all variables. For any real \(t\), setting
+\(z_n=t\) gives a stable polynomial by real specialization, since its
+constant term remains one. Its pair deficits are
+\[
+ q_{ij}(t)=q_{ij}-t\kappa_{\{i,j,n\}}+t^2 q_{in}q_{jn}\ge0.
+\]
+Indeed real specialization down to two variables gives the Rayleigh
+inequality directly by solving the affine equation for a zero in one
+variable. Nonnegativity of this quadratic on the real line yields
+\[
+ \sqrt{q_{ij}(t)}\le b_{ij}+|t| b_{in}b_{jn},\qquad b_{ij}=\sqrt{q_{ij}} .
+\]
+
+Induct from the immediate two-variable assertion. Write \(m=n-1\) and
+let \(F(t)\) be the cumulant of all \(m\) remaining variables in the
+specialization. It is a polynomial of degree at most \(m\), since every
+moment is affine in \(t\) and the constant term is one. Moreover
+\(F'(0)=\kappa_{\{1,\ldots,n\}}\). For each \(r>0\), Markov's polynomial
+inequality on \([-r,r]\), induction, and \(a+b\le2\max(a,b)\)
+for \(a,b\ge0\) give
+\begin{equation}\label{eq:poly}
+ |F'(0)|\le C_n
+ \max_{e\in\mathcal T_m,\ D\subseteq\binom{[m]}2}
+ r^{k(e,D)-1}
+ \prod_{\{i,j\}\notin D} b_{ij}^{e_{ij}}
+ \prod_{\{i,j\}\in D}(b_{in}b_{jn})^{e_{ij}},
+ \qquad k(e,D)=\sum_{\{i,j\}\in D}e_{ij}.
+\end{equation}
+Here \([m]=\{1,\ldots,m\}\), both products use pairs from \([m]\), and
+\(\sum_{i<j}e_{ij}=m\).
+
+First increase all the \(b_{ij}\) by \(\eps>0\).
+For fixed \(D,r\) the logarithm of the displayed product with its power
+of \(r\) is linear in \(e\) up to a constant, so only extreme points
+are needed. Put \(u=\log r\). The logarithm of the maximum is the
+maximum of finitely many affine functions of \(u\), of slopes \(k-1\).
+It tends to infinity at both ends, by \(D=\varnothing\) and by \(D\)
+the full edge set. At its minimum choose a convex combination of active
+terms with mean slope zero.
+
+Interpret one term as an edge weighting on \(n\) vertices.
+Retain the edges outside \(D\), and replace each edge \(ij\in D\)
+of weight \(e_{ij}\) by \(in,jn\) each of that weight, adding
+contributions on repeated edges. Every old degree is unchanged.
+For every nonempty proper subset of \([m]\) the weight leaving it can
+only increase. The new vertex has degree \(2k\).
+The chosen convex combination therefore has all degrees two and every
+proper cut of weight at least two, including the cut of the new vertex.
+It belongs to \(\mathcal T_n\). Taking the weighted geometric mean of
+the active terms leaves their common value unchanged, cancels the
+powers of \(r\), and gives exactly the monomial for this new weighting.
+This proves the claimed bound for positive enlarged \(b_{ij}\).
+The maximum over the finite extreme points passes to the limit
+\(\eps\downarrow0\), proving the result also with zero deficits.
+\end{proof}
+
+\begin{remark*}
+Integral Hamilton cycles satisfy \eqref{eq:cuts}. At order six the
+earlier induction with Hamilton cycles alone encounters a decomposition
+problem. The proof above only requires preservation of each cut and
+of the degrees in convex combination.
+\end{remark*}
+
+\section{Two integrated slots and any number of fixed slots}
+
+Use the scalar Pauli bath and a constant real field \(y\) on the physical
+circle \(\T=\R/(g\mathbb Z)\), as in \textup{[\BookPlace{A043}{A043}]}.
+Write \(P_y(s)\) for the real transverse connected response and
+\(u_y=\int_{\T} P_y\), with \(0\le P_y\le1\). If the field vanishes,
+take any transverse frame.
+
+\begin{corollary}\label{cor:pauli}
+For any \(n\ge2\), the multilinear cumulant of unit Pauli marks at
+distinct times satisfies
+\[
+ |\kappa_y(t_1,\ldots,t_n)|\le C'_n
+ \sum_{e\in\operatorname{ext}\mathcal T_n}
+ \prod_{i<j} P_y(t_i-t_j)^{e_{ij}/2}.
+\]
+\end{corollary}
+\begin{proof}
+The stable mesh construction of \textup{[\BookPlace{A061-t3.1}{A061}, Lemma 3.1]} applies to an
+arbitrary finite list. Its marks in the field frame include
+\((\pm\sigma_1+\mathrm i\sigma_2)/2\) and
+\((\pm\sigma_3+\mathrm i\sigma_2)/2\). These span all Pauli directions
+with bounded coefficients, and every pair deficit is at most
+\(C P_y\) by the same lemma, as used in \textup{[\BookPlace{A059-s2}{A059}, Section 2]}.
+The result follows by multilinearity and Theorem~\ref{th:stable}.
+\end{proof}
+
+In what follows \(C_n\) may change with the estimate and depends only on
+the number of marks. All estimates for ordered single-site matrices of
+bounded norm follow by expanding in the identity and Pauli matrices.
+Constants disappear from cumulants of order at least two.
+
+\begin{lemma}\label{lem:anchors}
+Take a product of cumulants on disjoint sets of labels, with fixed
+times at all labels except \(v,w\). Every component containing a free
+label is required to contain also a fixed label. For bounded marks let
+\(G(v,w)\) be this product. Arbitrary additional restrictions on the
+integration domain are allowed. Then
+\begin{equation}\label{eq:two}
+ \left\| \int_{\T} |G(v,v+t)|\dd v\right\|_{L^2(\dd t)}
+ \le C_n u_y^{3/2}.
+\end{equation}
+If there is just one free label \(w\), the \(L^1\) and \(L^2\) bounds
+are \(C_n u_y\) and \(C_n\sqrt{u_y}\), respectively.
+Suppose, in addition, that in a monomial from
+Corollary~\ref{cor:pauli} a free label is separated from every fixed
+label by distance greater than \(L\). Then one may replace a factor
+\(\sqrt{u_y}\) in each bound by
+\((\int_{|s|>L}P_y(s)\dd s)^{1/2}\).
+\end{lemma}
+\begin{proof}
+Discard factors between fixed labels using \(P_y\le1\).
+If one label is free, its incident weights sum to two.
+H\"older's inequality for the resulting product of translates of \(P_y\)
+gives the \(L^1\) bound, and the \(L^2\) bound follows from the pointwise
+bound. For two labels set \(\delta=e_{vw}\), or zero if they lie in
+different components. The cut of \(\{v,w\}\) in a common component gives
+\(0\le\delta\le1\). Thus the monomial is at most
+\[
+ P_y(t)^{\delta/2} U(v)^{2-\delta} V(v+t)^{2-\delta}
+\]
+with \(0\le U,V\le1\) and \(\|U\|_2,\|V\|_2\le\sqrt{u_y}\).
+Indeed \(U,V\) are products of translates of \(\sqrt{P_y}\)
+with nonnegative exponents summing to one.
+At \(\delta=0\) use \(\|U^2\|_1\|V^2\|_2\) by Young's inequality.
+At \(\delta=1\) use \(\|U\|_2\|V\|_2\|\sqrt{P_y}\|_2\).
+Both bounds give \(u_y^{3/2}\). H\"older first in \(v\), then in
+\(t\), proves the intermediate estimates by geometric interpolation.
+For the tail assertion all fixed-to-free factors incident to the
+separated label use a truncated \(P_y\). In Young's inequality take
+its squared product in \(L^2\) and the other one in \(L^1\).
+\end{proof}
+
+\section{The second lag derivative}
+
+Use precisely the notation of \textup{[\BookPlace{A043-s1}{A043}, Section 1]}.
+At a finite scalar candidate of positive endpoint \(d\) let \(b_g\)
+be the centered bath and \(c_g=d+b_g\) the full scalar response in
+physical time. The exactly reduced response is \(K_g\), before gap
+normalization. Its Hessian is \(K_g-I\) on the mean-zero space.
+Write \(b,d,\alpha\) for cold limiting data, \(c=d+b\),
+\(K=I-D+D^{1/2}\K D^{1/2}\) for the corresponding operator on
+\(\HH=L^2_{\rm even}(\R)\). Use the finite version of this identity
+on the time circle, including the centered extension \(K_g\one=\one\).
+All stated uniform constants are for sufficiently large \(g\) and
+arbitrary zero-source scalar candidates.
+
+\begin{theorem}\label{th:local}
+For \(0<s<g/2\) the exact decomposition is
+\begin{equation}\label{eq:local}
+ (K_g f)''(s)=8c_g(s) f(s)+M_g(s)f .
+\end{equation}
+It holds in distributions for even real \(L^2\) tests.
+Each \(M_g(s)\) is a linear functional of uniformly bounded norm on
+\(L^2\), including its one-sided limits. For \(0\le s,t\le S<g/2\)
+with fixed \(S\),
+\[
+ \|M_g(s)-M_g(t)\|\le C_S |s-t|^{1/5}.
+\]
+The same statements hold on the half-line for \(K,c,M\).
+If \(f\) is a cold eigenfunction, \(K f=\lambda f\) and \(\lambda\ne0\),
+then \(f\) is smooth from the right at zero and on the whole positive
+axis. For each integer \(m\ge0\),
+\[
+ \sup_{s\ge0}|f^{(m)}(s)|\le C_{m,\lambda}\|f\|_2 .
+\]
+\end{theorem}
+
+\subsection{The thermal part}
+
+Write \(\bar\sigma_a=\sigma_a-m_a I\), with \(m\) the fixed-field
+magnetization. At a terminal field \(y\), the unaveraged thermal
+operator \(H_y\) of \textup{[\BookPlace{A043}{A043}]} is the even compression of
+\begin{equation}\label{eq:H}
+ \frac16\sum_{a,j=1}^3\int_{\T}
+ \operatorname{Cov}_y
+ \big(\bar\sigma_a(s)\bar\sigma_a(0),
+      \bar\sigma_j(v+t)\bar\sigma_j(v)\big)\dd v .
+\end{equation}
+The covariance means a joint ordered insertion less the product
+of the ordered means. Indeed, expanding it gives the fourth cumulant
+and the two cross products of centered correlations. Pair exchange
+and translation already make the averaged kernel even in both arguments.
+
+To differentiate twice in the lag take the first two times to be
+\(s,r\). Apply \(-\partial_s\partial_r\) first and then set \(r=0\).
+By translation invariance after the \(v\) integration this gives the
+required second derivative. Work initially on the open interval of
+positive lags with a smooth input \(f(t)\).
+There are three kinds of contributions, as we now describe in detail.
+
+\smallskip
+\noindent\emph{Two external collisions.}
+Each moving mark passes one of \(v,v+t\), with different passed marks.
+The two jumps give the ordered product of the commutators
+\([\sigma_a,\sigma_j]\) at \(s,r\). Subtraction of the product of
+ordered means gives no such jump. The two possible assignments impose
+\(t=s-r\) and \(t=r-s\), respectively. The change from \(v,t\) to
+the two external times has unit Jacobian. Since
+\([\sigma_a,\sigma_j]=2\mathrm i\sum_k\epsilon_{ajk}\sigma_k\),
+the minus sign in the mixed derivative yields in total
+\[
+ \frac{16}6\sum_{k=1}^3
+ \langle\sigma_k(s)\sigma_k(0)\rangle_y f(s).
+\]
+Averaging gives \(8c_g(s)f(s)\). No delta derivative occurs here since
+each moving variable is differentiated once. Hitting the same external
+mark twice would require \(s=r\), outside the open interval.
+
+\smallskip
+\noindent\emph{No external collision.}
+In the interiors of the time orderings, each derivative replaces its
+mark by a commutator with \(y\cdot\boldsymbol\sigma\), or by a commutator
+with \(\sigma_k\) and an anchored partner at time \(s+\delta\)
+or \(r+\delta\) integrated against \(b_g(\delta)\dd\delta\).
+In addition, when the second derivative hits the first integrated partner,
+the coefficient is \(b_g(s-r)\), with one commutator on each of the
+two anchors. This is exactly the calculation in \textup{[\BookPlace{A043-t2.1}{A043}, Lemma 2.1]}.
+One can keep the partner times absolute until both derivatives have
+been taken. No derivative of a bath coefficient is then needed.
+The covariance equals the corresponding joint insertion minus its
+anchored mean times the external mean. Expand in cumulants.
+Every surviving block containing an external time includes an anchor.
+Indeed the two external marks are centered, and the subtraction removes
+the term in which they form a separate block. There are at most six
+marks, including the two possible integrated partners, whose times are
+held fixed for Lemma~\ref{lem:anchors}. The resulting \(L^2\) row norm
+costs at most \(C(1+|y|)^2 u_y^{3/2}\), since
+\(\int b_g\le1\), \(b_g(0)\le1\).
+
+\smallskip
+\noindent\emph{One external collision.}
+The integrated position \(v\) is fixed by the collision and one mark
+is replaced by a commutator. The other external mark remains centered,
+hence lies in a cumulant with at least one anchor. The other differentiation
+produces a field commutator or an integrated partner as before.
+The single-free-label estimate gives cost \(C(1+|y|)\sqrt{u_y}\)
+in \(L^2(\dd t)\). The jump formula follows by subtracting the two
+orders in the original joint moment. With \(s,r\) distinct, the derivative
+in the other variable does not differentiate the delta constraint.
+
+All these statements can equivalently be obtained by testing the two
+derivatives against smooth functions of \(s,r\) and integrating by parts
+on each ordering chamber, before the absolutely convergent bath sum.
+The bounds are uniform after averaging over \(y=Y_d\) since
+\(|y|u_y\le1\), \(\E u_y^2\le3/2\), and \(|Y_d|\) has bounded moments
+of every order. They prove the thermal part of \eqref{eq:local} and
+its extension to \(L^2\) tests by density.
+
+\subsection{Uniform remainder estimates}
+
+We give details that will also permit iteration of the regularity gain.
+For \(0<s<g\), on the open circle cut at the origin, let
+\(H^{\rm rem}_g(s)\) be the thermal row after the double-collision
+term in \eqref{eq:local} has been removed. For each integer \(j\ge0\),
+\begin{equation}\label{eq:b}
+ \sup_{0<s<g}|b_g^{(j)}(s)|+
+ \int_0^g |b_g^{(j)}(s)|\dd s\le C_j .
+\end{equation}
+For \(j=0\) these are the scalar mass and susceptibility bounds.
+For \(j\ge1\) use the positive spectral representation
+\((e^{-xs}+e^{-x(g-s)})/(1+e^{-gx})\)
+and the uniform exponential moment in physical frequency of \textup{[\BookPlace{A200}{A200}]}.
+The supremum costs twice the \(j\)-th moment, the integral at most
+twice the \((j-1)\)-st. Ordinary derivatives on the open interval
+are intended, with separate endpoint limits.
+
+First, at \(0<s_1,s_2\le S\) and \(a=|s_1-s_2|\le1/4\) the thermal
+remainder obeys
+\begin{equation}\label{eq:holder}
+ \|H^{\rm rem}_g(s_1)-H^{\rm rem}_g(s_2)\|\le C_S a^{1/5}.
+\end{equation}
+Use the proof of \textup{[\BookPlace{A043-t4.1}{A043}, Lemma 4.1]} with Lemma~\ref{lem:anchors}.
+Here are the details for the additional integrated partner and contacts.
+Choose \(L\ge 12(S+1)\). Omit displacements of size greater than
+\(L/12\) at cost \(C L^{-3/4}\), by the tail of \(b_g\) from
+\textup{[\BookPlace{A129-t1.1}{A129}, Theorem 1.1]} and the uniform row estimates just proved.
+With both displacements restricted, if \(|v|>L\) or \(|t|>L\) in
+the two-free-time integral, at least one free label has distance
+greater than \(L/4\) from all fixed labels. For one hit the same is true
+of the remaining free label when \(|t|>L\).
+Thus the cost of these regions is at most \(C L^{-3/8}\). Indeed
+\(e_y=\int_{|t|>L/4}P_y(t)\dd t\) has expectation \(O(L^{-3/4})\)
+by \(\E P_y\le3b_g/2\) when \(y=Y_d\), and
+\[
+ \E[(1+|y|)^2 (1+u_y)\sqrt{e_y}]\le C(\E e_y)^{1/2}
+\]
+by Cauchy--Schwarz and the field moment bounds.
+
+On the retained region move both the anchor at \(s\) and its partner
+by \(s_2-s_1\), keeping displacements fixed. The one-hit case has
+remaining time equal to one anchor plus or minus \(t\).
+Each normalized word has absolute value at most the product of the
+operator norms of its marks, by trace H\"older. The derivative in a time
+within a fixed ordering costs \(C(1+|y|)\) for unit marks by the same
+commutator rule. The coefficient \(b_g(s)\) has bounded first derivative
+by \eqref{eq:b}. A crossing of two anchors with different velocities
+requires one displacement in an interval of length \(O(a)\), since
+the two original anchors do not cross. Its bath weight is \(O(a)\)
+using the uniform supremum of \(b_g\). Crossings of an external mark
+require a \(v\)-set of length \(O(a)\), or, after one hit, a \(t\)-set
+of length \(O(a)\). These statements also cover a crossing between
+two partners, by fixing the other displacement.
+The total cost in \(L^2(\dd t)\) after field averaging is bounded by
+\(C(a L^{3/2}+\sqrt a)\). Taking \(L=12(S+1)a^{-8/15}\)
+proves \eqref{eq:holder}.
+
+We next record an all-order estimate. For a smooth even function \(f\)
+on the open circle, with bounded one-sided derivatives through the
+required orders at the cut, write
+\(N_j(f)=\sup_{0<s<g}|f^{(j)}(s)|\).
+For each \(m\ge2\),
+\begin{equation}\label{eq:smooth}
+ N_m(K_g f)\le C_m\left(\|f\|_2+\sum_{j=0}^{m-2}N_j(f)\right),
+ \qquad N_1(K_g f)+N_0(K_g f)\le C\|f\|_2 .
+\end{equation}
+Only the displayed number of derivatives of \(f\) is required.
+We first prove the estimates for the thermal term, then give the path
+bounds below.
+
+For one derivative of \eqref{eq:H}, the no-hit and one-hit arguments
+apply directly. In the latter case use the one-free-time \(L^2\) bound.
+The original expression has the two-free-time bound. For higher orders
+start from the second derivative calculation. Use the absolute external
+times \(v,w\) with weight \(f(w-v)\). In terms with one hit, keep the
+surviving time fixed when further differentiating \(s\), so the input
+becomes \(f\) or a derivative of \(f\) on a translated difference.
+We justify the iteration by the following classification.
+\begin{enumerate}
+\item With both times free the expression inside the integral is a
+covariance of an anchored word against the product of the two centered
+external marks. The factor \(f(w-v)\) has no derivative.
+\item With one free time the integrand is a joint word with one centered
+external mark. It is multiplied by a value of \(f\) or its derivative.
+\item With no free times only an anchored word and an input value or
+derivative remain, evaluated at \(\pm s\) or at a one-sided limit at the cut.
+\end{enumerate}
+In all cases the anchored marks are at \(s,0\) and at finitely many
+integrated partner times. Each integrated partner has a weight
+\(b_g^{(j)}\) on its difference from one of the two primary times.
+There may also be bounded one-sided values or derivatives of \(b_g\)
+on the difference of the primary times, factors polynomial in the
+field, and products of marks at a common time.
+
+To verify preservation, split the integrals according to the positions
+relative to \(s\), \(0\) and each other, and use the ordinary Leibniz
+rule for moving endpoints. In an interior derivative one differentiates a
+coefficient or a mark at \(s\), treating any coincident product as one
+matrix. The latter operation gives a field commutator or introduces a
+new integrated partner. The covariance subtraction is differentiated in
+the same way when both external marks are free. Boundary terms at a
+partner time replace its weight by an endpoint value and join its mark
+to the anchored word. When the boundary is an external time, that
+time ceases to be free. The product subtracted in the first case has
+no jump there. In the second case the weight may itself have distinct
+one-sided derivatives at zero, which are used separately in the
+boundary terms. A surviving free external mark is held fixed and keeps
+its centering. Thus the three types exhaust the terms after each
+differentiation. In particular every interior derivative after the first
+two can raise the order on \(f\) by at most one.
+At fixed \(g\) these steps are justified successively by the absolutely
+convergent ordered expansions within each chamber, or by integrating
+against test functions and using the one-sided values at its boundaries.
+
+For the first type use \eqref{eq:two}, and for the second type use
+the \(L^1\) bound with the suprema of input derivatives.
+For the last type use trace H\"older directly.
+Every surviving partner weight has a bounded integral by \eqref{eq:b}.
+The number of terms is bounded for each fixed \(m\), and their field
+growth after the free integrations is bounded by
+\(C_m(1+|y|)^m(1+u_y^{3/2})\), integrable uniformly.
+The derivatives of the explicit multiplication term in \eqref{eq:local}
+satisfy the same estimate. This proves \eqref{eq:smooth} for the
+thermal part. One-sided limits follow by dominated convergence on the
+finitely many chambers at fixed \(g\). The argument works for a
+finite number of continuous derivatives on \((0,g)\), with finite
+one-sided limits at the cut, by differentiating only up to the order
+allowed in \eqref{eq:smooth}.
+
+\subsection{The path term}
+
+Write \(A_s(y)=\Tr T_y(s)\) as in \textup{[\BookPlace{A043}{A043}]}. For \(j\ge0\) we have
+\begin{equation}\label{eq:A}
+ |\partial_s^j A_s(y)|\le C_j(1+|y|)^j,\qquad
+ |\nabla_y\partial_s^j A_s(y)|\le C_j(1+|y|)^j(1+u_y).
+\end{equation}
+Use the same argument on the two original times with no external
+marks. For a field derivative, differentiating a normalized word inserts
+one integrated centered mark. Apply the one-free-time \(L^1\) bound,
+since every block containing that mark has at least one anchor. A
+derivative falling on the centering of \(A_s\) itself costs at most
+\(C u_y\). The bounds hold with one-sided limits.
+
+In a polarization of the reduced form with a unit right test, the left
+mass is zero by stationarity. For the left terminal test \(H\) the path
+terms cost at most
+\[
+ C\left(\|H(Y_d)\|_2+
+ \left[\int_0^d (d-t)^{-1/2}\E|\nabla P_{t,d}H(Y_t)|^2\dd t\right]^{1/2}\right).
+\]
+This is \textup{[\BookPlace{A043-t4.2}{A043}, Lemma 4.2, proof]} using the larger weight
+\((d-t)^{-1/2}\). The radial semigroup bound there gives
+\(\|\nabla P_{t,d} H(Y_t)\|_2\le C\|\nabla H(Y_d)\|_2\).
+Thus \eqref{eq:A} with \(H=\partial_s^j A_s\) gives a bound
+\(C_j\) on every lag derivative of the path term in row norm.
+The estimates were stated in \textup{[\BookPlace{A043}{A043}]} on mean-zero tests. A constant
+component is handled by \(K_g\one=\one\) and the thermal estimates,
+or directly by \(a_g(\one)=\alpha\), \(V_t(\one,\alpha)=\Delta F_t\)
+using the bounds of \textup{[\BookPlace{A011}{A011}, \BookPlace{A056}{A056}]}.
+In particular the second derivative is locally Lipschitz in row norm.
+This completes the finite estimates.
+
+\subsection{The limiting operator}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:local}]
+Take \(f_g\) on the circles converging strongly to \(f\) after zero
+extension to \(\R\). By \textup{[\BookPlace{A027}{A027}, \BookPlace{A043}{A043}]}, \(K_g f_g\to K f\) strongly.
+As \(c_g\to c\) locally uniformly by the cold equations and
+\eqref{eq:b}, \eqref{eq:local} identifies every locally uniform
+subsequential limit of \(M_g(s)f_g\) on \(s\ge0\) with the continuous
+representative of \((Kf)''-8cf\) on \(s>0\).
+Such subsequences exist by the uniform row and H\"older bounds and
+Arzel\`a--Ascoli on each compact interval.
+Uniqueness on the interior determines the value at \(s=0\) by
+one-sided continuity. Thus the limit exists for every \(f\), is linear
+in \(f\), and defines the asserted bounded rows \(M(s)\) with their
+difference estimate.
+
+For regularity take smooth periodic approximants \(f_g\) and iterate.
+By \eqref{eq:smooth}, \(K_g^j f_g\) has bounded one-sided derivatives
+through order \(2j-1\), with constants times \(\|f_g\|_2\).
+Start with orders zero and one, then apply the higher-order bounds,
+using also uniform \(L^2\) boundedness of \(K_g\) from \textup{[\BookPlace{A027}{A027}]}.
+All derivatives used are continuous away from the cut with one-sided
+limits there. Since \(K_g^j f_g\to K^j f\) strongly for fixed \(j\),
+the same compact-interval argument gives bounded continuous one-sided
+derivatives of \(K^j f\) through order \(2j-2\), with the uniform
+constants. Now take \(f\) an eigenfunction and use \(K^j f=\lambda^j f\)
+with \(2j-2\ge m\).
+\end{proof}
+
+\section{A restriction on cold null directions}
+
+The cold operator has the unnormalized mass space
+\(\A=L^2((0,d),k_t\dd t)\). Denote by \(a(f)\) the unique minimizing
+mass for its centered correction, by \(J(f,a)\) the Laplacian of the
+linear response at the initial field and by \(D_0\) the negative initial
+bi-Laplacian, all in the convention of \textup{[\BookPlace{A043}{A043}, \BookPlace{A047}{A047}]}.
+These are defined on ordinary \(L^2\) thermal tests by
+\textup{[\BookPlace{A047-s2}{A047}, Section 2]}. Put \(\chi=\int_{\R}b\),
+\(\ell_t=\chi+\int_t^d\alpha\), so \(\ell_0=1\).
+The convolution \(b*b\) here is on \(\R\).
+
+\begin{corollary}\label{cor:mass}
+Suppose \(K f=f\). With \(a=a(f)\), the equations at the origin are
+\begin{align}
+ f(0)&=-J(f,a)/D_0,\qquad f'(0+)=0,\nonumber\\
+ \int_0^d a(t)\dd t&=f(0)-\ip b f,\label{eq:mass}\\
+ \tfrac1{24} f''(0+)&=\ip{b*b}f+2\int_0^d\ell_t a(t)\dd t-f(0).\nonumber
+\end{align}
+In particular \(f\) extends as a \(C^2\) even function across zero and
+solves
+\[
+ -f''(s)+8c(s)f(s)=-M(s)f,\qquad s\ge0,\qquad f'(0)=0 .
+\]
+If \(f\ne0\) and \(\wh f\ge0\) almost everywhere, then
+\(\int_{\R}(1+\omega^2)\wh f(\omega)\dd\omega<\infty\),
+\(\int_0^d a>0\), and
+\begin{align}
+ \int_0^d(2\ell_t-1-\chi)a(t)\dd t
+ &=-\int_\R
+ \left[(1-\wh b(\omega))(\chi-\wh b(\omega))+\frac{\omega^2}{24}\right]
+ \wh f(\omega)\frac{\dd\omega}{2\pi}<0 .\label{eq:bias}
+\end{align}
+Consequently \(a\) cannot be a constant multiple of \(\alpha\). It
+also cannot have a nonincreasing ratio \(a/\alpha\) on the region
+where \(\alpha>0\).
+\end{corollary}
+
+\begin{proof}
+For the cold core \(\D\) of \textup{[\BookPlace{A027}{A027}]}, use the periodic approximations
+from \BookPlace{A027}{A027}. Subtract \(8 c_g(0) f_g(0)=8 f_g(0)\) from the
+second derivative formula of \textup{[\BookPlace{A043-t1.1}{A043}, Theorem 1.1]}
+and pass to the limit by Theorem~\ref{th:local}. The other terms converge
+by the mass convergence in \textup{[\BookPlace{A027-s3}{A027}, Section 3]} and the proof of
+\textup{[\BookPlace{A043-t1.2}{A043}, Theorem 1.2]}. In detail \(b_g*b_g\to b*b\) in ordinary \(L^2\)
+after zero extension, by truncating the uniformly integrable \(L^1\)
+tails and using Young's inequality and \(L^2\) convergence on the
+truncations. The coefficients \(\ell_t\) are bounded by one and converge
+on compact interior subintervals in the common mass coordinates.
+Cauchy--Schwarz and \(k_t\ge3\) handle the end intervals.
+Thus for arbitrary \(f\in\HH\), by density,
+\[
+ M(0)f/8=\ip{b*b}{Kf}+2\ip{b*b}f+
+ 6\int_0^d\ell_t a(f)(t)\dd t+4J(f,a(f))/D_0 .
+\]
+The first two contact identities of \textup{[\BookPlace{A043}{A043}]} pass to the limit in the
+same way. At an eigenvalue one the cusp identity there gives
+\(f'(0+)=0\). Substituting \(K f=f\) and
+\(M(0)f=f''(0+)-8f(0)\) proves \eqref{eq:mass}.
+Evenness and the regular one-sided derivatives give the \(C^2\)
+assertion.
+
+Now suppose \(\wh f\ge0\) and \(f\ne0\).
+Gaussian regularization at zero and monotone convergence give
+\(f(0)=\int \wh f\,\dd\omega/(2\pi)\).
+Apply Fatou's lemma to the nonnegative integrands in
+\(2(f(0)-f(s))/s^2\) as \(s\downarrow0\), then dominated convergence.
+This gives \(-f''(0)=\int \omega^2\wh f\,\dd\omega/(2\pi)<\infty\).
+Since \(0\le\wh b\le\chi\le1\) with \(\wh b(\omega)<\chi\)
+away from the origin, the second line of \eqref{eq:mass} is strictly positive.
+Subtract \(1+\chi\) times that line from twice the integral involving
+\(\ell_t\) obtained from the third line. This gives \eqref{eq:bias}.
+
+Finally \(2\ell_t-1-\chi\) is nonincreasing and has integral zero
+against \(\alpha(t)\dd t\) since \(\ell'=-\alpha\).
+The density \(\alpha\) is strictly positive on \((0,d)\)
+in the cold equations \textup{[\BookPlace{A026}{A026}]}. A nonincreasing \(a/\alpha\)
+would yield a nonnegative integral in \eqref{eq:bias} by the covariance
+inequality for two nonincreasing functions.
+\end{proof}
+
+The corollary applies in particular to ordinary directions
+\(f=D^{-1/2}v\) arising from \(\K v=v\) by \textup{[\BookPlace{A118}{A118}]}.
+No argument here proves a fixed Fourier sign or the stated monotonicity
+of the optimized mass ratio. If \(a/\alpha\) is constant, the signed right
+side of \eqref{eq:bias}, interpreted by Gaussian regularization,
+must then vanish.
+
+
+\end{document}

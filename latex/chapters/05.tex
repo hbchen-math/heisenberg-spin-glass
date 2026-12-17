@@ -1,0 +1,285 @@
+\chapter{A new spin and its field}\label{ch:05}
+
+Give a new spin a row of independent Gaussian couplings to the old spins. At fixed old disorder the expectation of the ratio of the two partition functions is easy to expand. In a calculation of the new spin's magnetization we need the expectation of a quotient with this random ratio in the denominator. What information about the old system suffices?
+
+The answer involves two kinds of correlations. Two insertions on the same replica of the old system retain their imaginary-time separation. Insertions on distinct replicas give a matrix independent of the two times. We shall separate a static Gaussian field from the first correlation in just the amount needed to supply the second. To compute an expectation of a quotient we shall observe the same Gaussian row in additional replicas.
+
+From here on we use Pauli marks and $g=\beta/4$. Kernels of two physical spin marks are multiplied by four in this convention. The one-spin traces in this chapter use ordinary trace, so the free spin contributes two.
+
+\section{Thermal kernels}
+
+\begin{definition}\label{05:thermal}
+\symdef{05:K}
+A physical or thermal kernel is a positive mixture of modes
+\begin{equation}\label{05:mode}
+ k_{\omega,v}(t):=\frac{e^{\omega(1/2-t)}vv^*+e^{-\omega(1/2-t)}\bar v v^{\mathsf T}}{2\cosh(\omega/2)},
+ \qquad \omega\ge0,\quad v\in\C^3,\quad |v|=1,\quad 0<t<1 .
+\end{equation}
+The mixing measure is finite. Write $\mathcal K_b$ for the set with total mass at most $b$. Extend periodically away from the integers and keep one-sided limits there.
+\end{definition}
+
+For example, take a Gibbs exponent $A$ with eigenvalues $\lambda_i$ and let $O^a$ be three Hermitian observables. The two-mark kernel is
+\begin{equation*}
+ B^{ab}(t):=\frac{\Tr e^{(1-t)A} O^a e^{tA} O^b}{\Tr e^A}
+ =\sum_{i,j}\frac{e^{\lambda_i}}{\Tr e^A}e^{t(\lambda_j-\lambda_i)}O^a_{ij}\bar O^b_{ij}.
+\end{equation*}
+Combining $(i,j)$ with $(j,i)$ gives \eqref{05:mode}. More generally write
+\begin{equation*}
+ B(t)=\int_\R e^{t x}\,\mu_B(\mathrm d x)
+ \quad\text{with}\quad \mu_B(-\mathrm d x)=e^x\mu_B(\mathrm d x)^{\mathsf T}
+\end{equation*}
+for its positive Hermitian matrix measure. This measure is unique. On the line $1/2+\mathrm i s$ the continuation gives the Fourier transform of $e^{x/2}\mu_B(\mathrm d x)$, which determines it. The total mixing mass is $\tr B(0+)$. Pauli marks have $\operatorname{Re} B(0+)=I_3$.
+
+\symdef{05:JM}
+We shall use two real symmetric matrices,
+\begin{equation*}
+ J(B):=\mu_B(\{0\})\quad\text{and}\quad M(B):=\int_0^1 B(t)\dd t .
+\end{equation*}
+The static atom $J(B)$ is the largest real symmetric constant that may be subtracted leaving a physical kernel. The susceptibility integral $M(B)$ includes every frequency. For a mode of positive frequency it equals $2\tanh(\omega/2)\operatorname{Re}(vv^*)/\omega$, whereas $J$ vanishes. Thus $0\preceq J(B)\preceq M(B)\preceq\operatorname{Re} B(0+)$. In particular, a time average in imaginary time cannot isolate the static atom.
+
+\begin{lemma}
+$\mathcal K_b$ is compact in $L^2((0,1),\C^{3\times3})$. The map $B\mapsto J(B)$ is Borel measurable and upper semicontinuous in each real quadratic form.
+\end{lemma}
+
+\begin{proof}
+The modes extend continuously in $L^2$ to $\omega=\infty$ by the zero function, by dominated convergence. On the compactified parameter space, integration of this continuous Hilbert-valued function is continuous for weak convergence of measures of bounded mass. This follows by uniform approximation by functions of finite-dimensional range. A weak limit can lose mass at infinite frequency, which can be discarded. For the second assertion suppose $B_n\to B$ and pass to any subsequential limit $J(B_n)\to D$. Then $B-D\in\mathcal K_b$ by compactness, so $D\preceq J(B)$ by uniqueness. Polarization gives measurability.
+\end{proof}
+
+\section{A single spin in a bath}
+
+Let $V$ be a finite list of matrices marked at times in $[0,1]$. Write $\mathscr T_h(V)$ for the ordinary trace with matrices in decreasing time order and exponent $h\cdot\sigma$ on the gaps. For instance for $1\ge t_1\ge t_2\ge0$ it is
+\begin{equation*}
+ \Tr\big(e^{(1-t_1)h\cdot\sigma}O_1 e^{(t_1-t_2)h\cdot\sigma}O_2 e^{t_2h\cdot\sigma}\big).
+\end{equation*}
+Preserve list order at ties. Write $\sqcup$ for concatenation before ordering.
+
+\begin{definition}\label{05:trace}
+\symdef{05:Z}
+For an integrable kernel $K$ with $K(1-t)=K(t)^{\mathsf T}$ put
+\begin{equation}\label{05:one}
+ Z_g(K,h;V):=\sum_{j\ge0}\frac{(g^2/2)^j}{j!}\sum_{\mathbf a,\mathbf b}
+ \int_{[0,1]^{2j}}\mathscr T_h(V\sqcup V_j)\prod_{k=1}^j K^{a_k b_k}(s_k-t_k)\dd\mathbf s\dd\mathbf t,
+\end{equation}
+where $V_j$ lists $\sigma^{a_k}(s_k),\sigma^{b_k}(t_k)$ for $1\le k\le j$, and each index runs from one to three. Omit $V$ for the empty list. For physical $K$ and real $h$ put $\phi_K(h):=\log Z_g(K,h)$. \symdef{05:marks}The normalized one-mark vector and uncentered two-mark kernel are denoted by $m_K(h)$ and $T_K(h)$, using marks $\sigma^a(t),\sigma^b(0)$ for the latter.
+\end{definition}
+
+The mass bound in Definition~\ref{05:thermal} is convenient for compactness but unnecessary for absolute convergence of \eqref{05:one}. For contractions in $V$ the absolute sum is at most
+\begin{equation*}
+ 2\cosh |h|\exp\left(\frac{g^2}{2}\sum_{a,b}\int_0^1|K^{ab}(t)|\dd t\right)
+\end{equation*}
+by Schatten H\"older on the gaps. The same argument permits termwise differentiation. For the centered version of Chapter~\ref{ch:04} use $Y_x$ in every mark and in the field, and replace $g$ by $\beta$.
+
+\begin{lemma}[Positivity of the one-spin trace]\label{05:positive}
+For physical $K$ and real $h$, $Z_g(K,h)\ge2\cosh |h|$, the ratio $Z_g(K,h;V)/Z_g(K,h)$ has modulus at most one for contractions, and $T_K(h)-m_K(h)m_K(h)^{\mathsf T}$ is physical. The field Hessian of $\phi_K$ is positive definite. For the centered physical spin in Chapter~\ref{ch:04} the same assertions hold with the lower bound $2e^{-h\cdot x}\cosh(|h|/2)$.
+\end{lemma}
+
+\begin{proof}
+Use Lemmas~\ref{04:sz-trace} and~\ref{04:sz-field}, including the proof of strict positivity there. In physical spin units take $x=0$, field $2h$, kernel $K/4$ and coupling $4g$. Indeed each pair then carries
+\[
+ \frac{(4g)^2}2 \frac{K^{ab}}4 S^a S^b
+ =\frac{g^2}2 K^{ab}\sigma^a\sigma^b
+\]
+with the factors in their prescribed slots. Insertions in $V$ are left unchanged. If the mass bound in those lemmas is exceeded, divide the bath kernel by a further $c\ge1$ and multiply the coupling by $\sqrt c$. This changes no term of the series. The same rescaling applies at general $x$ in the centered convention.
+
+For clarity, take the spectral measure of the three centered observables in each finite realization used in Lemma~\ref{04:sz-trace}. Its mass is the sum of the three equal-time variances, at most three. The normalized one- and two-mark traces converge by that construction, and the uniform trace bound gives convergence of the centered kernels in $L^2$. Compactness of $\mathcal K_3$ proves the assertion about the entire matrix kernel, including its imaginary part.
+\end{proof}
+
+Differentiating in $h$ inserts a mark integrated in time. Rotating the whole list around the circle removes one time variable. With the bilinear pairing $[C,D]=\int\sum_{a,b}C^{ab}(t)D^{ab}(t)\dd t$ we obtain
+\begin{equation}\label{05:deriv}
+ \nabla\phi_K(h)=m_K(h),\qquad \nabla^2\phi_K(h)=M(T_K(h))-m_K(h)m_K(h)^{\mathsf T}
+ \quad\text{and}\quad \partial_K\phi_K(h)[D]=\tfrac{g^2}{2}[T_K(h),D].
+\end{equation}
+In particular $|m_K(h)|\le1$ by testing the mark $v\cdot\sigma$ for every real unit $v$. Derivatives of any fixed positive order in the field are bounded uniformly by constants of that order, by the normalized mark bound.
+
+\begin{lemma}[A static part of the bath]\label{05:split}
+If $0\preceq D\preceq J(K)$ and $z\sim\mathcal N(0,g^2 D)$, then
+\begin{equation*}
+ Z_g(K,h;V)=\E Z_g(K-D,h+z;V).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Expand the new field $z\cdot\sigma$ in the gaps of the ordered series. There are $(2k)!/(2^k k!)$ pairings of $2k$ insertions. The time cube contributes $1/(2k)!$ and every pairing has the same integral after relabeling the variables. These are exactly $k$ additional constant pairs of coefficient $g^2D/2$. The binomial theorem combines the two kinds of pairs. The absolute bound with an extra factor $\exp(\sum_a|z_a|)$ justifies the operations.
+\end{proof}
+
+As a check, if $K=D$ is constant, $Z_g(D,h)=2\E\cosh|h+z|$. To recover a normalized word one must sample $z$ with weight proportional to $\cosh|h+z|$. The reweighting in the general case is by the entire one-spin trace.
+
+\section{The array of the old spins}
+
+\begin{proposition}[Mixture of ordered words]\label{05:mixture}
+Given deterministic $N_j\to\infty$ and $g_j\to g>0$ in the original, unperturbed system, one can extract a subsequence with the following property. For finitely many replicas and distinct fixed sites the disorder expectation of the product of normalized marked traces tends to the expectation of a product over sites. Each factor is the evaluation of the marks at that site by the same random single-site state on words of all replicas. This holds for rational time lists with specified ties, with continuous real-time moments and their ordered imaginary-time continuation. \symdef{05:theta}The mixture is replica exchangeable. Its within-replica kernels $B_i$ are physical with $\operatorname{Re} B_i(0+)=I_3$. Its two-mark cross blocks $R_{ij}$ are real and independent of both times. Write $\Theta_i(V)$ for the evaluation of a word confined to replica $i$. The topology on $(B_i,\Theta_i)$ is the product of the $L^2$ topology for the kernel and coordinatewise convergence on the countable list of rational-time Pauli words. These coordinates determine evaluations with arbitrary matrix insertions by multilinearity.
+\end{proposition}
+
+\begin{proof}
+Apply \BookPlace{O046-t2.1}{[O046, Theorems~2.1--2.2]} for each finite set of replicas. The real-time commutator estimate is uniform for $4g_j$ in a compact interval, as is seen from the summable row bound in the proof of Theorem~2.1 there. The same is true of the continuity estimate in Theorem~2.2. The strip bounds for ordered words only use trace normalization and the norms of the marks. Hence the extraction works along the given varying couplings. Take a diagonal subsequence in the number of replicas. The finite laws agree on restriction since products on distinct sites recover all joint moments of bounded word evaluations and their conjugates. On real-time words conjugation takes the adjoint in reverse order, and the continuation preserves the resulting consistency. This gives one exchangeable law on countably many replicas. Multiplying each spin mark by two gives the stated normalization. The law here represents disorder-averaged traces.
+\end{proof}
+
+The measured cross blocks of Chapter~\ref{ch:02} have the same limiting moments. Expand a polynomial in the empirical blocks. Terms with repeated sites have relative weight $O(1/N)$ for fixed degree. For distinct sites the measurement reproduces the Pauli marks, so Proposition~\ref{05:mixture} applies. Boundedness gives convergence in law.
+
+\begin{proposition}\label{05:gram}
+\symdef{05:eta}
+The array can be obtained from a random probability measure $\eta$ by independent sampling conditionally on $\eta$. A label $\alpha_i=(B_i,\Theta_i,X_i)$ includes a linear map $X_i:\R^3\to\ell^2(\N,\R)$ such that
+\begin{equation*}
+ R_{ij}=X_i^*X_j\quad(i\ne j)
+ \quad\text{and}\quad D_i:=X_i^*X_i\preceq J(B_i).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Apply \BookPlace{P225-t2.1}{[P225, Lemma~2.1]} with the word evaluations adjoined to each label as in \BookPlace{P231-s2}{[P231, Section~2]}. The block Gram matrix used there has diagonal $J(B_i)$ because averaging the vectors in real time over $[0,T]$ multiplies the spectral measure by $|T^{-1}\int_0^T e^{\mathrm i s x}\dd s|^2$. The cross blocks stay fixed. Adjoining the countable word list leaves both the finite Gram factorizations and the estimate on the tail of the off-diagonal products unchanged. The list lies in a compact product of disks and is carried along in the empirical measures. One also carries $J(B_i)$ as a separate mark. Its joint marginal with $B_i$ is unchanged by empirical sampling, so no continuity of $J$ is needed.
+\end{proof}
+
+This proof explains the inequality in the proposition. A vector may lose norm under weak convergence even when all products of distinct sampled vectors converge.
+
+\section{Adding a Gaussian row}
+
+Use $n$ old sites and keep their normalization while adding a spin $*$. We display the formulas for fixed $g$. For a varying sequence substitute $g_j$ at size $n=N_j$ in the finite system and use $g$ in the limit. Let $J_j$ be fresh independent standard Gaussians. Put
+\begin{equation*}
+ K^+:=K_n+\frac g{\sqrt n}\sum_{j\le n}J_j\,\sigma_j\cdot\sigma_*
+ \quad\text{and}\quad L_n:=\frac{\Tr e^{K^+}}{2\Tr e^{K_n}}.
+\end{equation*}
+Convexity and the free spin trial give $L_n\ge1$. In the limiting array let $W$ be an independent isonormal Gaussian on the real Hilbert space of Proposition~\ref{05:gram}. Thus $W(v)$ is centered with covariance $\langle v,v'\rangle$ against $W(v')$. Set
+\begin{equation*}
+ h_\alpha:=gX^*W,\qquad K_\alpha:=B-X^*X
+ \quad\text{and}\quad Z_\alpha(V):=\tfrac12 Z_g(K_\alpha,h_\alpha;V).
+\end{equation*}
+Here $X^*W$ denotes the three evaluations of $W$ on the columns of $X$. \symdef{05:L}With $Z_\alpha$ the empty word, define
+\begin{equation}\label{05:update}
+ L:=\int Z_\alpha\,\eta(\mathrm d\alpha)
+ \quad\text{and}\quad \widehat\eta(\mathrm d\alpha):=Z_\alpha\,\eta(\mathrm d\alpha)/L .
+\end{equation}
+We use $\widehat\E$ for the expectation obtained by drawing the labels from $\widehat\eta$ while keeping the marginal law of $\eta,W$. In particular $L$ itself does not bias this marginal.
+
+\begin{theorem}\label{05:row}
+Along an extracted subsequence of Proposition~\ref{05:mixture}, $L_n\to L$ in distribution and $\E\log L_n\to\E\log L$. Let $f$ be a monomial in finitely many entries of the old within- and cross-replica kernels in $r$ replicas. Place its factors at distinct old sites, and place a list of contractions $V_i$ at $*$ in replica $i$. For the product $Y_n(f,V)$ of the resulting normalized ordered traces in the enlarged system,
+\begin{equation}\label{05:tagged}
+ \lim_n\E Y_n(f,V)=\widehat\E\left[f\prod_{i=1}^r Z_{\alpha_i}(V_i)/Z_{\alpha_i}\right].
+\end{equation}
+\end{theorem}
+
+To see the numerator calculation, multiply by $L_n^r$ and expand all new interactions. Gaussian pairing of $k$ marks costs at most $(3gr)^k(k-1)!!/k!$ for even $k$ and gives zero otherwise. Each pair leaves one old site index, canceling its factor $1/n$. At fixed degree the assignments with coinciding pair sites or a hit on an old marked site are $O(1/n)$ of the total. For distinct sites a pair in replica $i$ gives $B_i$ at its time difference. A pair between $i$ and $j$ gives $R_{ij}$. The common Gaussian field $gX_i^*W$ supplies all cross pairs, but also $g^2D_i$ in each replica. The choice $K_{\alpha_i}=B_i-D_i$ corrects exactly for the latter. This proves
+\begin{equation*}
+ \lim_n\E L_n^r Y_n(f,V)=\E\left[f\prod_{i=1}^r Z_{\alpha_i}(V_i)\right].
+\end{equation*}
+It also bounds all fixed moments of $L_n$. To divide by $L_n^r$ it is useful to observe the row itself.
+
+
+\begin{lemma}[Mixed observations]\label{05:observe}
+Additional replicas of the old Gibbs state admit finite observations of the following limiting data. In each extra replica observe
+\begin{equation*}
+ Y_i=h_{\alpha_i}+g(3I_3-D_i)^{1/2}\xi_i ,
+\end{equation*}
+where $\xi_i$ are independent standard normal triples independent of all labels and $W$. Also observe conditionally independent signs with means the entries of $R_{ij}$ and real and imaginary parts of the single-replica real-time two-mark moments, with arbitrary finite repetitions. For any bounded continuous function $\psi$ of a finite selection of these observations and its finite-system counterpart $\psi_n$,
+\begin{equation*}
+ \lim_n\E L_n^r Y_n(f,V)\psi_n=\E\left[f\prod_{i=1}^r Z_{\alpha_i}(V_i)\,\psi\right],
+\end{equation*}
+including $r=0$ with empty data.
+\end{lemma}
+
+\begin{proof}
+This is \BookPlace{P225-t3.1}{[P225, Lemma~3.1]}. The observations are in additional replicas with the old Gibbs normalization. The finite analogue of $Y_i$ is $g_j n^{-1/2}\sum_k J_k y_{k,i}$ away from the finitely many sites reserved for the signs. The sign tests use separate sites and are applied in a fixed order, each with the positive square root of its effect as measurement operator. The six-effect measurements are made last. Independence of the signs conditional on the labels holds in the limit. The finite instruments need not commute. For the six effects $E_y$ of Chapter~\ref{ch:02}, $\sum_y y^a y^b E_y=3\delta_{ab}I_2$. Subtracting the covariance $g^2D_i$ already supplied by $W$ gives the displayed independent noise. The signs use the effects $(I\pm A)/2$ for the Hermitian real or imaginary part $A$ of the tested contraction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{05:row}]
+We use the normalizer reconstruction in \BookPlace{P225-t2.2}{[P225, Lemma~2.2 and Section~3, proof of Theorem~1.2]}. Repeated signs recover the cross blocks and the real-time moments, hence the $B_i$. Averages of chains of cross blocks, with an optional noisy vector at the end, recover $D_i$ and $h_{\alpha_i}$ in the additional replicas. This recovers $Z_{\alpha_i}=Z_g(K_{\alpha_i},h_{\alpha_i})/2$ and therefore $L$ by conditional sampling. The division by two here converts our ordinary trace to the normalized trace in that proof.
+
+Given $\delta>0$, approximate $L$ in $L^2$ to within $\delta$ by a bounded continuous function $a\ge1$ of finitely many observations. This follows by truncation, conditional expectation and continuous approximation on finite-dimensional spaces. Let $a_n$ be its counterpart. Lemma~\ref{05:observe} with $r=0,1,2$ gives
+\begin{equation*}
+ \lim_n\E(L_n-a_n)^2=\E(L-a)^2<\delta^2.
+\end{equation*}
+Bounded Lipschitz functions and the logarithm on $[1,\infty)$ can therefore be compared using $a_n,a$. In the expression $L_n^rY_n(f,V)L_n^{-r}$ replace the final factor by $a_n^{-r}$. The limiting upper bound on the absolute error in expectation is $r\delta\sup_n(\E L_n^{2r})^{1/2}$ by the contraction bound. Apply Lemma~\ref{05:observe} and then replace $a^{-r}$ by $L^{-r}$ with a similar error. Sending $\delta$ to zero gives \eqref{05:tagged} by \eqref{05:update}. In particular no moment determinacy of the random trace ratio has been used.
+\end{proof}
+
+\begin{corollary}\label{05:diag}
+Let $\mathscr F$ be generated by all $B_i,R_{ij}$. Under the updated sampling, with $m_i=m_{K_{\alpha_i}}(h_{\alpha_i})$ and $T_i=T_{K_{\alpha_i}}(h_{\alpha_i})$, one has
+\begin{equation*}
+ B_i=\widehat\E[T_i\mid\mathscr F],\qquad
+ R_{ij}=\widehat\E[m_i m_j^{\mathsf T}\mid\mathscr F]\ (i\ne j)
+ \quad\text{and}\quad D_i=\widehat\E[m_i m_i^{\mathsf T}\mid\mathscr F].
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Exchangeability moves a pair at the new site to a fresh old site in \eqref{05:tagged}. Testing against monomials and then taking bounded limits gives the first two identities. For the last apply the diagonal argument in \BookPlace{P225-s4}{[P225, Section~4, proof of Theorem~1.2]}. The even labels serve as anchors. Among odd labels the successive finite partitions of the features $(B_j,(R_{j,2k})_{k\ge1})$ recover both $X_j$ and $m_j$ in conditional mean square given the environment and anchors. Indeed the closed linear span of the anchor columns contains every column in the support, and the Gaussian evaluations are measurable on sampled labels. The partitions themselves use only the observed features, so the averaging of the off-diagonal identity is valid under $\mathscr F$. The argument requires no invariance of the input law.
+\end{proof}
+
+\section{A synchronized representation}
+
+The classical precedents are the probability cascades of Ruelle \cite{Ru} and the synchronization of matrix overlaps for vector spins \cite{PV}. In the present problem we must also retain the ordered correlations on each replica.
+
+It is useful to specify a smaller class of arrays in which the Gaussian update has an explicit recursion. Let $U$ be the uniform scalar cascade. For precision, each off-diagonal entry is uniform on $[0,1]$. In a finite projection to levels $0<u_1<\cdots<u_k<1$, the partitions by $U_{ij}\ge u_\ell$ are those obtained by sampling leaves independently from the normalized products of Poisson weights along a tree. At depth $\ell$ the independent point processes of child weights have intensity $u_\ell t^{-1-u_\ell}\dd t$ on $(0,\infty)$. These consistent projections specify the law. We call the array synchronized if $B_i=C$ and $R_{ij}=Q(U_{ij})$ for a common deterministic kernel and matrix path, in law. A mixture of such laws allows the pair $(C,Q)$ to be random.
+
+\begin{definition}\label{05:path}
+\symdef{05:Q}
+Let $Q$ be a right-continuous nondecreasing path of real symmetric positive semidefinite matrices in Loewner order, with $Q(0-)=0$ and $D:=Q(1)=Q(1-)\preceq J(C)$. Start with the terminal function $f(h):=\phi_{C-D}(h)$. For a step path, process the jumps in decreasing order of their masses $u$. If $F_+$ is the remaining function after the jump and $z\sim\mathcal N(0,g^2\Delta Q(u))$, the function before the jump is
+\begin{equation}\label{05:rec}
+ F_-(h):=
+ \begin{cases}
+ u^{-1}\log\E\exp\{u F_+(h+z)\},&u>0,\\
+ \E F_+(h+z),&u=0 .
+ \end{cases}
+\end{equation}
+\symdef{05:R}
+Write $\mathsf R_{g^2Q}f$ for the resulting value at zero. \symdef{05:walk}Starting at zero in increasing order of the masses, sample each increment with density multiplier $\exp\{u(F_+(h+z)-F_-(h))\}$ relative to its Gaussian law. Let $\E_*$ denote the expectation for this walk, $H_a$ the field after mass $a$, $f_a$ the remaining function there, $m_a:=\nabla f_a(H_a)$ and $L_a:=\nabla^2 f_a(H_a)$. Use $a-$ for the corresponding data before an increment and write $H=H_1$.
+\end{definition}
+
+For general paths we take limits of step paths by rounding the masses of their increments, preserving any specified jump when observing its two sides. The cut and recursion limits used here are those of \BookPlace{P225-s7}{[P225, Section~7, in particular Corollary~7.3]}. On finite mass intervals for this payoff they preserve the values, joint laws at specified continuity cuts and one-sided moments of bounded marks and gradients. One reason the one-sided convention matters is that increment tilts change the law of the field. The forward law is in general different from the centered Gaussian of covariance $g^2Q(a)$.
+
+\symdef{05:score}
+Write $\mathfrak p(g):=p(4g)$. For a proposed response define
+\begin{equation}\label{05:score}
+ d(C,Q):=\frac g2\left([C,C]-\int_0^1\|Q(u)\|_{\mathrm F}^2\dd u\right)
+ \quad\text{and}\quad \mathcal P(C,Q):=\mathsf R_{g^2Q}f-\frac g2 d(C,Q).
+\end{equation}
+The derivative with respect to $\beta$ corresponding to $d$ is $d/4$.
+
+\begin{theorem}[Transfer with the same response]\label{05:transfer}
+For each $(C,\Theta)$ in the support of $(B_1,\Theta_1)$ from Proposition~\ref{05:mixture}, there is a synchronized component with this $C$ and a path as in Definition~\ref{05:path}. For every rational-time one-site word, including lists with prescribed ties,
+\begin{equation}\label{05:words}
+ \Theta(V)=\E_*\frac{Z_g(C-D,H;V)}{Z_g(C-D,H)} .
+\end{equation}
+On this same response,
+\begin{align}
+ \mathcal P(C,Q)&=\mathfrak p(g)\quad\text{and}\quad d(C,Q)\in\partial\mathfrak p(g),\label{05:pressure}\\
+ C&=\E_* T_{C-D}(H),\qquad Q(a)=\E_* m_a m_a^{\mathsf T}\quad\text{and}\quad
+ g^2\|\E_* L_a\otimes L_a\|_{\op}\le1 .\label{05:cuts}
+\end{align}
+The last two assertions in \eqref{05:cuts} hold at all cuts, including left limits at positive jumps. The law of $m_a/2$ maximizes \eqref{04:value}. With $D_a:=Q(a)$ the path stopped at $a$ and continued constantly at $D_a$ minimizes
+\begin{equation}\label{05:minimum}
+ \mathsf R_{g^2r} f_a-\frac{g^2}{4}\int_0^\infty\big(\|D_a\|_{\mathrm F}^2-\|r(u)\|_{\mathrm F}^2\big)\dd u
+\end{equation}
+over increasing positive semidefinite paths eventually equal to $D_a$, using \eqref{05:rec} also for masses above one. This holds likewise at the indicated left limits.
+\end{theorem}
+
+\begin{proof}
+Use \BookPlace{P231-t1.1}{[P231, Theorem~1.1, proved in Section~2]} and \BookPlace{P113-t1.2}{[P113, Theorem~1.2, proved in Sections~3--4]}. We specify how their conclusions combine, since applying two separate selections to a given $C$ would not prove the assertion.
+
+Take the laws at index $k$ along the subsequence after deleting $k$ sites, retaining the initial bond denominator. The size change thus multiplies $g_j$ by $\sqrt{1-k/N_j}$. Extract jointly for every fixed $k$. In the compact convex set of sequences in \BookPlace{P231-t2.1}{[P231, Lemma~2.1]}, all the tagged identities, chain estimates and assignment inequalities admit tests using the word coordinates. In particular, localization of an imaginary-time word there proceeds through bounded, smeared real-time words. The chain estimates of \BookPlace{P229-s4}{[P229, Sections~4--6]} therefore apply with the same conditioning variables as the assignment inequality of \BookPlace{P113-t3.1}{[P113, Proposition~3.1]}.
+
+To select the support point, the proof of the word theorem uses a continuous nonnegative function $b$ supported in a neighborhood of $(C,\Theta)$ and positive at the point. The update by $e^{tb}$ as $t\to\infty$ makes $b$ constant within each directing measure at index zero and leaves its outer expectation bounded below by the initial positive expectation. Indeed, conditionally on the directing measure the mass where $b$ falls at least $\varepsilon$ short of its essential supremum is at most $e^{-t\varepsilon/2}$ divided by the original mass within $\varepsilon/2$ of that supremum. These two closed affine constraints are invariant under all bounded positive updates. The commuting affine fixed point theorem gives a simultaneous fixed point. There, \BookPlace{P231-t2.2}{[P231, Lemma~2.2]} gives common marks within each directing measure and synchronized conditional laws. Each such law is invariant under a site update, so the deletion relation makes all the coordinate laws equal. One can now reweight the outer law by $b/\E b$ at every index. This factor is common before and after the updates and can be absorbed into each tested inequality. Shrinking the neighborhoods and using compactness fixes the marks exactly. In particular this argument does not require positive probability of a prescribed singleton.
+
+The same lemma applied at this last fixed point gives \eqref{05:words} and \eqref{05:cuts}, with the common words retained among the parameters of the disintegration. The normalized trace there is $Z_g/2$, so its terminal log payoff including the free spin is exactly $f$. Under the same disintegration, Step~2 of the proof of \BookPlace{P113-t1.2}{[P113, Theorem~1.2, Section~4]} gives the assignment inequality at each cut. Its proof first disintegrates countably many tests, then takes limits of cuts inside a component. Thus the exceptional set need not depend on the cut. The zero displacement gives optimality in \eqref{04:value} after dividing the gradient by two, and testing both sides of $g$ gives the subgradient in \eqref{05:pressure}.
+
+Finally Step~3 there applies the comparison in \BookPlace{P039-s4}{[P039, Sections~4--5]} with this subgradient. At every nonzero cut it bounds the score excess between zero and $g^2 a\|D_a\|_{\mathrm F}^2/4$. If no such bounds tend to zero and $D\ne0$, the first nonzero value is a jump at positive mass. The optimizing field theorem \BookPlace{P089-t1.1}{[P089, Theorem~1.1]} and the rigidity in \BookPlace{P039-t5.1}{[P039, Lemma~5.1]} give equality at this jump. Equality makes the weak comparison sharp at every nonzero cut, giving \eqref{05:minimum}. A zero cut has only the zero trial. If $D=0$, the endpoint moment equation gives $m_1=0$. Thus $L_1=M(C)$ and stability on rank-one projectors gives $gM(C)\preceq I_3$. The scalar classification and the pressure identity now follow from \BookPlace{P038-t1.1}{[P038, Theorem~1.1]} and \BookPlace{P221-t1.1}{[P221, Theorem~1.1]}. This exhausts the alternatives on the selected component.
+\end{proof}
+
+The transfer argument keeps the words among the observables during selection. It first enlarges the array law by these observables, then uses reweightings on this enlarged space. The new law can change the cross-replica array. In particular \eqref{05:words} represents a single-replica evaluation. It gives no license to replace the original joint law of $R_{12},R_{13},R_{23}$ by a single cascade. Even the assertion that $\mathcal P$ equals the pressure refers to components obtained by transfer. Whether an abstract pair obeying the thermal and cut equations and the minimum test has this value is a further question.
+
+The factor $g/2$ in \eqref{05:score} can be checked directly. Gaussian integration by parts in the derivative of $N^{-1}\E\log Z_N$ with respect to $g$ gives $g/N^2$ times the sum over unordered pairs of the Duhamel variance of $\sigma_i\cdot\sigma_j$. In a limit of Proposition~\ref{05:mixture} the two distinct sites give the same within-replica kernel at their two marks, hence the first term is $\E[B_1,B_1]$. In the square of the Gibbs expectation they give $\E\|R_{12}\|_{\mathrm F}^2$. There are $N(N-1)/2$ pairs. In a synchronized component the second quantity becomes the integral of $\|Q\|_{\mathrm F}^2$. The componentwise subgradient assertion of \eqref{05:pressure} is stronger than this check on an average.
+
+A second consequence of the simultaneous selection concerns deletions of many sites. It quantifies how much information about finite sizes is contained in the limiting pressure.
+
+\begin{theorem}[Mesoscopic deletions]\label{05:deletions}
+Use one infinite triangular array of bonds for all sizes and the denominator of each size in its own exponent. Write $P_n(g):=\log Z_n(4g)$ and $P_0:=0$. For compact $I\subset(0,\infty)$ and $c>0$,
+\begin{equation*}
+ \lim_{m\to\infty}\sup_{g\in I,\ n\ge0}
+ \E\left[\exp\left(c\left|\frac{P_{n+m}(g)-P_n(g)}m-\mathfrak p(g)\right|\right)-1\right]=0.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Apply \BookPlace{P113-t1.1}{[P113, Theorem~1.1, Section~5]}. Its proof separates the site increment from the change of denominator and obtains a uniform mean-square estimate by comparison of increments at two sizes. In Step~2 of that proof the row estimate and a Gaussian matrix norm bound control all fixed exponential moments of a single increment uniformly on $I$. Jensen's inequality gives the same bounds on averages, so uniform integrability upgrades the mean-square result to the stated exponential test. The pressure denoted by $p(g)$ in that calculation is $\mathfrak p(g)$ here.
+\end{proof}
+
+In particular the increment per added site converges in every finite $L^q$ along any $m\to\infty$, even for $m=o(\sqrt n)$, since $t^q\le C_q(e^t-1)$ for $t\ge0$ and $q\ge1$. Direct concentration of the two log traces separately would give an error of order $\sqrt n/m$ in this regime.
+

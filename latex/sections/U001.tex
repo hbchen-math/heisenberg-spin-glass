@@ -1,0 +1,175 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\NN}{\mathcal N}
+\title[Quartic formula]{A classical quartic optimization for the pressure of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{U001}\par\smallskip
+{\raggedright\Large\bfseries A classical quartic optimization for the pressure of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We replace the entropy of a squared Pauli amplitude by a quadratic and quartic optimization in two real arrays and a choice of one of $n+1$ scales. The disorder appears only in a quadratic term. The first array has a strict support cutoff at all finite temperatures. The second solves a positive linear system and can be eliminated. The objective gives a lower bound on a high-probability event. Its gap per spin is $O_g((\log^2(2n)/n)^{1/6})$ in mean with the same sharp leading support cutoff at high temperature as the entropy formula. The proof constructs a smooth cap on the density and uses energy concentration at a nearby differentiability point. We make no assumption of differentiability at the target temperature.
+\par\endgroup\smallskip
+
+\section{The optimization}
+Use $g=\beta/4\ge0$, $d=2^n$, $\tau=d^{-1}\Tr$ and
+\[
+ H=\sum_{i<j}\frac{G_{ij}}{\sqrt n}\sum_{a=1}^3\sigma_i^a\sigma_j^a,
+ \qquad f_n(g)=n^{-1}\log\Tr e^{gH},
+\]
+with one independent real standard normal per unordered pair. For all Pauli strings $P$ including the identity, let $|P|$ be the number of sites at which the factor differs from the identity. Write
+\[
+ B=\sum_P b_P P,\qquad Y=\sum_P y_P P,\qquad
+ \sum_P b_P^2=1,\quad b_P=0\ (|P|>k),\qquad \sum_P y_P^2\le1.
+\]
+Both arrays are real. Define the nonnegative cost
+\begin{equation}\label{eq:cost}
+ L_j(b,y)=\sum_P(b_P-y_P)^2+
+ n^{-1}2^{-j}\sum_R\left|\sum_{P,Q}\tau(RPQ)b_P y_Q\right|^2 .
+\end{equation}
+The multiplication table has precisely one nonzero entry for each $P,Q$, equal to $1,-1,\mathrm i$ or $-\mathrm i$. In particular \eqref{eq:cost} is a real polynomial of degree four. With the fixed choice $C_g=2+48g$ put
+\begin{equation}\label{eq:q}
+ \boxed{\displaystyle
+ \mathcal Q_{n,k}(g)=\log 2+
+ \max_{\substack{0\le j\le n,\ j\ \mathrm{integer}\\ b,y\ \mathrm{as\ above}}}
+ \left\{\frac{g}{n}\tau(HB^2)-\frac{\log n+j\log2}{n}-C_g L_j(b,y)\right\}.}
+\end{equation}
+The quadratic form $\tau(HB^2)$ has coefficients $\tau(H P Q)$, or their real parts, obtained from the same multiplication table. Only $O(n^2)$ entries per row can be nonzero. This is an ordinary real optimization. It uses only the multiplication table, the bond array and scalar constants. Its dimension still grows exponentially.
+
+\begin{theorem}\label{th:q}
+Let $u\ge0$ solve
+\[
+ u\tanh u=\min\{2g^2,4g\sqrt{(\log2)/3}\},\qquad
+ s(g)=\tfrac34(1-\sech u).
+\]
+For every fixed $g\ge0$ and $b_0\in[s(g),1]$,
+\[
+ f_n(g)-\mathcal Q_{n,\lfloor b_0 n\rfloor}(g)\longrightarrow 0
+ \quad\text{almost surely and in }L^1 .
+\]
+In particular for the ordinary limiting quenched pressure of \textup{[\BookPlace{Ch04}{Chapter~4}]},
+\[
+             p(\beta)=\lim_{n\to\infty}\E\mathcal Q_{n,\lfloor s(\beta/4)n\rfloor}(\beta/4).
+\]
+For every $\varepsilon\in(0,3/4)$ and all sufficiently small fixed $g>0$ the liminf of the gap for $b_0=(3/4-\varepsilon)g^2$ is at least $c_\varepsilon g^2>0$ almost surely.
+\end{theorem}
+The first array has $\sum_{\ell\le k}\binom n\ell3^\ell$ coordinates. Its exponential rate for $k/n\to b_0<3/4$ is $h(b_0)+b_0\log 3$ with $h$ binary entropy. The second array has $4^n$ coordinates before elimination. In particular the restriction is on $B$, and the theorem does not give the same cutoff for $Y$.
+
+\section{The cap and the lower bound}
+For an operator $A$ write $\|A\|_2^2=\tau(A^*A)$. With $t=n2^j$ set
+\[
+ W=B^2(1+B^2/t)^{-1},\qquad r=\tau W\in(0,1].
+\]
+Then
+\begin{equation}\label{eq:res}
+ \min_y L_j(b,y)=1-r,\qquad Y_{\rm opt}=(1+B^2/t)^{-1}B .
+\end{equation}
+Indeed the cost equals $\|B-Y\|_2^2+t^{-1}\|BY\|_2^2$. Completing the square even on complex matrices gives this minimizer, which is Hermitian of norm at most one in $\|\cdot\|_2$. Equivalently one solves a positive linear system of matrix order $2^n$ with $2^n$ columns. In the eliminated version the objective uses a single normalized trace of a rational function of $B$.
+
+Suppose $M_n=\|H\|_{\op}/n\le24$. This holds eventually almost surely since $M_n\le3\|J\|_{\op}/2$, where $J$ has off-diagonal entries $G_{ij}/\sqrt n$ and zero diagonal. The latter bound follows by considering the three axes separately. The usual $1/4$-net gives $\mathbb P(\|J\|_{\op}>v)\le2\cdot9^n e^{-nv^2/16}$. On $M_n\le24$, for every $0\le a\le g$,
+\begin{equation}\label{eq:lower}
+ \log 2+\frac an\tau(HB^2)-\frac{\log t}{n}
+           -C_g(1-r)\le f_n(a).
+\end{equation}
+
+Indeed if $r<1/2$ the left side is at most $\log2$, which suffices by tracelessness. Otherwise take the trial density $\omega=W/(dr)$. Its eigenvalues are at most $t/(dr)$, so its entropy is at least $\log d-\log t+\log r$. Moreover $\tau|B^2-W/r|\le2(1-r)$ since $W\le B^2$. The Gibbs inequality and $-\log r\le2(1-r)$ give \eqref{eq:lower}. At every sample one can instead use $C_{g,n}=2+2gM_n$ for an unconditional lower bound. All the limiting conclusions are unchanged by this variant, using $C_{g,n}$ also at the smaller test temperature in \eqref{eq:lower}.
+
+\section{Recovery of the pressure}
+Let $F(a)=\lim f_n(a)$, in Pauli units, on the probability-one event of convergence from \textup{[\BookPlace{Ch04}{Chapter~4}]} and concentration. It suffices to take a countable dense family of temperatures, using the preceding norm bound to extend convergence. At a positive differentiability point $a$ of $F$ put $e=F'(a)$ and $\delta=\log2+ae-F(a)$. Convexity and the finite-volume Gibbs identity give $0\le\delta\le\log2$.
+
+\begin{lemma}
+If density matrices $\rho_n$ satisfy
+$D(\rho_n\Vert e^{aH}/\Tr e^{aH})=o(n)$, then
+\[
+ n^{-1}\Tr H\rho_n\longrightarrow e,\qquad
+ \Tr\rho_n\mathbf 1_{\{d\rho_n>\exp(n(\delta+\epsilon))\}}\longrightarrow0
+\]
+for every fixed $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+The first claim follows by applying the Gibbs inequality at $a\pm v$ and then taking $v\downarrow0$. For the second, the exact Gibbs density $\gamma_n$ gives exponentially small mass to $H/n>e+\epsilon/(4a)$ by the positive exponential Markov bound at $a+v$ with sufficiently small fixed $v>0$. On the complementary energy subspace $\gamma_n\preceq d^{-1}\exp(n(\delta+\epsilon/2))I$ for large $n$. The projection in the statement has rank at most $d\exp(-n(\delta+\epsilon))$ and hence exponentially small $\gamma_n$-mass, whether or not it commutes with $H$. The binary relative entropy inequality for this test gives the claim, since for probabilities $p,q$ the binary divergence is at least $p\log(1/q)-\log2$.
+\end{proof}
+
+Fix $g>0$ and take differentiability points $a<g$ increasing to $g$ with $a>0$. At each such point \textup{[\BookPlace{U002-t1}{U002}, Theorem 1]} supplies unit amplitudes of weight at most $\lfloor s(a)n\rfloor$ for which the preceding lemma applies to $\rho_n=B^2/d$. This is an input about the same trial state throughout. As $s$ increases strictly, every such amplitude is admissible in \eqref{eq:q}. If $\delta<\log2$, choose $\epsilon>0$ with $\delta+2\epsilon<\log2$ and $j=\lceil n(\delta+2\epsilon)/\log2\rceil$. On $B^2\le\exp(n(\delta+\epsilon))$ the fraction of squared norm removed by the cap is at most $e^{-n\epsilon}$. The rest has vanishing mass by the lemma. Hence $r\to1$.
+For $\delta=\log2$ choose $j=n$. Since $B^2\preceq d I$, the factor $n$ in $t=n2^j$ gives $1-r\le1/n$.
+Consequently
+\[
+ \liminf_n\mathcal Q_{n,\lfloor b_0n\rfloor}(g)
+ \ \ge\ \log2+ge-\delta=F(a)+(g-a)e
+\]
+after $\epsilon\downarrow0$. Sending $a\uparrow g$ proves recovery at $g$ without any differentiability assumption there. At zero use $B=I$, $j=0$ and hence $t=n$ for a vanishing penalty and scale cost. Uniform integrability follows by this same lower trial and the bound $\log2+gM_n$ from above.
+
+\subsection*{The sharp leading coefficient}
+For smaller support use the pair creation estimate of \textup{[\BookPlace{U002-s4}{U002}, Section 4]}. With $k=\lfloor(3/4-\varepsilon)g^2n\rfloor$ it gives almost surely
+\[
+ \limsup_n\sup_B \tau(HB^2)/n
+ \le\sqrt{3(3/4-\varepsilon)}\,g+O(g^2).
+\]
+Apply \eqref{eq:lower} at $a=(1-\lambda)g$. The difference of $f_n(g)$ and $f_n(a)$ divided by $\lambda g$ has liminf at least $\frac34(2-\lambda)g-O_\lambda(g^3)$ by the expansion in \textup{[\BookPlace{O022}{O022}]}. Taking $\lambda>0$ sufficiently small depending on $\varepsilon$ proves the last assertion.
+
+\section{A quantitative bound at the same volume}
+The preceding proof uses convergence to choose nearby differentiability points. There is also a rate that needs no thermodynamic input.
+\begin{theorem}\label{th:rate}
+For fixed $g>0$, set $\eta=(\log^2(2n)/n)^{1/6}$ and $k=\lfloor s(g)n\rfloor$. With probability at least $1-C_g' e^{-c_g'\log^2(2n)}$ one has
+\[
+       0\le f_n(g)-\mathcal Q_{n,k}(g)\le C_g'\eta .
+\]
+The expected absolute gap is $O_g(\eta)$. This controls the reduction at the original volume only.
+\end{theorem}
+\begin{proof}
+Constants denoted by $c,C$ below may depend on $g$. Work at large $n$ with $M_n\le24$. By Gaussian concentration,
+\[
+ \sup_{0\le a\le g+1}|f_n(a)-\E f_n(a)|\le C\eta^3
+\]
+outside an event of probability at most $C e^{-c n\eta^6}$. Indeed the Lipschitz constant in the independent normals is at most $3(g+1)/\sqrt{2n}$. Use a grid of spacing $\eta^3$, the bound on $M_n$, and the bounded expectation of $M_n$. Add the exceptional probability of $M_n>24$ to the error estimates.
+
+On $[g-2\eta,g-\eta]$ the right secant of length $\eta^{3/2}$ and the bound
+$\E f_n'(a)\le 3a(1+1/n)/2$ of \textup{[\BookPlace{U002-s2}{U002}, Section 2]} give $f_n'(a)\le3a/2+C\eta^{3/2}$. Using the integrated pressure estimate at $a_*=2\sqrt{(\log2)/3}$ in the elementary estimate $f_n'(a)\le\lambda_{\max}(H)/n\le f_n(a_*)/a_*$ gives also $f_n'(a)\le\sqrt{3\log2}+C\eta^3$. Here $a_*<1$ and we use $f_n(0)=\log 2$ when integrating the derivative bound.
+
+The normalized mean Pauli weight of the Gibbs square root at $a$ is at most $\tfrac34 F_0(4a f_n'(a)/3)$ by \textup{[\BookPlace{U002-t2}{U002}, Lemma 2]}, where $F_0(x)=1-\sech v$ for $v\tanh v=x$. This function is increasing, with derivative in $(0,1/2]$ on bounded positive intervals. The two estimates just proved bound this mean by $s(a)+C\eta^{3/2}\le s(g)-c\eta$, since both branches defining $s$ have strictly positive one-sided slopes near $g>0$. Use the band argument of \textup{[\BookPlace{U002-s3}{U002}, Section 3]} with integer width $w=\lfloor c\eta n/4\rfloor$. The admissible bands have total probability at least $c'\eta$, by Markov's inequality for the weight divided by $k-w+2$. The mean loss per spin before conditioning is bounded by $C\log^2(2n)/(n\eta)$. Hence at each such $a$ there exists an allowed $B$ with
+\begin{equation}\label{e:rateD}
+ n^{-1}D(B^2/d\Vert\gamma_a)\le
+ C\log^2(2n)/(n\eta^2)=C\eta^4,
+ \qquad \gamma_a=e^{aH}/\Tr e^{aH}.
+\end{equation}
+
+Choose $a$ in this interval with $f_n'(a+v)-f_n'(a-v)\le C\eta$, $v=\eta^2$. Indeed the integral of the difference over the interval is at most $4M_n v$. Set $e=f_n'(a)$ and $\delta=\log2+ae-f_n(a)$. For the same amplitude at this $a$, the two finite Gibbs inequalities at $a\pm v$ give
+$|\tau(HB^2)/n-e|\le C\eta+C\eta^4/v\le C'\eta$.
+The upper secant also gives
+\[
+ \Tr\gamma_a\mathbf1_{\{H/n>e+C_1\eta\}}\le e^{-n\eta^3}
+\]
+for a sufficiently large constant $C_1$. For $C_2>gC_1+1$ the test projection onto $B^2>\exp(n(\delta+C_2\eta))$ has $\gamma_a$-probability at most $2e^{-n\eta^3}$ by its rank and this energy estimate. Its $B^2/d$-probability is at most $C\eta$ by \eqref{e:rateD} and binary relative entropy.
+
+Take $j$ the smallest nonnegative integer with $j\log2\ge n(\delta+2C_2\eta)$, capped at $n$. If capped, $1-r\le1/n$. Otherwise the preceding tail estimate gives $1-r\le C\eta+e^{-n C_2\eta}$. In both cases $(\log t)/n\le\delta+C\eta$. Substitution in \eqref{eq:q} gives a value at least
+$f_n(a)+(g-a)e-C\eta\ge f_n(g)-C'\eta$. The lower-bound property holds on this event by \eqref{eq:lower}. The expectation follows by Cauchy--Schwarz on the exceptional set, since the absolute gap has bounded second moment using the identity trial and the norm bound.
+\end{proof}
+
+
+\section{What the second array does}
+Constraining $Y=B$ would charge $n^{-1}2^{-j}\tau B^4$ instead. Optimization of the scale then essentially charges the full collision entropy deficit. Our argument only needs a bound on how much probability the cap removes. A small mass of very large eigenvalues can dominate $\tau B^4$. For example a normalized density with one eigenvalue $1/n$ and the remaining mass uniform on $2^n-1$ orthogonal vectors has entropy per spin tending to $\log2$ and collision entropy per spin tending to zero. The example distinguishes the estimates. It does not disprove existence of another good trial with controlled fourth moment.
+
+The outstanding restriction on the auxiliary variable is precise. For the same $B,j$ as above the loss from requiring a real Pauli cutoff on $Y$ equals $C_g$ times the best squared distance to $Y_{\rm opt}$ in
+\[
+               \|Z\|_2^2+n^{-1}2^{-j}\|BZ\|_2^2.
+\]
+This follows from the completed square in \eqref{eq:res}. Testing the projected normal equation against its solution gives $\|Y\|_2^2+t^{-1}\|BY\|_2^2=\tau(BY)\le\|Y\|_2$, so the unit ball condition is automatic. Small ordinary Hilbert--Schmidt error alone misses the second term.
+
+\end{document}

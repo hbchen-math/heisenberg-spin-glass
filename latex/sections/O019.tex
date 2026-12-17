@@ -1,0 +1,496 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Conditional overlap concentration for the quantum Heisenberg spin glass}}
+\numberwithin{equation}{section}
+\title[Conditional overlap concentration]{Conditional overlap concentration for the\\quantum Heisenberg spin glass}
+\author{}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O019}\par\smallskip
+{\raggedright\Large\bfseries Conditional overlap concentration for the quantum Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove an integrated concentration estimate on prescribed elliptic covariance paths. The estimate is uniform over empirical laws of local spin means, with a bound on the connected correlations in the terminal variational problem. For the ordinary log trace, we extract a random empirical law by pinning and show that the overlap concentrates around the classical matrix path associated with this law. We also treat two replicas drawn conditionally on the same law. The estimate holds for continuous paths and on finite grids without a relation between mesh and system size. The proof compares the costs of moving Gaussian increments to different masses. The comparison leaves a variance between empirical laws in the unconstrained Hamilton--Jacobi equation.
+\par\endgroup\smallskip
+
+\section{Setting and results}
+We use the positive pressure convention and take $N\ge3$, $k\ge1$. Write $\Sop_i=\boldsymbol\sigma_i/2$ for the three spin matrices at site $i$ and $K=\{x\in\R^3: |x|\le1/2\}$. For independent standard Gaussians $g_{il}$, $i<l$, put $J_{il}=J_{li}=g_{il}/\sqrt N$ and $J_{ii}=0$. Let
+\begin{equation*}
+ K_N(g,y)=\sqrt t\sum_{i<l}J_{il}\Sop_i\cdot\Sop_l+\sum_i y_i\cdot\Sop_i,\qquad F(g,y)=\log\Tr e^{K_N(g,y)} .
+\end{equation*}
+Thus $t=\beta^2$ in the absence of any further scaling. For a state $\rho$ write $x_i=\Tr\rho\Sop_i$, $L_x=N^{-1}\sum_i\delta_{x_i}$ and $c_{il}^{ab}=\Tr\rho S_i^aS_l^b-x_i^ax_l^b$ for $i\ne l$, with $c_{ii}=0$. Norms of arrays are Euclidean. Set $\delta_N=1/\log(N+1)$ and $\mathcal S(\rho)=-\Tr\rho\log\rho$. For an empirical law $\nu$ of $N$ points in $K$ define
+\begin{equation}\label{eq:hard}
+ F^\nu(g,y)=\max_{\rho:\ L_x=\nu,\ |c|\le N\delta_N}
+       \{\mathcal S(\rho)+\Tr\rho K_N(g,y)\}.
+\end{equation}
+Products are feasible. This is a constraint on states in the Gibbs variational principle. It does not require a simultaneous measurement of the three spin components.
+
+Let $w=1/(k+1)$, $m_j=jw$, $0\le j\le k+1$. Write $Q_j=\sum_{i=0}^j A_i$ and $Q(s)=Q_j$ on $[m_j,m_{j+1})$. Throughout, for fixed $T,H<\infty$ and $\eta>0$ we assume
+\begin{equation}\label{eq:reg}
+ 0\le t\le T,\qquad A_0\succeq0,\qquad A_i\succeq \eta w I_3\ (1\le i\le k),\qquad \tr Q_k\le H .
+\end{equation}
+We require no upper bound on $A_i/w$. Take independent Gaussian increments $z_i$ with covariances $\Sigma_i=I_N\otimes A_i$, independent of $g$, and $y=\sum_{i=0}^k z_i$. For either terminal payoff $U=F$ or $F^\nu$, set
+\begin{equation}\label{eq:rec}
+ U_k=U(g,y),\qquad U_{i-1}=m_i^{-1}\log\E_{z_i} e^{m_i U_i},\qquad
+ p_U=N^{-1}\E U_0,\qquad
+ \frac{\dd\PP}{\dd\mathbb P}=\prod_{i=1}^k e^{m_i(U_i-U_{i-1})}.
+\end{equation}
+The law of $g,z_0$ is unchanged. Write $\F_j=\sigma(g,z_0,\ldots,z_j)$, $\EE_j=\EE[\,\cdot\mid\F_j]$. Take $\rho_k$ equal to the Gibbs state for $F$, or a maximizing state for $F^\nu$. Define
+\begin{equation*}
+ \rho_j=\EE_j\rho_k,\quad v_{j,i}=\Tr\rho_j\Sop_i,\quad D(v)=N^{-1}\sum_i v_i v_i^{\mathsf T},
+ \quad D_j=D(v_j),\quad R_{ab}=N^{-1}\sum_i S_i^a\otimes S_i^b .
+\end{equation*}
+The field gradient of $U_j$ is $v_j$. For \eqref{eq:hard} the winning assignment is unique almost surely by the final nondegenerate field and finiteness of the orbit. A measurable maximizing state can be chosen by compactness. For a matrix $B$ define
+\begin{equation*}
+ \mathcal E(\rho,B)=\sum_{a,b=1}^3\Tr\rho^{\otimes2}(R_{ab}-B_{ab}I)^2 .
+\end{equation*}
+Each summand is evaluated separately. The deterministic comparison path $M^\nu_j$ is obtained by running \eqref{eq:rec} with the classical terminal payoff
+\begin{equation}\label{eq:class}
+ G^\nu(g,y)=\max_{L_x=\nu}\left\{\sqrt t\sum_{i<l}J_{il}x_i\cdot x_l+y\cdot x\right\}+N r_N(\nu)
+\end{equation}
+and taking the tilted expectation of $D$ of the conditional mean of the winning $x$. The constant $r_N(\nu)$, specified in Section~\ref{sec:pin}, has no effect on $M^\nu_j$. This path is increasing in the positive semidefinite order and has trace bounded by $1/4$.
+
+\begin{theorem}[Prescribed law]\label{th:fixed}
+For $U=F^\nu$,
+\begin{equation}\label{eq:fixed}
+ \lim_{\min(N,k)\to\infty}\ \sup_{\nu,t,Q}\ \sum_{j=0}^k w\,\EE\,\mathcal E(\rho_j,M^\nu_j)=0 ,
+\end{equation}
+where the supremum is under \eqref{eq:reg}. In particular $M^\nu_j$ may be replaced by $\EE D_j$.
+\end{theorem}
+
+\begin{theorem}[Ordinary log trace]\label{th:actual}
+For $U=F$ there is a terminal random empirical law $L$ taking at most $\exp(o(N))$ values, obtained by rounding the local spin means after pinning $o(N)$ sites. With $\rho_{j,L}=\EE[\rho_k\mid\F_j,L]$ one has
+\begin{equation}\label{eq:true}
+ \lim_{\min(N,k)\to\infty}\ \sup_{t,Q}\sum_{j=0}^k w\,\EE\big\{
+ \mathcal E(\rho_j,M^L_j)+\mathcal E(\rho_{j,L},M^L_j)\big\}=0 .
+\end{equation}
+Moreover $\EE|p_F-p_{G^L}|=o(1)$, uniformly in \eqref{eq:reg}. Here $p_{G^L}$ denotes evaluation of the deterministic function $\nu\mapsto p_{G^\nu}$ at $L$.
+\end{theorem}
+
+In the first term of \eqref{eq:true} the label is sampled using a continuation separate from the two replicas given the prefix. In the second term the two continuations are independent given both the prefix and the label. We average over the label with its actual probability. There is no assertion of uniformity over conditioning on arbitrarily rare labels. The second estimate in \eqref{eq:true} also holds with the original terminal state replaced inside the conditional expectation by the rounded pinned state $\tau^{\rm rd}$ whose spin means have empirical law exactly $L$. The uniformity in \eqref{eq:fixed} concerns separately defined constrained systems.
+
+The concentration step in Chen--Ho--Issa \cite[Section 3]{CHI} motivates these statements. Here an empirical law of local means plays the role of the classical constraint. The proof below uses the covariance concavity mechanism of \textup{[\BookPlace{C001}{C001}]} only for the classical comparison problem. Appendix~\ref{app:concave} includes a proof of the special case used here.
+
+\section{An empirical law from the Gibbs state}\label{sec:pin}
+For fixed $x$ let $T_N(g,x)$ be the maximum, over states of means $x$ with $|c|\le N\delta_N$, of
+\begin{equation*}
+ N^{-1}\left(\mathcal S(\rho)+\sqrt t\sum_{i<l}J_{il}\sum_a c_{il}^{aa}(\rho)\right).
+\end{equation*}
+Define $r_N(L_x)=\E T_N(g,x)$, which is well defined by permutation invariance. The Lipschitz constant of $T_N$ in $g$ is bounded by $C\delta_N/\sqrt N$ by the cap. For a family $\mathcal A$ of empirical laws put
+\begin{equation*}
+ \omega(g)=\max_{x:\ L_x\in\mathcal A}|T_N(g,x)-r_N(L_x)|.
+\end{equation*}
+Each orbit has at most $N!$ points, so Gaussian concentration gives
+\begin{equation}\label{eq:res}
+ \E\omega\le C\delta_N\sqrt{\log(2N)+N^{-1}\log|\mathcal A|}.
+\end{equation}
+The constants in the proof may depend on $T,H$. We indicate dependence on $\eta$ where it matters. In the constrained case take $\mathcal A=\{\nu\}$ and $L=\nu$. Then $|U-G^\nu|\le N\omega(g)$ pointwise.
+
+For the log trace we will use a family with $\log|\mathcal A|=o(N)$ and a label $L\in\mathcal A$ satisfying
+\begin{equation}\label{eq:compare}
+ G^\nu\le U+N\omega(g)\quad(\nu\in\mathcal A),\qquad
+ N^{-1}\EE(U-G^L)_+=o(1).
+\end{equation}
+The first inequality follows by the Gibbs variational principle for every family. We give the details of the second one, including the auxiliary state needed later.
+
+First, $\EE |y|^2\le CN$. Indeed, the logarithm of the density in \eqref{eq:rec} equals $m_k U_k-\sum_{i<k}w U_i$. At fixed $g,z_0$, as a function of all the remaining standard Gaussian coordinates each $U_i$ is $C\sqrt N$-Lipschitz since the gradient with respect to the accumulated field has norm at most $\sqrt N/2$. Gaussian log-Sobolev gives relative entropy at most $CN$. The Gaussian exponential moment of $c|\sum_{i>0}z_i|^2$ is at most $e^{CN}$ for small $c=c(H)>0$. The entropy inequality and the unmodified root law prove the bound. Also $\EE\|J\|_{\op}^2\le C$ by the Gaussian tail bound on a $1/4$-net of the sphere.
+
+For the Gibbs state at fixed $g,y$, choose a uniform permutation and reveal the outcomes at its first $p$ sites, where $p$ is independent and uniform on $\{0,\ldots,r-1\}$, $r=\lceil\sqrt N\rceil$. Use the six effects $(I\pm\sigma^a)/6$ and the corresponding vectors $\pm(3/2)e_a$. Their first moment operators are $S^a$. On the remaining sites take the conditional state, and replace the revealed sites by maximally mixed qubits. Call the resulting state $\tau^0$. It satisfies
+\begin{equation}\label{eq:pin}
+ \E_{\rm pin}|c(\tau^0)|^2\le CN^2/r .
+\end{equation}
+Indeed, consider the classical outcomes if all sites were measured. For each fixed permutation $\pi$, the sum over $p<r$ of the conditional mutual informations between outcomes $\pi(N)$ and $\pi(p+1)$ given the first $p$ outcomes is bounded by $\log 6$ by the chain rule. Given the first $p$ sites, the two other indices are a uniform distinct pair among the remaining sites. Pinsker's inequality bounds each squared conditional covariance of bounded coordinates by a constant times the relative entropy from the product law. On distinct sites these covariances are the quantum ones. This proves \eqref{eq:pin}.
+
+On failure of the cap replace the entire state by the maximally mixed product, and call the final state $\tau$ with means $X$. The conditional failure probability is bounded by $C/(r\delta_N^2)$. Put
+\begin{equation*}
+ e=F-\mathcal S(\tau)-\Tr\tau K_N(g,y)\ge0 .
+\end{equation*}
+Then $\EE e/N=o(1)$. In fact, before the exceptional replacement the expected entropy loss is at most $r(\log 2+\log 6)$ by subadditivity and the entropy bound for a mixture. The unmeasured marginal is unchanged on average. Terms meeting the measured set contribute at most $C\sqrt{r/N}(\|J\|_{\op}+|y|/\sqrt N)$ per site. For the bonds use Cauchy--Schwarz on the vectors $S_i^a$ in the real inner product $\operatorname{Re}\Tr\rho A^*B$, with one vector family restricted to at most $r$ indices. The same argument without restriction bounds the full payoff per site by $C(1+\|J\|_{\op}+|y|/\sqrt N)$, controlling the exceptional replacement.
+
+For $\zeta=1/\log(N+1)$, choose a fixed $\zeta/4$-net of $K$ of size at most $C\zeta^{-3}$. Round $(1-\zeta)X_i$ to a nearest point $x_i$ in the net and put $L=L_x$. This changes each mean by $O(\zeta)$. In fact $x_i=(1-\zeta)X_i+\zeta b_i$ for some $b_i\in K$. Independently replace each site with probability $\zeta$ by the state of mean $b_i$, taking the mixture over replacements. Denote the resulting state by $\tau^{\rm rd}$. It has means $x$ and connected correlations $(1-\zeta)^2 c(\tau)$. The entropy loss is at most $N\zeta\log 2$. By the same Gram estimate applied to the centered spins and to the means, the normalized energy loss is bounded by $C\zeta(\|J\|_{\op}+|y|/\sqrt N)$. The family of all empirical laws on this net has cardinality at most $(N+1)^{C\zeta^{-3}}$. Testing the rounded state in $F^L$ and applying \eqref{eq:res} proves \eqref{eq:compare}.
+
+In the prescribed case we take $\tau=\rho_k$, $X=v_k$, $e=0$. In both cases $|c(\tau)|\le N\delta_N$, $\EE e/N=o(1)$ and for every vector $a$ we have the supporting inequality
+\begin{equation}\label{eq:support}
+ U(g,y+a)-U(g,y)\ge a\cdot X-e .
+\end{equation}
+For $F$ we may draw a second independent pinning at the same terminal data. Its state and means satisfy the same estimates. They also hold for $\tau^{\rm rd}$, with its own means and variational gap, by the rounding bounds above.
+
+\section{Moving Gaussian increments between masses}
+A positive-mass increment may be split into independent Gaussian pieces with covariances summing to the original one. Applying the same mass successively leaves the recursion and the law of the sum unchanged. We pull the label back using this sum. In this section write $a$ for pieces listed in their original order, $A_a$ for their single-site covariances and $m_a$ for their original masses. The root increment stays fixed.
+
+For a deterministic list $n_a\in[b,1)$, $b>0$, let $Q'$ be the path formed by putting $A_a$ at mass $n_a$ and sorting. Thus
+\begin{equation*}
+ Q'(s)=A_0+\sum_{a:\ n_a\le s} A_a,\qquad Q'(1-)=Q(1-).
+\end{equation*}
+Ties can be merged. For the classical comparison write $p_\nu(Q)=p_{G^\nu}$ and $M^\nu(s)=M^\nu_j$ on the original grid intervals. The covariance concavity proved in Appendix~\ref{app:concave} gives
+\begin{equation}\label{eq:tangent}
+ p_\nu(Q')-p_\nu(Q)
+ \le -\frac12\int_0^1 (Q'-Q):M^\nu\,\dd s
+ =\frac12\sum_a\int_{m_a}^{n_a} A_a:M^\nu(s)\,\dd s .
+\end{equation}
+Here $B:C=\tr(B^{\mathsf T}C)$, and integrals are oriented. We first derive a lower estimate using the true tilted law.
+
+On each piece realize its Gaussian by a Brownian motion run for one unit of time, retaining its endpoint. Let $V_{a,u}$ be the tilted martingale of terminal means during this piece and put $\overline D_a=\int_0^1 D(V_{a,u})\,\dd u$. With $\Lambda_a=m_a(U_a-U_{a-1})$ in the refined recursion, we have
+\begin{equation}\label{eq:ito}
+ \frac{\Lambda_a}{N}=Z_a+\frac{m_a^2}{2} A_a:\overline D_a,\qquad
+ Z_a=\frac{m_a}{N}\int_0^1 V_{a,u}^{\mathsf T}(I_N\otimes A_a^{1/2})\,\dd W_{a,u}.
+\end{equation}
+Here $W$ denotes Brownian innovations under $\PP$. Indeed, conditional on the past the density martingale is the heat extension of $e^{m_a U_a}$ divided by its initial value. Its stochastic logarithm has integrand $m_a(I_N\otimes A_a^{1/2})V_{a,u}$ by differentiating the heat extension. It\^o's formula and the change of drift give \eqref{eq:ito}. Bounded gradients allow passage to the endpoint even for a maximum of affine functions. In particular the $Z_a$ are orthogonal and $\EE Z_a^2\le C m_a^2\tr A_a/N$.
+
+\begin{lemma}[Comparison after conditioning]\label{lem:move}
+Let $B$ be a finite label which determines $L$, possibly augmented by a further event. Allow $n$ to be chosen from at most two deterministic lists according to $B$. Assume $m_a/n_a\le2$ for every piece. Then
+\begin{equation}\label{eq:move}
+ \EE\left[p_U-p_L(Q')+\frac12\sum_a
+ \frac{m_a(n_a-m_a)}{n_a} A_a:\overline D_a\right]
+ \le C\left(\epsilon_N+\sqrt{\frac{\log(2|\mathcal B|)}N}
+                 +\frac{\log|\mathcal B|}{Nb}\right),
+\end{equation}
+where $\mathcal B$ is the range of $B$ and $\epsilon_N=N^{-1}\EE(U-G^L)_+$. The bound is independent of the number of pieces.
+\end{lemma}
+
+\begin{proof}
+Fix a value of $B$ of positive probability and write $P$ for the conditional law of the root and all Gaussian endpoints, $\nu$ for the corresponding value of $L$. Apply the entropy variational inequality at each step of the classical recursion with masses $n_a$ in the \emph{original} order, testing the conditional transitions of $P$. If the resulting root payoff is $G'_0$, this gives
+\begin{equation}\label{eq:kl}
+ E_P G'_0\ge E_P G^\nu-\sum_a n_a^{-1}
+       \left(E_P\Lambda_a+K_a\right),\qquad
+ K_a=E_P\,\Ent(P_{a\mid<a}\mid\PP_{a\mid<a}).
+\end{equation}
+Indeed $\Lambda_a$ is the log density of the tilted transition relative to the independent Gaussian, so the two terms in parentheses add to its relative entropy cost under $P$. We use relative entropy with natural logarithms. The chain rule gives $\sum_a K_a\le\Ent(P\mid\PP)$ on the endpoint space. Averaging the latter over $B$ gives at most $\log|\mathcal B|$, also for randomized labels.
+
+Sorting increases the root payoff pointwise. For two adjacent masses $p>q$ in this order the assertion follows from
+$\|f\|_{L^p_x(L^q_y)}\le\|f\|_{L^q_y(L^p_x)}$
+by Minkowski applied to $f^q$ with exponent $p/q$. Use $f$ equal to the exponential of the remaining payoff. The sorted recursion is exactly the one for $Q'$ because the terminal field is the sum. For each choice of label its sorted root payoff is $C\sqrt N$-Lipschitz in the standard Gaussian root variables, by the same bound at the terminal level. The root has its original Gaussian law under $\PP$. The expected maximum absolute deviation of these normalized root payoffs from their respective expectations is at most $C\sqrt{\log(2|\mathcal B|)/N}$.
+
+Use $U=U_0+\sum_a\Lambda_a/m_a$ in \eqref{eq:kl} and average over $B$. In the resulting sum $\sum_a(1/m_a-1/n_a)\Lambda_a/N$, the stochastic terms of \eqref{eq:ito} cost $C/\sqrt N$ in mean absolute value for either deterministic list, by orthogonality and $\sum_a\tr A_a\le H$. Even when the choice depends on the label, their cost is bounded by the sum of the two bounds. The other terms give \eqref{eq:move}.
+\end{proof}
+
+Set $b=b_N=\sqrt{\log(2|\mathcal A|)/N}$. Replacing each mass below $b$ by $b$ changes the right side of \eqref{eq:tangent} by at most $CHb$, and its contribution inside \eqref{eq:move} is nonnegative. Applying these two inequalities with only this replacement gives $\EE[p_U-p_L(Q)]\le C(\epsilon_N+b_N)$. Conversely \eqref{eq:compare} and monotonicity of the recursion imply $p_\nu(Q)-p_U\le\E \omega(g)$ for every $\nu$. Consequently
+\begin{equation}\label{eq:active}
+ \EE|p_U-p_L(Q)|\le C e_N,\qquad e_N=\epsilon_N+b_N+\E \omega(g)=o(1) .
+\end{equation}
+In particular the empirical law sampled at the terminal level is near optimal for the deterministic root variational problem, uniformly even when $m_1$ tends to zero arbitrarily fast.
+
+\section{Recovering the matrix on the prescribed path}
+\begin{lemma}\label{lem:matrix}
+In both settings of Section 1, uniformly over the indicated parameters,
+\begin{equation}\label{eq:matrix}
+ \sum_{j=0}^k w\,\EE|D_j-M^L_j|^2=o(1)
+ \qquad\text{as }\min(N,k)\to\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a unit vector $u$ and write $P=uu^{\mathsf T}$. At every positive level split off the covariance $\eta w P$, leaving $A_i-\eta wP\succeq0$ at the same mass. Write $\overline D_i^*$ for the average in \eqref{eq:ito} during the split-off piece. For $0<d<1/4$ and $0<h<d/2$, take a half-open interval $I\subset[d,1-d]$ and put $\mathcal I=\{i:m_i\in I\}$, $\ell_I=w|\mathcal I|$. For $b_N<d/2$ use the floor $b_N$ as above and move just the split-off pieces for $i\in\mathcal I$ to $m_i+\sigma h$, with $\sigma=\pm1$. Take the sign of
+\begin{equation*}
+ \sum_{i\in\mathcal I}w P:(\overline D_i^*-M^L_{i-1})
+\end{equation*}
+as $\sigma$ (either choice at zero) and use $B=(L,\sigma)$. Although this uses the interpolating Brownian motions, \eqref{eq:kl} only needs the conditional law of their endpoints. Equations \eqref{eq:tangent}, \eqref{eq:move} and \eqref{eq:active} yield
+\begin{equation}\label{eq:window}
+ \EE\left|\sum_{i\in\mathcal I}w P:(\overline D_i^*-M^L_{i-1})\right|
+ \le C\left(\frac{e_N}{\eta h}+\frac{h}{d}\ell_I+h+w\right).
+\end{equation}
+Indeed the coefficient $m_i\sigma h/(m_i+\sigma h)$ differs from $\sigma h$ by at most $2h^2/d$. In the tangent, for each fixed law the scalar $P:M^\nu(s)$ is increasing with total variation at most $1/4$. Replacing its average along each displacement by $P:M^\nu_{i-1}$ costs at most $C(h+w)$ after summation with weights $w$. To see this, each jump of the scalar function is counted at most $2h/w+3$ times. The estimate holds pathwise for the selected law. These bounds give \eqref{eq:window} upon dividing by $\eta h/2$.
+
+Write $\gamma_i=N^{-1}\EE|v_i-v_{i-1}|^2$. The martingale property gives $\sum_i\gamma_i\le1/4$ and, for $j\le l$,
+\begin{equation}\label{eq:mod}
+ \EE|D_l-D_j|^2\le N^{-1}\EE|v_l-v_j|^2
+ =\sum_{j<i\le l}\gamma_i,\qquad
+ \EE|\overline D_i^*-D_{i-1}|^2\le\gamma_i .
+\end{equation}
+The first inequality uses $|v_j|,|v_l|\le\sqrt N/2$, and the second bound follows by the same argument inside the split interval. Thus the total weighted $L^1$ cost of replacing $\overline D_i^*$ by $D_{i-1}$ is at most $C\sqrt w$.
+
+Partition $[d,1-d)$ into at most $2/d$ successive intervals of length at most $d$. For a nonempty block, subtract its weighted average from the values $P:D_{i-1}$. By \eqref{eq:mod}, the sum over all blocks of the expected weighted squared errors is at most $(d+w)\sum_i\gamma_i$. For $P:M^L_{i-1}$ the corresponding bound is $C(d+w)$ by monotonicity for each realization. The squared block averages of the differences, multiplied by their block lengths $\ell_I$, are bounded by a constant times the absolute block sums, by boundedness. Summing \eqref{eq:window} and charging $C(d+w)$ for omitted indices, including $j=k$, gives
+\begin{equation*}
+ \sum_j w\,\EE|P:(D_j-M^L_j)|^2
+ \le C\left(d+\sqrt w+\frac{h+w}d+\frac{e_N}{\eta hd}\right).
+\end{equation*}
+Use the three coordinate vectors and their three normalized pairwise sums to recover every entry of a symmetric matrix. Now take $h=d^2$, send $\min(N,k)$ to infinity and then $d$ to zero. More quantitatively, choosing $d$ of order $\max\{\sqrt w,(e_N/\eta)^{1/4}\}$ gives
+\begin{equation*}
+ \sum_j w\,\EE|D_j-M^L_j|^2\le C\big(\sqrt w+(e_N/\eta)^{1/4}\big)
+\end{equation*}
+for sufficiently large $N,k$ at fixed $\eta$. The estimates of Section~\ref{sec:pin} give $e_N\le C/\sqrt{\log(N+1)}$ in both problems.
+\end{proof}
+
+\section{Conditioning the two replicas}\label{sec:thermal}
+A finite terminal label may contain information about the future increments. The next estimate controls how this affects a spin mean in a direction chosen using the label. It will also bound the covariance in the conditional quantum state.
+
+\begin{lemma}\label{lem:shift}
+Let $X$ be any terminal vector, possibly randomized, with $|X|\le\sqrt N/2$ satisfying \eqref{eq:support} for some $e\ge0$ with $\EE e/N=o(1)$. Let $B$ have at most $\exp(o(N))$ possible values. For each $j$, let $u_j$ be measurable with respect to $(\F_j,B)$, with $|u_j|\le\sqrt N$. Then uniformly under \eqref{eq:reg},
+\begin{equation}\label{eq:direction}
+ \sum_j w\,\EE\frac{|u_j\cdot(X-v_j)|}{N}=o(1),
+\end{equation}
+provided the two little-oh assumptions are uniform.
+\end{lemma}
+\begin{proof}
+Fix $d>0$ small and let $l=j+n\le k$ with $n=\lceil d/w\rceil$. First take $u$ measurable with respect to $\F_j$ alone. Put
+\begin{equation*}
+ Y=\frac1n\sum_{i=j+1}^l\Sigma_i^{-1}z_i,\qquad
+ C_u=\frac1{n^2}\sum_{i=j+1}^l u^{\mathsf T}\Sigma_i^{-1}u\le\frac N{\eta d}.
+\end{equation*}
+For any real $r$, shift each of the intervening increments by $ru/n$ and write $U'_i$ for the original payoff $U_i$ evaluated with the shifts of the already exposed increments only. We claim that
+\begin{equation}\label{eq:mgf}
+ \EE_j\exp\{m_l(ru\cdot X-e)-r u\cdot Y\}
+ \le\exp\{C|r|N(d+w)+r^2 C_u/2\}.
+\end{equation}
+At the terminal level use \eqref{eq:support}. Integrating successively from $k$ down to $l+1$ gives $\EE_l\exp\{m_l(ru\cdot X-e)\}\le e^{m_l(U'_l-U_l)}$. Indeed at step $i>l$ the tilted expectation of $e^{m_i(U'_i-U_i)}$ is $e^{m_i(U'_{i-1}-U_{i-1})}$, and Jensen applies to the power $m_l/m_i$. The log density for the remaining steps, conditionally on $\F_j$, is
+\begin{equation*}
+ m_l U_l-m_{j+1}U_j-\sum_{i=j+1}^{l-1} w U_i .
+\end{equation*}
+Inserting the bound replaces $U_l$ by $U'_l$. Replacing the intermediate $U_i$ by $U'_i$ costs at most $C|r|N(d+w)$ since $|U'_i-U_i|\le |r|N/2$. The factor involving $Y$ translates the Gaussian densities to the shifted arguments at cost $r^2 C_u/2$. The shifted transition density integrates to one by change of variables. This proves \eqref{eq:mgf}.
+
+Also, by convexity of $U_i$ in the exposed field, the ratio of the conditional Lebesgue densities at $z_i+ru/n$ and $z_i$ is at least
+\begin{equation*}
+ \exp\left\{\frac r n u\cdot(m_i v_i-\Sigma_i^{-1}z_i)
+       -\frac{r^2}{2n^2}u^{\mathsf T}\Sigma_i^{-1}u\right\}.
+\end{equation*}
+Its conditional expectation is one. Iteration gives
+\begin{equation}\label{eq:score}
+ \EE_j\exp\left\{r u\cdot\left(\frac1n\sum_{i=j+1}^l m_i v_i-Y\right)\right\}
+ \le e^{r^2 C_u/2}.
+\end{equation}
+Use both signs in \eqref{eq:mgf} and \eqref{eq:score} and sum each bound over the possible values of $B$, using the corresponding $\F_j$-measurable candidate directions. Taking logarithms and using Jensen bounds the expectation of the maximum. Thus for $r>0$,
+\begin{equation*}
+ \frac{m_l}{N}\EE |u_j\cdot(X-v_j)|
+ \le C\left(d+w+\frac{r}{\eta d}+
+ \frac{\log(2|\mathcal B|)+\EE e}{rN}+
+ \left(\sum_{j<i\le l}\gamma_i\right)^{1/2}\right).
+\end{equation*}
+Here we used $|m_i-m_l|\le d+w$ and \eqref{eq:mod} for the means. Restrict to $m_j\ge a>0$. The last term summed with weights $w$ is at most $C\sqrt{d+w}$ by Cauchy--Schwarz, and omitted levels cost $C(a+d+w)$ in \eqref{eq:direction}. First send $\min(N,k)$ to infinity, then $r$ and $d$ successively to zero at fixed $a$, and finally $a$ to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:fixed} and \ref{th:actual}]
+Write $\bar\rho_j$ for either $\rho_j$ or $\rho_{j,L}$. In the first case take $B$ constant, and in the second take $B=L$. For the log trace draw a fresh pinning conditionally independently of $B$ given the terminal Gaussian data. Let $\tau,X$ be its state and means as in Section~\ref{sec:pin}. For the constrained problem use $\tau=\rho_k$ and $X=v_k$.
+
+For $|u|\le\sqrt N$ define $A(u)=\sum_i u_i\cdot\Sop_i$ and let $T_j$ be the real positive semidefinite matrix defined by
+\begin{equation*}
+ u^{\mathsf T} T_j u=\Tr\bar\rho_j(A(u)-u\cdot v_j I)^2 .
+\end{equation*}
+Choose $u=u_j$ to be a measurable top eigenvector times $\sqrt N$. Averaging the right side permits replacing $\bar\rho_j$ by $\rho_k$ by conditional expectation. Replacing $\rho_k$ in turn by $\tau$ costs at most $C(\sqrt{r/N}+1/(r\delta_N^2))$ after division by $N^2$ in the log trace case. Indeed the part of $A(u)$ on measured sites has norm at most $\sqrt{rN}/2$, the complementary marginal is unchanged on average, and the squared operator has norm bounded by $CN^2$. The independence of the fresh pinning from the choice of direction given the terminal data is used here. There is no replacement error in the constrained case.
+
+The centered covariance of $\tau$ has operator norm at most $C+N\delta_N$ by the diagonal block bound and the cap on the off-diagonal blocks. Thus
+\begin{equation*}
+ \frac{\Tr\tau(A(u)-u\cdot v_j I)^2}{N^2}
+ \le C/N+\delta_N+\frac{|u\cdot(X-v_j)|^2}{N^2}.
+\end{equation*}
+The square in the last term is bounded by the corresponding normalized absolute value. Lemma~\ref{lem:shift} gives $\sum_j w\,\EE\|T_j\|_{\op}/N=o(1)$.
+
+For fixed $a,b$ the measurement of axis $a$ in one copy and axis $b$ in the other gives independent vectors $Y,Z$ of norm $\sqrt N/2$. Write $v_j^a$ for the vector of their reference means on axis $a$. Then
+\begin{equation*}
+ Y\cdot Z-v_j^a\cdot v_j^b=(Y-v_j^a)\cdot Z+v_j^a\cdot(Z-v_j^b).
+\end{equation*}
+Conditioning on $Z$ for the first term and using the corresponding diagonal blocks of $T_j$ bounds $\mathcal E(\bar\rho_j,D_j)$ by $C\|T_j\|_{\op}/N$. Combining this with Lemma~\ref{lem:matrix} proves both claims, with \eqref{eq:active} giving the pressure assertion. For $\rho_j$ the deterministic least-squares center is $\EE D_j$.
+
+Finally, for $\bar\rho_j=\EE[\tau^{\rm rd}\mid\F_j,L]$, use the very same rounded state defining $L$ in the quadratic estimate. The replacement through $\rho_k$ is unnecessary. Apply Lemma~\ref{lem:shift} directly to its means, which satisfy \eqref{eq:support} with the rounded gap. This proves the asserted extension.
+\end{proof}
+
+
+\begin{corollary}[One uniform rate]\label{cor:rate}
+The left sides before taking the limit in \eqref{eq:fixed} and \eqref{eq:true} are bounded by
+\begin{equation}\label{eq:rate}
+ C_{T,H,\eta}\big(w^{1/4}+(\log(N+1))^{-1/8}\big).
+\end{equation}
+The same bound holds for the rounded pinned state. No optimization of the exponents is intended.
+\end{corollary}
+\begin{proof}
+Put $\alpha_N=(\log(N+1))^{-1}$. Section~\ref{sec:pin} gives $(\log(2|\mathcal B|)+\EE e)/N\le C\alpha_N$ in each application of Lemma~\ref{lem:shift}, including the rounded state. Indeed the pinning cost is bounded by $C(N^{-1/4}+N^{-1/2}\log^2(N+1))$, the rounding costs $C\alpha_N$ and the logarithm of the number of labels is $O(\log^4(N+1))$. In the last estimate of that lemma take $d=\max\{w,\sqrt{\alpha_N}\}$, $a=d^{1/4}$ and shift size $r=\sqrt{\alpha_N d}$. Including the omitted mass intervals, the resulting bound for \eqref{eq:direction} is
+\begin{equation*}
+ C_{T,H,\eta}\left(a+d+\frac{\sqrt d+\sqrt{\alpha_N/d}}{a}\right)
+ \le C_{T,H,\eta}\,d^{1/4}.
+\end{equation*}
+The direct covariance and replacement errors are bounded by $C\alpha_N$. The matrix estimate after \eqref{eq:mod} costs at most $C_{T,H,\eta}(\sqrt w+\alpha_N^{1/8})$. Combining these bounds proves \eqref{eq:rate}, increasing the constant for small $N$ or $k$.
+\end{proof}
+
+\begin{corollary}[A polynomial rate with a different cap]\label{cor:poly}
+Use $\delta_N=N^{-1/8}$ in \eqref{eq:hard} and in the residual, and use $\zeta=N^{-1/4}$ for rounding the pinning means. For these choices the bounds in Corollary~\ref{cor:rate} improve to
+\begin{equation*}
+ C_{T,H,\eta}\big(w^{1/4}+N^{-1/32}(\log(N+1))^{1/8}\big).
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Keep $r=\lceil\sqrt N\rceil$ pins as an upper bound. The failure probability is $O(N^{-1/4})$, the normalized energy loss and rounding error are $O(N^{-1/4})$ in expectation and $\log|\mathcal A|\le C N^{3/4}\log(N+1)$. Thus \eqref{eq:res} and \eqref{eq:active} give $e_N\le C N^{-1/8}\sqrt{\log(N+1)}$. In Corollary~\ref{cor:rate} we may use $\alpha_N=N^{-1/4}\log(N+1)$ for the directional estimate. Here the direct covariance contribution is $O(N^{-1/8})$, while the errors from the directional estimate and the matrix estimate are bounded by the displayed rate. The proof does not identify the residuals at the two caps for a fixed law.
+\end{proof}
+
+
+\begin{corollary}[Small auxiliary interactions]\label{cor:aux}
+Theorem~\ref{th:actual} remains true if we replace $F$ by
+\begin{equation*}
+ U(g,y)=\log\Tr\exp\{K_N(g,y)\otimes I+I\otimes A+B\}-\log\Tr e^A ,
+\end{equation*}
+where $A$ acts on a finite-dimensional auxiliary space, $B$ is Hermitian on the joint system and $\|B\|_{\op}\le N\lambda_N$ with $\lambda_N\to0$. The matrices $A,B$ are independent of the field variable $y$ and may be taken deterministic. The state in the theorem is the physical marginal.
+\end{corollary}
+\begin{proof}
+We have $|U-F|\le N\lambda_N$ pointwise. By subadditivity of entropy and the variational inequality for the auxiliary system the physical marginal has variational loss at most $2N\lambda_N$ for $F$. Pinning it therefore increases the bounds in Section~\ref{sec:pin} by at most $O(\lambda_N)$ per site. In \eqref{eq:support} add $2N\lambda_N$ to the physical gap by the pointwise comparison. In \eqref{eq:compare} replace $\omega$ by $\omega+\lambda_N$. The field gradients are still physical spin means. The proofs of Lemmas~\ref{lem:move}, \ref{lem:matrix} and \ref{lem:shift}, and the comparison with a fresh pinning, now apply without further changes.
+\end{proof}
+
+\subsection{Continuous paths}
+We record how to remove the grid without interchanging the thermodynamic and mesh limits. Let $Q$ be absolutely continuous on $[0,1]$ with $Q(0)\succeq0$, $\dot Q\succeq\eta I$ almost everywhere and $\tr Q(1)\le H$. On a common probability space take the field
+\begin{equation*}
+ y_s=z_0+\int_0^s(I_N\otimes\dot Q(r)^{1/2})\,\dd W_r ,
+ \qquad z_0\sim\mathcal N(0,I_N\otimes Q(0))
+\end{equation*}
+with independent standard Brownian motion and let $\F_s$ contain the root and the path up to time $s$. Use $U(g,y_1)$ at the terminal time. On $(m_{i-1},m_i]$ use the constant mass $m_i$ for $1\le i<k$, and on $(m_{k-1},1]$ use $m_k$. These masses are within $w$ of the identity function, and the resulting increments obey \eqref{eq:reg}. Bridges conditional on the endpoints have their original laws.
+
+\begin{corollary}\label{cor:cont}
+For fixed $N$ the tilted path measures converge in total variation as $w\downarrow0$. In their limits define $\rho_s=\EE[\rho_{\rm term}\mid\F_s]$, $\rho_{s,L}=\EE[\rho_{\rm term}\mid\F_s,L]$, and $M^\nu(s)$ by the same construction using the classical winner under its own limiting tilt. Then \eqref{eq:fixed} and \eqref{eq:true} hold with $\int_0^1\dd s$ in place of the grid sum and $N\to\infty$, uniformly over these paths. The pressure assertion holds as well. Both rates in Corollaries~\ref{cor:rate} and~\ref{cor:poly} apply with the mesh term omitted, each for its stated choice of cap and label.
+\end{corollary}
+
+\begin{proof}
+Compare two step mass functions on the common refinement. For positive masses the normalized pressure is Lipschitz in their supremum distance, with constant $CH$. Indeed the derivative in one mass $m_i$ is $\EE\Lambda_i/(Nm_i^2)$, bounded by $C\tr A_i$ by \eqref{eq:ito}. This calculation applies also to the classical payoff and to tied masses. For two lists $m\le n$ pointwise and the same terminal payoff, the exact chain rule gives
+\begin{equation*}
+ N(p_n-p_m)=
+ \sum_i(1/m_i-1/n_i)\EE_m\Lambda_i^m
+ +\sum_i n_i^{-1}\EE_m\Ent(\PP^m_{i\mid<i}\mid\PP^n_{i\mid<i}).
+\end{equation*}
+This follows by subtracting the two telescopes for the terminal value and using the log density ratios at each step. The first sum is nonnegative. As $n_i\le1$ the second sum dominates the relative entropy of the entire tilted paths, since bridges agree. Comparing each list to the pointwise maximum and using Pinsker's inequality gives a total variation distance bounded by $C\sqrt{N H\|m-n\|_\infty}$. Thus at fixed $N$ the limiting law is independent of the particular step approximation.
+
+The terminal state, the pinning kernel and the label use the same $g,y_1$ at every mesh. For a bounded scalar observable $X$, conditioning on any fixed sigma field $\mathcal G$ under two laws gives
+\begin{equation*}
+ E_P |E_P[X\mid\mathcal G]-E_{P'}[X\mid\mathcal G]|
+ \le 4\|X\|_\infty\|P-P'\|_{\rm TV},
+\end{equation*}
+by testing with the sign of the difference and changing measure twice, using bounded versions. Apply this entrywise at fixed $N$, also with $L$ adjoined. At grid points before the last interval the full past and grid past give the same conditional state by independence of bridges. Under the limiting law the conditional expectations at the left grid points converge in $L^1$ to those at $s$ for almost every $s$ by the martingale convergence theorem and continuity of the underlying paths. Indeed $\F_s=\F_{s-}$ for $s>0$, and the same holds on adjoining the label. The last interval has vanishing length. These arguments also apply to the finitely many classical orbits at fixed $N$. Dominated convergence now gives the continuous expressions as limits of the discrete ones. The uniform joint estimates in the two theorems imply the claimed uniform limits.
+\end{proof}
+
+
+\section{What this gives for the Hamilton--Jacobi equation}
+For the original trace put $\bar M_j=\EE D_j$. Theorem~\ref{th:actual} implies
+\begin{equation}\label{eq:between}
+ \sum_j w\,\EE\,\mathcal E(\rho_j,\bar M_j)
+ =\sum_j w\,\EE|M^L_j-\EE M^L_j|^2+o(1).
+\end{equation}
+This follows by expanding around $D_j$, then applying \eqref{eq:matrix} and boundedness. In particular the right side is a variance of deterministic classical paths evaluated at the random law. It is enough that the paths of near maximizers agree, even if the maximizing laws do not.
+
+To locate this term exactly, write $B_{il}=\Sop_i\cdot\Sop_l$ and $\langle B;B\rangle_{\rho}=\int_0^1\Tr(\rho^{1-s}B\rho^s B)\,\dd s$. Define
+\begin{equation*}
+ \mathcal C_N=\frac2{N^2}\sum_{i<l}\EE\langle B_{il};B_{il}\rangle_{\rho_k}.
+\end{equation*}
+For the ordinary trace, Gaussian differentiation of the bond variance and the same Hessian telescope as in Appendix~\ref{app:concave} give
+\begin{align}
+ 4\partial_t p_F
+ &=\mathcal C_N-\frac2{N^2}\sum_{i<l}\sum_j w\,\EE(\Tr\rho_j B_{il})^2 \nonumber\\
+ &=\mathcal C_N-\sum_jw|\bar M_j|^2-\sum_j w\,\EE|M^L_j-\EE M^L_j|^2+o(1).\label{eq:HJ}
+\end{align}
+Indeed the second derivative of the log trace in a bond direction is the Duhamel second moment less the squared mean. Each earlier recursion adds the conditional variance of the mean times the corresponding mass. For $i\ne l$ the sum of the two-replica products over axes equals $(\Tr\rho_j B_{il})^2$, and diagonal terms cost $O(1/N)$. At fixed terminal covariance the field derivative in a direction $V$ on the grid is $-\frac12\sum_j w V_j:\bar M_j$. Derivatives at boundary points are taken in feasible directions.
+
+\begin{corollary}[A sufficient upper contact condition]\label{cor:contact}
+Consider a sequence satisfying \eqref{eq:reg} with $\min(N,k)\to\infty$. Suppose there is a linear functional $\ell$ on smooth symmetric matrix paths compactly supported in $(0,1)$ such that for every such $V$, with $V_j=V(m_j)$,
+\begin{equation}\label{eq:upper}
+ \limsup_{s\downarrow0}\limsup_{\min(N,k)\to\infty}
+ \frac{p_F(Q+sV)-p_F(Q)}s\le\ell(V)
+\end{equation}
+along the sequence. Then the variance in \eqref{eq:between} tends to zero.
+\end{corollary}
+\begin{proof}
+For all sufficiently large $k$ the endpoint and root are unchanged. For small $s$, the increments $A_i+s(V_i-V_{i-1})$ are positive definite by \eqref{eq:reg}. Uniformly in $\nu$ we have
+\begin{equation}\label{eq:lowersec}
+ p_\nu(Q+sV)\ge p_\nu(Q)-\tfrac s2\sum_j w V_j:M^\nu_j-C_V s^2 .
+\end{equation}
+To see this, realize the field increments by amplitudes $A_i^{1/2}+\frac{s}{2}(V_i-V_{i-1})A_i^{-1/2}$. Their covariances agree with the desired ones up to positive errors of total trace $O_V(s^2/\eta)$. The recursion with these affine amplitudes is convex in $s$ by convexity of the maximum and H\"older's inequality. The comparison of values at the two covariance paths needs an endpoint estimate. Couple instead to the exact amplitudes
+\begin{equation*}
+ A_i^{1/2}(I+sA_i^{-1/2}(V_i-V_{i-1})A_i^{-1/2})^{1/2}.
+\end{equation*}
+The sum of squared Frobenius norms of their differences from the affine amplitudes is $O_{V,\eta,H}(s^4)$ by Taylor's formula. The change in normalized value is $O_{V,\eta,H}(s^2)$ by interpolation of terminal payoffs. Indeed the difference field divided by $s^2$ has bounded covariance per site and the interpolated tilt has entropy at most $CN$ by the same Lipschitz estimate used in Section~\ref{sec:pin}. This proves \eqref{eq:lowersec} by the tangent of the convex function at zero and the field derivative formula.
+
+By \eqref{eq:compare}, $p_\nu(Q+sV)\le p_F(Q+sV)+\E \omega(g)$. Use \eqref{eq:lowersec} with $\nu=L$ and \eqref{eq:active}. For fixed $s>0$ the positive part of
+\begin{equation*}
+ -\tfrac12\sum_j w V_j:M^L_j-\frac{p_F(Q+sV)-p_F(Q)}s-C_Vs
+\end{equation*}
+has expectation $o(1)$. Apply \eqref{eq:upper} to $V$ and $-V$, letting $s$ decrease to zero, to obtain convergence in $L^1$ of $-\frac12\sum_j w V_j:M^L_j$ to $\ell(V)$. All paths $M^L$ belong to a relatively compact set in $L^2$ by bounded monotonicity, applied to the six scalar projections used in Lemma~\ref{lem:matrix}. A countable separating family of $V$ shows that any subsequential distributional limit is a point mass at the same path. Boundedness yields the claimed vanishing variance.
+\end{proof}
+
+A differentiable upper test for the positive pressure along converging paths gives \eqref{eq:upper} if the displaced values converge as well. The opposite contact inequality does not give this argument. The term $\mathcal C_N$ in \eqref{eq:HJ} is a separate same-replica quantity. Also, \eqref{eq:HJ} was derived for the log trace. Differentiating the constrained maximum in \eqref{eq:hard} twice in the bonds requires accounting for the response of its optimizer. These distinctions matter for a full viscosity identification.
+
+\appendix
+\section{The classical supporting inequality}\label{app:concave}
+For clarity we give the finite-dimensional concavity argument needed for \eqref{eq:tangent}. The covariance principle and the use of Gumbel weights are from \textup{[\BookPlace{C001-s3}{C001}, Sections 3--4]}. The following proof specializes to transitive index sets and uses a maximum on a finite tree.
+
+\begin{lemma}\label{lem:concave}
+Let a finite group act transitively on a finite index set. Let $Y$ have an invariant log-concave law with finite first moment, independent of a centered Gaussian $Z$ with invariant covariance $C$. Then $\E\max_i(Y_i+Z_i)$ is concave in $C$ on the invariant positive semidefinite cone.
+\end{lemma}
+\begin{proof}
+It suffices to prove the assertion for $\E\log\sum_i\exp(Y_i+Z_i)$, by scaling both random vectors and then passing to the limit. Adding a small independent isotropic Gaussian allows us to work with positive definite $C$. Write $\mu$ for the smooth positive density of $Y+Z$ and $V=-\log\mu$, which is convex by log-concavity under convolution. Let $p_i=e^{y_i}/\sum_l e^{y_l}$ and $H=\diag(p)-pp^{\mathsf T}$ at the argument $y$. For a symmetric invariant direction $A$ set $f_i=(Ap)_i-p^{\mathsf T}Ap$. We have $\sum p_i f_i=0$ pointwise and $\int p_i f_i\,\dd\mu=0$ for each $i$ by transitivity. Here $\dd\mu=\mu(y)\,\dd y$. The second derivative of the expected log sum in direction $A$ equals
+\begin{equation}\label{eq:second}
+ \int\sum_i p_i f_i^2\,\dd\mu-\frac12\int\tr(AHAH)\,\dd\mu .
+\end{equation}
+Indeed the heat operator $\mathcal L=\frac12\sum A_{ij}\partial_i\partial_j$ applied to the log sum gives $(A_{11}-p^{\mathsf T}Ap)/2$, since $A$ has constant diagonal. Also $\mathcal L p_i=-p_i f_i$. Applying the operator again proves \eqref{eq:second}.
+
+Use the Hilbert inner product $\langle f,g\rangle=\int\sum_i p_i f_i g_i\,\dd\mu$. For smooth compactly supported functions $u_i$ put
+\begin{equation*}
+ U_i=\nabla u_i-\sum_j p_j\nabla u_j,\qquad
+ (Lu)_i=-\frac{\operatorname{div}(\mu p_i U_i)}{\mu p_i},\qquad
+ C_0=\sum_i p_i U_i(e_i-p)^{\mathsf T}.
+\end{equation*}
+Here $e_i$ are coordinate vectors. Write $D=H^{1/2}C_0 H^{+1/2}$, with $H^{+1/2}$ the square root of the Moore--Penrose inverse. The null space of $H$ consists of constants and $C_0\mathbf 1=0$. By integration by parts,
+\begin{equation*}
+ \langle f,Lu\rangle
+ =\int\sum_i p_i U_i\cdot HA e_i\,\dd\mu
+ =\int\tr(AH C_0)\,\dd\mu
+ =\int (H^{1/2}AH^{1/2}):\operatorname{sym}D\,\dd\mu .
+\end{equation*}
+In the first equality the common derivative of $p^{\mathsf T}Ap$ cancels. We next show $\|Lu\|^2\ge 2\int|\operatorname{sym}D|^2\,\dd\mu$.
+
+For a compactly supported vector field $U$ and density $e^{-W}$, squaring its weighted divergence and integrating by parts twice gives the integral of $\tr((\nabla U)^2)+U^{\mathsf T}\nabla^2W U$ against the density. Using this with $W=V-\log p_i$ and $\nabla^2 W\succeq H$ yields
+\begin{equation*}
+ \|Lu\|^2\ge \int\sum_i p_i\{\tr((\nabla U_i)^2)+U_i^{\mathsf T}H U_i\}\,\dd\mu .
+\end{equation*}
+With Jacobians acting on columns, $\sum_i p_i\nabla U_i=-C_0$ by differentiation of $\sum_i p_iU_i=0$. The centered Jacobians are symmetric because the differences $U_i-U_j$ are gradients. Hence the first sum is at least $\tr(C_0^2)=\tr(D^2)$. If $B$ has columns $U_i$, then $Bp=0$, $C_0=BH$ and $\sum p_iU_iU_i^{\mathsf T}=BHB^{\mathsf T}=C_0H^+C_0^{\mathsf T}$. The second sum is $|D|^2$. This proves the bound and therefore
+\begin{equation*}
+ |\langle f,Lu\rangle|^2\le \tfrac12\|Lu\|^2\int\tr(AHAH)\,\dd\mu .
+\end{equation*}
+
+For completeness the range of $L$ is dense in the subspace with the two centering conditions imposed on $f$. It lies in that subspace by the divergence formula. If $h$ in the subspace is orthogonal to the range, then $\operatorname{div}(\mu H\nabla h)=0$ distributionally, acting on the component index by $H$. Project $h$ orthogonally onto $\mathbf1^\perp$, obtaining $h_0$. On this subspace the coefficient is locally uniformly positive with smooth entries, so interior elliptic regularity gives smoothness of $h_0$. Test the equation by $\chi_R^2 h_0$ with a smooth cutoff equal to one on the radius $R$ ball and $|\nabla\chi_R|\le C/R$. Cauchy--Schwarz gives
+\begin{equation*}
+ \int\chi_R^2\sum_j(\partial_j h_0)^{\mathsf T}H\partial_j h_0\,\dd\mu
+ \le CR^{-2}\int h_0^{\mathsf T}H h_0\,\dd\mu\le CR^{-2}\|h\|^2 .
+\end{equation*}
+Thus $h_0$ is constant, say $a$. The first centering gives $h=a-(p^{\mathsf T}a)\mathbf1$, and the second gives $(\int H\,\dd\mu)a=0$, so $h=0$. The density claim follows. Approximating $f$ by $Lu$ proves nonpositivity in \eqref{eq:second}. Continuity extends the claim to the boundary.
+\end{proof}
+
+To apply the lemma, fix a common refined grid with distinct positive masses $0<m_1<\cdots<m_k<1$, and a finite tree with branching numbers $b_i$ at level $i$. Place independent Gaussian field increments on its edges, with the same root and bonds for all leaves. Add to each edge an independent $(Y-\log b_i)/m_i$, where $Y$ is standard Gumbel. Maximize the classical energy plus the sum of edge marks over leaves and orbit points. The marks have a log-concave joint law after summation, being a linear image of independent log-concave variables up to a translation. The group of site permutations and tree automorphisms acts transitively on the index pairs. The Gaussian covariance is invariant and affine in the cumulative covariances on this grid. Hence the expected maximum is concave.
+
+Send branching numbers to infinity successively from the bottom up. Given child values $a_l$,
+\begin{equation*}
+ \max_{l\le b}\{a_l+(Y_l-\log b)/m\}
+ \ \stackrel{\rm law}{=}\ m^{-1}\log\left(b^{-1}\sum_{l\le b}e^{m a_l}\right)+Y/m .
+\end{equation*}
+At each step the conditional law of large numbers gives the recursive payoff plus a fresh Gumbel divided by the current mass and a deterministic constant. Indeed a child Gumbel divided by $m_{i+1}$ contributes $m_i^{-1}\log\E e^{(m_i/m_{i+1})Y}$, which is finite and independent of $Q$. Convergence of expectations follows since the positive part of the log average has uniformly bounded second moment by $\log_+^2 x\le C x$ and the Gaussian and Gumbel exponential moments. Its negative part is bounded by the average of the negative parts of the log terms by Jensen. These have bounded second moments at each fixed tree depth and $N$. Earlier branching numbers are still finite at each passage. Subtracting the constants gives concavity of $p_\nu$.
+
+Finally replace the maximum over the finite orbit by $\lambda^{-1}\log\sum_x\exp(\lambda\,\cdot)$, $\lambda>1$. Concavity still holds by adding an independent Gumbel divided by $\lambda$ at each leaf and orbit point in the same argument. For this smooth terminal payoff write $H_i$ for the Hessian in the accumulated field. With $v_i$ the corresponding gradients, differentiation gives
+\begin{equation*}
+ H_{i-1}=\EE_{i-1}H_i+m_i\Cov_{i-1}(v_i).
+\end{equation*}
+The derivative in increment $A_i$ paired with $B$ is $(2N)^{-1}\EE\tr((I_N\otimes B)(H_i+m_i v_i v_i^{\mathsf T}))$, including $m_0=0$. Subtracting consecutive derivatives gives the derivative in $Q_i$ for $i<k$, namely $-(m_{i+1}-m_i) B:\EE D(v_i)/2$. The endpoint is unchanged in \eqref{eq:tangent}. At inserted zero increments the formulas hold by Gaussian heat differentiation from the feasible side, and the means are unchanged across the zero increment. Letting $\lambda$ tend to infinity gives \eqref{eq:tangent} by dominated convergence at fixed $N,k$, since the terminal winner is almost surely unique for the original path, gradients are bounded and the payoffs have at most linear growth in the Gaussian variables.
+
+\begin{thebibliography}{9}
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa. \emph{A formula for the free energy of non-convex vector spin glasses}. \href{https://arxiv.org/abs/2610.18744}{arXiv:2610.18744}.
+
+\end{thebibliography}
+\end{document}

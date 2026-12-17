@@ -1,0 +1,208 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ii}{\mathrm i}
+\allowdisplaybreaks
+\title[Thermal derivatives]{Size-independent bounds for all thermal derivatives\\and a stretched exponential commutator tail}
+\author{}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T066}\par\smallskip
+{\raggedright\Large\bfseries Size-independent bounds for all thermal derivatives and a stretched exponential commutator tail\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Partial Gaussian pairings and differentiation of the normalized trace give bounds of order $C^k(k!)^2$ for derivatives of local thermal words on closed ordered simplices. For the centered two-block Heisenberg interpolation these estimates improve the uniform commutator tail after disorder averaging to $C\exp(-c\sqrt K)$ and sharpen the error from the odd real-time test. The bounds use the actual Gibbs density and permit repeated use of the same Gaussian edge.
+\par\endgroup\smallskip
+
+
+\section{Counting the free edges}
+On $N$ sites, let
+\[
+ H=\sum_{i<j}N^{-1/2}g_{ij}L_{ij}
+      +\sum_{i\le j}N^{-1}B_{ij},\qquad \rho=e^H/\tr e^H
+\]
+where $g_{ij}$ are independent real standard Gaussians and the deterministic Hermitian $L_{ij},B_{ij}$ act on their indicated sites only. Assume their operator norms are at most $b\ge1$. Zero entries are allowed. For the interpolation in \textup{[\BookPlace{T064}{T064}]}, including the global and split penalties, it suffices to take $b=1+3\sqrt2\beta+12\kappa$ since $\|Y_i^a\|\le1$. This covers the original uncentered Heisenberg pressure as well.
+
+\begin{theorem}\label{th:der}
+Let $A_1,\ldots,A_p$ be deterministic contractions whose union of supports has at most $s$ sites, $s\ge1$. Let $x_j(u)\ge0$ be affine on an interval with $\sum_jx_j=1$ and $\sum_j|x_j'|\le L$. For
+\[
+ W(u)=\E\tr(\rho^{x_1(u)}A_1\cdots\rho^{x_p(u)}A_p)
+\]
+one has, including one-sided derivatives at the ends,
+\[
+ |W^{(k)}(u)|\le C^k(k!)^2,\qquad
+ C=100(1+p)(1+L)(1+s)b^2 .
+\]
+\end{theorem}
+\begin{proof}
+First fix the Gaussian array. Differentiating in $u$ inserts $H$ into the gaps with weights $x_j'$. The scalar part of $\log\rho$ cancels. By commuting the insertions to a common gap, the terms with no commutator cancel too. The derivative therefore replaces one of the $p$ marks by its commutator with $H$, with coefficient of magnitude at most $L$ from a partial sum of the slopes. Repeat $k$ times. Each commutator must touch the support of its current mark, so the union of supports gains at most one site in a step. There are at most $(pL)^k$ total absolute coefficients for the choices of marks, and expanding each commutator into two products costs at most $2^k$. At fixed $N$ the differentiations under expectation follow by trace H\"older and integrability of every power of $\|H\|$.
+
+After expanding the random and deterministic choices of edges, divide the inserted matrices by $b$ and leave all scalar coefficients outside. Each resulting word $U$ has deterministic contraction marks, gaps of total length one, and normalization $(\tr e^H)^{-1}$. We claim that for an arbitrary ordered list of $q$ Gaussian edge coordinates,
+\begin{equation}\label{eq:gauss}
+ |\partial_{g_{e_1}}\cdots\partial_{g_{e_q}}U|
+       \le q!(2b/\sqrt N)^q .
+\end{equation}
+For the unnormalized numerator, an ordered Duhamel insertion integrated over each gap has total insertion length one upon summing the choices. Further derivatives preserve the total length. Trace H\"older therefore bounds the absolute derivative of order $a$ by $(\tr e^H)(b/\sqrt N)^a$, including for repeated labels. The same holds for the denominator. Differentiate the identity that the numerator equals the denominator times $U$. After removing $(b/\sqrt N)^q$ an inductive upper majorant satisfies $d_0=1$ and
+\[
+ d_q=1+\sum_{a=1}^q\binom qa d_{q-a}\le 2^q q! .
+\]
+For $q=1$ this is equality. For $q\ge2$ divide by $2^q q!$ and use $1/(2^qq!)+e^{1/2}-1<1$. This proves \eqref{eq:gauss}.
+
+Suppose $j$ of the $k$ inserted edges are random. Expand the expectation of their Gaussian product times $U$ by Gaussian integration by parts. For each partial pairing of the $j$ slots, paired edges must agree and the $q$ unpaired slots differentiate $U$. This formula follows by first removing one Gaussian, either contracting it with a remaining equal Gaussian or differentiating the word. It applies also to coincident indices. For $a$ pairs and $q=j-2a$, the weight from powers of $N$, including \eqref{eq:gauss}, is
+\[
+ N^{-(k-j)-j/2-q/2}=N^{-(k-a)} .
+\]
+Examine the edges in commutator order, starting from the original marks. At a second occurrence of a paired slot its label is forced. At all other slots an incident term has at most $(s+k)N$ choices, allowing diagonal deterministic terms. Thus the $N$ powers cancel after summing, with an upper bound $(s+k)^k$ for the extra incidences. The number of partial pairings times the derivative factorial sums to
+\[
+ \sum_{a=0}^{\lfloor j/2\rfloor}
+   \frac{j!}{2^a a!q!}\,q!\le e^{1/2} j!.
+\]
+Including the at most $2^k$ random or deterministic choices, the mark choices and matrix factors gives for $k\ge1$
+\[
+ |W^{(k)}(u)|\le e^{1/2}(8pL b^2)^k(s+k)^k k!.
+\]
+Use $(s+k)^k\le (1+s)^k e^k k!$. The order-zero bound follows directly from trace H\"older.
+\end{proof}
+
+\section{A disorder-averaged commutator estimate}
+For a local self-adjoint contraction $A$ on at most two sites set
+\begin{align*}
+ I(A)&=\E\int_0^1\tr\rho^{1-u} A\rho^u A\,\rd u,\\
+ I_K(A)&=\sum_{l=0}^K
+       \frac{\E\|\rho^{1/4}\ad_H^l(A)\rho^{1/4}\|_{\rm HS}^2}
+                         {4^l(2l+1)!} .
+\end{align*}
+
+\begin{corollary}\label{cor:tail}
+Write $C$ for the constant in Theorem~\ref{th:der} at $s=2,p=2,L=2$. For every $K\ge1$,
+\[
+ 0\le I(A)-I_K(A)\le
+     2(e/8)^{2K}+16\exp\left(-(\log4)\sqrt{K/(8C)}\right).
+\]
+In the signed expansion of \textup{[\BookPlace{T064-t2.1}{T064}, Proposition 2.1]} the absolute error after averaging is at most nine times this upper bound.
+\end{corollary}
+\begin{proof}
+Let $\omega_{\alpha\gamma}$ be an eigenvalue difference of $H$, with corresponding density eigenvalues $\rho_\alpha,\rho_\gamma$. Use the positive measure
+\[
+ \mu=\E\sum_{\alpha,\gamma}
+ \tfrac12(\rho_\alpha+\rho_\gamma)|A_{\alpha\gamma}|^2
+ \delta_{\omega_{\alpha\gamma}}.
+\]
+It has mass at most one. Its even moment of order $j$ is the derivative of the same order of $\E\tr\rho^{1-u}A\rho^u A$ at $u=0$ by spectral expansion and symmetry. Thus this moment is at most $C^j(j!)^2$. For any $T>0$ choose $j=2\lfloor\sqrt{T/(4C)}/2\rfloor$. If $j>0$, Markov's inequality gives
+\[
+ \mu\{|\omega|\ge T\}\le(Cj^2/T)^j\le4^{-j}
+ \le16\exp\big(-(\log4)\sqrt{T/(4C)}\big).
+\]
+For $j=0$ the same last bound holds trivially.
+
+In terms of $\mu$, the tail integrand is
+\[
+ \frac1{\cosh(\omega/2)}
+       \sum_{l>K}\frac{(\omega/2)^{2l}}{(2l+1)!}\in[0,1] .
+\]
+On $|\omega|\le K/2$ it is bounded by the tail of the ordinary exponential at $K/4$ from degree $2K$ on. Successive ratios are at most $1/8$, so the result is at most $2(e/8)^{2K}$. Apply the preceding estimate at $T=K/2$ for the remaining mass. For the signed expansion each bond has norm at most three, so scale by nine and sum with absolute values of the normalized weights.
+\end{proof}
+
+\section{Sharper continuation from the odd test}
+In the notation of \textup{[\BookPlace{T064}{T064}]} define $h=(F-G)/18$. Its real interval $[0,1/2]$ is the common ordered interval of the two traces. Let
+\[
+ a=\frac{4r}{\cosh(2\pi r)+1},\qquad
+ L_*=\log(1/\mathcal O_r),\qquad
+ C_*=100(1+4)(1+4)(1+2)b^2 .
+\]
+When $\mathcal O_r=0$ one has $h=0$ on this interval directly by the harmonic measure bound of \textup{[\BookPlace{T064}{T064}]}.
+\begin{corollary}
+If $0<\mathcal O_r\le1$, let $j$ be the integer part of $\sqrt{a L_*/(8C_*\log(32e))}$. When $j\ge1$,
+\[
+ \sup_{0\le u\le1/2}|h(u)|\le 2\cdot 4^{-j}.
+\]
+Consequently in the pressure upper bound of \textup{[\BookPlace{T064-t1.1}{T064}, Theorem 1.1]} one may use the minimum of $\Psi_r(\mathcal O_r)$ and $2\cdot 4^{-j}$ in place of $\Psi_r(\mathcal O_r)$.
+\end{corollary}
+\begin{proof}
+The proof there gives $|h(u)|\le\exp(-a L_*\min(u,1/2-u))$. By Theorem~\ref{th:der},
+\[
+ |h^{(j)}(u)|\le C_*^j(j!)^2
+\]
+on the entire real segment. Indeed the thermal function $F$ has two marks of norm at most three and $G$ is a sum over nine choices of four contraction marks on just two sites, with slopes of absolute sum at most four. The spatial averaging weights have absolute sum one. Both functions are real on the interval.
+
+Put $w=1/(8 C_* j)$. On $[w,1/2-w]$ the first estimate gives $|h|\le (32e)^{-j}$. For $u\in[0,w]$ interpolate from the $j$ nodes $w+iw/j$ for $0\le i<j$. The absolute sum of the Lagrange weights is bounded by
+\[
+ \sum_{i=0}^{j-1}
+ \frac{(2j)^{j-1}}{i!(j-1-i)!}
+ =\frac{(4j)^{j-1}}{(j-1)!}\le(8e)^j.
+\]
+The remainder is at most $C_*^j j!(2w)^j\le4^{-j}$ by the real interpolation formula. The reflected construction handles $[1/2-w,1/2]$. This proves the assertion.
+\end{proof}
+
+
+\section{Finite ordinary real-time witnesses}
+The square root in the odd diagnostic of \textup{[\BookPlace{T064}{T064}]} can be avoided at the price of a larger family of short real-time measurements. Write $\alpha_t(A)=\rho^{-\ii t}A\rho^{\ii t}$ and, for fixed axes $a,b$, put
+\[
+ U_{t,s}^{ab}=\frac1N\sum_i\eps_i
+   \big(\alpha_t(Y_i^a)-\alpha_{-t}(Y_i^a)\big)\alpha_{-s}(Y_i^b).
+\]
+Use the notation $\mathcal A$ of \textup{[\BookPlace{T064}{T064}]} for expectation over disorder and the variance contrast parameter. Set
+\[
+ J_r=\frac1{(2r)^2}\int_{-r}^r\!\int_{-r}^r
+ \mathcal A\sum_{a,b}\tr\rho (U_{t,s}^{ab})^*U_{t,s}^{ab}
+               \,\rd s\,\rd t,\qquad 0\le J_r\le36 .
+\]
+These observables require a single thermal trace of four marks at real times of magnitude at most $r$.
+
+\begin{corollary}\label{cor:ordinary}
+For every $r>0$ and $0<\delta\le1/4$,
+\[
+ \sqrt{\mathcal O_r}\le
+  (J_r/36)^{4r\delta/(\cosh(2\pi r)+1)}
+    + 2 C\delta ,
+\]
+where $C$ is the constant of Corollary~\ref{cor:tail}. Given any target accuracy, $J_r$ can be bounded from above using an explicit finite mesh of pairs of rational times when $r$ is rational, with mesh size independent of $N$.
+\end{corollary}
+\begin{proof}
+Form a Hilbert space by taking all nine Hilbert--Schmidt vectors in direct sum, integrated in mean square over disorder, $\lambda$ and uniform $t\in[-r,r]$. In this space use the analytic vector with components
+\[
+ B_{ab}(z)=\frac1{6N}\sum_i\eps_i
+ (\alpha_t(Y_i^a)-\alpha_{-t}(Y_i^a))
+      \rho^z Y_i^b \rho^{1/2-z}.
+\]
+Its norm is bounded by one for $0\le\Re z\le1/2$, by Schatten H\"older. Boundedness and scalar tests against fixed vectors justify weak analyticity and continuity up to the boundary. At $z=\ii s$ the mean squared norm averaged over $s\in[-r,r]$ equals $J_r/36$. Applying the harmonic measure calculation of \textup{[\BookPlace{T064}{T064}]} to the scalar product with each fixed unit vector and taking the supremum gives
+\[
+ \|B(1/2-\delta)\|\le (J_r/36)^{4r\delta/(\cosh(2\pi r)+1)}.
+\]
+At any $0\le u\le1/2$ and one site $Y=Y_i^b$, spectral expansion gives
+\[
+ \mathcal A\|\rho^u[H,Y]\rho^{1/2-u}\|_{\rm HS}^2
+ \le \mathcal A\sum_{\alpha,\gamma}
+     \tfrac12(\rho_\alpha+\rho_\gamma)
+       |\omega_{\alpha\gamma}|^2 |Y_{\alpha\gamma}|^2
+ \le 4 C^2 .
+\]
+For the first inequality pair the interchanged indices and apply the weighted arithmetic-geometric mean inequality. The second is Theorem~\ref{th:der} at order two. Differentiating the vector on the real interval, then applying the triangle inequality and the last estimate, gives $\|B'(u)\|\le 2C$. Since $\|B(1/2)\|=\sqrt{\mathcal O_r}$, this proves the bound.
+
+For discretization, differentiate the expected trace of each four-mark term in the integrand of $J_r$. Both time derivatives produce at most four terms with one translated commutator each. In each commutator there are at most $N$ incident bonds of each type, with two products per bond. The deterministic terms cost at most $2b$ per commutator after summation, where $b$ is now the norm bound of Section 1. In a random term after pulling out $g_{ij}/\sqrt N$ and this norm factor $b$, the expectation with the Gaussian can be replaced by the expectation of a derivative of a word with four translated contractions. Its propagators have total unitary length at most $8r$, and its Gibbs factor has one positive length. By Duhamel differentiation of the propagators, the normalized numerator and the denominator, its derivative is bounded by $(2+8r)b/\sqrt N$. Thus the random terms cost at most $2(2+8r)b^2$ per commutator. There are at most four choices of time signs from the two differences, nine axis pairs and four derivative positions, with normalized absolute site weights summing to one. The integrand after $\mathcal A$ is therefore Lipschitz in each time with constant at most $144(2b+2(2+8r)b^2)$. A rectangular mesh gives the stated effective estimate.
+\end{proof}
+
+It follows that for any fixed rational $r>0$, an effective vanishing bound on $\mathcal R$ and on the expected squared ordinary contrasts at each rational pair of times in $[-r,r]^2$ suffices for the pressure conclusion of \textup{[\BookPlace{T064-t2.2}{T064}, Corollary 2.2]}. The estimates require no common rate across the rational times, provided a threshold can be computed from the chosen pair and tolerance. One first makes $\delta$ small, then fixes a sufficiently fine mesh for the required $J_r$, and only afterwards increases the size. The oppositely polarized dimers in the related example explain why the one-replica condition is additional to a static two-copy comparison.
+
+
+\paragraph{Scope.}
+The commutator estimate improves the number of orders needed for a given accuracy after Gaussian averaging to $O_b(\log^2(1/\eps))$ as $\eps\downarrow0$. The absolute constants in the estimates are deliberately loose. No sign of the signed sum is asserted. In particular the estimates on the actual Gaussian law do not control the frequency of a nonzero odd real-time contrast. The deterministic dimer arrays in \textup{[\BookPlace{T064}{T064}]} are outside the uniform Gaussian moment argument.
+
+
+\end{document}

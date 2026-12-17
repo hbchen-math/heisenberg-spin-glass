@@ -1,0 +1,659 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\mT}{\mathsf T}
+\newcommand{\wh}{\widehat}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cAop}{\mathsf A}
+\newcommand{\bX}{\mathbf X}
+\newcommand{\bH}{\mathbf H}
+\newcommand{\bY}{\mathbf Y}
+\newcommand{\bZ}{\mathbf Z}
+\newcommand{\bB}{\mathbf B}
+\newcommand{\bR}{\mathbf R}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\law}{\operatorname{Law}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\allowdisplaybreaks
+\raggedbottom
+
+\title[An equation at upper contacts]{The history pressure in Gaussian fields\\
+and its equation at smooth upper contacts}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A072}\par\smallskip
+{\raggedright\Large\bfseries The history pressure in Gaussian fields and its equation at smooth upper contacts\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We consider the norm of a classical Gaussian spin amplitude in a tensor
+product of arbitrary positive definite Hermitian metrics.
+Real and imaginary diagonal congruences give an enrichment by a
+path of Gaussian covariances. At an upper contact of a limiting
+enriched pressure we prove concentration of the conditional overlap
+along the path. The proof uses terminal field variations supported
+after a fixed mass and conditional expectations of their derivatives.
+In particular it does not require a log-concave conditional disorder
+law. The pressure derivative is the difference of two quadratic
+functionals of the spatial differential. The quadratic form is in
+general indefinite. We have no corresponding result for an arbitrary
+lower contact, which would be needed for a viscosity comparison.
+\par\endgroup\smallskip
+
+
+\section{The equation}
+
+Let $\cX$ have $D<\infty$ elements, let $v_0\in\mathbb C^D$ be nonzero
+and let $F_1,\ldots,F_d$ be real diagonal matrices on $\cX$. We set
+\begin{equation*}
+ B(x,y)=\sum_{a=1}^d F_a(x) F_a(y),\qquad
+ v_G(\bm x)=\prod_i v_0(x_i)
+  \exp\left(\sqrt{\frac tN}\sum_{i<j}G_{ij}B(x_i,x_j)\right),
+\end{equation*}
+where $F_a(x)$ denotes the diagonal entry, $t\ge0$ and the $G_{ij}$
+are independent standard normal variables. Write $m=2d$ and put
+\begin{align*}
+ E(h)&=\exp\left(\sum_{a=1}^d(h_a+\ii h_{d+a})F_a\right),\\
+ A(h)&=E(h)A E(h)^*,\qquad h\in\R^m,\qquad A=A^*>0,\\
+ Z(x)&=v_G^*\left(\bigotimes_{i=1}^N A(x_i)\right)v_G,
+       \qquad x\in(\R^m)^N .
+\end{align*}
+The dependence on $N,t,G,A$ is suppressed.
+This includes the regularized history forms in
+\textup{[\BookPlace{A201}{A201}, the section on finite histories]} with
+$d=3L$, $F_a(x)=x_a/\sqrt{2L}$ and $t=\beta^2/16$.
+
+For a continuous invertible real $m$ by $m$ matrix $Q(s)$,
+$0\le s\le1$, define
+\begin{equation*}
+ q(s)=\int_0^s Q(u)Q(u)\topT\dd u,\qquad
+ \dot q(s)\succeq\eps I_m
+\end{equation*}
+with some $\eps>0$. Let $\Phi$ be the solution of
+\begin{equation}\label{eq:pde}
+ -\partial_s\Phi
+   =\frac12\sum_{i=1}^N \dot q:
+       \big(\nabla^2_{ii}\Phi+s\nabla_i\Phi\,\nabla_i\Phi\topT\big),
+ \qquad \Phi(1,x)=\log Z(x),
+\end{equation}
+where $U:V=\Tr(U V\topT)$.
+Our sign convention for the enriched pressure is
+\begin{equation*}
+                  p_N(t,A,Q)=\frac1N\E\Phi(0,0).
+\end{equation*}
+It depends on $Q$ only through $q$. At $t=0$ it equals the solution
+of \eqref{eq:pde} for a single site, by separation of variables.
+At $Q=0$ we use $p_N(t,A,0)=N^{-1}\E\log Z(0)$.
+
+Take independent standard $m$-dimensional Brownian motions $B_i$,
+independent of the disorder. With all gradients evaluated along
+the path below, let
+\begin{align}
+ dX_i(s)&=s\dot q(s)m_i(s)\dd s+Q(s)\dd B_i(s),\quad X_i(0)=0,
+ \qquad m_i(s)=\nabla_i\Phi(s,X(s)),\label{eq:path}\\
+ R_s&=\frac1N\sum_i m_i(s)m_i(s)\topT,\qquad
+ C_*=\frac1N\sum_i\frac{\nabla^2_{ii}Z(X(1))}{Z(X(1))}.
+ \label{eq:RC}
+\end{align}
+In \eqref{eq:path} the symbol $m_i$ denotes a vector and $m$ by itself
+is its dimension. The filtration $\cG_s$ contains $G$ at time zero,
+and $\E_s$ means conditional expectation given $\cG_s$.
+
+Define
+\begin{equation}\label{eq:J}
+ J=\tfrac12\diag(I_d,-I_d),\qquad
+ \xi(M)=\Tr(JMJM\topT)=\sum_{a,b=1}^m J_{aa}J_{bb}M_{ab}^2 .
+\end{equation}
+A field variation $Q\mapsto(I+\delta k)Q$, where $k$ is a continuous
+real matrix function, induces
+\begin{equation*}
+ v_k(s)=\int_0^s\big(k\dot q+\dot q k\topT\big)(u)\dd u .
+\end{equation*}
+
+\begin{theorem}\label{thm:contact}
+The pressures are locally equicontinuous for $t\ge0$, $A>0$ and
+continuous invertible $Q$, with the uniform norm on $Q$.
+They also converge to the unenriched pressures as $Q\to0$ uniformly
+in $N$ for $t,A$ in compact sets. Let $p$ be a subsequential limit.
+Fix $t>0$, $A>0$ and $Q$ as above. Suppose $p$ has an upper
+supporting differential at this point in $t$, in every Hermitian
+direction of $A$, and in every variation $(I+\delta k)Q$.
+Here a directional upper support $L$ means
+\begin{equation*}
+              p(\delta)-p(0)\le \delta L+o(|\delta|)
+              \quad\text{as }\delta\to0
+\end{equation*}
+in the specified variation, with both signs of $\delta$.
+
+Along the subsequence there are a deterministic real symmetric matrix
+$C$ and a bounded increasing positive semidefinite matrix path $R$
+such that
+\begin{equation}\label{eq:conc}
+  \E|C_*-C|^2+\int_0^1\E|R_s-R(s)|^2\dd s\ \longrightarrow\ 0 .
+\end{equation}
+The supporting derivatives $p_t$ and $p_Q[k]$ satisfy
+\begin{align}
+  2p_Q[k]&=v_k(1):C-\int_0^1 v_k(s):R(s)\dd s,\label{eq:space}\\
+  4p_t&=\xi(C)-\int_0^1 \xi(R(s))\dd s . \label{eq:time}
+\end{align}
+In particular \eqref{eq:space} determines $C$ and $R$ up to null
+sets directly from the field differential.
+\end{theorem}
+
+All norms on a fixed finite matrix space below are Frobenius norms
+unless marked otherwise. The constants may depend on compact bounds
+for the parameters and the fixed history space. Estimates for
+\eqref{eq:conc} do not require uniformity as $\eps\downarrow0$
+or as $A$ approaches a singular metric.
+
+In the classical argument of Chen, Ho and Issa
+\cite[Section 3]{CHI}, conditioning the disorder and the diffusion
+coordinates on a fixed terminal spin gives a log-concave law. The
+positive form $Z$ does not generally give such a law. We use instead
+the field differential on a time interval strictly after the point
+where we condition. This is the step that requires a supporting
+hypothesis in Theorem~\ref{thm:contact}.
+
+\section{Local derivatives and curvature}
+
+For $1\le a\le d$ define commuting real linear maps on Hermitian
+matrices by
+\begin{equation*}
+ T_a M=F_aM+MF_a,\qquad
+ T_{d+a}M=\ii(F_aM-MF_a).
+\end{equation*}
+Thus $\partial_{h_a}A(h)=E(h)(T_a A)E(h)^*$ for all $1\le a\le m$.
+Set
+\begin{equation*}
+        P_a=A^{-1/2}(T_a A)A^{-1/2},\qquad
+        P_{ab}=A^{-1/2}(T_aT_b A)A^{-1/2}.
+\end{equation*}
+For fixed $x,G$ let $\ang{\cdot}$ denote the unit vector state obtained by
+normalizing $\bigotimes_i(A^{1/2} E(x_i)^*)v_G$. A site index $i$
+on a single-site operator denotes its insertion at that site.
+We have
+\begin{align}
+ \frac{\partial_{ia}Z}{Z}=\ang{P_{a,i}},\quad
+ \frac{\partial_{ia}\partial_{ib} Z}{Z}=\ang{P_{ab,i}},\quad
+ \frac{\partial_{ia}\partial_{jb} Z}{Z}=\ang{P_{a,i}P_{b,j}}
+ \quad (i\ne j). \label{eq:local}
+\end{align}
+In particular all fixed-order normalized derivatives in individual
+coordinates are bounded uniformly in $N,G,x$. The real symmetric
+covariance matrix of the observables $P_{a,i}$, using real parts
+of expectations of products, is positive semidefinite.
+The difference of $\nabla^2\log Z$ from this covariance is block
+diagonal with entries
+$\ang{P_{ab,i}}-\Re\ang{P_{a,i}P_{b,i}}$.
+Consequently
+\begin{equation}\label{eq:semi}
+                     \nabla^2\log Z(x)\succeq -K I_{mN}
+\end{equation}
+for a constant independent of $x,G,N$.
+
+Let $b_{ij}$ be the amplitude coefficient of $B(x_i,x_j)$, equal
+to $\sqrt{t/N}\,G_{ij}$ in the model. A derivative in this coefficient
+acts on the two local metric factors by anticommutation with the
+diagonal matrix of $B$. Direct expansion gives
+\begin{equation}\label{eq:bond}
+  \diag(B)M+M\diag(B)
+    =\sum_a J_{aa}(T_a\otimes T_a)M .
+\end{equation}
+Here $T_a\otimes T_a$ is extended by real linearity from Hermitian
+simple tensors. The real and imaginary congruences cancel the terms
+acting on opposite sides at the two sites.
+Thus at the terminal point
+\begin{align}
+ L_{ij}:=\frac{\partial_{b_{ij}} Z}{Z}
+    &=\sum_a J_{aa}\ang{P_{a,i}P_{a,j}},\nonumber\\
+ S_{ij}:=\frac{\partial_{b_{ij}}^2 Z}{Z}
+    &=\sum_{a,b}J_{aa}J_{bb}\ang{P_{ab,i}P_{ab,j}} .
+    \label{eq:LL}
+\end{align}
+
+\begin{lemma}\label{lem:tau}
+Write $W_{ij}=G_{ij}/\sqrt N$ above the diagonal and extend $W$
+symmetrically with zero diagonal. In the amplitude $\tau=\sqrt t$,
+\begin{equation*}
+      \partial_\tau^2\log Z(x)\ge -K N\|W\|_{\op}^2
+\end{equation*}
+uniformly in $x$ and $\tau$.
+\end{lemma}
+\begin{proof}
+Put $O_{ij}=\sum_a J_{aa}P_{a,i}P_{a,j}$.
+Subtract the variance of $\sum_{i<j}W_{ij}O_{ij}$ from the second
+derivative. Disjoint edges cancel by \eqref{eq:local} and
+\eqref{eq:bond}. The equal-edge terms cost at most
+$K\sum_{i,j}W_{ij}^2$. On two distinct edges meeting at $i$ the
+remaining terms have the form
+\begin{equation*}
+  J_{aa}J_{bb} W_{ij}W_{ik}
+    \Re\ang{(P_{ab,i}-P_{a,i}P_{b,i})P_{a,j}P_{b,k}} .
+\end{equation*}
+We may include $j=k$ at an additional cost $K\sum_{i,j}W_{ij}^2$.
+For $U_{a,i}=\sum_j W_{ij}P_{a,j}$, the expectation with the sums
+over $j,k$ is bounded by $K\ang{U_{a,i}^2}^{1/2}
+\ang{U_{b,i}^2}^{1/2}$ by Cauchy--Schwarz. The zero diagonal of $W$
+allows the central factor to commute with both sums.
+Finally $\sum_i\ang{U_{a,i}^2}\le\|W\|_{\op}^2
+\sum_j\ang{P_{a,j}^2}\le K N\|W\|_{\op}^2$. This proves the claim.
+\end{proof}
+
+\section{Parisi calculus}
+
+For fixed $N,G$ the terminal function is smooth with bounded
+derivatives of every positive order. The solution of
+\eqref{eq:pde} has the same spatial regularity. One construction
+is to truncate the quadratic gradient term smoothly outside a ball
+containing the terminal gradients. With Lipschitz nonlinearity
+the heat integral equation has a unique solution by iteration on
+short intervals in the supremum norm of the function and its
+gradient after subtracting the terminal heat evolution.
+The gradient bound for the Gaussian kernel over an interval of
+length $h$ is $K_N h^{-1/2}$ in $L^1$. It gives the contraction
+and permits successively differentiating the integral equation,
+with the highest derivative estimated by the same integral bound.
+Each first directional derivative solves a linear equation with
+bounded drift, so the ball is preserved by the maximum principle.
+This removes the truncation. The same argument justifies
+differentiation in finite scalar parameters of the coefficients
+and terminal data. For a parameter appearing in the second-order
+coefficient, one first subtracts the two equations, with the
+difference of the coefficients acting on the known solution.
+Its second spatial derivatives are bounded.
+All these assertions are for fixed $N$. Uniform estimates will
+be specified separately.
+
+Let $u$ be a scalar parameter in $Z$ only and
+put $M_s=\partial_u\Phi(s,X(s))$. Differentiating \eqref{eq:pde}
+and using It\^o's formula shows that $M$ is a martingale with
+terminal value $Z_u/Z$, and $\partial_u^2\Phi(s,X(s))$ has drift
+$-s\dd[M]_s$. Integration by parts gives
+\begin{equation}\label{eq:parisi}
+ \partial_u^2\Phi(s,X(s))
+   =\E_s\frac{Z_{uu}}Z-s M_s^2-\int_s^1\E_s M_r^2\dd r .
+\end{equation}
+All ratios inside conditional expectations are evaluated at $X(1)$.
+The same formula holds by polarization for two parameters.
+A pointwise lower curvature bound for $\log Z$ holds also for
+$\Phi$, since $\E_s M_1^2\ge s M_s^2+\int_s^1\E_s M_r^2\dd r$.
+Applying this at zero in Lemma~\ref{lem:tau} shows that the
+pressures are uniformly semiconvex in $\tau$.
+Here $\sup_N\E\|W\|_{\op}^2<\infty$, as follows by a $1/4$-net of
+size at most $9^N$ on the sphere and the Gaussian tail bound for
+each unit quadratic form, whose variance is at most $2/N$.
+
+The variables $m_i(s)$ in \eqref{eq:path} are bounded martingales,
+by applying the same first derivative calculation to translations
+of the terminal data. Put $H_s=\nabla_x^2\Phi(s,X(s))$. The
+martingale differential of the stacked vector $m(s)$ is
+$H_s(I_N\otimes Q(s))\,dB(s)$.
+Thus
+\begin{equation}\label{eq:hs}
+       \int_0^1\E|H_s|^2\dd s\le K N/\eps .
+\end{equation}
+Formula \eqref{eq:parisi} for translations, summed on the diagonal
+site blocks, gives
+\begin{equation}\label{eq:trace}
+       \frac1N\sum_i(H_s)_{ii}
+      =\E_s\left(C_*-\int_s^1 R_r\dd r\right)-sR_s .
+\end{equation}
+
+\begin{proposition}\label{prop:deriv}
+The finite pressures satisfy
+\begin{align}
+ \partial_t p_N
+ &=\frac1{2N^2}\sum_{i<j}\E\left(S_{ij}
+              -\int_0^1(\E_s L_{ij})^2\dd s\right),\label{eq:timeN}\\
+ 2\partial_Q p_N[k]
+ &= v_k(1):\E C_*-\int_0^1 v_k(s):\E R_s\dd s. \label{eq:spaceN}
+\end{align}
+\end{proposition}
+\begin{proof}
+Gaussian differentiation in the edge coefficients and
+\eqref{eq:parisi} at zero prove \eqref{eq:timeN}. For the field
+derivative, the equation obtained by linearizing \eqref{eq:pde}
+has zero terminal data and source
+$\frac12\sum_i\dot v_k:(\nabla_{ii}^2\Phi+s m_i m_i\topT)$.
+Apply \eqref{eq:trace} and interchange the two time integrations.
+\end{proof}
+
+The right sides in Proposition~\ref{prop:deriv} are bounded by $K$
+and $K\|v_k\|_\infty$, respectively. For $A$ in a compact subset of
+the positive definite cone, the log derivative per site in any
+unit Hermitian direction is bounded by comparison under congruence
+by $A^{-1/2}$. This gives local equicontinuity. The field estimate
+along $Q\mapsto\sqrt{u}Q$, $0<u\le1$, bounds the difference from
+zero field by $K\|q\|_\infty$, since for fixed $N$ the pressures
+tend to zero-field pressure as $u\downarrow0$ by the bounded first
+spatial derivatives. The values at $t=0,Q=0$ are fixed.
+Consequently subsequences converging pointwise and uniformly on compact
+sets exist by separability and a diagonal argument.
+
+\section{Two kinds of terminal variations}
+
+Consider a small perturbation of $A$ or of $Q$, with corresponding
+solution $\Phi^\delta$. In the field case put
+$Q^\delta=(I+\delta k)Q$ and define
+\begin{equation*}
+ V_i(s)=\int_0^s k(r)\dd X_i(r),\qquad
+ X_i^\delta(s)=X_i(s)+\delta V_i(s).
+\end{equation*}
+In the metric case take $Q^\delta=Q$ and $X^\delta=X$. These processes
+are evaluated under the original diffusion. Write
+\begin{equation*}
+ D_s=\Phi^\delta(s,X^\delta(s))-\Phi(s,X(s)),\qquad
+ \gamma_i(s)=(Q^\delta)\topT\nabla_i\Phi^\delta(s,X^\delta(s))
+                  -Q\topT m_i(s).
+\end{equation*}
+It\^o's formula and completion of the square give
+\begin{equation*}
+ \dd D_s=\sum_i\gamma_i(s)\cdot\dd B_i(s)
+                -\frac s2\sum_i|\gamma_i(s)|^2\dd s.
+\end{equation*}
+For each $0<a<1$, $e^{aD_s}$ is a positive local supermartingale on
+$[a,1]$. In particular
+\begin{equation}\label{eq:exp}
+                  \E_a e^{aD_1}\le e^{aD_a}.
+\end{equation}
+
+\begin{lemma}\label{lem:small}
+For fixed small $\delta$,
+\begin{equation*}
+  \E\left|\frac{D_a}{N}
+       -\big(p_N^\delta-p_N\big)\right|
+          \le K(\sqrt a+N^{-1/2}) .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Uniform local bounds from \eqref{eq:local} and \eqref{eq:parisi}
+give a bound on every diagonal block of the spatial Hessians.
+Thus $|\partial_s\Phi|+|\partial_s\Phi^\delta|\le KN$.
+Also
+$\E\sum_i(|X_i(a)|^2+|X_i^\delta(a)|^2)\le KNa$ by
+\eqref{eq:path}. The bound on each local first derivative now
+gives $\E|D_a-D_0|\le KN\sqrt a$. Finally each derivative of
+$\Phi(0,0)$ or $\Phi^\delta(0,0)$ in a standard normal $G_{ij}$
+is bounded by $K/\sqrt N$ by \eqref{eq:LL} and the first derivative
+martingale. Gaussian Poincar\'e gives the result.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal}
+At a point as in Theorem~\ref{thm:contact} we have the following
+convergences along the given subsequence.
+\begin{enumerate}
+\item For any Hermitian $P$, the spectral measurement of
+$N^{-1}\sum_i P_i$ in the terminal vector state converges in mean
+square to the supporting derivative in the direction $A^{1/2}PA^{1/2}$.
+The expectation here includes the measurement.
+\item For any continuous matrix function $k$,
+\begin{equation}\label{eq:Uk}
+      U_k=\frac1N\sum_i m_i(1)\cdot V_i(1)
+                 \ \longrightarrow\ p_Q[k]
+                    \qquad\text{in }L^2 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the metric choose $A^\delta=A^{1/2}\exp(\delta P)A^{1/2}$.
+The supporting derivative along this curve is the stated one
+by local Lipschitz continuity. If $Y$ is the spectral measurement,
+then
+\begin{equation*}
+   e^{aD_1}=\ang{\exp(\delta\sum_i P_i)}^a
+         \ge \ang{\exp(a\delta\sum_i P_i)}
+         =\E\left[e^{a\delta NY}\mid\cG_1\right],
+\end{equation*}
+by concavity of the power. For the field put $Y=U_k$.
+By \eqref{eq:semi} we have
+\begin{equation*}
+         D_1\ge N(\delta Y-\delta^2 W_*),\qquad
+         W_*=\frac K{2N}\sum_i|V_i(1)|^2 .
+\end{equation*}
+The variables $W_*$ have uniformly bounded second moments since the
+drifts in the stochastic integrals are bounded and the noise
+coefficients deterministic. For the metric case take $W_*=0$.
+In both cases \eqref{eq:exp} implies
+\begin{equation}\label{eq:exp2}
+        \E_a \exp\big(aN(\delta Y-\delta^2W_*)\big)
+                                  \le \exp(aD_a).
+\end{equation}
+
+Let $L$ be the corresponding supporting derivative. Fix $b>0$ and
+$M>0$. Choose $\delta>0$ small enough that $\delta M<b/4$ and that
+$p_N^\delta-p_N\le\delta(L+b/4)$ for all sufficiently large $N$ in
+the subsequence. On the event $D_a/N\le\delta(L+b/2)$, the conditional
+probability of $Y>L+b$ and $W_*\le M$ is bounded by
+$\exp(-aN\delta b/4)$ by \eqref{eq:exp2}. First send $N$ to infinity
+and then $a$ to zero using Lemma~\ref{lem:small}. The remaining
+upper bound is $\sup_N\mathbb P(W_*>M)$, which tends to zero.
+Using $\delta<0$ gives the lower tail. Both choices of $Y$ have
+uniformly bounded fourth moments, so convergence holds in $L^2$.
+\end{proof}
+
+Taking $P=P_{ab}$ in Lemma~\ref{lem:terminal} gives a deterministic
+matrix $C$ with $C_*\to C$ in $L^2$, by conditioning on $\cG_1$.
+Taking the second spectral moment as well and using the bound for
+the equal-site terms gives
+\begin{equation}\label{eq:self}
+        \frac2{N^2}\sum_{i<j}\E S_{ij}
+                  \ \longrightarrow\ \xi(C).
+\end{equation}
+
+\section{Conditioning before a field variation}
+
+We prove the second convergence of \eqref{eq:conc}. For any
+deterministic $k$ supported in $[s,1]$, martingale conditioning
+and the bracket of the noise in $V_i$ with $m_i$ give
+\begin{align}
+ \E_s U_k
+ &=\E_s\int_s^1 k(r)\dot q(r):
+      \left(r R_r+\frac1N\sum_i (H_r)_{ii}\right)\dd r \nonumber\\
+ &=\int_s^1 k(r)\dot q(r):
+      \E_s\left(C_*-\int_r^1 R_u\dd u\right)\dd r .
+      \label{eq:read}
+\end{align}
+The last equality is \eqref{eq:trace}. Both sides are continuous
+in deterministic $k$ in $L^2([0,1])$. Indeed by It\^o isometry and
+the drift bound,
+\begin{equation*}
+                 \E|U_k|^2\le K\int_0^1 |k(r)|^2\dd r .
+\end{equation*}
+Consequently $\Var(U_k)\to0$ also for deterministic $L^2$ tests.
+
+Fix $0\le s<1$, $0<h\le1-s$. Since $\dot q^{-1}$ is uniformly
+bounded, testing \eqref{eq:read} with
+$k(r)\dot q(r)=M\mathbf1_{[s,s+h]}(r)/h$
+for a matrix basis $M$ shows that
+\begin{equation*}
+  \E_s C_*-\frac1h\int_s^{s+h}\E_s\int_r^1 R_u\dd u\dd r
+\end{equation*}
+has variance tending to zero entrywise. Since $R_u$ is bounded,
+the difference from $\E_s(C_*-\int_s^1R_u\dd u)$ is at most $Kh$.
+Let $h$ decrease to zero and use $C_*\to C$. It follows that
+\begin{equation}\label{eq:future}
+    \E\left|\E_s\int_s^1(R_u-\E R_u)\dd u\right|^2\longrightarrow0 .
+\end{equation}
+Apply this both at $s$ and at $s+h$, conditioning the second
+expression once more at $s$. For fixed $h>0$ we deduce
+\begin{equation*}
+   \E\left|\frac1h\E_s\int_s^{s+h}(R_u-\E R_u)\dd u\right|^2
+                    \longrightarrow0 .
+\end{equation*}
+This convergence can be integrated over $s\in[0,1-h]$ by boundedness.
+
+For $s\le u$ the martingale property gives
+\begin{equation*}
+    \E_s R_u-R_s=\frac1N\sum_i \E_s
+        (m_i(u)-m_i(s))(m_i(u)-m_i(s))\topT\succeq0 .
+\end{equation*}
+Its expected trace is the difference of the bounded increasing
+function $\Tr\E R$ at $u,s$. Integrating the difference at a fixed
+lag $v\le h$ over $[0,1-h]$ costs at most $Kv$. Boundedness and
+averaging the lags thus give
+\begin{equation*}
+ \int_0^{1-h}\E\left|R_s-\frac1h\E_s\int_s^{s+h}R_u\dd u\right|^2
+                                     \dd s\le Kh.
+\end{equation*}
+Combining the last two estimates and sending $h$ to zero shows
+$\int_0^1\E|R_s-\E R_s|^2\dd s\to0$.
+
+The deterministic matrix paths $\E R_s$ are relatively compact in
+$L^2$ by bounded monotonicity, applied to scalar quadratic forms
+and then polarized. Their limit is unique. Indeed setting $s=0$
+in \eqref{eq:read}, taking expectations and using
+\eqref{eq:Uk} gives \eqref{eq:space} for every limit $R$.
+Testing against functions $k\dot q$ determines the continuous
+matrix function $C-\int_s^1 R_u\dd u$, hence its endpoint and its
+almost everywhere derivative. This proves the second part of
+\eqref{eq:conc}.
+
+\section{Conditional bond derivatives}
+
+For the stacked random vector $m(s)$ define the real symmetric matrix
+\begin{equation*}
+ K_s=\E_s\big(\Re\ang{P_{a,i}P_{b,j}}\big)_{ia,jb}
+                            -m(s)m(s)\topT .
+\end{equation*}
+It is positive semidefinite by the covariance argument in
+Section~2 and conditioning. Define $D_*$ to be the block-diagonal
+difference of $\nabla^2 Z/Z$ and
+$(\Re\ang{P_{a,i}P_{b,j}})_{ia,jb}$ at the terminal point.
+Then $\|D_*\|_{\op}\le K$ and $|D_*|^2\le KN$.
+By \eqref{eq:parisi} applied to translations,
+\begin{equation*}
+             H_s-\E_s D_*
+                  =sK_s+\int_s^1\E_s K_r\dd r\succeq s K_s .
+\end{equation*}
+For $0<b<1$ this and \eqref{eq:hs} imply
+\begin{equation*}
+        \int_b^1\E|K_s|^2\dd s
+                  \le K b^{-2} N(1+\eps^{-1}).
+\end{equation*}
+The blocks with $i\ne j$ are exactly the errors in replacing the
+conditional first term in \eqref{eq:LL} by products. In detail,
+\begin{equation*}
+   \frac1{N^2}\sum_{i<j}\int_0^1\E
+       \big|\E_s L_{ij}-m_i(s)\topT Jm_j(s)\big|^2\dd s
+      \le K b+\frac{K(1+\eps^{-1})}{Nb^2},
+\end{equation*}
+using boundedness on $[0,b]$. Send $N$ to infinity and then
+$b$ to zero. All the quantities inside the absolute value are
+bounded, and
+\begin{equation*}
+    \frac1{N^2}\sum_{i,j}\big(m_i(s)\topT Jm_j(s)\big)^2
+                                          =\xi(R_s).
+\end{equation*}
+We conclude using \eqref{eq:conc} that
+\begin{equation*}
+    \frac2{N^2}\sum_{i<j}\int_0^1\E(\E_s L_{ij})^2\dd s
+                             \ \longrightarrow\
+                          \int_0^1\xi(R(s))\dd s .
+\end{equation*}
+
+Finally uniform semiconvexity in $\tau=\sqrt t$ implies convergence
+of $\partial_t p_N$ to the supporting derivative $p_t$ at $t>0$.
+Indeed the lower quadratic supports at finite $N$, tested at
+$\tau\pm h$, bound the limsup and liminf of the derivatives by
+the limiting forward and backward differences with an error $Kh$.
+The upper support makes these bounds coincide as $h\downarrow0$.
+Insert the last display and \eqref{eq:self} into
+\eqref{eq:timeN}. This gives \eqref{eq:time} and completes the
+proof of Theorem~\ref{thm:contact}.
+
+\section{The outstanding comparison}
+
+At smooth upper contacts, \eqref{eq:space} and \eqref{eq:time}
+give a closed equation. A difficulty at lower contacts is already
+visible algebraically. If two pairs $(C_1,R_1),(C_2,R_2)$ give
+spatial differentials, the difference between the average of
+their right sides in \eqref{eq:time} and the right side at their
+mean is
+\begin{equation*}
+        \tfrac14\left(\xi(C_1-C_2)
+                   -\int_0^1\xi(R_1(s)-R_2(s))\dd s\right).
+\end{equation*}
+Even with identical $C$ this has no fixed sign on the abstract
+cone of increasing positive semidefinite paths. In dimension two
+one may take constant paths with a common large multiple of the
+identity added, and differences respectively $\diag(1,0)$ and
+the matrix with unit off-diagonals and zero diagonal.
+This observation concerns the cone and does not exhibit a lower
+contact with either behavior in the history model. A comparison
+argument would have to exploit additional restrictions on the
+differentials that actually coexist, or obtain concentration under
+a different type of conditioning.
+
+\begin{thebibliography}{99}
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa,
+\emph{A formula for the free energy of non-convex vector spin glasses},
+\href{https://arxiv.org/abs/2610.18744v1}{arXiv:2610.18744v1}
+(2026).
+
+\end{thebibliography}
+\end{document}

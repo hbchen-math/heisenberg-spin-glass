@@ -1,0 +1,576 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.96in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={The free energy of the fully connected quantum Heisenberg spin glass at high temperature}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O041}\par\smallskip
+{\raggedright\Large\bfseries The free energy of the fully connected quantum Heisenberg spin glass at high temperature\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We identify the limit free energy for $0<\beta^2\leq15\log(15)/7$ by a strictly concave maximization over time correlations. We compare two disorder moments with a model having independent couplings in the three spin directions and prove factorization of its annealed correlations by deleting one site. We also prove separation of the quenched and annealed pressures at sufficiently low temperature.
+\par\endgroup\smallskip
+
+\section{Model and formula}
+
+Let $\sigma^1,\sigma^2,\sigma^3$ be the Pauli matrices and let $S_i^a=\sigma_i^a/2$ act on the $i$th factor of $(\mathbb C^2)^{\otimes N}$. For independent standard real Gaussians $(g_{ij})_{i<j}$, set
+\begin{equation}
+ H_N:=-\frac1{\sqrt N}\sum_{i<j}g_{ij}\sum_{a=1}^3 S_i^aS_j^a,\qquad Z_N:=\Tr e^{-\beta H_N},\qquad p_N(\beta):=\frac1N\E\log Z_N .
+ \label{eq:model}
+\end{equation}
+The free energy per site is $-p_N(\beta)/\beta$ for $\beta>0$. Set $\tau_n:=2^{-n}\Tr$ on $n$ spins and write
+\begin{equation}
+ t:=\frac{\beta^2}{32},\qquad \lambda:=2t,\qquad \ts:=\frac{15\log 15}{224}.
+ \label{eq:norm}
+\end{equation}
+
+Equip $\X:=\{1,2,3\}\times[0,1]^2$ with counting measure times Lebesgue measure, denoted by $\dd x$. A mark $x=(a,u,v)$ represents two insertions of $\sigma^a$ at times $u,v$. For $y=(b,s,r)$ put $\eps(x,y)=-1$ if $a\ne b$ and exactly one of $s,r$ is strictly between $u,v$, and put $\eps(x,y)=1$ otherwise. Set $\eps=1$ whenever endpoints coincide. For $\bfz=(z_1,\ldots,z_k)$ write
+\begin{equation}
+ W(\bfz):=\prod_{i<j}\eps(z_i,z_j),\qquad U_x(\bfz):=\prod_{i=1}^k\eps(x,z_i).
+ \label{eq:signs}
+\end{equation}
+For bounded measurable $h:\X\to\R$ define
+\begin{equation}
+ D(h):=\sum_{k\geq0}\frac1{k!}\int_{\X^k}W(\bfz)\prod_{i=1}^k h(z_i)\,\dd\bfz,\qquad D_x(h):=D\big(\eps(x,\cdot)h\big),
+ \label{eq:D}
+\end{equation}
+where the empty term is one. The absolute sum is bounded by $\exp(\int |h|)$. The signs encode noncommutation.
+
+\begin{theorem}\label{thm:main}
+For $0\leq t\leq\ts$, the equation
+\begin{equation}
+ Q_t(x)=\frac{D_x(tQ_t)}{D(tQ_t)}
+ \label{eq:fixed}
+\end{equation}
+has a unique measurable solution with values in $[0,1]$. It is a function of the circular separation of $u,v$ alone. For $0\leq\beta\leq\sqrt{15\log(15)/7}$, the quenched and annealed pressures satisfy
+\begin{equation}
+ \lim_{N\to\infty}p_N(\beta)=\lim_{N\to\infty}\frac1N\log\E Z_N
+ =\log 2+\log D(tQ_t)-\frac t2\int_\X Q_t(x)^2\,\dd x .
+ \label{eq:main}
+\end{equation}
+For each such $\beta$, $N^{-1}\log Z_N$ converges to the same value almost surely and in $L^1$. The expected absolute error of the random pressure is $O(N^{-1})$ uniformly on this closed interval. As $\beta\downarrow0$, the right side of \eqref{eq:main} equals
+\begin{equation}
+ \log 2+\frac{3\beta^2}{64}-\frac{\beta^4}{512}+O(\beta^6).
+ \label{eq:expansion}
+\end{equation}
+\end{theorem}
+
+There is an equivalent way to evaluate the formula using a Gaussian process. Write $Q_t(a,u,v)=R_t(|u-v|)$, where $R_t(d)=R_t(1-d)$. Let $X_1,X_2,X_3$ be independent centered real Gaussian processes on $[0,1]$ with covariance $R_t(|u-v|)$. For $0\le u\le v\le1$, let $U(u,v)$ be the absolutely continuous matrix solution of
+\begin{equation}
+ U(u,u)=I,\qquad \partial_v U(u,v)=U(u,v)\frac\beta4\sum_{a=1}^3 X_a(v)\sigma^a\quad\text{for a.e. }v\in[u,1].
+ \label{eq:ode}
+\end{equation}
+Section~\ref{sec:gaussian} verifies the covariance and shows that for any axis $a$ the formula becomes
+\begin{align}
+ R_t(d)&=\frac{\E_X\Tr\big(\sigma^a U(0,d)\sigma^a U(d,1)\big)}{\E_X\Tr U(0,1)},\qquad 0\le d\le1, \label{eq:gaussian-fixed}\\
+ p(\beta)&=\log \E_X\Tr U(0,1)-\frac{3\beta^2}{64}\int_0^1 R_t(d)^2\,\dd d . \label{eq:gaussian-pressure}
+\end{align}
+Here $p(\beta)$ denotes the common limit in \eqref{eq:main}. The expectation is taken before the logarithm in \eqref{eq:gaussian-pressure}. No positivity assumption on a time-ordered trace for a fixed field is required.
+
+Let $\mathcal R$ be the set of continuous $R:[0,1]\to[0,1]$ with $R(0)=1$, $R(d)=R(1-d)$ and positive semidefinite kernel $R(|u-v|)$. Denote by $\E_R$ expectation for the three independent Gaussian fields in \eqref{eq:ode} with this covariance in place of $R_t$.
+
+\begin{theorem}\label{thm:variational}
+For $0\le\beta\le\sqrt{15\log(15)/7}$ we have
+\begin{equation}
+ p(\beta)=\max_{R\in\mathcal R}\left\{\log \E_R\Tr U(0,1)-\frac{3\beta^2}{64}\int_0^1R(d)^2\,\dd d\right\}.
+ \label{eq:variational}
+\end{equation}
+For $\beta>0$ in this interval the functional is strictly concave and its unique maximizer is $R_t$.
+\end{theorem}
+
+The model in \eqref{eq:model} is the scalar-bond version discussed in \cite[Section 1]{Crawford} and \cite[Supplement, Section 1.1]{KMGP}. The argument below does not require analytic continuation in the number of replicas. Section~\ref{sec:comparison} uses only the first two disorder moments. Sections~\ref{sec:cavity} and~\ref{sec:limit} compute the auxiliary pressure that controls both moments.
+
+\section{Comparison of disorder moments}\label{sec:comparison}
+
+For $1\le n\le N$, define an auxiliary exponent with independent standard real Gaussians $g_{ij}^a$ by
+\begin{equation}
+ K_n:=\sqrt{\frac{2t}{N}}\sum_{1\le i<j\le n}\sum_{a=1}^3 g_{ij}^a \sigma_i^a\sigma_j^a,\qquad B_n:=\E\tau_n e^{K_n},\qquad B_0:=1 .
+ \label{eq:base}
+\end{equation}
+The denominator $N$ stays fixed when a site is removed. Set $Y_N:=2^{-N}Z_N$ and $A_r:=\E Y_N^r$ for $r\in\{1,2\}$. The first step is to bound $A_r/B_N^r$ above, and $A_1/B_N$ away from zero.
+
+\begin{lemma}\label{lem:potts-comparison}
+For $q=4^r$ let $X_1,\ldots,X_N$ be independent uniform colors in a set of size $q$, and set
+\begin{equation}
+ C_{q,N}(\lambda):=\E\exp\left(\frac\lambda N\sum_{i<j}(q\one_{\{X_i=X_j\}}-1)\right).
+ \label{eq:potts}
+\end{equation}
+For $r\in\{1,2\}$ and $\lambda\ge0$ we have
+\begin{equation}
+ \left|\frac{A_r}{B_N^r}-1\right|\le C_{4^r,N}(\lambda)-1 .
+ \label{eq:ratio}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Index the $3r$ labels by $\ell=(b,a)$, with replica $b$ and axis $a$. Let $P_{e,\ell}$ be the product of the two Pauli matrices of axis $a$ at the ends of edge $e$ in replica $b$. Set
+\begin{equation*}
+ F(h):=\tau_{rN}\exp\left(\sum_{e,\ell}h_{e,\ell}P_{e,\ell}\right),\qquad
+ L:=\frac{\lambda}{N}\sum_e\sum_{\ell<m}\partial_{e,\ell}\partial_{e,m},
+\end{equation*}
+using any fixed order on the labels. Take the $h_{e,\ell}$ centered Gaussian, independent across edges, with covariance on each edge equal to $(\lambda/N)((1-s)I+s\one\one^{\mathsf T})$ for $s\in[0,1]$. Denote this expectation by $\E_s$. Then $\E_0 F=B_N^r$ and $\E_1 F=A_r$.
+
+For Hermitian $K$ and matrices $M_1,\ldots,M_k$ of operator norm at most one, the ordered trace with insertions has absolute value at most $\tau e^K$. Indeed, for $v_j\ge0$ summing to one, Schatten H\"older with normalized trace gives
+\begin{equation}
+ \left|\tau\big(e^{v_0K}M_1e^{v_1K}\cdots M_ke^{v_kK}\big)\right|\le\prod_{j=0}^k(\tau e^K)^{v_j}=\tau e^K .
+ \label{eq:holder}
+\end{equation}
+A zero interval uses the operator norm. Differentiation of the exponential inserts the indicated matrices at independent uniform times, with chronological ordering. This follows by iterating $\partial_w e^{K+wM}|_{w=0}=\int_0^1 e^{sK}M e^{(1-s)K}\,\dd s$ and partitioning the time cube into simplexes. Thus every mixed coordinate derivative of $F$ is bounded in absolute value by $F$.
+
+Gaussian differentiation gives $\partial_s^k\E_s F=\E_s L^k F$ on $(0,1)$, with continuous extensions to the endpoints by Gaussian domination. Taylor's formula yields
+\begin{equation}
+ A_r=\sum_{k\ge0}\frac1{k!}\E_0 L^kF .
+ \label{eq:taylor}
+\end{equation}
+Indeed, the remainder after order $k-1$ is at most $\sup_s\E_s F\,[(\lambda/N)\binom N2\binom{3r}2]^k/k!$, which tends to zero at fixed $N$. The supremum is finite by bounding the exponent norm by $\sum_{e,\ell}|h_{e,\ell}|$.
+
+Identify the Pauli matrices modulo scalar phases with the three nonzero elements of $\mathbb F_2^2$. Each label has a vector $v_\ell\in G:=(\mathbb F_2^2)^r$, supported in its replica. Local conjugation by a Pauli matrix at one site and in one replica multiplies each incident coordinate by a sign. At $s=0$ the law is invariant under every such sign change, and the trace is invariant under conjugation. Hence the expectation of a derivative vanishes unless, at every site, the incident derivative labels sum to zero in $G$. In fact, any nonzero Pauli label anticommutes with another Pauli matrix, which gives a sign change if this sum is nonzero.
+
+Each differentiation pair in $L$ contributes $v_\ell+v_m$ at its two endpoints. For $r=1,2$ the unordered pairs of distinct labels are in bijection with $G\setminus\{0\}$. A vector supported in one replica determines the other two axes there, and a vector supported in two replicas specifies both axes directly. By \eqref{eq:holder} each surviving expectation in \eqref{eq:taylor} has absolute value at most $B_N^r$. To count the surviving terms, take $X_i$ uniform in $G$ and use
+\begin{equation*}
+ \E(-1)^{X_i\cdot v}=\one_{\{v=0\}},\qquad \sum_{v\in G\setminus\{0\}}(-1)^{(X_i+X_j)\cdot v}=q\one_{\{X_i=X_j\}}-1 .
+\end{equation*}
+Expanding \eqref{eq:potts} in powers of $\lambda/N$ now counts exactly the choices satisfying the zero-sum condition. Omitting its constant term proves \eqref{eq:ratio}.
+\end{proof}
+
+\begin{lemma}\label{lem:entropy}
+For $q\in\{4,16\}$, let $c_q:=(q-1)\log(q-1)/(q-2)$. If $0\le\lambda<2c_q/q$, then
+\begin{equation}
+ C_{q,N}(\lambda)\le e^{-\lambda(q-1)/2}\left(1-\frac{q\lambda}{2c_q}\right)^{-(q-1)/2}.
+ \label{eq:color-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the uniform vector $u$ and a probability vector $p$ on $q$ colors, we first show that
+\begin{equation}
+ \sum_i p_i\log(qp_i)\ge c_q|p-u|^2 .
+ \label{eq:entropy}
+\end{equation}
+A minimizer of the difference is interior since transferring mass $\delta$ to a zero coordinate changes the difference by $\delta\log\delta+O(\delta)$. At a minimizer, $\log p_i-2c_qp_i$ is constant. If the coordinates are unequal there are two distinct values. The larger lies strictly above $1/(2c_q)$ and cannot occur twice, since the second derivative along the difference of two such coordinates would be negative. We are reduced to $p=(a,(1-a)/(q-1),\ldots,(1-a)/(q-1))$. The difference is
+\begin{equation*}
+ f(a):=a\log(qa)+(1-a)\log\frac{q(1-a)}{q-1}-\frac{qc_q}{q-1}(a-1/q)^2.
+\end{equation*}
+Its derivative vanishes at $1/q,1/2,1-1/q$ and has no other zeros since $f''(a)=1/(a(1-a))-2qc_q/(q-1)$ has at most two zeros. The derivative is negative near zero and positive near one, with all three zeros simple by Rolle's theorem. The two minima both have value zero, proving \eqref{eq:entropy}.
+
+Let $V_i:=\sqrt q(e_{X_i}-u)$, where $e_j$ is a coordinate vector, and let $P$ be orthogonal projection onto the zero-sum subspace. By the elementary variational identity for a finite log-sum, obtained by tilting the uniform measure by the exponential, we have
+\begin{equation*}
+ \log \E e^{v\cdot V_i}=\sup_p\left\{\sqrt q\,v\cdot(p-u)-\sum_j p_j\log(qp_j)\right\}
+ \stackrel{\eqref{eq:entropy}}{\le}\frac{q|Pv|^2}{4c_q}.
+\end{equation*}
+Since $V_i\cdot V_j=q\one_{\{X_i=X_j\}}-1$, a standard Gaussian $G$ in $\R^q$ independent of the colors gives
+\begin{equation*}
+ C_{q,N}(\lambda)=e^{-\lambda(q-1)/2}\E_G\left(\E_{X_1}e^{\sqrt{\lambda/N}\,G\cdot V_1}\right)^N
+ \le e^{-\lambda(q-1)/2}\E_G e^{q\lambda|PG|^2/(4c_q)}.
+\end{equation*}
+Integrating over the $q-1$ independent standard Gaussian coordinates proves \eqref{eq:color-bound}.
+\end{proof}
+
+\begin{proposition}\label{prop:compare}
+Write $\beta_*:=\sqrt{32\ts}$. Uniformly for $0\le\beta\le\beta_*-N^{-1/2}$, we have
+\begin{equation}
+ \E\big|\log Y_N-\log B_N\big|\le C,\qquad
+ \big|\log\E Y_N-\log B_N\big|\le C.
+ \label{eq:comparison}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $q=4$, the right side of \eqref{eq:color-bound} is increasing for $0\le\lambda\le2\ts$ and is less than $1.4$ at $2\ts$. Thus $0.6B_N\le A_1\le1.4B_N$ by \eqref{eq:ratio} on the entire interval $0\le\beta\le\beta_*$.
+
+For $q=16$ write $\lambda_*:=2c_{16}/16=2\ts<1/2$. In the range of the proposition $\lambda_*-\lambda=(\beta_*^2-\beta^2)/16\ge\beta_*/(16\sqrt N)$. We claim that
+\begin{equation}
+ C_{16,N}(\lambda)+\lambda\big|C_{16,N}'(\lambda)\big|\le C .
+ \label{eq:potts-der}
+\end{equation}
+Use the Gaussian integral in Lemma~\ref{lem:entropy} with $M(v):=\E e^{v\cdot V_1}$. The gradient of $\log M$ vanishes at zero and its Hessian is a tilted covariance matrix of norm at most $15$. At zero the Hessian is the projection $P$. Thus $\log M(v)\le |v|^2$ for $|v|\le\delta$ for some $\delta>0$, and $|\nabla\log M(v)|\le15|v|$ everywhere. With $v=\sqrt{\lambda/N}\,G$, the factor from applying $\lambda\partial_\lambda$ to $e^{-15\lambda/2}M(v)^N$ is bounded by $C(1+|G|^2)$, since $\lambda\partial_\lambda v=v/2$. For $|G|\le\delta\sqrt N$ we have $M(v)^N\le e^{\lambda_*|G|^2}$, integrable with this polynomial factor. For $|G|>\delta\sqrt N$ the global bound in Lemma~\ref{lem:entropy} gives
+\begin{equation*}
+ e^{-|G|^2/2} M(v)^N\le e^{-(1-\lambda/\lambda_*)|G|^2/2}\le e^{-c|G|^2/\sqrt N}.
+\end{equation*}
+Integrating the right side with the polynomial factor on this region costs at most $C N^{9/2}e^{-c'\sqrt N}$ by rescaling $G=N^{1/4}z$. These bounds prove \eqref{eq:potts-der}, including $\lambda=0$ by continuity. In particular $A_2\le C B_N^2$ by \eqref{eq:ratio}.
+
+We also need a gradient bound. For jointly Gaussian bond arrays $g,g'$, each having independent standard normal entries, with $\E g_e g'_f=\rho\one_{\{e=f\}}$, write $A_2(\rho):=\E Y_N(g)Y_N(g')$. Differentiating the cross-covariances gives
+\begin{equation}
+ A_2'(1-)=\E|\nabla Y_N(g)|^2.
+ \label{eq:gradient}
+\end{equation}
+At each fixed $N$, continuity at $\rho=1$ follows from the exponential bound in the proof of Lemma~\ref{lem:potts-comparison}. The expansion \eqref{eq:taylor} for $r=2$ now weights each differentiation pair from distinct replicas by $\rho$. Indeed the endpoint covariance within a single replica is unchanged, and the cross-covariances at the endpoint are $\rho\lambda/N$. Differentiating a term of order $k$ at $\rho=1$ therefore costs at most $k$. Absolute summability after differentiation holds at fixed $N$ by the factorial remainder bound in Lemma~\ref{lem:potts-comparison}. Multiplication of the order-$k$ counting term by $k$ is exactly the effect of $\lambda\partial_\lambda$ on that series. We obtain
+\begin{equation}
+ \E|\nabla Y_N|^2\le B_N^2\,\lambda C_{16,N}'(\lambda)\stackrel{\eqref{eq:potts-der}}{\le} C B_N^2 .
+ \label{eq:grad-bound}
+\end{equation}
+
+Cauchy--Schwarz gives $\mathbb P(Y_N\ge A_1/2)\ge A_1^2/(4A_2)$. By \eqref{eq:grad-bound} there exist $M<\infty$ and $c>0$, independent of $N,\beta$ in the stated range, such that the set
+\begin{equation*}
+ \mathcal G:=\{g:Y_N(g)\ge0.3 B_N,\ |\nabla Y_N(g)|\le M B_N\}
+\end{equation*}
+has Gaussian probability at least $c$. The function $\log Y_N$ is convex, since the second derivative of a log trace exponential along a Hermitian direction is its nonnegative Duhamel variance. Equivalently, in an eigenbasis of the exponent its second derivative consists of the classical variance of the diagonal entries of the direction and a sum of nonnegative multiples of the squared off-diagonal entries. The tangent inequalities at points of $\mathcal G$ imply
+\begin{equation*}
+ \log Y_N(g)\ge\log(0.3B_N)-(M/0.3)\operatorname{dist}(g,\mathcal G).
+\end{equation*}
+The distance $d$ is $1$-Lipschitz and zero with probability at least $c$, so $c(\E d)^2\le\operatorname{Var}(d)\le1$ by the Gaussian Poincar\'e inequality. This bounds the expected negative part of $\log(Y_N/B_N)$. The positive part is bounded by $Y_N/B_N$ with expectation at most $1.4$. The two bounds prove \eqref{eq:comparison}.
+\end{proof}
+
+\section{One-site deletion and factorization}\label{sec:cavity}
+
+For fixed $N$ and $n\le N$, let $F_{n,m}(\bfx)$ denote the annealed normalized trace for $K_n$ with marks $\bfx=(x_1,\ldots,x_m)$ on $m$ distinct sites, divided by $B_n$. More precisely, write the $2m$ insertion times in increasing order $s_1,\ldots,s_{2m}$ and the corresponding Pauli matrices as $P_1,\ldots,P_{2m}$. With $s_0=0$ define
+\begin{equation}
+ F_{n,m}(\bfx):=\frac1{B_n}\E\tau_n\left[\left(\prod_{j=1}^{2m}e^{(s_j-s_{j-1})K_n}P_j\right)e^{(1-s_{2m})K_n}\right].
+ \label{eq:marks}
+\end{equation}
+Ties between distinct sites are immaterial since the insertions commute there. Permutation invariance makes the function symmetric in its marks. Put $F_{n,0}=1$, $F_{n,m}=0$ for $m>n$, $q_n(x):=F_{n,1}(x)$ for $n\ge1$, and $\alpha_n:=B_n/B_{n-1}$. By \eqref{eq:holder}, $|F_{n,m}|\le1$. Diagonalizing $K_n$ in the two-insertion expression gives $0\le q_n\le1$. Conditional Jensen applied to the centered incident couplings gives $\alpha_n\ge1$. We will use a more precise lower bound.
+
+\begin{lemma}\label{lem:q-lower}
+For $x=(a,u,v)$, $d=|u-v|$ and $w=t(n-1)/N$, we have
+\begin{equation}
+ q_n(x)\ge e^{-8w\min(d,1-d)},\qquad \int_\X q_n(x)\,\dd x\ge 3\,\frac{1-e^{-4w}}{4w},
+ \label{eq:q-lower}
+\end{equation}
+with the quotient at $w=0$ defined by continuity.
+\end{lemma}
+\begin{proof}
+Let $P=\sigma_i^a$, $\rho=e^{K_n}/\Tr e^{K_n}$ and let $\E^\circ$ denote disorder expectation tilted by $\tau_n e^{K_n}/B_n$. By cyclicity the two-insertion trace is symmetric under $d\mapsto1-d$, so take $d\le1/2$. Write $\kappa_j$ for the eigenvalues of $K_n$ and $\rho_j$ for those of $\rho$ in the same basis. Since $\sum_{j,l}\rho_j|P_{jl}|^2=1$, Jensen gives
+\begin{equation*}
+ q_n(x)=\E^\circ\sum_{j,l}\rho_j|P_{jl}|^2e^{d(\kappa_l-\kappa_j)}
+ \ge \exp\big(-d\,\E^\circ\Tr \rho(K_n-PK_nP)\big).
+\end{equation*}
+The difference inside the trace is twice the sum of the $2(n-1)$ incident terms with axis different from $a$. For any such Pauli product $A$ and coefficient $h$ of variance $2t/N$, Gaussian integration by parts and \eqref{eq:holder} give
+\begin{equation*}
+ \E^\circ\Tr(\rho h A)=\frac{2t}{NB_n}\int_0^1\E\tau_n(e^{sK_n}A e^{(1-s)K_n}A)\,\dd s\le\frac{2t}{N}.
+\end{equation*}
+The exponent is therefore at least $-8wd$. Integration uses the density $2$ of the circular separation on $[0,1/2]$ and gives \eqref{eq:q-lower}.
+\end{proof}
+
+For a site being removed, use $x=\varnothing$ to indicate no insertion, with $U_\varnothing=1$. For a list $\bfy$ of $m$ marks on other sites define $F_n(\varnothing,\bfy):=F_{n,m}(\bfy)$ and $F_n(x,\bfy):=F_{n,m+1}(x,\bfy)$ if $x\in\X$.
+
+\begin{lemma}\label{lem:deletion}
+Let $2\le n\le N$, $0\le m<n$, $0\le t\le\ts$ and $w=t(n-1)/N$. Uniformly for $x\in\X\cup\{\varnothing\}$ and $\bfy\in\X^m$, we have
+\begin{equation}
+ \alpha_n F_n(x,\bfy)=\sum_{k\ge0}\frac{w^k}{k!}\int_{\X^k} W(\bfz)U_x(\bfz) F_{n-1,m+k}(\bfy,\bfz)\,\dd\bfz
+ +O\left(\frac{m+1}{N}\right).
+ \label{eq:delete}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Designate site $n$ for deletion. Expand the exponential intervals in \eqref{eq:marks} in the couplings incident to $n$, keeping $K_{n-1}$ in the intervals between successive insertions. Equivalently, use the mixed derivative formula preceding \eqref{eq:taylor} with the original marks fixed. The new insertion times range independently over $[0,1]$. At order $2k$, Wick's rule pairs matrices with the same neighbor and axis. The $(2k)!/(2^k k!)$ pairings give the common coefficient
+\begin{equation*}
+ \frac1{(2k)!}\frac{(2k)!}{2^k k!}\left(\frac{2t}N\right)^k=\frac{(t/N)^k}{k!}.
+\end{equation*}
+The averaged trace of each term after dividing by $B_{n-1}$ has absolute value at most one by \eqref{eq:holder}. Thus the summed absolute bound for the paired expansion is $e^{3w}$. Before pairing, termwise Gaussian integration at fixed $N$ is justified by the exponential of the sum of the absolute incident coefficients times $\tau_{n-1} e^{K_{n-1}}$.
+
+At site $n$ the trace is the normalized trace of a word of paired Pauli matrices. Moving the two members of a pair together changes the sign once per crossing with a pair of a different axis. A nested pair contributes two commutations, and a disjoint pair contributes none. Removing pairs successively, using $(\sigma^a)^2=I$, gives exactly $W(\bfz)U_x(\bfz)$. This argument holds outside the null set of new time ties.
+
+Summing the neighbors gives $(n-1)^k$ times expectation over $k$ independent uniform neighbors. If all are distinct and avoid the $m$ marked sites, the remaining trace is precisely $F_{n-1,m+k}(\bfy,\bfz)$. The probability of any collision is at most $(mk+\binom{k}{2})/(n-1)$. The total error made by using this expression on all choices is at most
+\begin{equation*}
+ \frac2{n-1}\sum_{k\ge0}\frac{(3w)^k}{k!}\left(mk+\binom{k}{2}\right)
+ =\frac{2e^{3w}}{n-1}\left(3mw+\frac{(3w)^2}{2}\right)\le C\frac{m+1}{N}.
+\end{equation*}
+This also covers $m+k>n-1$ and proves \eqref{eq:delete}.
+\end{proof}
+
+\begin{proposition}\label{prop:factor}
+There is a constant $C$ such that, for $0\le t\le\ts$ and $1\le m\le n\le N$, we have
+\begin{equation}
+ \sup_{\bfx\in\X^m}\left|F_{n,m}(\bfx)-\prod_{j=1}^m q_n(x_j)\right|\le \frac{C m^2}{N}.
+ \label{eq:factor}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. A recursion for the error.}
+For $0\le m<n$ let
+\begin{equation*}
+ \Delta_{n,m}:=\sup_{x,\bfy}|F_{n,m+1}(x,\bfy)-q_n(x)F_{n,m}(\bfy)|,\qquad
+ d_n:=\max_{0\le m<n}\frac{\Delta_{n,m}}{m+16}.
+\end{equation*}
+We have $d_1=0$. For $n\ge2$ subtract $q_n(x)$ times \eqref{eq:delete} with $x=\varnothing$ from the same formula with $x\in\X$. The resulting sum for $m=0$ is $O(1/N)$ since its left side vanishes. Subtract that sum times $F_{n-1,m}(\bfy)$. We obtain
+\begin{align}
+ &\alpha_n\big(F_{n,m+1}(x,\bfy)-q_n(x)F_{n,m}(\bfy)\big)\notag\\
+ &\quad=\sum_{k\ge1}\frac{w^k}{k!}\int_{\X^k}W(\bfz)\big(U_x(\bfz)-q_n(x)\big)\notag\\
+ &\qquad\quad{}\times\big(F_{n-1,m+k}(\bfy,\bfz)-F_{n-1,m}(\bfy)F_{n-1,k}(\bfz)\big)\,\dd\bfz
+ +O\left(\frac{m+1}N\right).
+ \label{eq:subtract}
+\end{align}
+In \eqref{eq:subtract} one can discard $k$ with $m+k>n-1$ at the same error cost. In that case a collision is certain, so the last bound in the proof of Lemma~\ref{lem:deletion} applies, up to a constant factor.
+
+For the remaining $k$, first extract all $k$ single-mark factors from $F_{n-1,m+k}$ and then extract them from $F_{n-1,k}$. Since the factors are bounded by one, the absolute value of the last difference in the integral is bounded by
+\begin{equation*}
+ \sum_{j=0}^{k-1}\Delta_{n-1,m+j}+\sum_{j=1}^{k-1}\Delta_{n-1,j}
+ \le\big((2k-1)(m+16)+k(k-1)\big)d_{n-1}.
+\end{equation*}
+Crucially, $|U_x-q_n(x)|=1-q_n(x)U_x$. For $x=(a,u,v)$ with $d=|u-v|$, each different axis has crossing probability $2d(1-d)$. Hence
+\begin{equation}
+ \int_\X\eps(x,z)\,\dd z=3-8d(1-d)\ge1,\qquad
+ \int_{\X^k}|U_x(\bfz)-q_n(x)|\,\dd\bfz=3^k-q_n(x)\big(3-8d(1-d)\big)^k\le3^k .
+ \label{eq:signbound}
+\end{equation}
+Dividing \eqref{eq:subtract} by $m+16$, summing the exponential series and taking the maximum gives
+\begin{equation}
+ \alpha_n d_n\le L(w)d_{n-1}+\frac CN,\qquad L(w):=1+(6w-1)e^{3w}+\frac{9w^2e^{3w}}{16}.
+ \label{eq:recursion}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Uniform contraction.}
+Taking $m=0$ and $x=\varnothing$ in \eqref{eq:delete}, keeping the first two terms and bounding the others by \eqref{eq:holder}, we have
+\begin{equation*}
+ \alpha_n\ge1+w\int_\X q_{n-1}(z)\,\dd z-(e^{3w}-1-3w)-\frac CN
+ \stackrel{\eqref{eq:q-lower}}{\ge}1+\frac34(1-e^{-4w})-(e^{3w}-1-3w)-\frac CN .
+\end{equation*}
+Here the parameter for $n-1$ is at most $w$, and the integral lower bound in \eqref{eq:q-lower} is decreasing. After subtracting $L(w)$ the deterministic lower bound, apart from $-C/N$, is
+\begin{equation*}
+ b(w):=1+\frac34(1-e^{-4w})+3w-\left(6w+\frac{9w^2}{16}\right)e^{3w}.
+\end{equation*}
+It is concave for $w\ge0$, with $b(0)=1$ and $b(\ts)>0.02$. For example $\ts<0.1814$, $e^{0.5442}<1.724$ and $e^{-0.7256}<0.485$ give $b(0.1814)>0.02$. Thus for all sufficiently large $N$, $\alpha_n\ge L(w)+0.01$ uniformly. Since $\alpha_n\ge1$ and $L$ is bounded on $[0,\ts]$, \eqref{eq:recursion} implies $d_n\le\theta d_{n-1}+C/N$ for a fixed $\theta<1$. Iteration from $d_1=0$ gives $d_n\le C/N$. Increasing $C$ covers the finitely many smaller $N$. Finally, successively extracting the $m$ factors gives an error at most $\sum_{j=1}^{m-1}(j+16)d_n$, which proves \eqref{eq:factor}.
+\end{proof}
+
+\section{Identification of the limit}\label{sec:limit}
+
+\begin{lemma}\label{lem:fixed}
+On the space of measurable functions $\X\to[0,1]$ with the uniform norm, the maps
+\begin{equation*}
+ (\cT_s q)(x):=D_x(sq)/D(sq),\qquad 0\le s\le\ts,
+\end{equation*}
+are well defined and map the space into itself. They have a common contraction constant strictly less than one. Their fixed points $Q_s$ are Lipschitz in $s$ in uniform norm.
+\end{lemma}
+\begin{proof}
+Set $l=s\int q\le3\ts<\log2$. Keeping the constant and linear terms gives $D(sq)\ge2+2l-e^l\ge1$, while $D_x(sq)\ge2-e^l>0$. In $D(sq)-D_x(sq)$ the first-order term is $\delta=s\int(1-\eps(x,z))q(z)\,\dd z$. Since $1-U_x(\bfz)\le\sum_{i=1}^k(1-\eps(x,z_i))$, the absolute sum of all higher terms is at most $\delta(e^l-1)\le\delta$. Thus $0\le\cT_s q\le1$.
+
+For another such function $r$, put $c=(\cT_s r)(x)$. Using $D_x(sr)-cD(sr)=0$ gives
+\begin{equation*}
+ D(sq)\big((\cT_s q)(x)-c\big)
+ =\sum_{k\ge1}\frac{s^k}{k!}\int_{\X^k}W(\bfz)(U_x(\bfz)-c)
+ \left(\prod_i q(z_i)-\prod_i r(z_i)\right)\,\dd\bfz .
+\end{equation*}
+The integral of $|U_x-c|$ is at most $3^k$ by \eqref{eq:signbound}, which uses only $0\le c\le1$. Bounding the product difference by $k\norm{q-r}$ gives
+\begin{equation}
+ \norm{\cT_s q-\cT_s r}\le3s e^{3s}\norm{q-r}\le \eta\norm{q-r},\qquad \eta:=3\ts e^{3\ts}<0.94 .
+ \label{eq:contraction}
+\end{equation}
+Uniform convergence of the differentiated series in \eqref{eq:D} and $D(sq)\ge1$ give $\norm{\cT_s q-\cT_{s'}q}\le C|s-s'|$. Banach's fixed-point theorem and \eqref{eq:contraction} give existence, uniqueness and $\norm{Q_s-Q_{s'}}\le C|s-s'|/(1-\eta)$. Iteration starting at one preserves symmetry under permutations of the axes, simultaneous rotation of the time circle and interchange of the two endpoints. These symmetries imply the assertion about the circular separation. Equivalently the same statement follows by continuity in the endpoints, since changes on the sets of tied times have zero integration measure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Step 1. Convergence of the two-insertion function.}
+In \eqref{eq:delete} take $m=0$ and apply \eqref{eq:factor} to each term. This is legitimate also for $k>n-1$, since the error from replacing zero by a product bounded by one on these terms is covered by the collision estimate. The errors for the remaining terms sum to at most $(C/N)\sum_{k\ge1}k^2(3\ts)^k/k!$. Thus, with $w=t(n-1)/N$,
+\begin{equation}
+ \alpha_n=D(w q_{n-1})+O(N^{-1}),\qquad
+ \alpha_n q_n(x)=D_x(w q_{n-1})+O(N^{-1}).
+ \label{eq:q-recursion}
+\end{equation}
+The two denominators are at least one. Consequently, by \eqref{eq:contraction} and the Lipschitz estimate in Lemma~\ref{lem:fixed},
+\begin{equation*}
+ \norm{q_n-Q_{tn/N}}\le \eta\norm{q_{n-1}-Q_{t(n-1)/N}}+C/N .
+\end{equation*}
+Since $q_1=Q_0=1$ and $\norm{q_1-Q_{t/N}}\le C/N$ by Lipschitz continuity, iteration gives $\norm{q_N-Q_t}\le C/N$, uniformly for $t\in[0,\ts]$.
+
+\smallskip
+\noindent\emph{Step 2. Pressure of the auxiliary model.}
+Gaussian differentiation of \eqref{eq:base} in $t$ inserts two copies of the same edge product at independent uniform times. Each coordinate has variance $2t/N$, so the coefficient of the second derivative is $1/N$. With $b_N(t):=N^{-1}\log B_N$, we obtain
+\begin{equation}
+ b_N'(t)=\frac{\binom N2}{N^2}\int_\X F_{N,2}(x,x)\,\dd x
+ =\frac12\int_\X Q_t(x)^2\,\dd x+O(N^{-1}).
+ \label{eq:pressure-derivative}
+\end{equation}
+The marks in $F_{N,2}(x,x)$ are at distinct sites. The estimate follows from \eqref{eq:factor} and Step 1. The derivative at zero is the right derivative. With $b_N(0)=0$ this proves uniform convergence with error $O(N^{-1})$ to $\frac12\int_0^t\int_\X Q_s(x)^2\,\dd x\,\dd s$.
+
+For the closed formula, set $\Phi(s,q):=\log D(sq)-(s/2)\int q^2$. Marking one factor in \eqref{eq:D} gives the directional derivative $D'(h)[v]=\int D_x(h)v(x)\,\dd x$. In particular
+\begin{equation*}
+ \partial_q\Phi(s,q)[v]=s\int_\X(\cT_s q-q)v,\qquad
+ \partial_s\Phi(s,q)=\int_\X q\,\cT_s q-\frac12\int_\X q^2.
+\end{equation*}
+The first derivative vanishes at $q=Q_s$. The second derivatives of $\Phi$ are uniformly bounded on the stated parameter interval and $0\le q\le1$ by the exponential series and $D(sq)\ge1$. Taylor expansion along the segment joining $(s,Q_s)$ and $(s+h,Q_{s+h})$ therefore gives
+\begin{equation*}
+ \Phi(s+h,Q_{s+h})-\Phi(s,Q_s)=\frac h2\int_\X Q_s^2+O(h^2)
+\end{equation*}
+by the Lipschitz bound. Since $\Phi(0,Q_0)=0$, this identifies the limit of $b_N$ as $\Phi(t,Q_t)$.
+
+\smallskip
+\noindent\emph{Step 3. Return to the scalar-bond model.}
+Write $\beta_*=\sqrt{32\ts}$, $X_N(\beta):=N^{-1}\log Z_N$ and $p(\beta):=\log 2+\Phi(t,Q_t)$. On the whole interval $[0,\beta_*]$, the bound $0.6B_N\le A_1\le1.4B_N$ in the proof of Proposition~\ref{prop:compare} and Step 2 give
+\begin{equation*}
+ \left|\frac{\log\E Z_N}N-p(\beta)\right|\le\frac CN,\qquad
+ \E(X_N(\beta)-p(\beta))_+\le\frac CN .
+\end{equation*}
+For the second inequality use $(\log z)_+\le z$ at $z=Y_N/B_N$. Proposition~\ref{prop:compare} gives the absolute error bound for $\beta\le\beta_*-N^{-1/2}$. Put $h=N^{-1/2}$. For $\beta\in[\beta_*-h,\beta_*]$, both $\beta-h$ and $\beta-2h$ are in $[0,\beta_*-h]$ for $N\ge2$. Convexity of the sample pressure and Step 2 imply
+\begin{equation*}
+ X_N(\beta)\ge2X_N(\beta-h)-X_N(\beta-2h),\qquad
+ p(\beta)-2p(\beta-h)+p(\beta-2h)=O(h^2).
+\end{equation*}
+Indeed, $p'(\beta)=(\beta/32)\int Q_t^2$ is Lipschitz by Lemma~\ref{lem:fixed}. Subtracting and taking the expected positive part of $p(\beta)-X_N(\beta)$ proves
+\begin{equation}
+ \sup_{0\le\beta\le\beta_*}\E|X_N(\beta)-p(\beta)|\le C/N .
+ \label{eq:rate}
+\end{equation}
+Increasing $C$ covers $N=1$. This proves both equalities in \eqref{eq:main}.
+
+For each fixed $\beta$, differentiation in the bonds gives
+\begin{equation*}
+ |\nabla_g(N^{-1}\log Z_N)|^2\le\frac{\beta^2}{N^3}\binom N2(3/4)^2\le\frac{9\beta^2}{32N}.
+\end{equation*}
+Gaussian concentration and Borel--Cantelli then give almost sure convergence to the limit of the mean whenever it exists. The same estimate gives $L^1$ convergence.
+
+\smallskip
+\noindent\emph{Step 4. Expansion at the origin.}
+Using $Q_0=1$, the Lipschitz estimate and \eqref{eq:signbound} in \eqref{eq:fixed}, we get $Q_t(a,u,v)=1-8t d(1-d)+O(t^2)$ uniformly, with $d=|u-v|$. Since $\int_{[0,1]^2}d(1-d)\,\dd u\,\dd v=1/6$, we have $\frac12\int Q_t^2=3/2-4t+O(t^2)$. Integrating and substituting $t=\beta^2/32$ yields \eqref{eq:expansion}.
+\end{proof}
+
+\subsection{The Gaussian single-spin formula}\label{sec:gaussian}
+
+We first verify that $R_t(|u-v|)$ is a covariance kernel. In the spectral expression for $q_N$ in Lemma~\ref{lem:q-lower}, group each pair $(j,l)$ with its reverse. At fixed disorder, for $\omega=|\kappa_j-\kappa_l|>0$, each such term is a nonnegative multiple of
+\begin{equation*}
+ k_\omega(d):=e^{-\omega d}+e^{-\omega(1-d)},\qquad d\in[0,1].
+\end{equation*}
+Terms with equal eigenvalues are nonnegative constants. Each $k_\omega$ is positive definite on the unit circle, since its Fourier coefficients are
+\begin{equation*}
+ \int_0^1 k_\omega(d)e^{-2\pi i j d}\,\dd d=\frac{2\omega(1-e^{-\omega})}{\omega^2+4\pi^2 j^2}\ge0,\qquad j\in\mathbb Z,
+\end{equation*}
+and the series is absolutely convergent. Averaging and passing to the uniform limit from Step 1 of the proof of Theorem~\ref{thm:main} proves positive semidefiniteness. The same limit shows that $R_t$ is continuous and $R_t(0)=1$.
+
+For clarity, one may construct the fields in \eqref{eq:ode} from independent real normal coefficients in the sine and cosine expansion. Indeed, the Fourier coefficients $r_j$ of $R_t$ are real, even and nonnegative by the preceding argument. Their sum is $R_t(0)=1$ by convergence of the Fej\'er means at zero and monotone convergence. The absolutely convergent Fourier series therefore represents $R_t$. For independent standard Gaussians $g_0,g_j,h_j$, the series
+\begin{equation*}
+ \sqrt{r_0}g_0+\sum_{j\ge1}\sqrt{2r_j}\big(g_j\cos(2\pi jv)+h_j\sin(2\pi jv)\big)
+\end{equation*}
+converges in $L^2$ for each $v$ and in $L^2$ of the product of probability and time. Taking the pointwise limit where it exists and zero elsewhere gives a measurable version, since for each fixed $v$ the independent series converges almost surely. Three independent copies have the required covariance and almost surely integrable paths.
+
+The integral equation in \eqref{eq:ode} now gives the ordered exponential as an absolutely convergent series. For fixed times the expected absolute product of $k$ Gaussian entries is at most $\E|g_0|^k$ by H\"older. In the normalized trace the Pauli factors have norm one, so the sum of the absolute expectation bounds is at most $\E e^{3\beta|g_0|/4}$. This remains true with two additional deterministic insertions. We may thus apply Wick's rule term by term. On writing the ordered simplex as a time cube with chronological ordering and the factor $1/(2k)!$, the $k$ pairs contribute the coefficient
+\begin{equation*}
+ \frac{(\beta/4)^{2k}}{(2k)!}\frac{(2k)!}{2^k k!}=\frac{t^k}{k!}.
+\end{equation*}
+Each pair has equal axes and contributes $Q_t(z)$ for its mark $z$. The normalized trace is $W(\bfz)$, or $W(\bfz)U_x(\bfz)$ with the extra two insertions at $x=(a,0,d)$, by the Pauli computation in Lemma~\ref{lem:deletion}. Consequently
+\begin{equation*}
+ \E_X\Tr U(0,1)=2D(tQ_t),\qquad \E_X\Tr\big(\sigma^a U(0,d)\sigma^a U(d,1)\big)=2D_x(tQ_t).
+\end{equation*}
+At $d=0,1$ the extra pair cancels by cyclicity. The fixed point \eqref{eq:fixed} thus gives \eqref{eq:gaussian-fixed}. Finally, $\int_\X Q_t^2=6\int_0^1(1-d)R_t(d)^2\,\dd d=3\int_0^1R_t(d)^2\,\dd d$ by the symmetry of $R_t$. This proves \eqref{eq:gaussian-pressure}.
+
+\subsection{Strict concavity}\label{sec:concavity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variational}]
+For $R\in\mathcal R$ put $q_R(a,u,v):=R(|u-v|)$. The construction and expansion in Section~\ref{sec:gaussian} hold for every $R\in\mathcal R$. Indeed, positive semidefiniteness implies nonnegativity of the Fourier coefficients by testing the kernel against $e^{2\pi i j u}$ and approximating the integral by Riemann sums. Thus $\E_R\Tr U(0,1)=2D(tq_R)\ge2$, and the expression in braces in \eqref{eq:variational} is $\log2+\Phi(t,q_R)$.
+
+We show that $\Phi(t,\cdot)$ is strictly concave on $0\le q\le1$ modulo equality almost everywhere when $0<t\le\ts$. The derivative of $\cT_t$ in the $q$ variable has integral kernel
+\begin{equation*}
+ K_q(x,y)=\frac{t}{D(tq)}\sum_{j\ge0}\frac{t^j}{j!}\int_{\X^j}W(y,\bfz)
+ \big(U_x(y,\bfz)-(\cT_t q)(x)\big)\prod_{i=1}^j q(z_i)\,\dd\bfz .
+\end{equation*}
+This follows by marking a factor in the quotient defining $\cT_t$. The kernel is symmetric since $t\cT_t q$ is the gradient of $\log D(tq)$. More explicitly, the product $W(y,\bfz)U_x(y,\bfz)=W(x,y,\bfz)$ is symmetric in $x,y$, and the term subtracted from the first part of the kernel is $t(\cT_t q)(x)(\cT_t q)(y)$. Using $D(tq)\ge1$ and \eqref{eq:signbound} on the $j+1$ variables $(y,\bfz)$ gives
+\begin{equation*}
+ \sup_x\int_\X|K_q(x,y)|\,\dd y\le t\sum_{j\ge0}\frac{t^j3^{j+1}}{j!}=3te^{3t}\le\eta<1.
+\end{equation*}
+For any bounded real $v$, symmetry and $2|v(x)v(y)|\le v(x)^2+v(y)^2$ now give
+\begin{equation*}
+ \partial_q^2\Phi(t,q)[v,v]=t\iint_{\X^2}K_q(x,y)v(x)v(y)\,\dd x\,\dd y-t\int_\X v^2
+ \le -t(1-\eta)\int_\X v^2 .
+\end{equation*}
+At $Q_t$ the first derivative vanishes. Integrating the second derivative on the segment from $Q_t$ to $q_R$ shows that the value at $q_R$ is smaller by at least $t(1-\eta)\int_\X(q_R-Q_t)^2/2$. Since $R_t\in\mathcal R$, this proves attainment. For $t>0$ equality forces $R=R_t$ by continuity, and strict concavity follows from the same second derivative bound on every segment in the convex set $\mathcal R$. For $t=0$ the functional is constant with value $\log2$.
+\end{proof}
+
+\section{Pressure separation and block comparison}\label{sec:obstacle}
+
+The constant $\ts$ comes from the 16-color comparison in Section~\ref{sec:comparison}. It gives a sufficient condition and does not locate a phase transition.
+
+\subsection{Separation of the two pressures}
+
+At sufficiently large $\beta$ the annealed pressure cannot identify the quenched pressure. In fact we have
+\begin{equation}
+ \liminf_{N\to\infty}\left(\frac{\log\E Z_N}N-p_N(\beta)\right)>0
+ \qquad\text{if }\beta>8(\sqrt3+\sqrt2)\sqrt{\log2}.
+ \label{eq:low-temp}
+\end{equation}
+To see this, put $A_{ij}:=\sum_a S_i^aS_j^a$ and use the product eigenbasis of the third spin components. In each basis vector the diagonal entry of $A_{ij}$ is $\pm1/4$ for $i\ne j$. Jensen's inequality for the spectral measure of $-\beta H_N$ in that vector bounds the diagonal entry of its exponential below by the exponential of its diagonal entry. Averaging the resulting Gaussian exponentials gives
+\begin{equation*}
+ \frac1N\log\E Z_N\ge\log2+\frac{\beta^2}{64}(1-1/N).
+\end{equation*}
+For the opposite estimate on the quenched pressure use $A_{ij}=\tfrac12\operatorname{Swap}_{ij}-\tfrac14 I$ for $i\ne j$. This identity follows by acting on the four basis vectors of the two spins. It gives $A_{ij}^2=3I/16-A_{ij}/2$ and hence
+\begin{equation*}
+ \sum_{i<j}A_{ij}^2=\frac{3N(N+1)}{32}I-\frac14\sum_{a=1}^3\left(\sum_i S_i^a\right)^2\le\frac{3N(N+1)}{32}I .
+\end{equation*}
+For $\rho=e^{-b H_N}/Z_N(b)$, Gaussian integration by parts in the bonds gives
+\begin{equation*}
+ p_N'(b)=\frac b{N^2}\sum_{i<j}\E\left[\int_0^1\Tr(\rho^{1-u}A_{ij}\rho^u A_{ij})\,\dd u-(\Tr\rho A_{ij})^2\right]\le\frac{3b}{32}(1+1/N).
+\end{equation*}
+In an eigenbasis of $\rho$ the integrated trace is at most $\Tr(\rho A_{ij}^2)$ by $\rho_j^{1-u}\rho_l^u\le(1-u)\rho_j+u\rho_l$. Integration yields $p_N(b)\le\log2+3b^2(1+1/N)/64$. For $\beta\ge b>0$, monotonicity of the $\ell^p$ norms of the vector of eigenvalues of $e^{-H_N}$ gives $p_N(\beta)/\beta\le p_N(b)/b$. Choosing $b=8\sqrt{(\log2)/3}$ gives $\limsup_N p_N(\beta)\le\beta\sqrt{3\log2}/4$. Comparing with the annealed lower bound proves \eqref{eq:low-temp}.
+
+\subsection{A sufficient condition for convergence}
+
+For a direct approach to existence, let $N=Km$ with $K$ blocks $I_1,\ldots,I_K$ of size $m$. Let $g_{ij},g'_{ij}$ be independent standard Gaussians and interpolate from independent systems to the full system by setting
+\begin{equation*}
+ L_s:=\beta\sum_{i<j}\left(\sqrt{\frac{s}{N}}g_{ij}+\one_{\{i,j\text{ in the same block}\}}\sqrt{\frac{1-s}{m}}g'_{ij}\right)A_{ij},\qquad
+ P(s):=\frac1N\E\log\Tr e^{L_s}.
+\end{equation*}
+Here $A_{ij}=\sum_{a=1}^3 S_i^a S_j^a$ and $A_{ii}=\tfrac34 I$. Define $\rho=e^{L_s}/\Tr e^{L_s}$ and set
+\begin{equation*}
+ G_{ij}:=\Tr(\rho A_{ij}),\qquad D_{ij}:=\int_0^1\Tr\big(\rho^{1-u}A_{ij}\rho^u A_{ij}\big)\,\dd u .
+\end{equation*}
+For an array $M$, let
+\begin{equation*}
+ \Delta(M):=\frac1K\sum_{b=1}^K\frac1{m^2}\sum_{i,j\in I_b}M_{ij}-\frac1{N^2}\sum_{i,j=1}^N M_{ij}.
+\end{equation*}
+Write $G^{\circ 2}$ for the entrywise square. The exact identity is
+\begin{equation}
+ p_N(\beta)-p_m(\beta)=\frac{\beta^2}{4}\int_0^1 \E\big[\Delta(G^{\circ 2})-\Delta(D)\big]\,\dd s .
+ \label{eq:gt}
+\end{equation}
+Indeed, $P(0)=p_m(\beta)$ and $P(1)=p_N(\beta)$. Gaussian differentiation gives
+\begin{equation*}
+ P'(s)=\frac{\beta^2}{2N}\sum_{i<j}\left(\frac1N-\frac{\one_{\{i,j\text{ in the same block}\}}}{m}\right)\E(D_{ij}-G_{ij}^2).
+\end{equation*}
+Extending to ordered pairs gives \eqref{eq:gt}, since $D_{ii}=G_{ii}^2$. The matrix $G$ is a real Gram matrix, as $c^{\mathsf T}Gc=\sum_a\Tr\rho(\sum_i c_i S_i^a)^2\ge0$ for $c\in\R^N$. If $G_{ij}=v_i\cdot v_j$, the entries of $G^{\circ 2}$ are the inner products of $v_i^{\otimes 2}$ and $v_j^{\otimes 2}$. Thus $\Delta(G^{\circ 2})$ is the average squared distance of the block means of $v_i^{\otimes2}$ from their overall mean and is nonnegative.
+
+Consequently, one sufficient estimate at a fixed $\beta$ is
+\begin{equation}
+ \limsup_{m\to\infty}\sup_{K\ge2}\int_0^1\E\Delta(D)\,\dd s\le0.
+ \label{eq:missing}
+\end{equation}
+In fact \eqref{eq:gt} would then give $p_{Km}\ge p_m-o_m(1)$ uniformly in $K$. For $n=m\lfloor N/m\rfloor$, one may append $N-n$ free spins to the $n$-spin system. The sum of absolute changes in the bond variances, before the factor $\beta^2$, is bounded by
+\begin{equation*}
+ \binom n2\left(\frac1n-\frac1N\right)+\frac1N\left(\binom N2-\binom n2\right)\le\frac32(N-n).
+\end{equation*}
+The same differentiation bound and $0\le p_n-\log2\le9\beta^2/64$ yield $|p_N-p_n|\le C\beta^2 m/N$. Sending $N\to\infty$ first and then taking the upper limit over $m$ proves the asserted implication.
+
+There is a concrete reason why rotation symmetry alone cannot give the sign in \eqref{eq:gt}. Take two equally sized blocks of even size. In the first use a product of disjoint dimer states proportional on each pair to $e^{hA_{12}}$ with $h\ne0$. In the second use the maximally mixed state. Both blocks are rotation invariant. For a single spin in block $b$, denote its correlation $\Tr(\rho^{1-u}S_i^a\rho^u S_i^a)$ by $c_b(u)$, independent of the spin and axis. Then $c_2(u)=1/4$ and $c_1(u)<1/4$ for $0<u<1$. Indeed, in the eigenbasis of the dimer state the weighted arithmetic-geometric mean bound on $\rho_j^{1-u}\rho_l^u$ is strict for some nonzero matrix entry of $S_i^a$, because $S_i^a$ does not commute with the dimer state.
+
+Except for $O(N)$ ordered pairs, the sites lie in distinct tensor factors of this product state. For such pairs $G_{ij}=0$ and the integrand of $D_{ij}$ is $3c_b(u)c_{b'}(u)$ by rotation invariance and factorization. Consequently,
+\begin{equation*}
+ \lim_{m\to\infty}\Delta(G^{\circ2})=0,\qquad
+ \lim_{m\to\infty}\Delta(D)=\frac34\int_0^1(c_1(u)-c_2(u))^2\,\dd u>0 .
+\end{equation*}
+Averaging the two arrays over a random interchange of the blocks preserves these conclusions. This example tests an algebraic sign argument only. The interpolating Gaussian system in \eqref{eq:gt} has additional structure. The independent proof in \BookPlace{Ch04}{Chapter~4} bypasses \eqref{eq:missing}.
+
+\begin{thebibliography}{9}
+\bibitem{Crawford} N. Crawford. \emph{Thermodynamics and universality for mean field quantum spin glasses}. \href{https://arxiv.org/abs/math-ph/0610031}{arXiv:math-ph/0610031}. See Sections 1 and 2 for the distinction between the Heisenberg and transverse-field models.
+\bibitem{KMGP} N. Kavokine, M. M\"uller, A. Georges and O. Parcollet. \emph{Exact numerical solution of the fully connected classical and quantum Heisenberg spin glass}. Phys. Rev. Lett. \textbf{133}, 016501 (2024). \href{https://journals.aps.org/prl/supplemental/10.1103/PhysRevLett.133.016501/1_SI.pdf}{Supplemental Material}, Sections 1.1--1.3.
+\end{thebibliography}
+\end{document}

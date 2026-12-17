@@ -1,0 +1,205 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{I_3}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathsf P}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Ent}{Ent}
+\title[Overlap variance]{Overlap variance and the entropy of the quadratic Gaussian tilt in the quantum Heisenberg glass}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P125}\par\smallskip
+{\raggedright\Large\bfseries Overlap variance and the entropy of the quadratic Gaussian tilt in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A weighted square of the integrated overlap controls the cubic expression in the entropy comparison for general matrix overlap paths. Retaining this term gives a gain quadratic in the second overlap moment. A spectral estimate improves the linear and quadratic costs of the covariance change. We also recover a positive term proportional to the spread of the overlap in the transported-control comparison. No commutation of overlap matrices is needed.
+\par\endgroup\smallskip
+
+
+\section{A cubic estimate}
+Use the conventions of \textup{[\BookPlace{P138}{P138}, \BookPlace{P126}{P126}]}, with coupling $g=\beta/4>0$, $\lambda=g^2$, and a real candidate $(C,Q)$ at zero source. The increasing positive semidefinite path $Q_a$ on $[0,1]$ is right continuous, $D=Q_1$, $\tr D\le1$. Matrix norm $|\cdot|$ is Frobenius, contraction is $U:V=\tr(UV)$ on symmetric matrices, and bars denote integrals on the unit interval. Write
+\begin{gather*}
+ \xi=g\bar Q,\quad x=|\xi|,\quad \tau=\tr\xi,\quad
+ l=\lambda_{\min}(\xi),\quad h=\|\xi\|_{\op},\quad
+ b=\|\bar C\|_{\op},\quad d=\|D\|_{\op},\\
+ H(a)=\int_0^a Q_s^2\dd s,\quad I=\tr H(1),\quad
+ \cJ=\lambda\int_0^1(1-a)Q_a^2\dd a,\quad J=\tr\cJ\le x^2/2,\\
+ \cT=\int_0^1\tr(H(a)Q_a)\dd a.
+\end{gather*}
+The bound on $J$ follows by ordering two independent masses and using $Q_a:Q_c\ge |Q_a|^2$ for $a\le c$.
+
+\begin{lemma}\label{lem:cubic}
+For any such matrix path,
+\[
+  2\cT\ge \tr\big(H(1)D^\dagger H(1)\big),\qquad
+  2\cT\,\tr D\ge I^2,
+\]
+where $D^\dagger$ is the Moore--Penrose inverse.
+\end{lemma}
+\begin{proof}
+Fix $\delta>0$ and set $R_a=(Q_a+\delta\Id)^{-1}$. The inverse is decreasing in the positive semidefinite order, hence of bounded variation. By the product rule for an absolutely continuous factor and a factor of bounded variation,
+\[
+ \dd\tr(H R H)=
+ 2\tr(H R Q_a^2)\dd a +\tr(H\,\dd R\, H)
+ \le 2\tr(H Q_a)\dd a .
+\]
+The matrix measure $\dd R$ is nonpositive, and $R_aQ_a^2\preceq Q_a$ since $R_a$ commutes with $Q_a$. Integrate and let $\delta\downarrow0$. The kernel of $D$ is contained in the kernel of $H(1)$. This proves the first inequality. For the second use Cauchy--Schwarz on $D^{1/2}$ and $(D^\dagger)^{1/2}H(1)$.
+\end{proof}
+
+\section{Quadratic reweighting}
+Use the Gaussian walk, the forward law $\Pi$ and the reference law $\Pi_{*,\theta}$ of \textup{[\BookPlace{P138-t1.1}{P138}, Theorem 1.1]}. The reference density with respect to the centered Gaussian walk is proportional to the terminal trace $Z_{C-D}(H_T)$ times $\exp(-\tfrac\theta2\int_0^1 |H_{t_a}|^2\dd a)$, where $t_a=\tr Q_a$, $T=\tr D$. Here $H_t$ denotes the field, distinct from $H(a)$ of Section~1. Write $E$ for the reference covariance subtraction, so the unweighted terminal Gaussian in this representation has covariance $\lambda(D-E)$. Use $\cA(U)=\log Z_U(0)-\lambda\|U\|^2/4$ and the candidate score $\cP=\cP(C,Q)$ as in \textup{[\BookPlace{P138}{P138}]}. The norm in this definition is the $L^2$ norm of the matrix kernel.
+
+\begin{theorem}\label{thm:tilt}
+Suppose $\theta\ge0$ and $\theta g x\le1$. Then
+\begin{align}
+ \tr E&\le \frac{\theta\lambda I}{1+\theta\lambda I},&
+ \frac{\theta l^2}{1+\theta g x}\Id
+ &\preceq E\preceq\frac{\theta g d h}{1+\theta g h}\Id .\label{eq:cov}
+\end{align}
+In particular, with $E^\circ=E-\tfrac13\tr(E)\Id$,
+\[
+ |E^\circ|\le\sqrt{2/3}
+ \left(\min\left\{\frac{\theta\lambda I}{1+\theta\lambda I},
+                     \frac{\theta g d h}{1+\theta g h}\right\}
+       -\frac{\theta l^2}{1+\theta g x}\right).
+\]
+Define
+\[
+ k=\theta\lambda\left(\frac{b}{1+\theta\lambda I}
+ +\frac{d}{2(1+\theta\lambda I)^2}\right).
+\]
+If $k\le1$, then
+\begin{align}
+ \Ent(\Pi\mid\Pi_{*,\theta})\le{}&
+ \cA(C-E)-\cP+\frac J2
+ \left(1+\lambda\theta^2-2\theta\lambda\,
+             \lambda_{\min}(\bar C-k\bar Q)\right)\nonumber\\
+ &-\frac{\theta\lambda^2}2(1-k)
+             \left(I^2-\frac{h x^2}{g^3}\right)_+ .\label{eq:gain}
+\end{align}
+The estimates remain valid with any upper bound on $k$ at most one in place of $k$ in \eqref{eq:gain}.
+\end{theorem}
+\begin{proof}
+Use the positive trace-class operator $K$ and terminal map $L$ of \textup{[\BookPlace{P138-s2}{P138}, Section 2]}. They satisfy
+\begin{gather*}
+ LL^*=\lambda D,\qquad
+ \Tr K^2=2\theta^2\lambda J,\qquad
+ LKL^*=\theta\lambda^2 H(1),\\
+ \tr(LK^2L^*)=2\theta^2\lambda^3\cT,\qquad
+ E=\lambda^{-1}L K(1+K)^{-1}L^* .
+\end{gather*}
+In particular $\|K\|_{\op}\le\theta g x$. If $I=0$ or $\theta=0$, $K=0$ by the trace identity and the assertions follow directly from \textup{[\BookPlace{P138-t1.1}{P138}, Theorem 1.1]}. Assume henceforth $I\theta>0$.
+
+For the lower covariance bound, use $(1+K)^{-1}\succeq(1+\theta g x)^{-1}$ and $H(1)\succeq\bar Q^2$, the latter by integrating $(Q_a-\bar Q)^2$. For a unit vector $e$, put $d_e=e^{\mathsf T}D e$ and $a_e=\theta\lambda e^{\mathsf T}H(1)e$. By concavity of $t/(1+t)$ applied to the spectral measure at $L^*e$,
+\[
+ e^{\mathsf T} E e\le\frac{d_e a_e}{d_e+a_e},
+\]
+with value zero if $d_e=0$. The expression is increasing in both arguments. Use $d_e\le d$ and $H(1)\preceq d\bar Q$ to prove the upper operator bound. Using an orthonormal basis and summing gives
+\[
+ \tr E\le\tr D-\sum_e\frac{d_e^2}{d_e+a_e}
+ \le \frac{\tr D\cdot\theta\lambda I}{\tr D+\theta\lambda I},
+\]
+by Cauchy--Schwarz, again omitting zero denominators. This gives the trace bound by $\tr D\le1$. For a symmetric three-dimensional matrix with eigenvalues in an interval of length $r$, its traceless part has norm at most $\sqrt{2/3}\,r$. Indeed the squared norm is convex in the three eigenvalues and the maximum at the vertices of this cube is $2r^2/3$. This proves the assertion on $E^\circ$.
+
+For bounded Borel $f$ write
+\[
+ \nu(f)=\frac{\tr(LKf(K)L^*)}{\tr(LKL^*)}.
+\]
+This is a probability measure on $[0,1]$. Its mean $m=2\theta\lambda\cT/I$ is at least $\theta\lambda I$ by Lemma~\ref{lem:cubic}. The functions $t/(1+t)$ and $t/(1+t)^2$ are concave on $[0,1]$. Thus for $j=1,2$ Jensen's inequality gives
+\begin{equation}\label{eq:res}
+ \tr\big(LK^2(1+K)^{-j}L^*\big)
+ \le \frac{\tr(LK^2L^*)}{(1+m)^j}
+ \le \frac{2\theta^2\lambda^3\cT}{(1+\theta\lambda I)^j}.
+\end{equation}
+Using $L^*L\preceq\lambda d$ for the square term and $\bar C\preceq b\Id$ for the linear remainder, we obtain
+\begin{align*}
+ \frac\lambda4|E|^2&\le\frac d4\tr(LK^2(1+K)^{-2}L^*),\\
+ -\frac\lambda2\bar C:E
+ &\le-\frac{\theta\lambda^2}2\bar C:H(1)
+       +\frac b2\tr(LK^2(1+K)^{-1}L^*).
+\end{align*}
+The sum of the two positive terms is at most $\theta\lambda^2 k\cT$ by \eqref{eq:res}.
+
+The entropy identity, determinant inequality and forward second moment computation of \textup{[\BookPlace{P138-s2}{P138}, Sections 2 and 3]} now give
+\begin{align*}
+ \Ent(\Pi\mid\Pi_{*,\theta})\le{}&
+  \cA(C-E)-\cP+\tfrac12(1+\lambda\theta^2)J
+  -\theta\lambda\bar C:\cJ+
+   \theta\lambda^2(k\cT-T_2),
+\end{align*}
+where $T_2$ is the signed integral in \textup{[\BookPlace{P138-s3}{P138}, Section 3]}. Its three-cut comparison at parameter one gives $T_2\ge\cT-\bar Q:\cJ/\lambda$. Furthermore
+\[
+ \cT-\bar Q:\cJ/\lambda\ge
+ \tfrac12\left(I^2-hx^2/g^3\right)_+ .
+\]
+Indeed the difference is nonnegative by the three-cut representation as an integral of $\tr(Q_b^2(Q_c-Q_a))$ over $a<b<c$. Its other lower bound follows by Lemma~\ref{lem:cubic}, $J\le x^2/2$ and $\bar Q\preceq(h/g)\Id$. Consequently
+\[
+ k\cT-T_2\le k\bar Q:\cJ/\lambda
+ -(1-k)\big(\cT-\bar Q:\cJ/\lambda\big).
+\]
+Since $\cJ\succeq0$ this proves \eqref{eq:gain}. Its right side is nondecreasing in $k$.
+\end{proof}
+\section{Spread in the transported-control comparison}
+Use the trace clock and notation of \textup{[\BookPlace{P126-s1}{P126}, Sections 1 and 2]}. The linearly filled positive semidefinite path $P(t)$ has derivative $V(t)$ with trace one almost everywhere, $P(t_a)=Q_a$. The inverse mass $u(t)$ is the first mass reaching trace time $t$. Put $w=1-u$, $\dd z=g w\dd t$, $z(0)=0$, so $z(T)=\tau$. Define
+\[
+ Z=\int u\dd z,\qquad
+ B_s(y)=\begin{cases}
+ y^3/(3s^2),&0\le y\le s,\\
+ y-2s/3,&y\ge s.
+ \end{cases}
+\]
+Let $p,u_0\ge0$, $r,s>0$, $p+u_0\le1$, $r+s\le x$ and $2x(p+u_0)\le1$. Set
+\[
+ \vartheta(t)=p+u_0(1-z(t)/r)_+-p(1-(\tau-z(t))/s)_+,\qquad
+ E_0=\frac2g\int(\vartheta-w\vartheta^2/2)V\dd z.
+\]
+In particular $C-E_0$ is the physical kernel from the transported comparison, which need not coincide with $C-E$ in Section~2.
+
+\begin{theorem}\label{thm:spread}
+With $D_0,L_0,C_0$ as in \textup{[\BookPlace{P126-s2}{P126}, Section 2]},
+\begin{align*}
+ d Z&\ge g(I-x^2/\lambda),\\
+ \cA(C-E_0)-\cP&\ge D_0 x^2-L_0 x+C_0+
+  (1/2-x(p+u_0))p^2 B_s(Z).
+\end{align*}
+For $d>0$ the argument of $B_s$ can be replaced by $g(I-x^2/\lambda)/d$ or any nonnegative lower bound for it.
+\end{theorem}
+\begin{proof}
+On a pair of ordered independent masses $a<c$, the event $t_a<t\le t_c$ has Lebesgue measure $u(t)w(t)$ in the triangle for almost all $t$. Hence
+\[
+ Z=g\int_{a<c}\tr(Q_c-Q_a)\dd a\dd c.
+\]
+But $0\preceq Q_c-Q_a\preceq d\Id$ and
+$\int_{a<c}|Q_c-Q_a|^2\dd a\dd c=I-x^2/\lambda$. This gives the first bound.
+
+Let $R(t)=\xi-\int_0^t V\dd z$. In the transported-control proof of \textup{[\BookPlace{P126-t1.1}{P126}, Theorem 1.1, Step 2]} the exact comparison
+\[
+ \cA(C-E_0)-\cP\ge
+ \int\big(\vartheta V:R-\tfrac12w\vartheta^2(1+V:R)\big)\dd z
+ -|gE_0/2|^2
+\]
+holds before any maximization over kernels. Replacing $w$ by one increases the subtracted integral by at least $\tfrac12\int u\vartheta^2\dd z$ since $V:R\ge0$. The decrease of the subtracted square is at most $x(p+u_0)\int u\vartheta^2\dd z$ by the positive product estimate in the same step. The resulting expression after this replacement is bounded below by $D_0x^2-L_0x+C_0$ by the proof of \textup{[\BookPlace{P126-t2.1}{P126}, Proposition 2.1]}.
+
+Finally $\vartheta^2\ge p^2\min\{1,(\tau-z)^2/s^2\}$. The latter weight decreases with $z$, which runs through $[0,\tau]$ with Lebesgue measure. Among densities $0\le u\le1$ of integral $Z$ the last interval $[\tau-Z,\tau]$ minimizes the integral of this weight. To see this, subtract the value of the weight at $\tau-Z$ and compare the signs on the two subintervals. Integrating on the last interval gives $p^2 B_s(Z)$, as claimed.
+\end{proof}
+
+\end{document}

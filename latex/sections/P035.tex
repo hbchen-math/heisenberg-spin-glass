@@ -1,0 +1,303 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\up}{\sigma^+}
+\newcommand{\dn}{\sigma^-}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\obsr}[1]{\langle #1\rangle_r}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ttt}{\mathbb T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Hup}{\mathbb H}
+\newcommand{\bF}{\mathsf F}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\yy}{\mathsf Y}
+\newcommand{\zz}{\mathsf Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\aat}{\mathsf a}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\Pxy}{P}
+\newcommand{\Pz}{P_3}
+\newcommand{\Lt}{\mathcal L}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+
+\title[One largest direction]{Concavity and static increments for a Heisenberg bath with one common largest direction}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P035}\par\smallskip
+{\raggedright\Large\bfseries Concavity and static increments for a Heisenberg bath with one common largest direction\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove concavity of the log one-spin trace in the field perpendicular to a common largest direction and half the squared length of the full field. There is no condition on the other two eigendirections. The proof passes from stability of the insertion polynomial to a zero-free domain in the complex field, then to real zeros on each line in the new coordinates. A weighted sum of the three gains in mean spin gives a strict comparison for Gaussian increments preserving the largest direction. Together with the static identity and terminal stability at the same parameters, the comparison excludes a centered atom in this geometry when the field lies in the perpendicular plane.
+\par\endgroup\smallskip
+
+
+\section{The one-spin comparison}\label{sec:intro}
+Let $\s$ denote the Pauli matrices, $g=\beta/4$ and $\la=g^2>0$ in the model with spins $\bS=\s/2$. We use a real physical kernel
+\begin{equation}\label{eq:phys}
+ B(t)=\int_{[0,\infty)}\frac{\cosh((1/2-t)r)}{\cosh(r/2)}\,\mu(\mathrm dr),\qquad t\in[0,1],
+\end{equation}
+for a finite real positive semidefinite matrix measure $\mu$. This measure is unique by continuation to $1/2+\ii\R$ and uniqueness of the cosine transform. Write $J(B)=\mu(\{0\})$, identified with a constant kernel. In the ordered trace $\cZ(B,h)$ of \textup{[\BookPlace{P011-s1}{P011}, Section 1]} the field $h\in\R^3$ multiplies $\s$, and each pair of marks at times $t,s$ has coefficient $\la B^{ij}(t-s)/2$ multiplying $\sigma^i(t)\sigma^j(s)$. Take the exponential series in the number of pairs, integrating all times on the circle, summing all indices and taking the ordinary trace with decreasing time order and propagator $\exp(lh\cdot\s)$ in a gap of length $l$. Put
+\begin{equation*}
+ \phi_B=\log\cZ(B,\cdot),\qquad m_B=\nabla\phi_B\quad\text{and}\quad C_B=\nabla^2\phi_B.
+\end{equation*}
+
+Suppose a fixed unit vector $e$ is an eigenvector for the largest eigenvalue of $B(t)$ at every $t$. Put $P=\Id-ee\topT$ and $E=e^\perp$. Write $h=y+xe$, with $y\in E$ and $x\in\R$. The trace is even in $x$. Indeed rotate to the basis with $e\cdot\s$ the imaginary Pauli matrix. Transposition and time reversal preserve every pair since $B$ is even and has no mixed entry between $E$ and $e$. They reverse the sign of $x$. Define
+\begin{equation}\label{eq:f}
+ f_B(y,x^2/2)=\phi_B(y+xe)\quad\text{and}\quad w_B(y+xe)=\partial_u f_B(y,x^2/2),
+\end{equation}
+where $u$ denotes the second coordinate of $f_B:E\times[0,\infty)\to\R$. The definition at $x=0$ uses analyticity and gives $w_B(y)=e\topT C_B(y)e$.
+
+\begin{theorem}\label{thm:lift}
+The function
+\begin{equation}\label{eq:lift}
+ (y,p)\longmapsto f_B(y,p-|y|^2/2)
+\end{equation}
+is concave on $y\in E$, $p\ge |y|^2/2$. In particular
+\begin{equation}\label{eq:tangent}
+ \phi_B(h+v)\le \phi_B(h)+m_B(h)\cdot v+\tfrac12 w_B(h)|v|^2\qquad(h,v\in\R^3).
+\end{equation}
+\end{theorem}
+
+For a constant $0\preceq U\preceq J(B)$ define the tilted law and the gain by
+\begin{align}
+ \pi_h(\mathrm dz)&=\frac{\cZ(B-U,h+z)}{\cZ(B,h)}\,\mathcal N(0,\la U)(\mathrm dz),\nonumber\\
+ R_h(U)&=\int \big(m_{B-U}(h+z)-m_B(h)\big)^{\otimes2}\pi_h(\mathrm dz).
+ \label{eq:split}
+\end{align}
+Indeed Gaussian pairing gives normalization and differentiation in $h$ gives the mean $m_B(h)$. Put $M=P+ee\topT/2$.
+
+\begin{theorem}\label{thm:split}
+Suppose $U\ne0$ and $e$ is also an eigenvector for the largest eigenvalue of $B(t)-U$ at every $t$. Then
+\begin{equation}\label{eq:compare}
+ \tr(MR_h(U))<\la\tr(MU)w_B(h)^2\qquad (h\in\R^3).
+\end{equation}
+If $U$ has rank one, \eqref{eq:tangent} gives a separate comparison requiring no assumption on $B-U$ beyond physicality. Namely for $U=jaa\topT$ with $|a|=1$ and $j>0$,
+\begin{equation}\label{eq:line}
+ a\topT R_h(U)a\le w_B(h)\log\big(1+\la j a\topT C_B(h)a\big)<\la j w_B(h)^2 .
+\end{equation}
+\end{theorem}
+
+For the static atom the first application is as follows.
+\begin{corollary}\label{cor:static}
+Suppose that for a probability law $\gamma$ on the real field space
+\begin{equation}\label{eq:inputs}
+ \int R_h(J(B))\,\gamma(\mathrm dh)=J(B)\quad\text{and}\quad
+ \la\int w_B(h)^2\,\gamma(\mathrm dh)\le1.
+\end{equation}
+If $J(B)\ne0$, then it has rank at least two and $e$ ceases to be a largest direction of $B(t)-J(B)$ for some $t$. In particular a nonzero atom has $e\topT J(B)e>0$.
+\end{corollary}
+\begin{proof}
+The first assertion follows by integrating \eqref{eq:line} or \eqref{eq:compare} and using \eqref{eq:inputs}. If $e\topT J(B)e=0$, subtracting $J(B)\succeq0$ keeps the eigenvalue on $e$ unchanged and cannot increase any quadratic form, giving the last assertion.
+\end{proof}
+
+For a centered thermal solution the first equality of \eqref{eq:inputs} is the static identity stated in \textup{[\BookPlace{O099-s1}{O099}, Section~1]}. We retain it as an explicit hypothesis. Assume that $D=\int m_B(h)m_B(h)\topT\,\gamma(\mathrm dh)$ is singular and that $B(0)=\Id-D$, as given by the equal-time Pauli relation in the real centered equation. Then $De=0$ by the largest eigenvalue assumption at zero, so $e\cdot m_B(h)=0$ almost surely. Strict convexity and evenness in $x$ give $h\in E$ almost surely. In that case the inequality of \eqref{eq:inputs} is precisely the terminal stability inequality $\la\int\tr(L C_B(h)L C_B(h))\,\gamma(\mathrm dh)\le\tr L^2$ at $L=ee\topT$. The conversion from \textup{[\BookPlace{O014-s1}{O014}, Section~1]} is $B=4B_{\rm spin}$, $h=h_{\rm spin}/2$, $m_B=2m_{\rm spin}$ and $C_B=4C_{\rm spin}$. This use of the bound requires the same field law as the static identity. For a general field law the second assumption of \eqref{eq:inputs} may be stronger.
+
+\section{The complex field and concavity}\label{sec:analytic}
+
+We use two one-spin facts of \textup{[\BookPlace{P011-t1.1}{P011}, Theorem 1.1 and Section 3]}. For $y\in E$, distinct times $t_j$ and $u_j\in E$, $|u_j|\le1$, the unnormalized trace with additional insertions
+\begin{equation}\label{eq:marks}
+ I+z_j (u_j+\ii e)\cdot\s(t_j)
+\end{equation}
+is a real polynomial nonvanishing for $\operatorname{Im}z_j>0$ for all $j$. Its hypotheses are positivity of the unmarked trace and a continuous even pointwise positive semidefinite kernel with the common largest direction $e$. For the physical kernels of \eqref{eq:phys} the trace dominates $2\cosh |h|$ on the real space and for every real $h$ and unit $a$ there is a probability $\rho$ on $[-1,1]$ such that
+\begin{equation}\label{eq:BMV}
+ \frac{\cZ(B,h+ta)}{\cZ(B,h)}=\int e^{tX}\rho(\mathrm dX)\qquad(t\in\R).
+\end{equation}
+These latter facts hold also after every subtraction $0\preceq U\preceq J(B)$. The two real tails of the lower bound exclude a point mass in \eqref{eq:BMV}. Thus $0\prec C_B(h)\preceq\Id$ and $|m_B(h)|\le1$. The ordered series at complex field $h$ has bound $C e^{|h|}$, where $C$ depends only on $\la$ and the $L^1$ norm of the kernel. Indeed $\norm{e^{lh\cdot\s}}_{\op}\le e^{l|\operatorname{Re}h|}$ by differentiating $|e^{lh\cdot\s}v|^2$ in $l$ for any unit $v$. Hence a word with $n$ pairs costs at most $2e^{|h|}$ in trace norm before the pair coefficients, whose absolute sum is at most $C_0^n/n!$. The same bound with constants depending on the order holds for field derivatives by insertion. Together with the lower bound this gives uniform bounds on all positive-order derivatives of $\phi_B$ in the real field.
+
+\begin{lemma}\label{lem:domain}
+For $y\in E+\ii E$ and $z\in\mathbb C$,
+\begin{equation}\label{eq:tube}
+ |\operatorname{Re}z|>|\operatorname{Im}y|\quad\Longrightarrow\quad \cZ(B,y+ze)\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $y_0\in E$ and a real unit $a\in E$. In \eqref{eq:marks} take $N$ marks with $u_j=a$ and variable $s_+/N$, and $N$ with $u_j=-a$ and variable $s_-/N$, alternating at the $2N$ equally spaced times. As $N$ tends to infinity the resulting polynomial converges locally uniformly in $(s_+,s_-)$ to
+\begin{equation*}
+ \cZ\big(B,y_0+(s_+-s_-)a+\ii(s_++s_-)e\big).
+\end{equation*}
+In fact each of the two sets of times gives the Riemann sum for a constant field insertion. At fixed orders the diagonals have zero limiting measure, and the absolute sum over the extra marks is bounded by $\exp(2|s_+|+2|s_-|)$ times the majorant at $y_0$. By Hurwitz the limit is nonvanishing when both imaginary parts are positive. It cannot vanish identically there since it is entire and positive at the origin. The same holds when both imaginary parts are negative by the reality of the polynomials. Take $y_0=\operatorname{Re}y$, $\operatorname{Im}y=r a$, $r\ge0$, and $s_\pm=\ii(-z\pm r)/2$. The assumed strict inequality gives the same nonzero sign for the two imaginary parts, proving \eqref{eq:tube}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+Fix an interior point $(y_0,p_0)$ of the domain of \eqref{eq:lift} and let $x_0^2=2p_0-|y_0|^2>0$. For a nonvertical line use $y=y_0+sa$, $p=p_0+sd$ with $a\in E$, $|a|=1$, $d\in\R$. Write $c=d-y_0\cdot a$. The function
+\begin{equation}\label{eq:lineZ}
+ s\longmapsto \cZ(B,y_0+sa+ze),\qquad z^2=x_0^2+2cs-s^2 ,
+\end{equation}
+is entire by evenness in $z$ and has at most exponential growth in $|s|$. If $s=r+\ii t$ with $t\ne0$, put $u=\operatorname{Re}z$. The imaginary part of the square gives $u\operatorname{Im}z=(c-r)t$. If $u=0$, one has $c=r$, making the square positive, a contradiction. Substituting into the real part gives
+\begin{equation*}
+ (u^2-t^2)\left(1+\frac{(c-r)^2}{u^2}\right)=x_0^2+c^2>0 .
+\end{equation*}
+Thus $|u|>|t|$, and Lemma~\ref{lem:domain} excludes every nonreal zero.
+
+By Hadamard factorization, an entire function of exponential type nonzero at the origin and with only real zeros $r_j$, counted with multiplicity, has the form $e^{A+Bs}\prod_j(1-s/r_j)e^{s/r_j}$ with $\sum_j r_j^{-2}<\infty$. Its real logarithm near a positive value at zero has second derivative $-\sum_j r_j^{-2}$ at zero, by locally uniform convergence. Applying this to \eqref{eq:lineZ} gives nonpositive second differential of \eqref{eq:lift} in every nonvertical direction. Vertical directions follow by continuity of the quadratic form. Concavity on the closed domain follows by continuity and convexity of the domain.
+
+Finally take the tangent at $(Ph,|h|^2/2)$ and test it at $(P(h+v),|h+v|^2/2)$. The first differential in $(\delta y,\delta p)$ is $\partial_y f_B\cdot\delta y+w_B(\delta p-y\cdot\delta y)$ with derivatives at $(y,x^2/2)$. Since $m_B=\partial_y f_B+x w_B e$, this gives \eqref{eq:tangent}, including boundary points by continuity.
+\end{proof}
+
+\section{A derivative estimate}\label{sec:differential}
+In this section suppress $B$ in $f_B,w_B$ of \eqref{eq:f} and in $C_B$. All derivatives of $f$ are taken at $(y,x^2/2)$. Put $b=-f_{uu}$, $d=\nabla_y f_u$ and $K=\nabla_y^2 f$. In the decomposition $E\oplus\R e$ one has
+\begin{equation}\label{eq:blocks}
+ C=\begin{pmatrix}K&xd\\xd\topT&w-x^2b\end{pmatrix},\qquad
+ 0\prec C\preceq w\Id\quad\text{and}\quad
+ \begin{pmatrix}w\id_E-K&-d\\-d\topT&b\end{pmatrix}\succeq0 .
+\end{equation}
+Indeed the first inequality follows from \eqref{eq:BMV} and \eqref{eq:tangent}. The last matrix is the negative second differential in Theorem~\ref{thm:lift} in the coordinates $(\delta y,\delta p-y\cdot\delta y)$. Also $w\le1$ since $xw=e\cdot m_B(y+xe)$, the latter vanishes at zero and its $x$ derivative is at most one. Set $\tau=x^2 b/w$, so $0\le\tau<1$. We will use
+\begin{equation}\label{eq:cross}
+ dd\topT\preceq b(w\id_E-K)\quad\text{and}\quad x^2|d|^2\le w^2\tau(1-\tau).
+\end{equation}
+The first bound follows by testing the last matrix of \eqref{eq:blocks}, including $d=0$ when $b=0$. For the second, take the $ee$ entry of $C^2\preceq w C$.
+
+\begin{lemma}\label{lem:b}
+With the notation of \eqref{eq:blocks},
+\begin{equation}\label{eq:b}
+ 0\le b\le w^2\frac{2-\tau}{3-\tau}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We refine the one-dimensional Jensen argument of \textup{[\BookPlace{P011-t3.1}{P011}, Lemma 3.1]}. By continuity and evenness take $x>0$. Use \eqref{eq:BMV} at $y$ in direction $e$. Its law is symmetric by evenness, and under the tilt by $\cosh(xX)$ the variable $Y=x|X|$ satisfies
+\begin{equation*}
+ x^2w=\widehat\E Y\tanh Y\quad\text{and}\quad
+ x^2w(1-\tau)=\widehat\E Y^2-(x^2w)^2 .
+\end{equation*}
+Choose $p>0$ with $p\tanh p=x^2w$. As a function of $Y^2$, $Y\tanh Y$ has decreasing derivative $(\tanh Y/Y+\operatorname{sech}^2Y)/2$. Jensen gives $\widehat\E Y^2\ge p^2$, hence $\tau\le 1-2p/\sinh(2p)$. The function $t(3-t)/(2-t)$ is increasing on $[0,1]$. We claim $p\tanh p\ge t(3-t)/(2-t)$ at $t=1-z/\sinh z$ with $z=2p$. Multiplication of the difference by $2(2-t)\sinh^2 z$ gives
+\begin{equation*}
+ z^2\cosh z+z^2+z\sinh z+\tfrac12 z\sinh(2z)-4\sinh^2 z\ge0 .
+\end{equation*}
+In fact at degree $2n$, $n\in\{1,2,\ldots\}$, the coefficient times $(2n)!$ is $4n^2+(2n-8)2^{2n-2}+2\ind_{\{n=1\}}$, zero for $n=1,2$ and positive thereafter. Since $b/w^2=\tau/(x^2w)$ the claimed estimate follows.
+\end{proof}
+
+\section{The weighted gain}\label{sec:stop}
+Assume throughout this section that $e$ is a largest direction before and after the subtraction, as in Theorem~\ref{thm:split}. Thus $U$ preserves $E$ and $\R e$, and the same eigenvector condition holds for $B_s=B-sU$, $0\le s\le1$. Write $V=\la U=V_E\oplus\alpha$ in these two spaces and $v=\tr(MV)=\tr V_E+\alpha/2>0$.
+
+\subsection{Evolution under the tilt}
+Start Brownian motion $Y_s$ at $h$ with covariance rate $V$ and tilt by $\cZ(B_1,Y_1)/\cZ(B,h)$. By Gaussian pairing the density at $s$ is $\cZ(B_s,Y_s)/\cZ(B,h)$, and $Z_s=\cZ(B_s,\cdot)$ solves $\partial_s Z_s=-V:\nabla^2 Z_s/2$. Under the tilt the process satisfies
+\begin{equation*}
+ \dd Y_s=V^{1/2}\dd W_s+V m_{B_s}(Y_s)\dd s ,
+\end{equation*}
+where $W$ is standard Brownian motion. Indeed the density has stochastic logarithm with coefficient $V^{1/2}m_{B_s}$, bounded even for singular $V$. Write $\phi=\phi_{B_s}$, $m=m_{B_s}$ and use the notation of Section~\ref{sec:differential} at $B_s$. For $\Lt=\partial_s+V:\nabla^2/2+(Vm)\cdot\nabla$, differentiating $\partial_s\phi=-(V:\nabla^2\phi+m\topT V m)/2$ gives
+\begin{equation}\label{eq:evolution}
+ \Lt m=0,\qquad \Lt C=-CVC\quad\text{and}\quad
+ R_h(U)=\E\int_0^1 (CVC)(s,Y_s)\dd s .
+\end{equation}
+The last equality uses the quadratic variation of $m(s,Y_s)$. Applying the first equality to $e\cdot m=xw$ gives $x\Lt w=-\alpha(xw^2+\partial_x w)=\alpha x(b-w^2)$. Thus, by continuity also at $x=0$,
+\begin{equation}\label{eq:w}
+ \Lt w=\alpha(b-w^2)\quad\text{and}\quad
+ \Lt w^2=d\topT V_E d+\alpha\big(-2w^3+(2+\tau)wb\big).
+\end{equation}
+All formulas can first be applied on bounded field sets. The positive-order field derivatives of $\phi$ are bounded, and \eqref{eq:cross}--\eqref{eq:b} give boundedness of $d$ and $\partial_x w=-xb$. This justifies the integrated identities by localization and dominated convergence.
+
+\subsection{The sign before stopping}
+Set $H=\tr(M C)$, $A=\tr(M C V C)$ and $c=(1-s)v$. We show that
+\begin{equation}\label{eq:drift}
+ \Lt(cw^2)+A\le0\qquad\text{whenever }cw^2<H .
+\end{equation}
+Write $\xi w,\eta w$ for the eigenvalues of $K$ in increasing order, so $0<\xi\le\eta\le1$. Put $S=\tr(V_E(w\id_E-K))\ge0$. By \eqref{eq:blocks},
+\begin{align}
+ vw^2-A
+ &=\tr\big(V_E(w^2\id_E-K^2)\big)-\tfrac12 x^2 d\topT V_E d
+ +\alpha\big(\tfrac12 w^2\tau(2-\tau)-x^2|d|^2\big)\nonumber\\
+ &\ge w(1+\xi-\tau/2)S+\tfrac12\alpha w^2\tau^2 .
+ \label{eq:loss}
+\end{align}
+For the bound use $w^2\id_E-K^2\succeq w(1+\xi)(w\id_E-K)$ and both parts of \eqref{eq:cross}. On the other hand $cw< H/w=\xi+\eta+(1-\tau)/2$ in \eqref{eq:drift}. Consequently
+\begin{equation*}
+ c d\topT V_E d\le c b S\le w\frac{2-\tau}{3-\tau}\left(\xi+\frac{3-\tau}{2}\right) S
+ = w\left(1-\frac\tau2+\frac{2-\tau}{3-\tau}\xi\right)S .
+\end{equation*}
+This is strictly smaller than $w(1+\xi-\tau/2)S$ when $S>0$. The coefficient of $\alpha$ in \eqref{eq:w} is negative since $2+\tau<3$ and $b\le2w^2/3$. Hence \eqref{eq:w} and \eqref{eq:loss} give \eqref{eq:drift}, strictly for $s<1$ if $S>0$ or $\alpha>0$.
+
+When $\alpha=0$, take a unit eigenvector $a$ of $V_E$ with positive eigenvalue. For each $s>0$ the field has a strictly positive density relative to $\mathcal N(h,sV)$. On every line $h_0+r a$ the analytic function $w-a\topT C a$ is nonnegative and not identically zero. To see this, $\phi_{B_s}$ is even under full field reversal, by spin reversal and complex conjugation of the real trace. Explicitly, conjugation by the imaginary Pauli matrix after entrywise conjugation sends each Pauli matrix to its negative, preserving the real pair coefficients. Evaluating \eqref{eq:tangent} at the opposite field gives $w(h')|h'|^2\ge h'\cdot m(h')$. Since $\phi_{B_s}(h_0+ra)=r+O_{h_0}(1)$ as $r\to\infty$ by the trace bounds, convexity gives $\lim_{r\to\infty}a\cdot m(h_0+ra)=1$. Thus the integral of $w$ over the positive ray diverges while the integral of $a\topT C a$ is finite by the gradient bound. Analyticity now gives a null set of zeros on each line. Integrating first in the Gaussian coordinate along $a$ yields $S(s,Y_s)>0$ almost surely. By Fubini, the strict sign therefore holds for almost every time along almost every path before stopping.
+
+\subsection{The comparison}
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+For every stopping time $T\le1$, by \eqref{eq:evolution},
+\begin{equation}\label{eq:remaining}
+ \E\left[\left.\int_T^1 A(s,Y_s)\dd s\,\right|\cF_T\right]
+ =H(T,Y_T)-\E[H(1,Y_1)\mid\cF_T]<H(T,Y_T),
+\end{equation}
+since $C$ is positive definite. Here $\cF_T$ denotes the stopped filtration. If $v w_B(h)^2\ge H(0,h)$ take $T=0$. Otherwise take the first time $cw^2$ reaches $H$ along the field, with $T=1$ if there is no such time. Continuity gives $T>0$. Integration of \eqref{eq:drift} with the strictness just proved gives
+\begin{equation*}
+ \E\left[\int_0^T A(s,Y_s)\dd s+(1-T)v w(T,Y_T)^2\right]<v w_B(h)^2 .
+\end{equation*}
+On $T<1$ the last term inside the expectation equals $H(T,Y_T)$, which pays for the remaining integral by \eqref{eq:remaining}. On $T=1$ the remaining integral is zero. This proves \eqref{eq:compare} by \eqref{eq:evolution}.
+
+For \eqref{eq:line} keep only the hypotheses on $B$ and $j>0$, $jaa\topT\preceq J(B)$. We give the calculation of \textup{[\BookPlace{P011-t4.1}{P011}, Proposition 4.1]} to emphasize that no ordering of the residual bath is used. Set $v=\la j$ and let $X$ have the law of \eqref{eq:BMV} at $h$ in direction $a$. For the residual trace divided by $\cZ(B,h)$ the representing finite measure is $e^{-vX^2/2}\rho(\mathrm dX)$, since integrating a Gaussian shift of variance $v$ restores the full trace and multiplies this measure by $e^{vX^2/2}$. Uniqueness follows from compact support. For independent standard Gaussian $Z$ put $Y=\sqrt v X+Z$. The law of $\sqrt v Y a$ is \eqref{eq:split}, and the mean in direction $a$ after the split is $\E[X\mid Y]$ by differentiation. Testing the conditional relative entropy against $t(X-\E X)$ and using \eqref{eq:tangent} gives
+\begin{equation*}
+ D(\rho_{X\mid Y}\Vert\rho)\ge t(\E[X\mid Y]-\E X)-\tfrac12 w_B(h)t^2\qquad(t\in\R).
+\end{equation*}
+Maximization in $t$ and averaging give $a\topT R_h(U)a\le 2w_B(h)I(X;Y)$. The Gaussian upper bound on the entropy of $Y$, whose variance is $1+v a\topT C_B(h)a$, and the conditional entropy of the unit Gaussian give \eqref{eq:line} since $0<a\topT C_B(h)a\le w_B(h)$.
+\end{proof}
+
+\paragraph{Scope.}
+For a bath with two equal largest directions and field on the remaining axis, \textup{[\BookPlace{P139-t1.1}{P139}, Theorem 1.1]} already covers arbitrary axial increments, including reversal of the ordering. The comparison here allows the two other principal directions to vary with time. Its proof uses the common largest direction at every intermediate bath, except for the separate rank-one argument. No conclusion about all pressure selections follows without controlling the geometry and the inputs in \eqref{eq:inputs}.
+
+
+\end{document}

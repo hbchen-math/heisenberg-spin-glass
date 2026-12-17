@@ -1,0 +1,277 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ad}{\operatorname{ad}}
+\hypersetup{pdftitle={Deterministic sparsification of the quantum Heisenberg spin glass}}
+\numberwithin{equation}{section}
+\title[Deterministic sparsification]{Deterministic sparsification of the quantum Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O018}\par\smallskip
+{\raggedright\Large\bfseries Deterministic sparsification of the quantum Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We compare Gaussian Heisenberg pressures on arbitrary deterministic variance graphs in operator norm. A Fourier truncation of the logarithmic mean converts the thermal term into a sum of Gram forms. Iterated commutators and Gaussian integration by parts bound the omitted part. In particular every sufficiently good regular expander of large degree can replace the complete graph. We obtain a scalar variational formula using signed counts of transposition words. One median count per size and temperature suffices on a sequence of explicit graphs. On a given graph of fixed degree, these counts through linear order can be computed in polynomial space and singly exponential time. The formula leaves a large-size limit of combinatorial quantities.
+\par\endgroup\smallskip
+
+\section{Uniform comparison of variance graphs}
+Write $\Sop=\boldsymbol\sigma/2$ for the Pauli triple divided by two, $V_{ij}=\Sop_i\cdot\Sop_j$, and $V_{ii}=3I/4$. Let $W$ be a symmetric matrix with nonnegative entries and row sums at most one. With independent standard Gaussians $g_{ij}$ for $i<j$ put
+\[
+ H_W=\sum_{i<j}\sqrt{W_{ij}}g_{ij}V_{ij},\qquad
+ p_N(W,\beta)=\frac1N\E\log\Tr e^{\beta H_W},\qquad
+ P_N=\frac1N\one\one^{\mathsf T}.
+\]
+The diagonal of $W$ has no effect. The original pressure is $p_N(\beta)=p_N(P_N,\beta)$.
+
+\begin{theorem}\label{th:compare}
+For any two such matrices $W,W'$ and $\beta\ge0$, put $\delta=\|W-W'\|_{\op}$. With numerical constants $C,c>0$, for every $R\ge1$,
+\begin{equation}\label{eq:comparison}
+ |p_N(W,\beta)-p_N(W',\beta)|
+ \le C\beta^2\left(e^R\delta+
+       \min\left\{\frac1R,\exp\left(-\frac{c\sqrt R}{1+\beta}\right)\right\}\right).
+\end{equation}
+\end{theorem}
+
+For an undirected $d$-regular multigraph $G$ on $N$ vertices let $A_G$ count edges with multiplicity, counting a loop twice on the diagonal. Let $\eps_e$ be independent uniform signs on its edge copies, including loops, and define
+\[
+ p_G^\pm(\beta)=\frac1N\E_\eps\log\Tr\exp\left(
+ \frac\beta{\sqrt d}\sum_{e=\{i,j\}\in G}\eps_e V_{ij}\right).
+\]
+Loops only give a centered scalar. Throughout, the graph is deterministic and independent of the coefficients.
+\begin{corollary}\label{cor:exp}
+If $d\ge2$ and $\|A_G/d-P_N\|_{\op}\le 3/\sqrt d$, then
+\begin{equation}\label{eq:exp}
+ |p_N(\beta)-p_G^\pm(\beta)|
+ \le C\left[\beta^2\exp\left(-\frac{c\sqrt{\log d}}{1+\beta}\right)
+ +\frac{\beta^4}{d}\right]=:\eta_d(\beta).
+\end{equation}
+In particular for every fixed finite temperature one can first fix the degree to control the approximation uniformly over all sizes with such a graph. For each even $d\ge4$ such graphs exist at all sufficiently large sizes by \cite[Theorem 1.1]{Friedman}.
+\end{corollary}
+
+The estimate does not assume convergence of any pressure. It also does not require a hypothesis on thermal kernels or spin overlaps. The main point is that the noncommuting part of the derivative in the variances has an approximate Gram representation with uniform error.
+
+\section{The thermal term}
+Let $K$ be any Hermitian exponent and set $\rho=e^K/\Tr e^K$. Write
+\[
+ D_{ij}(K)=\int_0^1\Tr(\rho^{1-u} V_{ij}\rho^u V_{ij})\,\mathrm du
+ -(\Tr\rho V_{ij})^2 .
+\]
+This is zero on the diagonal. In an eigenbasis of $K$ write $\lambda_a$ for the eigenvalues, $p_a=e^{\lambda_a}/\Tr e^K$ and $\omega_{ab}=\lambda_a-\lambda_b$. Then the integral in $D_{ij}$ is
+\[
+ \sum_{a,b}\sqrt{p_a p_b}\,L(\omega_{ab})|(V_{ij})_{ab}|^2,\qquad
+ L(w)=\int_{-1/2}^{1/2}e^{u w}\,\mathrm du .
+\]
+Choose a smooth even function $\chi$ between zero and one, equal to one on $[-1,1]$ and zero off $[-3/2,3/2]$. Denote by $D^R$ the same expression for $D$ with $L(w)$ replaced by $L_R(w)=\chi(w/R)L(w)$. The mean-square subtraction is unchanged.
+
+\begin{lemma}\label{lem:gram}
+For every real symmetric matrix $B$,
+\[
+ \left|\sum_{ij}B_{ij}D_{ij}^R(K)\right|\le C N e^R\|B\|_{\op}.
+\]
+Moreover
+\begin{align}
+ 0\le D_{ij}(K)-D_{ij}^R(K)
+ &\le \sum_{|\omega_{ab}|>R}p_a|(V_{ij})_{ab}|^2,\label{eq:tail}\\
+ D_{ij}(K)-D_{ij}^R(K)&\le C/R .\label{eq:tailweak}
+\end{align}
+\end{lemma}
+\begin{proof}
+By Fourier inversion $L_R(w)=\int e^{itw}\,\mu_R(\mathrm dt)$ with $\|\mu_R\|_{\rm TV}\le Ce^R$. Indeed the $L^1$ norms of $L_R$ and its second derivative are bounded by $C R e^{3R/4}$ from the integral representation, so the Fourier density is bounded by $C R e^{3R/4}/(1+t^2)$.
+
+On the Hilbert space of matrices with Hilbert--Schmidt norm put
+\[
+ T_i^{ab}(X)=S_i^a X S_i^b,\qquad X_t=\rho^{1/2-it}.
+\]
+The nine maps for each $i$ are self-adjoint. For all $i,j$, including $i=j$, we have
+\begin{equation}\label{eq:twist}
+ \Tr(\rho^{1/2+it} V_{ij}\rho^{1/2-it} V_{ij})
+ =\sum_{a,b=1}^3\langle T_i^{ab}X_t,T_j^{ab}X_t\rangle .
+\end{equation}
+Indeed $S_i^a S_j^a$ occurs on the left and $S_j^b S_i^b$ on the right, and each product has a single axis. Since $\|X_t\|_2=1$, the sum of the squared vector norms for each $i$ is $9/16$. Also $\Tr\rho V_{ij}$ is the Gram matrix of $(S_i^a \rho^{1/2})_{a=1}^3$, so its entrywise square is a Gram matrix of tensor squares. Pairing any Gram matrix with $B$ costs at most its trace times $\|B\|_{\op}$. Integrating \eqref{eq:twist} proves the first claim.
+
+For the remainder, $\sqrt{p_a p_b} L(\omega_{ab})$ is the logarithmic mean of $p_a,p_b$, bounded by their arithmetic mean. Symmetry yields \eqref{eq:tail}. For $|\omega_{ab}|>R$ the logarithmic mean is also at most $(p_a+p_b)/R$, giving \eqref{eq:tailweak}.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+For $K=\beta H_W$, uniformly over the stated variance matrices and all pairs,
+\[
+ \E\sum_{|\omega_{ab}|>R}p_a|(V_{ij})_{ab}|^2
+ \le C\exp\left(-\frac{c\sqrt R}{1+\beta}\right).
+\]
+\end{lemma}
+\begin{proof}
+For a positive integer $k$ the moment with $|\omega_{ab}|^{2k}$ in place of the indicator is
+\[
+ \E\Tr\rho\,(\ad_K^k V_{ij})^*(\ad_K^k V_{ij}),\qquad
+ \ad_K X=KX-XK.
+\]
+Here one may interchange $a,b$ by symmetry. We bound it by $[C(1+\beta)^2k^2]^{2k}$.
+
+To see the bound, expand the two commutators into two sequences of $k$ edges, starting at $\{i,j\}$ in each sequence. Each next edge must touch the sites already reached in its sequence, since disjoint operators commute. After removing the factors $\beta\sqrt{W_e}g_e$ each product of nested commutators is a deterministic matrix $M$ of norm at most $2^{2k}$. We need the Gibbs derivative estimate for a list of $r$ edges, possibly with repetitions,
+\[
+ \left|\partial_{g_{e_1}}\cdots\partial_{g_{e_r}}\Tr(\rho M)\right|
+ \le 2^r r!\|M\|_{\op}\prod_{l=1}^r\beta\sqrt{W_{e_l}} .
+\]
+In fact the corresponding derivative of $\Tr(e^K M)$ is at most $\Tr e^K$ times the same product and $\|M\|_{\op}$, with no factorial. Ordered differentiation gives $r!$ simplices of volume $1/r!$, and Schatten H\"older bounds every integrand. The quotient estimate follows by induction using the product rule on $(\Tr e^K)\Tr(\rho M)$ and $\sum_{\ell=1}^r\binom r\ell 2^{r-\ell}(r-\ell)!\le2^r r!$.
+
+Repeated Gaussian integration by parts in the product of $2k$ Gaussian variables gives a sum over partial pairings of the positions. Each pair requires equal edge indices, and each unpaired position gives one derivative of $\Tr(\rho M)$. If there are $r$ unpaired positions, the scalar weight after differentiation contains one $W_e$ for each pair and one for each singleton, and a factor $\beta^{2k+r}$. For a fixed pairing, sum the weighted choices by reading both sequences in order, first one and then the other. At each free choice the sum of $W_e$ over edges touching the reached set is at most $k+2$ by the row bound. At the second occurrence of a pair the edge is fixed. Thus the sum of these weights excluding $\beta^{2k+r}$ is at most $(k+2)^{2k}$. Finally the number of partial pairings with $r$ singletons multiplied by $r!$, summed over $r$, is
+\[
+ (2k)!\sum_{\ell=0}^k\frac1{2^\ell\ell!}\le e^{1/2}(2k)!.
+\]
+Collecting the bounds proves the moment estimate. Divide by $R^{2k}$ and choose $k$ equal to the integer part of a small constant times $\sqrt R/(1+\beta)$. When this is below one use the bound $\|V_{ij}\|_{\op}^2\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:compare} and Corollary~\ref{cor:exp}]
+Interpolate by $W_u=W'+u(W-W')$. Gaussian differentiation gives
+\[
+ \partial_u p_N(W_u,\beta)
+ =\frac{\beta^2}{4N}\sum_{i,j}(W-W')_{ij}\E D_{ij}(\beta H_{W_u}).
+\]
+This holds on the open segment, with continuity at the endpoints, by the ordered derivative formula. Apply both lemmas using $\sum_{ij}|(W-W')_{ij}|\le2N$. Integrate to obtain \eqref{eq:comparison}.
+
+Take $W=A_G/d$, $W'=P_N$ and $R=\max\{1,\tfrac14\log d\}$. Independent Gaussian variables on the edge copies give this same pressure, since parallel copies combine and loops add a mean-zero scalar. Replace them one by one by independent signs. Along a single coefficient the fourth derivative of the normalized log trace is at most $C\beta^4/(Nd^2)$ by the Gibbs derivative bound. Taylor expansion through degree three, matching these moments and using the bounded fourth moments, costs $C\beta^4/d$ after summing $Nd/2$ terms. This proves \eqref{eq:exp}.
+\end{proof}
+
+\subsection{A ground energy consequence}
+Let $e_N$ and $e_G^\pm$ be the expected top eigenvalues per spin of the two Hamiltonians in Corollary~\ref{cor:exp}. Then
+\begin{equation}\label{eq:ground}
+ |e_N-e_G^\pm|\le C/\sqrt{\log d}.
+\end{equation}
+Indeed use the $1/R$ term in \eqref{eq:comparison}, the same choice of $R$ and the same sign replacement. Divide by $\beta=\sqrt{\log d}$. Each pressure divided by $\beta$ differs from the corresponding top energy by at most $\log 2/\beta$. This gives \eqref{eq:ground} without the iterated commutator estimate.
+
+\section{A scalar profile from signed words}
+Here is a consequence in which all numbers defining the profile are classical finite counts. Fix $d\ge 4$ even. For each sufficiently large $N$, choose any $G=G_{N,d}$ as in Corollary~\ref{cor:exp}. An edge copy $e=\{i,j\}$ acts on $N$ letters by its transposition $\sigma_e$, with a loop acting by the identity. For a word $w=(e_1,\dots,e_l)$ put $\sigma_w=\sigma_{e_1}\cdots\sigma_{e_l}$, and let $\#\sigma_w$ denote its number of cycles including fixed points. Given signs on the edges define
+\begin{equation}\label{eq:count}
+ M_k(G,\eps)=\sum_{l=0}^k \binom{k}{l}(Nd)^{-l}
+ \sum_{w\in E(G)^l}2^{\#\sigma_w-N}\prod_{r=1}^l\eps_{e_r}.
+\end{equation}
+The empty word contributes one. Put $r_d=\sqrt d/2$ and define
+\[
+ \Lambda_{N,d}(\alpha)=\frac1N\E_\eps\log M_{\lfloor N\alpha\rfloor}(G,\eps),
+ \qquad \Lambda_d(\alpha)=\limsup_{N\to\infty}\Lambda_{N,d}(\alpha).
+\]
+The logarithm is well-defined as will be proved below. For $t>0$ let
+\[
+ F_t(\alpha)=\alpha\left(1+\log\frac{t}{\alpha}\right),\qquad
+ F_t(0)=0.
+\]
+For $t=0$ use $F_0(0)=0$ and $F_0(\alpha)=-\infty$ for $\alpha>0$.
+
+\begin{theorem}\label{th:profile}
+Let $p^+(\beta)=\limsup_N p_N(\beta)$. Uniformly for $0\le\beta\le B<\infty$, with $t=\beta r_d$,
+\begin{align}
+ \left|p_N(\beta)-\log2+t-
+ \sup_{k\ge0}\left\{F_t(k/N)+\Lambda_{N,d}(k/N)\right\}\right|
+ &\le\eta_d(\beta)+C_{d,B}\sqrt{\frac{\log(2N)}{N}},\label{eq:finite}\\
+ \left|p^+(\beta)-\log2+t-
+ \sup_{\alpha\ge0}\left\{F_t(\alpha)+\Lambda_d(\alpha)\right\}\right|
+ &\le\eta_d(\beta).\label{eq:limit}
+\end{align}
+One may restrict the two suprema to $k/N,\alpha\le 10(1+Br_d)$. In particular, assuming only the convergence in size of the original pressure, the formula
+\begin{equation}\label{eq:formula}
+ p(\beta)=\lim_{\substack{d\to\infty\\d\ \mathrm{even}}}
+ \left(\log2-\beta r_d+
+ \sup_{\alpha\ge0}\{F_{\beta r_d}(\alpha)+\Lambda_d(\alpha)\}\right)
+\end{equation}
+holds for every choice of the graph sequences above. No assumption of convergence of the sparse pressures or the individual profiles is needed.
+\end{theorem}
+\begin{proof}
+In the qubit representation let $U_e$ be the operator that interchanges the tensor factors at the endpoints. For distinct endpoints $V_{ij}=U_e/2-I/4$ by the Pauli matrix identity. The same identity holds up to a scalar for a loop. Dropping all centered scalar terms before taking the expected logarithm, use the matrix
+\[
+ A=I+(Nd)^{-1}\sum_{e\in E(G)}\eps_e U_e .
+\]
+Its eigenvalues lie in $[1/2,3/2]$. The trace of $U_{e_1}\cdots U_{e_l}$ counts binary words constant on every cycle of $\sigma_w$, so $M_k=2^{-N}\Tr A^k$. In particular $2^{-k}\le M_k\le(3/2)^k$, and $\log M_{k+1}-\log M_k$ is bounded in absolute value by $\log 2$. We obtain
+\[
+ p_G^\pm(\beta)=\log 2-t+\frac1N\E_\eps\log
+ \sum_{k\ge0}\frac{(Nt)^k M_k}{k!}.
+\]
+For $k>10(1+Br_d)N$ the summands are bounded by $(3eNt/(2k))^k\le 2^{-k}$, and $F_t(k/N)+N^{-1}\log M_k<0$. Since the term at zero is one, the normalized log sum differs by $O_{d,B}(\log(2N)/N)$ from the maximum of $F_t(k/N)+N^{-1}\log M_k$. This uses $\log k!=k\log k-k+O(\log(2+k))$ for retained $k$. At $t=0$ the assertion is immediate.
+
+A sign change shifts each eigenvalue of $A$ by at most $2/(Nd)$ by the min-max principle. The logarithms of the eigenvalues then change by at most $4/(Nd)$. Consequently $N^{-1}\log M_k$ changes by at most $4k/(N^2 d)$ for any sign change. The bounded differences inequality, a union bound over the retained $O_{d,B}(N)$ values of $k$, and integration give an expected maximum absolute fluctuation at most $C_{d,B}\sqrt{\log(2N)/N}$. Thus the expectation passes through the maximum with this error. Corollary~\ref{cor:exp} proves \eqref{eq:finite}.
+
+For fixed $d$, $\Lambda_{N,d}$ has modulus at most $(|\alpha-\alpha'|+1/N)\log 2$ by the consecutive ratio bound. Therefore for fixed $t>0$, the upper limit in size of the maxima is exactly the supremum using $\Lambda_d$. For the upper bound pass to a subsequence with $k/N$ tending to some $\alpha$ in the compact interval, and for the lower bound test each fixed $\alpha$ by taking $k=\lfloor N\alpha\rfloor$. This proves \eqref{eq:limit}, also valid at $t=0$. Sending $d$ to infinity proves \eqref{eq:formula}.
+\end{proof}
+
+\subsection{One count per temperature}
+One can also omit the supremum over lengths at a small additional cost. Write $m_k(G)$ for the upper median of $M_k(G,\eps)$ over the $2^{Nd/2}$ signings, with multiplicity.
+
+\begin{theorem}\label{th:median}
+Let $G$ be any $d$-regular multigraph, $\delta=\|A_G/d-P_N\|_{\op}$ and $k=\lfloor N\beta\sqrt d/2\rfloor$. For every $R\ge1$,
+\begin{align}
+ \left|p_N(\beta)-\log 2-\frac{\log m_k(G)}{N}\right|
+ &\le C\beta^2\left(e^R\delta+\min\{R^{-1},e^{-c\sqrt R/(1+\beta)}\}\right)\nonumber\\
+ &\quad+C\left(\frac{\beta^4}{d}+\frac{\beta}{\sqrt d}
+                   +\frac{\beta}{\sqrt N}+\frac1N\right).\label{eq:med}
+\end{align}
+Consequently for any graph sequence with $d\to\infty$ and $\delta\to0$ the signed count gives the pressure up to $o(1)$ at every fixed temperature, with no restriction on relative growth of $d$ and $N$.
+\end{theorem}
+\begin{proof}
+In the notation of Theorem~\ref{th:profile} put $H'=(2\sqrt d)^{-1}\sum_e\eps_e U_e$, so $A=I+H'/(Nr_d)$. We claim $\E\|H'\|_{\op}^2\le CN^2$. Indeed in $\E\Tr(H')^{2N}$ only words with even multiplicities survive. These can all be generated by a pairing followed by a choice of one edge for each pair. Every product has trace bounded in absolute value by $2^N$, so
+\[
+ \E\|H'\|_{\op}^{2N}\le 2^N(4d)^{-N}(2N-1)!! (Nd/2)^N\le (CN^2)^N.
+\]
+Since $\|A-I\|_{\op}\le1/2$, scalar Taylor approximation on its spectrum gives
+\[
+ \|k\log A-\beta H'\|_{\op}
+ \le \log 2+C N\beta r_d\|A-I\|_{\op}^2 .
+\]
+The normalized expected log traces therefore differ by at most $C/N+C\beta/\sqrt d$. The sign-change bound in Theorem~\ref{th:profile} implies a variance bound $C\beta^2/N$ for $N^{-1}\log M_k$. Its mean differs from the normalized log median by at most the square root of twice this variance. Apply Theorem~\ref{th:compare} and the same moment replacement as in Corollary~\ref{cor:exp}.
+\end{proof}
+
+\paragraph{An explicit sequence.}
+Take $N=n^2$ and use the Margulis graph on $(\mathbb Z/n\mathbb Z)^2$ with neighbors given by
+\[
+ (x+2y,y),\quad (x,y+2x),\quad (x+2y+1,y),\quad (x,y+2x+1)
+\]
+and the inverses of these four transformations. Its adjacency $B_n$ has degree eight and second eigenvalue at most $5\sqrt2$ by \cite[Construction 7.1 and Theorem 7.2]{LW}. For any $\ell\ge1$ let $G_{n,\ell}$ have adjacency
+\[
+ A_{n,\ell}=2(B_n+8I)^\ell,\qquad d_\ell=2\cdot16^\ell .
+\]
+The factor two ensures even diagonal entries. The added diagonal moves the spectrum into $[0,16]$, giving $\delta\le((8+5\sqrt2)/16)^\ell$. For any integers $\ell(n)\to\infty$, write $k_n=\lfloor n^2\beta\sqrt{d_{\ell(n)}}/2\rfloor$. Under the convergence in size of the original model,
+\begin{equation}\label{eq:explicit}
+ \boxed{\displaystyle p(\beta)=\log 2+
+ \lim_{n\to\infty}\frac1{n^2}\log m_{k_n}(G_{n,\ell(n)}).}
+\end{equation}
+For the top energy, take for example $\ell(n)=\max\{1,\lfloor\log_{16}\log(2+n)\rfloor\}$ and $\beta_n=\sqrt{\ell(n)}$. Then \eqref{eq:med} divided by $\beta_n$ tends to zero on choosing $R$ equal to a sufficiently small positive constant times $\ell(n)$ for large $n$. The corresponding normalized log median divided by $\beta_n$ differs from $e_{n^2}$ by $o(1)$.
+
+\section{Computing the counts in polynomial space}
+For a given input graph of fixed degree $d$ we show that all $M_k(G,\eps)$ for $k\le LN$ and all signings can be generated sequentially using $\exp(C_{d,L}N)$ bit operations and polynomial space. The constants are for fixed $d,L$. The direct enumeration of edge words of length $LN$ could cost $\exp(C_{d,L}N\log N)$, and direct matrix multiplication requires exponential space. We use only commutation of disjoint transpositions.
+
+For a word $w$ of length $l$ record, at each vertex, the ordered list of incident edge copies appearing in $w$. Record a loop only once at its vertex on each occurrence. The total number of recorded symbols is at most $2l$. Enumerate all possible list lengths and lists with this bound. There are at most
+\[
+ \binom{2l+N}{N}d^{2l}
+\]
+possibilities since each vertex sees at most $d$ distinct edge copies. Check that each nonloop edge copy occurs equally often at its two endpoints. Match the occurrences in their order, identifying the $j$th occurrence at one endpoint with the $j$th at the other. Discard if the resulting number of events is not $l$. The lists impose a partial order on these events by requiring the displayed orders at each vertex. Discard cycles. Each remaining tuple of lists represents exactly the linear extensions of this partial order. The edge labels distinguish all the extensions as words, since repeated occurrences of a given label are totally ordered.
+
+All extensions have the same product permutation. Indeed any two linear extensions are related by swaps of adjacent incomparable events, as one sees by bringing the required first element to the front and continuing inductively. Incomparable events have disjoint vertex sets. The sign product is constant as well. Compute the common summand on one extension. To find its multiplicity, on an order of $l$ elements enumerate all order ideals of size $\lfloor l/2\rfloor$, testing all subsets of this size. For each ideal multiply the numbers of extensions on it and on its complement, and sum. Each extension has exactly one such initial ideal. This recurrence with base cases $0,1$ uses polynomial space when run in depth-first order. It takes at most $\exp(C l)\operatorname{poly}(N)$ operations, since a node has at most $2^{l+1}$ children of size at most $\lceil l/2\rceil$, and the sizes down a branch sum to $O(l)$. Counts are at most $l!$. In \eqref{eq:count} use the common denominator $2^N(Nd)^k$, so all intermediate numbers need only polynomially many bits. There are $2^{Nd/2}$ signings. This proves the stated resource bound.
+
+For example, at fixed $d,L$ one can compute all $\Lambda_{N,d}(k/N)$, $k\le LN$, to absolute error $2^{-m}$ by rounding each logarithm to this accuracy before adding, in time $\exp(C_{d,L}N)\operatorname{poly}(N,m)$ and polynomial space. Scale the rational argument by a power of two into $[1,2]$ and use the geometric convergence of the series for $2\operatorname{arctanh}((x-1)/(x+1))$ there. The estimate is for a given graph. A search through tuples of permutations to construct the graph is separate. The count representation reduces memory and provides a controlled error in degree. Obtaining a useful uniform error in the large-size limit of the counts remains an open problem.
+
+The median of the counts can instead be computed exactly by binary search over their numerators with the stated common denominator, repeating the enumeration at each step and counting successes. For the explicit sequence in \eqref{eq:explicit} with $\ell(n)=\max\{1,\lfloor\log_{16}\log(2+n)\rfloor\}$ we have $d=O(\log N)$ and $k=O_\beta(N\sqrt{\log N})$. The list bound, the recursion and the $2^{Nd/2}$ signings then give a total of $\exp(O_\beta(N\log N))$ bit operations and polynomial space for this median, given $k$. This estimates the cost of the finite combinatorial computation, without a bound on the size required for convergence to $p(\beta)$.
+
+\begin{thebibliography}{9}
+\bibitem{LW} N. Linial and A. Wigderson, \emph{Expander Graphs and their Applications}, \href{https://www.boazbarak.org/expandercourse/allnotes.pdf}{lecture notes}, Hebrew University, 2003.
+\bibitem{Friedman} J. Friedman, \emph{A proof of Alon's second eigenvalue conjecture and related problems}. \href{https://arxiv.org/abs/cs/0405020}{arXiv:cs/0405020}.
+\end{thebibliography}
+\end{document}

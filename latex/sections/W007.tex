@@ -1,0 +1,262 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\raggedbottom
+\title[Geometric cost of a Heisenberg trace]{Fractional pressures of the quantum Heisenberg glass from arithmetic tensor geometry}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{W007}\par\smallskip
+{\raggedright\Large\bfseries Fractional pressures of the quantum Heisenberg glass from arithmetic tensor geometry\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We encode the moment order $m$ by the placement of a fourth point in a plane. Three points carry rotation-invariant spin observables in a cyclic trace and the fourth records the disorder. The ratio of the perimeter of the spin triangle to the half-perimeter of the convex hull is $m$. Assuming the two-error theorem of OpenAI, the optimal geometric cost of representing these tensors gives $(mn)^{-1}\log \E Z^m$ up to an explicit finite-size error, also at orders tending to zero. The conclusion allows a perturbation of small norm and an unrestricted error divisible by a large power of two. The tensor entries do not depend on temperature or moment order. The formula retains a large optimization. We identify the precise comparison of two such costs that would estimate the reverse spectral entropy.
+\par\endgroup\smallskip
+
+
+\section{A geometric representation}
+Take $n\ge 1024$ sites and let $W$ be real symmetric. Write
+\begin{equation*}
+ H(W)=\frac14\sum_{i<j}W_{ij}\s_i\cdot\s_j
+ \quad\text{and}\quad Z_\beta(W)=\Tr e^{\beta H(W)}.
+\end{equation*}
+The Pauli matrices are denoted by $\s$. The same real number multiplies all three axes of each bond. We start with a uniform list of $M$ matrices $W_\omega$, possibly with repetitions, with $\log_2 M\le n^4$ and $\|H(W_\omega)\|_{\op}\le n^{3/2}$. Define
+\begin{equation}\label{e:pressure}
+ P_{n,m}(\beta)=\frac1{mn}\log\left(\frac1M\sum_{\omega=1}^M
+                                  Z_\beta(W_\omega)^m\right),\qquad 0<m\le1 .
+\end{equation}
+Here $\log$ is natural and $\log_2$ counts bits.
+
+\subsection{The tensor}
+Use the real matrix space $E=\R^{2^n\times2^n}$ with its Frobenius inner product and matrix units. Let $\cR$ be orthogonal projection onto the real matrices commuting with all common spin rotations. For $|j|\le n^2$ integral, put
+\begin{equation}\label{e:filter}
+ B_\omega=n^{-3/2}H(W_\omega)
+ \quad\text{and}\quad
+ F_{j,\omega}=\left(\Id-\frac14(B_\omega-jn^{-2}\Id)^2\right)^{n^4}.
+\end{equation}
+The four tensor factors are $\R^M\otimes E$ at each of the first three points and $\R^M$ at the fourth. Define $\cT_j$ by the multilinear form
+\begin{equation}\label{e:input}
+ \sum_{\omega=1}^M z_\omega
+ \Tr\big(F_{j,\omega}\cR(A_\omega)
+         F_{j,\omega}\cR(C_\omega)
+         F_{j,\omega}\cR(D_\omega)\big) .
+\end{equation}
+All its coordinates follow from matrix multiplication and linear equations. Indeed the commutation equations with total spin in the third direction and the two raising and lowering operators have rational coefficients. The interaction is real since $\s_i\cdot\s_j=2\,\mathrm{Swap}_{ij}-\Id$. We choose algebraic input matrices below. No Gibbs weight or energy eigenbasis is needed to specify \eqref{e:input}.
+
+\subsection{Placement}
+Place the first three points at $(0,0),(1,0),(1/2,\sqrt3/2)$ and the fourth at $(1/2,-h)$, where $h>0$ is chosen so that the half-perimeter of their convex hull is
+\begin{equation}\label{e:place}
+ \Delta=1+\sqrt{h^2+1/4}=3/m .
+\end{equation}
+Only this placement depends on $m$. For each nonempty subset $I$ of the four points let $\Delta(I)$ be the half-perimeter of its convex hull, with the length of the segment for two points and zero for a singleton. A shared index of size $d$ on $I$ is the tensor $\sum_{l=1}^d\bigotimes_{i\in I} e_l$ with trivial factors elsewhere. A wire is a shared index between two points.
+
+An elementary representation is a product of shared indices, followed by separate linear maps at the four points, grouping all incident factors at each point. Its cost in bits is
+\begin{equation*}
+ w=\sum_{\nu}\Delta(I_\nu)\log_2 d_\nu .
+\end{equation*}
+The maps may be complex. For a finite sum of such representations with costs $w_l$ use the cost
+\begin{equation}\label{e:sumcost}
+ \Delta\log_2\sum_l 2^{w_l/\Delta}.
+\end{equation}
+The empty sum has cost $-\infty$. The convention \eqref{e:sumcost} agrees with the value of the direct sum of the products before applying the maps, for every compatible spectral functional in OpenAI's \emph{Arithmetic tensor geometry}, Theorem~1.1. One may alternatively charge the maximum cost plus $\Delta\log_2$ of the number of terms. This increases the upper bound below by at most $3+\Delta\log_2(n+1)$ by grouping terms of comparable ranks.
+
+Let $\cC_m(\cT_j)$ be the infimum of \eqref{e:sumcost} over representations with sum $Z$ satisfying
+\begin{equation}\label{e:two}
+ \cT_j=Z+G+L,\qquad
+ Z\in 2^{-30n}\Z,\quad G\in 2^{n^6}\Z
+ \quad\text{entrywise},\qquad
+ \max_{\omega}\|L_\omega\|_\F\le 2^{-n}.
+\end{equation}
+Here $L_\omega$ fixes the disorder label of the first point only. Thus off-diagonal errors are allowed as well. The norm of $G$ is unrestricted. For a finite search one may add the bound $\max |Z_{\rm entry}|\le 2^{2n^6}$, with the same estimates. Denote
+\begin{equation}\label{e:value}
+ V_{n,m}(\beta)=\max_{|j|\le n^2}\left\{
+    \frac{\beta j}{n^{3/2}}+
+    \frac{\log 2}{3n}\big(\cC_m(\cT_j)-\Delta\log_2 M\big)\right\}.
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Assume the planar spectral functionals and two-error estimate of OpenAI's \emph{Arithmetic tensor geometry}, Theorem~1.1. The form of the estimate used here is stated in \BookPlace{Ch21-t21.6.1}{Hypothesis~21.6.1}. For every list as above and every $\beta\ge0$,
+\begin{equation}\label{e:bound}
+ |V_{n,m}(\beta)-P_{n,m}(\beta)|
+ \le \frac{4\beta}{\sqrt n}+\frac{20\log(2n)}{mn}.
+\end{equation}
+For the Gaussian and fixed-semicircle models there are deterministic finite lists independent of $\beta$ and $m$ for which the same bound holds with an additional $O_b(1/n)$ on the right, uniformly for $0\le\beta\le b$ and $n^{-1/2}\le m\le1$, with $P_{n,m}$ now the corresponding disorder pressure.
+\end{theorem}
+
+In particular the Gaussian list yields the quenched pressure at every finite temperature by taking $m_n=\sqrt{\log(2n)/n}$. In this case the fourth point recedes. The centering by $\Delta\log_2 M$ in \eqref{e:value} subtracts the exact geometric cost of the common disorder index. The pressure at a fixed temperature is recovered by a maximum of affine functions of $\beta$. We give the comparison to the same-size quenched pressure in Section~\ref{sec:ensembles}. No effective rate to the thermodynamic limit is used.
+
+\section{Proof of the finite-list estimate}
+For fixed $j,\omega$, denote by $r_\omega^-$ and $r_\omega^+$ the numbers of eigenvalues $y$ of $B_\omega$ in $|y-j/n^2|\le1/(2n^2)$ and $|y-j/n^2|\le4/n$, respectively, with multiplicities. The index $j$ is suppressed in both counts. The key inequalities are
+\begin{align}
+ \cC_m(\cT_j)&\le\Delta\log_2\sum_\omega (r_\omega^+)^m,\label{e:up}\\
+ \cC_m(\cT_j)&\ge\Delta\log_2\sum_\omega (r_\omega^-)^m
+                          -\Delta(4+4\log_2(n+1)).\label{e:low}
+\end{align}
+As usual $\log_2 0=-\infty$. The powers in these bounds arise from the ratio $3/\Delta$ of the three wire lengths added together to the cost of one bit shared among all four points.
+
+\subsection{Encoding the wider band}
+In a real orthonormal eigenbasis of $B_\omega$ with filter eigenvalues $f_u$, the unprojected trace form is
+\begin{equation}\label{e:triangle}
+ \sum_{u,v,w} f_u f_v f_w A_{uv}C_{vw}D_{wu}.
+\end{equation}
+All $f_u$ lie in $[0,1]$. Outside the wider band $f_u\le e^{-4n^2}$. Discard those indices from all three sums. The Frobenius error is at most $2^{3n/2} e^{-4n^2}$ by orthogonality of the matrix units. Changing basis and applying the three projections $\cR$ does not increase it.
+
+For this label the retained tensor uses three wires of size $r_\omega^+$ along the sides of the spin triangle. At the first point map $(u,v)$ to the projected matrix unit in the original basis times $f_u$, and use the cyclic versions at the other two points. Each map has norm at most one and at most $2^{4n}$ entries. Round each entry to a multiple of $2^{-10n}$ with error at most $2^{-10n}$. The operator error per map is at most $2^{-8n}$. Telescoping the three maps gives total added Frobenius error at most $12\cdot 2^{-8n}2^{3n/2}$, since the unweighted triangle has norm $(r_\omega^+)^{3/2}$. Place the output in the prescribed label block and use the corresponding unit vector at the fourth point. Omit the labels with $r_\omega^+=0$. The total error in each first-label slice is less than $2^{-n}$. The sums have entries in $2^{-30n}\Z$ and meet even the optional size bound. Their costs in \eqref{e:sumcost} give \eqref{e:up}.
+
+For the alternative convention after \eqref{e:sumcost}, partition the nonzero ranks into $[2^k,2^{k+1})$. On each layer use one additional shared index for the labels in that layer, and three wires of the largest rank on the layer. The separate maps can condition on the shared index, padding shorter lists by zeros. This adds at most $3+\Delta\log_2(n+1)$ to the bound \eqref{e:up}, or just $\Delta\log_2(n+1)$ above the cost of the largest resulting elementary representation.
+
+
+\subsection{Recovering a shared index and a triangle}
+Assume $\sum_\omega(r_\omega^-)^m>0$. Group the nonzero smaller ranks by dyadic layers. Choose a layer $[2^k,2^{k+1})$ of $a$ labels giving
+\begin{equation}\label{e:layer}
+ a\,2^{mk}\ge \frac{\sum_\omega(r_\omega^-)^m}{2^m(n+1)} .
+\end{equation}
+At each of these labels decompose the qubit space under the common spin rotation into $\bigoplus_\ell V_\ell\otimes U_\ell$, with $d_\ell=\dim V_\ell=2\ell+1\le n+1$. There are at most $n+1$ summands. The interaction is invariant, hence acts on each summand as identity on $V_\ell$ times a matrix on the multiplicity space $U_\ell$. One may take real orthonormal bases here. Indeed choose real orthonormal bases of the highest weight vectors in the kernels of the raising operator at each weight. Repeated normalized applications of the real lowering operator give the spin bases. In this basis the real invariant matrices contain the full real matrix algebra on each multiplicity space tensored with identity on the associated spin factor.
+
+It follows that at every selected label one multiplicity space has at least
+\begin{equation*}
+ r=\left\lceil\frac{2^k}{(n+1)^2}\right\rceil
+\end{equation*}
+eigenvectors in the narrow band. The spin sector can depend on the label. Choose $r$ such real orthonormal vectors in that space, labelled $u=1,\ldots,r$, and write $d$ for the corresponding spin dimension. For each of these vectors
+\begin{equation*}
+ f_u\ge (1-1/(16n^4))^{n^4}\ge15/16 .
+\end{equation*}
+Use the test matrices $E_{uv}=d^{-1/2}\Id_{V_\ell}\otimes |u\rangle\langle v|$ in that sector, zero elsewhere. These are real, orthonormal and fixed by $\cR$. On the triple $E_{uv},E_{vw},E_{wu}$ the trace in \eqref{e:input} is $d^{-1/2}f_u f_v f_w$, and it vanishes for inconsistent indices. At the first point take the rows given by $d^{1/6} f_u^{-1} E_{uv}$ in the Frobenius pairing, with analogous cyclic choices at the second and third. Retain only the selected labels at each of the four points, keeping their distinct output blocks. This is a tensor restriction, even when different labels use different spin sectors.
+
+The image of $\cT_j$ is exactly a product $Y$ of one shared index of size $a$ on all four points and three wires of size $r$ on the triangle. Its Frobenius norm, number of entries and geometric cost are
+\begin{equation}\label{e:Y}
+ \|Y\|_\F=\sqrt{a r^3},\quad
+ D_Y=a^4 r^6
+ \quad\text{and}\quad w(Y)=\Delta\log_2 a+3\log_2 r .
+\end{equation}
+The dependence of the restriction on the eigenvectors has to be controlled to apply the arithmetic result.
+
+\subsection{Transport of both errors}
+Round the three local row maps in each retained block to multiples of $2^{-10n}$, keeping the remaining blocks zero. The operator error per map is at most $2^{-8n}$, uniformly over the direct sum. The exact and rounded norms are bounded by $3n$. Denote the rounded restriction, including the exact fourth label selection, by $D$. For any representation satisfying \eqref{e:two},
+\begin{equation*}
+ Y= DZ+DG+L',
+ \qquad L'=Y-D\cT_j+DL .
+\end{equation*}
+On the retained first labels the input norm is at most $\sqrt a\,2^{3n/2}$ by \eqref{e:triangle}, and the error norm is at most $\sqrt a\,2^{-n}$. Consequently
+\begin{equation*}
+ \frac{\|L'\|_\F}{\|Y\|_\F}
+ \le 3(3n)^2 2^{-8n}2^{3n/2}+(3n)^3 2^{-n}.
+\end{equation*}
+We also have $DZ\in 2^{-60n}\Z$ and $DG\in 2^{n^6-30n}\Z$ entrywise. This is the reason for rounding the decoding maps, including the inverse filter factors. Direct application of the original real eigenvectors to the modular error would be invalid.
+
+Write $\mathcal P$ for the supremum of the compatible planar spectral functionals of the arithmetic theorem. In the estimate of \BookPlace{Ch21-t21.6.1}{Hypothesis~21.6.1} take
+\begin{equation*}
+ \alpha=\log_2(1+3\|L'\|_\F/\|Y\|_\F)
+ \quad\text{and}\quad
+ \gamma=\frac{60n}{n^6+30n}.
+\end{equation*}
+The cited inequality, applied to the exact product $Y$, gives
+\begin{equation*}
+ w(Y)-\mathcal P(DZ)
+ \le \frac{(\alpha+\gamma)\operatorname{diam}(S)\log_2 D_Y+
+                  \Delta\log_2 3}{1-\alpha-\gamma}\le4\Delta,
+\end{equation*}
+where $S$ is the set of four points. Indeed $\alpha\le2^{-n/2}$, $\gamma\le60/n^5$, $\operatorname{diam}(S)\le\Delta$ and $\log_2 D_Y\le 4n^4+6n$ for $n\ge1024$. Monotonicity under restriction gives $\mathcal P(DZ)\le\mathcal P(Z)$. For each compatible functional, the direct sum of the original products before applying the maps has value \eqref{e:sumcost} by additivity before taking the scaled logarithm. Blockwise application of the maps and summation is a restriction. Thus \eqref{e:sumcost} bounds $\mathcal P(Z)$ from above even with cancellations between the terms. Now \eqref{e:Y}, \eqref{e:layer}, $r\ge2^k/(n+1)^2$ and $m\le1$ prove \eqref{e:low}.
+
+For algebraic input lists one can impose the optional bound on the entries of $Z$ and use only a finite search at fixed rational $m$. Indeed \eqref{e:up} first bounds the cost by $\Delta\log_2 M+3n$ whenever the value is finite. This bounds the number of summands and dimensions of all nontrivial shared indices, since all distances are positive and singleton factors can be absorbed in the maps. Repeated indices on the same set of points can be combined. There are finitely many candidate dyadic arrays and admissible modular corrections, and existence of complex maps for each array is feasibility of real polynomial equations. The costs can be approximated to arbitrary prescribed accuracy on this finite feasible set. No efficiency assertion is intended.
+
+\subsection{Summation over energies}
+For each label every eigenvalue lies in at least one narrow band. Write $J=2n^2+1$ and $e_j=j/n^{3/2}$. Since the physical energy per spin corresponding to $y$ is $\sqrt n\,y$, we have
+\begin{equation*}
+ r_\omega^+ e^{\beta n(e_j-4/\sqrt n)}
+ \le Z_\beta(W_\omega)
+ \quad\text{and}\quad
+ Z_\beta(W_\omega)\le e^{\beta/(2\sqrt n)}
+                    \sum_{|j|\le n^2}r_\omega^- e^{\beta n e_j}.
+\end{equation*}
+The left inequality is for each $j$, with its own $r_\omega^+$. Raise to power $m$ and use subadditivity of $x^m$ on the right. Average over labels, bounding the sum by $J$ times its largest term. By \eqref{e:up} and \eqref{e:low},
+\begin{equation*}
+ -\frac{4\beta}{\sqrt n}\le P_{n,m}(\beta)-V_{n,m}(\beta)
+ \le\frac{\beta}{2n^{3/2}}+
+      \frac{\log J+(4+4\log_2(n+1))\log 2}{mn}.
+\end{equation*}
+This proves the finite-list assertion of Theorem~\ref{t:main}.
+
+
+\section{Gaussian and angular ensembles}\label{sec:ensembles}
+
+Let $\mu_n$ be either the GOE with off-diagonal variances $1/n$ and diagonal variances $2/n$, or the law of $O\Lambda_n O^\top$ for Haar orthogonal $O$ and the midpoint semicircle quantiles $\Lambda_n$ in decreasing order. Write $P^{\mu}_{n,m}$ for \eqref{e:pressure} with the uniform mean replaced by integration against $\mu_n$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+For each symmetric $W$, commuting the spins on each axis separately gives
+\begin{equation}\label{e:Lip}
+ \|H(W)\|_{\op}\le\frac38(n\|W\|_{\op}+|\Tr W|)
+                      \le\frac{3n}4\|W\|_{\op}.
+\end{equation}
+Replace $W$ by a continuous cutoff $W'$ that equals $W$ at $\|W\|_{\op}\le\sqrt n/2$ and equals zero at $\|W\|_{\op}\ge\sqrt n$, multiplying by a linearly decreasing scalar between the thresholds. In the Haar case this has no effect. In the Gaussian case the net estimate
+\begin{equation*}
+ \Pr(\|W\|_{\op}>x)\le 2\cdot 9^n e^{-nx^2/16}
+\end{equation*}
+follows from a $1/4$-net of unit vectors and the Gaussian variance $2/n$ of each quadratic form. By \eqref{e:Lip}, integrating the tail shows that the change to $\E Z_\beta^m$ is $O_b(e^{-c n^2})$ for large $n$, uniformly for $m\le1$ and $\beta\le b$. Indeed the exponential weight is bounded by $2^n e^{3bn\|W\|_{\op}/4}$, absorbed by the quadratic tail above $\sqrt n/2$.
+
+Round the upper triangular entries of $W'$ independently to adjacent points of a dyadic grid of spacing at most $n^{-2}$ and larger than $1/(2n^2)$, with probabilities preserving their means. Complete symmetrically. The operator error is at most $1/n$, so the log trace changes by at most $3b/4$. Every grid matrix in the support satisfies the stated Hamiltonian bound. The number of grid matrices is at most $\exp(C n^2\log n)$. Approximate their probabilities by nonnegative multiples of $1/M$ for $M=2^{n^4}$, preserving total mass, with total error at most $4\exp(C n^2\log n)/M$. This can be done by approximating each cell probability to $1/(4M)$ and rounding with correction to total mass. Keep only matrices with norm at most $\sqrt n+1/n$, a decidable condition for this grid.
+
+For explicit computability the cell probabilities integrate products of continuous piecewise linear grid weights on $W'$. In the GOE case Gaussian truncation and Riemann sums suffice. In the Haar case approximate the quantiles by bisection in the semicircle distribution, then the continuous grid weights of the entries by polynomials with a uniform error bound, for example by Bernstein approximation. Polynomial Haar moments follow by exposing columns in order and using spherical moments in the orthogonal complement, as in \textup{[\BookPlace{S001-s3}{S001}, Section 3]}. The last column of a full orthogonal matrix includes a uniform sign. This specifies a list without using the pressure.
+
+The rounding of the probabilities costs at most
+$4\exp(Cn^2\log n+n\log 2+b n^{3/2})/M$ in the moment. Since $Z_\beta\ge2^n$ by tracelessness, the two negligible moment errors are also negligible in the log, even after division by $mn$ for $m\ge n^{-1/2}$. The grid displacement costs at most $3b/(4n)$ after that division. This proves the claim.
+\end{proof}
+
+Use superscripts $\mathrm G$ and $\mathrm O$ on $V$ to denote the two lists. Write $p_n=n^{-1}\E_{\mathrm G}\log Z_\beta$, $A_n=n^{-1}\log\E_{\mathrm G}Z_\beta$ and $a_n=n^{-1}\log\E_{\mathrm O}Z_\beta$.
+\begin{corollary}\label{c:quenched}
+For $m_n=\sqrt{\log(2n)/n}$ and $0\le\beta\le b$ we have
+\begin{align}
+ |V^{\mathrm G}_{n,m_n}(\beta)-p_n(\beta)|&=O_b(\sqrt{\log(2n)/n}),\label{e:quenched}\\
+ |V^{\mathrm G}_{n,1}(\beta)-A_n(\beta)|
+       +|V^{\mathrm O}_{n,1}(\beta)-a_n(\beta)|&=O_b(n^{-1/2}).\label{e:one}
+\end{align}
+Thus the limit in \eqref{e:quenched} of the geometric expression is the quenched pressure, using the thermodynamic convergence of \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}.
+\end{corollary}
+\begin{proof}
+The Lipschitz constant of $\log Z_\beta$ in the independent standard Gaussian coordinates is at most $3\beta\sqrt{(n-1)/2}/4$, by differentiation and the norm $3/4$ of a spin bond. The Gaussian exponential concentration inequality and Jensen give
+\begin{equation*}
+ 0\le P^{\mathrm G}_{n,m}(\beta)-p_n(\beta)\le9\beta^2m/64.
+\end{equation*}
+Apply Theorem~\ref{t:main} at $m=m_n$ and $m=1$.
+\end{proof}
+
+\subsection{Relation to the two entropy costs}
+The same list and the same tensors give the quenched and annealed Gaussian answers in \eqref{e:quenched}--\eqref{e:one}. Only the distance of the fourth point changes. In particular, at each fixed $\beta$ with strict annealed gap, using the bounded placement $m=1$ instead of $m_n$ changes the maximum of the centered geometric costs with the indicated energy term by a positive amount in the limit.
+
+Let $P$ be the Gaussian law and $Q=Z_\beta P/\E_P Z_\beta$. With $D$ the ordered spectrum of $W$ and $P^D,Q^D$ its laws, disintegration gives
+\begin{equation*}
+ \frac1n D_{\rm KL}(P^D\Vert Q^D)
+ = V^{\mathrm G}_{n,1}(\beta)-V^{\mathrm O}_{n,1}(\beta)+o(1).
+\end{equation*}
+Indeed the ordered GOE eigenvalues converge to their semicircle quantiles in mean maximum distance by the semicircle and edge laws with the norm tail above. Equation \eqref{e:Lip} makes this replacement valid also in the log of the conditional angular integral divided by $n$. The remainder of the reverse relative entropy per site is
+$V^{\mathrm O}_{n,1}(\beta)-V^{\mathrm G}_{n,m_n}(\beta)+o(1)$
+by the entropy chain rule. These are the two quantities in \textup{[\BookPlace{S002-s3}{S002}, Section 3]}.
+
+The arithmetic estimate is a restriction theorem for a tensor having many entries. The derivatives of the two geometric costs or their difference near the transition are not evaluated here. In particular, the proof of \eqref{e:low} recovers a product of shared indices from a range of energy levels. Computing the tensor cost by reversing that proof would again require the spectral multiplicities. The scalar trace alone has no such recoverable product under separate linear maps. An application to independent subblocks would also need to control their interactions and their shared disorder.
+
+
+\end{document}

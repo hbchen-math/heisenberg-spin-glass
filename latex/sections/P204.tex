@@ -1,0 +1,401 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\barf}[1]{\overline{#1}}
+\title[The constant part of a scalar thermal kernel]{Strict comparison in the constant part of a scalar thermal kernel for the quantum Heisenberg glass}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P204}\par\smallskip
+{\raggedright\Large\bfseries Strict comparison in the constant part of a scalar thermal kernel for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a fixed nonnegative scalar terminal kernel, minimize the one-spin pressure functional over scalar overlap distributions and vary the available covariance. We prove that the minimized value is continuously differentiable and strictly concave in this covariance at every positive temperature. The proof translates the distribution and estimates a Gaussian average of the initial function. We apply the result to scalar candidates with thermal stationarity, cut identities and a path minimum at the original endpoint. On any compact interval of positive temperatures, finitely many nonzero Fourier coefficients determine the total kernel, the entire path and the value. We give quantitative estimates and an exact second variation test for the remaining comparison. The result requires no identification of a zero-frequency spectral atom. It does not establish that a pressure selection is scalar at all temperatures.
+\par\endgroup\smallskip
+
+
+\section{The comparison}\label{sec:intro}
+Use $\bS=\s/2$ for the spin-$1/2$ matrices and one independent standard Gaussian coupling per unordered pair. The inverse temperature in the exponent $\beta\sum_{i<j}g_{ij}\bS_i\cdot\bS_j/\sqrt N$ is $\beta=4g$. All one-spin quantities below use Pauli matrices. Fix $g>0$, write $\la=g^2$, and let $\cH$ be the space of real even $L^2$ functions on the unit circle, with its usual norm. Write $\bar k=\int_0^1 k(t)\dd t$. Kernel time and covariance time below are separate variables.
+
+For continuous nonnegative $k\in\cH$, let $\phi_{g,k}(h)$ denote the logarithm of the ordinary one-spin ordered trace with pair coefficient $\la k\Id/2$ and constant field $h\cdot\s$, $h\in\R^3$. Thus the term with $j$ pairs uses $j$ integrations on the time square, each with weight $\la k(t-v)/2$ and marks $\sigma^a$ at $t,v$, summing the common index $a$ from one to three for each pair. Order all marks by decreasing time with $e^{l h\cdot\s}$ in each gap of length $l$, take the trace and divide by $j!$. Positivity and regularity are recalled below.
+
+At covariance length $e\ge0$ take the class $\cU_e$ of nondecreasing functions $u:[0,e]\to[0,1]$ up to almost everywhere equality. Use $u$ as a distribution function, with initial left value zero and terminal value one. For $e=0$ the distribution is a point mass at zero. Use the backward equation
+\begin{equation}\label{eq:pde}
+ -\partial_t F_t=\tfrac\la2(\Delta F_t+u(t)|\nabla F_t|^2),\qquad F_e=\phi_{g,k}.
+\end{equation}
+The constant-mass step of length $l$ and mass $a$ sends $f(h)$ to $a^{-1}\log\E \exp(a f(h+g\sqrt l Z))$, $Z\sim\mathcal N(0,\Id)$, using expectation at zero. Use approximation by steps for general $u$.
+
+Set
+\begin{align}
+ S_g(k,e,u)&:=F_0(0)-\tfrac{3\la}4\|k\|^2-\tfrac{3\la}2\left(e\bar k+\int_0^e t u(t)\dd t\right),\label{eq:S}\\
+ V_g(k,e)&:=\min_{u\in\cU_e} S_g(k,e,u).\label{eq:V}
+\end{align}
+In this notation the total kernel is $c=k+e$. The scalar path is $q(a)=|\{t\in[0,e]:u(t)\le a\}|$. Fubini gives $\int_0^1 q(a)^2\dd a=2\int_0^e t(1-u(t))\dd t$. Consequently the cost in \eqref{eq:S} is $-3\la(\|c\|^2-\int q^2)/4$. Keeping $k$ fixed when varying $e$ changes the total kernel by a constant.
+
+\begin{theorem}\label{thm:e}
+For every $g>0$ and continuous nonnegative even $k$ the minimizing $u$ is unique. The function $e\mapsto V_g(k,e)$ is continuously differentiable on $[0,\infty)$, with a right derivative at zero. With $F$ evaluated at the minimizing $u$ and $\nabla^2 F_0(0)=\chi_0\Id$,
+\begin{equation}\label{eq:der}
+ \partial_e V_g(k,e)=\tfrac{3\la}2\left(\chi_0-\bar k-\int_0^e u(t)\dd t\right).
+\end{equation}
+On any bounded interval it is strongly concave. The constant may be taken uniform on compact sets of $g>0$ and compact sets in $\cH$ of these kernels. There is a unique maximum $e_g(k)$, with
+\begin{equation*}
+ 0\le e_g(k)\le (1-\bar k)_+,\qquad
+ e_g(k)>0\quad\Longleftrightarrow\quad \tfrac13\Delta\phi_{g,k}(0)>\bar k .
+\end{equation*}
+\end{theorem}
+
+We apply this theorem to the following scalar data. A physical scalar kernel of mass one has the form
+\begin{equation}\label{eq:phys}
+ c(t)=\int_{[0,\infty)} k_\omega(t)\,\mu(\mathrm d\omega),\qquad
+ k_\omega(t)=\frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)},\qquad \mu([0,\infty))=1 ,
+\end{equation}
+with $\mu$ positive. For other masses use the corresponding finite positive measures. Let $W$ be standard three-dimensional Brownian motion and write
+\begin{equation}\label{eq:process}
+ \dd H_t=g\dd W_t+\la u(t)\nabla F_t(H_t)\dd t,\quad H_0=0,\qquad
+ m_t=\nabla F_t(H_t),\quad L_t=\nabla^2 F_t(H_t).
+\end{equation}
+
+\begin{definition}\label{def:cand}
+A scalar candidate consists of $c$ as in \eqref{eq:phys}, $d\ge0$ with $b=c-d$ physical, and $u$ attaining $V_g(b,d)$. Require
+\begin{equation}\label{eq:therm}
+ \D_k S_g(b,d,u)=0\quad\text{on }\cH ,
+\end{equation}
+and, for the process with $k=b,e=d$,
+\begin{equation}\label{eq:cand}
+ \E |m_t|^2=3t\quad(t\in\supp\dd u\ \text{or }t=d),\qquad
+ \la\E |L_d|^2\le3 .
+\end{equation}
+Here the matrix norm is Frobenius. The value is $v=S_g(b,d,u)$. In \eqref{eq:therm} one takes the derivative of the trace series at $b$ without imposing a cone restriction on the direction.
+\end{definition}
+
+We relate this definition to the matrix candidate of \textup{[\BookPlace{P104-t1.1}{P104}, Definition 1.1]} in Section~\ref{sec:pad}. In particular, the total kernel being scalar suffices in that definition. The argument there allows an initial choice of a matrix endpoint.
+
+Let $\Pi_n^+$ be the orthogonal projection onto the span of $\cos(2\pi jt)$, $1\le j\le n$. It omits the constant. For a candidate with distribution $\xi$ define
+\begin{equation*}
+ A_\xi(t)=\int (s-t)_+\,\xi(\mathrm ds),\qquad
+ D_g(c,\xi)=\frac{3g}{2}\left(\|c\|^2-\int_0^1 q(a)^2\dd a\right).
+\end{equation*}
+Here $q$ is the quantile path of $\xi$ and $d\le1/3$ by \eqref{eq:cand} and the gradient bound.
+
+\begin{theorem}\label{thm:modes}
+Every scalar candidate satisfies
+\begin{equation}\label{eq:static}
+ v=\max_{e\ge0} V_g\big(c-c(1/2),e\big),\qquad e_g\big(c-c(1/2)\big)=c(1/2).
+\end{equation}
+For $g$ in a fixed compact subinterval of $(0,\infty)$ there are $n<\infty$ and $C<\infty$ such that for any two scalar candidates in that interval, setting $\Delta$ equal to the second quantity minus the first and
+\begin{equation*}
+ r=|\Delta g|+\|\Pi_n^+\Delta c\|,
+\end{equation*}
+one has
+\begin{align}
+ \|\Delta c\|+\|\Delta A_\xi\|_{L^2([0,1/3])}&\le C r,\label{eq:lip}\\
+ \big|\Delta v-D_{g_1}(c_1,\xi_1)\Delta g\big|&\le C r^2 .\label{eq:Whit}
+\end{align}
+Thus at fixed $g$ the indicated nonzero coefficients alone determine the total kernel, distribution, endpoint and value. On any rectifiable curve in their image at fixed $g$ the value is constant.
+\end{theorem}
+
+In particular two candidates with different values must differ in at least one of the finitely many nonzero modes. The comparison in \textup{[\BookPlace{O014-t8.1}{O014}, Theorem 8.1]} for general matrix candidates uses the square root of the endpoint matrix and a projection including frequency zero. Here these coordinates can be omitted under the scalar hypotheses. Neither conclusion supplies connectedness of the projected set. In \eqref{eq:static} one must keep the indicated nonconstant data fixed. Maximizing a zero-path value over arbitrary physical kernels would encounter the counterexample of \textup{[\BookPlace{O056-s1}{O056}, Section 1]}.
+
+
+\section{Uniform estimates}\label{sec:est}
+All uniform statements below allow a compact interval of $g$ in $(0,\infty)$, a compact subset of $\cH$ consisting of continuous nonnegative kernels, a bounded closed interval of $e\ge0$, and all distribution functions. For comparisons take the compact family enlarged by the segments between its members. Use the rescaling $U(x)=u(ex)$ on $[0,1]$ for $e>0$, allowing any $U$ for $e=0$. We use the $L^1$ topology on these $U$, a compact set by Helly's theorem.
+
+\subsection{Trace and backward equation}
+Write $f=\phi_{g,k}$. We record the estimates needed from the one-spin analysis, including their dependence on $k$. The identity $\sum_a\sigma^a\otimes\sigma^a=2P-I$ with $P$ the swap removes identity pairs at the price of a factor $\exp(-\la\bar k/2)$. In each remaining wiring the spin labels are constant along the loops. This gives the lower bound from the empty wiring and the probability representation
+\begin{equation*}
+ e^{f(h)}\ge 2e^{-\la\bar k/2}\cosh |h|,\qquad
+ e^{f(h)-f(0)}=\E e^{|h| X},\qquad
+ X=\sum_j l_j\epsilon_j\in[-1,1],
+\end{equation*}
+where the lengths $l_j$ sum to one and the signs are conditionally independent symmetric signs. See \textup{[\BookPlace{P221-s2}{P221}, Section 2]} or \textup{[\BookPlace{O103-s2}{O103}, Section 2]} for the wiring construction. The law includes both extreme values with positive probability. Hence $|\nabla f|\le1$, $\nabla^2 f$ is positive definite, and
+\begin{equation}\label{eq:Hbound}
+ \nabla^2 f+\nabla f\,\nabla f\topT\preceq \Id .
+\end{equation}
+Indeed the radial component of the left side is a tilted second moment and the two tangential components are $f'(r)/r\le1$, $r=|h|$, by $0<f''(r)\le1$. These claims pass through each constant-mass step. The new gradient is the tilted conditional mean and the Hessian is the mean Hessian plus the mass times the covariance of the gradient. In particular the Hessian dominates the conditional mean of the terminal Hessian.
+
+Every derivative of fixed positive order in $h,g,k$ of $f$ is bounded in the corresponding operator norms. To verify this first differentiate the trace. Each field derivative inserts an integrated mark, each kernel derivative an integrated pair, and the absolute bound for a trace word is $2e^{|h|}$. The absolutely integrated sum for a direction $v$ costs at most $3\|v\|$ before its coefficient, so the exponential series, also with any fixed polynomial weights in the pair count, gives $C e^{|h|}$ times the product of the direction norms. Realness follows by time reversal and adjoints. The lower bound on the trace gives the assertions for the logarithm, also in a common small neighborhood in $\cH$. In particular $\D_k^2 f$ is compact as an operator on $\cH$. Indeed after fixing the two pair differences, the two remaining base times and all other times can still be integrated with the same bound. The normalized four-mark kernel is bounded on the two difference variables. The product of first derivatives gives a rank-one term.
+
+We give details of the extensions through \eqref{eq:pde}. After rescaling the coefficient is $\la e/2$. All spatial derivatives of positive order are bounded uniformly in $U$. For steps this follows in orders one and two by \eqref{eq:Hbound}. In order $j\ge3$ move $\la e U\nabla F\cdot\nabla$ to the diffusion operator. Terms with the derivative of order $j$ remaining are linear with bounded coefficients involving the Hessian, and all other derivative orders are lower. Conditional diffusion expectation and Gronwall's inequality give the bound by induction. The same argument applies to parameter derivatives in $g,k,e$ at fixed $U$, including spatial derivatives of these. In increasing parameter order the source from differentiating the leading coefficient uses at most two more spatial derivatives of a lower parameter order. In each positive parameter order start at spatial order zero, where only the drift acts on the unknown first spatial derivatives. Differentiation of the drift in the spatial induction again leaves at most a bounded linear coefficient in the top derivative. These computations for steps follow by the heat equation, with right derivatives at zero length. The bounds hold in operator norm by taking arbitrary unit parameter directions.
+
+For clarity, subtracting two step equations for $F$ gives a linear drift with the average gradient and a source bounded by $C(|\Delta(\la e)|+|U_1-U_2|)$, also allowing a terminal difference bounded by $C(|\Delta g|+\|\Delta k\|)$. The same induction on orders gives a bound by $C(|\Delta g|+\|\Delta k\|+|\Delta e|+\|U_1-U_2\|_1)$ on the sup norm of each derivative difference, using the extra two spatial bounds when needed. Thus the step formulas, parameter derivatives along admissible segments, and the integral backward equations extend by uniform convergence. Arbitrary $k$ directions at a fixed nonnegative base can equivalently be handled by the differentiated equation. To see directly that a small signed perturbation is allowed, the first two spatial bounds for the steps remain uniform. For mass $a\in[0,1]$ the sum of Hessian and gradient square matrix at the output is the tilted mean of that sum minus $(1-a)$ times the gradient covariance. A lower Hessian bound is inherited as well. The terminal bounds in the neighborhood therefore suffice.
+
+At each step the second $k$ derivative is the tilted mean of the second derivative plus a mass times a covariance of vectors in $\cH$. Both terms are compact operators if the incoming second derivative is compact, by norm integration of compact operators and of rank-one operators. The difference bounds prove compactness for $\D^2_k F_0(0)$ by passage to the limit, and continuity of this operator in norm on the parameter set. In particular, these operators form a compact family in operator norm. The same diffusion estimates, or a coupling by the same Brownian motion in rescaled time, give continuity of \eqref{eq:process} in mean square uniformly in rescaled time. This also proves the conditional Hessian lower bound for general $U$. It is uniformly positive on compact field balls, since with uniformly positive probability the terminal field stays in a larger ball, by bounded drift.
+
+\subsection{Strict radial inequality}\label{sec:rad}
+For every $F_t$ define $a(r)=\partial_r F_t(r)/r$ and $p(r)=a'(r)/r$, with the continuous values at zero. We claim that
+\begin{equation}\label{eq:rad}
+ p(r)<0,\qquad \Delta^2 F_0(0)=15p_0(0)<0,
+\end{equation}
+where $p_0$ refers to $F_0$. At the terminal point the circle theorem of \textup{[\BookPlace{O103-t1.1}{O103}, Theorem 1.1]} and the even Hadamard factorization give $p(r)=-4\sum_j(r^2+y_j^2)^{-2}$ for the positive imaginary zero ordinates $y_j$ in Pauli field units. The sum is nonempty by nonconstancy, evenness and exponential type. A change from spin $\s/2$ to $\s$ rescales the field and pair coefficient by positive constants and leaves that theorem applicable.
+
+In increasing backward variance $s=\la(e-t)$ differentiation as in \textup{[\BookPlace{O061-s3}{O061}, Section~3]} gives
+\begin{equation*}
+ \partial_s p=\tfrac12(p''+6p'/r)+u(t)\{ra p'+(4a+ra')p\}.
+\end{equation*}
+This is a linear radial diffusion equation in dimension seven with bounded vector drift and potential, smooth in space across zero. For step masses its solution is an expectation of the initial negative function times a positive factor bounded above and below. On every compact ball the initial function is uniformly strictly negative by continuity and compactness. Starting in a fixed ball, the bounded drift and diffusion time keep the final point in a larger fixed ball with uniformly positive probability. This gives strict negativity on compact balls uniformly through all steps, and through the limit by the spatial estimates. The fourth-order Taylor term is $p_0(0)r^4/8$, giving \eqref{eq:rad}.
+
+
+\subsection{Quantitative convexity in the distribution}
+Write $B_u(t)=\int_t^e u(s)\dd s$. There is a uniform $c_0>0$ such that
+\begin{equation}\label{eq:strong}
+ S_g(k,e,u_1)+S_g(k,e,u_2)-2S_g(k,e,(u_1+u_2)/2)
+ \ \ge\ c_0\|B_{u_1}-B_{u_2}\|_{L^2([0,e])}^2 .
+\end{equation}
+We quantify the control proof in \textup{[\BookPlace{P104-s4.1}{P104}, Section 4.1]}. The recursion at zero is the supremum over progressive controls $|z_t|\le1$ of
+\begin{equation*}
+ \E\left[f\left(gW_e+\la\int_0^e u(t)z_t\dd t\right)
+          -\tfrac\la2\int_0^e u(t)|z_t|^2\dd t\right].
+\end{equation*}
+Apply It\^o's formula to $F$ along the controlled process. The loss is the expectation of the integral of $\la u |z-\nabla F|^2/2$, vanishing at the feedback $z_t=m_t$. The calculation for steps passes to the limit by the estimates above. Use the midpoint feedback in both comparison trials. All costs cancel in the midpoint difference. Write $X_i$ for the two terminal arguments of $f$ and $w=B_{u_1}-B_{u_2}$. Along the midpoint process $\dd m_t=gL_t\dd W_t$ and $m_0=0$, so
+\begin{equation*}
+ X_1-X_2=\la g\int_0^e w(t)L_t\dd W_t .
+\end{equation*}
+The conditional Hessian lower bound and tightness of $H_t$ give $\inf_t\E|L_t|^2>0$ uniformly. By isometry and the fourth moment martingale inequality,
+\begin{equation*}
+ \E|X_1-X_2|^2\ge c\|w\|_2^2,\qquad
+ \E|X_1-X_2|^4\le C\|w\|_2^4 .
+\end{equation*}
+Both arguments have uniformly small tails outside sufficiently large balls. By Cauchy--Schwarz at least half of the stated second moment lower bound remains when both are restricted to one such ball. Use strict uniform convexity of $f$ on that ball and convexity everywhere to obtain \eqref{eq:strong}.
+
+Compactness and continuity now give a unique minimizer, and for $e>0$ this minimizer in rescaled time depends continuously in $L^1$ on $(g,k,e)$. Even as $e\downarrow0$, the recursion and its $k,g$ and spatial derivatives converge to those of the terminal function uniformly in $U$. We will use the ordinary envelope rule for $g,k$ along segments. Comparing at the old and new minimizers bounds a difference between the two fixed-distribution differences. The derivative follows by the continuity just proved. This rule also applies to $e>0$ when $U$ is kept fixed in rescaled time in the partial derivative.
+
+\section{Translating a distribution}\label{sec:translation}
+\begin{proof}[Proof of Theorem~\ref{thm:e}]
+Consider the minimizer $u$ at length $e$. At $e+h$ with $h>0$ set $u_h=0$ on the first interval of length $h$ and $u_h(t)=u(t-h)$ thereafter. The recursion gains precisely a Gaussian average at its start. The cost is explicit. Thus
+\begin{align}
+ V_g(k,e+h)-V_g(k,e)
+ &\le \E F_0(g\sqrt h Z)-F_0(0)
+      -\tfrac{3\la h}{2}\left(\bar k+\int_0^e u\right)\nonumber\\
+ &=h T_g(k,e,u)+\tfrac{\la^2 h^2}{8}\Delta^2 F_0(0)+O(h^3),\label{eq:shift}\\
+ T_g(k,e,u)&=\tfrac{3\la}2\left(\chi_0-\bar k-\int_0^e u\right).\label{eq:T}
+\end{align}
+Here and below the Gaussian heat Taylor remainder uses the bounded sixth spatial derivatives.
+
+For the reverse first-order estimate use the minimizer $\widetilde u$ at $e+h$ and delete its first interval of length $h$. The difference between the longer value and this shorter trial is
+\begin{equation*}
+ \widetilde F_0(0)-\widetilde F_h(0)
+ -\tfrac{3\la}2\left(h\bar k+\int_0^h t\widetilde u(t)\dd t+h\int_h^{e+h}\widetilde u(t)\dd t\right).
+\end{equation*}
+This is a lower bound for the left side of \eqref{eq:shift}. At field zero the gradient vanishes throughout. By \eqref{eq:pde} and the fourth derivative bounds, the difference of the two functions at zero is $h\la\Delta\widetilde F_0(0)/2+O(h^2)$. Hence the lower bound is $h T_g(k,e+h,\widetilde u)+O(h^2)$. Continuity proves \eqref{eq:der} from the right and, replacing $e$ by $e-h$, from the left. At zero the right limit is independent of the rescaled minimizer. The same argument combined with the envelope rule gives continuous first derivatives along joint parameter segments.
+
+By \eqref{eq:rad} the quadratic coefficient in \eqref{eq:shift} is uniformly strictly negative. We recall the elementary one-sided criterion being used. If a continuously differentiable function $v$ on a compact interval satisfies $v(t+h)<v(t)+h v'(t)$ for every $t$ short of the right endpoint and all sufficiently small positive $h$, then $v$ is concave. Otherwise subtract the line of a chord having some strictly lower interior value of the function. At an interior minimum of the difference the right inequality fails. Applying this to $V$ plus a sufficiently small positive multiple of $e^2$ proves strong concavity.
+
+It remains to bound the location of the maximum. With the process \eqref{eq:process}, set $G(t)=\E|m_t|^2-3t$. The first variation at fixed $e$ and the first two time derivatives are
+\begin{align}
+ \partial_{\widetilde u-u} S_g(k,e,u)&=\tfrac\la2\int_0^e(\widetilde u-u)(t)G(t)\dd t,\label{eq:mass}\\
+ G'(t)&=\la\E|L_t|^2-3,\nonumber\\
+ G''(t)&=\la^2\E\left[|\nabla^3 F_t(H_t)|^2-2u(t)\tr L_t^3\right]\quad\text{a.e.}\label{eq:second}
+\end{align}
+Indeed transport the differentiated backward equation by \eqref{eq:process} for the first identity, or subtract two equations with the drift using their average gradients and pass to the limit. For the other two use the square rule on $m_t,L_t$ with
+\begin{equation}\label{eq:dL}
+ \dd L_t=g\nabla^3 F_t(H_t)[\dd W_t]-\la u(t)L_t^2\dd t .
+\end{equation}
+All formulas pass by step approximation. In particular $G'$ is absolutely continuous.
+
+At a minimum the distribution $\xi=\dd u$ is supported on the minima of $s\mapsto\int_s^e G(t)\dd t$ by \eqref{eq:mass} and Fubini. In the interior of the interval $G$ vanishes on this support. At zero $G(0)=0$ and if $e>0$ belongs to the support then $G(e)\ge0$. By \eqref{eq:dL},
+\begin{align}
+ 3\chi_0-3\int_0^e u
+ &=\E\tr L_e+\int_0^e u(t)G'(t)\dd t\nonumber\\
+ &=\E\tr L_e+G(e)-\int G\dd\xi
+ \ \le\ 3-3e .\label{eq:bound}
+\end{align}
+The inequality follows from \eqref{eq:Hbound} and the support signs, with the same bound at $e=0$. Thus $\partial_e V\le 3\la(1-\bar k-e)/2$. This gives existence and the upper bound for the maximum. Strict concavity and the sign of the right derivative at zero prove the remaining assertions.
+\end{proof}
+
+
+\section{Extending the endpoint}\label{sec:pad}
+For a candidate in Definition~\ref{def:cand} take any
+\begin{equation}\label{eq:pad}
+ d\le e\le c(1/2),\qquad k=c-e,\qquad u(t)=1\quad(d<t\le e),
+\end{equation}
+retaining $u$ below $d$. These $k$ are pointwise nonnegative by \eqref{eq:phys}, even when the spectral measure of $c$ has insufficient weight at zero for $c-e$ to be physical. Gaussian pairing gives the exact identity
+\begin{equation}\label{eq:heat}
+ \log\E\exp\phi_{g,k}(h+g\sqrt l Z)=\phi_{g,k+l}(h),\qquad l\ge0 .
+\end{equation}
+This follows by expanding the constant Gaussian field in the ordered trace and integrating pairs, justified by the exponential bound. The identity and its kernel derivatives hold on the common positive neighborhood as appropriate. Thus the recursion and total cost are unchanged, and so is the derivative in \eqref{eq:therm}.
+
+On the extension $F_t=\phi_{g,c-t}$. By \eqref{eq:second} and the strict derivative inequality $|\nabla^3\phi|^2<2\tr((\nabla^2\phi)^3)$ of \textup{[\BookPlace{O103-t1.1}{O103}, Theorem 1.1]}, $G''<0$ there. The inequality is homogeneous under field rescaling. Since $G(d)=0$ and $G'(d)\le0$,
+\begin{equation}\label{eq:strictG}
+ G(t)<0\qquad(d<t\le e).
+\end{equation}
+The first variation at the extended $u$ is nonnegative. On $[0,d]$ this holds by the original minimum, and on $(d,e]$ it follows from $\widetilde u-u\le0$ and \eqref{eq:strictG}. By convexity the extension is the unique minimizer. Moreover $d=\max\supp\xi$. Indeed, if the support ended earlier at $d'$, the first variation test at $d'$ would give $G(d')=0$ and $G'(d')\le0$ by the second derivative at a minimum of the integrated function, including at zero. On $(d',d]$ we would then obtain \eqref{eq:strictG} starting at $d'$, contradicting $G(d)=0$.
+
+At $e=d$, take the constant direction in \eqref{eq:therm}. By differentiating \eqref{eq:heat} at $l=0$ and transporting the terminal derivative along \eqref{eq:process}, we obtain
+\begin{equation*}
+ 3(\bar b+d)=\E\tr L_d+\E|m_d|^2,\qquad 3\bar b=\E\tr L_d .
+\end{equation*}
+All support values of $G$ and $G(d)$ vanish. Hence \eqref{eq:bound} gives $\chi_0=\bar b+\int_0^d u$. In \eqref{eq:der} the change of $\bar k$ and the change of $\int u$ cancel under \eqref{eq:pad}. Consequently at every such endpoint
+\begin{equation}\label{eq:station}
+ V_g(k,e)=v,\qquad \D_k V_g(k,e)=0,\qquad \partial_e V_g(k,e)=0 .
+\end{equation}
+Here the kernel derivative is understood by the same envelope rule or on admissible segments. This proves \eqref{eq:static}. We also have, using $\partial_g$ for the derivative in the parameter,
+\begin{equation}\label{eq:g}
+ \partial_g V_g(k,e)=D_g(c,\xi).
+\end{equation}
+Indeed, with $U$ fixed write $S=F_0(0)-P$, where $P=3\la(\|c\|^2-\int q^2)/4$. In rescaled time $F_0(0)$ depends only on $\la k,\la e$ and $U$, while $P$ is homogeneous of degree two in $(k,e)$ at fixed $g,U$. Apply the joint derivative in the radial direction $(k,e)$ in \eqref{eq:station} and the envelope rule. This gives $\la\partial_\la F_0(0)=2P$, so $\partial_g V=2P/g$.
+
+\subsection{From a scalar total kernel in the matrix problem}
+We now specify the scope of this conclusion. Suppose $(C,Q)$ is a real candidate in \textup{[\BookPlace{P104-t1.1}{P104}, Definition 1.1]} with $C=c\Id$. Thus $C(0)=\Id$, $C-D$ is physical in matrix form for $D=Q(1)$, the path minimizes at this endpoint, the full thermal derivative vanishes, and at all cuts the gradient second moment is $Q$ and $\la\E\tr(YLYL)\le |Y|^2$ for every symmetric $Y$. Section 3 of \textup{[\BookPlace{P104}{P104}]} proves that $Q(a)$ is scalar for $a<1$ by a simultaneous rotation test. Let $Q(1-)=d\Id$. Absorb $D-d\Id$ into the terminal kernel by the matrix version of \eqref{eq:heat}, using covariance $\la(D-d\Id)$ and adding $D-d\Id$ to the kernel. This leaves the value and thermal derivative unchanged. Every scalar competitor up to $d$ can be followed by that same last jump. Thus the original minimum implies the scalar minimum at $d$. Passing to the left limit of the cut conditions at one gives \eqref{eq:cand} there with $Y=\Id$. Each support value of the scalar distribution is a limit of values of $Q$ below one, which gives the other moment equations by continuity of the process. The total kernel has representation \eqref{eq:phys} and $c-d$ is physical by the matrix representation. This gives Definition~\ref{def:cand}.
+
+In fact $D=d\Id$. Otherwise set $l=\|D-d\Id\|_{\op}>0$. The kernel $c-d-l$ is physical by applying the matrix representation of $C-D$ to a top unit eigenvector. Append $(d+l)\Id-D$ after $D$ at mass one, subtracting it from the terminal kernel. By the heat identity the gradient at the old endpoint is the conditional expectation of the new gradient. Thus its second moment $D$ is dominated in the positive semidefinite order by the new second moment. Combining the two mass-one steps gives exactly \eqref{eq:pad} at $e=d+l$. The new second moment is scalar by rotation invariance and is strictly less than $(d+l)\Id$ by \eqref{eq:strictG}, a contradiction in the top direction. This conclusion uses the moment at the original terminal cut.
+
+
+\section{Comparison in the nonconstant directions}\label{sec:compare}
+Fix the compact interval of $g$ in Theorem~\ref{thm:modes}. We first record the compactness and two uniform estimates used in comparing different candidates.
+
+\subsection{A common choice of the mean}
+The set of candidate data $(g,c,d,\xi)$ is compact for $\cH$ convergence of $c$ and weak convergence of $\xi$. To prove this, note that $k_\omega$ varies continuously in $\cH$ on the compactified half-line if $k_\infty=0$ in this space. Thus a subsequence of $c=d+b$ has a limit of this form, with $d$ converging and with $b$ physical of mass at most $1-d$ after discarding possible mass at infinity. Also take the rescaled $U$ convergent in $L^1$. The associated distributions converge weakly on $[0,1/3]$, including when $d$ tends to zero. The minimum, thermal derivative, and cut conditions pass to the limit by Section~\ref{sec:est}. For the support condition, approximate any support point by points of the converging supports and use uniform process convergence in rescaled time, passing to a further subsequence of the times if needed.
+
+No spectral mass is lost. Indeed for each $g,b,h$ let $R_{g,b,h}(s)$ be the normalized ordered trace with the two additional marks $\sigma^a$ at separation $s$, averaged over $a=1,2,3$ and the first time, and symmetrized in the separation. By inserting a pair in the defining series and transporting the derivative, \eqref{eq:therm} gives
+\begin{equation}\label{eq:mark}
+ c(s)=\E R_{g,b,H_d}(s)\quad\text{in }\cH .
+\end{equation}
+The marked series after normalization is uniformly bounded by the trace estimates. For each term, as $s\downarrow0$ the two marks become adjacent for almost every integration point, with product the identity. Dominated convergence gives a right limit of one for the right side of \eqref{eq:mark}. The physical limit on the left is continuous with right limit its total mass. This proves the claimed compactness.
+
+In particular $c(1/2)-d=b(1/2)$ has a uniform lower bound $\delta>0$ for the candidates, since each $b$ has mass $1-d\ge2/3$ and the midpoint is continuous on the compact physical class of bounded mass. For the latter claim extend $k_\omega(1/2)$ by zero at infinity, take weak subsequences of spectral measures, and use continuity of the finite-frequency mixture to identify its midpoint from its $\cH$ class. The quantity
+\begin{equation*}
+ K(c):=\bar c-c(1/2)
+\end{equation*}
+is likewise continuous as a function of the centered projection $c-\bar c$ on its compact image. Indeed it is continuous on the original compact set and equal on fibers by continuity of the kernels. It follows that for some $n_0$ and $\eta>0$,
+\begin{equation*}
+ \|\Pi_{n_0}^+\Delta c\|<\eta\quad\Longrightarrow\quad
+ |K(c_2)-K(c_1)|<\delta/4 .
+\end{equation*}
+Otherwise two limiting candidates agree in every nonconstant Fourier coefficient and violate the fiber property. For such close pairs choose
+\begin{equation}\label{eq:common}
+ m=\max\{K(c_1),K(c_2)\}+\delta/4,\quad
+ k_i=c_i-\bar c_i+m,\quad e_i=\bar c_i-m .
+\end{equation}
+Then $k_i\ge\delta/4$, $d_i+\delta/2\le e_i\le c_i(1/2)\le1$, and \eqref{eq:station} holds for both endpoints. These kernel pairs and the segments between them lie in a fixed compact family of continuous nonnegative kernels. This follows by taking the compact family given by the weak inequality $|K(c_2)-K(c_1)|\le\delta/4$ and the continuous operations in \eqref{eq:common}.
+
+\subsection{Dependence of the minimizing distribution}
+For $e$ in a fixed compact subinterval of $(0,\infty)$, use the common time interval $[0,1]$. Set $B_U(x)=\int_x^1 U(y)\dd y$. For two parameter triples $z_i=(g_i,k_i,e_i)$ in the uniform family and their minimizers $U_i$,
+\begin{equation}\label{eq:BU}
+ \|B_{U_2}-B_{U_1}\|_2\le C(|\Delta g|+\|\Delta k\|+|\Delta e|).
+\end{equation}
+Indeed write $S(z,U)$ for the rescaled objective. By \eqref{eq:strong} and minimality, $S(z_i,U_{3-i})-S(z_i,U_i)\ge c\|B_{U_2}-B_{U_1}\|_2^2$ since the scaling factor is $e_i^3$. Sum these inequalities. To bound the sum integrate the difference of the two directional derivatives along the segment from $U_1$ to $U_2$. At a fixed $U$ the derivative in direction $b_*=U_2-U_1$ is, by \eqref{eq:mass} and $G(0)=0$,
+\begin{equation*}
+ \tfrac{\la e^2}{2}\int_0^1 B_{b_*}(x)\, G'(ex)\dd x .
+\end{equation*}
+Here $G'(ex)=\la\E|\nabla^2 F_{ex}(H_{ex})|^2-3$ is uniformly Lipschitz in $z$ at fixed $U$. The derivative estimates of Section~\ref{sec:est} give this for the function being averaged. Coupling the rescaled fields uses diffusion coefficients $g\sqrt e$ Lipschitz on the indicated interval and uniformly Lipschitz drifts, hence the root mean square difference is bounded by $C(|\Delta g|+\|\Delta k\|+|\Delta e|)$ by Gronwall's inequality. Cauchy--Schwarz proves \eqref{eq:BU}.
+
+For the distributions extended by \eqref{eq:pad}, $A_\xi(t)=e(1-t/e-B_U(t/e))$ for $0\le t\le e$, zero thereafter. It follows by \eqref{eq:BU} and the common Lipschitz bound of the rescaled profiles, extended by zero beyond one, that
+\begin{equation}\label{eq:D}
+ \|\Delta A_\xi\|_{L^2([0,1/3])}+|\Delta D_g(c,\xi)|
+ \le C (|\Delta g|+\|\Delta c\| )
+\end{equation}
+for the common choice \eqref{eq:common}. Here we used $\int q^2=2\int_0^{1/3} A_\xi(t)\dd t$ and $\|\Delta c\|^2=\|\Delta k\|^2+|\Delta e|^2$.
+
+
+\subsection{An upper second variation}
+Let $f_*$ denote a kernel direction and $\gamma,h$ scalar directions for $g,e$, respectively. Put $y=(\gamma,f_*)$. At fixed length and fixed minimizing distribution use $\D_y$ for differentiation in $(g,k)$ only, and set
+\begin{equation}\label{eq:Q}
+ \mathcal Q(y,h)
+ :=\D_y^2 S_g(k,e,u)+2h\,\D_y T_g(k,e,u)
+      +h^2\tfrac{\la^2}4\Delta^2 F_0(0).
+\end{equation}
+For $h\ge0$ this gives the following upper expansion along any admissible segment, as $s\downarrow0$,
+\begin{equation}\label{eq:upper}
+ V_{g+s\gamma}(k+sf_*,e+sh)
+ \le V_g(k,e)+s\,\partial_{(y,h)}V_g(k,e)+\tfrac{s^2}2\mathcal Q(y,h)+o(s^2).
+\end{equation}
+To check it, keep $u$ on its original length with the new $g,k$, and translate this trial by $sh$. The Taylor expansion of its value uses \eqref{eq:shift} before taking any minimum, giving all three terms of \eqref{eq:Q}. The linear term follows from \eqref{eq:der} and the envelope rule.
+
+For mean-zero $f_*$ and the uniform family in \eqref{eq:common}, there exist $a>0$, $n\ge n_0$ and $C<\infty$ such that on all comparison segments
+\begin{equation}\label{eq:Qbound}
+ \mathcal Q(y,h)\le -a(\|f_*\|^2+h^2)+C(\|\Pi_n^+ f_*\|^2+\gamma^2).
+\end{equation}
+Indeed the $k,k$ term is $-3\la\|f_*\|^2/2$ plus the form of the compact operator $\D_k^2 F_0(0)$, and the $h,h$ coefficient is uniformly negative by \eqref{eq:rad}. The $k,h$ coefficient uses a continuous family of bounded linear functionals on $\cH$, compact in norm by Section~\ref{sec:est}. Let $P_n$ project onto the constant and the first $n$ cosine modes. For the compact operator family $M$ just obtained, $\|M-P_n M P_n\|_{\op}\to0$ uniformly, by finite nets and finite rank approximation. The same holds for the tails of the linear functionals. With $n$ large absorb these errors in the two strictly negative terms. Products with $h$ involving the remaining finite projection are bounded by a small multiple of $h^2$ plus $C\|\Pi_n^+ f_*\|^2$. The terms with $\gamma$ have bounded coefficients and are absorbed in the same way. This proves \eqref{eq:Qbound}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:modes}]
+Take a pair satisfying \eqref{eq:common}. Orient the segment in the direction of increasing $e$ and apply \eqref{eq:upper} at every point short of its last endpoint with the full segment direction. Its upper second coefficient is bounded by
+\begin{equation*}
+ M_*=-a\|\Delta c\|^2+C r^2 .
+\end{equation*}
+Subtract $(M_*+\varepsilon)s^2/2$ from the value on segment parameter $s\in[0,1]$. The one-sided criterion in Section~\ref{sec:translation} gives concavity. Let $\varepsilon\downarrow0$. The tangent inequalities at both ends, now in the original ordering by \eqref{eq:station} and \eqref{eq:g}, are
+\begin{align*}
+ \Delta v&\le D_{g_1}(c_1,\xi_1)\Delta g+M_*/2,\\
+ -\Delta v&\le -D_{g_2}(c_2,\xi_2)\Delta g+M_*/2 .
+\end{align*}
+Add and use \eqref{eq:D} to obtain $a\|\Delta c\|^2\le C r^2+C|\Delta g|\|\Delta c\|$. This proves \eqref{eq:lip} and then \eqref{eq:Whit}. If the closeness condition for \eqref{eq:common} fails, $r\ge\eta$ and the estimates follow by boundedness. At fixed $g$, $A_\xi$ determines the distribution since its right derivative is minus the upper tail, and the endpoint is the top of its support. Finally sum the quadratic bound along partitions of a rectifiable curve of projected data, with maximal chord tending to zero. This proves constancy of the value.
+\end{proof}
+
+\section{The remaining second variation test}
+For clarity we specify a sufficient global sign test with no projection error. At fixed $g$ and a minimizing distribution put
+\begin{equation*}
+ B=-\tfrac{\la^2}4\Delta^2 F_0(0)>0 .
+\end{equation*}
+For mean-zero $f_*$, maximizing the trial quadratic \eqref{eq:Q} in the real variable $h$ gives exactly
+\begin{equation}\label{eq:remaining}
+ \D_k^2 F_0(0)[f_*,f_*]
+ +\frac{9\la^2}{4B}\big(\D_k\chi_0[f_*]\big)^2
+ -\frac{3\la}{2}\|f_*\|^2 .
+\end{equation}
+The derivatives hold the minimizing distribution fixed. This tests the trial. The Hessian of $V$ may differ or fail to exist. For any pair admitting a common choice of the mean as in \eqref{eq:common}, strict negativity of \eqref{eq:remaining} for their nonzero difference $f_*=\Delta k$ throughout their segment excludes the pair at equal $g$. Indeed the trial then has strictly negative second coefficient along the segment, giving the contradiction between the two stationary tangents. For $f_*=0$ the result already follows from $B>0$. For more widely separated candidates a common mean in the interior requires the intervals $[K(c_i),\bar c_i-d_i]$ to overlap in their interiors. Alternatively use \eqref{eq:Q} along a segment connecting any two choices in \eqref{eq:pad}, allowing an arbitrary mean in $f_*$. In this form strict negativity along every nonconstant comparison segment between candidates at fixed $g$ would imply uniqueness. The compactness argument proves no such sign in the first few modes. It also leaves open whether every matrix candidate has a scalar total kernel.
+
+
+\end{document}

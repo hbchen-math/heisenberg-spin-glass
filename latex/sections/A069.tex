@@ -1,0 +1,281 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KK}{\mathbb B}
+\newcommand{\diam}{\operatorname{diam}}
+
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ggap}{\mathfrak g}
+\title[Conditional susceptibility at a mass above one]{A uniform conditional susceptibility bound\\ at a Gaussian mass above one}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A069}\par\smallskip
+{\raggedright\Large\bfseries A uniform conditional susceptibility bound at a Gaussian mass above one\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We consider an arbitrary finite quantum spin system in a Gaussian field tilted by a power $m>1$ of its partition function. When a fixed positive static covariance is retained inside the trace, the expected squared field Hessian divided by $N^2$ is $O((\log N)^{-1})$, uniformly in the exponent and the center of the added field. The proof splits a small covariance at mass one and translates the external field along the random conditional gradient. The Jacobian of the translation and a martingale bracket estimate permit averaging in the logarithm of the split covariance. We give the corresponding bound on the two-copy overlap variance, with a double commutator hypothesis, and distinguish the result from a covariance estimate before the field is revealed.
+\par\endgroup\smallskip
+
+
+\section{A Gaussian field with a static covariance}\label{sec:first}
+For $N\in\N$ let $E_N:=(\R^3)^N$ with the Euclidean norm. In finite dimension let $K$ be Hermitian, and let $\s_i$ denote the Pauli triple at site $i$. Arbitrary auxiliary factors are allowed. For $b\ge0$ define
+\begin{equation}\label{eq:trace}
+ f_b(h):=\log\E_Z\Tr\exp\left(K+\sum_{i=1}^N(h_i+\sqrt b\, Z_i)\cdot\s_i\right),\qquad h\in E_N ,
+\end{equation}
+where $Z$ is standard Gaussian on $E_N$. The internal field of variance $b$ is integrated before taking the logarithm. Write $p_b:=\nabla f_b$, $Y_b:=\nabla^2 f_b$. For $b>0$, $m>1$, $\delta>0$ and any $h_0\in E_N$, let $\nu$ be the probability
+\begin{equation}\label{eq:outer}
+ \nu(\dd h):=\frac{e^{m f_b(h)}\gamma_{\delta,h_0}(\dd h)}{\int e^{m f_b(x)}\gamma_{\delta,h_0}(\dd x)},
+\end{equation}
+where $\gamma_{\delta,h_0}$ is Gaussian of mean $h_0$ and covariance $\delta I$. Use $\gamma_r:=\gamma_{r,0}$. The parameters, $K$ and $h_0$ can be fixed conditionally on other data. All estimates for \eqref{eq:outer} are uniform in $K,h_0$.
+
+\begin{theorem}\label{thm:main}
+Let $0<r_0<r_1\le b$, $L:=\log(r_1/r_0)$ and $a:=(m-1)/7$. Then
+\begin{equation}\label{eq:main}
+ \frac1{N^2}\E_\nu\tr Y_b(h)^2
+ \le \frac{6}{1-e^{-6Nr_0}}
+ \left(\frac{1}{aL}+\sqrt{\frac{r_1}{aL\delta}}\right).
+\end{equation}
+In particular for fixed $m>1$ it suffices that $N\min(b,\delta)$ tend to infinity for the left side to converge to zero. For fixed positive $b,\delta$, it is $O_m((\log N)^{-1})$ for all sufficiently large $N$.
+\end{theorem}
+
+The same proof applies to commuting bounded spins with the same bounds on gradients and Hessian traces. For the quantum log trace the inner covariance permits a conditional Gaussian decomposition without any representation of the trace as the moment generating function of a classical vector.
+
+\section{A conditional gradient martingale}\label{sec:mart}
+For $0\le r\le b$, the Gaussian semigroup gives
+\begin{equation}\label{eq:split}
+ e^{f_b(h)}=\int e^{f_{b-r}(h+z)}\gamma_r(\dd z).
+\end{equation}
+Draw $h$ with law \eqref{eq:outer} and then draw $z$ conditionally with density $\exp(f_{b-r}(h+z)-f_b(h))$ relative to $\gamma_r$. Write
+\begin{equation}\label{eq:data}
+ p:=p_b(h),\quad Y:=Y_b(h),\quad p_r:=p_{b-r}(h+z),\quad Y_r:=Y_{b-r}(h+z),\quad D(r):=N^{-1}\E|p_r-p|^2 .
+\end{equation}
+In \eqref{eq:data} subscripts on the random variables indicate the amount revealed. When the remaining variance is used as the argument of the deterministic derivatives, the field argument is written explicitly. Expectations without subscripts include both $h$ and $z$.
+
+\begin{lemma}\label{lem:mart}
+The Hessians are positive semidefinite, the norms of the gradients are at most $\sqrt N$, and $\tr Y_r\le 3N$. Further,
+\begin{equation}\label{eq:mart}
+ \E[p_r\mid h]=p,\quad 0\le D(r)\le1,\quad D'(r)=N^{-1}\E\tr Y_r^2,\quad
+ D(r)\ge\frac{1-e^{-6Nr}}{6N^2}\E_\nu\tr Y^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At internal variance zero the gradient components at each site are expectations of the Pauli matrices, with joint norm at most one. The log trace Hessian in a Hermitian exponent direction $A$, for Gibbs state $\rho$, is
+\begin{equation*}
+ \int_0^1\Tr(\rho^u A\rho^{1-u}A)\,\dd u-(\Tr\rho A)^2.
+\end{equation*}
+This follows by differentiation of the exponential. Retaining the diagonal in an eigenbasis of $\rho$ gives nonnegativity, and the weighted arithmetic-geometric mean bounds the integral by $\Tr\rho A^2$. Thus $\tr Y_0(x)+|p_0(x)|^2\le3N$ for the deterministic derivatives at variance zero. Differentiating \eqref{eq:split} gives the mean gradient and the sum of the mean Hessian and the conditional gradient covariance. The same bounds therefore hold at all variances. All fixed-order field derivatives are bounded for fixed $N$ by insertion of Pauli marks in the trace and trace H\"older, followed by the Gaussian tilt. All integrals used here are finite by the gradient bound.
+
+Conditionally on $h$, let $Z_r$ have the Brownian path law through time $b$ tilted by the terminal density $\exp(f_0(h+Z_b)-f_b(h))$. The density through time $r$ equals $\exp(f_{b-r}(h+Z_r)-f_b(h))$ by \eqref{eq:split}, giving the indicated conditional law. The identity $\partial_b f_b=(\Delta f_b+|\nabla f_b|^2)/2$ follows by the Gaussian heat equation. Differentiating the heat transition, the tilted generator on fields is $\Delta/2+p_{b-r}(h+z)\cdot\nabla$. Differentiating the equation for $f_{b-r}$ once and twice gives
+\begin{equation*}
+ \dd p_r=Y_r\dd W_r,\qquad \dd Y_r=\nabla^3 f_{b-r}(h+Z_r)[\dd W_r]-Y_r^2\dd r ,
+\end{equation*}
+where $W_r$ denotes Brownian motion under the tilted law. These identities also follow by applying the product rule to the density and taking conditional expectations of the increments. In particular $D'(r)=N^{-1}\E\tr Y_r^2$ and $D(r)\le\E|p_r|^2/N\le1$.
+
+Since $Y_r^2\preceq3N Y_r$, the conditional mean obeys $\partial_r\E[Y_r\mid h]\succeq-3N\E[Y_r\mid h]$. Hence $\E[Y_r\mid h]\succeq e^{-3Nr}Y$, and Jensen yields $\E[\tr Y_r^2\mid h]\ge e^{-6Nr}\tr Y^2$. Here we used $\tr A^2\ge\tr B^2$ for $A\succeq B\succeq0$, by $\tr((A-B)(A+B))\ge0$. Integration proves the last inequality of \eqref{eq:mart}.
+\end{proof}
+
+\section{Translating the outer field}
+In this section $0<r\le b$. In the joint law from \eqref{eq:data}, the density relative to $\gamma_{\delta,h_0}\otimes\gamma_r$ is proportional to
+\begin{equation}\label{eq:joint}
+                    e^{(m-1)f_b(h)+f_{b-r}(h+z)} .
+\end{equation}
+The strict inequality $m>1$ will be used on the first term of the exponent.
+
+\begin{lemma}\label{lem:translation}
+For every $\eta>0$,
+\begin{equation}\label{eq:ineq}
+ D(r)\le \frac{7r}{2\eta}+\frac{\eta}{2(m-1)}\left(D'(r)+\frac1\delta\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a differentiable convex function $f$ put $R_f(x,y):=f(x+y)-f(x)-\nabla f(x)\cdot y\ge0$. At fixed $z$, change variables from $h$ to $h+\eta p_r$. This map is bijective with positive Jacobian determinant $\det(I+\eta Y_r)$. Indeed it is the gradient of $|h|^2/2+\eta f_{b-r}(h+z)$, whose Hessian dominates $I$. Subtracting a linear functional from this potential gives a coercive strictly convex function with a unique minimizer, proving surjectivity and injectivity. The inverse is smooth by the Hessian bound.
+
+The ratio of the joint density after the substitution, including the Jacobian, to the original density has expectation one. Taking the expectation of its logarithm gives
+\begin{align*}
+ 0\ge \E\Big[ &(m-1)\big(f_b(h+\eta p_r)-f_b(h)\big)+f_{b-r}(h+z+\eta p_r)-f_{b-r}(h+z)\\
+ &-\eta\delta^{-1}(h-h_0)\cdot p_r-\eta^2|p_r|^2/(2\delta)+\log\det(I+\eta Y_r)\Big].
+\end{align*}
+Integration by parts in $h$ using \eqref{eq:joint} gives
+\begin{equation*}
+ \delta^{-1}\E (h-h_0)\cdot p_r=\E\big((m-1)p\cdot p_r+|p_r|^2+\tr Y_r\big).
+\end{equation*}
+The boundary terms vanish by the Gaussian tails and the bounded gradients. Substituting cancels both first derivatives. Drop $R_{f_{b-r}}(h+z,\eta p_r)\ge0$ and use $x-\log(1+x)\le x^2/2$ for $x\ge0$ to find
+\begin{equation}\label{eq:up}
+ (m-1)\E R_{f_b}(h,\eta p_r)\le \frac{\eta^2 N}{2\delta}+\frac{\eta^2}2\E\tr Y_r^2 .
+\end{equation}
+
+For a lower bound on the same remainder, use \eqref{eq:split} at $h+\eta p_r$. A supporting affine function to $f_{b-r}$ at $h+z$ and the Gaussian exponential formula give the pointwise bound
+\begin{equation*}
+ f_b(h+\eta p_r)\ge f_{b-r}(h+z)+p_r\cdot(\eta p_r-z)+r|p_r|^2/2 .
+\end{equation*}
+The expectation of $f_{b-r}(h+z)-f_b(h)$ is the mean conditional relative entropy with respect to $\gamma_r$ and is nonnegative. Integration by parts in $z$ in \eqref{eq:joint} gives $\E z\cdot p_r=r\E(\tr Y_r+|p_r|^2)$. Thus
+\begin{align}
+ \E R_{f_b}(h,\eta p_r)&\ge \eta\,\E(|p_r|^2-p\cdot p_r)-r\E(\tr Y_r+|p_r|^2/2)\nonumber\\
+ &\ge \eta N D(r)-7rN/2,\label{eq:low}
+\end{align}
+by $\E[p_r\mid h]=p$ and the bounds of Lemma~\ref{lem:mart}. Equations \eqref{eq:up} and \eqref{eq:low} yield \eqref{eq:ineq} by division by $(m-1)\eta N$ and substitution of $D'(r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The infimum over $\eta>0$ in \eqref{eq:ineq} gives
+\begin{equation*}
+ a D(r)^2/r\le D'(r)+1/\delta.
+\end{equation*}
+Write $D_0:=D(r_0)$. If $D_0=0$ use \eqref{eq:mart} directly. Otherwise divide by $D(r)^2$ and integrate from $r_0$ to $r_1$. Monotonicity of $D$ gives
+\begin{equation*}
+ a L\le 1/D_0-1/D(r_1)+r_1/(\delta D_0^2)\le 1/D_0+r_1/(\delta D_0^2).
+\end{equation*}
+The positive root of the resulting quadratic bounds $D_0$ by $1/(aL)+\sqrt{r_1/(aL\delta)}$. Apply \eqref{eq:mart} to obtain \eqref{eq:main}. For the last assertions choose $r_0=1/N$ and $r_1=\sqrt{r_0\min(b,\delta)}$ whenever $N\min(b,\delta)>1$. Then $r_1/\delta\le e^{-L}$.
+\end{proof}
+
+\section{Conditional spin covariance}\label{sec:cov}
+There is a state on the original finite system at each $h$ even when $b>0$. Write
+\begin{equation*}
+ D_x:=K+\sum_i x_i\cdot\s_i,\qquad
+ \rho_{b,h}:=\frac{\E_Z e^{D_{h+\sqrt b Z}}}{e^{f_b(h)}} .
+\end{equation*}
+For $\alpha,\gamma\in\{1,2,3\}$ set $R^{\alpha\gamma}:=N^{-1}\sum_i\sigma_i^\alpha\otimes\sigma_i^\gamma$ on two copies, and put $\langle\cdot\rangle_{b,h}^{(2)}:=\Tr(\rho_{b,h}^{\otimes2}\,\cdot)$. Define the conditional variance
+\begin{equation*}
+ A_N(h):=\sum_{\alpha,\gamma}\left(\langle(R^{\alpha\gamma})^2\rangle_{b,h}^{(2)}-\big(\langle R^{\alpha\gamma}\rangle_{b,h}^{(2)}\big)^2\right),
+\end{equation*}
+where the second term denotes the square of the expectation. For the next result draw $h$ by \eqref{eq:outer}, and $z$ by the conditional law in Section~\ref{sec:mart} at $r=b$. Denote by $\langle\cdot\rangle_x$ the Gibbs expectation with exponent $D_x$.
+
+\begin{corollary}\label{cor:cov}
+Assume $m>1$ is fixed, $N\min(b,\delta)\to\infty$, and
+\begin{equation}\label{eq:comm}
+ \sup_N\frac1N\E\sum_{i,\alpha}\langle[\sigma_i^\alpha,[\sigma_i^\alpha,D_{h+z}]]\rangle_{h+z}<\infty .
+\end{equation}
+Then $\lim_{N\to\infty}\E_\nu A_N(h)=0$. It suffices also that \eqref{eq:comm} hold after an outer expectation over the original data. In this case the conclusion includes that expectation.
+\end{corollary}
+\begin{proof}
+Write $S_{b,h}$ for the real symmetric covariance of the Pauli triple in $\rho_{b,h}$, defined by the variance of $\sum_i v_i\cdot\s_i$ for every $v\in E_N$. At $b=0$, let $D'_x$ be the matrix of the quadratic form $v\mapsto \langle[A,[A,D_x]]\rangle_x$ with $A=\sum_i v_i\cdot\s_i$. For $M\ge1$,
+\begin{equation}\label{eq:spectral}
+ 0\preceq S_{0,x}\preceq (1+M)Y_0(x)+(16M)^{-1}D'_x .
+\end{equation}
+Indeed, in an eigenbasis of the Gibbs density the centered observable has squared-entry weights $(y+z')/2$ in $S_{0,x}$, the logarithmic mean $l=(y-z')/(\log y-\log z')$ in $Y_0(x)$ and $k=(y-z')(\log y-\log z')$ in $D'_x$ for two eigenvalues $y,z'>0$. At coincident eigenvalues put $l=y$. Since $l\ge\min(y,z')$, the first weight is at most $l+\sqrt{kl}/2\le(1+M)l+k/(16M)$. This proves \eqref{eq:spectral}.
+
+The conditional average of the Gibbs state at $h+z$ is exactly $\rho_{b,h}$ by \eqref{eq:split}. Its covariance is the mean conditional covariance plus the covariance of the conditional means. The same decomposition holds for the Hessian by differentiation of \eqref{eq:split}. Thus
+\begin{equation*}
+ S_{b,h}\preceq(1+M)Y_b(h)+(16M)^{-1}\E[D'_{h+z}\mid h].
+\end{equation*}
+Taking expected operator norms divided by $N$, first send $N\to\infty$ with $M$ fixed by Theorem~\ref{thm:main} and Cauchy--Schwarz. By \eqref{eq:comm} the remaining upper bound is at most $C/M$. Sending $M\to\infty$ proves $\E_\nu\|S_{b,h}\|_{\op}/N\to0$.
+
+For the last step put $J_{ij}:=\Tr(\rho_{b,h}\s_i\cdot\s_j)$, and regard $p=p_b(h)$ as the $N$ by three matrix of the means. Then $J-pp^\top$ is the sum of the three coordinate blocks of $S_{b,h}$ and has operator norm at most $3\|S_{b,h}\|_{\op}$. Expanding the two-copy squares gives
+\begin{equation*}
+ A_N(h)=\frac1{N^2}\tr((J-pp^\top)(J+pp^\top))\le\frac{12}N\|S_{b,h}\|_{\op}
+\end{equation*}
+since $J+pp^\top\succeq0$ has trace at most $4N$. The claimed convergence follows.
+\end{proof}
+
+\begin{remark}
+For the pure Gaussian Heisenberg exponent $K=\sqrt{t/N}\sum_{i<j}G_{ij}\s_i\cdot\s_j$ with $t$ bounded, \eqref{eq:comm} holds after averaging the bonds if $b,\delta,m$ and $N^{-1}\E |h_0|^2$ are bounded. Dependence of $h_0$ on the bonds is allowed. The sum of double commutators is $16K+8\sum_i(h_i+z_i)\cdot\s_i$ before the Gibbs expectation. The expected norm of $K$ is $O(N)$ by bounding each commuting spin component using the matrix norm of $(G_{ij}/\sqrt N)_{ij}$ with symmetric extension and zero diagonal. For a unit vector its quadratic form is centered Gaussian of variance at most $2/N$. A Euclidean $1/4$-net of the sphere of size at most $9^N$ by disjoint balls of radius $1/8$ bounds that matrix norm by twice the maximal absolute quadratic form on the net, giving bounded expected norm by the Gaussian tail and integration. Finally, integration by parts under \eqref{eq:outer} yields
+\begin{equation*}
+ \E |h-h_0|^2=3N\delta+m\delta\,\E(h-h_0)\cdot p\le 3N\delta+m\delta\sqrt{N\E |h-h_0|^2}.
+\end{equation*}
+The same estimate holds for $z$ with $\delta$ replaced by $b$ and $m$ by one. This gives an $O(N)$ expected norm of the field exponent by Cauchy--Schwarz.
+\end{remark}
+
+\section{An inner integration at another mass}
+The strict inequality used in \eqref{eq:up} is between the two masses. More generally, for $\alpha>0$ let $F:E_N\to\R$ be smooth and convex with $|\nabla F|\le\sqrt N$ and $\tr\nabla^2 F\le c_0 N$. Assume its derivatives of every fixed positive order are bounded at fixed $N$. Set
+\begin{equation}\label{eq:gen}
+ f_b(h):=\frac1\alpha\log\E\exp\big(\alpha F(h+\sqrt b Z)\big).
+\end{equation}
+
+\begin{proposition}\label{prop:inner}
+Under \eqref{eq:gen} and $m>\alpha$, write $c_1:=c_0+\alpha$ and $a:=(m-\alpha)/(2c_1+\alpha)$. Then in \eqref{eq:outer},
+\begin{equation*}
+ \frac{\E_\nu \tr(\nabla^2 f_b)^2}{N^2}\le
+ \frac{2\alpha c_1}{1-e^{-2\alpha c_1 N r_0}}
+ \left(\frac1{aL}+\sqrt{\frac{r_1}{aL\delta}}\right)
+\end{equation*}
+whenever $0<r_0<r_1\le b$ and $L=\log(r_1/r_0)$.
+\end{proposition}
+\begin{proof}
+Use the joint density proportional to $\exp((m-\alpha)f_b(h)+\alpha f_{b-r}(h+z))$. The conditional Hessian equals the conditional mean Hessian plus $\alpha$ times the covariance of gradients. Thus $\tr Y_r\le c_1 N$ and the Hessian drift in Lemma~\ref{lem:mart} is $-\alpha Y_r^2$. In particular $D(r)\ge(1-e^{-2\alpha c_1Nr})\E_\nu\tr Y^2/(2\alpha c_1N^2)$. In the density change of Lemma~\ref{lem:translation} the first remainder has coefficient $m-\alpha$ and the second coefficient $\alpha>0$, so the right side of \eqref{eq:up} is unchanged. The Gaussian tangent term in the lower bound now contributes $\alpha r|p_r|^2/2$, and the $z$ integration by parts gives $r\E(\tr Y_r+\alpha|p_r|^2)$. The entropy term is the mean conditional relative entropy divided by $\alpha$. Thus \eqref{eq:low} holds with $7/2$ replaced by $c_1+\alpha/2$. Integrating exactly as in Theorem~\ref{thm:main} proves the inequality.
+\end{proof}
+
+\section{The two sides of the new field}
+Theorems of this kind control a conditional derivative after the outer field is sampled. For the function of $h_0$ obtained by applying \eqref{eq:outer} as a logarithmic integration, the Hessian is
+\begin{equation}\label{eq:before}
+ \nabla_{h_0}^2\left(\frac1m\log\int e^{m f_b(h)}\gamma_{\delta,h_0}(\dd h)\right)
+ =\E_\nu Y_b(h)+m\operatorname{Cov}_\nu(p_b(h)).
+\end{equation}
+The second term can be large even in a commuting example. Take scalar spins with just the two configurations of all equal signs, $h_0=0$ and the ordinary log trace on these configurations. Then $f_b(h)=bN/2+\log(2\cosh x)$ for $x=\sum_i h_i$. Under \eqref{eq:outer} the law of $x$ is a centered Gaussian of variance $\delta N$ tilted by $(2\cosh x)^m$. For every fixed $R>0$, its probability of $|x|\le R$ is at most $(2\cosh R)^m e^{-m^2\delta N/2}$, by using $2\cosh x\ge e^x$ in the normalization. Thus the mean squared gradient divided by $N$ tends to one by bounded convergence in probability, whereas $\E_\nu p_b(h)=0$ by symmetry. Its covariance has an eigenvalue asymptotic to $N$. Consequently the conclusions after the field in Theorem~\ref{thm:main} and Corollary~\ref{cor:cov} do not imply small covariance before that field. This distinction is pertinent to a preceding concave field equation.
+\end{document}

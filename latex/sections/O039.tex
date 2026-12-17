@@ -1,0 +1,141 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf{1}}
+\numberwithin{equation}{section}
+\title[Finite counting tests]{Finite counting tests for the pressure and ground energy of the Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O039}\par\smallskip
+{\raggedright\Large\bfseries Finite counting tests for the pressure and ground energy of the Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a countable supremum for the pressure, using a temperature-independent list of intercepts and slopes. Each slope involves a median over signed graphs of a finite coloring problem. The input concerning the quantum model is a one-sided size estimate from the preceding sections and a finite approximation by integer colorings. The formula is effective from below only. We distinguish it from a two-sided approximation scheme and give the errors in the counting step.
+\par\endgroup\smallskip
+
+\section{The input on sizes}
+Put $\Sop=\boldsymbol\sigma/2$, let $g_{ij}$ be independent standard normals for $i<j$ and use ordinary trace. Write
+\begin{equation*}
+ H_n=\frac1{\sqrt n}\sum_{i<j}g_{ij}\Sop_i\cdot\Sop_j
+ \quad\text{and}\quad
+ p_n(\beta)=\frac1n\E\log\Tr e^{\beta H_n}.
+\end{equation*}
+The input from \textup{[\BookPlace{O092}{O092}, \BookPlace{O030}{O030}]} is the following property. There is a recursive function $K(B,j)$ for positive integers $B,j$ such that
+\begin{equation}\label{eq:input}
+ K(B,j)\le n\le m,\quad 0\le\beta\le B
+ \quad\Longrightarrow\quad
+ p_n(\beta)\le p_m(\beta)+2^{-j}.
+\end{equation}
+All conclusions requiring \eqref{eq:input} depend on the earlier estimates specified in those sections. Either construction suffices. In particular, one specification uses the first proof in a fixed recursive enumeration in \textup{[\BookPlace{O030-s2}{O030}, Section 2]} of the tail inequalities with an integer cutoff, at the given $B,j$. This specification requires the proof of termination in \BookPlace{O030}{O030}. The approach in \textup{[\BookPlace{O092}{O092}]} instead uses a finite covering search. Neither procedure needs the value of the limiting pressure as an input.
+
+Boundedness at fixed $\beta$ follows from the first moment of the norm of the Gaussian coupling matrix, by considering the three spin coordinates separately. Hence \eqref{eq:input} implies convergence to a function $p$ by comparison of the upper and lower limits. The difference between $p_n(\beta)/\beta$ and $n^{-1}\E\lambda_{\max}(H_n)$ lies in $[0,\log(2)/\beta]$. This proves convergence of the ground energies per spin to $e_*$ and gives $e_*\le p(\beta)/\beta\le e_*+\log(2)/\beta$.
+
+\section{The counting problem}
+Let $j\ge1$, $\delta=2^{-j}$, $B=2^j$ and take
+\begin{equation}\label{eq:n}
+ n=n_j=\max\{K(B,j),\,100B^4/\delta,\,j+3\}.
+\end{equation}
+In the counting step one can use any larger integer. The definitions below are those of \textup{[\BookPlace{O064}{O064}]} at alphabet parameter $j$. Identify $V=\FF_2^n$ with the additive group of $\FF_{2^n}$ by a fixed basis, for example the power basis from the first monic irreducible polynomial in lexicographic order. Dot products use the binary coordinates. For $b\in V$, use the field trace to set
+\begin{equation*}
+ q_b(x)=\tr_{\FF_{2^n}/\FF_2}(b x^3)
+ \quad\text{and}\quad x\cdot B_b r=q_b(x+r)+q_b(x)+q_b(r).
+\end{equation*}
+Take a nonzero coloring $f$ of $V\times V$ by integers in $[-j^2,j^2]$. The binary variables in the averages below are independent and uniform. Set $m_f=\E f(x,y)^2$ and define
+\begin{align*}
+ h(f)&=-\frac1n\log\frac{\E f(x,y)f(x',y)f(x,y')f(x',y')}{m_f^2},\\
+ C_f(a,r)&=\frac{\E(-1)^{a\cdot x}f(x,y)f(x+r,y)}{m_f},\\
+ A_{ik}(b,f)&=C_f(0,r)+(-1)^{q_b(r)}\big(C_f(r,B_b r)-C_f(r,B_b r+r)\big),
+ \qquad r=e_i+e_k .
+\end{align*}
+The ratio inside the logarithm is $\Tr D^2$ for $D=ff^{\mathsf T}/\Tr(ff^{\mathsf T})$, so $0\le h(f)\le\log 2$. For each signing $\epsilon$ of the complete graph on $n$ vertices and each $\ell=0,\ldots,j$, set
+\begin{align*}
+ h_\ell&=\frac{\ell}{j}\log 2,\qquad
+ E(\epsilon,b,f)=\frac1{4n\sqrt n}\sum_{i<k}\epsilon_{ik} A_{ik}(b,f),\\
+ X_\ell(\epsilon)&=\max_{b,f:\ h(f)\ge h_\ell} E(\epsilon,b,f).
+\end{align*}
+The identity matrix is feasible at every level. Let $M_{j\ell}$ be the largest number $a$ such that at least half of the signings admit $b,f$ with $h(f)\ge h_\ell$ and $E(\epsilon,b,f)\ge a$. This upper median is an algebraic number. All comparisons in the entropy constraint reduce to integer arithmetic by raising the ratio to power $j$ and comparing with $2^{-n\ell}$.
+
+\begin{theorem}\label{th:count}
+Assume \eqref{eq:input}. With $n,\delta,B$ as in \eqref{eq:n}, put
+\begin{equation*}
+ s_{j\ell}=h_\ell-2\delta
+ \quad\text{and}\quad
+ e_{j\ell}=M_{j\ell}-\frac2{\sqrt n}-\frac{1+2\delta}{B}.
+\end{equation*}
+Then for all $\beta\ge0$,
+\begin{equation}\label{eq:formula}
+ \boxed{\displaystyle
+ p(\beta)=\sup_{j\ge1,\ 0\le\ell\le j}\{s_{j\ell}+\beta e_{j\ell}\}
+ \qquad\text{and}\qquad
+ e_*=\sup_{j\ge1,\ 0\le\ell\le j} e_{j\ell}.}
+\end{equation}
+Taking the maximum up to a given $j$ gives increasing lower bounds with uniform convergence after division by $1+\beta$, including the endpoint at infinity.
+\end{theorem}
+
+\section{Proof}
+We include the finite bound since the accuracy needed for the two directions is different. Let $P=\E_\epsilon\max_{b,f}\{h(f)+\beta E(\epsilon,b,f)\}$. By \textup{[\BookPlace{O064-t1.1}{O064}, Theorem 1.1]},
+\begin{equation}\label{eq:packing}
+ p_n(\beta)-C\left(\frac{\beta}{j^2}+\frac{\log(2n)+\beta+\beta^4}{n}\right)
+ \le P\le p_n(\beta)+100\frac{\beta^4}{n}.
+\end{equation}
+For the explicit constant on the right, the classical objective is bounded above by the pressure with sign disorder by the density matrix construction of \textup{[\BookPlace{O064}{O064}]} and the von Neumann entropy bound. Along a single bond the fourth derivative of $\log\Tr\exp(A+tD)$ is bounded by $26\|D\|_{\op}^4$. Indeed the $k$th derivative of the trace divided by the trace is bounded by $\|D\|_{\op}^k$ by the simplex expansion and trace H\"older. In the logarithmic derivative of order four the absolute coefficients sum to $1+4+3+12+6$. Match the first three moments and use fourth moments $1,3$ with $\|D\|_{\op}=3\beta/(4\sqrt n)$. Summing over bonds and dividing by $n$ proves the claimed loose constant.
+
+Each $X_\ell$ changes by at most $3/(2n\sqrt n)$ when a sign flips. By the variance bound for independent binary variables,
+\begin{equation*}
+ \Var X_\ell\le\binom n2\frac{9}{16n^3}\le\frac1n
+ \quad\text{and}\quad |M_{j\ell}-\E X_\ell|\le\frac2{\sqrt n}.
+\end{equation*}
+For the second inequality use the half of the sample space on the farther side of the median from the mean. Rounding $h(f)$ down to a grid point and bounding the expected maximum of the absolute centered deviations by the square root of the sum of variances gives
+\begin{equation}\label{eq:grid}
+ \max_\ell(h_\ell+\beta\E X_\ell)
+ \le P\le \max_\ell(h_\ell+\beta\E X_\ell)
+       +\frac{\log 2}{j}+\beta\sqrt{\frac{j+1}{n}}.
+\end{equation}
+Equations \eqref{eq:packing} and \eqref{eq:grid} apply at every size $n\ge2$ independently of \eqref{eq:input}.
+
+Write $a_\ell=M_{j\ell}-2/\sqrt n$. For $\beta\le B$, the preceding bounds and \eqref{eq:input} give
+\begin{equation*}
+ h_\ell+\beta a_\ell\le P\le p_n(\beta)+\delta\le p(\beta)+2\delta .
+\end{equation*}
+For $\beta>B$, nonnegativity of $h_\ell$ gives
+\begin{equation*}
+ h_\ell+\beta a_\ell\le\frac{\beta}{B}(h_\ell+B a_\ell)
+ \le\frac{\beta}{B}(p(B)+2\delta)
+ \le p(\beta)+\frac{\beta}{B}(\log 2+2\delta).
+\end{equation*}
+Consequently every line in \eqref{eq:formula} lies below $p$ on the entire half-line. Conversely, at fixed $\beta$ the maximum at level $j$ tends to $p(\beta)$ by \eqref{eq:packing}, \eqref{eq:grid}, the median estimate and ordinary convergence of $p_{n_j}$. Dividing by $\beta$ and using $s_{j\ell}\le\log 2$ gives the ground formula. Finally, under $t=\beta/(1+\beta)$, the normalized lines are $(1-t)s_{j\ell}+t e_{j\ell}$. The normalized pressure extends continuously to $t=1$ by the entropy bound. Dini's theorem proves uniform convergence of the running maxima.
+
+\smallskip
+The distinction between \eqref{eq:input} and ordinary convergence matters. Ordinary convergence would allow the use of unspecified thresholds depending on the unknown answer. Here one can specify the list in advance by a terminating search conditional on the cited inputs. The coloring has $4^n$ entries, and the size search itself can be extremely expensive. The proof gives no computable bound on the remaining gap above the running maximum. In particular it gives neither a practical evaluation nor a characterization by a fixed number of single-spin variables.
+
+
+\end{document}

@@ -1,0 +1,516 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.92in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Reality of the thermal kernel through inverse temperature 8.6}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O075}\par\smallskip
+{\raggedright\Large\bfseries Reality of the thermal kernel through inverse temperature 8.6\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+We bound from below the second derivative of the one-spin log trace in every purely imaginary thermal direction. We use the Schwarz--Pick inequality in the separation of two spin insertions. For two noncrossing pairs this gives a positive semidefinite kernel in the two separations, up to a controlled error. For alternating pairs we use the same spectral measure at two opposite marks, combining a weighted Cauchy--Schwarz estimate with interpolation in Schatten norms. A finite integer calculation verifies the constant. It follows that a thermal kernel satisfying the tagged one-spin equation with a sign-symmetric random field ensemble is real for $0<\beta\le8.6$. We give a quantitative bound beyond this range.
+\par\endgroup\smallskip
+
+\section{The tagged equation}
+
+Use the normalization $\boldsymbol S=\boldsymbol\sigma/2$ with Pauli matrices $\boldsymbol\sigma$, one independent standard Gaussian per edge and coefficient $\beta/\sqrt N$ in the exponent. For kernels use the bilinear pairing $[A,B]=\int_0^1\sum_{a,b} A^{ab}(u)B^{ab}(u)\,\dd u$ and the norm $\|A\|_2^2=[A,\overline A]$. A physical kernel is of the form
+\begin{equation*}
+ B(u)=\int_{[0,\infty)}
+ \frac{e^{\omega(1/2-u)}b(\dd\omega)+e^{-\omega(1/2-u)}b(\dd\omega)^{\mathsf T}}{2\cosh(\omega/2)},
+\end{equation*}
+where $b$ is a finite Hermitian positive semidefinite matrix measure. Extend the kernel periodically and use one-sided values at the endpoints. In particular $B(u)$ is Hermitian and $B(1-u)=B(u)^{\mathsf T}$.
+
+For an ordered list of marks $V=(O_j(t_j))_{j\le k}$ at times $1\ge t_1\ge\cdots\ge t_k\ge0$, let $T_A(V)$ be the trace of $e^{(1-t_1)A}O_1e^{(t_1-t_2)A}O_2\cdots O_ke^{t_k A}$. At an empty list use $\Tr e^A$. For $h\in\R^3$ and $a=\beta^2/2$ define
+\begin{equation}\label{eq:series}
+ \cZ(B,h;V)=\sum_{k\ge0}\frac{a^k}{k!}
+ \sum_{\boldsymbol i,\boldsymbol j}\int_{[0,1]^{2k}}
+ T_{\beta h\cdot\boldsymbol S}\left(V\sqcup(S^{i_l}(s_l),S^{j_l}(t_l))_{l\le k}\right)
+ \prod_{l=1}^k B^{i_l j_l}(s_l-t_l)\,\dd\boldsymbol s\,\dd\boldsymbol t ,
+\end{equation}
+where $\sqcup$ denotes merging in time order. We omit $V$ for the empty list. The series converges absolutely by the trace H\"older inequality.
+
+Let $G$ be a random probability measure on a label space and $h(\alpha)$ a random field such that $(G,h)$ and $(G,-h)$ have the same law. Assume $\E\int e^{c|h(\alpha)|}\,G(\dd\alpha)<\infty$ for all $c>0$. Put
+\begin{equation*}
+ \Psi(B)=\E\log\int\cZ(B,h(\alpha))\,G(\dd\alpha).
+\end{equation*}
+This includes the centered Gaussian field on a Ruelle cascade with a bounded covariance path. In the following equation the right side uses the same $G$ and field in both integrals. Take any real matrix $Q$ and put $C=B+Q$. The tagged self-correlation equation is
+\begin{equation}\label{eq:tag}
+ C^{ij}(u)=\E\frac{\int\cZ(B,h(\alpha);S^i(u)S^j(0))\,G(\dd\alpha)}
+                       {\int\cZ(B,h(\alpha))\,G(\dd\alpha)}\qquad (0<u<1).
+\end{equation}
+
+\begin{theorem}\label{th:real}
+Let $B=X+\ii Y$ be physical with $X,Y$ real. Put $B_z=X+\ii zY$ for $-1\le z\le1$ and $c_*=0.2163$. Then
+\begin{equation}\label{eq:hess}
+ \frac{\dd^2}{\dd z^2}\Psi(B_z)\ge -c_*\frac{\beta^4}{32}\|Y\|_2^2 .
+\end{equation}
+If \eqref{eq:tag} holds, then $\Ima B=\Ima C=0$ for $0<\beta\le8.6$. In the same range $z=0$ is the unique minimizer on $[-1,1]$ of
+\begin{equation}\label{eq:strict}
+ z\longmapsto \Psi(B_z)-\frac{\beta^2}{4}[B_z+Q,B_z+Q]
+\end{equation}
+whenever $Y\ne0$ and $Q$ is real symmetric.
+\end{theorem}
+
+In \textup{[\BookPlace{O011-s2}{O011}, Section~2]} the corresponding constant was $17/18$. As in that argument, the theorem applies to the tagged selections of \textup{[\BookPlace{O052}{O052}, \BookPlace{O069}{O069}]} whenever the hypotheses of their constructions hold. It requires only \eqref{eq:tag}, independently of any equation for the overlap path. A fixed law of prescribed means with a different enforcing field at each mean need not give a sign-symmetric field ensemble. The pointwise log-trace estimate in the proof below applies to \textup{[\BookPlace{O014-t1.1}{O014}, Theorem~1.1, Step~4 of the proof]}. Replacing the old constant there by $0.2163$ extends the reality conclusion to $\beta\le8.6$.
+
+\section{A four-point estimate}
+
+We first work with any strictly positive density matrix $\rho$ on a finite system containing a distinguished qubit. Given a cyclic sequence of marks separated by gaps $g_j\ge0$ of total length one, its normalized trace is $\Tr\prod_j(O_j\rho^{g_j})$ in the indicated cyclic order. We follow the circle in the order of the trace. For complex gaps of sum one and nonnegative real parts, the modulus is bounded by $\prod_j\|O_j\|_{\rm op}$ by Schatten H\"older, since $\|\rho^g\|_{1/\Rea g}=1$, including the operator norm for $\Rea g=0$.
+
+For $0<t<1$ put $u=(1-t)/2$. At a pair of endpoints separated by $u$ use an antisymmetric combination with orthogonal real unit vectors $a_t,b_t$, measurable in $t$. On an arc with no internal marks the combination is
+\begin{equation}\label{eq:pair}
+ D_t=\frac{\ii}2(\sigma^{a_t}\rho^u\sigma^{b_t}-\sigma^{b_t}\rho^u\sigma^{a_t}),
+ \qquad m_t=\Tr(\rho^{1-u}D_t),
+\end{equation}
+where $\sigma^a=a\cdot\boldsymbol\sigma$. This is a Hermitian $D_t$ with $\|D_t\|_{1/u}\le1$ and $m_t$ real. In an arc containing other endpoints use the same two signed terms, placing the marks at the appropriate times. For two such pairs with parameters $t,s$ let $F(t,s)$ be the real part of the normalized four-mark trace, averaged over independent uniform starting points of the two arcs. Each signed trace is bounded by one in modulus after summing the four terms, by the trace bound above.
+
+\begin{lemma}\label{lem:bound}
+For every nonnegative $f\in L^2(0,1)$,
+\begin{equation}\label{eq:bound}
+ \int_0^1\!\!\int_0^1 f(t)f(s)(F(t,s)-m_t m_s)\,\dd t\,\dd s
+ \ge -c_*\int_0^1 f(t)^2\,\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. One pair.}
+For $0\le t\le1$ put
+\begin{equation*}
+ m(t)=\sup_{r\ge0}\frac{\sinh(tr)}{\cosh r}.
+\end{equation*}
+We claim $|m_t|\le m(t)$. In an eigenbasis of $\rho$ with eigenvalues $p_i$, exchange the indices in the second term of \eqref{eq:pair}. Then $|p_i^{1-u}p_j^u-p_j^{1-u}p_i^u|=(p_i+p_j)\sinh(tr)/\cosh r$ with $r=|\log(p_i/p_j)|/2$. The coefficient $\frac12\sum_{ij}(p_i+p_j)|\sigma^{a_t}_{ij}\sigma^{b_t}_{ji}|$ is at most one by Cauchy--Schwarz and unitarity. This proves the claim.
+
+\smallskip
+\noindent\emph{Step 2. A strip inequality.}
+Suppose $L,R>t>0$ and $g$ is holomorphic of modulus at most one on $-L<\Rea z<R$. Write $A=\Rea g(t)$, $A_-=\Rea g(-t)$ and
+\begin{equation*}
+ d=\frac{\sin(\pi t/(L+R))}{\sin(\pi L/(L+R))}.
+\end{equation*}
+Then $A_-\le(A+d)/(1+dA)$. Indeed apply the Schwarz--Pick inequality to $(g(z)+\overline{g(\bar z)})/2$, real on the real axis, using the map $\exp(\ii\pi(z+L)/(L+R))$ onto the upper half plane. The pseudohyperbolic distance between the two images is $d$. The claim follows by rearranging the distance inequality, with the constant cases immediate. In particular
+\begin{align}
+ \frac{A_--A}{2}+hA&\le E(d,h):=\frac{1-h-\sqrt{(1-2h)(1-d^2)}}{d},
+ &0\le h\le\frac d{1+d},\label{eq:envelope}\\
+ \frac{A_--A}{2}&\le P(d):=\frac d{1+\sqrt{1-d^2}}.\nonumber
+\end{align}
+For the first bound maximize $((A+d)/(1+dA)-(1-2h)A)/2$ over $[-1,1]$. Its derivative vanishes at $(\sqrt{(1-d^2)/(1-2h)}-1)/d$, which belongs to the interval. The second bound takes $h=0$. These bounds extend by continuity at $d=1$. The maximizing expression also shows that $E$ is increasing in $d$ at fixed $h$ and convex in $h$ on the indicated intervals.
+
+\smallskip
+\noindent\emph{Step 3. Nonalternating pairs.}
+It suffices to work with $0<t<s<1$. Let $v=(1-s)/2$, so $0<v<u<1/2$. Keep the two frames fixed as we vary the first separation. The first arc starts at zero and the second starts at a uniform $r\in[0,1]$. They are disjoint for $u<r<1-v$. Conditional on this event the two remaining gaps divide $1-u-v$ in proportions $\lambda,1-\lambda$ with $\lambda$ uniform. Denote the conditional trace by $g(t)$ before taking real parts. With $u(z)=(1-z)/2$ and $D(z)$ given by \eqref{eq:pair} with this separation and the frame at $t$, the extension is
+\begin{equation*}
+ g(z)=\int_0^1\Tr\left(D(z)\rho^{\lambda(1-u(z)-v)}D_s
+                         \rho^{(1-\lambda)(1-u(z)-v)}\right)\,\dd\lambda .
+\end{equation*}
+It is holomorphic and bounded by one on $-s<\Rea z<1$ by the gap bound. The real part $A=\Rea g(t)$ is a Gram kernel. In the real Hilbert space of square-integrable Hilbert--Schmidt matrices on $[0,1]$, put
+\begin{equation*}
+ V_t(\lambda)=\rho^{\lambda(1/2-u)}D_t\rho^{(1-\lambda)(1/2-u)} .
+\end{equation*}
+Then $\|V_t\|\le1$, $\langle V_t,\rho^{1/2}\rangle=m_t$ and $A=\langle V_t,V_s\rangle$, by cyclicity and Hermiticity. Here $\rho^{1/2}$ is a constant unit vector.
+
+For $0<r<u-v$ the second arc lies inside the first. Replacing the first arc by its complement reverses its endpoints, introducing a minus sign. The remaining gaps now divide $u-v$ uniformly, so the conditional real trace is $-A_-=-\Rea g(-t)$. Put
+\begin{equation*}
+ x=t/s,\quad \theta=\pi s/(1+s),\quad
+ d_y=\frac{\sin(x\theta)}{\sin((1-y)\theta+y\pi/2)},\qquad 0\le y\le1 .
+\end{equation*}
+The strip distance in Step 2 is $d_0\ge x$ by concavity of sine. Take $h=x/2\le d_0/(1+d_0)$. The two contributions together satisfy
+\begin{align*}
+ \tfrac{s+t}2 A-\tfrac{s-t}2 A_-
+ &\ge L(t,s)\langle V_t,V_s\rangle-(s-t) E(d_0,x/2),\\
+ L(t,s)&=t+(s-t)x/2
+       =3\int_0^{t\wedge s}(1-r/t)(1-r/s)\,\dd r .
+\end{align*}
+The last expression extends $L$ symmetrically and exhibits positive semidefiniteness. We have $0\le L(t,s)\le1$.
+
+\smallskip
+\noindent\emph{Step 4. Alternating pairs.}
+The remaining ranges are $u-v<r<u$ and $1-v<r<1$. Their real integrals agree by reflection of the circle, which reverses the trace and both pair orientations. For the first range put $w=u-r$. In cyclic order the marks are the first endpoint of each pair followed by the second endpoint of each pair. The successive gaps are
+\begin{equation*}
+ u-w,\qquad w,\qquad v-w,\qquad 1-u-v+w.
+\end{equation*}
+Write $g_w(z)$ for this signed trace with $u$ replaced in the gaps by $u(z)$ at fixed $w$ and fixed frames. Its strip of boundedness by one is
+$-s-2w<\Rea z<1-2w$.
+At $-t$ and $v-w$ the four gaps occur in reverse order. Reversal about the first endpoint of the first pair interchanges the two marks of the second pair, leaving the first pair fixed. The two factors $\ii/2$ have real product, so conjugation and antisymmetry give
+\begin{equation*}
+ \Rea g_{v-w}(-t)=-\Rea g_w(t).
+\end{equation*}
+Consequently the alternating contribution equals
+$\int_0^v(\Rea g_w(t)-\Rea g_w(-t))\,\dd w$.
+We estimate this difference by a weighted Cauchy--Schwarz inequality and interpolation at the opposite mark. The two marks have the same pair of possible axes. This makes it possible to use the same spectral measure for both estimates.
+
+For a Pauli mark $P$ let
+\begin{equation*}
+ \mu_P=\sum_{i,j}\frac{p_i+p_j}{2}|P_{ij}|^2
+                 \delta_{|\log(p_i/p_j)|/2},\qquad
+ \mu=\frac{\mu_{\sigma^{a_t}}+\mu_{\sigma^{b_t}}}{2}.
+\end{equation*}
+These are probability measures by unitarity. Put $y=2\min(w,v-w)/v$. For each $1/2\le p\le31/32$ define
+\begin{align}
+ c_y(r)&=\frac{e^{-yr}+e^{-(2-y)r}}{1+e^{-2r}},\qquad
+ a(y)=2(s-t)+(1-s)y, \nonumber\\
+ k_p(r,y)&=\frac{(1-e^{-2tr})^2}{4(1+e^{-2r})}
+ \left(\frac{e^{-a(y)r}}{p+(1-p)e^{-2sr}}+
+       \frac{e^{-a(2-y)r}}{1-p+p e^{-2sr}}\right).\label{eq:k}
+\end{align}
+We claim
+\begin{equation}\label{eq:twopair}
+ \frac12|g_w(t)-g_w(-t)|
+ \le \bigg(\int k_p(r,y)\,\dd\mu(r)\bigg)^{1/2}
+     \bigg(\int c_y(r)\,\dd\mu(r)\bigg)^{v}.
+\end{equation}
+Take one of the four terms of the signed trace, with marks $P,Q,R,S$ in that order, before its coefficient of modulus $1/4$. The marks $P,R$ are the two different choices from the first frame. Write $d_1=u-w$, $d_4=1-u-v+w$, and $U=Q\rho^w R\rho^{v-w} S$. The difference for this term equals
+\begin{equation*}
+ \Tr\left((\rho^{d_4}P\rho^{d_1}-\rho^{d_4-t}P\rho^{d_1+t})U\right).
+\end{equation*}
+Let $p'=1-p$ for $w\le v/2$ and $p'=p$ otherwise, and set $b_{ij}=p'p_i^s+(1-p')p_j^s$. By Cauchy--Schwarz the square of half the difference in modulus is at most
+\begin{equation*}
+ \left(\sum_{ij}\frac{(p_i^{d_4}p_j^{d_1}-p_i^{d_4-t}p_j^{d_1+t})^2}{4 b_{ij}} |P_{ij}|^2\right)
+ \left(\sum_{ij} b_{ij}|U_{ji}|^2\right).
+\end{equation*}
+The first factor is $\int k_p(r,y)\,\dd\mu_P(r)$. Indeed write $p_i=\sqrt{p_i p_j}\,e^\xi$, $p_j=\sqrt{p_i p_j}\,e^{-\xi}$. Use $d_4+d_1=1-v$, $d_4-d_1-t=2w-v$, and average over the two orders of $i,j$ by Hermiticity. After extracting $(p_i+p_j)/2$ the remaining factor at $r=|\xi|$ is
+\begin{equation*}
+ \frac{\sinh^2(tr)}{2\cosh r}
+ \left(\frac{e^{2v(1-y)r}}{pe^{sr}+(1-p)e^{-sr}}
+       +\frac{e^{-2v(1-y)r}}{(1-p)e^{sr}+pe^{-sr}}\right),
+\end{equation*}
+which equals \eqref{eq:k}.
+
+The second factor is a convex combination of $\|U\rho^{s/2}\|_2^2$ and $\|\rho^{s/2}U\|_2^2$, both at most $\|\rho^w R\rho^{v-w}\|_{1/v}^2$ by Schatten H\"older since $s/2+v=1/2$. Interpolate $T(z)=\rho^{zw/(2v)} R\rho^{z(v-w)/(2v)}$ on $0\le\Rea z\le1$. On the left boundary its operator norm is one, and on the right its Hilbert--Schmidt norm squared is
+\begin{equation*}
+ \sum_{ij}p_i^{w/v}p_j^{1-w/v}|R_{ij}|^2=\int c_y(r)\,\dd\mu_R(r)
+\end{equation*}
+by the same exchange of indices. Thus $\|T(2v)\|_{1/v}^2\le(\int c_y\,\dd\mu_R)^{2v}$. Explicitly, take $T(2v)=V|T(2v)|$ and the density matrix $D=|T(2v)|^{1/v}/\Tr |T(2v)|^{1/v}$. The three-lines inequality for $\Tr(D^{1-z/2} V^*T(z))$ gives the stated estimate.
+
+Average the resulting bounds for the four differences. Apply Cauchy--Schwarz to the choices of $P,R$ and concavity of the power $2v\le1$ to the integrals against $\mu_R$. This gives \eqref{eq:twopair}.
+
+Set
+\begin{equation*}
+ b(t,s)=\int_0^1\inf_{1/2\le p\le31/32}\ \sup_{\tau\in\mathcal P([0,\infty))}
+ \left(\int k_p(r,y)\,\dd\tau(r)\right)^{1/2}
+ \left(\int c_y(r)\,\dd\tau(r)\right)^v\dd y.
+\end{equation*}
+Here the extrema can equivalently be computed using dense countable sets of parameters and finite laws, by continuity in $p$ uniformly in $r$ and weak continuity of the integrals. Integrating \eqref{eq:twopair} and using $2v=1-s$ bounds the alternating contribution from below by $-(1-s)b(t,s)$.
+
+\smallskip
+\noindent\emph{Step 5. Combining the bounds.}
+Let $W_t=V_t-m_t\rho^{1/2}$. Define the symmetric kernel $K$ by its values for $t=xs<s$,
+\begin{equation}\label{eq:K}
+ K(xs,s)=s(1-x)E(d_0,x/2)+(1-s)b(t,s)
+                 +(1-L(xs,s))m(xs)m(s).
+\end{equation}
+Steps 1, 3 and 4 give
+\begin{equation*}
+ F(t,s)-m_t m_s\ge L(t,s)\langle W_t,W_s\rangle-K(t,s).
+\end{equation*}
+After multiplication by $f(t)f(s)$ and integration, the Gram term is
+$3\int_0^1\|\int_r^1(1-r/t) f(t)W_t\,\dd t\|^2\,\dd r\ge0$.
+The remaining term has modulus at most $\|K\|_2\|f\|_2^2$ by Cauchy--Schwarz. Section~\ref{sec:sum} verifies $\|K\|_2^2\le(0.2163)^2$, proving the lemma.
+\end{proof}
+
+\section{From the four-mark estimate to the tagged equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:real}]
+We detail the passage to the marked traces. The kernels $B_z$ are physical by convexity between $B$ and $\overline B$. For a finite sum of modes of the form $b(\{\omega\})=ww^*$, take $m$ independent auxiliary qubits for each mode with free exponent $\omega\tau^3/2$, where $\tau$ are the Pauli matrices of that qubit. For $w=p-\ii q$ add to the exponent, for each auxiliary qubit, the interaction
+\begin{equation*}
+ \frac{\beta}{\sqrt m}\sum_i S^i(p_i\tau^1+q_i\tau^2).
+\end{equation*}
+Divide the trace by the free auxiliary traces. In the ordered expansion the two-mark normalized free auxiliary trace with separation $u$ has entries
+$(e^{\omega(1/2-u)}w_i\overline w_j+e^{-\omega(1/2-u)}\overline w_i w_j)/(2\cosh(\omega/2))$.
+An odd number of marks on an auxiliary qubit gives zero. At each even degree $2k$ only assignments using $k$ different qubits survive the limit, and their pairings give \eqref{eq:series}, including the factor $(\beta^2/2)^k/k!$. Indeed the expansion over the time cube has denominator $(2k)!$ and there are $(2k)!/(2^k k!)$ pairings. Assignments with fewer qubits are bounded by the same pairing count times the number of choices per pair, since every assignment with even counts admits a pairing. Schatten H\"older bounds all contributions of degree $2k$ by $2e^{\beta|h|/2}(C\beta^2\sum |w|^2)^k/k!$ times the product of the norms of any fixed extra marks, with an absolute $C$. This proves convergence also for extra marks. The ratio without extra marks is at least $2\cosh(\beta|h|/2)$ by convexity of the log trace and simultaneous sign symmetry of the auxiliary couplings. A general finite measure follows by approximation in the $L^1$ kernel norm, using telescoping in \eqref{eq:series} and the same series bound. In particular each normalized marked trace is bounded by the product of the mark norms and is a limit of normalized finite system traces.
+
+At fixed $h$, differentiating the log of \eqref{eq:series} twice in $z$ inserts two pairs contracted against $\ii Y$, and subtracts the product of the two single-pair averages. The multiplier is $a^2$. The formulas follow by absolute convergence and the marked bounds justify taking limits with the marks integrated over times. In each pair one can take the separation $u$ in $(0,1/2)$ with density two, since interchanging the endpoints and replacing $u$ by $1-u$ leaves the contraction unchanged. The starting point is uniform independently. At $t=1-2u$ choose an orthonormal frame such that
+\begin{equation*}
+ Y(u)=\frac{|Y(u)|}{\sqrt2}(a_t b_t^{\mathsf T}-b_t a_t^{\mathsf T}).
+\end{equation*}
+This follows by taking the axial vector of the skew matrix and completing it measurably to a frame. At zeros the frame can be arbitrary. The pair insertion in this orientation is \eqref{eq:pair} times $f(t)/8$ where $f(t)=\sqrt8\,|Y(u)|$. Here $|\cdot|$ on matrices is the Frobenius norm. The normalization follows from $S^i=\sigma^i/2$. Apply Lemma~\ref{lem:bound} to the approximating finite systems at the fixed $z,h$. Since $\int f^2=8\|Y\|_2^2$, the second logarithmic derivative is at least $-a^2 c_*\|Y\|_2^2/8$. The logarithmic derivative of order two after averaging the trace in $G$ adds a nonnegative variance of the first logarithmic derivative under the reweighted measure. All these derivatives are bounded in absolute value at fixed $\beta,B$ independently of $h$ by the normalized mark estimates. This proves \eqref{eq:hess}.
+
+Spin time reversal is antiunitary and sends each Pauli matrix to its negative. The inserted pairs in \eqref{eq:series} have even degree, so $\cZ(B_{-z},-h)=\overline{\cZ(B_z,h)}=\cZ(B_z,h)$. Hence $P_0(z)=\Psi(B_z)$ is even. At a solution of \eqref{eq:tag}, translation on the circle and the one-pair derivative give
+\begin{equation*}
+ P_0'(1)=a[\ii Y,C]=-a\|Y\|_2^2 .
+\end{equation*}
+The real part of $B$ is symmetric and the average of $Y$ is zero. Integrating \eqref{eq:hess} from $0$ to $1$ thus excludes $Y\ne0$ whenever $c_*\beta^2<16$, including $\beta=8.6$. Finally the second derivative in \eqref{eq:strict} is bounded below by $a(1-c_*\beta^2/16)\|Y\|_2^2$, giving the last assertion.
+\end{proof}
+
+The estimate also gives a test at arbitrary $\beta$. When $Y\ne0$, replace $c_*$ in \eqref{eq:hess} by
+\begin{equation*}
+ c(Y)=\frac{\int_0^1\!\int_0^1 K(t,s)f(t)f(s)\,\dd t\,\dd s}{\int_0^1 f(t)^2\,\dd t}.
+\end{equation*}
+Indeed the only further estimate in Step 5 was Cauchy--Schwarz. Thus any nonreal solution requires $\beta^2c(Y)\ge16$. In particular a sequence of solutions at bounded $\beta$ cannot have normalized functions $f/\|f\|_2$ converging weakly to zero. The integral operator with kernel $K$ is compact.
+
+\section{Verification of the scalar bound}\label{sec:sum}
+
+We give details of the finite verification. The calculation uses integer operations only, with square roots initialized numerically and corrected by integer comparisons. Divide $s,x\in[0,1]$ into $N=512$ equal intervals each, writing $s_-= (i-1)/N$, $s_+=i/N$ and $x_-=(j-1)/N$, $x_+=j/N$ for their endpoints. In the following estimates $t=sx$. Let $A_{ij}$ be the upper bound for $K(xs,s)$ constructed below. The integer sum, including outward rounding, gives
+\begin{align*}
+ \|K\|_2^2
+ &=2\int_0^1\!\!\int_0^1 sK(xs,s)^2\,\dd x\,\dd s
+ \le N^{-3}\sum_{i,j=1}^N (2i-1)A_{ij}^2\\
+ &=\frac{627906269796291287123}{512^3\,10^{14}} < (0.2163)^2 .
+\end{align*}
+
+\paragraph{First and third terms of \eqref{eq:K}.}
+For the factor $E$ take $d_0$ at the upper right corner of the rectangle. Indeed $d_0$ is increasing in $s,x$, since $x\cot(x\theta)\ge\cot\theta$ by monotonicity of $r\cot r$ on $(0,\pi/2)$. Then use the larger value of $E$ at $h=x_-/2,x_+/2$ by convexity, multiplying by $s_+(1-x_-)$. Take $L$ at the lower left corner since $L(xs,s)=sx(3-x)/2$ is increasing in both variables. The function $m(t)$ is increasing, so take both factors at the upper right corner.
+
+To bound $m(t)$ for $0<t<1$, its defining quotient increases up to $r=1$ at least, since $t\coth(tr)\ge1/r$. For $r\ge8$ it is at most $e^{-8(1-t)}$. On $[1,8]$ use the uniform mesh of length $1/64$. The logarithm of the quotient has second derivative at least $-2/r^2$ by $\sinh(tr)\ge tr$ and $\cosh r\ge r$. Thus the mesh maximum multiplied by $1.0001$ suffices. Here we use that for $g''\ge-c$ on an interval of length $\ell$, the maximum of $g$ exceeds the larger endpoint value by at most $c\ell^2/8$, by subtracting the chord and using convexity after adding a quadratic.
+
+\paragraph{The alternating term.}
+Since $0\le c_y\le1$, replace $v$ by $v_0=(1-s_+)/2$. In \eqref{eq:k} take $t=s_+x_+$ in the prefactor and $s=s_+$ in both denominators, and replace $a(y)$ by
+\begin{equation*}
+ \min_{\sigma\in\{s_-,s_+\}}\{2\sigma(1-x_+)+(1-\sigma)y\}
+\end{equation*}
+and likewise for $a(2-y)$. This bounds $k_p$ above by a function $\widehat k_p$. Divide $y$ into $J=12$ equal intervals. Fix any $p$ in the stated range and $R>0$ on each such interval. By weighted arithmetic and geometric means, for every probability $\tau$ and $v_0\ge0$,
+\begin{equation*}
+ \left(\int \widehat k_p\,\dd\tau\right)^{1/2}
+ \left(\int c_y\,\dd\tau\right)^{v_0}
+ \le D(y)^{1/2+v_0}R^{-v_0},\qquad
+ D(y)=\sup_{r\ge0}\frac{\widehat k_p(r,y)+2v_0R c_y(r)}{1+2v_0}.
+\end{equation*}
+Indeed use the two numbers $\int\widehat k_p\,\dd\tau$ and $R\int c_y\,\dd\tau$ with weights in ratio $1:2v_0$. The function $D$ is convex in $y$ since the exponential numerators in $\widehat k_p$ are maxima of convex functions and $c_y$ is convex in $y$. Thus the interval average of the right side is at most $d^{1/2}(d/R)^{v_0}$, where $d$ is the average of the two endpoint upper bounds for $D$. This follows from Jensen's inequality for the power $1/2+v_0\le1$ and the trapezoid bound for $D$. The particular choices of $p$ and $R$ in the computation only affect sharpness. Average these bounds over the $J$ intervals and multiply by $1-s_-$.
+
+For $D$ at a fixed endpoint in $y$, use a mesh of positive $r$ starting at $1/8$, with ratios at most $17/16$, stopping at the last node below $256$ in the code. On the interval below the first point, replace each decreasing exponential in the numerators of the two fractions in \eqref{eq:k} by one, the remaining factors by their bounds at the first point, and $c_y$ by one. Above the last point take these decreasing numerators and those of $c_y$ at the last point, and bound all remaining factors by their values at infinity. Between these points a factor $1.006$ on the largest mesh value of the objective defining $D$ suffices.
+
+Indeed multiply the second derivative of the logarithm of each positive summand by $r^2$. The factor $(1-e^{-2tr})^2$ contributes at least $-2$ by $\sinh(tr)\ge tr$. The reciprocal $1/(1+e^{-2r})$ contributes at least $-1$. For $1/(p+(1-p)e^{-2s_+r})$ and the other reciprocal, put $z=s_+r$. The negative contribution in modulus is $4z^2 u/(1+u)^2$ with $u\le31e^{-2z}$. This is at most $9$ for $z\le3$ and at most $124z^2e^{-2z}<9$ otherwise. The exponential numerators contribute zero. The sum preserves the lower bound $-12$ for the logarithmic second derivative times $r^2$, since the additional variance is nonnegative. This argument covers $c_y$ by splitting its two terms. Applying the chord estimate above gives the factor $\exp(12/(8\cdot16^2))<1.006$.
+
+\paragraph{Integer calculation.}
+The C++ code below uses units of $1/U$ with $U=10^7$ unless indicated. The functions \texttt{top(a,b)} and \texttt{bot(a,b)} bound $Ue^{-a/b}$ above and below. The table uses mesh $1/M$ and scale $6M^3$ before reduction to scale $U$. Its two recurrences use the degree three and degree two Taylor bounds on $e^{-1/M}$, respectively. Beyond $20$ we use $Ue^{-20}<1$. The function \texttt{sine} bounds $10^{12}\sin(\pi a/b)$ using the recurrence on the terms through degree $21$ with directed rounding, as $0\le a/b\le1/2$. The next term is negative of modulus less than $10^{-12}$. The starting bound $3141592653589<10^{12}\pi<3141592653590$ follows, for example, from the alternating series for $16\arctan(1/5)-4\arctan(1/239)$ through degree $21$. In \texttt{env}, the factor $h$ is rounded outwards at each endpoint. This stays in the domain of \eqref{eq:envelope} since $d\ge x_+$ and $x_+/(1+x_+)-x_+/2>1/U$ when $x_+<1$.
+
+In \texttt{alt}, $p$ and $R$ are stored at scale $U$. The arrays \texttt{K} and \texttt{C} hold upper bounds on $\widehat k_p$ and $c_y$ at both $y$ endpoints, with the two tail bounds included. The last loop evaluates the dyadic power $v_0=(N-i)/(2N)$ by successive upper square roots. The code was checked with \texttt{g++ -O3 -fopenmp -fsanitize=undefined -fno-sanitize-recover=all}. The first two printed integers are the quotient and remainder of the numerator by $10^9$.
+
+\begingroup\footnotesize
+\begin{verbatim}
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <vector>
+#include <cassert>
+using namespace std;
+using I=long long;
+using B=__int128_t;
+const I N=512, J=12, U=10000000, V=32768, M=20000;
+I lo[20*M+1], hi[20*M+1];
+vector<I> rr;
+I up(I a,I b){return (a+b-1)/b;}
+I root(I a){
+ assert(a>=0);
+ I b=sqrt((double)a);
+ assert(b<3000000000LL);
+ while(b*b>a)--b;
+ while((b+1)*(b+1)<=a)++b;
+ return b;
+}
+I rt(I a){return root(a*U)+1;}
+I mult(I a,I b){return up(a*b,U);}
+void init(){
+ const I C=6*M*M*M;
+ I f=C-6*M*M+3*M;
+ I l=C,h=C;
+ for(int i=0;i<=20*M;i++){
+  lo[i]=B(l)*U/C;hi[i]=(B(h)*U+C-1)/C;
+  l=B(l)*(f-1)/C;h=(B(h)*f+C-1)/C;
+ }
+ for(I r=V/8;r<256*V;r+=r/16)rr.push_back(r);
+}
+I top(I a,I b){
+ I j=a*M/b;
+ return j>20*M?1:hi[j];
+}
+I bot(I a,I b){
+ I j=up(a*M,b);
+ return j>20*M?0:lo[j];
+}
+I mag(I t,I b){
+ if(t==b)return U;
+ I z=top(8*(b-t),b);
+ for(I r=V;r<=8*V;r+=V/64)
+  z=max(z,up(top(r*(b-t),V*b)*(U-bot(2*r*t,V*b)),U+bot(2*r,V)));
+ return min(U,up(10001*z,10000));
+}
+I sine(I a,I b,bool upper){
+ const I C=1000000000000LL;
+ I l=a*3141592653589LL/b,h=up(a*3141592653590LL,b);
+ I low=l,high=h,L=l,H=h;
+ for(I k=1;k<=10;k++){
+  B d=B(C)*C*2*k*(2*k+1);
+  l=B(l)*L*L/d;h=(B(h)*H*H+d-1)/d;
+  if(k%2){low-=h;high-=l;}else{low+=l;high+=h;}
+ }
+ return upper?high:low-1;
+}
+I env(I d,I h){
+ return up((U-h-root(B(U-2*h)*(U*U-d*d)/U))*U,d);
+}
+I alt(I i,I j,I k){
+ const I T=N*N*J;
+ I t=i*j;
+ I p=U/2+min(15*U/32,U*(N-i)*(2*J-2*k-1)*(3*i+4*N)/(32*N*J*i));
+ I K[2][192],C[2][192],m[2]={};
+ int end=rr.size();
+ assert(end+2<=192);
+ for(int h=0;h<2;h++){
+  I y=k+h;
+  auto A=[&](I l){
+   return min(2*i*(N-j)*J+(N-i)*N*l,
+           2*(i-1)*(N-j)*J+(N-i+1)*N*l);
+  };
+  I a=A(y), b=A(2*J-y);
+  for(int z=0;z<=end+1;z++){
+   I r=rr[min(end-1,max(0,z-1))];
+   I e=z>end?0:bot(2*r*i,V*N);
+   I den=z>end?U:U+bot(2*r,V);
+   I f=z>end?U:U-bot(2*r*t,V*N*N);
+   I e1=z==0?U:top(a*r,T*V);
+   I e2=z==0?U:top(b*r,T*V);
+   I g=up(U*e1,p+(U-p)*e/U)+up(U*e2,U-p+p*e/U);
+   K[h][z]=mult(g,up(f*f,4*den));
+   C[h][z]=z==0?U:up(U*(top(r*y,V*J)+top(r*(2*J-y),V*J)),den);
+   m[h]=max(m[h],K[h][z]);
+  }
+ }
+ I R=1+3*(m[0]+m[1])/4, S=0;
+ for(int h=0;h<2;h++){
+  I w=0;
+  for(int z=0;z<=end+1;z++)
+   w=max(w,K[h][z]*N+(N-i)*mult(R,C[h][z]));
+  S+=up(w,2*N-i);
+ }
+ I d=up(1006*S,2000);
+ I x=up(d*U,R),out=rt(d);
+ for(I h=N;h;h/=2){
+  x=rt(x);
+  if((N-i)&h)out=mult(out,x);
+ }
+ return out;
+}
+int main(){
+ init();
+ B S=0;
+ #pragma omp parallel for reduction(+:S)
+ for(I i=1;i<=N;i++){
+  I den=sine(i,N+i,false),ms=mag(i,N);
+  for(I j=1;j<=N;j++){
+   I d=min(U,(I)((B(U)*sine(i*j,N*(N+i),true)+den-1)/den));
+   I E=max(env(d,(j-1)*U/(2*N)),env(d,up(j*U,2*N)));
+   I a=up(i*(N+1-j)*E,N*N),b=0;
+   for(I k=0;k<J;k++) b+=alt(i,j,k);
+   b=up((N+1-i)*b,N*J);
+   I L=(i-1)*(j-1)*(3*N+1-j)*U/(2*N*N*N);
+   I c=mult(U-L,mult(ms,mag(i*j,N*N)));
+   S+=B(2*i-1)*(a+b+c)*(a+b+c);
+  }
+ }
+ cout<<(I)(S/1000000000)<<" "<<(I)(S%1000000000)<<" "<<sqrt((double)S/(N*N*N)/U/U)<<"\n";
+}
+\end{verbatim}
+\endgroup
+
+
+
+\section{An alternative bound using only the strip inequality}
+One can bypass the simultaneous optimization over spectral measures in the alternating case of Lemma~\ref{lem:bound}. The resulting version of \eqref{eq:bound} has constant $\sqrt{0.0622}<1/4$, sufficient for the reality and strict minimum conclusions of Theorem~\ref{th:real} through $\beta=8$.
+
+For this calculation replace the majorant in Step~1 of that proof by
+\[
+ m_{\rm s}(t)=t\max\left\{\frac{4+t^2}{6},\frac{11+7t^2}{18}\right\}.
+\]
+For each fixed $r$ the function $\sinh(tr)/(t\cosh r)$ is convex in $t^2$ by its series. At $t=0,1/2,1$ it is bounded respectively by $2/3,17/24,1$. Indeed $\cosh r\ge 1+r^2/2+r^4/24\ge 3r/2$, where the last polynomial difference has second derivative at least one, value $0.0064$ and derivative $-0.012$ at $6/5$. At $t=1/2$ use $2w/(1+2w^2)\le 1/\sqrt2$ with $w=\sinh(r/2)$. The two secants give $m(t)\le m_{\rm s}(t)$.
+
+In Step~4 the alternating contribution is the integral over $0<w<v$ of $\Rea g_w(t)-\Rea g_w(-t)$. Apply Step~2 on the strip with left and right widths $s+2w$ and $1-2w$. The denominator in the strip distance is $\sin(\pi(s+2w)/(1+s))$, symmetric about $v/2$. On the first half use $y=2w/v$, which gives the distance $d_y$. Hence the contribution is bounded below by $-(1-s)\int_0^1 P(d_y)\dd y$. Use the same Gram term as in Step~5 and replace the kernel there by
+\begin{equation}\label{eq:stripKernel}
+ K_{\rm s}(xs,s)=s(1-x)E(d_0,x/2)+(1-s)\int_0^1P(d_y)\dd y
+ +(1-L(xs,s))m_{\rm s}(xs)m_{\rm s}(s).
+\end{equation}
+It remains to bound its Hilbert--Schmidt norm.
+Write $n=512$, $s=i/n$, $x=j/n$ with $1\le i,j\le n$, and $s_0=(i-1)/n$, $x_0=(j-1)/n$. In \eqref{eq:stripKernel} the quantities $d_y$ are increasing in $x$ and $s$. For the latter, the logarithmic derivative in $\theta$ of the numerator is $x\cot(x\theta)\ge\cot\theta$, since $r\cot r$ is decreasing on $(0,\pi/2)$. The logarithmic derivative of the denominator is at most $\cot\theta$. Also $y\mapsto P(d_y)$ is convex, since reciprocal sine is convex and $P(d)=\tan(\arcsin(d)/2)$ is convex increasing for $0\le d\le1$. The trapezoid sum with eight intervals therefore bounds the integral from above.
+
+For each rectangle $[s_0,s]\times[x_0,x]$ use the upper right corner for $d_y$. By \eqref{eq:envelope}, monotonicity in $d$ and convexity in $h$ give the upper bound
+\begin{equation*}
+ e_{ij}=\max\{E(d_0,x_0/2),E(d_0,x/2)\}
+\end{equation*}
+for the factor $E$ throughout the rectangle. Since $L(xs,s)=sx(3-x)/2$ is increasing in both coordinates, we have the rectangle bound
+\begin{equation*}
+ A_{ij}=s(1-x_0)e_{ij}+\frac{1-s_0}{16}
+ \left(P(d_0)+2\sum_{k=1}^7 P(d_{k/8})+P(d_1)\right)
+ +(1-L(x_0s_0,s_0))m_{\rm s}(s)m_{\rm s}(xs)
+\end{equation*}
+with $L(0,0)=0$. Since $K$ is nonnegative and symmetric, it suffices to verify the finite sum in
+\begin{align*}
+ \|K_{\rm s}\|_2^2&=2\int_0^1\!\!\int_0^1 s K_{\rm s}(xs,s)^2\,\dd x\,\dd s
+ \le n^{-3}\sum_{i,j=1}^n (2i-1)A_{ij}^2
+ \\ &\le\frac{8346464737920485733260021739919}{512^3\,10^{24}}<0.0622.
+\end{align*}
+
+For reproducibility here is the integer calculation in Python. The scale is $U=10^{12}$ and all divisions round in the indicated direction. The call \texttt{trig(a,b)} encloses $U\sin(\pi a/b)$ for $0\le a/b\le1/2$. The integer $p$ bounds $U\pi$ from below with error less than one, for instance by the alternating series in $16\arctan(1/5)-4\arctan(1/239)$ through the term of degree $21$. The sine calculation bounds each term separately using the preceding power and the interval for the original argument. After degree $19$ the next term is positive and at most $(\pi/2)^{21}/21!<1/U$. Each evaluation of $d$ uses an upper numerator and lower denominator. The integer square roots round down, so both $E$ and $P$ are rounded up. The values of $s,x$ at the grid endpoints and the half arguments of $E$ are exact in this scale.
+\begingroup\footnotesize
+\begin{verbatim}
+from math import isqrt
+
+n = 512
+U = 10**12
+p = 3141592653589
+
+def ceil(a, b):
+    return (a + b - 1)//b
+
+def trig(a, b):
+    l, h = p*a//b, ceil((p+1)*a,b)
+    lo, hi = lo0, hi0 = l, h
+    for k in range(1,10):
+        d = U*U*2*k*(2*k+1)
+        l, h = l*lo0*lo0//d, ceil(h*hi0*hi0,d)
+        if k%2: lo,hi=lo-h,hi-l
+        else: lo,hi=lo+l,hi+h
+    return lo,hi+1
+
+def m(a):
+    return ceil(a*max(12*U*U+3*a*a,11*U*U+7*a*a),18*U*U)
+
+def E(d,h):
+    return ceil((U-h-isqrt((U-2*h)*(U*U-d*d)//U))*U,d)
+
+S=0
+for i in range(1,n+1):
+    s, s0 = i*U//n, (i-1)*U//n
+    den = [trig(16*i+k*(n-i),16*(n+i))[0] for k in range(9)]
+    for j in range(1,n+1):
+        x,x0=j*U//n,(j-1)*U//n
+        num = trig(i*j,n*(n+i))[1]
+        t=ceil(s*x,U)
+        L=s0*x0*(3*U-x0)//(2*U*U)
+        v=0
+        for k in range(9):
+            d=min(U,ceil(U*num,den[k]))
+            if k==0:
+                e=max(E(d,x//2),E(d,x0//2))
+            v+=(1 if k==0 or k==8 else 2)*ceil(U*d,U+isqrt(U*U-d*d))
+        A=ceil(s*(U-x0)*e,U*U)+ceil((U-s0)*v,16*U)+ceil((U-L)*m(s)*m(t),U*U)
+        S+=(2*i-1)*A*A
+print(S)
+\end{verbatim}
+\endgroup
+
+
+\end{document}

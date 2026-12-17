@@ -1,0 +1,120 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\Tr}{Tr}
+\title{A deterministic pure trace probe with a sublinear number of idle qubits}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T011}\par\smallskip
+{\raggedright\Large\bfseries A deterministic pure trace probe with a sublinear number of idle qubits\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Any positive matrix on $n$ qubits with permutation-invariant law can be tested against a deterministic pure state using $O(n/\log n)$ idle qubits. The relative mean square error is $O(n^{-12})$ without any spectral rank assumption. For Hermitian random matrices the same vector compares the tracial and vector norms of all polynomials of linear degree, even when chosen after observing the matrix. Each local block vector is constructed by conditional expectations on phase variables using the small algebra of permutation-invariant observables on one and two copies.
+\par\endgroup\smallskip
+
+\section{Statement}
+For $n$ active qubits write $\tau=2^{-n}\Tr$. Denote permutation of these qubits by $P_\pi$. Partition them into $b$ fixed blocks of lengths in $[\ell,2\ell]$, where $\ell=\lceil(\log_2 n)^2\rceil$, for all sufficiently large $n$. Give each block $u=\lceil40\log_2 n\rceil$ idle qubits, for a total $m=bu=O(n/\log n)$. Let $\mathcal G$ be the product of site permutation groups within the active blocks.
+
+\begin{theorem}\label{th:probe}
+There is a deterministic unit vector $v$ on $n+m$ qubits, a tensor product across the enlarged blocks, such that for every fixed nonzero positive semidefinite matrix $A$ on the active space
+\begin{equation}\label{eq:probe}
+ \E_{\pi\in\mathcal G}\left|
+ \frac{v^*(P_\pi^* A P_\pi\otimes I)v}{\tau A}-1\right|^2
+ \le C n^{-12}.
+\end{equation}
+The average is uniform. Every block has flat amplitudes with phases among the eighth roots of unity. The block tables are computable in $\exp(O((\log n)^2))$ bit operations. If $A$ is random with $\mathcal G$-invariant law the estimate holds for the original fixed $v$ in expectation over $A$, setting the error to zero at $A=0$.
+\end{theorem}
+
+This construction trades the idle qubits for an estimate including rank-one tests. The independent random vectors of \textup{[\BookPlace{T009}{T009}]} require no idle qubits. The deterministic construction of \textup{[\BookPlace{T006}{T006}]} uses a rank hypothesis and no idle qubits. We give a separate proof.
+
+\section{A block construction}
+For one block of $L$ active qubits put $d=2^L$ and $r=2^u$. Let $z_a\in\C^d$, $1\le a\le r$, have mutually independent entries uniformly distributed on the eighth roots of unity. The pure block vector and its rescaled active density are
+\[
+ v_B=(rd)^{-1/2}\sum_{a=1}^r z_a\otimes |a\rangle,\qquad
+ D=d\Tr_{\rm idle}v_B v_B^*=\frac1r\sum_a z_a z_a^*.
+\]
+For $h=1,2$ write $\mathcal T_h$ for uniform conjugation averaging by $P_\pi^{\otimes h}$ on this block. We will choose the phases deterministically so
+\begin{equation}\label{eq:local}
+ \|\mathcal T_h(D^{\otimes h})-I\|_{\op}\le n^{-14}\quad(h=1,2).
+\end{equation}
+
+Let $\mathcal A_h$ be the range of $\mathcal T_h$, the algebra of operators commuting with all these permutations, with the ordinary Hilbert--Schmidt inner product. The simultaneous site permutations act on matrix entries by permuting strings of length $L$ on an alphabet of $4^h$ possible local row and column pairs. An orthonormal basis $B_i$ is the normalized sum of matrix units in each orbit. Its size $N_h$ is at most $(L+1)^{4^h}$, as the orbit is specified by its histogram. For any Hermitian $T\in\mathcal A_h$, left multiplication by $T$ acts on $\mathcal A_h$. Its operator norm is at least $\|T\|_{\op}$ since every spectral projection of $T$ belongs to the algebra. Thus
+\begin{equation}\label{eq:left}
+ \|T\|_{\op}^2\le\sum_{i,j}|\Tr(B_i^* T B_j)|^2 .
+\end{equation}
+Each coefficient tests $T$ against $B_j B_i^*$, of trace norm at most one. The estimate is useful precisely because the full Hilbert--Schmidt norm of $T$ could be much larger.
+
+Take $T_h=\mathcal T_h(D^{\otimes h}-\E D^{\otimes h})$. Since $B_j B_i^*$ belongs to the algebra, the twirl disappears inside the coefficient. For any fixed matrix $H$ of trace norm at most one,
+\[
+ \operatorname{Var}\Tr(H D^{\otimes h})\le C/r,\qquad h=1,2
+\]
+with variance defined by mean squared modulus. To see this, expand the tensor power as an average over ordered $h$-tuples of column labels. The random matrix for each tuple is $zz^*$ with $z$ the tensor product of the chosen columns, repetitions allowed. For a unit vector $x$, $\E |x^* z|^4\le (2h)!$. In the expansion, each ordered tuple of $2h$ phase variables on one side must match the multiset on the other. Indeed no exponent difference can reach eight. Every tuple has at most $(2h)!$ matches, and the sum of squares of coefficients is one before collecting terms. Cauchy--Schwarz and singular value decomposition now give $\E|\Tr(H zz^*)|^2\le (2h)!$. Terms from disjoint column labels are independent, and the fraction of pairs of tuples sharing a label is at most $h^2/r$. This proves the variance estimate.
+
+One has $\E D=I$ and
+\[
+ \E D^{\otimes2}=I+\frac1r
+  \left(\mathsf{Swap}-\sum_j |jj\rangle\langle jj|\right).
+\]
+Indeed the two possible pairings for a repeated column double count the all-equal terms. The bias has norm at most $1/r$. By \eqref{eq:left} the nonnegative polynomial
+\[
+ \mathcal D=\sum_{h=1}^2\sum_{i,j}
+           |\Tr(B_i^* T_h B_j)|^2
+\]
+has expectation at most $C(L+1)^{32}/r$. Choose the phases successively so the conditional expectation never increases. Since $r\ge n^{40}$, the square root of the resulting bound plus $1/r$ is below $n^{-14}$ for large $n$, as required.
+
+For clarity, $\mathcal D$ has total degree at most eight in the phases and conjugates. The normalized orbit denominators in each squared coefficient are the orbit sizes, which are integers. All remaining numerical coefficients come from the column averages and the displayed expectations. One may enumerate all entries of the basis matrices and expand the polynomial with $(dr)^{O(1)}$ terms, replacing each unassigned phase monomial by its eighth-root average. Values are real algebraic numbers in $\mathbb Q(\sqrt2)$ with polynomial bit length in $dr$ and exact comparisons by rational arithmetic. Trying eight choices per variable and repeating to completion still costs $(dr)^{O(1)}$ bit operations. This proves the stated bound including all blocks.
+
+\begin{proof}[Proof of Theorem~\ref{th:probe}]
+Use the chosen vectors independently of $A$, taking their tensor product. If $Y=v^*(P_\pi^* A P_\pi\otimes I)v$, then for $h=1,2$ its moment is the normalized trace of $A^{\otimes h}$ against the tensor product of the corresponding twirls, after regrouping tensor factors. By \eqref{eq:local} that product lies between $(1\pm n^{-14})^b I$. Positivity gives
+$|\E_\pi Y^h/(\tau A)^h-1|\le Cbn^{-14}$, which implies \eqref{eq:probe}. Averaging in $A$ proves the invariant-law statement.
+\end{proof}
+
+\section{Adaptive polynomials and the spin trace}
+Let $X_n$ be Hermitian with law invariant under $\mathcal G$, and let $\mu_n,\mu_n^v$ be its spectral laws for normalized trace and for $v$ acting on $X_n\otimes I$. Both may instead be symmetrized. This adds the reflected spectral measure with equal weight.
+
+\begin{corollary}\label{cor:norm}
+Almost surely, for each fixed $C_0<\infty$, simultaneously for all complex polynomials $q$ of degree at most $C_0 n$,
+\[
+ (1-o(1))\int |q|^2\,d\mu_n
+ \le\int |q|^2\,d\mu_n^v
+ \le(1+o(1))\int |q|^2\,d\mu_n .
+\]
+Also $\mu_n^v(U)=(1+o(1))\mu_n(U)$ for every fixed rational open interval $U$ simultaneously, with equality at zero.
+\end{corollary}
+\begin{proof}
+Use real orthonormal polynomials $q_i$ for the tracial measure through the required degree, stopping at termination. They depend only on the unordered spectral data. For $q_i$ and $(q_i\pm q_j)/\sqrt2$ with $i\ne j$ apply Theorem~\ref{th:probe} to the positive matrix $q(X_n)^2$ or its average with $q(-X_n)^2$ for the symmetrized measure. Its law is still invariant because the selected polynomial is invariant under conjugating $X_n$ by any active site permutation in $\mathcal G$. A random termination index is allowed by defining missing tests to be zero. The probability of an error above $n^{-3}$ in any test is $O_{C_0}(n^2 n^6 n^{-12})$, summable. Polarization shows that the vector Gram matrix differs from the identity by $O_{C_0}(n^{-2})$ in operator norm. Tracially null polynomials vanish on the entire spectral support, hence are vector null as well. This proves the simultaneous estimate by Borel--Cantelli and a countable intersection over integer degree bounds. Apply the same argument to individual interval projections or their symmetrizations.
+\end{proof}
+
+For the common-bond model take
+\[
+ X_n=n^{-3/2}\sum_{i<j}G_{ij}\boldsymbol\sigma_i\cdot
+                   \boldsymbol\sigma_j
+\]
+with independent standard normal $G_{ij}$, Pauli triples and $g=\beta/4$. Use the symmetrized laws and let $\lambda_j$, $1\le j\le k$, be the nodes of the $k$-step Jacobi compression of the vector measure. Theorem 1.2 of \textup{[\BookPlace{T005}{T005}]} and Corollary~\ref{cor:norm} give, for $k/n\to t>\sqrt{2gE\log2}/\pi$ and $g>0$,
+\[
+ p(4g)=\log2+\lim_n\frac1n\log
+ \frac{\sum_j e^{ng\lambda_j}\prod_{i\ne j}|\lambda_i-\lambda_j|^{-2}}
+      {\sum_j \prod_{i\ne j}|\lambda_i-\lambda_j|^{-2}}
+ \quad\text{almost surely},
+\]
+where $E$ is the limiting positive edge and may be replaced in the sufficient depth by $3\sqrt{\log2}$. Indeed the rational interval rates transfer exactly along all subsequences, and the vector support is contained in the tracial support. The edge is attained asymptotically by the interval estimates. The required polynomial evaluation inequalities follow by the lower norm comparison on the very same realization. Thus the deterministic proof in \textup{[\BookPlace{T005}{T005}]} applies, just as in \textup{[\BookPlace{T009}{T009}]}. There is no issue of transferring coefficients through a perturbation of $X_n$. All active bonds and the active normalization have been retained.
+
+Equivalently, with a prescribed total budget of sites one can set aside the idle sites first and use independent common bonds on the remaining sites with the active normalization. One may choose $\lfloor N/(1+50/\log_2 N)\rfloor$ active sites out of $N$ for large $N$, leaving any unused auxiliary coordinates in a fixed unit vector. The inactive fraction vanishes. No closeness of individual polynomials evaluated before and after deleting bonds is needed. The construction cost for the probe does not bound the cost of propagating a vector by the Hamiltonian.
+
+\end{document}

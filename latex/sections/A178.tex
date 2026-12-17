@@ -1,0 +1,289 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KK}{\mathbb B}
+\newcommand{\diam}{\operatorname{diam}}
+
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ggap}{\mathfrak g}
+\title[Overlaps at a cut]{Measuring the conditional overlap at a cut\\ of a Gaussian field recursion}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A178}\par\smallskip
+{\raggedright\Large\bfseries Measuring the conditional overlap at a cut of a Gaussian field recursion\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A common Gaussian field on replicated systems can measure the conditional overlap at one cut. Dividing the masses before the cut by the number of copies permits an arbitrarily large effective mass at the new field. We bound the difference quotients uniformly in the number of copies by ordinary pressure secants on either side of the cut. A convex infimal convolution at the same cut has the opposite first variation. Under local differentiability of the ordinary pressure we also obtain a variation equal to minus the squared matrix norm of the overlap. We specify the second derivative introduced by this last operation in a Gaussian bond interpolation.
+\par\endgroup\smallskip
+
+
+\section{Fields and replicated systems}\label{sec:first}
+Let $N\in\N$ and $\s_i$ denote the three Pauli matrices at site $i$. We allow an additional finite-dimensional Hilbert space. Given a random Hermitian matrix $K$ with $\E\|K\|_{\op}<\infty$, the terminal function on $(\R^3)^N$ is
+\begin{equation}\label{eq:terminal}
+ f(h):=\log\Tr\exp\left(K+\sum_{i=1}^N h_i\cdot\s_i\right).
+\end{equation}
+This includes $K=\sqrt{t/N}\sum_{i<j}G_{ij}\s_i\cdot\s_j$ with independent standard real Gaussians and $t=(\beta/4)^2$. All new Gaussian variables are independent of $K$. All recursions are evaluated conditionally on $K$ before taking the expectation of the result. For $a\ge0$ and $V\succeq0$ in $\R^{3\times3}$, use the operation
+\begin{equation}\label{eq:op}
+ \cH_{a,V} f(h):=\frac1a\log\E\exp\big(a f(h+Z)\big),\qquad Z\sim\mathcal N(0,I_N\otimes V).
+\end{equation}
+For $a=0$ use ordinary expectation. Choose $0\le a_1<\cdots<a_L\le1$ and $V_j\succeq0$, and apply $\cH_{a_1,V_1}\cdots\cH_{a_L,V_L}$ to \eqref{eq:terminal}, starting at $h=0$. The recursion is evaluated from right to left. Write $P_N$ for its expectation divided by $N$. Empty products are allowed.
+
+A cut $u\in(0,1)$ follows all levels $a_j\le u$. Write $F_u(h)$ for the remaining function with the operations at levels $a_j>u$ applied. The tilted walk starts at zero and successively adds $Z_j$ of covariance $I_N\otimes V_j$ with conditional density proportional to $\exp(a_j F_{a_j}(h+Z_j))$ relative to its Gaussian law. Denote its field at the cut by $H_u$ and put
+\begin{equation}\label{eq:Q}
+ m_u:=\nabla F_u(H_u),\qquad Q(p):=N^{-1}\sum_{i=1}^N p_i p_i^\top,\qquad Q_N(u):=\E Q(m_u) .
+\end{equation}
+Here $Q$ maps $(\R^3)^N$ into the symmetric positive semidefinite matrices of size three. Expectations of walk quantities include $K$. We use the same conventions at all intermediate levels. For symmetric matrices put $A:B:=\tr(AB)$ and $|A|^2:=A:A$.
+
+For a unit vector $e\in\R^3$ insert $\cH_{p,s ee^\top/p}$ immediately after the cut, for $p\ge1$ and $s>0$, and call the resulting pressure $P_N^+(s,p)$. The remaining function in this operation is $F_u$. The matrices in \eqref{eq:terminal} and the other increments are unchanged.
+
+\begin{proposition}\label{prop:copies}
+The operation defining $P_N^+(s,p)$ can be carried out with nondecreasing masses in $[0,1]$ on a finite number $k$ of copies with common $K$. The answer per site of one copy is obtained by dividing the total expected recursion by $kN$. For fixed $N,s$, sending $p$ to infinity replaces the inserted operation at $h$ by
+\begin{equation}\label{eq:sup}
+ \sup_{z\in\R^N}\left\{F_u(h+(z_i e)_i)-\frac{|z|^2}{2s}\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $v$ be the next mass, using $v=1$ if there is none. Take an integer $k\ge p/v$. In the $k$ copies use the same increments through $u$ with masses $a_j/k$, the same new increment with mass $p/k$, and independent increments in the copies afterwards with the original masses. These masses are ordered since $a_j\le u\le p$ before the cut. The terminal log trace is the sum of the log traces on the copies. The independent later integrations preserve the sum since the exponentials factor. At a common field $h$ this gives $k F_u(h)$. A common step at mass $a/k$ on $k F$ gives exactly $k\cH_{a,V} F$ also for $a=0$. This proves the first assertion.
+
+The field gradient in each site has norm at most one by the Pauli norm bound and conditional expectation. Hence $|F_u(h+(z_i e)_i)-F_u(h)|\le\sqrt N|z|$. After writing the Gaussian integral with density $(p/(2\pi s))^{N/2}\exp(-p|z|^2/(2s))$, the exponent divided by $p$ is the expression in \eqref{eq:sup}. The integral over any ball about a maximizer gives the lower bound by continuity. Outside a sufficiently large ball the expression is at most its supremum minus $|z|^2/(4s)$, which gives the upper bound by integration. The normalized logarithm differs from $F_u(h)$ by an amount between $0$ and $Ns/2+N/(2p)$ by Lemma~\ref{lem:basic} below. Thus bounded convergence after subtracting $F_u$ passes the assertion through each earlier step, where $e^{a F_u}$ is integrable at fixed $K$ by the same Lipschitz bound, and finally through the expectation over $K$.
+\end{proof}
+
+For the other sign define $P_N^-(s)$ by inserting
+\begin{equation}\label{eq:inf}
+ \inf_{z\in\R^N}\left\{F_u(h+(z_i e)_i)+\frac{|z|^2}{2s}\right\}.
+\end{equation}
+These two operations are independent of any one-site representation for the pressure.
+
+\section{Bounds by ordinary derivatives}
+For a matrix $L$ on $(\R^3)^N$ write $\tr_e L:=\sum_i e^\top L_{ii}e$. A positive increment in direction $e$ at an occupied level $a$ is written $r_a^2 ee^\top$ with $r_a>0$, in addition to any fixed positive semidefinite matrix. Derivatives $\partial_a$ below mean $\partial_{r_a}/(2r_a)$ with all other variables fixed. In particular they do not differentiate the mass.
+
+\begin{lemma}\label{lem:basic}
+All the ordinary remaining functions are smooth and convex in the field, with $|(\nabla F)_i|\le1$ and $\tr_e\nabla^2F\le N$. Their dependence on the field and the unintegrated amplitudes of later Gaussian steps is jointly convex. For $p\ge1$ the positive insertion changes $F_u$ by an amount in $[0,Ns(1+1/p)/2]$. The negative insertion changes it by an amount in $[-Ns/2,0]$. Both preserve joint convexity in the field and the ordinary amplitudes. All first derivatives in these variables pass through the inserted operation by the tilted expectation for the positive sign and by evaluation at the unique minimizer for the negative sign.
+\end{lemma}
+\begin{proof}
+For a Hermitian exponent $D$ with $\rho:=e^D/\Tr e^D$, the Hessian of the log trace in a Hermitian direction $A$ is
+\begin{equation*}
+ \int_0^1\Tr(\rho^v A\rho^{1-v} A)\,\dd v-(\Tr\rho A)^2 .
+\end{equation*}
+This follows by differentiating the exponential series. The expression is nonnegative by retaining the diagonal in an eigenbasis of $\rho$. The integral is at most $\Tr\rho A^2$ by the scalar weighted arithmetic-geometric mean inequality on eigenvalues. Taking $A=e\cdot\s_i$ gives the terminal bound $\tr_e\nabla^2 f+\sum_i(e^\top\nabla_i f)^2\le N$. Across an ordinary step, the gradient is the tilted mean of the later gradient, and the Hessian is the tilted mean of the later Hessian plus $a$ times the covariance of the later gradient. Since $0\le a\le1$, the same bound passes backwards. The formula gives positive semidefiniteness and the site gradient bound at all cuts. Differentiation under the Gaussian integrals is justified by bounded field derivatives at each fixed order for fixed $N$ and the linear growth of the functions. The derivative bounds follow at the terminal point by inserting the bounded matrices in the exponential and applying trace H\"older to the intervening powers of $\rho$. Each differentiation of a normalized tilt produces derivatives and products of lower derivatives. Amplitude derivatives can also introduce polynomial factors in the Gaussian variables, which are integrable against the tilted measures on compact amplitude sets.
+
+The derivative of the positive insertion in $s$ is the tilted mean of $(\tr_e\nabla^2 F_u/p+\sum_i(e^\top\nabla_i F_u)^2)/2$ by Gaussian differentiation. This gives the stated bound. The negative bound follows by minimizing $-\sqrt N |z|+|z|^2/(2s)$. The minimizer in \eqref{eq:inf} is unique by strict convexity and coercivity. Its norm is at most $s\sqrt N$ by the first derivative equation, and the positive definite Hessian in $z$ permits ordinary differentiation.
+
+Joint convexity follows by induction. The Gaussian arguments are affine in the amplitudes when the standard Gaussian vectors are fixed. H\"older's inequality preserves convexity through each positive logarithmic integration, and ordinary expectation does so at zero. In \eqref{eq:inf} take the convex combination of the minimizers at two parameter values as a trial at their convex combination. The first derivative formula follows since the derivative with respect to the minimizing variable vanishes.
+\end{proof}
+
+For either insertion use the tilted walk also at the inserted operation, with deterministic displacement $(z_i e)_i$ at the minimizer in \eqref{eq:inf}. Write $Q^{\pm}_{N,+}(u)$ and $Q^{\pm}_{N,-}(u)$ for the expected gradient matrices immediately after and before the insertion, respectively. We omit the dependence on $s,p$. The finite-volume pressure with either insertion will be denoted by $P_N^{\pm}$. The conditional mean identity for gradients makes the matrices nondecreasing in the order of the walk, with equality across the negative insertion.
+
+\begin{lemma}\label{lem:secants}
+Let $v<w$ be occupied levels on the same side of the inserted step, with both indicated positive amplitudes. Then
+\begin{equation}\label{eq:derivdiff}
+ 2(\partial_w-\partial_v)P_N^{\pm}=\int_v^w e^\top Q_N^{\pm}(r)e\,\dd r ,
+\end{equation}
+where $Q_N^{\pm}(r)$ is the expected gradient matrix after the ordinary level $r$ or in the gap containing $r$. For $v<w\le u<v'<w'$ put
+\begin{equation}\label{eq:direction}
+ D_{vw}:=\frac{2}{w-v}(\partial_w-\partial_v),\qquad D_{v'w'}:=\frac{2}{w'-v'}(\partial_{w'}-\partial_{v'}).
+\end{equation}
+Then
+\begin{equation}\label{eq:sandwich}
+ D_{vw} P_N^{\pm}\le e^\top Q^{\pm}_{N,-}(u)e\le e^\top Q^{\pm}_{N,+}(u)e\le D_{v'w'} P_N^{\pm}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Gaussian differentiation and the first derivative formula through the earlier steps,
+\begin{equation*}
+ 2\partial_v P_N^{\pm}=N^{-1}\E\tr_e L_v+v e^\top Q_N^{\pm}(v)e,\qquad L_v:=\nabla^2 F_v^{\pm}(H_v).
+\end{equation*}
+Across the next ordinary level $a$ the expected trace term $N^{-1}\E\tr_e L$ decreases by $a$ times the increase of $e^\top Q_N^{\pm} e$. Thus for two consecutive levels $v<w$ the difference is $(w-v)e^\top Q_N^{\pm}(v)e$ after the factor two. Summation proves \eqref{eq:derivdiff}. Monotonicity then gives \eqref{eq:sandwich}.
+\end{proof}
+
+In \eqref{eq:direction}, $D_{vw}$ is a directional derivative in the two ordinary amplitudes. Denote its direction by $d_{vw}$, with components $-1/((w-v)r_v)$ and $1/((w-v)r_w)$. For the next result the hierarchy may depend on $N$. Assume a countable set of masses on each side of $u$ accumulating at $u$, each present for all sufficiently large $N$, with positive amplitudes independent of $N$ in a fixed unit direction $e$. Suppose the ordinary pressure converges along each line of direction $d_{vw}$ on a neighborhood of zero and the limit $P$ on that line is differentiable at zero. Write $D_{vw}P$ for that derivative. Suppose also
+\begin{equation}\label{eq:regular}
+ \lim_{v,w\uparrow u} D_{vw}P=\lim_{v,w\downarrow u}D_{vw}P=q_e
+\end{equation}
+along the indicated pairs $v<w$. For example, if the covariance derivative at mass $v$ is $\frac12 e^\top(\bar C-\int_v^1 Q(a)\,\dd a)e$, the expression in \eqref{eq:regular} is $e^\top Q(u)e$ at a continuity point of $Q$.
+
+\begin{theorem}\label{thm:two}
+Under these assumptions, for every $s_N>0$ with $\lim_{N\to\infty}s_N=0$ and $p_N\ge1$ with $\lim_{N\to\infty}p_N=\infty$,
+\begin{equation}\label{eq:limits}
+ \lim_{N\to\infty}\frac{2(P_N^+(s_N,p_N)-P_N)}{s_N}=q_e,\qquad \lim_{N\to\infty}\frac{2(P_N^-(s_N)-P_N)}{s_N}=-q_e .
+\end{equation}
+The first identity also holds with the operation \eqref{eq:sup} at every $N$.
+\end{theorem}
+\begin{proof}
+For $0<s\le s_N$ and either sign, the difference of the pressure and $P_N$ on each ordinary line is bounded in absolute value by $s_N$ by Lemma~\ref{lem:basic}. For any $\delta>0$ small enough, convexity on that line gives
+\begin{equation*}
+ \frac{P_N(0)-P_N(-\delta)-2s_N}{\delta}\le D_{vw}P_N^{\pm}\le\frac{P_N(\delta)-P_N(0)+2s_N}{\delta}.
+\end{equation*}
+Here the arguments denote displacement on the line. Taking first $N\to\infty$ then $\delta\downarrow0$ gives convergence of the middle expression to $D_{vw}P$ uniformly in the indicated $s$ and in $p\ge1$. By \eqref{eq:sandwich} and \eqref{eq:regular}, both expected squared gradients at the insertion in direction $e$ converge to $q_e$ with the same uniformity.
+
+The positive derivative satisfies
+\begin{equation*}
+ 0\le 2\partial_sP_N^+(s,p)-e^\top Q_{N,+}^+(u)e\le 1/p
+\end{equation*}
+by the proof of Lemma~\ref{lem:basic}. For the negative derivative the minimizing $z$ has components $-s e^\top \nabla_i F_u$ at the shifted point. Hence $2\partial_s P_N^-(s)=-e^\top Q_{N,+}^-(u)e$. Both pressures are continuous at zero by Lemma~\ref{lem:basic}. Integrating in $s$ proves \eqref{eq:limits}. To use \eqref{eq:sup}, for each $N$ choose $p_N\ge N$ so large that Proposition~\ref{prop:copies} approximates its pressure within $s_N/N$.
+\end{proof}
+
+\section{The squared matrix norm}
+Use the six directions $e_i$ and $(e_i+e_j)/\sqrt2$ for $1\le i<j\le3$, where $(e_i)_{i=1}^3$ denotes the standard basis. Suppose the assumptions of Theorem~\ref{thm:two} hold separately for each such direction with $q_e=e^\top Q_*e$. Assume that the only variables outside the recursion are standard Gaussians $G$ and that the recursions before the expectation over $G$ divided by $N$ are $C/\sqrt N$-Lipschitz in $G$ on each fixed ordinary line near zero, with $C$ independent of $N$, also for the remaining recursions at every fixed field and cut. This holds for the Heisenberg choice in Section~\ref{sec:first} since each $\s_i\cdot\s_j$ has norm at most three and there are at most $N^2/2$ pairs. Suppose also $\sup_N\sum_j\tr V_j<\infty$.
+
+For $p\in(\R^3)^N$ put $J(p):=N|Q(p)|^2/4$ and $J^*(z):=\sup_p\{p\cdot z-J(p)\}$. Define $P_N^{(4)}(s)$ by inserting the operation
+\begin{equation}\label{eq:quartic}
+ \inf_{z\in(\R^3)^N}\left\{F_u(h-z)+s J^*(z/s)\right\}
+\end{equation}
+at $u$. Use $P_N^{(4)}(0):=P_N$.
+
+\begin{theorem}\label{thm:quartic}
+For every sequence $s_N>0$ with $\lim_{N\to\infty}s_N=0$,
+\begin{equation}\label{eq:quarticlimit}
+ \lim_{N\to\infty}\frac{4(P_N^{(4)}(s_N)-P_N)}{s_N}=-|Q_*|^2 .
+\end{equation}
+Moreover the random matrix $Q(m_u)$ at the cut of the ordinary system converges in $L^2$ to $Q_*$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Derivative of \eqref{eq:quartic}.}
+The function $J$ is differentiable and strictly convex. Indeed along a line $p+\theta v$,
+\begin{equation*}
+ Q(p+\theta v)=Q(p)+\theta N^{-1}\sum_i(p_i v_i^\top+v_i p_i^\top)+\theta^2 Q(v).
+\end{equation*}
+The second derivative of its squared norm is nonnegative since the two terms are twice the norm squared of the first derivative and four times $Q(p+\theta v):Q(v)$. The quartic leading coefficient is positive if $v\ne0$. Also $J(p)\ge|p|^4/(12N)$. The supremum defining $J^*$ is attained at a unique $p$, continuously depending on $z$ by coercivity and uniqueness. Thus $\nabla J^*(z)=p$ by evaluating differences at the two optimizers. Conversely $\nabla J(p)=z$ characterizes this optimizer, so $\nabla J^*$ is injective and $J^*$ is strictly convex. It is superlinear by testing any fixed length in the direction of $z$.
+
+The unique minimizer in \eqref{eq:quartic} has
+\begin{equation}\label{eq:optimal}
+ z=s\nabla J(p),\qquad p=\nabla F_u(h-z),\qquad (\nabla J(p))_i=Q(p)p_i .
+\end{equation}
+In particular $|z|\le s\sqrt N$. The value differs from $F_u(h)$ by an amount in $[-sN/4,0]$ by the supporting affine function at $h$ and the trial $z=0$. Its field derivative is $p$ and its derivative in $s$ is $-J(p)$ by the identity $J^*(z/s)=p\cdot(z/s)-J(p)$. These derivative formulas follow by evaluating changes at the minimizing points for the old and new parameters and using continuity of the minimizer. The field gradient is smooth since the derivative in $z$ of $z-s\nabla J(\nabla F_u(h-z))$ is $I+s\nabla^2 J(p)\nabla^2 F_u(h-z)$, which is invertible. Indeed its determinant equals that with the product replaced by $\nabla^2 J(p)^{1/2}\nabla^2 F_u(h-z)\nabla^2 J(p)^{1/2}\succeq0$. This also justifies the use of field Hessians on the earlier side of the insertion.
+
+Denote by $p_s$ the random vector in \eqref{eq:optimal} for the walk tilted with \eqref{eq:quartic}. All first derivatives through the insertion use evaluation at the minimizer. The proofs of Lemma~\ref{lem:secants} and Theorem~\ref{thm:two} apply verbatim to the expected $Q(p_s)$, since joint convexity again follows by combining minimizers. They give
+\begin{equation}\label{eq:mean}
+ \lim_{N\to\infty}\sup_{0\le s\le s_N}|\E Q(p_s)-Q_*|=0,\qquad 4\partial_s P_N^{(4)}(s)=-\E|Q(p_s)|^2 .
+\end{equation}
+
+\emph{Step 2. Bound on a conditional derivative.}
+Fix one direction $e$, two later masses $u<v<w$, and $\delta>0$ sufficiently small on the ordinary line $d_{vw}$. For the moment let $s\in[0,s_N]$ and use this same $s$ at the two points of the line. Write $R_\delta$ and $R_0$ for the two functions at the cut just before the deterministic operation, evaluated at the same unshifted field $h$ and normalized by $N$. By convexity in the amplitudes and the conditional proof of \eqref{eq:derivdiff}, at the actual cut field we have
+\begin{equation}\label{eq:cutsec}
+ e^\top Q(p_s)e\le D_{vw}R_0\le\delta^{-1}(R_\delta-R_0).
+\end{equation}
+Indeed the conditional mean squared gradient at every later cut dominates the squared mean gradient at $h$ by Jensen.
+
+We verify a bound on the positive fluctuations of $R_\delta-R_0$ under the walk at the origin of the line. Fix $c\in(0,u)$. Denote by $Y_b$ the difference of the two remaining values divided by $N$ after levels up to $b$, evaluated at the field of the system at the origin of the line. At $u$ use the value just before \eqref{eq:quartic}. If $a>c$ is an earlier level up to $u$, the preceding difference $Y_{a-}$ satisfies
+\begin{equation*}
+ e^{a N Y_{a-}}=\E_{0,a}\exp(a N Y_a),
+\end{equation*}
+where $\E_{0,a}$ is integration in that level under its conditional tilt at the origin. Jensen therefore gives $\E_{0,a}\exp(cN Y_a)\le\exp(cN Y_{a-})$. Iteration and the positive part bound $x_+\le(cN)^{-1}\log(1+e^{cNx})$ give
+\begin{equation}\label{eq:late}
+ \E(Y_u-Y_c)_+\le\frac{\log2}{cN}.
+\end{equation}
+
+\emph{Step 3. Levels of mass at most $c$.}
+Let $M:=\sup_N\sum_j\tr V_j$. The relative entropy of the law of all Gaussian vectors up to $c$ under the tilt at the origin, including the unchanged $G$, relative to the unweighted Gaussian law is at most $c^2 NM/2$. To verify this for a single conditional tilt, let $Z$ be standard Gaussian and $\ell(Z)$ its logarithmic density. Its Lipschitz constant is at most $a\sqrt{N\tr V_j}$ since the unnormalized field gradient has norm at most $\sqrt N$. The Gaussian logarithmic Sobolev inequality $\Ent_\gamma(e^\ell)\le \frac12\E_\gamma e^\ell|\nabla\ell|^2$ gives the claim by summing conditional entropies. For completeness, for a positive smooth density $f$ under standard Gaussian law, let $T_r f(x):=\E f(e^{-r}x+\sqrt{1-e^{-2r}}Z)$. By Gaussian integration by parts the derivative of $\E_\gamma (T_r f)\log(T_r f)$ equals $-\E_\gamma |\nabla T_r f|^2/(T_r f)$. The gradient formula and Cauchy--Schwarz bound this integrand in expectation by $e^{-2r}\E_\gamma|\nabla f|^2/f$. Integration over $r\ge0$ proves the inequality. Here the functions and gradients have at most exponential growth in $|x|$, so Gaussian domination justifies the computation and convergence to the constant at infinity. The same inequality applied to $e^{\theta g}$ gives
+\begin{equation*}
+ \log\E_\gamma e^{\theta(g-\E_\gamma g)}\le\theta^2\Lip(g)^2/2 .
+\end{equation*}
+Indeed the derivative of $\theta^{-1}\log\E e^{\theta g}$ is bounded above by $\Lip(g)^2/2$ for $\theta>0$. A smooth approximation gives the same statement for Lipschitz functions.
+
+As a function of the unweighted Gaussian variables, $Y_c$ is $C_1/\sqrt N$-Lipschitz for a constant independent of $s,c,N$. This follows from the two $G$ bounds for the remaining recursions, the field gradient bound and $\sum_j\tr V_j\le M$. In the assumption on Gaussian Lipschitz constants we use the bound also with a fixed field at any cut, as holds by the same bond norm estimate for the Heisenberg model. The deterministic infimum preserves that estimate. Write $\mu$ for the actual law through $c$, $\gamma$ for the Gaussian law, and $b:=\E_\gamma Y_c$. For $\theta>0$, Jensen under $\mu$ applied after dividing the integrand by $\dd\mu/\dd\gamma$ gives
+\begin{equation*}
+ \E_\mu|Y_c-b|\le \frac{c^2 NM/2+\log2}{\theta}+\frac{\theta C_1^2}{2N}.
+\end{equation*}
+Taking $\theta=N(c+N^{-1/2})$ bounds this by $C_2(c+N^{-1/2})$. In particular $\E_\mu|Y_c-\E_\mu Y_c|\le2C_2(c+N^{-1/2})$.
+
+At every earlier level Jensen gives $\E_{0,a}Y_a\le Y_{a-}$, with equality at $a=0$. Consequently $\E Y_c\le P_N^{(4)}(s,\delta)-P_N^{(4)}(s,0)$ in the notation indicating displacement on the ordinary line. Together with \eqref{eq:late} this proves
+\begin{equation*}
+ \E\left(Y_u-P_N^{(4)}(s,\delta)+P_N^{(4)}(s,0)\right)_+\le \frac{\log2}{cN}+2C_2(c+N^{-1/2}).
+\end{equation*}
+
+\emph{Step 4. Identification.}
+Apply \eqref{eq:cutsec} and take first $N\to\infty$ using the uniform $s_N/4$ bound for the inserted pressure, then $c\downarrow0$, then $\delta\downarrow0$. This gives
+\begin{equation*}
+ \lim_{N\to\infty}\sup_{0\le s\le s_N}\E\big(e^\top Q(p_s)e-D_{vw}P\big)_+=0 .
+\end{equation*}
+Now send $v,w\downarrow u$ in \eqref{eq:regular}. By \eqref{eq:mean} the mean of the discrepancy tends to zero. The positive part bound therefore gives convergence in $L^1$, and boundedness gives convergence in $L^2$. The six directions determine every matrix entry by polarization, so $\E |Q(p_s)|^2$ tends uniformly to $|Q_*|^2$. The assertion at $s=0$ is the ordinary overlap assertion. Integrating the second identity in \eqref{eq:mean} gives \eqref{eq:quarticlimit}.
+\end{proof}
+
+\section{Effect on bond derivatives}
+The derivative in \eqref{eq:quarticlimit} has the sign of the path term in the Gaussian bond derivative. At positive $s$, the same insertion also modifies that bond derivative. We give the local identity before any earlier Gaussian integrations. Regard $F_u$ as a function of a vector $g$ of bond amplitudes and the field. Let $L$, $Z$ and $W$ be its field Hessian, bond-field mixed Hessian and bond Hessian at the minimizer in \eqref{eq:optimal}, respectively. Put $D:=\nabla^2 J(p)$ and $R:=sD^{1/2}(I+sD^{1/2}LD^{1/2})^{-1}D^{1/2}$.
+\begin{proposition}\label{prop:cost}
+The bond Hessian of \eqref{eq:quartic} is $W-ZRZ^\top$. The field Hessian is $L-LRL$.
+\end{proposition}
+\begin{proof}
+Differentiating \eqref{eq:optimal} gives $(I+sDL)\,\dd z=sD(Z^\top\dd g+L\,\dd h)$. Multiplication verifies $(I+sDL)R=sD$ also for singular $D$. The first derivatives of the value use the shifted field $h-z$ and no derivative of $z$. Differentiating them once more and using $\dd z=R(Z^\top\dd g+L\,\dd h)$ gives both formulas.
+\end{proof}
+When independent standard Gaussian bonds enter with amplitudes $\sqrt{t/N}G_{ij}$, the contribution of the bond Hessian to the derivative of the expected normalized log trace is its expected trace divided by $2N^2$. Thus even for a single insertion one must account for $\E\tr(ZRZ^\top)/(2N^2)$ before using the squared overlap variation in a comparison. The first derivatives proved here alone do not identify that correction or the pressure.
+\end{document}

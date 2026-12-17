@@ -1,0 +1,352 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PPhi}{\mathcal P}
+\newcommand{\id}{\mathrm{Id}}
+\numberwithin{equation}{section}
+\raggedbottom
+\title[Classical assignments from a quantum ensemble]{A strict assignment gap for a quantum ensemble and an entropy test for realizable static refinements}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O097}\par\smallskip
+{\raggedright\Large\bfseries A strict assignment gap for a quantum ensemble and an entropy test for realizable static refinements\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At an optimal pressure, splitting a state into an ensemble with larger spin means costs extensive information. We show that the classical energy of these means then lies strictly below the best assignment of their empirical law. The proof uses compression of the ensemble and independent Gaussian noise. In particular every nonzero static refinement admitting a specified finite-volume realization passes the mass-one entropy test strictly. We give a sufficient condition for this realization using a reversible measurement channel and prove uniform integrability of the covariance spectra at a maximal second moment. We do not prove the finite-volume realization for the spectral atom.
+\par\endgroup\smallskip
+
+
+\section{A strict gap for ensembles}
+
+Let $W_{ij}=W_{ji}=g_{ij}/\sqrt N$ for $i<j$, with independent standard Gaussians, and $W_{ii}=0$. In the spin ball $\K=\{x\in\R^3:|x|\le1/2\}$ write
+\[
+ h_W(y)=\frac1{2N}\sum_{i,j}W_{ij}y_i\cdot y_j,\qquad
+ L_y=N^{-1}\sum_i\delta_{y_i},\qquad d(\mu)=\int|y|^2\,\mu(\dd y).
+\]
+For spin matrices $\Sop_i=\boldsymbol\sigma_i/2$ write
+\[
+ F_W(\rho)=\frac1N\left(-\Tr\rho\log\rho+
+  \frac\beta2\sum_{i,j}W_{ij}\Tr\rho\,\Sop_i\cdot\Sop_j\right),\qquad
+ x_i(\rho)=\Tr\rho\Sop_i .
+\]
+Use the convergence and recentering inputs of \textup{[\BookPlace{Ch04}{Chapter~4}]} for $\beta>0$. In particular the limiting pressure and maximal second moment are
+\[
+ p=\max_\mu\{\beta e(\mu)+R(\mu)\},\qquad
+ d_* = \max\{d(\mu):\beta e(\mu)+R(\mu)=p\},
+\]
+with $e$ the classical assignment maximum in the limit and $R$ the centered residual. Both are continuous. The uniform classical comparison gives
+$\sup_y(h_W(y)-e(L_y))\to0$ in probability. The same comparison holds for $W\cos\theta+W'\sin\theta$ with independent $W'$ and fixed $\theta$.
+
+\begin{lemma}\label{cap}
+With probability approaching one in the sense of a vanishing uniform error, for every $\delta>0$ there is a deterministic $c_\delta>0$ such that
+\begin{equation}\label{pen}
+ F_W(\rho)\le p-c_\delta\big(d(L_{x(\rho)})-d_*-\delta\big)_++o(1)
+ \qquad\text{for all states }\rho .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Continuity and compactness give the corresponding inequality for $\beta e(\mu)+R(\mu)$ by taking $c_\delta$ small enough. For states satisfying the connected-correlation cap of \textup{[\BookPlace{Ch04}{Chapter~4}]}, its uniform hard comparison gives \eqref{pen}. For an arbitrary state use the pinning step of \textup{[\BookPlace{Ch04}{Chapter~4}]}. We detail the uniformity. Measure a random sample of $k$ sites without replacement, with $k$ uniform through $\lfloor\sqrt N\rfloor-1$, using the six effects $(I\pm\sigma^a)/6$ and output $\pm3e_a/2$. Replace pinned sites by independent tracial sites. The expected entropy loss is at most $k\log 12$ at fixed $k$ by subadditivity and the entropy of the record. The expected energy is multiplied by $(N-k)(N-k-1)/(N(N-1))$, and its absolute initial value per spin is at most $3\beta\|W\|_{\op}/8$ by the Gram bound. The chain rule for the information of one further outcome against the list, averaging over permutations and $k$, gives expected conditional mutual information at most $\log6/\lfloor\sqrt N\rfloor$ for two fresh sites. Pinsker's inequality and the bounded reported coordinates give an expected squared Frobenius norm of the off-site connected matrix of order $N^{3/2}$. Failure of the cap $N/\log N$ thus has vanishing probability, uniformly. On failure use $F_W\le p+o(1)$ by pressure convergence. The averaged second moment of the pinned means dominates the original one up to $o(1)$ by Jensen, since unmeasured sites retain their means in expectation. Apply Jensen again to the positive part.
+\end{proof}
+
+Consider a sequence of states $\rho$ with $F_W(\rho)\to p$ and any decompositions $\rho=\int\rho_a\,\pi(\dd a)$. Put $y=x(\rho_a)$. All limits in this section hold on typical sequences of disorder. One may choose almost sure events for the convergences used below by taking subsequences from convergence in probability.
+\begin{theorem}\label{gap}
+If $L_y\to\mu$ in $\pi$-probability and $d(\mu)>d_*$ then
+\begin{equation}\label{gap1}
+ \limsup_N\int h_W(y)\,\pi(\dd a)<e(\mu).
+\end{equation}
+The gap can be bounded below by a positive constant depending only on $\beta$ and a positive lower bound for $d(\mu)-d_*$.
+\end{theorem}
+\begin{proof}
+Write $u=d(\mu)-d_*>0$. For a discrete grouping $A$ of the labels, let $\rho_A$ be the conditional averaged state. By the entropy of a mixture,
+\begin{equation}\label{group}
+ \E_A F_W(\rho_A)\ge F_W(\rho)-\HH(A)/N ,
+\end{equation}
+where $\HH$ denotes Shannon entropy. Let $\mathcal Y$ be any set of labels of probability at least $1/2$ on which $d(L_y)\ge d_*+3u/4$. If $\mathcal Y$ is covered in the metric $\|y-y'\|_F/\sqrt N$ by $m$ balls of radius $r=\sqrt u/4$, group by the first covering ball, keeping the complement as one additional group. In each covered group, the conditional mean array has second moment at least $d_*+3u/4-r^2$, by the variance decomposition. Thus \eqref{pen} with $\delta=u/4$ and \eqref{group} imply
+\[
+ \log(m+1)\ge N c_{u/4}u/8
+\]
+for all sufficiently large $N$.
+
+Consequently the matrices $yy^{\mathsf T}/N$ of such a set, with $y$ viewed as $N$ by $3$, have an $\eta$-separated packing in Frobenius norm of size at least $\exp(\alpha N)$, for $\eta,\alpha>0$ depending only on $u,\beta$. Indeed, Gram matrices sufficiently close imply closeness of the arrays modulo right multiplication by an orthogonal matrix. To see uniformity in $N$, put both arrays divided by $\sqrt N$ in a common six-dimensional column span using an isometry, and use compactness and uniqueness modulo rotations and reflections at equal Gram matrices. A fixed finite net of $O(3)$ at sufficiently small mesh therefore changes a Gram cover into an array cover at radius $r$ at a bounded factor in cardinality. Take a maximal separated set.
+
+Let $a_0>0$ be small, and consider the set where $h_W(y)\ge e(\mu)-a_0$ and $W_1(L_y,\mu)\le\epsilon_N$ for some slowly vanishing $\epsilon_N$ with the second event of probability tending to one. If this set has probability $1/2$ or more, take the preceding packing there. Conditional on $W$, the Gaussian variables $h_{W'}(y)$ of the packing have pairwise squared increment distances at least $\eta^2/(4N)$ for large $N$, since the diagonal correction is $O(N^{-2})$. Their expected maximum is bounded below by a constant $b_0>0$ depending only on $\eta,\alpha$. Indeed by the Gaussian comparison for expected maxima one can compare with independent normals of variance $\eta^2/(8N)$. The maximum is Lipschitz with constant $O(N^{-1/2})$ in the standard normals. With probability tending to one it exceeds $b_0/2$.
+Thus for any fixed $0<\theta<\pi/2$ the uniform comparison on the rotated matrix requires
+\[
+ (e(\mu)-a_0)\cos\theta+(b_0/2)\sin\theta\le e(\mu)+o(1).
+\]
+For precision, use a typical set of $W$ on which the conditional probability in $W'$ of the uniform comparison tends to one, by Markov's inequality. This set does not depend on the ensemble. Choose a small fixed $\theta$ and then $a_0$ small enough to contradict the display, using $0\le e(\mu)\le1/4$. The exceptional set of assignments within $a_0$ of the optimum thus has probability at most $1/2+o(1)$. The uniform comparison on $W$ and continuity of $e$ bound the remaining upper errors by $o(1)$ in average, proving \eqref{gap1}.
+\end{proof}
+
+\section{Implication for a static refinement}
+Use $s=\beta^2/2$, $D_\nu=\int xx^{\mathsf T}\nu(\dd x)$ and the ordered one-spin log trace $\phi_K(h)$ with pair coefficient $sK$ as in \textup{[\BookPlace{O014}{O014}, \BookPlace{O099}{O099}]}. Let $I_K=\phi_K^*$ and $M=\int_0^1 K(t)\dd t$. Take a physical $K$ solving $K=\E\mathfrak T_{K,h_x}$, where $x\sim\nu$, $\nabla\phi_K(h_x)=x$ and $\mathfrak T$ is the centered two-mark function. Assume $d(\nu)=d_*$, $\nu$ has no pure mass and $\nu$ is an optimizer of the pressure decomposition selected with
+\[
+ p=\beta e(\nu)-\nu(I_K)-sM:D_\nu-\tfrac s2[K,K].
+\]
+Here the kernel pairing has no conjugation. For $0\preceq U\preceq J(K)$, the spectral atom at zero, write
+\[
+ \Gamma_{x,U}(\dd z)=
+ e^{\phi_{K-U}(h_x+\beta z)-\phi_K(h_x)}\,\mathcal N(0,U)(\dd z),
+ \qquad Y=\nabla\phi_{K-U}(h_x+\beta z).
+\]
+Put $\mu=\mathcal L(Y)$, $R(U)=\E(Y-x)(Y-x)^{\mathsf T}$,
+\[
+ G(U)=\E_x\Ent(\Gamma_{x,U}\mid\mathcal N(\beta U x,U))-\tfrac s2|U|^2,
+ \qquad a(U)=\beta M:U-\tfrac\beta2|U|^2.
+\]
+Take a nonzero $U$ with $R(U)=U$. Then $D_\mu=D_\nu+U$ by Gaussian pairing and differentiation. We call the following a realization. In Theorem~\ref{gap} the means $x(\rho)$ converge in empirical law to $\nu$, the conditional means $y$ converge in empirical law in probability to $\mu$, and
+\begin{equation}\label{real}
+ \liminf_N\int h_W(y-x(\rho))\,\pi(\dd a)\ \ge\ a(U).
+\end{equation}
+No conditional convergence of the joint law of $x,y$ is required.
+
+Set $C=K+D_\nu$ and let $\PPhi(C,r)$ denote the pressure trial for increasing covariance paths $r$ ending at $E$, given by
+\[
+ \PPhi(C,r)=\mathsf R_r\big(z\mapsto\phi_{C-E}(\beta z)\big)
+ -\tfrac s2\left([C,C]-\int_0^1|r|^2\right).
+\]
+The Gaussian recursion integrates increments of covariance $\dd r(m)$ at successive masses in decreasing order by $m^{-1}\log\E\exp(m\,\cdot)$, using expectation at zero. We use the fixed-law classical trial in \textup{[\BookPlace{O014}{O014}]}. For $\lambda$ with $D_\lambda=E$ this gives
+\begin{equation}\label{class}
+ \PPhi(C,r)\ge\beta e(\lambda)-\lambda(I_{C-E})-
+ \tfrac s2([C,C]-|E|^2).
+\end{equation}
+
+\begin{theorem}\label{result}
+Under the preceding hypotheses, if the refinement has a realization, there is a $\delta>0$ depending only on $\beta,\tr U$ such that
+\begin{align}
+ e(\mu)&\ge e(\nu)+a(U)+\delta,\label{strict}\\
+ \PPhi(C,r)&\ge p+G(U)+\beta\delta\qquad(r(1)=D_\nu+U).\label{trial}
+\end{align}
+If the selected pressure equals a trial ending at $D_\nu$ with total kernel $C$, then $G(U)\le-\beta\delta$. The same entropy conclusion holds if such trials approach $p$.
+\end{theorem}
+
+\begin{proof}
+First $h_W(x(\rho))\to e(\nu)$. Indeed use the pinning of Lemma~\ref{cap} and denote the resulting means by $w$. The averaged pressure of the pinned states tends to $p$. Equation~\eqref{pen} implies $\limsup\E d(L_w)\le d_*$ by taking $\delta\downarrow0$. Since the original moment tends to $d_*$, the identity $\E w=(1-o(1))x(\rho)$ gives $\E\|w-x(\rho)\|_F^2/N\to0$. On the cap the uniform hard comparison gives the upper bound $\beta h_W(w)+R(L_w)+o(1)$ on the pinned pressure. On its complement the pressure is bounded above by $p+o(1)$. The operator norm bound and continuity thus give $p\le\liminf\beta h_W(x(\rho))+R(\nu)$. The uniform classical comparison and optimality of $\nu$ give the assertion. The linear cross term between $x(\rho)$ and $y-x(\rho)$ averages to zero. Thus \eqref{real} and Theorem~\ref{gap} prove \eqref{strict}.
+
+For the constants, Gaussian integration by parts gives
+\[
+ \E z=\beta U\E x,\qquad
+ \E z\cdot Y=\beta U:(M+D_\nu)
+\]
+by differentiating the tilted trace and its first field derivative, and $\E[Y\mid x]=x$. Indeed $\E[z\mid x]=\beta U x$ as well. It follows by field conjugacy and the entropy of the tilt that
+\[
+ \mu(I_{K-U})-\nu(I_K)
+ =2sM:U+sD_\nu:U-G(U)-\tfrac s2|U|^2 .
+\]
+One may first calculate conditionally so the enforcing field terms cancel before integration. Apply \eqref{class} with $\lambda=\mu$, subtract the selected value, and use \eqref{strict}. This proves \eqref{trial}. Appending $U$ at mass one to the old trial preserves its value, since Gaussian averaging restores $\phi_K$. This proves the last assertion.
+\end{proof}
+
+In particular, if the maximum of $G$ on $[0,J(K)]$ is positive then none of its maximizers has such a realization. Indeed these are nonzero fixed points of $R$ by \textup{[\BookPlace{O006}{O006}]}. The strict conclusion also excludes a realizable nonzero maximizer at value zero. Theorem~\ref{result} gives a sufficient condition for the entire entropy test if the realizations hold for the nonzero maximizing fixed points. The identity $R(J(K))=J(K)$ alone gives neither the realization nor the assertion that this fixed point maximizes $G$.
+
+\section{A test using a reversible channel}
+
+Here are operator conditions sufficient for the ensemble in \eqref{real}. All conditions are imposed before any measurement. At each size let $\rho$ be faithful with $F_W(\rho)\to p$ and $L_x\to\nu$ for $x=x(\rho)$. Take a unital completely positive map $T$ preserving $\rho$ in expectation. One example is averaging $\rho^{it}(\cdot)\rho^{-it}$ over a long time interval. Write
+\[
+ A_i^b=T(S_i^b)-x_i^b I,\qquad B_i^b=A_i^b+x_i^bI .
+\]
+Suppose the following two tests hold.
+\begin{enumerate}
+\item For every ordered monomial $P$ in three letters,
+$N^{-1}\sum_i P(B_i)$ tends to $\mu(P)I$ in the norm
+$\|X\|_\rho^2=\Tr\rho X^*X$. At a classical vector the letters are multiplied as scalars.
+\item The real part of $\frac1{2N}\sum_{ij,b} W_{ij}\Tr\rho A_i^b A_j^b$ has lower limit at least $a(U)$.
+\end{enumerate}
+Index the $A_i^b$ by $1\le l\le m=3N$. Define
+\[
+ F_{l,\pm}=\frac{I\pm A_l}{2m},\quad
+ V_{l,\pm}=(\sqrt\rho F_{l,\pm}\sqrt\rho)^{1/2}\rho^{-1/2},\quad
+ \Phi(X)=\sum_{l,\pm} V_{l,\pm}^* X V_{l,\pm}.
+\]
+Use the scalar product $(X,Y)_{1/2}=\Tr\sqrt\rho X^*\sqrt\rho Y$.
+The effects are positive since $\|A_l\|_{\op}\le1$. The map $\Phi$ is unital since $V^*V=F$ for each outcome, and each summand is self-adjoint for this scalar product since $V\sqrt\rho=\sqrt\rho V^*$. Thus $\Phi$ preserves $\rho$ in expectation and its spectrum is in $[-1,1]$ by the operator norm contraction.
+\begin{theorem}\label{read}
+The two preceding tests suffice for a realization if
+\begin{equation}\label{conditions}
+ \frac1N\sum_l\|[A_l,\sqrt\rho]\|_{\rm HS}^2\to0,\qquad
+ \sum_l(A_l,(\id-\Phi)A_l)_{1/2}\to0.
+\end{equation}
+In the second condition the sum is unnormalized. For the modular time average over $[0,T_0]$ the first condition holds whenever $T_0\to\infty$.
+\end{theorem}
+\begin{proof}
+For the time average in an eigenbasis with eigenvalues $p_i$, use
+\[
+ |\sqrt{p_i}-\sqrt{p_j}|\le \tfrac12(\sqrt{p_i}+\sqrt{p_j})|\log p_i-\log p_j|.
+\]
+The averaging multiplier is bounded by $2/(T_0|\log p_i-\log p_j|)$ away from equality. Squaring and summing gives $O(T_0^{-2})$ per spin coordinate by the uniform spin norm.
+
+Repeat the instrument with Kraus operators $V_{l,\pm}$ for $n$ steps. For a word of outcomes $a$ let $E_a$ be the corresponding effect, obtained by composing the maps $X\mapsto V^* X V$ in chronological order from left to right on the identity. Take probabilities $\pi_a=\Tr\rho E_a$ and states $\sigma_a=\sqrt\rho E_a\sqrt\rho/\pi_a$ for nonzero probabilities. The average state is $\rho$. With $T_*$ the trace adjoint let $\rho_a=T_*(\sigma_a)$, another ensemble of $\rho$. Its means are $y_i^b=\Tr\sigma_a B_i^b$.
+
+Use the estimator $Z_l=m n^{-1}\sum_{k=1}^n\epsilon_k\mathbf 1_{\{l_k=l\}}$ where $\epsilon_k=\pm1$ is the sign. Write $D_l=(A_l,(\id-\Phi)A_l)_{1/2}$ and $v_l=(A_l,A_l)_{1/2}$. Then
+\begin{align*}
+ \E Z_l\Tr\sigma_a A_l
+ &=n^{-1}\sum_{k=1}^n (A_l,\Phi^{k-1} A_l)_{1/2}
+ \ge v_l-(n-1)D_l/2,\\
+ \E Z_l^2&=m/n+2n^{-2}\sum_{r=1}^{n-1}(n-r)(A_l,\Phi^{r-1}A_l)_{1/2}
+ \le m/n+v_l .
+\end{align*}
+Indeed the signed outcome map multiplied by $m$ sends the identity to $A_l$ and is self-adjoint. At a single time the squared output has expectation $m$. The bounds follow by spectral calculus from $1-t^k\le k(1-t)$ on $[-1,1]$. Hence
+\[
+ \E\Var_{\sigma_a}(A_l)\le \E\Tr\sigma_a(A_l-Z_l)^2
+ \le \tfrac12\|[A_l,\sqrt\rho]\|_{\rm HS}^2 +m/n+n D_l .
+\]
+Take $n/m\to\infty$ slowly using \eqref{conditions}. The sum of the expected variances is $o(N)$.
+
+For each monomial, replace the rightmost operator by its conditional mean, proceeding from right to left. Cauchy--Schwarz in $\sigma_a$ bounds each error by a fixed multiple of the conditional standard deviation. Averaged over sites and outcomes, the errors tend to zero. The first test and Cauchy--Schwarz then give convergence of the empirical moments of $y$ in probability, hence of its empirical law by compactness. Finally the matrix of centered products of the $A_l$ in each $\sigma_a$ is positive semidefinite, with expected trace $o(N)$. Its expected pairing with $W\otimes I_3$ is $o(N)$ by the operator norm bound. Thus the second test gives \eqref{real}.
+\end{proof}
+
+\section{The energy test for the full static atom}
+
+For $U=J(K)$ we can use unconditioned Gibbs states, even if their spin means have a different law from $\nu$. In Theorem~\ref{result} the only place the parent law of $\rho$ and \eqref{real} are used is to obtain
+\begin{equation}\label{total}
+ \liminf_N\int h_W(y)\,\pi(\dd a)\ge e(\nu)+a(U).
+\end{equation}
+Consequently it suffices to use the channel theorem with $x_i=0$ throughout, replacing its second test by the bound $e(\nu)+a(U)$. It also suffices to have this energy bound in disorder average if all other assumptions on the finite systems hold in probability. Indeed Theorem~\ref{gap} gives the same strict upper gap on typical subsequences, and the energy is uniformly integrable by the operator norm bound.
+
+Here are precise hypotheses under which the averaged energy test follows from Gaussian integration by parts. Write $\rho$ for the Gibbs state with exponent
+\[
+ D_N=\beta\sum_{i<j}W_{ij}\Sop_i\cdot\Sop_j+L_N,
+\]
+where the perturbation $L_N$ is independent of $W$ and $\E\|L_N\|_{\op}=o(N)$. Suppose further that $L_N$ is zero or a sum of terms of bounded support with total expected norm $o(N^2)$. Assume
+\begin{equation}\label{slope}
+ \lim_N \frac1N\E\sum_{i<j} W_{ij}\Tr\rho\,\Sop_i\cdot\Sop_j
+ =e(\nu)+\frac\beta2[K,K].
+\end{equation}
+For instance this follows at a differentiability point of the pressure if the selected pair supplies the bond support of \textup{[\BookPlace{Ch04}{Chapter~4}]}, by convexity in the bond amplitude with $L_N$ fixed. Also suppose that for each $0\le u<1$ and almost every $v\in(0,1)$, with repeated indices below summed only where indicated,
+\begin{equation}\label{two}
+ \frac1{N^2}\sum_{i\ne j}\sum_{b,c=1}^3
+ \E\left\langle\mathcal T S_i^b(u)S_j^b(0)S_i^c(v)S_j^c(v)\right\rangle
+ \ \longrightarrow\ 
+ \sum_{b,c=1}^3 C^{bc}(u-v) C^{bc}(-v).
+\end{equation}
+This is a same-replica factorization hypothesis, with arguments taken modulo one. The notation orders the marks on the time circle with powers of $\rho$ on gaps. Here and below $C=K+D_\nu$.
+
+\begin{theorem}\label{energy}
+Under \eqref{slope}--\eqref{two} let $T$ be averaging of modular time over $[0,T_0]$. Then
+\begin{equation}\label{value}
+ \lim_{T_0\to\infty}\lim_{N\to\infty}
+ \frac1{2N}\sum_{i,j,b}\E W_{ij}
+ \Tr\rho\, T(S_i^b)T(S_j^b)= e(\nu)+a(J(K))
+\end{equation}
+where the time limit is taken after the size limit. We use the physical block insertion for $K$ in \textup{[\BookPlace{O099}{O099}]}.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ f_N(u)=\frac1{2N}\sum_{i,j,b}\E W_{ij}\Tr\rho^{1-u}S_i^b\rho^u S_j^b .
+\]
+Differentiate the two marked factors and their normalization with respect to the shared disorder. The derivative of the ordered product adds an insertion $\beta S_i^c(v)S_j^c(v)$ integrated over the circle and summed over $c$. The denominator contribution to $f_N(u)$ involves the product
+\[
+ \Tr(\rho^{1-u}S_i^b\rho^u S_j^b)\Tr(\rho S_i^c S_j^c).
+\]
+Its difference from the contribution at $u=0$ tends to zero. In fact the real symmetric part of the matrix with entries $\Tr\rho S_i^b S_j^b-\Tr\rho^{1-u}S_i^b\rho^u S_j^b$ is positive semidefinite by the arithmetic mean bound. Positivity alone would allow a large norm, but for every real vector $t$ and $X=\sum_i t_i S_i^b$ the spectral estimate gives
+\[
+ 0\le \Tr \rho X^2-\Tr\rho^{1-u}X\rho^u X
+ \le C_0\Tr\rho[X,[X,D_N]] .
+\]
+Indeed, after pairing reverse matrix elements the left side is bounded by the arithmetic versus geometric mean difference, which is bounded by a constant times $(p_i-p_j)(\log p_i-\log p_j)$ for a pair of density eigenvalues. Apply this inequality to $t$ ranging over the columns of a Gram factorization of $P_{ij}=\Tr\rho S_i^c S_j^c$. For the bond term the resulting sum of double commutators is $O_\beta(N\|W\|_{\op})$. The terms with $t_i^2,t_j^2$ use $P_{ii}=1/4$ and the products at two distinct sites have a Gram bound. The terms with $t_i t_j$ use $P_{ij}$ multiplying spin products, still bounded by Gram factorization on tensor products. More explicitly, summing $W_{ij}\langle v_i,w_j\rangle$ costs at most $\|W\|_{\op}(\sum_i\|v_i\|^2\sum_j\|w_j\|^2)^{1/2}$, and the local commutator factors have uniformly bounded norms. For $L_N$, realize $P$ in a second copy of $\rho$ and use the double commutator of $\sum_i S_i^b\otimes S_i^c$ with $L_N\otimes I$. For each term of $L_N$ only sites in its support contribute to either commutator. Thus the expectation of the absolute contribution is $o(N^2)$ by the bounded support and summed norm assumption.
+
+Thus by Gaussian integration by parts and \eqref{two}, writing $*$ for matrix convolution on the circle,
+\[
+ \lim_N(f_N(u)-f_N(0))=
+ \tfrac\beta2\tr\big((C*C)(u)-(C*C)(0)\big).
+\]
+Each insertion is bounded by trace H\"older. Since $D_\nu$ is constant, its contributions cancel. By \eqref{slope} the limit of $f_N(u)$ is therefore $e(\nu)+\tfrac\beta2\tr(K*K)(u)$, using $\tr(K*K)(0)=[K,K]$.
+
+This convergence extends locally uniformly to the open strip $0<\operatorname{Re}u<1$. Indeed the matrix of spin correlations in the eigenbasis of $\rho$ is a sum of rank-one matrices with coefficients $p_i^{1-u}p_j^u$ whose absolute values are bounded by $p_i+p_j$. The trace norm after summing over sites is thus $O(N)$, uniformly in the strip, yielding local boundedness by the expected operator norm of $W$. Apply analytic compactness and uniqueness. The function $K*K$ has a finite matrix measure by the physical joint spin and field block in \textup{[\BookPlace{O099}{O099}]}, whose cross entry is $\beta K*K$. Its spectral atom at zero is
+\[
+ M^2-(M-J(K))^2 .
+\]
+To see this, use the transform $F_K(z)=\int(e^\omega-1)(\omega-z)^{-1}\mu_K(\dd\omega)$ of the representation $K(u)=\int e^{u\omega}\mu_K(\dd\omega)$. Its limit at $z=i0+$ is $M-J(K)$ by dominated convergence. For the cross kernel $F_{K*K}=F_K^2$, first at positive Matsubara points by Fourier multiplication and then throughout the upper half-plane by bounded analytic uniqueness on each half-plane $\operatorname{Im}z>\epsilon$, as in \textup{[\BookPlace{O099}{O099}]}. The integral of the convolution is $M^2$. Subtraction proves the atom identity.
+
+Finally $f_N$ is the Laplace transform of a signed measure $\lambda_N$ with $\int(1+e^\omega)|\lambda_N|(\dd\omega)$ uniformly bounded. Indeed diagonalize $W$ or apply its operator norm bound to each matrix element of all spins in a fixed pair of density eigenvectors, using the same estimate as for the strip. The measures $e^{\omega/2}\lambda_N$ are tight with bounded total variation. Convergence of $f_N(1/2+it)$ and Fourier uniqueness identify every subsequential limit, so $\lambda_N$ converge vaguely to the representing measure of $e(\nu)+\tfrac\beta2\tr(K*K)$. The energy at fixed $T_0$ on the left of \eqref{value} integrates $|\int_0^{T_0}e^{it\omega}\dd t/T_0|^2$ against $\lambda_N$. This multiplier is continuous and vanishes at infinity. Thus the inner limit exists. Letting $T_0\to\infty$ keeps precisely the constant and the spectral atom by dominated convergence. Taking its trace gives \eqref{value}.
+\end{proof}
+
+We record how a stronger hypothesis on the marks also gives the first test. Let $\varphi$ denote the averaged single-site thermal system of \textup{[\BookPlace{O099}{O099}]} with fields $h_x$ of law induced by $\nu$. Thus its uncentered kernel is $C$. Assume convergence of the following ordered imaginary-time moments. For every fixed word of spin coordinates on one or two sites with strictly positive time gaps summing to one, average its thermal expectation over the disorder and over a uniform site or ordered distinct pair. Suppose the limits are the corresponding ordered moments of $\varphi$ and of $\varphi\otimes\varphi$, respectively. This assumption concerns the single replica, with arbitrary repetitions of marks on the two sites.
+
+\begin{lemma}\label{words}
+Under this word hypothesis and the static transfer of \textup{[\BookPlace{O099}{O099}]}, take $U=J(K)$ and $T$ as in Theorem~\ref{energy}. Then for every ordered monomial $P$,
+\[
+ \lim_{T_0\to\infty}\lim_{N\to\infty}
+ \E\left\| N^{-1}\sum_i P(T(\Sop_i))-\mu(P)I\right\|_\rho^2=0 .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $T_0$, all joint moments of the time averages at one site or at two distinct sites, averaged as in the hypothesis, converge to those for the same time averages in the limiting systems. Here are details of the continuation. The thermal expectation of an ordered product of $n$ modular translates at real times $t_j$ is the boundary value of the same expression at complex times $t_j+i v_j$, where
+\[
+ v_1< v_2<\cdots<v_n<v_1+1 .
+\]
+Indeed the powers of $\rho$ between consecutive marks have real parts $v_{j+1}-v_j$ and the remaining one has real part $1+v_1-v_n$. Trace H\"older bounds these functions by the product of spin norms. The same bounds and continuations hold in the limiting thermal system by the KMS construction of \textup{[\BookPlace{O099}{O099}]}, or by finite auxiliary approximation in the open tube. Normal family compactness gives interior convergence since values on the open set of purely imaginary times determine an analytic function there. To integrate the boundary values, approximate the real averaging density $\mathbf1_{[0,T_0]}/T_0$ in $L^1$ by its convolutions with Gaussians. The cost tends to zero uniformly by the norm bound. For fixed smoothing these factors are entire with Gaussian decay in bounded strips. Shift the time contours by $i v_j$ into the tube, first taking ordered infinitesimal shifts if necessary. This step follows by contour deformation along the ray of shift vectors using boundedness, continuity at the real boundary and Gaussian decay. On the shifted contours dominated convergence applies with the shifted averaging factors. Undo the shift in the limiting system and send the smoothing to zero.
+
+In the limiting system the mean ergodic theorem gives convergence of the time-averaged spin in the equilibrium vector norm to the central mean $Y$ of law $\mu$ by the fixed algebra statement of \textup{[\BookPlace{O099}{O099}]}. Products converge in that norm by replacing the rightmost factor first, since the replacements are central and all factors are uniformly bounded. The two sites in the product system have independent central means. Expand the squared norm in the assertion. The linear terms use the one-site convergence and the quadratic term uses the two-site convergence, with coincident sites costing $O(1/N)$. The limit is zero.
+\end{proof}
+
+The word hypothesis implies \eqref{two} for $0<u<1$. At $u=0$ there are coincident marks on distinct sites. One can keep \eqref{two} explicitly there, or include the coincident products in the hypothesis. The limits in this section can be taken along a common sufficiently slow choice of $T_0(N)\to\infty$. Consequently, with these hypotheses and \eqref{slope}, if $J(K)\ne0$, the old trial reaches $p$ and $G(J(K))\ge0$, the disturbance sum in \eqref{conditions} cannot tend to zero in probability on such a sequence. This argument does not establish convergence of that sum, or construct a measurement for a proper subatom.
+
+\section{A restriction on covariance spectra}
+
+The next conclusion for finite-volume optimizers uses no thermal equation or realization hypothesis.
+\begin{theorem}\label{tail}
+Let $F_W(\rho)\to p$ and $d(L_{x(\rho)})\to d_*$. Form the real symmetric $3N$ by $3N$ covariance matrix
+\[
+ C_{ib,jc}=\operatorname{Re}\Tr\rho(S_i^b-x_i^b)(S_j^c-x_j^c).
+\]
+Then
+\begin{equation}\label{tail1}
+ \lim_{L\to\infty}\limsup_{N\to\infty}
+ N^{-1}\tr C\mathbf1_{\{C>L\}}=0 .
+\end{equation}
+The same holds for the covariance of $T(S_i^b)$ for every unital completely positive map preserving $\rho$ in expectation, including any modular time average.
+\end{theorem}
+\begin{proof}
+Measure the product of the six-outcome measurements in Lemma~\ref{cap} on a random Bernoulli subset of sites of density $q$. The posterior state keeps unmeasured sites and inserts tracial states at measured sites. Write $w$ for its means. The average pressure is at least $p-O_\beta(q)-o(1)$ by the same entropy and energy estimates. Applying \eqref{pen} with any fixed $\delta>0$ and using $\E w=(1-q)x$ gives
+\[
+ \lim_{q\downarrow0}\limsup_N N^{-1}\E\|w-x\|_F^2=0 .
+\]
+
+Let $Y$ be the full classical outcome array if one measured all sites. Its covariance is $B=C+I/2$ since the same-site raw second moment is $3I_3/4$. For independent site indicators $I_i$ set $Z_i=I_i(Y_i-x_i)$. The conditional expectation of $Y$ given the subset and observed outcomes equals $w$ on the unmeasured sites, and $Y_i$ on the observed ones. Its expected squared distance from $x$, divided by $N$, differs from that for $w$ by $O(q)$. But
+\[
+ \Cov(Y,Z)=q B,\qquad \Cov(Z)=q^2 B+q(1-q)\diag_{\rm site} B
+ \preceq q^2B+\tfrac34 q I .
+\]
+Projecting onto linear estimators of $Y-x$ from $Z$ therefore gives
+\[
+ \lim_{q\downarrow0}\limsup_N
+ N^{-1}\tr\frac{q B^2}{qB+3I/4}=0.
+\]
+An eigenvalue at least $1/q$ contributes at least $4/7$ of itself. This proves \eqref{tail1}. For the final claim the covariance decreases in positive semidefinite order by Kadison's inequality applied to each real linear combination. Use eigenvalue monotonicity.
+\end{proof}
+
+In particular, a nonvanishing covariance detected by long-time averages at these near optimizers cannot be carried by a subspace of dimension $o(N)$. This restriction does not control the second sum in \eqref{conditions}, which tests the disturbance from measurements on all sites. The conditional entropy conclusion still requires a realization at the offending fixed point. Convergence of individual marked thermal traces alone has not been shown to provide that realization.
+
+
+\end{document}

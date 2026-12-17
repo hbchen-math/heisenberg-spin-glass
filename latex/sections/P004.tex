@@ -1,0 +1,110 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Static angular projection]{An angular correction at fixed mean by projection of the static kernel}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P004}\par\smallskip
+{\raggedright\Large\bfseries An angular correction at fixed mean by projection of the static kernel\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound the static angular contraction after subtracting a linear penalty on the squared mean of the direction. Projecting the resulting operator onto a polynomial direction and its orthogonal complement gives a two-dimensional eigenvalue test. On the event without residual swaps the test gives a piecewise affine improvement, with no extra hypothesis on the direction.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Use the zero-field Pauli normalization in \textup{[\BookPlace{P170-s3}{P170}, Section 3]}. At static intensity $v$ write $L_v$ for the angular operator on shorter lags with probability measure $2\,\mathrm dx$ on $[0,1/2]$ and $\ell_v$ for its Hilbert--Schmidt norm. The argument $U$ is an even real traceless symmetric matrix kernel of unit $L^2$ norm using the Frobenius norm. Write $C_2(U)/2$ for the normalized half contraction of two pairs in this direction, and set $b=|\bar U|^2$. Equivalently, in any orthonormal traceless matrix basis with components $U_i$,
+\[
+ C_2(U)/2=\sum_i\ip{U_i}{L_v U_i},\qquad
+ b=\sum_i\left(\int U_i(x)\,2\,\mathrm dx\right)^2 .
+\]
+All decimals in this section are rational.
+
+\begin{theorem}
+For $v\in[1.20,1.70]$ on the grid of mesh $.005$, put
+\[
+ D(b)=\max_{0\le j\le7}\big(A_j-.025 j b\big)
+\]
+with the following coefficients.
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+$j$&0&1&2&3&4&5&6&7\\
+$10^5 A_j$&154&2309&4339&6243&7985&9470&10645&11505
+\end{tabular}
+\end{center}
+Then $C_2(U)/2\le \ell_v-D(b)$. In particular $D(b)\ge .00154$.
+
+For $.90\le v\le1.70$ on the same grid one also has
+\[
+ C_2(U)/2\le
+ \left(.406-\frac{.024v}{1+v/3}\right)\frac{1+v/3}{1+v}
+ -\begin{cases}
+ .02684,&v<1,\\
+ .02818,&v\ge1.
+ \end{cases}
+\]
+\end{theorem}
+
+In the expansion of \textup{[\BookPlace{P223}{P223}]}, apply the first estimate conditional on no residual swaps. With $e_v$ there based on any upper bound $\ell_v^+\ge\ell_v$, this replaces $e_v$ by $e_v+D(b)$. One can take the maximum of $D(b)$ and the correction of \textup{[\BookPlace{P175-t3.3}{P175}, Lemma 3.3]} when the latter uses the same $\ell_v^+$. The gains on the disjoint event of one residual swap still apply.
+
+\section{Polynomial projection}
+\begin{proof}
+Put $u=1-2x$, $s=1-2y$, so $0\le s\le u\le1$ when $0\le x\le y\le1/2$. The probability measure in these variables is Lebesgue measure. With
+\[
+ E(t)=\frac{e^{v(t^2-1)/2}}{1+v},\qquad K(t)=(1+vt^2)E(t),\qquad
+ P(z)=\tfrac z2 K(z-1)-3(z-1)E(z-1),
+\]
+the symmetric kernel in \textup{[\BookPlace{P170-s3}{P170}, Section 3]} is
+\begin{align*}
+ 15L_v(u,s)={}&1-(2u-1)(K(u)+K(s))+\frac6{1+v}-6uE(u)\\
+ &+P(u+s)+P(u-s).
+\end{align*}
+This follows from the explicit expression for the antiderivative of the static two-mark function there. Approximate the exponential in $E$ by its Taylor polynomial through degree nine in its argument. The resulting kernel $\widetilde L$ satisfies $\|L_v-\widetilde L\|_{\rm HS}\le\varepsilon=(v/2)^{10}/10!$. Indeed the prefactors of the exponentials in $E$ and $K$ have absolute value at most one. In the formula for $15L_v$, the two terms in $K$ on the first line have combined error at most $2\varepsilon$, the term with $uE(u)$ at most $6\varepsilon$ and the two terms in $P$ at most $(u+6)\varepsilon$.
+
+Fix a row $j$ and set $\tau=.025j$. With $e=1$ let
+$T=\widetilde L-\tau e\otimes e$. Use the polynomial $q=q(u)$ in powers of $u^2$ with coefficients given in increasing order in the corresponding row.
+\begin{center}
+\begin{tabular}{r|rrrr|r}
+ $j$&$q_0$&$q_1$&$q_2$&$q_3$&lower bound in millionths\\\hline
+ 0&128&-71&-44&-13&1551\\
+ 1&131&-82&-50&-12&23102\\
+ 2&134&-96&-57&-10&43398\\
+ 3&137&-114&-64&-6&62440\\
+ 4&140&-136&-73&1&79874\\
+ 5&143&-161&-80&10&94714\\
+ 6&145&-190&-85&21&106482\\
+ 7&145&-219&-86&33&115100
+\end{tabular}
+\end{center}
+Write $\psi=q/\|q\|$, $a=\ip{\psi}{T\psi}$ and $r=\|T\psi\|^2$. Define $B^2=r-a^2$ and $C=\sqrt{\|T\|_{\rm HS}^2+a^2-2r}$. In the orthogonal splitting by $\psi$, the length of the off-diagonal column is $B$ and the Hilbert--Schmidt norm on the orthogonal complement is $C$. Cauchy--Schwarz thus gives, for every $f$,
+\[
+ \ip f{Tf}\le M_j\|f\|^2,\qquad
+ M_j=\tfrac12\big(a+C+\sqrt{(a-C)^2+4B^2}\big).
+\]
+Indeed the matrix with diagonals $a,C$ and off-diagonal $B$ acts on the two lengths of the projections of $f$ and has this largest eigenvalue. Summing over the components yields
+\[
+ C_2(U)/2\le M_j+\varepsilon+\tau b .
+\]
+Thus the first estimate follows if $\|\widetilde L\|_{\rm HS}-M_j-2\varepsilon\ge A_j$, and the second follows using $M_0+\varepsilon$.
+
+The file \texttt{verify\_angular\_projection\_gain.py} checks these bounds by rational arithmetic. The last column gives lower bounds for $\|\widetilde L\|_{\rm HS}-M_j-2\varepsilon$ over the grid from $1.20$ through $1.70$. For $j=0$ the subtractions in the second assertion are at least $.026849$ and $.028185$ on the respective grids. For reproducibility, clear denominators in $15\widetilde L$ on the triangle. The moment of $u^i s^k$ with symmetry factor two is $2/((k+1)(i+k+2))$. Its symmetric extension as a kernel sends $s^m$ to
+\[
+ \frac{u^{i+k+m+1}}{k+m+1}+\frac{u^k(1-u^{i+m+1})}{i+m+1}.
+\]
+These formulas suffice for all the inner products and squared norms. For square roots the upper bound is $(1+\lfloor\sqrt{\lfloor10^{24}x\rfloor}\rfloor)10^{-12}$ and the lower bound is this quantity minus $10^{-12}$. In computing $M_j$ use the upper bound for $C$ before evaluating the last square root, since the largest eigenvalue increases weakly in $C$.
+\end{proof}
+
+\end{document}

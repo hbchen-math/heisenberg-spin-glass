@@ -1,0 +1,202 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\boldsymbol1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\title[Radial martingale energy]{A radial gradient bound for the weighted variance in a Parisi equation}
+\author{Research note}
+\date{}
+\raggedbottom
+\allowdisplaybreaks
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A151}\par\smallskip
+{\raggedright\Large\bfseries A radial gradient bound for the weighted variance in a Parisi equation\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a radial Parisi equation in dimension at least three we bound the weighted martingale variance of a radial terminal observable by its gradient energy in the terminal law. The denominator involves the difference of the tangential and radial eigenvalues of the field Hessian, together with an angular term. The proof gives the exact difference as a sum of squares and uses no Laplace representation of the field law. We include the initial curvature and mass variations in an identity for the scalar Heisenberg equation.
+\par\endgroup\smallskip
+
+
+\section{Radial gradient estimate}
+
+Let $n\ge3$ be an integer and $d>0$. For a bounded nonnegative nondecreasing $\alpha$ on $[0,d]$ consider
+\begin{align}
+ -\partial_t F_t&=\tfrac12(\Delta F_t+\alpha(t)|\nabla F_t|^2),\notag\\
+ \dd Y_t&=\dd B_t^{\rm bm}+\alpha(t)\nabla F_t(Y_t)\dd t,
+ \qquad Y_0=0,\label{eq:forward}
+\end{align}
+where $B^{\rm bm}$ is standard Brownian motion in $\R^n$. Assume the solution $F$ is radial in space, with bounded positive-order spatial derivatives through order four, solving the backward equation in integral form. Let $r=|y|$, use a subscript $r$ for radial derivatives, and put
+\begin{equation*}
+ m=F_r,\qquad v=m/r,\qquad \ell=F_{rr},\qquad b=v-\ell .
+\end{equation*}
+Assume $b\ge0$. At physical scalar Heisenberg candidates of positive endpoint the stated hypotheses hold by \textup{[\BookPlace{A150}{A150}]} with $n=3$. Write $P_{t,s}$ for the forward expectation from time $t$ to $s$. Let $A$ be a bounded radial terminal function with bounded continuous spatial derivatives through order three, and set $W_t=P_{t,d}A$. Functions under expectations are evaluated at $Y_t$ when their time is $t$.
+
+\begin{theorem}\label{th:var}
+Let $j=n-2$ and $c=1-1/(4j^2)$. For every such $A$ one has
+\begin{equation}\label{eq:var}
+ \int_0^d\alpha(t)\E|\nabla W_t|^2\dd t
+ \le \frac1c\E\frac{|\nabla A(Y_d)|^2}{b(d,Y_d)+j/(\alpha(d)|Y_d|^2)} .
+\end{equation}
+At $r=0$ or $\alpha=0$ the fraction is taken as zero. The left side is the weighted variance $\int_0^d\alpha(t)\dd\Var(W_t(Y_t))$.
+\end{theorem}
+
+For an exact identity suppose first that $\alpha$ is continuously differentiable with $\alpha(t)>0$ for $t>0$. On this open time interval and $r>0$ define
+\begin{align}
+ p&=c\big(b+j/(\alpha r^2)\big),\qquad z=W_r/p,\notag\\
+ R&=\frac{c}{4j^2\alpha}\left(\alpha b-\frac{j(2j-1)}{r^2}\right)^2
+           +\frac{cj\alpha'}{\alpha^2 r^2} .
+ \label{eq:weight}
+\end{align}
+Here and below $\alpha'$ is the time derivative. We will check the coefficient and center of this square directly.
+
+\begin{lemma}\label{le:drift}
+The right side of \eqref{eq:var} less its left side equals
+\begin{equation}\label{eq:remainder}
+ \int_0^d\E\left[p z_r^2+R z^2\right]\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On radial functions the space-time generator is
+\begin{equation*}
+ \cG=\partial_t+\tfrac12\partial_r^2+
+           \left(\frac{n-1}{2r}+\alpha m\right)\partial_r .
+\end{equation*}
+Differentiating \eqref{eq:forward} and $\cG W=0$ gives
+\begin{align}
+ \cG v&=b/r^2-\alpha v^2,&
+ \cG\ell&=-(n-1)b/r^2-\alpha\ell^2,\notag\\
+ \cG b&=(n/r^2-\alpha(v+\ell))b,&
+ \cG W_r&=\left(\frac{n-1}{2r^2}-\alpha\ell\right) W_r .
+ \label{eq:drift}
+\end{align}
+Also $\cG(r^{-2})=(4-n)r^{-4}-2\alpha v r^{-2}$. For a general denominator $p=C b+D/(\alpha r^2)$ with positive constants $C,D$ and $z=W_r/p$, the product and quotient rules give
+\begin{align}
+ \cG(W_r^2/p)-\alpha W_r^2
+   &=p z_r^2+R_{C,D}z^2,\label{eq:square}\\
+ R_{C,D}
+   &=\big((n-1)/r^2-2\alpha\ell\big)p-\cG p-\alpha p^2\notag\\
+   &=C(1-C)\alpha b^2+
+      (2D(1-C)-C)\frac b{r^2}
+      +\frac{D(2n-5-D)}{\alpha r^4}
+      +\frac{D\alpha'}{\alpha^2 r^2}.\notag
+\end{align}
+At $C=c$ and $D=cj$ the first three coefficients are $c/(4j^2)$, $-c(2j-1)/(2j)$ and $c(2j-1)^2/4$. This is exactly \eqref{eq:weight}. The quotient $W_r^2/p$ extends as a twice continuously differentiable radial function through the origin. Indeed $W_r=O(r)$ and $1/p=\alpha r^2/(c(\alpha b r^2+j))$. At fixed positive time the terms in the drift are integrable, and $W_r^2/p$ and its gradient have at most polynomial growth uniformly over bounded positive times. The regularity of $W$ follows by differentiating the diffusion with respect to its initial point, using the bounded derivatives of the drift. It\^o's formula integrated first away from time zero and then down to zero gives \eqref{eq:remainder}. The lower endpoint vanishes by $Y_0=0$, the displayed reciprocal and boundedness of $\alpha$. The two nonnegative terms can be passed to the limit by monotone convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:var}]
+The lemma proves the claim for the smooth increasing path. For a general bounded nondecreasing path one can also apply \eqref{eq:square} between jumps with $p$ defined using a smooth nondecreasing approximation $\tilde\alpha>0$ in the denominator only, while keeping $F,W,Y$ fixed. We give the limiting argument to avoid any need to preserve the shape hypothesis under approximations. Choose $0<\tilde\alpha\le1+\sup\alpha$ converging almost everywhere to $\alpha$ and with $\tilde\alpha(d)\to\alpha(d)$. The derivative of $1/p=\tilde\alpha r^2/(c(\tilde\alpha b r^2+j))$ with respect to $\tilde\alpha$ is nonnegative. Consequently the contribution from $\tilde\alpha'$ can be discarded for the upper estimate. All remaining quantities in the drift of $W_r^2/p$ are continuous in $(\alpha,\tilde\alpha)$ on the closed bounded square, including zero, and bounded by a fixed polynomial in $r$. This follows from the reciprocal formula before division, $b=O(r^2)$, $b_r=O(r)$ and $W_r=O(r)$ at zero. It\^o's formula for the time-integral equation follows by time mollification of the space-time functions on compact subintervals and then by taking endpoints, since the spatial derivatives are bounded on compact sets and continuous in time. Dominated convergence of the remaining drift gives the inequality. The variance assertion follows from the martingale isometry for $W_t(Y_t)$.
+\end{proof}
+
+The coefficient $c$ is the largest $C$ for which the residual in \eqref{eq:square} is nonnegative for all $b\ge0$, $\alpha>0$, $\alpha'\ge0$, $r>0$ and some fixed $D>0$. Indeed $C>1$ is impossible by the leading coefficient. For $c<C\le1$, nonnegativity requires $D\le2j-1$ by the constant term, and $2D(1-C)-C<0$. For the latter use $2(2j-1)/(4j^2)<1-1/(4j^2)$. The discriminant of the polynomial in $\alpha b r^2$ is
+\begin{equation*}
+ C^2-8jCD(1-C)+4D^2(1-C)
+ \ge C^2(1-4j^2(1-C))>0.
+\end{equation*}
+This rules out the required sign. This optimality concerns only the specified algebraic residual.
+
+\section{Other radial denominators in three dimensions}
+
+Take $n=3$, and suppose $\alpha$ is continuously differentiable and positive for $t>0$. For any positive smooth denominator $p$ with the same endpoint and integrability properties as in Lemma~\ref{le:drift}, define
+\begin{equation*}
+ R_p=(2/r^2-2\alpha\ell)p-\cG p-\alpha p^2 .
+\end{equation*}
+The proof gives \eqref{eq:square} with $R_p$. In particular, if $\alpha'\ge\alpha^2\sup_r b(t,r)$, the full denominator $p=b+1/(\alpha r^2)$ works by direct substitution. More generally if $p=q-\ell+1/(\alpha r^2)$, then
+\begin{equation*}
+ R_p=-\cG q-\alpha q^2+\alpha'/(\alpha^2r^2) .
+\end{equation*}
+Another useful choice is $p=b+\omega(t)/r^2$. It gives
+\begin{equation}\label{eq:omega}
+ R_p=\frac{-\omega'-b}{r^2}+\frac{\omega(1-\alpha\omega)}{r^4}.
+\end{equation}
+
+\begin{corollary}\label{co:short}
+Suppose $0\le m\le1$, $\ell\ge0$, and $\alpha(t)\sqrt{d-t}\le1/2$ for $t<d$. Then
+\begin{equation*}
+ \int_0^d \alpha(t)\E|\nabla W_t|^2\dd t
+ \le \E\frac{|\nabla A(Y_d)|^2}{b(d,Y_d)} .
+\end{equation*}
+At points where $b=0$ take the right side as $+\infty$ if the numerator is positive, and zero otherwise.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:omega} take $\omega=\sqrt{d-t}$, so
+$R_p\ge (r-\omega)^2/(2\omega r^4)$ by $b\le1/r$. To avoid a limiting quotient at the terminal time, use $\omega_\eps=\sqrt{d-t+\eps}$ first. This gives the same nonnegative lower bound up to $-\alpha\eps/r^4$ from $\alpha\omega_\eps^2=\alpha(d-t)+\alpha\eps$. After multiplication by $(W_r/p)^2$, the absolute integral of this error is at most a constant times $\int_0^d\eps/(d-t+\eps)\dd t$, because $\alpha,W_r$ are bounded. Apply It\^o's formula and let $\eps\downarrow0$ by monotone convergence on the right.
+\end{proof}
+
+\section{Coupling to the scalar mass variation}
+
+Assume now all the hypotheses of \textup{[\BookPlace{A011-s1}{A011}, Section 1]}, with $n=3$. In particular $\Lambda_t=\nabla^2F_t$, $T_t=\nabla^3F_t$,
+$K_t=\E\Tr\Lambda_t^3$, $B_t=\Delta F_t$, $D_0=-\Delta B_0(0)>0$, and $\E|T_t|^2=2\alpha(t)K_t$. The functions here are smooth at fixed temperature. For $a\in L^2(0,d)$ let
+\begin{align*}
+ V_t&=P_{t,d}A+\int_t^d a(s)P_{t,s}|\Lambda_s|^2\dd s,\qquad
+ J_t(U)=\E\Delta U_t(Y_t),\\
+ \cL(A,a)&=\frac{J_0(V)^2}{D_0}+\int_0^d
+ \left(\alpha\E|\nabla V_t|^2+
+ 4a\E(\Lambda_t:\nabla^2V_t)+4a^2 K_t\right)\dd t,\\
+ \cP(A)&=\inf_a \cL(A,a).
+\end{align*}
+The projection condition of \textup{[\BookPlace{A147-s5}{A147}, Section 5]} concerns this $\cP$.
+
+\begin{proposition}\label{pr:couple}
+For a continuously differentiable scalar function $\lambda(t)$ take $a=\alpha\lambda$, $W_t=V_t-\lambda(t)B_t$ and $z=W_r/p$, with $p,R$ as in \eqref{eq:weight}. The following identity holds,
+\begin{align}
+ \cL(A,\alpha\lambda)
+ ={}&-2\lambda(d)\E\Delta A+\lambda(d)^2\E\Delta B_d
+       +\E\frac{|\nabla W_d|^2}{p_d}+\frac{J_0(W)^2}{D_0}\notag\\
+ &+2\int_0^d\lambda'(t)\big(J_t(W)+\E[z(B_t)_r]\big)\dd t
+    -\int_0^d\E[p z_r^2+Rz^2]\dd t .\label{eq:couple}
+\end{align}
+In particular for any real constant $\lambda$,
+\begin{align}
+ \cP(A)\le{}& -2\lambda\E\Delta A+\lambda^2\E\Delta B_d+
+ \frac{(\Delta P_{0,d}(A-\lambda B_d)(0))^2}{D_0}\notag\\
+ &+\frac43\E\frac{|\nabla(A-\lambda B_d)|^2}{v_d-\ell_d+1/(\alpha(d)r^2)} .
+ \label{eq:constant}
+\end{align}
+The terminal expectation uses the left limit of the mass at $d$. In \eqref{eq:couple} one may use another positive denominator if $R$ is replaced by its corresponding drift $R_p$ and the stated integrability conditions hold.
+\end{proposition}
+\begin{proof}
+Since $\cG B_t=-\alpha|\Lambda_t|^2$ and $\cG V_t=-a|\Lambda_t|^2$, one has $\cG W_t=-\lambda' B_t$. Commuting the Laplacian gives
+\begin{align*}
+ \frac{\dd}{\dd t}J_t(W)
+ &=-\lambda' J_t(B)-\alpha\E\big(\nabla B_t\cdot\nabla W_t+
+                                     2\Lambda_t:\nabla^2W_t\big),\\
+ \frac{\dd}{\dd t}J_t(B)
+ &=-\alpha\E\big(|\nabla B_t|^2+4\Lambda_t:\nabla^2B_t\big)-4\alpha^2 K_t .
+\end{align*}
+Use these in the integrand of $\cL$ with $V=W+\lambda B$. The result is
+\begin{equation*}
+ \alpha\E|\nabla W|^2-
+ \frac{\dd}{\dd t}\big(2\lambda J_t(W)+\lambda^2J_t(B)\big)+2\lambda'J_t(W).
+\end{equation*}
+The initial term after integration combines with the square in $\cL$ to give $J_0(W)^2/D_0$, using $J_0(B)=-D_0$. The terminal boundary gives the first two terms of \eqref{eq:couple}. In \eqref{eq:square} the new forcing of $W_r$ adds $-2\lambda' z(B_t)_r$ to the drift. This proves \eqref{eq:couple}, and the constant choice has $W_t=P_{t,d}(A-\lambda B_d)$.
+\end{proof}
+
+The bounds above do not by themselves prove the path inequality in \textup{[\BookPlace{A147}{A147}, Equation (5.3)]}. In particular the right side of \eqref{eq:constant} retains an initial square even after the gradient term is estimated.
+
+\end{document}

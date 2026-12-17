@@ -1,0 +1,237 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\title[Arbitrary paired marks at a static bath]{A thermal Hessian inequality for arbitrary paired marks\\
+at a static Pauli bath}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A146}\par\smallskip
+{\raggedright\Large\bfseries A thermal Hessian inequality for arbitrary paired marks at a static Pauli bath\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For an arbitrary radial mixture of single Pauli spins in static
+fields we bound the scalar two-pair Hessian by the mean transverse
+susceptibility. This gives a uniform strict comparison with three
+halves of the squared isotropic susceptibility at a static bath
+with no applied field. The bound permits signed kernels depending
+on both times. A projection onto simultaneous translations and an
+estimate of every other Fourier component prove the result.
+\par\endgroup\smallskip
+
+
+\section{Setup and result}
+
+Write $\T=\R/\mathbb Z$ with Lebesgue probability measure. In the
+ordinary ordered Pauli trace let a pair at $x,y$ carry
+$\epsilon F(x,y)\sum_{a=1}^3\sigma^a(x)\sigma^a(y)/2$.
+The kernel $F\in L^2(\T^2)$ is real and symmetric. Use the usual
+reciprocal factorial in the pair expansion and a static field
+$h\cdot\boldsymbol\sigma$ in all the gaps, as in \textup{[\BookPlace{A144}{A144}]}. Let
+$\phi_h(\epsilon)$ be the log trace, with no other pair kernel.
+For any probability law of $h$ fixed at the unperturbed trace let
+\[
+ \mathcal H(F)=\E\phi_h''(0)+\Var(\phi_h'(0)).
+\]
+This is also the second derivative at zero of
+$\log\E\exp(\phi_h(\epsilon)-\phi_h(0))$. Define
+\[
+ k(t)=\E\frac{\cosh((1-2t)|h|)}{\cosh |h|},\qquad
+ \mu=\int_\T k(t)\dd t=\E\frac{\tanh |h|}{|h|},
+ \qquad \chi=\frac{1+2\mu}{3},
+\]
+with the continuous extension at zero. Only the law of the radius
+matters by rotation invariance. For a rotation invariant field law
+$\chi$ is the average uncentered susceptibility of a fixed axis.
+The normalized marks and their derivatives used here are uniformly
+bounded at $\epsilon=0$ by the ordered series, since each word of
+operator contractions has trace bounded by $2e^{|h|}$ before
+division by $2\cosh |h|$.
+
+\begin{theorem}\label{thm:main}
+For every such field law and kernel,
+\begin{equation}\label{eq:main}
+ \mathcal H(F)\le\mu\|F\|_2^2
+ \le\left(\tfrac32\chi^2-\tfrac18\right)\|F\|_2^2 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:static}
+Let $\phi(z,h)$ denote the log ordered trace with an existing scalar
+pair coefficient $z/2$. For every constant $b\ge0$,
+\[
+ D_F^2\phi(b,0)\le\frac{1}{1+b}\|F\|_2^2
+ \le\left(\tfrac12|\nabla_h^2\phi(b,0)|^2-\tfrac18\right)\|F\|_2^2 ,
+\]
+where the matrix norm is Frobenius. In fact the first inequality
+holds for an arbitrary applied static field if its right side is
+replaced by $v/(1+bv)$ times the squared norm, with
+$v=\tanh |h|/|h|$.
+\end{corollary}
+\begin{proof}
+A constant bath addition is Gaussian convolution of the trace.
+The field law in Theorem~\ref{thm:main} is then the Gaussian of
+variance $b I_3$ centered at $h$, tilted by the free trace.
+Writing $\gamma_b$ for the centered Gaussian law and $r=|h|$,
+\begin{align*}
+ (\gamma_b*\cosh|\cdot|)(h)
+  &=e^{b/2}\big(\cosh r+b\sinh(r)/r\big),\\
+ (\gamma_b*(\sinh|\cdot|/|\cdot|))(h)
+  &=e^{b/2}\sinh(r)/r .
+\end{align*}
+These identities follow from radial heat evolution in three
+dimensions, or by differentiating in $b$ and using their initial
+values. The ratio gives $\mu=v/(1+bv)$. At zero applied field the
+log-trace Hessian in the field equals $\chi I_3$, either by
+differentiation of the first identity or by averaging the two
+marks. Apply \eqref{eq:main}.
+\end{proof}
+
+\section{Paired arcs and the zero frequency}
+
+Represent an unordered pair by its midpoint $u$ and the shorter
+lag $t\in[0,1/2]$. Thus
+$F_t(u)=F(u-t/2,u+t/2)$. The measure becomes
+$\dd u\,\nu(\dd t)$ where $\nu(\dd t)=2\dd t$ on the indicated
+interval. Consider two pairs with lags $t,s$ and centers a
+circular distance $z$ apart. Set $d=|t-s|$ and $l=t+s$.
+The kernel of $\mathcal H$ in these variables is
+\begin{equation}\label{eq:arcs}
+ -k(t)k(s)+
+ \begin{cases}
+ k(d), &0\le z<d/2,\\
+ -k(t)-k(s), &d/2<z<l/2,\\
+ k(l), &l/2<z\le1/2.
+ \end{cases}
+\end{equation}
+For completeness consider first the fixed field on the third axis.
+A single pair has normalized insertion
+$1/2+\cosh((1-2t)|h|)/\cosh|h|$. In the two-pair formula,
+nested and disjoint arcs allow both pairs to flip. This gives the
+hyperbolic cosine ratio at $d$ and $l$ respectively. For interlacing
+arcs the two-flip terms cancel after summation over transverse axes,
+and a single flipping pair reverses the sign of the longitudinal
+pair. These are the three contributions in \textup{[\BookPlace{A144-s1}{A144}, Section 1]}
+before averaging the relative displacement. Averaging in the field
+before subtracting the product of the one-pair means gives
+\eqref{eq:arcs}, including the variance in $\mathcal H$.
+
+Simultaneous translation invariance diagonalizes \eqref{eq:arcs}
+in the Fourier frequency of the midpoint. At frequency zero the
+kernel on the lag interval with measure $\nu$ is
+\[
+ K_0(t,s)=P(t,s)-k(t)k(s)-2\min(t,s)(k(t)+k(s)),
+ \qquad P(t,s)=d k(d)+(1-l)k(l).
+\]
+The function $k$ is even, nonnegative and decreasing on $[0,1/2]$.
+Since $\min(t,s)k(\max(t,s))$ is positive
+semidefinite, we have in quadratic form order
+\[
+ K_0\preceq P(t,s)-2\min(t,s)|k(t)-k(s)|.
+\]
+Indeed $\min(t,s)$ and $k(\max(t,s))$ are positive semidefinite by
+integrating products of indicators, and the product has the same
+property. A direct change of variable gives
+\[
+ \int P(t,s)\,\nu(\dd s)=\mu-2\int_0^t(1-2s)k(s)\dd s .
+\]
+Also
+\begin{align*}
+ &\int_0^t(1-2s)k(s)\dd s-
+ \int \min(t,s)|k(t)-k(s)|\,\nu(\dd s)\\
+ &\qquad =
+ \int_0^t(1-4s)k(s)\dd s+(3t^2-t)k(t)+2t\int_t^{1/2} k(s)\dd s\\
+ &\qquad \ge t^2 k(t) .
+\end{align*}
+For the last step integrate by parts using $s-2s^2\ge0$ and
+monotonicity. Thus the absolute row integral of the upper kernel
+is at most $\mu$. Its symmetry and the Schur bound prove the
+first inequality of \eqref{eq:main} at frequency zero.
+
+\section{The other frequencies}
+
+For an integer $n\ge1$ set $N=\pi n$ and $S_N(x)=\sin(Nx)/N$.
+The midpoint kernel of \eqref{eq:arcs} at frequency $n$ is
+\begin{equation}\label{eq:frequency}
+ K_n(t,s)=P_n(t,s)-C_n(t,s)(k(t)+k(s)),
+\end{equation}
+where
+\[
+ P_n=S_N(d)k(d)-S_N(l)k(l),\qquad
+ C_n=S_N(l)-S_N(d)=\frac{2}{N}\sin(N\min(t,s))\cos(N\max(t,s)).
+\]
+The same real kernel occurs at $-n$. Both terms in \eqref{eq:frequency}
+are linear in $k$, so it suffices to bound the operator norm by
+$2a$ for $k(x)=\boldsymbol 1_{\{\min(x,1-x)\le a\}}$ with
+$0<a\le1/2$. Indeed the original $k$ is a positive mixture of
+these functions and their integrals are $2a$.
+
+We bound Hilbert--Schmidt norms using $\nu$ on both variables.
+Since $|S_N(l)|\le\min(l,1-l)$ and $|S_N(d)|\le d$,
+\begin{align*}
+ \|S_N(d)k(d)\|_{\rm HS}^2&\le 8\int_0^a u^2(1/2-u)\dd u
+              =4a^3/3-2a^4,\\
+ \|S_N(l)k(l)\|_{\rm HS}^2&\le 8\int_0^a u^3\dd u=2a^4.
+\end{align*}
+Thus $\|P_n\|_{\rm HS}\le\sqrt{8/3}\,a^{3/2}$. For $n=1$ both
+terms being subtracted are nonnegative. For $n=2$ the integral of
+their product vanishes by $(t,s)\mapsto(1/2-t,1/2-s)$. Hence
+for $n=1,2$ we have the better bound $\sqrt{4/3}\,a^{3/2}$.
+
+For the other kernel use $|C_n|\le 2\min(t,s)$, giving
+\[
+ \|C_n(t,s)(k(t)+k(s))\|_{\rm HS}^2
+ \le32\int_0^a t^2(1/2-a+4(a-t))\dd t=\tfrac{16}{3}a^3 .
+\]
+On $0<a\le1/4$ these bounds suffice, since
+$(\sqrt{8/3}+\sqrt{16/3})\sqrt a<2$. For larger $a$ we instead use
+\begin{align*}
+ \|C_n(t,s)(k(t)+k(s))\|_{\rm HS}^2
+ &\le\|2C_n\|_{\rm HS}^2\\
+ &=\frac{128}{N^2}\int_0^{1/2}\cos^2(Ns)
+                      \int_0^s\sin^2(Nt)\dd t\dd s\\
+ &=\frac4{N^2}-\frac{32}{N^4}\boldsymbol 1_{\{n\ {\rm odd}\}} .
+\end{align*}
+The norm is therefore at most $1/\pi$ for $n=1,2$ and at most
+$2/(3\pi)$ for $n\ge3$. On $1/4\le a\le1/2$ we have
+\[
+ \sqrt{4/3}\,a^{3/2}+1/\pi<2a,\qquad
+ \sqrt{8/3}\,a^{3/2}+2/(3\pi)<2a
+\]
+by convexity and evaluation at the endpoints. This proves the
+claim on each nonzero frequency. Parseval gives the first
+inequality of \eqref{eq:main}. The last inequality follows from
+\[
+ \tfrac32\chi^2-\mu=(1-2\mu+4\mu^2)/6\ge1/8 .
+\]
+This completes the proof of Theorem~\ref{thm:main}.
+
+The isotropic susceptibility in Theorem~\ref{thm:main} includes
+the contribution of the squared magnetization within each sample.
+Thus this estimate does not bound the Hessian by the corresponding
+conditional connected susceptibility for a general random field.
+A nonzero dynamical bath also changes the two-pair formula
+\eqref{eq:arcs}.
+
+
+\end{document}

@@ -1,0 +1,278 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bi}{\boldsymbol\sigma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal I}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ep}{\epsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\clip}{clip}
+\numberwithin{equation}{section}
+\title[The field at the mark]{Which spin tests can distinguish a Pauli flip?}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N013}\par\smallskip
+{\raggedright\Large\bfseries Which spin tests can distinguish a Pauli flip?\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We test a reduction of the variational formula based on depolarization. A broad algebra of local observables and concentrating quadratic spin polynomials assigns zero information cost to a trial with positive exchange energy. The example allows arbitrary dependence of the coefficients on the signs and the marked site. Adding the clipped exchange field at the mark restores a positive quadratic lower bound for the cost on every state. A family of clipped fields with bounded coupling matrices recovers the exact quadratic pressure coefficient with a fourth-order error.
+\par\endgroup\smallskip
+
+
+\section{Two classes of tests}\label{sec:classes}
+Use the notation of \textup{[\BookPlace{N017}{N017}]}. Inputs are complete signed graphs with a marked vertex $i$. The algebra $\A$ of bounded equivariant matrix rules contains the marked Pauli matrices $U_a=\sigma_i^a$, $a=1,2,3$. The operator $\Pp$ averages the mark and $\Q_t$ independently depolarizes each qubit with factor $e^{-t}$. The admissible states $\omega\in\Omega$ satisfy $\omega\Pp=\omega$, use independent fair signs on scalar tests, and vanish on bounded sets of sizes. Let $J_{jl}=\ep_{jl}/\sqrt n$ for $j\ne l$ and $J_{jj}=0$. Write
+\begin{equation*}
+ W=\frac{1}{n\max(1,\|J\|_{\op}/16)}
+       \sum_{j<l}J_{jl}\sum_{a=1}^3\sigma_j^a\sigma_l^a .
+\end{equation*}
+For a unital norm-closed $*$-subalgebra $\mathcal C$ stable under $\Pp,\Q_t$ and containing the $U_a$, define
+\begin{align*}
+ B_{t,a,u}(X)&:=\Q_t\big(X+X^*-U_a(X+X^*)U_a
+                    -uXX^*-(1-u)U_a X^*XU_a\big),\\
+ \J_{\mathcal C}(\omega)&:=\frac14\sum_{a=1}^3\int_0^\infty\int_0^1(1-u)
+           \sup_{X\in\mathcal C}\omega(B_{t,a,u}(X))\dd u\dd t .
+\end{align*}
+As in \textup{[\BookPlace{N017}{N017}]}, rational positive times suffice with the nonincreasing extension after $u$ integration. For the Gaussian Heisenberg model with spin $\boldsymbol\sigma/2$, $g=\beta/4$ and $b=\log2$, the upper limiting pressure is
+\begin{equation*}
+ \overline P(g)= b+\max_{\omega\in\Omega}\{g\omega(W)-\J_{\A}(\omega)\}.
+\end{equation*}
+
+Define $\A_0$ as the smallest such subalgebra containing the following rules in $\A$.
+\begin{enumerate}
+\item All sums of matrices each supported on at most $k$ spins, with a uniform bound $C$ on the sum of operator norms. The numbers $k,C$ may depend on the rule. Supports and terms can depend on the whole signing and the mark.
+\item All polynomials of degree at most two in the Pauli matrices whose normalized tracial variance tends uniformly to zero. Equivalently write the polynomials as
+\begin{equation}\label{eq:poly}
+ cI+\sum_{j,a}v_{ja}\sigma_j^a+\sum_{j<l,a,b}T_{jl}^{ab}\sigma_j^a\sigma_l^b
+\end{equation}
+and require $\|v\|_2^2+\|T\|_2^2=o(1)$ uniformly over inputs of size $n$, with the Euclidean norms of the coefficient arrays. The equivalence follows from orthonormality of Pauli strings under normalized trace.
+\end{enumerate}
+In particular $\A_0$ contains $W$, whose squared coefficient norm is $O(1/n)$. Let $\A_1$ be the corresponding algebra obtained by adjoining for each integer $K>0$ and $a\le3$ the fields
+\begin{equation*}
+ Z_{i,K}^a:=\clip_K\left(\sum_{j\ne i}J_{ij}\sigma_j^a\right),\qquad
+ \clip_K(x):=\max(-K,\min(K,x)),
+\end{equation*}
+with clipping by spectral calculus. Each is a bounded computable rule. The unclipped sum has squared tracial norm $(n-1)/n$.
+
+For a real symmetric zero-diagonal matrix $T$ indexed by the vertices let
+\begin{equation*}
+ W_T:=\frac1n\sum_{j<l}T_{jl}\,\bi_j\cdot\bi_l,\qquad
+ Y_{a,i}(T):=\sum_{c\ne a}\sigma_i^c\sum_{j\ne i}T_{ij}\sigma_j^c .
+\end{equation*}
+Take $T$ to be a computable equivariant rule depending on the signing, independent of the mark, with uniformly bounded operator norm. Let $\A_2$ be the algebra obtained from $\A_1$ by adjoining $\clip_K(Y_{a,i}(T))$ for all such $T$, axes and positive integers $K$. The observable $W_T$ already belongs to $\A_0$, since $\|W_T\|_{\op}\le 3\|T\|_{\op}/2$ by diagonalizing each axis separately, and the sum of squares of its coefficients is $O(1/n)$.
+
+\begin{theorem}\label{thm:main}
+For any $0<\alpha<1/16$ there exists $\omega\in\Omega$ such that
+\begin{equation}\label{eq:counter}
+ w:=\omega(W)=\frac{\alpha}{8\exp(1)}>0,\qquad
+ \J_{\A_0}(\omega)=0,\qquad \J_{\A}(\omega)\ge w^2/3 .
+\end{equation}
+At $g=2w/3$ testing the cost only in $\A_0$ overestimates $\overline P(g)$ by at least $w^2/3$. In contrast, for every $\omega\in\Omega$,
+\begin{equation}\label{eq:positive}
+ \J_{\A_1}(\omega)\ge \frac{\omega(W)^2}{1536}.
+\end{equation}
+For the larger algebra,
+\begin{equation}\label{eq:sharp}
+ b+\max_{\omega\in\Omega}\{g\omega(W)-\J_{\A_2}(\omega)\}
+ = b+\tfrac34g^2+O(g^4)\qquad(g\downarrow0).
+\end{equation}
+\end{theorem}
+
+The first part includes the algebra generated just by the energy, the marked Pauli matrices and the scalar rules under the stated operations. Thus simply closing these quantities under products and depolarization loses the information cost. The second part detects any nonzero energy. The last estimate controls the gap to the full pressure at high temperature. Equality for all temperatures with either enlarged algebra is open here.
+
+\section{The trial state}\label{sec:trial}
+For a fixed signing put $\Sigma=I+\alpha J$ if $\|J\|_{\op}\le16$, and $\Sigma=I$ otherwise. Draw a centered Gaussian vector $z$ with covariance $\Sigma$. Use the separable state
+\begin{equation}\label{eq:trial}
+ \rho_{\ep,t}:=\E_z\bigotimes_{j=1}^n
+      \frac{I+s_t\sin(z_j)\sigma^3}2,\qquad s_t:=\tfrac12e^{-t},\qquad
+ \rho_\ep:=\rho_{\ep,0}.
+\end{equation}
+Thus $\rho_{\ep,t}=\Q_t(\rho_\ep)$. This smooth variant of the Gaussian sign trial of \textup{[\BookPlace{N012}{N012}]} keeps both eigenvalues of each product factor at least $1/4$. With $m_j=s_t\sin(z_j)$ one has
+\begin{equation*}
+ \E m_j=0,\qquad
+ \E m_j m_l=s_t^2 e^{-1}\sinh(\Sigma_{jl}).
+\end{equation*}
+Indeed use the two Gaussian characteristic functions for $z_j-z_l$ and $z_j+z_l$. On the event $\|J\|_{\op}\le16$, all the pair terms in $\Tr\rho_\ep W$ have the same sign after multiplication by $J_{jl}$. Consequently
+\begin{equation*}
+ \E_\ep\Tr\rho_\ep W
+ =\Pr(\|J\|_{\op}\le16)\,\frac{n-1}{8\sqrt n\,\exp(1)}\sinh(\alpha/\sqrt n)
+ \longrightarrow w,
+\end{equation*}
+by the net estimate in \textup{[\BookPlace{N017-s6}{N017}, Section 6]}. Any subsequential limit of the states $X\mapsto\E_\ep\Tr\rho_\ep(\Pp X)(\ep)$ on $\A$ is in $\Omega$ and gives $W$ this value. Fix one such $\omega$.
+
+Write $\|X\|_{\rho,2}^2:=\Tr\rho X^*X$. The following estimates hold uniformly in the signing, mark and $t\ge0$.
+
+\begin{lemma}\label{lem:bounds}
+For every fixed $k$, the reductions of $\rho=\rho_{\ep,t}$ on at most $k$ sites are within $O_k(n^{-1/2})$ of the tracial density in trace norm. For a matrix $Y$ supported on these sites and any $X$,
+\begin{equation}\label{eq:right}
+ \|XY\|_{\rho,2}\le 3^{k/2}\|Y\|_{\op}\|X\|_{\rho,2}.
+\end{equation}
+There is an absolute $C$ such that every polynomial $A$ of the form \eqref{eq:poly} satisfies
+\begin{equation}\label{eq:conc}
+ \|A-(\Tr\rho A) I\|_{\rho,2}^2
+     \le C(\|v\|_2^2+\|T\|_2^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a set of at most $k$ sites the restricted Gaussian covariance differs from identity by $O_k(n^{-1/2})$ in norm, with zero trace difference. Its relative entropy against the standard Gaussian is minus half the log determinant, hence $O_k(n^{-1})$ by Taylor expansion. Applying Pinsker's inequality and averaging the product densities in \eqref{eq:trial} proves the trace norm estimate, since independent coordinates give the tracial reduction. Each product component $\tau$ satisfies $Y\tau Y^*\le3^k\|Y\|_{\op}^2\tau$, by the interval $[1/4,3/4]$ for each one-site eigenvalue. Average this inequality to obtain \eqref{eq:right}.
+
+For \eqref{eq:conc}, first note that $\|\E mm^{\mathsf T}\|_{\op}$ is uniformly bounded. On a good signing its off-diagonal part is a scalar multiple of $J$ with bounded coefficient $s_t^2 e^{-1}\sqrt n\,\sinh(\alpha/\sqrt n)$, and otherwise it vanishes. Group terms in \eqref{eq:poly} by axes. By the squared triangle inequality it suffices to handle a linear sum in one axis and one sum $\sum_{j<l} T_{jl}\sigma_j^a\sigma_l^b$, separately. Absorb a fixed factor for the number of groups. Work conditionally on $z$ and write $\sigma_j^a=\delta_{a3}m_j I+B_j^a$. The matrices $B_j^a$ are centered in their product factors and have norm at most two. Products of centered matrices on distinct supports are orthogonal in the product state's matrix inner product whenever their sets of active sites differ, since a site appearing in just one set gives a centered factor.
+
+For the linear sum the conditional variance is bounded by four times the squared coefficient norm. Its conditional mean has variance of the same order by the bound on $\E mm^{\mathsf T}$. For the quadratic sum, extend $T$ by zero below and on the diagonal. The centered two-site part has conditional squared norm at most $16\|T\|_2^2$. The one-site pieces have coefficients from $Tm$ and $T^{\mathsf T}m$, each with mean squared Euclidean norm at most $C\|T\|_2^2$. The remaining conditional mean vanishes unless $a=b=3$. In that case it equals $m^{\mathsf T}Tm$. Gaussian Poincar\'e applied to its real and imaginary parts bounds its variance by
+\begin{equation*}
+ \|\Sigma\|_{\op}\,\E\left\|
+    \operatorname{diag}(s_t\cos z_j)(T+T^{\mathsf T})m
+ \right\|_2^2\le C\|T\|_2^2 .
+\end{equation*}
+The decomposition into mean conditional variance and variance of the conditional mean proves \eqref{eq:conc}.
+\end{proof}
+
+\section{Closure of the indistinguishable tests}\label{sec:zero}
+Call a family of matrices local for the purpose of this proof if it has the sum representation in item 1 with $k,C$ uniform over all its indices. The indices here may include $t$, the signing and the mark. The approximants below need no computability condition. Finite sums and products of such families remain local, with the support sizes added under multiplication and the norm budgets multiplied. The operations $\Pp,\Q_s$ preserve locality. For $\Q_s$ this uses contractivity and preservation of supports. By \eqref{eq:right}, right multiplication by any member of such a family has norm at most $3^{k/2}C$ in the weighted norm.
+
+For any finite expression $X$ built from items 1 and 2 by algebra operations, $\Pp$ and $\Q_s$, there is a local family $X^\circ_{\ep,i,t}$ with
+\begin{equation}\label{eq:flat}
+ \sup_{\ep,i,t}\|X(\ep,i)-X^\circ_{\ep,i,t}\|_{\rho_{\ep,t},2}\longrightarrow0 .
+\end{equation}
+For item 1 use the expression itself. For item 2 take the scalar expectation from \eqref{eq:conc}, uniformly bounded by the operator norm bound on the rule. Adjoints can be taken on the generators by pushing them through each operation. Sums are immediate. For a product $XY$ expand
+\begin{equation*}
+ XY-X^\circ Y^\circ=X(Y-Y^\circ)+(X-X^\circ)Y^\circ .
+\end{equation*}
+The first term is controlled by bounded left multiplication, the second by the right multiplication estimate. Averaging the mark preserves \eqref{eq:flat} since $\rho_{\ep,t}$ does not depend on the mark. To apply $\Q_s$ use the approximant $\Q_s(X^\circ_{\ep,i,t+s})$ and the Schwarz inequality
+\begin{equation*}
+ \|\Q_s B\|_{\rho_{\ep,t},2}^2\le\|B\|_{\rho_{\ep,t+s},2}^2 .
+\end{equation*}
+This proves the assertion by induction.
+
+For the approximant, each summand and its conjugate by $\sigma_i^a$ have the same normalized trace on their support. By the first estimate of Lemma~\ref{lem:bounds}, the expectation of their difference is $O_k(n^{-1/2})$ times the operator norm of the summand. This passes to the sum by the uniform budget. The error in \eqref{eq:flat} also vanishes after conjugation by \eqref{eq:right} with $k=1$. Therefore for every positive rational time
+\begin{equation*}
+ \omega(\Q_t X)=\omega(\Q_t(U_a X U_a)).
+\end{equation*}
+Both functionals are continuous in operator norm, so this holds throughout $\A_0$. Hence the linear part of every test vanishes, and $X=0$ attains the supremum. This proves $\J_{\A_0}(\omega)=0$.
+
+The quadratic pressure estimate $\overline P(g)\le b+3g^2/4$ follows by Gaussian integration by parts and the Pauli identity for $\sum_{j<l}(\bi_j\cdot\bi_l)^2$, as in \textup{[\BookPlace{N012-s1}{N012}, Section 1]}. Test the full and restricted pressure formulas at $g=2w/3$ with the state above. This gives both the last inequality of \eqref{eq:counter} and the asserted pressure gap.
+
+\section{A universal test of the exchange field}\label{sec:star}
+Fix any $\omega\in\Omega$ and write $e=\omega(W)$, $\eta_t=\omega\Q_t$. At axis $a$ use
+\begin{equation*}
+ Y_{a,K}=\sum_{c\ne a}\sigma_i^c Z_{i,K}^c,\qquad
+ U_a Y_{a,K}U_a=-Y_{a,K}.
+\end{equation*}
+Each summand is self-adjoint since the field excludes $i$. For every positive rational $t$ we claim
+\begin{equation}\label{eq:field}
+ \eta_t(Y_{a,K}^2)\le B:=4\cdot16^2,\qquad
+ \lim_{K\to\infty}\sum_a\eta_t(Y_{a,K})=4e^{-2t}e .
+\end{equation}
+Indeed for each $c$, before clipping write $Z_i^c=\sum_{j\ne i}J_{ij}\sigma_j^c$. Commutation in a fixed axis gives
+\begin{equation*}
+ \Pp\big((Z_{i,K}^c)^2\big)\le \Pp\big((Z_i^c)^2\big)\le\|J\|_{\op}^2 I .
+\end{equation*}
+On good signings this is bounded by $16^2I$. On other signings use the uniform bound $K^2 I$ before sending $K$ to infinity. The scalar indicator of the bad event is computable, since the threshold comparison reduces to positive semidefiniteness of a rational matrix after squaring $J$. Its $\omega$ expectation vanishes by sign averaging and the net estimate. The square of a sum of two self-adjoint matrices is at most twice the sum of their squares. This proves the first bound in \eqref{eq:field}, since $\Pp$ commutes with $\Q_t$.
+
+For the second use $|x-\clip_K(x)|\le x^2/K$. At each axis the root average of the error after multiplication by $\sigma_i^c$ is bounded in operator norm by $16^2/K$ on good signings. There $\sum_a \Pp\sum_{c\ne a}\sigma_i^c Z_i^c=4W$. For the difference between the clipped sum and $4W$ on bad signings use boundedness at fixed $K$ as above. Finally $\Q_t W=e^{-2t}W$. This proves \eqref{eq:field}.
+
+In the test at $a$ take $X=\lambda Y_{a,K}$ with real $\lambda$. Its expectation is
+\begin{equation*}
+ 4\lambda\eta_t(Y_{a,K})-\lambda^2\eta_t(Y_{a,K}^2) .
+\end{equation*}
+Optimization gives a lower bound $4\eta_t(Y_{a,K})^2/B$, independent of $u$. Integrating $(1-u)$, summing over axes and using Cauchy--Schwarz and \eqref{eq:field} shows
+\begin{equation*}
+ \J_{\A_1}(\omega)
+ \ge \frac1{6B}\int_0^\infty(4e^{-2t}e)^2\dd t
+ =\frac{2e^2}{3B}.
+\end{equation*}
+The continuous pointwise lower bound on rational times passes to the monotone extensions. This proves \eqref{eq:positive}.
+
+
+\section{An entropy bound using only the correlation matrix}\label{sec:matrix}
+Write $\tr_n$ for the normalized trace on the $n$-dimensional site index space, and $\circ$ for entrywise product. For symmetric $T$ with zero diagonal put
+\begin{equation*}
+ S_T:=T^2-\operatorname{diag}(T^2)-T\circ T .
+\end{equation*}
+Here $\operatorname{diag}$ retains just the diagonal. Direct Pauli multiplication gives the identities
+\begin{equation}\label{eq:sums}
+ \sum_a\Pp Y_a(T)=4W_T,\qquad
+ \sum_a\Pp Y_a(T)^2=6\tr_n(T^2)I+4W_{S_T}.
+\end{equation}
+In the second formula $\Pp$ acts on the square. Indeed set $Z_i^c(T)=\sum_j T_{ij}\sigma_j^c$. The same-axis terms in the sum of the three squares give $2\sum_c Z_i^c(T)^2$. The two distinct axes in each square give the commutator of their fields multiplied by the product of the two marked Pauli matrices. By the Pauli relations this equals $-2\sum_j T_{ij}^2 \sigma_i^a\sigma_j^a$ for the missing axis $a$. Averaging proves \eqref{eq:sums}.
+
+\begin{lemma}\label{lem:matrix}
+Every finite $n$-qubit density $\rho$ satisfies
+\begin{equation}\label{eq:finite}
+ b+\frac1n\Tr\rho\log\rho\ge
+ \frac12\Tr\rho W_T-\frac1{12}\Tr\rho W_{S_T}-\frac3{16}\tr_n T^2
+\end{equation}
+for every real symmetric zero-diagonal $T$. For every admissible $\omega$ and uniformly bounded computable equivariant $T$ as above, one also has
+\begin{equation}\label{eq:infinite}
+ \J_{\A_2}(\omega)\ge
+ \tfrac12\omega(W_T)-\tfrac1{12}\omega(W_{S_T})-\tfrac3{16}\omega(\tr_n T^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In finite volume use the entropy identity of \textup{[\BookPlace{N017-s2}{N017}, Section 2]} and test the flip at $a$ by $X=rY_a(T)$ with $r=e^{-2t}$. Conjugation by $U_a$ negates this matrix. The integrand of the bound after integration in $u$ and summation over axes is therefore
+\begin{equation*}
+ \frac18\left(16r^2\Tr\rho W_T-6r^2\tr_n T^2-4r^3\Tr\rho W_{S_T}\right).
+\end{equation*}
+Here we used \eqref{eq:sums} and $\Q_t W_T=r W_T$. Integrating in $t$ gives \eqref{eq:finite}.
+
+For \eqref{eq:infinite} first clip each $Y_a(T)$ at level $K$ before multiplying it by $r$. Clipping preserves the sign reversal and can only decrease the square in operator order. The mark-averaged linear error is bounded in norm by $K^{-1}\|\Pp Y_a(T)^2\|_{\op}\le4K^{-1}\|T\|_{\op}^2$, using the two-axis square bound in Section~\ref{sec:star}. Thus the same pointwise lower estimate holds on rational times after taking $K\to\infty$, with $\omega$ in place of the finite expectation. The right side is continuous in time, so it bounds the monotone extensions from below. Integration proves \eqref{eq:infinite}.
+\end{proof}
+
+At a fixed size \eqref{eq:finite} gives a semidefinite upper bound on pressure. For $C_{jl}:=\frac13\sum_a\Tr\rho\,\sigma_j^a\sigma_l^a$, one has $C\succeq0$, $C_{jj}=1$ and $C_{jl}\le1/3$ when $j\ne l$. Positivity is the expectation of a sum of squares, and the upper bound uses the top eigenvalue one of $\bi_j\cdot\bi_l$. Let $\mathcal C_n$ consist of all real symmetric matrices satisfying these three constraints. Define
+\begin{equation*}
+ \Psi(C):=\sup_T\left\{
+  \tfrac34\tr_n(T C)-\tfrac1{16}\tr_n(T^2)
+ -\tfrac18\tr_n(T^2 C)+\tfrac18\tr_n((T\circ T)C)\right\}
+\end{equation*}
+with the same real symmetric zero-diagonal convention. This is \eqref{eq:finite} maximized over $T$, since $\Tr\rho W_T=\tfrac32\tr_n(TC)$. Thus for every fixed coupling matrix $J$, including Gaussian realizations,
+\begin{equation}\label{eq:sdp}
+ \frac1n\log\Tr e^{ngW_J}
+ \le b+\max_{C\in\mathcal C_n}\left\{\tfrac{3g}{2}\tr_n(JC)-\Psi(C)\right\}.
+\end{equation}
+The three quadratic terms sum to at most $-\tr_n(T^2)/48$ by positivity of $C$ and the off-diagonal cap. Writing the objective inside $\Psi$ as $2z(C)^{\mathsf T}v-v^{\mathsf T}M(C)v$ in the free entries $v$ of $T$, the coefficients are affine in $C$ with $M(C)$ positive definite. The epigraph $\Psi(C)\le s$ is the positive semidefinite constraint with blocks $M(C),z(C),z(C)^{\mathsf T},s$ by Schur complementation. The largest block has order $\binom n2+1$. This relaxation makes no assumption that every feasible $C$ is a physical spin correlation matrix.
+
+\section{The quadratic pressure coefficient}\label{sec:coefficient}
+Write $B=J/\max(1,\|J\|_{\op}/16)$ in the sign model, so $W_B=W$ and $\|B\|_{\op}\le16$. For rational $0<g\le1/128$ solve
+\begin{equation}\label{eq:fixed}
+ T=2gB+\tfrac16 S_T .
+\end{equation}
+This is a contraction on the ball $\|T\|_{\op}\le64g$ in the space of real symmetric zero-diagonal matrices. Indeed $\|S_T\|_{\op}\le3\|T\|_{\op}^2$ and
+\begin{equation*}
+ \|S_T-S_R\|_{\op}\le3(\|T\|_{\op}+\|R\|_{\op})\|T-R\|_{\op},
+\end{equation*}
+since an entrywise product is a compression of a tensor product. Hence the map takes the ball into itself and has Lipschitz constant at most $64g\le1/2$. Iteration from zero gives a bounded computable equivariant matrix rule. Uniformly over sizes and signings,
+\begin{equation*}
+ T=2gB+\tfrac23g^2 S_B+O(g^3)
+\end{equation*}
+in operator norm by one further substitution. Equation \eqref{eq:fixed} cancels the two energy terms of \eqref{eq:infinite} against $g\omega(W)$, giving
+\begin{equation*}
+ g\omega(W)-\J_{\A_2}(\omega)\le\tfrac3{16}\omega(\tr_n T^2)
+ =\tfrac34g^2+O(g^4).
+\end{equation*}
+In fact $\omega(\tr_n B^2)=1$ by the sign norm tail estimate, and $\omega(\tr_n B S_B)=0$ since replacing all signs by their negatives preserves the signing law and changes the sign of this scalar rule. The uniform estimate extends to real $g$ by continuity of the supremum with bounded energy. The same cancellation proves the same upper bound for the sign average of \eqref{eq:sdp} at the clipped matrix $B$.
+
+For the reverse bound the restricted maximum is at least the true upper limiting pressure. By the high-temperature expansion of \textup{[\BookPlace{O022-s7}{O022}, Section 7]} with $\beta=4g$, this pressure is $b+3g^2/4-g^4/2+O(g^6)$. This proves \eqref{eq:sharp}. The comparison does not determine the fourth-order coefficient of the restricted maximum.
+
+The concrete next question is whether the explicit noisy-state tests of \textup{[\BookPlace{N011-s3}{N011}, Section 3]} can be approximated in $\A_2$ with a vanishing error in the expected largest eigenvalue of the difference after averaging over the mark. The counterexample rules out $\A_0$ for this task. The enlarged algebra passes the quadratic pressure test. Its sufficiency beyond that test has not been established.
+
+
+\end{document}

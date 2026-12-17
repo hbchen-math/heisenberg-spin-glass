@@ -1,0 +1,469 @@
+\chapter{The scalar saddle}\label{ch:08}
+
+Suppose the covariance of the last Gaussian increment in the one-spin problem is $\lambda l\id_3$, where $\lambda=g^2$. At mass one the increment can be integrated before taking the logarithm. Wick's rule then adds the constant $l$ to the pair kernel in Pauli units. We have a choice of where to stop the path. The useful choice leaves some room between the end of the increasing path and the minimum of the thermal kernel. On that interval one can vary the temperature while leaving the domain of the variational problem fixed.
+
+\section{Two time variables}\label{08:domain}
+
+\symdef{08:mass}
+\symdef{08:z}
+Write $Z(z,h)$ for the trace of Section~\ref{07:scalar} with the additional propagator $\exp(lh\cdot\sigma)$ on each gap of length $l$. Let $\mathcal H$ be the space of that section. For $e\ge0$, take $c\in\mathcal H$ with $c\ge e$ almost everywhere and a probability $\xi$ on $[0,e]$. Put $u(t)=\xi([0,t])$ and let $q$ be its quantile. A scalar source $s$ is a nonnegative finite mixture, allowing general finite measures, of the functions $k_\omega$ of Section~\ref{07:scalar}. It adds the local pair coefficient $\lambda s\id_3/2$ at every site. Write $p_N(\beta,s)$ for the resulting pressure with the free auxiliary traces divided out. We mostly take $s=0$.
+
+\symdef{08:pde}
+There are two times in the following problem. The argument of $c$ is a separation on the imaginary time circle. The argument of $u$ is the amount of scalar covariance already used, in units of $\lambda$. Put
+\begin{equation}\label{08:pde}
+ -\partial_tF_t=\tfrac\lambda2(\Delta F_t+u(t)|\nabla F_t|^2)
+ \quad\text{and}\quad F_e(h)=\log Z(\lambda(c+s-e),h).
+\end{equation}
+\symdef{08:S}
+The differential operators act on $h\in\R^3$. On an interval of length $l$ with $u=a$, propagate backwards by $f\mapsto a^{-1}\log\E\exp(a f(h+g\sqrt l\,Y))$, where $Y$ is standard Gaussian in dimension three. At $a=0$ take expectation. For general $u$ take step limits. Define
+\begin{equation}\label{08:score}
+ S^e_{g,s}(c,\xi)=F_0(0)-\frac{3\lambda}4\|c\|_2^2+
+              \frac{3\lambda}2\int_0^e t(1-u(t))\dd t .
+\end{equation}
+The integral is half of $\int_0^1q(a)^2\dd a$. In particular a unit mass at zero gives the zero-path functional $F_g(c)$ of Chapter~\ref{ch:07} when $s=0$.
+
+\paragraph{The physics normalization.}
+The zero-source functional is the replica expression of Kavokine, M\"uller, Georges and Parcollet \cite[Supplemental Material, eqs.~(41), (46)--(47)]{KMGP}. Write $b$ for physical inverse temperature, $J^2/N$ for the variance of an exchange, $Q$ for the diagonal correlation per component on the unit circle, $q_{\rm ph}$ for the inter-replica correlation per component and $f_{\rm ph}$ for the free energy per site. Set
+\begin{equation*}
+ \beta=bJ,\qquad c=4Q,\qquad q=4q_{\rm ph},\qquad d=q(1),\qquad h=b h_{\rm ph}/2 .
+\end{equation*}
+The terminal interaction on Pauli matrices has coefficient $b^2J^2(Q-q_{\rm ph}(1))/8=\lambda(c-d)/2$. In the backward recursion a field increment of covariance $J^2\Delta q_{\rm ph}\id_3$ becomes one of covariance $\lambda\Delta q\id_3$. Thus in their formula, denoting the initial one-spin value by $\phi(0,0)$, one obtains
+\begin{equation*}
+ -b f_{\rm ph}=\phi(0,0)-\frac{3b^2J^2}{4}\left(\int_0^1 Q^2-\int_0^1q_{\rm ph}^2\right)
+ =S^d_{g,0}(c,\xi)
+\end{equation*}
+when $\xi$ is the law of $q(U)$ for $U$ uniform. This change of variables concerns the functional. To deduce a statement about the quenched pressure we still have to justify the reduction to a scalar response and select the saddle.
+
+\symdef{08:field}
+Use a standard Brownian motion $W$ in $\R^3$ to define
+\begin{equation}\label{08:sde}
+ \dd X_t=g\dd W_t+\lambda u(t)m_t\dd t,\qquad X_0=0,\qquad
+ m_t=\nabla F_t(X_t)\quad\text{and}\quad L_t=\nabla^2F_t(X_t).
+\end{equation}
+\symdef{08:d}
+A \emph{scalar candidate} at $(g,s)$ consists of $(c,d,\xi)$ with $c$ physical of mass one and $c-d$ physical. This means that the two kernels are positive mixtures of $k_\omega$, of masses $1$ and $1-d$. Use \eqref{08:pde}--\eqref{08:sde} at $e=d$. Require $\xi$ to minimize at $c$, the unrestricted thermal derivative $D_c S^d_{g,s}$ to vanish, and
+\begin{equation}\label{08:cut}
+ \E|m_t|^2=3t\quad(t\in\supp\xi\cup\{d\})\quad\text{and}\quad
+ \lambda\E\|L_d\|_F^2\le3 .
+\end{equation}
+All these tests refer to the same solution of \eqref{08:pde}.
+
+\begin{theorem}[\caverify]\label{08:saddle}
+\symdef{08:v}
+For every $g>0$ there is a scalar candidate. For $0<\beta\le10$ it is unique. Write $(c_*,d,\xi_*)$ for it in this range, $m_*=c_*(1/2)$ and $v(g,s)=S^d_{g,s}(c_*,\xi_*)$. Then $d<m_*$, and for every $e\in[d,m_*]$,
+\begin{equation}\label{08:saddleformula}
+ v(g,s)=\max_{c\ge e}\min_{\xi}S^e_{g,s}(c,\xi)
+       =\min_{\xi}\sup_{c\ge e}S^e_{g,s}(c,\xi).
+\end{equation}
+The unique saddle is $(c_*,\xi_*)$ with the same probability on the enlarged interval. As $e$ increases from zero, the first maximum in \eqref{08:saddleformula} decreases strictly up to $d$, is constant on $[d,m_*]$, and is strictly below $v(g,s)$ for $e>m_*$.
+
+There exists $\delta>0$ such that at zero source, for $0<\beta\le8.20+\delta$,
+\begin{equation}\label{08:quenched}
+ p(\beta)=v(g,0)\quad\text{and one may take}\quad e=.305\quad\text{in \eqref{08:saddleformula}} .
+\end{equation}
+In the interior the derivative is locally Lipschitz and
+\begin{equation}\label{08:pprime}
+ p'(\beta)=\frac{3g}8\left(\|c_*\|_2^2-\int_0^1q_*(a)^2\dd a\right).
+\end{equation}
+At $\beta=0$ the value in \eqref{08:quenched} extends by $\log 2$.
+\end{theorem}
+
+The distinct upper endpoints in this theorem are important. The number $10$ concerns the geometry of a scalar variational problem. The assertion about $p$ requires a comparison with matrix solutions. We carry out the two arguments separately.
+
+\section{Minimization over the probability}\label{08:min}
+
+For $z\ge0$ the swap expansion of Section~\ref{07:chords} leaves the factor $2\cosh(x|h|)$ on a loop of length $x$. Hence, with the zero-field loop law at $z$ and the random signed length $X$ of Lemma~\ref{07:marks},
+\begin{equation*}
+ Z(z,h)/Z(z,0)=\E e^{|h|X}\quad\text{and}\quad
+ Z(z,h)\ge2e^{-\int z/2}\cosh |h|.
+\end{equation*}
+The lower bound uses the empty interchange configuration. Both signs of $X= \pm1$ have positive probability. Thus $\phi=\log Z(z,\cdot)$ has strictly positive radial second derivative by the tilted variance formula. At radius $r>0$ its first derivative is the average of $|X|\tanh(r|X|)$ under the tilt $\cosh(rX)$. It belongs to $(0,1)$. The two tangential eigenvalues of the Hessian equal this derivative divided by $r$. At zero all three eigenvalues equal $\E X^2>0$.
+
+Field differentiation of a Gaussian step averages the gradient under its exponential tilt. The Hessian is the averaged Hessian plus the mass times the tilted covariance of the gradient. In particular $|\nabla F| \le1$ and $\nabla^2F$ is positive definite. We specify the regularity used in passing from steps.
+
+\begin{proposition}[Regularity and the terminal inequality]\label{08:regular}
+On bounded sets of nonnegative $L^2$ pair inputs, bounded $g$ and bounded lengths, the step recursion has uniform bounds for each fixed positive order of field derivatives and for derivatives in the pair input on a common small neighborhood. The functions and their field derivatives converge under $L^1$ approximation of $u$, with the corresponding convergence in the forward equation. The positive field Hessian persists in the limit. For continuous nonnegative even $z$ and every $h$,
+\begin{equation*}
+ |\nabla^3\log Z(z,h)|^2<2\tr\big((\nabla^2\log Z(z,h))^3\big).
+\end{equation*}
+\end{proposition}
+\begin{proof}
+The step bounds and convergence are proved in \BookPlace{P164-s2}{[P164, Section~2]}. The lower bound for the trace above makes the signed kernel neighborhood uniform in $h$. In iterating the Hessian formula, the sum of the expected conditional covariances is bounded by the second moment of the terminal gradient, by the martingale variance identity. Thus the bound is independent of the number of steps. The Hessian dominates the conditional mean terminal Hessian, which remains strictly positive on each direction in the limit by bounded drift and positivity on compact field balls. For the strict terminal inequality apply \BookPlace{O103-t1.1}{[O103, Theorem~1.1]}. The field rescaling multiplies both sides by the same sixth power. Tensor norms here and below are Euclidean over all indices.
+\end{proof}
+
+\begin{lemma}\label{08:variation}
+\symdef{08:G}
+At fixed input and $g>0$ the minimum in $\xi$ is attained and unique. Set $G(t)=\E|m_t|^2/3-t$ and $W_e(r)=\int_r^e G(t)\dd t$. A probability is minimizing if and only if its support is contained in the minimum set of its own $W_e$. One has
+\begin{align}
+ \partial_{\widetilde u-u}S^e_{g,s}
+ &=\tfrac{3\lambda}2\int_0^e(\widetilde u-u)(t)G(t)\dd t,\label{08:direction}\\
+ G'(t)&=\tfrac\lambda3\E\|L_t\|_F^2-1,\nonumber\\
+ G''(t)&=\tfrac{\lambda^2}3\E\big[|\nabla^3F_t(X_t)|^2-2u(t)\tr L_t^3\big]\quad\text{almost everywhere}.\label{08:gsecond}
+\end{align}
+The first derivative of $G$ is absolutely continuous.
+\end{lemma}
+\begin{proof}
+For each progressively measurable $v$ with $|v|\le1$, apply It\^o's formula to $F_t$ along the trajectory with drift $\lambda u v$. Completing the square gives
+\begin{equation*}
+ F_0(0)=\sup_v\E\left[\phi\left(gW_e+\lambda\int_0^e u(t)v_t\dd t\right)
+                  -\frac\lambda2\int_0^e u(t)|v_t|^2\dd t\right],
+\end{equation*}
+where $\phi=F_e$. The loss is the expected integral of $\lambda u/2$ times the squared distance from the field gradient along that trajectory. The feedback $v=m$ attains the supremum. Each expression is convex in $u$. Use the feedback for the midpoint of $u_1,u_2$ in both expressions. Since $\dd m_t=gL_t\dd W_t$ by differentiating \eqref{08:pde}, and $m_0=0$, the terminal arguments differ by
+\begin{equation*}
+ \lambda g\int_0^e\left(\int_t^e (u_2-u_1)(r)\dd r\right)L_t\dd W_t .
+\end{equation*}
+The second moment is positive when the two distributions differ, by It\^o isometry and strict positivity of the Hessian. Strict convexity of $\phi$ proves strict midpoint convexity. Helly compactness of the distribution functions in $L^1$ and continuity give existence and uniqueness.
+
+Linearize \eqref{08:pde} along the segment to $\widetilde u$. The variation has terminal value zero and source $\lambda(\widetilde u-u)|\nabla F|^2/2$ under the diffusion \eqref{08:sde}. Integrating and adding the penalty gives \eqref{08:direction}. Fubini rewrites it as $3\lambda\int W_e\,\mathrm d(\widetilde\xi-\xi)/2$, giving the support criterion by convexity. Finally
+\begin{equation*}
+ \dd L_t=g\nabla^3F_t(X_t)[\dd W_t]-\lambda u(t)L_t^2\dd t .
+\end{equation*}
+The square rules for $m_t$ and $L_t$ prove the remaining formulas. Proposition~\ref{08:regular} justifies the limit from steps in their integrated forms.
+\end{proof}
+
+At every support point $r<e$ one has $G(r)=0$ and $G'(r)\le0$, using $G(0)=0$ at the left boundary. At a supported right endpoint $G(e)\ge0$, and $G'(e)\le0$ if $G(e)=0$ and $e>0$. Above the last support point Gaussian pairing gives
+\begin{equation}\label{08:padding}
+ F_t(h)=\log Z(\lambda(c+s-t),h).
+\end{equation}
+For continuous input the strict inequality of Proposition~\ref{08:regular} and \eqref{08:gsecond} give $G''<0$ there. In particular $G(e)=0$ at a positive endpoint forces that endpoint into the support. For a candidate, extending the measure to $[0,e]$ with $d\le e\le c(1/2)$ preserves the score and the thermal derivative by \eqref{08:padding}. It preserves minimality as well. Indeed $G(d)=0$, $G'(d)\le0$ by \eqref{08:cut}, and $G<0$ on $(d,e]$. In \eqref{08:direction} the variation below $d$ is nonnegative by projecting the competing probability onto $[0,d]$. Above $d$ the variation is nonnegative since $\widetilde u\le1=u$.
+
+\section{The endpoint as an unknown}\label{08:endpoint}
+
+Fix a physical scalar kernel $B$ of mass at most one. At $c=B+e$ use the minimizing law and let $r_e$ be the average, under the terminal field $X_e$, of the uncentered normalized two-mark trace, averaged also over the three common axes. Write $p_e=\E|m_e|^2/3$. In these symbols $p_e$ is a moment, unrelated to the size-indexed pressure.
+
+\begin{proposition}[Connected response]\label{08:response}
+For $0\le e\le1/3$ and physical $s$ the outputs $p_e,r_e$ vary continuously in $(e,B)$, using $L^2$ for kernels. The difference $r_e-p_e$ is physical of mass $1-p_e$, and
+\begin{equation*}
+ \nabla_c S^e_{g,s}(B+e,\xi)=\tfrac{3\lambda}2(r_e-B-e)
+\end{equation*}
+at the minimum.
+\end{proposition}
+\begin{proof}
+Apply the auxiliary realization in \BookPlace{P164-t3.1}{[P164, Lemma~3.1]} with pair input $B+s$. In each finite realization center a Pauli mark $A$ by subtracting its Gibbs mean. In the eigenbasis of the density matrix, the resulting two-point function has weights $(p_i+p_j)|A_{ij}|^2/2$ at frequencies $|\log p_i-\log p_j|$, where $p_i$ are the eigenvalues and $A$ now denotes the centered matrix. The limit retains the mass because the limiting marked trace is continuous at coincident marks. Averaging over the three axes and then the terminal field subtracts exactly $p_e$ and leaves mass $1-p_e$. Differentiating the terminal trace inserts one pair. The step gradients propagate by conditional expectation under the same field law. This gives the stated derivative after including the penalty.
+
+To compare different positive lengths rescale $t=e x$ and use the unit interval. By Helly compactness every sequence of minimizing distribution functions has an $L^1$ convergent subsequence there. The rescaled equation has coefficient $\lambda e/2$, so the recursion estimates in Proposition~\ref{08:regular} give continuity of the score, its thermal derivative and the terminal second moment along the subsequence. Testing against each fixed law on the unit interval shows that the limit minimizes. Uniqueness identifies it. At length zero the rescaled recursion converges to its terminal trace uniformly in the law, with its derivatives, and $X_e\to0$ in mean square. This is also the continuity argument of \BookPlace{P158-s2}{[P158, Section~2]}.
+\end{proof}
+
+The physical kernels of mass at most one form the compact convex set $\mathcal R_{\le1}$ used in Proposition~\ref{07:analytic}. On its product with $[0,1/3]$ take the map with components
+\begin{equation*}
+ B'=r_e-p_e\quad\text{and}\quad
+ e'=\operatorname{proj}_{[0,1/3]}
+ \begin{cases}
+ e+p_e/e-1,&e>0,\\
+ \lambda\chi_B^2-1,&e=0 ,
+ \end{cases}
+\end{equation*}
+where $\chi_B\id_3=\nabla^2\log Z(\lambda(B+s),0)$. The bounded drift gives $X_e=gW_e+O(e)$ in every fixed $L^j$. Taylor expansion at zero gives $m_e=g\chi_B W_e+O(e)$ in $L^2$ uniformly in $B$, so the map is continuous at zero. At a Schauder fixed point $e<1/3$ since $p_e<1/3$. For $e>0$ one has $p_e=e$ and hence the cut tests by Lemma~\ref{08:variation} and the sign following \eqref{08:padding}. At zero the projection requires $\lambda\chi_B^2\le1$, precisely the remaining test. In both cases $c=r_e$ gives stationarity by Proposition~\ref{08:response}. This proves existence at all temperatures.
+
+\section{Strict thermal concavity}\label{08:concave}
+
+The bound $.326$ of \eqref{07:hess} suffices at the crossing. To reach $\beta=10$ the corresponding constant must be less than $.16$. For this purpose the center in the squared term of Proposition~\ref{07:boxes} may be chosen using the entire direction.
+
+\begin{proposition}[Uniform choice of a center, \caverify]\label{08:loop}
+For every $f\in\mathcal H$ there is a number $a_f$ such that for every partition and cyclic ordering as in Section~\ref{07:chords},
+\begin{equation*}
+ \tfrac32(J(f)-a_f)^2+\sum_{i\ne j} I_{ij}(f)^2-2\sum_i\langle f_i,C_i f_i\rangle
+ \le\gamma\|f\|_2^2,\qquad
+ \gamma=.1594+\frac{2(1+.1594)}{64^2}<.160 .
+\end{equation*}
+This is \BookPlace{A086-t1.1}{[A086, Theorem~1.1 and Section~6]}. The estimate uses the two longest loops, signed bounds on the restricted convolutions and a grid for the choice of center. The second summand in $\gamma$ is the passage from the grid to arbitrary directions.
+\end{proposition}
+
+To use this estimate with a field, rotate a field of fixed length $r$ uniformly over the sphere. Scalar derivatives of the trace are unchanged. For $h=rn$, write $\exp(lh\cdot\sigma)=e^{-lr}\exp(2lr P_n)$, with $P_n=(\id+n\cdot\sigma)/2$. Expand in single marks $P_n$. For $j$ marks the average of $P_n^{\otimes j}$ equals $\sum_{\pi\in\mathfrak S_j} U_\pi/(j+1)!$, where $U_\pi$ permutes tensor factors. Indeed the spinor $(\sqrt p,e^{\mathrm i\theta}\sqrt{1-p})$ uses uniform $p\in[0,1]$ and uniform phase. Phase integration forces equal counts $k$ of first coordinates on the two sides, and the remaining matrix element is $k!(j-k)!/(j+1)!$. This proves the identity. Each permutation reconnects arcs and hence produces another positive loop weight independent of the inserted derivative marks.
+
+The proof of Lemma~\ref{07:marks} therefore gives, for $\phi=\log Z(z,h)$ and derivatives in $z$,
+\begin{equation*}
+ D_f^2\phi+(D_f\phi-\tfrac32 a_f)^2\le\tfrac32\gamma\|f\|_2^2 .
+\end{equation*}
+The left side after a Gaussian step of mass $a$ is its tilted expectation minus $(1-a)\Var_{\rm tilt}(D_f\phi)$. Here it is essential that $a_f$ be independent of the configuration and the field. Iteration and step approximation, followed by the substitution $z=\lambda(c+s-e)$, give
+\begin{equation}\label{08:thermal}
+ D_c^2 S^e_{g,s}(c,\xi)[f,f]\le
+ -\tfrac{3\lambda}2(1-\lambda\gamma)\|f\|_2^2 .
+\end{equation}
+
+\begin{proposition}[Index of the scalar equation]\label{08:index}
+At fixed $g>0$ and physical scalar $s$, if there are two or more scalar candidates then at least one has a nonzero thermal direction with nonnegative second derivative at its own fixed distribution.
+\end{proposition}
+\begin{proof}
+Use \BookPlace{P158-t1.2}{[P158, Theorem~1.2 and Sections~3--4]}. In that theorem the admissible terminal input is $c+s-e\ge0$. The candidate sets agree since $c-e$ must be physical at a candidate, and path minimization keeps the thermal kernel fixed. The differential test permits an arbitrary continuous reweighting of the minimizing probability. At zero reweighting it is precisely the fixed-law second derivative here.
+
+The displacement in the index proof is important even when the thermal curvature bound is global. In the coordinates $(B,e)$ of Proposition~\ref{08:response}, the displaced map is $(r_e-p_e,p_e+\eta)$ on $\mathcal R_{\le1}\times[0,1]$ for $0<\eta\le1/2$. The response proof applies unchanged over this longer interval. At a fixed point $e>0$ and $p_e/e<1$. Hence a limit at zero satisfies $\lambda\chi_B^2\le1$ by the small-length expansion. With no displacement, an unstable zero endpoint could contribute to the fixed point count. The local index calculation in the cited proof uses a common endpoint only for nearby data, extending the shorter law when it satisfies the terminal inequality. It thereby compares candidates even when their original admissible endpoint intervals are disjoint.
+\end{proof}
+
+For $0<\beta\le10$ we have $\lambda\gamma<1$. Proposition~\ref{08:index} and \eqref{08:thermal} prove uniqueness, as in \BookPlace{A086-t1.2}{[A086, Corollary~1.2]}. In particular no comparison of two solutions at an endpoint outside their domains was needed.
+
+\begin{remark}
+There is little room in this particular method. For $f=1+2\sum_{n=1}^6 v_n\cos(2\pi nt)$ with $v_n=10/(10+21n^2)$, equal loops of vanishing mesh give the limit $3a_f^2/2$ in Proposition~\ref{08:loop}. One chronological loop gives $3a_f^2/2-3a_f+D_0$, where
+\begin{equation*}
+ D_0=\tfrac56+\frac4{\pi^2}\sum_{n=1}^6(2v_n-v_n^2)/n^2 .
+\end{equation*}
+Indeed on that loop $C_1 f$ depends only on the separation $v$ and is $2\int_0^v\int_v^1 f(t-s)\dd t\dd s$. Integrating each cosine gives the formula. Minimizing the larger expression in $a_f$ forces $\gamma\ge D_0^2/(6\|f\|_2^2)>.15690$ using $\pi<355/113$. Thus a uniform configuration estimate of this form cannot give $\lambda\gamma<1$ at $\beta=10.10$.
+\end{remark}
+
+\section{The first constant interval}\label{08:plateau}
+
+\symdef{08:H}
+Fix $g,s$ with $0<\beta\le10$. Write
+\begin{equation*}
+ V_e(c)=\min_\xi S^e_{g,s}(c,\xi)\quad\text{and}\quad
+ \mathsf H(e)=\sup_{c\ge e}V_e(c).
+\end{equation*}
+A unit mass at zero gives $V_e(c)\le\log 2+3\lambda\|c+s\|_2/2-3\lambda\|c\|_2^2/4$. Taking an infimum preserves the strong concavity bound \eqref{08:thermal}. By the midpoint inequality a maximizing sequence is Cauchy. Continuity on the closed domain gives a unique maximizer. Extending any measure to a longer interval by leaving it unchanged gives the same score by \eqref{08:padding}. Consequently $V_{e'}(c)\le V_e(c)$ for $c\ge e'\ge e$, and $\mathsf H$ is nonincreasing.
+
+Since $c_*-d$ is physical of mass $1-d>0$, its midpoint is positive and $m_*>d$. The extension argument after Lemma~\ref{08:variation} gives the minimizing property of $\xi_*$ and stationarity in $c$ for $d\le e\le m_*$. Strict thermal concavity makes this pair a saddle. The two saddle inequalities give \eqref{08:saddleformula} and uniqueness. If $e>m_*$, the maximizing kernel $c$ at $e$ differs in $L^2$ from $c_*$ by continuity of $c_*$. Then
+\begin{equation*}
+ \mathsf H(e)\le S^e_{g,s}(c,\xi_*)=S^d_{g,s}(c,\xi_*)<S^d_{g,s}(c_*,\xi_*).
+\end{equation*}
+
+To see why the constant interval starts at $d$, assume $d>0$. For any $E\in(0,d)$ consider on $0\le e\le E$ the fixed points in $\mathcal R_{\le1}$ of
+\begin{equation*}
+ B\longmapsto r_e-\min(p_e,e).
+\end{equation*}
+This continuous map takes values in the indicated set by Proposition~\ref{08:response}. Its fixed points at $e=0$ consist of one kernel $B_0$ by Schauder and strict concavity. There $\lambda\chi_{B_0}^2>1$, since the reverse inequality would give a second candidate at endpoint zero. On the fixed point set $p_e/e$ extends continuously to this number at zero by the expansion of Section~\ref{08:endpoint}. At a positive $e$ it cannot equal one, since equality would give a candidate there too.
+
+For completeness, the fixed point set is compact and has a connected component meeting both end faces. Otherwise it would split into disjoint compact pieces $K_0,K_1$ with each face's fixed points in the corresponding piece. Indeed in a compact Hausdorff space the component of a point is the intersection of its clopen neighborhoods. To see this, a separation of that intersection would give two disjoint open neighborhoods covering it, and a finite intersection of clopen neighborhoods inside their union by compactness. Cutting this last set by the two open neighborhoods contradicts the definition of the intersection. Compactness applied first to the opposite face and then to the initial face gives the claimed splitting. Choose a continuous function on the cylinder equal to $1$ on $K_0$ and $-1$ on $K_1$, for instance by distances. Add it to the first coordinate $e$, clipping to $[0,E]$, and use the displayed map for the second coordinate. Schauder gives a fixed point, impossible on either piece. This proves the connectedness assertion used here.
+
+On the component joining the faces, $p_e/e$ therefore stays above one. In particular at $E$ we obtain $c_E=r_E$ and $G(E)>0$. Thermal stationarity gives a saddle. Its measure has an atom at $E$, since an earlier last support point would force $G(E)<0$, and $G(E)>0$ isolates $E$ in the minimum set of $W_E$. If $\mathsf H(e')=\mathsf H(E)$ for $e'>E$, the maximizer at $e'$ must equal $c_E$ by monotonicity and uniqueness. The extended law must then minimize there. But $G(E)>0$ persists under extension, so $W_{e'}$ is strictly decreasing immediately to the right of the atom. This contradicts Lemma~\ref{08:variation}. Monotonicity handles the left endpoint $0$ by taking an intermediate $E$. This proves the deterministic assertions on $\mathsf H$, following \BookPlace{P179-s5}{[P179, Section~5]}.
+
+\section{Comparison with the matrix equations}\label{08:matrix}
+
+\symdef{08:score}
+Let $\mathscr P_{g,s}(C,Q)$ denote the real score of Chapters~\ref{ch:05} and~\ref{ch:06}. Its terminal input is $C-D+s\id_3$, with $D=Q(1)$, and the quadratic penalty is
+$\lambda(\|C\|_2^2-\int_0^1\|Q(a)\|_F^2\dd a)/4$. We call a real pair a candidate here when $C(0)=\id_3$, $C-D$ is physical, the thermal equation holds, and the increasing matrix path minimizes at fixed $C,D$. Require also, at all cuts and their one-sided limits including the endpoint, the moment and stability tests
+\begin{equation*}
+ \E mm^\top=Q(a)\quad\text{and}\quad
+ \lambda\E\tr(YLYL)\le\|Y\|_F^2\qquad(Y=Y^\top).
+\end{equation*}
+In these tests $m,L$ are the field gradient and Hessian at the specified cut of this same recursion. A scalar pair in this class gives a scalar candidate by restriction, taking $Y=\id_3$ in the stability test. The support of the scalar law is recovered by closure from its quantiles at continuity masses, and the endpoint is tested separately.
+
+Conversely, a scalar candidate supplies a real candidate with $C=c\id_3$ and $Q=q\id_3$, taking the right-continuous quantile and its endpoint $d$. Thermal stationarity extends to symmetric even matrix directions by averaging a direction over rotations. At each quantile and its one-sided limits, Lemma~\ref{08:variation} and \eqref{08:cut} give $\lambda\E\tr L^2\le3$. Rotation invariance gives both the moment identity and
+\[
+ \lambda\E\tr(YLYL)\le\lambda\E\tr(Y^2L^2)
+ =\tfrac\lambda3\|Y\|_F^2\E\tr L^2 .
+\]
+The first inequality follows from the square of the commutator. To pass from scalar to matrix path minimality for $d>0$, apply \BookPlace{P161-t2.1}{[P161, Theorem~2.1]} with endpoint $d\id_3$. The terminal payoff is radial, strictly convex with bounded positive-order derivatives, and equals $|h|+O(1)$ by the loop formula. Its scalar minimizing path has terminal moment exactly $d\id_3$, the required inequality with equality. At $d=0$ the only admissible path is zero. This verifies all the matrix tests on one pair.
+
+\begin{proposition}[Selection, compactness and rotations, \caverify]\label{08:selection}
+At zero source there exists a common response with score $p(4g)$, the full ordered thermal equation and the path and cut tests \eqref{05:cuts}--\eqref{05:minimum}. At fixed physical scalar source the same is true of a convergent pressure, and every value strictly between distinct lower and upper limits is a selected score. For $0<g<2.15$ the selected pair is a real candidate.
+
+For $g_j\to g>0$ and physical $s_j\to s$ in $L^2$ with $s$ physical, real candidates are sequentially compact with closed graph. The kernels converge in $L^2$, the paths at interior continuity masses, and the endpoints separately. Scores and fixed-path thermal Hessians converge, the latter in operator norm. Scalar candidates have the analogous compactness and their midpoints converge. A real candidate with scalar $C$ has scalar $Q$. Otherwise, for some skew $A$, $[A,C]\ne0$ and
+\begin{equation*}
+ D_C^2\mathscr P_{g,s}(C,Q)[[A,C],[A,C]]\ge0 .
+\end{equation*}
+\end{proposition}
+\begin{proof}
+For selection use Theorem~\ref{05:transfer} at zero source and \BookPlace{P165-t4.1}{[P165, Lemma~4.1]} at a fixed source. In terms of \BookPlace{P064-t1.1}{[P064, Theorem~1.1 and Corollary~2.1]}, a logarithmic size profile of a convergent sequence is constant and its upper supporting slope is zero. For a value strictly between the envelopes, the selected profile and its slope need only give that value when added. In each case both neighboring size comparisons act at the same test parameters, so the score, the ordered words, and the cut tests belong to one response.
+
+For compactness use \BookPlace{P118-t3.1}{[P118, Lemma~3.1]}. Convergence of the endpoints allows a final jump. A competitor at the limiting $D$ can be transported to each $D_j$ by writing it $D^{1/2}R D^{1/2}$ with $R(1)=\id_3$, inverting only on the range of $D$ and supplying the orthogonal complement at one. Thus rank loss causes no restriction of the limiting minimum. The midpoint assertion follows by compactifying the scalar spectral measures, since $k_\omega(1/2)\to0$ at infinity.
+
+If $C$ is scalar, $C+s\id_3$ commutes with every rotation and \BookPlace{P161-t1.3}{[P161, Theorem~1.3]} gives a scalar path including its endpoint. Otherwise choose $A$ with $[A,C]\ne0$. The rotation calculation of \BookPlace{P104-t3.1}{[P104, Proposition~3.1]}, with the source as in \BookPlace{P118-s3}{[P118, Section~3]}, bounds the Hessian from below by
+\[
+ \frac{\lambda}{2}\int_0^1
+ \left(\|K_a\|_F^2-\lambda\E\tr(K_aL_aK_aL_a)\right)\dd a,
+ \qquad K_a=[A,Q(a)] .
+\]
+The scalar source is fixed under this rotation, thermal stationarity cancels its second-order change in $C$ against the penalty, and each integrand is nonnegative by stability at that cut.
+
+For reality write the terminal kernel as $X+\mathrm iY$. Let $U(t)$ be the log recursion on $X+\mathrm i tY$ for $-1\le t\le1$. These inputs are physical by conjugation and convexity. Time reversal and reversal of the Gaussian fields give evenness. The fixed-field estimate in \BookPlace{O075}{[O075, proof of Theorem~1.1]}, in the normalization of \BookPlace{P118-s4}{[P118, Section~4]}, is $U''(t)\ge-.2163\lambda^2\|Y\|_2^2/2$. Indeed the bound at terminal field passes through each Gaussian step by adding the deterministic quadratic to restore convexity. The full ordered thermal equation at $1$ gives $U'(1-)=-\lambda\|Y\|_2^2/2$ by the bilinear kernel pairing, since $D$ and $s$ are real. Integrate from zero. As $.2163\lambda<1$ this forces $Y=0$. The half-line path minimum implies the required minimum by restricting competitors to reach $D$ by one, since the remaining penalty is constant there.
+\end{proof}
+
+\begin{proposition}[Strict comparison on a closed interval, \caverify]\label{08:gap}
+At $s=0$ and $0<g\le G_0=41/20$, every real nonscalar candidate has score strictly below $v(g,0)$. For $813/400\le g\le G_0$ its deficit exceeds $5\cdot10^{-7}$. The thermal Hessian at the scalar pair, holding its path fixed, is strictly negative with a negative upper bound on the unit sphere of real symmetric even matrix directions. For $g\le1/2$ there are no nonscalar candidates, even at physical scalar sources.
+
+At zero source $d<.305<c_*(1/2)$ through $g=G_0$. At $G_0$ one has $d<.304969$ and $c_*(1/2)>.315$.
+\end{proposition}
+\begin{proof}
+First consider the Hessian. At $g\le1/2$, on any real candidate, two inserted pairs in a unit matrix direction cost at most $3\lambda^2/4$ in the normalized raw trace. Indeed the sum of absolute eigenvalues at each time is at most $\sqrt 3$ times the Frobenius norm, the time interval has length one, and the contraction bound for the four ordered Pauli marks is one. The logarithmic second derivative is the raw term minus the square of the first derivative. At each Gaussian step the variance added back has coefficient at most one, so the upper bound survives iteration. Subtracting $\lambda/2$ for the penalty leaves a strictly negative Hessian, ruling out nonscalar candidates by Proposition~\ref{08:selection}. For the scalar pair at zero source apply \BookPlace{P003-t1.1}{[P003, Theorem~1.1]} through $g=\sqrt{500}/11$ and \BookPlace{P118-t2.1}{[P118, Lemma~2.1]} on $[813/400,41/20]$. The intervals overlap since $121(813/400)^2<500$.
+
+For the score comparison through $g_c$ use \BookPlace{P161-t1.2}{[P161, Theorem~1.2]}. The remaining comparisons are listed below. Each uses the deterministic assertion about real candidates, with the scalar score identified by uniqueness. An entry $b$ means that $10^7(v(g,0)-\mathscr P_{g,0}(C,Q))>b$ for every nonscalar candidate on the whole closed interval of the row. This use of the comparisons precedes any identification with the pressure.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr p{.50\linewidth}@{}}
+\toprule
+$\beta_-$ & $\beta_+$ & $b$ & Proof\\
+\midrule
+$\beta_c$ & $7$ & $60$ & \BookPlace{P135-t3.1}{[P135, Proposition~3.1]}\\
+$7$ & $7.20$ & $1$ & \BookPlace{P178-t1.1}{[P178, Theorem~1.1]}\\
+$7.20$ & $7.40$ & $5$ & \BookPlace{P171-t1.1}{[P171, Theorem~1.1]}\\
+$7.40$ & $7.50$ & $3$ & \BookPlace{P170-t1.1}{[P170, Theorem~1.1]}\\
+$7.50$ & $7.55$ & $1$ & \BookPlace{P169-t1.1}{[P169, Theorem~1.1]}\\
+$7.55$ & $7.60$ & $5$ & \BookPlace{P176-t1.1}{[P176, Theorem~1.1]}\\
+$7.60$ & $7.65$ & $5$ & \BookPlace{P177-t1.1}{[P177, Theorem~1.1]}\\
+$7.65$ & $7.70$ & $5$ & \BookPlace{P174-t1.1}{[P174, Theorem~1.1]}\\
+$7.70$ & $7.75$ & $5$ & \BookPlace{P175-t1.1}{[P175, Theorem~1.1]}\\
+$7.75$ & $7.90$ & $5$ & \BookPlace{P172-t1.1}{[P172, Theorem~1.1]}\\
+$7.90$ & $8$ & $5$ & \BookPlace{P060-t1.1}{[P060, Theorem~1.1]}\\
+$8$ & $8.05$ & $5$ & \BookPlace{P055-t1.1}{[P055, Theorem~1.1]}\\
+$8.05$ & $8.10$ & $5$ & \BookPlace{P057-t1.1}{[P057, Theorem~1.1]}\\
+$8.10$ & $8.12$ & $5$ & \BookPlace{P058-t1.1}{[P058, Theorem~1.1]}\\
+$8.12$ & $8.13$ & $5$ & \BookPlace{P053-t1.1}{[P053, Theorem~1.1]}\\
+$8.13$ & $8.16$ & $5$ & \BookPlace{P056-t1.1}{[P056, Theorem~1.1]}\\
+$8.16$ & $8.18$ & $5$ & \BookPlace{P054-t1.1}{[P054, Theorem~1.1]}\\
+$8.18$ & $8.20$ & $5$ & \BookPlace{P059-t1.1}{[P059, Theorem~1.1]}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the midpoint estimates use \BookPlace{P079-s3}{[P079, Sections~3 and 6]} at power zero. In applying a scalar deficit bound to the saddle kernel $c_*$, test its path minimum with a jump at mass one to its own endpoint. This gives $v(g,0)\le F_g(c_*)$, so the deficit of $c_*$ from the scalar zero-path maximum is at most the deficit of $v(g,0)$. The upper bound on $d$ is proved in Lemma~\ref{08:upperd} below using only the scalar equation.
+\end{proof}
+
+\section{Margins at the last comparison}\label{08:margin}
+
+There are two independent numerical questions in Proposition~\ref{08:gap}. One is whether the scalar saddle fits in the domain at $e=.305$. The other is whether a matrix candidate can have nearly the same score. We give details of the endpoint calculation and the final entropy comparison, since the sizes of their margins have different meanings.
+
+\begin{lemma}[\caverify]\label{08:upperd}
+Every scalar candidate at zero source with $0<g\le2.05$ has $d<.304969$. The bounds improve to $.304300$ for $g\le\sqrt{500}/11$ and $.298011$ for $g\le31/16$.
+\end{lemma}
+\begin{proof}
+If $d>0$, the radius $|X_d|$ in \eqref{08:sde} is stochastically dominated by the radius of a Gaussian of covariance $\lambda d\id_3$ tilted by $\cosh |h|$. Indeed for increasing step masses $a_1,\ldots,a_p$ with interval endpoints $t_j$ the terminal density relative to that Gaussian before tilting is proportional to
+\begin{equation*}
+ e^{a_p F_d(h)}
+ \E\left[\prod_{j<p}e^{-(a_{j+1}-a_j)F_{t_j}(gW_{t_j})}\,\middle|\,gW_d=h\right].
+\end{equation*}
+This follows by multiplying the step likelihoods. The conditional factor is radial nonincreasing. Each factor is so, and each backwards Gaussian bridge transition has a mean proportional to the present field and isotropic covariance. Such a transition preserves radial decrease by integrating indicators of balls, whose Gaussian probabilities decrease with a shift by one-dimensional slicing. Also $e^{a_pF_d(h)}/\cosh|h|$ decreases in radius by the gradient bound of Section~\ref{08:min}. A decreasing density ratio gives the asserted order, which passes to general masses by step approximation.
+
+With $Y$ standard Gaussian in three dimensions and $v\ge\lambda d$, the terminal moment and $|\nabla F_d(h)|\le\tanh|h|$ give
+\begin{equation*}
+ 3d\le1-\frac{\E[1/\cosh|\sqrt v Y|]}{(1+v)e^{v/2}} .
+\end{equation*}
+Indeed $\E\cosh|\sqrt v Y|=(1+v)e^{v/2}$ by the radial integral. The numerator decreases and the denominator increases with $v$. For $a_i=i/250$ and $b_i=(i+1)/250$ the numerator is at least
+\begin{equation*}
+ \sum_{i=0}^{1249}\frac{.797\,a_i^2}{250\,\exp(b_i^2/2)\cosh(\sqrt v\,b_i)} .
+\end{equation*}
+Here $\sqrt{2/\pi}>.797$. Upper bound $\exp(x)$ by its Taylor polynomial through degree $36$ plus $x^{37}/(37!(1-x/38))$ and $\cosh(\sqrt y)$ by $\sum_{j=0}^{16}y^j/(2j)!+y^{17}/(34!(1-y/(35\cdot36)))$. The arguments satisfy $0\le x\le13$, $0\le y\le36$, so the tail estimates follow by geometric summation. For $\lambda\le\Lambda$ and $d\le d_0$ use $v=\Lambda d_0$. Let $L$ be the sum after rounding each lower summand down to the mesh $10^{-12}$. The last column bounds $(1-L/((1+v)\exp(v/2)))/3$ from above using the same exponential majorant.
+\begin{equation*}
+ \begin{array}{rrrr}
+ \Lambda & d_0 & 10^{12} L & \text{strict upper bound on }d\\ \hline
+ 4.2025 & 1/3 & 356667128651 & .308753\\
+ 4.2025 & .308753 & 374044303415 & .304969\\
+ 500/121 & 1/3 & 360470395072 & .307951\\
+ 500/121 & .31 & 376978919595 & .304300\\
+ 961/256 & 1/3 & 382358353377 & .303051\\
+ 961/256 & .305 & 402909004976 & .298011
+ \end{array}
+\end{equation*}
+For each $\Lambda$ the first row uses $3d\le1$. Its conclusion justifies the starting bound in the next row. Together with the midpoint comparison in Proposition~\ref{08:gap}, this puts $.305$ strictly inside the first constant interval throughout all three ranges.
+\end{proof}
+
+\symdef{08:entropy}
+On the interval $2.045\le g\le2.05$ write $g_-=2.045$, $\lambda_-=g_-^2$, $\Lambda=2.05^2$ and $\Delta_0=.001140$. Consider a real nonscalar candidate with score at least $v(g,0)-5\cdot10^{-7}$. In the notation of this section let
+\begin{equation*}
+ \Xi=g\int_0^1 Q(a)\dd a,\qquad x=\|\Xi\|_F,\qquad \tau=\tr\Xi
+ \quad\text{and}\quad I=\int_0^1\|Q(a)\|_F^2\dd a.
+\end{equation*}
+Write $\bar C=\int_0^1 C(t)\dd t$. Let $\mathcal A(C)=\log Z(\lambda C,0)-\lambda\|C\|_2^2/4$, using the matrix trace series. The comparisons in \BookPlace{P059-t2.1}{[P059, Lemma~2.1 and Proposition~3.1]} identify the maximum of $\mathcal A$ with $\mathcal A(r_g\id_3)$ and bound its excess over $v(g,0)$ by $.001139$. Here $r_g$ denotes the scalar zero-path optimizer at the present coupling. A jump at mass one to $D$ is an admissible competitor at this candidate's own endpoint. It gives score $\mathcal A(C)$, so the deficit from the maximum is nonnegative and less than $\Delta_0$.
+
+\begin{proposition}[Bounds for the final entropy test, \caverify]\label{08:entropy}
+Under the preceding near-equality hypothesis, the comparisons of \BookPlace{P059-s4}{[P059, Section~4]} give
+\begin{equation*}
+ x^3\le8\Delta_0(\sqrt3+5x/2)\quad\text{and}\quad
+ D\preceq\bar C,\qquad g\bar C\preceq\id_3+\Xi .
+\end{equation*}
+With $\|D\|_{\op}\le b$ and $\|\bar C\|_{\op}\le b$ at $b=.64$, the second-moment comparison gives $\lambda_- I^2\le8\Delta_0(b+1+4(b-.5)^2)$. The angular and binary entropy bounds there have three cases. In each, a lower bound on the relative entropy must be no larger than its upper bound. The outward-rounded lower bounds on the three differences, in units of $10^{-9}$, are respectively $16622$, $134150$ and $10061$. These are the comparisons for the small angular branch, the low response branch and the remaining response branch in that order, using the cell-dependent response correction in the last branch.
+\end{proposition}
+
+To see the domain of the verification, $x^3/(\sqrt3+5x/2)$ increases and at $.30$ exceeds $8\Delta_0$. Thus $x<.30$, $\|\bar C\|_{\op}\le1.30/g_-<.64$ and the moment comparison gives $I<.064$. For $x>0$ positivity of $\Xi$ gives $1\le\tau/x\le\sqrt3$. The verification starts with one cell $0\le x\le.14$ without a ratio condition and a second $.14\le x\le.30$ with $\tau/x\in[1,1.733]$. Each carries the full interval of $I$ and a fourth coordinate grouping $120$ equal intervals for the scalar deficit after the covariance displacement of \BookPlace{P059-s4}{[P059, Section~4]}. The displacement is zero on the first cell. The comparison uses both the scalar deficit and the decrease in the upper bound on the entropy from the path variation. Using only one of them can lose the strict inequality.
+
+For example, in the last branch a reduction $y\ge0$ from the upper bound on the response increases the entropy lower bound by at least $4K(1-\widehat c)a y+2Ka^2y^2$, where $a=.379$, $K>0$ and $\widehat c<.905$ are the coefficients of the binary estimate in that section. The upper bound may increase by $By$, with $B=x_1^2\,6(.26)\lambda_-/(4\Lambda)$ and $x_1$ the right endpoint of the cell in $x$. Minimizing the difference on $y\ge0$ costs at most
+\begin{equation*}
+ \frac{(B-4K(1-\widehat c)a)_+^2}{8Ka^2}.
+\end{equation*}
+The third margin in Proposition~\ref{08:entropy} includes this loss. In the subdivision, the coordinate with largest weighted width is bisected, with weights $600,12,200,1$ for $x,\tau/x,I$ and the scalar interval index. The first two are held fixed on the low cell and the last is held fixed at unit width. Infeasible cells are discarded by the scalar deficit, Jensen or covariance bounds. There are $4035$ subdivisions, $81$ discarded cells and $3956$ successful terminal cells, with maximum depth $20$. The count agrees with the two initial cells, since $81+3956=4035+2$. The positive margins exclude the near-equality hypothesis on this last interval.
+
+The passage beyond $8.20$ uses a different margin. At the upper end the traceless two-pair bound of \BookPlace{P091-t6.1}{[P091, Proposition~6.1]} bounds the thermal Hessian in those directions by $-\lambda(1-.406\lambda\bar c_*)/2$ times the squared norm. Here $\bar c_*=\int c_*$ is the mean at the \emph{glass} saddle. In $2.045\le g\le2.05$ the scalar comparison used in Proposition~\ref{08:gap} gives a zero-path optimizer $r_g$, a trial $\widetilde r$ and
+\begin{equation*}
+ \overline{\widetilde r}<.5431,\qquad \|r_g-\widetilde r\|_2<.00046
+ \quad\text{and}\quad
+ \kappa\|c_*-r_g\|_2^2\le F_g(r_g)-F_g(c_*)<.001140 ,
+\end{equation*}
+where $\kappa=3(2.045)^2(1-.190(2.05)^2)/4$. The last upper bound follows by testing the path minimum at the unit mass at zero and using the scalar deficit estimate of \BookPlace{P059-t2.1}{[P059, Lemmas~2.1 and 2.2]}. Consequently $\bar c_*<.5431+.042929$ and $.406(2.05)^2\bar c_*<.999892$. The scalar subspace is controlled by \eqref{08:thermal}, and rotational averaging makes its mixed term with the traceless subspace vanish. The small positive margin explains the need for quantitative control of the actual thermal kernel.
+
+\begin{proof}[Pressure identification in Theorem~\ref{08:saddle}]
+Take $g\in[1/2,G_0]$. On some neighborhood of this interval with sufficiently small physical sources, $\|C-(\tr C)\id_3/3\|_2$ is bounded away from zero at nonscalar candidates. Otherwise a convergent subsequence from Proposition~\ref{08:selection} would limit to a scalar candidate at zero source. The rotation test on the normalized commutators contradicts operator norm convergence to a strictly negative Hessian. Thus nonscalar candidates stay nonscalar in such limits. A second compactness argument gives $\zeta>0$ such that every nonscalar score is below $v(g,s)-\zeta$ on a possibly smaller neighborhood. Indeed a sequence violating all such bounds would limit to a nonscalar score at least the scalar value, by continuity and uniqueness, contrary to Proposition~\ref{08:gap}.
+
+Shrink the neighborhood so its upper endpoint $G$ is less than $2.15$ and greater than $G_0$. At zero source $p(4g)-v(g,0)$ is continuous. By selection it takes values only in $\{0\}\cup(-\infty,-\zeta]$ on $[1/2,G]$. At $1/2$ it is zero by the absence of nonscalar candidates. Connectedness proves the identification throughout, and the same absence covers all smaller positive $g$. By continuity of the candidate endpoint and midpoint the strict bounds at $G_0$ keep $.305$ in the constant interval a little farther. This proves \eqref{08:quenched}, decreasing $G$ if necessary and setting $\delta=4G-8.20$.
+\end{proof}
+
+\section{Differentiating at a common endpoint}\label{08:energy}
+
+The derivative can be obtained without differentiating either optimizer. Put $s=0$ and choose $e$ in the interior of the constant interval. It remains there for all nearby parameters by compactness and uniqueness. Use subscripts $1,2$ for two such values of $\lambda$ and write $S_i$ for the corresponding objectives with common endpoint $e$. The saddle inequalities give
+\begin{equation*}
+ (S_2-S_1)(c_1,\xi_2)\le v(g_2,0)-v(g_1,0)
+ \le (S_2-S_1)(c_2,\xi_1).
+\end{equation*}
+By the regularity of the recursion and convergence of both pairs as the parameters coalesce, the derivative in $\lambda$ is the partial derivative at the saddle.
+
+There are two contributions to the derivative of $F_0(0)$. Varying only the terminal coefficient $\lambda(c-e)$ gives $3\langle c,c-e\rangle/2$ by stationarity, where $e$ in a kernel denotes the constant function. Linearizing the backward equation at fixed terminal function gives the second contribution
+\begin{equation*}
+ \frac12\int_0^e \E\big(\tr L_t+u(t)|m_t|^2\big)\dd t .
+\end{equation*}
+Indeed the linearized diffusion has drift $\lambda u\nabla F$ and source $(\Delta F+u|\nabla F|^2)/2$. The formulas are continuous in the parameters by step approximation and the bounds of Proposition~\ref{08:regular}.
+
+Let $\ell(t)=\E|m_t|^2/3$. The integrated terminal pair has trace $\tr L_e+|m_e|^2$. Stationarity in a constant direction gives $\E\tr L_e/3=\int c-\ell(e)$, even at an enlarged endpoint where $\ell(e)$ need not be $e$. The Hessian drift and Lemma~\ref{08:variation} give $(\E\tr L_t/3)'=-u(t)\ell'(t)$. Integrating once and then by parts,
+\begin{align*}
+ \frac13\int_0^e \E\big(\tr L_t+u(t)|m_t|^2\big)\dd t
+ &=e\left(\int c-\ell(e)\right)+\int_0^e u(t)(t\ell(t))'\dd t\\
+ &=e\int c-\int_{[0,e]}t\ell(t)\,\xi(\mathrm dt)
+ =e\int c-\|q\|_2^2 .
+\end{align*}
+The last equality uses only $\ell(t)=t$ on the support, where \eqref{08:cut} still holds by \eqref{08:padding}. Adding the two contributions and subtracting the derivative of the penalty gives $\partial_\lambda v=3(\|c\|_2^2-\|q\|_2^2)/4$. In particular all dependence on the artificial endpoint has disappeared.
+
+\begin{proposition}[Regularity in the coupling, \caverify]\label{08:derivative}
+At zero source on $0<4g\le10$ the scalar value has locally Lipschitz derivative, one-sided at the upper endpoint,
+\begin{equation*}
+ \partial_g v(g,0)=\tfrac{3g}2\big(\|c_*\|_2^2-\|q_*\|_2^2\big).
+\end{equation*}
+\end{proposition}
+\begin{proof}
+The formula follows from the preceding computation. To control its modulus of continuity, keep the common interior $e$. Write
+\[
+ B_i(t)=\int_t^e(1-u_i(r))\dd r,\qquad
+ D^2=\|c_2-c_1\|_2^2+\|B_2-B_1\|_2^2.
+\]
+Here the two norms are on the time circle and $[0,e]$, respectively. By \eqref{08:thermal} and the distribution bound of Proposition~\ref{09:curv}, for some $b>0$ independent of the nearby parameters,
+\[
+ bD^2\le S_i(c_i,\xi_j)-S_i(c_j,\xi_i),\qquad \{i,j\}=\{1,2\}.
+\]
+For the distribution bound the kernel is $c_i$ and $\|c_i-e\|_1\le1$. That estimate is a fixed-input calculation independent of the pressure identification. Both inequalities follow by Taylor expansion at the saddle with the signs of its first variations.
+
+Put $\Delta S=S_1-S_2$. On the segments in question we claim
+\[
+ \|D_c\Delta S\|_{\op}\le C|\lambda_1-\lambda_2|,
+ \qquad |\partial_{u_2-u_1}\Delta S|
+ \le C|\lambda_1-\lambda_2|\,\|B_2-B_1\|_2 .
+\]
+Indeed at fixed $c,u$, the $\lambda$ derivative of the backward solution has terminal datum $D_z\log Z(\lambda(c-e),h)[c-e]$ and source $(\Delta F+u|\nabla F|^2)/2$ along the field diffusion. It and its first two spatial derivatives are bounded uniformly. For step laws this follows by differentiating the conditional expectation of the datum and integrated source. The first two spatial derivatives of the flow satisfy linear equations with bounded coefficients and bounded forcing by Proposition~\ref{08:regular} and Gronwall's inequality. These bounds are uniform in the step partition. Coupling the two fields by the same Brownian motion then gives $\sup_{t\le e}\|X_t^{(1)}-X_t^{(2)}\|_{L^2}\le C|\lambda_1-\lambda_2|$, since the couplings stay positive. The terminal expectation formula for the thermal gradient gives the first claim. Similarly $G'$ from Lemma~\ref{08:variation} is Lipschitz in $\lambda$ uniformly in $t$. Integrating \eqref{08:direction} by parts using $G(0)=0$ gives the second claim, since $(B_2-B_1)'=u_2-u_1$ and $B_2(e)=B_1(e)=0$. Step approximation passes the estimates to arbitrary laws.
+
+Add the two saddle bounds and apply the claims to obtain
+\[
+ 2bD^2\le\Delta S(c_1,\xi_2)-\Delta S(c_2,\xi_1)
+ \le C|\lambda_1-\lambda_2|D.
+\]
+Thus $D$ is locally Lipschitz in the sense $D\le C|\lambda_1-\lambda_2|$. Finally $\|q_i\|_2^2=2\int_0^e B_i(t)\dd t$, as follows by Fubini. Both terms in the derivative formula therefore have the required modulus.
+\end{proof}
+
+The change of variable $g=\beta/4$ proves \eqref{08:pprime} and completes Theorem~\ref{08:saddle}. Convexity of $p_N$ in $\beta$ then gives locally uniform convergence of its derivatives in the interior, by bounding them between secants with fixed small increments.
+
+\section{Reading the thermal kernel from the pressure}\label{08:read}
+
+The strict gap has a useful consequence under a small source. For every compact interval in $0<g\le G$ we have, for all sufficiently small physical $s$,
+\begin{equation*}
+ \lim_N p_N(4g,s)=v(g,s).
+\end{equation*}
+Indeed $|p_N(4g,s)-p_N(4g,0)|\le3g^2\|s\|_1/2$ by inserting one pair on the physical segment and using trace H\"older. By continuity and compactness the scalar values also change by less than $\zeta/3$ for small enough sources. Thus every value between the two pressure envelopes lies above $v(g,s)-\zeta$ on $[1/2,G]$. Proposition~\ref{08:selection} leaves only the scalar score, forcing equality of the envelopes and identifying the limit. Below $1/2$ use the last small-coupling assertion in Proposition~\ref{08:gap}.
+
+Write $c_s$ for the scalar kernel at such a source. For two sufficiently small sources choose a common interior endpoint by compactness and $m_*>d$. Put $K=c_s+s$, $\Delta s=s'-s$, $\Delta K=c_{s'}+s'-K$, $a=3\lambda/2$ and $\mu=1-\lambda\gamma$. At this endpoint the objective in the variable $K$ is
+\begin{equation*}
+ S^e_{g,0}(K,\xi)+a\langle s,K\rangle-a\|s\|_2^2/2 .
+\end{equation*}
+Test the new kernel with the old minimizing probability. By stationarity and \eqref{08:thermal},
+\begin{equation*}
+ v(g,s')-v(g,s)\le
+ a\langle c_s,\Delta s\rangle-\tfrac a2\|\Delta s\|_2^2
+ +a\langle\Delta s,\Delta K\rangle-\tfrac{a\mu}2\|\Delta K\|_2^2 .
+\end{equation*}
+Adding the reverse comparison gives $\mu\|\Delta K\|_2^2\le\langle\Delta s,\Delta K\rangle$. Thus the kernel depends Lipschitz continuously on the source, and
+\begin{equation*}
+ v(g,s')-v(g,s)=\tfrac{3g^2}2\langle c_s,s'-s\rangle+O(\|s'-s\|_2^2).
+\end{equation*}
+The error is uniform on the stated compact interval. This identifies the thermal component of the optimizing pair by a family of pressure responses. The next chapter examines the other component, the distribution of covariance, at the point where it first leaves zero.
+

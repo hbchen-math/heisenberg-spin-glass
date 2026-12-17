@@ -1,0 +1,59 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\title[Weighted swap bound]{Integrating the two-loop bound against a physical thermal profile}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P230}\par\smallskip
+{\raggedright\Large\bfseries Integrating the two-loop bound against a physical thermal profile\par}\medskip
+
+
+\section{A sharper gain below the static cap}
+Use the notation of \textup{[\BookPlace{P223-t1.1}{P223}, Theorem 1.1]} at zero field. The scalar intensity $w$ is physical, $v\le w(1/2)$ is a constant split and $p_0$ is the probability of no residual swaps. The normalized half-contraction in a traceless unit direction obeys
+\[
+ C_2(U)/2\le c_v M-p_0(e_v+G).
+\]
+The angular mean correction of \textup{[\BookPlace{P175-t3.3}{P175}, Lemma 3.3]} can still be added to $e_v$ whenever applicable.
+
+\begin{theorem}
+Whenever $1.20\le v\le1.70$, one may use
+\[
+ G=.05835(\bar w-v)-.00015(w(0)-v)-.01025(w(1/2)-v).
+\]
+In particular if $w(0)\le4.18$, $w(1/2)-v\le.005$ and $e_v\ge.02855$, then the quantity $e_v+G$ can be replaced by
+\[
+ .02805+.05835(\bar w-v).
+\]
+\end{theorem}
+\begin{proof}
+Write $k(b)$ for the lower bound in the second row of the proof of \textup{[\BookPlace{P223-t1.1}{P223}, Theorem 1.1]}, constant on each $[j,j+1)/64$, $0\le j<32$. Its values in units of $.001$ are
+\begin{align*}
+ &(53,55,58,61,63,66,67,66,65,64,62,60,58,55,53,51,\\
+ &\hspace{15mm}49,47,45,44,42,40,39,37,35,34,32,31,30,29,29,29).
+\end{align*}
+By the one-residual-swap comparison in that proof the gain before multiplication by $p_0$ is at least $\int_0^{1/2}2k(b)(w(b)-v)\,\mathrm db$. Use the nonnegative cosh expansion
+\[
+ w(b)-v=\sum_{n\ge0} a_n(1-2b)^{2n},\qquad
+ a_0=w(1/2)-v,\qquad \sum_{n\ge0}a_n=w(0)-v.
+\]
+The expansion follows by monotone convergence in the positive spectral representation. Set $t=2n+1$ and $m_n=\sum_{j=0}^{31} k(j/64)((32-j)^t-(31-j)^t)/32^t$. Thus the gain is at least $\sum_{n\ge0} a_n m_n/(2n+1)$. We have
+\[
+ m_0=.04840625,\qquad m_n+.00015(2n+1)\ge.05835\quad(n\ge1).
+\]
+For $n\ge100$ use $m_n\ge.029$. For $1\le n<100$ the minimum of the adjusted moments is $9565043/163840000$ at $n=1$, by direct rational evaluation in \texttt{verify\_weighted\_two\_loops.py}. Since $m_0>.05835-.00015-.01025$, summation proves the first assertion. For the second use $.00015(4.18-1.20)+.01025\cdot.005<.00050$.
+\end{proof}
+
+In a comparison using the largest grid point of mesh $.005$ below $\min(1.70,w(1/2))$, the simplified bound holds below the cap under the stated intensity restriction. At the cap keep the original estimate $.0328+.048(\bar w-1.70)$ of \textup{[\BookPlace{P057}{P057}]}. For a common bound without splitting a cell, take the minimum of the two gains after applying the probability denominator separately. One may always retain the stronger of the old and new valid lower bounds. This refinement is independent of the pressure proof through $\beta=8.12$.
+
+\end{document}

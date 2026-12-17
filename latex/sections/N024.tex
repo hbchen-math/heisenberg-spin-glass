@@ -1,0 +1,269 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in,letterpaper]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\fl}[2]{(#1)_{#2}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Gaussian damping and the pressure]{One-spin trace coefficients and a Mellin formula for the quenched Heisenberg pressure}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N024}\par\smallskip
+{\raggedright\Large\bfseries One-spin trace coefficients and a Mellin formula for the quenched Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We sum damped integer moments over the volumes before taking a small positive power. Gaussian pairing separates a table of ordered Pauli traces from derivatives of partial theta functions. The constant term of the resulting Mellin transform determines the quenched pressure. The same approximation gives the temperature derivative and entropy at differentiability points. We give explicit truncation bounds at fixed positive power and extend the calculation to a matrix of quenched Gaussian fields.
+\par\endgroup\smallskip
+
+
+\section{The pressure formula}\label{sec:main}
+With independent standard real Gaussians $G_{ir}$, $i<r$, and the Pauli matrices $\s$, put
+\begin{equation*}
+ H_n=\frac{1}{4\sqrt n}\sum_{1\le i<r\le n}G_{ir}\s_i\cdot\s_r,\qquad
+ Z_n(\beta)=\Tr e^{\beta H_n}
+ \quad\text{and}\quad p_n(\beta)=\frac1n\E\log Z_n(\beta).
+\end{equation*}
+Here the trace is ordinary and each bond shares one Gaussian across all axes. Our only thermodynamic input at zero field is $\lim_{n\to\infty}p_n(\beta)=p(\beta)$ locally uniformly on $[0,\infty)$, as given by \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]} for spins $\s/2$. Our $H_n$ is the negative of the Hamiltonian there.
+
+The distinction in R21 of the failure register matters here. The comparison for powers at least one loses a sign below one \textup{[\BookPlace{P147-s6}{P147}, Section 6]}. We use the fixed-volume Wick expansion of \textup{[\BookPlace{O046-s3}{O046}, Section 3]} before taking any asymptotics in volume. We introduce a bounded random variable before summing over sizes. The resulting moment problem has compact support. Every replica order we use is finite, with no assertion of finite attainment in the transport problem of R78 \textup{[\BookPlace{A156-s4}{A156}, Section 4]}.
+
+Fix $B>0$ and keep $c=3B/8$ and $A=1+c/2$ fixed throughout $0\le\beta\le B$. Write $g=\beta/4$ and $\fl{x}{v}=x(x-1)\cdots(x-v+1)$, with $\fl{x}{0}=1$. The integers $C_{k,v,b}$ of Section~\ref{sec:table} count Wick pairings with $v$ active sites and $b$ active replicas, weighted by products of normalized traces on $\mathbb C^2$. They depend on none of $B,\beta,n$ or the total number of replicas. For $\alpha>0$ put
+\begin{equation}\label{eq:theta}
+ \Theta_\alpha(z)=\sum_{n\ge1}e^{-\alpha n^2}z^n
+ \quad\text{and}\quad
+ D^{-k}\Theta_\alpha(z)=\sum_{n\ge1}n^{-k}e^{-\alpha n^2}z^n,\qquad k\ge0.
+\end{equation}
+Here $D=z\partial_z$ and the inverse has zero constant coefficient. Both series are entire. For $j\ge1$ an integer, define
+\begin{equation*}
+ d_j=1+2jc,\qquad \alpha_j=j+\tfrac14\log d_j
+ \quad\text{and}\quad z_j=d_j^{1/4}e^{-jc/2}.
+\end{equation*}
+Define the moments and their polynomial approximations by
+\begin{align}
+ M_j&=\sum_{k\ge0}\frac{(g^2/d_j)^k}{2^k(2k)!}
+ \sum_{v=0}^{2k}\sum_{b=0}^{k} C_{k,v,b}\fl{j}{b}
+ z_j^v\big(\partial_z^v D^{-k}\Theta_{\alpha_j}\big)(z_j),\label{eq:Mj}\\
+ P_{s,L}&=\sum_{r=0}^{L-1}a_r(s)\sum_{i=0}^r(-1)^i\binom ri M_{i+1},
+ \qquad a_r(s)=\prod_{i=1}^r(1-s/i),\qquad 0<s<1.\label{eq:poly}
+\end{align}
+The product at $r=0$ is one.
+
+\begin{theorem}\label{thm:main}
+The series in \eqref{eq:Mj} converge absolutely, including after one $\beta$ derivative. For $0<s<1$ put $\Phi_s=\lim_{L\to\infty}P_{s,L}$ and
+\begin{equation}\label{eq:ps}
+ \mathcal P_s(\beta)=\log 2+2A\big(\Phi_s-\Theta_{As}(1)\big).
+\end{equation}
+Then $\lim_{s\downarrow0}\mathcal P_s(\beta)=p(\beta)$ uniformly for $0\le\beta\le B$. At every differentiability point $\beta\in(0,B)$ of $p$, one also has
+\begin{equation}\label{eq:responses}
+ \lim_{s\downarrow0}\partial_\beta\mathcal P_s(\beta)=p'(\beta)
+ \quad\text{and}\quad
+ \lim_{s\downarrow0}(1-\beta\partial_\beta)\mathcal P_s(\beta)
+ =\lim_{n\to\infty}\frac1n\E\big[-\Tr(\rho_n\log\rho_n)\big],
+ \qquad \rho_n=\frac{e^{\beta H_n}}{Z_n(\beta)} .
+\end{equation}
+\end{theorem}
+
+Section~\ref{sec:est} gives explicit errors for the moment expansion and the polynomial approximation. As in R22 and \textup{[\BookPlace{O114-s1}{O114}, Section 1]}, control at a fixed truncation has a different scope from an effective rate of thermodynamic convergence. Section~\ref{sec:limit} identifies the residual weighted finite-size error. This formula uses diagrams of unbounded degree. The matrix representing the moments below acts on polynomials and carries no identification with a thermal correlation kernel or an overlap path.
+
+\section{The table of one-spin traces}\label{sec:table}
+Put $C_{0,0,0}=1$. At order $k\ge1$ take a pairing $\pi$ of the ordered set $\{1,\ldots,2k\}$. Each pair $e\in\pi$ has two endpoint slots $(e,1),(e,2)$. Both occurrences of $e$ use the same two slots. Partition the $2k$ slots into $v$ blocks $\mathcal V$, with the two slots of each $e$ in different blocks. Independently partition the $2k$ occurrences into $b$ blocks $\mathcal R$ of size at least two. Write $e(h)$ for the pair containing occurrence $h$. Choose an axis $a_h\in\{1,2,3\}$ separately for every $h$. With $\tr_2=\Tr_{\mathbb C^2}/2$, set
+\begin{equation}\label{eq:C}
+ C_{k,v,b}=
+ \sum_{\pi,\mathcal V,\mathcal R,(a_h)}
+ \ \prod_{V\in\mathcal V}\prod_{R\in\mathcal R}
+ \tr_2\left(\prod_{\substack{h\in R\\ (e(h),1)\in V\ \mathrm{or}\ (e(h),2)\in V}}^{\longrightarrow}\sigma^{a_h}\right).
+\end{equation}
+The order in every word is increasing in $h$. The empty word has trace one. These are the orders in the exponential series, equivalently the time orders on one simplex. A nonzero normalized trace of a Pauli word is $\pm1$ at even length and $\pm\mathrm i$ at odd length, by Pauli multiplication. The total length is $4k$, giving an integer summand. For example $C_{1,2,1}=3$, since the two axes must coincide. No orientation factor or factorial is included in \eqref{eq:C}.
+
+\begin{lemma}\label{lem:id}
+Let $D_n=n(n-1)/2$, $|G|^2=\sum_{i<r}G_{ir}^2$ and
+\begin{equation}\label{eq:X}
+ X_n=2^{-n} Z_n(\beta)\exp\big(-n^2-cn/2-c|G|^2\big).
+\end{equation}
+Then $0<X_n\le e^{-n^2}$ and $M_j=\sum_{n\ge1}\E X_n^j$.
+\end{lemma}
+\begin{proof}
+Each bond operator has norm at most three, and $3g|x|/\sqrt n\le c x^2+c/n$. Thus $\beta\|H_n\|_{\op}\le c|G|^2+c(n-1)/2$, which gives the upper bound. Multiplying the Gaussian density by $e^{-jc|G|^2}$ gives a factor $d_j^{-D_n/2}$ and independent Gaussian coordinates of variance $1/d_j$. For this law, write $\E_j$ for expectation. The scalar weight in $\E X_n^j$ becomes
+\begin{equation}\label{eq:weight}
+ e^{-j n^2-jcn/2} d_j^{-D_n/2}=e^{-\alpha_j n^2}z_j^n.
+\end{equation}
+The power $(2^{-n}Z_n)^j$ is the normalized trace of the exponential of the sum of $j$ commuting copies of $\beta H_n$ with identical disorder. The series is integrable term by term since the absolute expansion is bounded by $\exp(3jg\sum_{i<r}|G_{ir}|/\sqrt n)$ for fixed $n,j$. Gaussian moments, obtained by differentiating the product Gaussian moment generating function, pair occurrences of the same unordered bond. They impose no equality of replica or axis labels. Each pair gives $g^2/(nd_j)$. Orienting its bond counts it twice, giving the factor $2^{-k}$. Partitioning endpoint slots by site equality leaves $\fl n v$ injective assignments. Partitioning occurrences by replica equality leaves $\fl j b$ assignments, and a singleton replica has a traceless single mark at either endpoint. The remaining trace factors over sites and replicas give exactly
+\begin{equation}\label{eq:wick}
+ \E_j(2^{-n}Z_n)^j
+ =\sum_{k\ge0}\frac{(g^2/(nd_j))^k}{2^k(2k)!}
+ \sum_{v=0}^{2k}\sum_{b=0}^k C_{k,v,b}\fl n v\fl j b .
+\end{equation}
+At fixed order, bound each trace by one. There are $(2k)!/(2^k k!)$ pairings, $D_n^k$ choices of unordered bonds and at most $(3j)^{2k}$ choices of axes and replica labels. The absolute contribution including all summands of \eqref{eq:C} is at most $h_{jn}^k/k!$, where
+\begin{equation}\label{eq:h}
+ h_{jn}=\frac{9j^2(B/4)^2(n-1)}{4d_j}\le \frac{jc(n-1)}{2}.
+\end{equation}
+After multiplying by \eqref{eq:weight} the bound summed over $k$ is at most $e^{-jn^2}$. A $\beta$ derivative adds at most a factor $2k/B$ to the order bound calculated at $B$. Its sum is bounded by $2h_{jn}e^{-jn^2}/B$. Both bounds are summable over $n$, so the exchanges of sums and differentiation are justified. The factor $\fl n v n^{-k}$ in \eqref{eq:wick} yields the derivative in \eqref{eq:Mj} by \eqref{eq:theta}.
+\end{proof}
+
+\section{Approximation at positive power}\label{sec:est}
+We give separate bounds for truncating the diagrams and for passing from integer moments to the small power.
+
+\begin{proposition}\label{prop:err}
+In \eqref{eq:Mj} retain $n\le N$ in \eqref{eq:theta} and $k\le K$, where $N\ge1$, $K\ge0$. The errors for the value and its $\beta$ derivative are bounded respectively by
+\begin{align}
+ &\frac{e^{-jN^2}}{2jN}+\sum_{n=1}^N e^{-jn^2}\frac{h_{jn}^{K+1}}{(K+1)!},\label{eq:errone}\\
+ &\frac{jc}{B}\frac{e^{-jN^2}}{2j}(1+1/N)
+       +\frac{2}{B}\sum_{n=1}^N e^{-jn^2}\frac{h_{jn}^{K+1}}{K!}.\label{eq:errtwo}
+\end{align}
+If each of the first $L$ moments is known to absolute error $\eta$, the additional error in \eqref{eq:poly} is at most $(2^L-1)\eta$. The same assertion applies to the derivatives.
+\end{proposition}
+\begin{proof}
+For $n\le N$ use $\sum_{k>K}h^k/k!\le e^h h^{K+1}/(K+1)!$ for $h\ge0$. In the differentiated series $\sum_{k>K}k h^k/k!\le e^h h^{K+1}/K!$. Apply \eqref{eq:weight} and \eqref{eq:h}. For $n>N$ the two bounds at the end of Lemma~\ref{lem:id} are dominated on $[n-1,n]$ by $e^{-jx^2}$ and $(jc/B)(x+1)e^{-jx^2}$, respectively. Integrate and use $1\le x/N$ on $[N,\infty)$. Finally $0<a_r(s)\le1$ and $\sum_{r<L}\sum_{i=0}^r\binom ri=2^L-1$.
+\end{proof}
+
+Let $L_0=\sqrt{27}/4$. We will use
+\begin{equation}\label{eq:norm}
+ \big(\E\|H_n\|_{\op}^2\big)^{1/2}\le L_0 n.
+\end{equation}
+For one axis, the terms commute and each of the $2^n$ eigenvalues in the corresponding product basis is a centered Gaussian of variance $(n-1)/32$. The squared maximum absolute eigenvalue has upper tail bounded by $\min(1,2^{n+1}e^{-16u/n})$ at $u\ge0$. Integrating bounds its mean by $n((n+1)\log 2+1)/16\le3n^2/16$. Sum the three $L^2$ bounds by the triangle inequality.
+
+\begin{lemma}\label{lem:poly}
+For $0<s<1$, $\Phi_s=\sum_{n\ge1}\E X_n^s$. For $L\ge2$ one has
+\begin{align}
+ 0\le\Phi_s-P_{s,L}
+ &\le\sqrt{\frac{\pi}{2s}}\left(\frac{s}{2\mathrm e L}\right)^{s/2},\label{eq:perr}\\
+ \big|\partial_\beta(\Phi_s-P_{s,L})\big|
+ &\le4L_0\left(\frac1s+\sqrt{\frac{\pi}{2s}}\right)
+ \left(\frac{2s}{\mathrm e L}\right)^{s/2}.\label{eq:derr}
+\end{align}
+\end{lemma}
+\begin{proof}
+The finite positive measure $\mu=\sum_{n\ge1}\E[X_n\delta_{X_n}]$ is supported in $[0,\mathrm e^{-1}]$ and has no atom at zero. Its moments of order $j-1$ are $M_j$ by Lemma~\ref{lem:id}. Since $x^{s-1}=\sum_{r\ge0}a_r(s)(1-x)^r$ for $0<x\le1$, monotone convergence and the finite binomial expansion yield
+\begin{equation}\label{eq:mellin}
+ \Phi_s=\int x^{s-1}\mu(\mathrm d x)=\sum_{n\ge1}\E X_n^s .
+\end{equation}
+The last sum is at most $\sum_{n\ge1}e^{-sn^2}$. Keeping the finite binomial sums grouped in \eqref{eq:poly} is essential.
+
+Write $f_L(x)=x\sum_{r\ge L}a_r(s)(1-x)^r$ for the omitted part with the mass factor included. Since $a_{L+r}\le a_r$, we have $f_L(x)\le x^s(1-x)^L$. Thus $f_L(x)\le x^{s/2}(s/(2\mathrm e L))^{s/2}$ by maximizing $x^{s/2}e^{-Lx}$. Summing over $X_n$ and using $\sum_{n\ge1}e^{-sn^2/2}\le\int_0^\infty e^{-sx^2/2}\dd x$ proves \eqref{eq:perr}. Differentiating at $x>0$ and splitting the factor $L+r$ gives
+\begin{equation*}
+ |xf_L'(x)|\le (2-s)x^s(1-x)^L+Lx^{s+1}(1-x)^{L-1}
+ \le4x^s e^{-Lx/4},
+\end{equation*}
+since $L-1\ge L/2$ and $\sup_{y\ge0}y e^{-y/4}=4/\mathrm e$. The logarithmic derivative of $X_n$ is bounded by $\|H_n\|_{\op}$. Differentiation of \eqref{eq:mellin} and its tail is justified by \eqref{eq:norm} and summability of $n e^{-sn^2}$. Maximize $x^{s/2}e^{-Lx/4}$ and use $\sum_{n\ge1}n e^{-sn^2/2}\le\int_0^\infty(x+1)e^{-sx^2/2}\dd x$ to obtain \eqref{eq:derr}.
+\end{proof}
+
+One can equivalently use a single Jacobi matrix at each $\beta$. Orthogonalize $1,x,x^2,\ldots$ for $\mu/M_1$, choosing positive leading coefficients. The support is infinite since $X_n>0$ and $X_n\le e^{-n^2}$ for every $n$. Compact support and polynomial approximation give completeness, and the matrix $J$ of multiplication by $x$ is tridiagonal by orthogonality. Its entries are determined by the $M_j$. With $e_0$ the first basis vector, \eqref{eq:mellin} reads
+\begin{equation*}
+ \Phi_s=M_1\|J^{(s-1)/2}e_0\|^2.
+\end{equation*}
+Finiteness in \eqref{eq:mellin} puts $e_0$ in this form domain. No domain assertion for $J^{s-1}e_0$ is needed.
+
+\section{Removing the damping}\label{sec:limit}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $U_n=\log X_n+A n^2$. The choice of the two deterministic terms in \eqref{eq:X} gives
+\begin{equation}\label{eq:un}
+ U_n=\log(2^{-n}Z_n)-c(|G|^2-D_n)
+ \quad\text{and}\quad \E U_n=n(p_n-\log 2).
+\end{equation}
+Since $\operatorname{Var}|G|^2=2D_n\le n^2$, \eqref{eq:norm} gives $\|U_n\|_{L^2}\le C_0 n$ with $C_0=B L_0+c$. Also $\|\partial_\beta U_n\|_{L^2}\le L_0n$. Both endpoints of the segment joining $-A n^2$ and $\log X_n$ lie below $-n^2$. Taylor's formula on this segment gives
+\begin{align*}
+ \big|X_n^s-e^{-Asn^2}(1+sU_n)\big|&\le\tfrac12s^2 U_n^2 e^{-sn^2},\\
+ \big|\partial_\beta X_n^s-s e^{-Asn^2}\partial_\beta U_n\big|
+ &\le s^2 |U_n\partial_\beta U_n|e^{-sn^2}.
+\end{align*}
+Using $\sum_{n\ge1}n^2 e^{-sn^2}\le\int_0^\infty(x+1)^2e^{-sx^2}\dd x\le3s^{-3/2}$ for $s\le1$, we obtain, with $w_n(s)=2Asn e^{-Asn^2}$,
+\begin{align}
+ \left|\mathcal P_s-\log 2-\sum_{n\ge1}w_n(s)(p_n-\log 2)\right|
+ &\le 3A C_0^2\sqrt s,\label{eq:av}\\
+ \left|\partial_\beta\mathcal P_s-\sum_{n\ge1}w_n(s)p_n'(\beta)\right|
+ &\le 6A C_0 L_0\sqrt s.\label{eq:dav}
+\end{align}
+These weights have total mass tending to one. Indeed $x\mapsto 2Asx e^{-Asx^2}$ has integral one on the positive half-line and total variation twice its maximum, so the sum differs from one by at most $2\sqrt{2As/\mathrm e}$. Each fixed finite set of weights has vanishing mass. Equation \eqref{eq:av} and the stated convergence of $p_n$ prove the pressure limit uniformly on $[0,B]$.
+
+Convexity of $p_n$ places $p_n'(\beta)$ between the two secants of any sufficiently small positive length. Taking the size limit in those secants and then sending their length to zero gives $\lim_{n\to\infty}p_n'(\beta)=p'(\beta)$ at differentiability points. Equation \eqref{eq:dav} proves the derivative assertion. Finally $-\Tr(\rho_n\log\rho_n)=\log Z_n-\beta\partial_\beta\log Z_n$ for each realization. Taking expectations proves \eqref{eq:responses}.
+\end{proof}
+
+In particular the weighted error $\sum_{n\ge1}w_n(s)(p_n-p)$ is the term in \eqref{eq:av} for which this method supplies no effective rate. The polynomial cutoff is removed at fixed $s$ before sending $s$ to zero. One may also take $L=\lceil\exp(1/s^2)\rceil$ by \eqref{eq:perr} and \eqref{eq:derr}, with the individual moments and their derivatives computed to error at most $s2^{-L}$ by Proposition~\ref{prop:err}. Truncating $\Theta_{As}(1)$ to $n\le N$ costs at most $e^{-AsN^2}/(2AsN)$.
+
+For the constant term formulation, the trapezoid error for $f(x)=e^{-Asx^2}$ on the nonnegative half-line is at most $\tfrac18\int_0^\infty |f^{\prime\prime}(x)|\dd x=O(\sqrt s)$ by two integrations by parts on each unit interval. Hence
+\begin{equation*}
+ \Phi_s=\frac{\sqrt\pi}{2\sqrt{As}}-\frac12+\frac{p(\beta)-\log2}{2A}+o(1).
+\end{equation*}
+This is a real one-sided limit. It uses no analytic continuation of replica asymptotics.
+
+\section{Joint derivatives in quenched Gaussian fields}\label{sec:fields}
+The same procedure gives a matrix response to an external field. Let $d\ge1$, $h=(h_1,\ldots,h_d)\in\R^{3\times d}$, and $\xi_{i\ell}$ be independent standard real Gaussians independent of $G$. Replace $\beta H_n$ by
+\begin{equation}\label{eq:fields}
+ K_n=\beta H_n+\sum_{i=1}^n\sum_{\ell=1}^d \xi_{i\ell} h_\ell\cdot\s_i .
+\end{equation}
+Use $Z_n^h=\Tr e^{K_n}$, $\rho_n^h=e^{K_n}/Z_n^h$ and $p_n^h=n^{-1}\E\log Z_n^h$, averaging both disorders. For $\beta>0$ we use the additional input $\lim_{n\to\infty}p_n^h=p^h$ for every fixed $h$ from \textup{[\BookPlace{P185-t1.1}{P185}, Theorem 1.1]} under its stated hypotheses. The physical pair source there is zero, the field path has its only increment $hh^{\mathsf T}$ at mass zero, and its bond parameter is $g=\beta/4$. At $\beta=0$ the independent site formula gives the limit directly.
+
+Fix $t>0$ and take $|h_\ell|\le 2t$ for every $\ell$. In \eqref{eq:X} use $Z_n^h$ and multiply by $\exp(-dtn-t|\xi|^2)$, calling the result $X_n^h$. Define $M_j^h=\sum_{n\ge1}\E(X_n^h)^j$. Let $\mathcal P_s^h$ be given by \eqref{eq:poly}--\eqref{eq:ps} using $M_j^h$ and adding $2dt$ to the right side of \eqref{eq:ps}. The following response is for the Gibbs states of \eqref{eq:fields}.
+\begin{equation}\label{eq:R}
+ R_n^{ab}=\frac1n\sum_{i=1}^n\E\left[
+ \int_0^1\Tr\big((\rho_n^h)^{1-u}\sigma_i^a(\rho_n^h)^u\sigma_i^b\big)\dd u
+ -\Tr(\rho_n^h\sigma_i^a)\Tr(\rho_n^h\sigma_i^b)\right].
+\end{equation}
+
+\begin{proposition}\label{prop:field}
+The approximations $\mathcal P_s^h$ converge locally uniformly in the interior of the parameter box to $p^h$ as $s\downarrow0$. At points of joint differentiability in that interior, the full gradients converge to the gradient of $p^h$. At such points,
+\begin{equation*}
+ \lim_{n\to\infty}\frac1n\E[-\Tr(\rho_n^h\log\rho_n^h)]
+ =p^h-\beta\partial_\beta p^h-h:\nabla_h p^h .
+\end{equation*}
+Here $:$ is the Frobenius product. If also $\operatorname{rank}h=3$, then
+\begin{equation}\label{eq:Rlim}
+ \lim_{n\to\infty}R_n
+ =\lim_{s\downarrow0}(\nabla_h\mathcal P_s^h)h^{\mathsf T}(hh^{\mathsf T})^{-1}.
+\end{equation}
+All moments and first derivatives in this extension have convergent one-spin trace expansions.
+\end{proposition}
+\begin{proof}
+\emph{Step 1. The approximation.}
+The inequality $|\xi_{i\ell}||h_\ell|\le t\xi_{i\ell}^2+t$ gives $X_n^h\le e^{-n^2}$. The new $U_n^h=\log X_n^h+An^2$ has expectation $n(p_n^h-\log2-2dt)$. Each unit directional derivative in one column of $h$ is bounded by $\sum_i|\xi_{i\ell}|$ of $L^2$ norm at most $n$. The $\beta$ derivative still satisfies \eqref{eq:norm} as a bound in $L^2$. Since $\||\xi|^2\|_{L^2}\le n\sqrt{d^2+2d}$, we have $\|U_n^h\|_{L^2}\le n(C_0+3dt+t\sqrt{d^2+2d})$. Thus the proof of \eqref{eq:av}--\eqref{eq:dav} applies with this enlarged constant, replacing the reference $\log2$ in \eqref{eq:av} by $\log2+2dt$. Lemma~\ref{lem:poly} also applies, with the same $L_0$ for each of these directions. The gradient bounds imply equicontinuity of $p_n^h$, so convergence of the pressures is locally uniform by finite nets. Convexity follows by differentiating the log trace twice in any affine direction $V$. The second derivative is $\int_0^1\Tr(\rho^{1-u}V_0\rho^uV_0)\dd u\ge0$ with $V_0=V-\Tr(\rho V)I$. The formula follows by differentiating the exponential series and integrating the two intervening powers on the unit interval, and positivity follows in an eigenbasis of $\rho$. The same secant argument as for \eqref{eq:dav} now applies in each parameter.
+
+\emph{Step 2. The response.}
+The entropy identity follows by expanding $\log\rho_n^h$ and differentiating in the parameters of the same exponent $K_n$. Gaussian integration by parts gives
+\begin{equation*}
+ (\nabla_h p_n^h)_{a\ell}
+ =\frac1n\sum_i \E\left[\xi_{i\ell}\Tr(\rho_n^h\sigma_i^a)\right]
+ =\sum_{b=1}^3 R_n^{ab}(h_\ell)_b.
+\end{equation*}
+Indeed differentiation in $\xi_{i\ell}$ inserts $h_\ell\cdot\s_i$ in the polarized second derivative from Step 1. Its absolute value is bounded by $2|h_\ell|$ by trace H\"older and the operator norm bounds. Multiply by the indicated right inverse of $h$ and use Step 1. This proves \eqref{eq:Rlim} without any assertion that the response has a unique continuation to a singular $h$.
+
+\emph{Step 3. The expansion.}
+In \eqref{eq:weight} replace $z_j$ by $z_j^h=z_j e^{-jdt}(1+2jt)^{-d/2}$, since the variance of each of the $nd$ field coordinates becomes $(1+2jt)^{-1}$. Use $2k+2l$ ordered occurrences with $2k$ designated as bond occurrences, summing over the choices of their positions. Pair the bond occurrences among themselves and the field occurrences among themselves. Each field pair has a single site slot and a column label $\ell\in\{1,\ldots,d\}$ shared by its two occurrences. Partition the $2k+l$ slots together into $v$ site blocks, retaining the bond restriction. Partition all occurrences into $b$ nonsingleton replica blocks. In the trace rule \eqref{eq:C} insert $h_\ell\cdot\s$ for a field occurrence at its single site, and the original marks at both sites of a bond occurrence. Sum over the choices of column labels as well. Call the resulting table $C^h_{k,l,v,b}$. By the same Gaussian pairing as in \eqref{eq:wick},
+\begin{align*}
+ M_j^h
+ &=\sum_{k,l\ge0}\frac{(g^2/d_j)^k(1+2jt)^{-l}}{2^k(2k+2l)!}
+ \sum_{v=0}^{2k+l}\sum_{b=0}^{k+l} C^h_{k,l,v,b}\fl j b
+ (z_j^h)^v(\partial_z^v D^{-k}\Theta_{\alpha_j})(z_j^h).
+\end{align*}
+The number of choices of positions and pairings is $(2k+2l)!/(2^{k+l}k!l!)$. Bounding each field mark in norm by $2t$ and summing its column and site at each pair gives, before the scalar weight, an absolute bound
+\begin{equation*}
+ \frac{h_{jn}^k}{k!}\frac{u_{jn}^l}{l!},
+ \qquad u_{jn}=\frac{ndj^2(2t)^2}{2(1+2jt)}\le ndjt.
+\end{equation*}
+Thus the extra exponential is absorbed by $e^{-jndt}$. A unit column derivative adds at most the factor $l/t$ to this bound. At total order $k+l$ use $(h_{jn}+u_{jn})^{k+l}/(k+l)!$ and derivative factor $(k+l)\max(2/B,1/t)$. This proves absolute convergence and gives \eqref{eq:errone} with $h_{jn}+u_{jn}$. In \eqref{eq:errtwo} replace $2/B$ by $\max(2/B,1/t)$, $h_{jn}$ by $h_{jn}+u_{jn}$ and $jc/B$ by $j(c/2+dt)\max(2/B,1/t)$.
+\end{proof}
+
+In \eqref{eq:R} the connected term is computed before the disorder average. Its limit under the hypotheses of Proposition~\ref{prop:field} is only the integrated response. Recovering a lag-dependent kernel, an overlap path or a signed comparison of distinct stationary branches would require further information.
+
+
+\end{document}

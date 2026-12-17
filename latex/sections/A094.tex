@@ -1,0 +1,234 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{{\mathbb T_g}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cE}{\mathcal E}
+\title{Gaussian domination with prescribed spin marks and a transverse estimate at the first Fourier frequency}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A094}\par\smallskip
+{\raggedright\Large\bfseries Gaussian domination with prescribed spin marks and a transverse estimate at the first Fourier frequency\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+A time-dependent anti-Hermitian perturbation of the auxiliary registers in a Pauli spin trace realizes an arbitrary real mean-zero spin field. We optimize its Gaussian cost at each Fourier mode. The estimate holds for the trace with prescribed spin marks of norm at most one. A positive expansion with a fixed spin flip gives a small magnetization factor in a three-mark inequality and leads to a transverse response estimate for every physical scalar bath.
+\par\endgroup\smallskip
+
+\section{Statement and notation}
+
+Use any physical scalar bath on the time circle $\T$ of length $g>0$,
+\[
+ J(s)=\int_{[0,\infty)} j_x(s)\nu(\dd x),\qquad
+ j_x(s)=\frac{x(e^{-xs}+e^{-x(g-s)})}{2(1-e^{-gx})}
+ \quad(0\le s\le g,\ x>0),\qquad j_0=1/g.
+\]
+Assume $\nu\ne0$ and $\int (1+x)\nu(\dd x)<\infty$. We use Lebesgue time integrals. Write $w_0=2\pi/g$, $w_n=n w_0$, and use Fourier integrals $\widehat f_n=\int_\T e^{-\ii w_n s} f(s)\dd s$. In particular
+\[
+ \widehat J_0-\widehat J_n=q_J(w_n),\qquad
+ q_J(z)=\int_{[0,\infty)}\frac{z^2}{x^2+z^2}\nu(\dd x)\quad(z\ne0).
+\]
+We take the one-spin ordered trace at constant field $R e_3$, $R>0$, and bath $J I_3$ in Pauli normalization. Thus the field generator is $R\sigma_3$ and a pair has coefficient $J(s-t)/2$ with equal Pauli axes summed. Expectations $\obs{\cdot}$ are normalized insertions, always in time order including inside exponentials. Write
+\[
+ m=\obs{\sigma_3},\qquad u=m/R,\qquad
+ \eta_i=\sigma_i-m\delta_{i3} I .
+\]
+For a real test $f\in L^2(\T)$ write $\eta_i[f]=\int_\T \eta_i(s)f(s)\dd s$ and set
+\begin{align}
+ \cE(f)&=\frac1g\left(u |\widehat f_0|^2+
+       \sum_{n\ne0}\frac{|\widehat f_n|^2}{q_J(w_n)}\right),\label{eq:cost}\\
+ C(f)&=\obs{\sigma_3(0)\eta_3[f]^2}
+       -2\obs{\sigma_1(0)\sigma_1[f]\eta_3[f]},\qquad
+ Q(f)=\obs{\sigma_3(0)\sigma_1[f]^2}.\label{eq:forms}
+\end{align}
+These are the two three-mark forms used in \textup{[\BookPlace{A103-s3}{A103}, Section 3]}. The cost is finite since $q_J(w_n)\ge q_J(w_0)>0$. Extend it to vectors by summing over the components.
+\begin{theorem}\label{th:main}
+Let $M_j$ be any finite list of matrices of operator norm at most one inserted at prescribed times. For $f,h\in L^2(\T,\R^3)$ one has
+\begin{equation}\label{eq:mgf}
+ \left|\obs{\prod_j M_j\,
+       \exp\left(\int_\T (f+\ii h)\cdot\eta\right)}\right|
+ \le \exp\!\left(\tfrac12\cE(f)\right).
+\end{equation}
+Moreover $Q(f),C(f)\ge0$ for real scalar $f$, and
+\begin{equation}\label{eq:C}
+ C(f)+Q(f)\le C_0 m\log(e/m)\cE(f)
+\end{equation}
+for a numerical constant $C_0$.
+\end{theorem}
+
+The denominator on nonzero Fourier frequencies is the susceptibility deficit itself. The norm bound in \eqref{eq:mgf} allows the number of fixed marks to be arbitrarily large. All the estimates include a possible static atom in the bath. We give the application to the first Fourier frequency in Section~\ref{sec:response}.
+
+\section{Auxiliary variables and a time-dependent perturbation}
+
+First consider a finite measure $\nu=\sum_{j=1}^p b_j\delta_{x_j}$ with $x_j>0$ and $b_j>0$. Use auxiliary independent Pauli spins of three types $a=1,2,3$ for each frequency $x_j$, with $N$ identical spins in each group. On a single auxiliary spin the free exponent per unit length is $x_j\sigma_3/2$. Denote the Pauli matrices in group $(j,a)$, copy $k$, by $\sigma_i^{jak}$. Use
+\[
+ c_j=\sqrt{x_j/(2\tanh(gx_j/2))},\quad
+ X_{ja}=c_j N^{-1/2}\sum_{k=1}^N\sigma_1^{jak},\qquad
+ Y_{ja}=c_j N^{-1/2}\sum_{k=1}^N\sigma_2^{jak}.
+\]
+For a constant physical field $y\in\R^3$ the total exponent per unit length is
+\[
+ H_N=y\cdot\s+\sum_{j,a,k}(x_j/2)\sigma_3^{jak}
+       +\sum_{j,a}\sqrt{b_j}\,\sigma_a X_{ja}.
+\]
+For arbitrary real continuous functions $d_{ja}(s)$ and $h_a(s)$ add the anti-Hermitian time-dependent perturbation
+\[
+ K_N(s)=\ii h(s)\cdot\s+\ii\sum_{j,a}d_{ja}(s)Y_{ja}.
+\]
+With the marks $M_j$ on the physical spin only, the modulus of the perturbed ordered trace is bounded by $\Tr e^{g H_N}$. Indeed alternate factors $e^{\delta H_N}$ for mesh lengths $\delta$ and unitary factors $e^{\delta K_N(s)}$, retaining the fixed marks at mesh boundaries. Schatten H\"older with exponents $g/\delta$ on the positive factors and infinity on the others gives the claim before passage to the limit. Convergence follows from the finite-dimensional product formula or directly by the evolution equation.
+
+After division by the free auxiliary trace and passage to $N\to\infty$, the ordered expansion in the $X,Y$ insertions is Gaussian, as in \textup{[\BookPlace{P037-s5}{P037}, Section 5]}. For one group, both free diagonal covariances are $j_x(s)$ and the $X,Y$ covariance, in that order at lags $0<s<g$, is $\ii o_x(s)$, where
+\[
+ o_x(s)=\frac{x(e^{-xs}-e^{-x(g-s)})}{2(1-e^{-gx})},
+ \quad \widehat{j_x}_n=\frac{x^2}{x^2+w_n^2},\qquad
+ \widehat{o_x}_n=-\ii\frac{x w_n}{x^2+w_n^2}.
+\]
+These follow by tracing the two-by-two matrices. To check the Gaussian limit, every odd multiplicity of a given auxiliary spin gives zero since its inserted factors are off-diagonal. At a fixed degree the words with all nonzero multiplicities two converge to the sum of pairings with these covariances. Those with a higher even multiplicity vanish by counting the possible distinct indices after normalization.
+At degree $2k$ the number of allowed assignments after normalization for fixed group labels is at most the number $(2k-1)!!$ of pairings. The individual free spin trace ratios have modulus at most one by Schatten H\"older before the scalar coefficients are applied. Thus the terms are bounded uniformly in $N$ by a constant times $(2k-1)!! C^{2k}/(2k)!$, with $C$ allowed to depend on the fixed modes and fields. Here the physical field and the physical unitary perturbation can be kept inside the gap propagators, costing at most $e^{g |y|}$ overall. The resulting summable bound proves the asserted limit.
+
+The $X,X$ contraction gives the bath $J$, the $X,Y$ contraction gives an added real field $f$, and the $Y,Y$ contraction gives a scalar factor $e^{-V/2}$, where
+\begin{align*}
+ \widehat{f_a}_n
+ &=\ii\sum_j\sqrt{b_j}\,\frac{x_j w_n}{x_j^2+w_n^2}\widehat{d_{ja}}_n,
+ &
+ V&=\frac1g\sum_{j,a,n}
+       \frac{x_j^2}{x_j^2+w_n^2}|\widehat{d_{ja}}_n|^2 .
+\end{align*}
+Indeed the cross field is $-\sum_j\sqrt{b_j}\,o_{x_j}*d_{ja}$ since the perturbation has an extra $\ii$. The two orders of the mixed pair cancel the coefficient $1/2$ of a Gaussian pair. The unperturbed trace has just the $X,X$ contraction.
+
+Given any real mean-zero trigonometric polynomial $f$ choose
+\[
+ \widehat{d_{ja}}_n=
+ -\ii\sqrt{b_j}\,\frac{w_n}{x_j q_J(w_n)}\,\widehat{f_a}_n\quad(n\ne0),
+ \qquad \widehat{d_{ja}}_0=0 .
+\]
+These are real functions by conjugate symmetry. They give exactly the prescribed field and $V=\cE(f)$. Hence \eqref{eq:mgf} holds for mean-zero $f$ and arbitrary constant reference field $y$, since centering contributes only a phase.
+For a general nonzero physical bath, approximate the measure by finite positive modes, including approximation of any atom at zero by positive frequencies tending to zero. At fixed $g$ the kernels converge in $L^1$, since $\|j_x\|_1=1$ and the map is continuous on bounded closed intervals including zero. Thus the Fourier deficits converge. The fixed-mark traces converge by telescoping the absolutely convergent ordered expansion. Positivity of the unmarked reference trace follows from the positive interchange expansion. This proves the estimate for mean-zero polynomials $f$ and continuous real $h$. Approximation in $L^2$ gives the general mean-zero case, since $q_J(w_n)$ is bounded below on the nonzero grid, and the spin field enters continuously in $L^1$ by the ordered expansion.
+
+\section{Static centering and positive marks}
+Write $\Psi(y)=g^{-1}\log Z_J(y)$ for the normalized log trace at constant field $y$. This is radial and concave in $|y|^2$ since $\Psi'(R)/R=u$ is nonincreasing by \textup{[\BookPlace{A089-s2}{A089}, Section 2]}. For $y=R e_3$ and $b=g^{-1}\widehat f_0$ this gives
+\[
+ g\big(\Psi(y+b)-\Psi(y)-m b_3\big)
+ \le \tfrac12g u |b|^2 .
+\]
+Apply the already proved mean-zero inequality at $y+b$ to $f-b$, retaining the imaginary field. The last bound gives the zero-frequency term in \eqref{eq:cost}, proving \eqref{eq:mgf}.
+
+To prove \eqref{eq:C}, take unit vectors $n=(e_1+e_3)/\sqrt2$, $n'=(e_3-e_1)/\sqrt2$. Put $\sigma_n=n\cdot\s$ and $\eta_n=n\cdot\eta$. The positive interchange expansion in the basis diagonalizing $\sigma_n$ and making $\sigma_{n'}$ the positive flip has nonnegative weights also with one fixed mark $\sigma_{n'}(0)$. Indeed the physical field is $(R/\sqrt2)(\sigma_n+\sigma_{n'})$.
+Thus $\sigma_{n'}(0)$ defines after division by $m/\sqrt2$ a probability law on signs, under which $\eta_n[f]$ is an ordinary real random variable $S$. This follows by expanding the positive flip part of the field into separate marks and reading the labels on all the resulting intervals. By \eqref{eq:mgf},
+\[
+ \mathbb E e^{t S}\le \frac{\sqrt2}m \exp(t^2\cE(f)/2)
+ \qquad(t\in\R).
+\]
+Consequently $\mathbb P(|S|\ge s)\le\min(1,(2\sqrt2/m)e^{-s^2/(2\cE(f))})$. Integrating this bound yields $\mathbb E S^2\le C\log(e/m)\cE(f)$, with the zero-cost case immediate. Expanding the marks and using the vanishing of terms with an odd number of first-axis factors,
+\[
+ \frac{m}{\sqrt2}\mathbb E S^2
+ =\obs{\sigma_{n'}(0)\eta_n[f]^2}
+ =\frac{C(f)+Q(f)}{2\sqrt2}.
+\]
+For $Q\ge0$ use the same positivity argument with $n=e_1$, $n'=e_3$. Finally by differentiating the global rotation of $\obs{\sigma_1(0)\eta_3[f]^2}$ as in \textup{[\BookPlace{A103-t3.1}{A103}, Lemma 3.1]},
+\[
+ C(f)=R\int_\T\obs{\sigma_1(0)\sigma_1(s)\eta_3[f]^2}\dd s\ge0 .
+\]
+Here positivity follows in the basis diagonalizing $\sigma_3$ with two fixed first-axis flips. These arguments give Theorem~\ref{th:main}.
+
+\section{The first Fourier frequency}\label{sec:response}
+Set $z=w_0$, $q=q_J(z)$,
+\[
+ I_z=\int_{[0,\infty)}\frac{\nu(\dd x)}{x+z},\qquad
+ f_{\rm o}(s)=J(s)\sin(zs)/z,\qquad
+ f_{\rm e}(s)=J(s)(1-\cos(zs))/z.
+\]
+Use the transverse covariance $P(s)=\obs{\sigma_1(s)\sigma_1(0)}$ and write
+\[
+ Y_\perp(J,R,z)=\frac{u}{1+q u}-\int_\T P(s)\cos(zs)\dd s .
+\]
+
+\begin{theorem}\label{th:response}
+At the first positive frequency $z=2\pi/g$,
+\begin{align}
+ \cE(f_{\rm o})+\cE(f_{\rm e})&\le C I_z (1+u q),\label{eq:sum}\\
+ 0\le Y_\perp(J,R,z)&\le C\frac{z^2 m\log(e/m)(1+I_z)}
+                                      {R^2(R+q m)} . \label{eq:Y}
+\end{align}
+\end{theorem}
+\begin{proof}
+Write $k_n(x)=x^2/(x^2+(nz)^2)$ with $k_0\equiv1$. For $n\ne0$, each of the two differences
+\[
+ \delta_n^\pm=\frac{\widehat J_n-\widehat J_{n\pm1}}z
+\]
+satisfies
+\[
+ \frac{|\delta_n^\pm|^2}{q_J(w_n)}
+ \le \int\frac{|k_n(x)-k_{n\pm1}(x)|^2}{z^2(1-k_n(x))}\nu(\dd x)
+\]
+by Cauchy--Schwarz. The two Fourier integrals $\widehat{f_{\rm o}}_n,\widehat{f_{\rm e}}_n$ are linear combinations of these differences with coefficients of modulus $1/2$. With $b=x/z$, for $n\ge2$ the integrand of the last display is at most
+\[
+ \frac{C}{z^2}\frac{b^4}{(b^2+n^2)^3}.
+\]
+This bound holds for $n\ge2$ and also with the plus sign when $n=1$, by writing out the difference of fractions. For $n=1$ with the minus sign use instead $1/(z^2(1+b^2))$, since $k_0=1$. Negative $n$ are covered by reflection.
+Summing costs at most $C z^{-2}/(1+b)$ by comparison with an integral when $b\ge1$ and the convergent sixth-power sum when $b\le1$. Division by $g$ proves the bound $C I_z$ on the nonconstant frequencies. The two means are zero and $q/z$, respectively. Thus the mean cost is $u q^2/(2\pi z)\le C u q I_z$ since $q\le C z I_z$. This proves \eqref{eq:sum}.
+
+For \eqref{eq:Y} use the exact rotation identity of \textup{[\BookPlace{A103}{A103}, proof of Lemma 3.2]}. With $D_R=R+qm$ it gives
+\begin{align*}
+ D_R^2 Y_\perp
+ &=\int_\T J(s)(1-\cos(zs))(P(s)+P_\parallel(s))\dd s
+       -\frac1g\sum_{\phi}\obs{X_\phi^2},\\
+ X_\phi
+ &=\frac{\ii}2\int_\T\phi'(s)\sigma_2(s)\dd s
+  +\int_{\T^2} J(s-t)(\phi(t)-\phi(s))\sigma_1(s)\eta_3(t)\dd s\dd t .
+\end{align*}
+Here $\phi(s)=\cos(zs),\sin(zs)$, and $0\le P_\parallel\le P$ is the centered longitudinal covariance. The proof there is a single-spin computation independent of any low-temperature assumptions. The first integral is at most $C z^2 u I_z$, since $\int P=u$ and
+\[
+ \sup_s d(s)^2 j_x(s)\le C/(x+z),
+ \qquad d(s)=\operatorname{dist}(s,g\Z).
+\]
+This follows from $j_x(0)\le x/2+1/g$ when $x<z$, and $j_x(s)\le Cx e^{-xd(s)}$ when $x\ge z$.
+
+For $X_\phi/z$ the coefficient of the pair at first time $s$ is $f_s(t-s)$, a linear combination of $f_{\rm o},f_{\rm e}$ with coefficients of modulus at most one.
+The proof of \textup{[\BookPlace{A103-t3.1}{A103}, Lemma 3.1]} gives, retaining the actual magnetization in its last bound,
+\[
+ \frac1g|\obs{X_\phi^2}|
+ \le C z^2\left(u+\frac1R\sup_s C(f_s)\right).
+\]
+Indeed take the two designated off-diagonal slots in the square, at $s,v$. In the basis diagonalizing $\sigma_3$, a mark $\ii\sigma_2$ there gives a first-axis flip times a sign. Under the positive measure with these two flips the longitudinal marks are real labels. Bound the product of the two coefficients by half the sum of their squares. The constant parts cost $C z^2 u$ and the longitudinal square terms give $C(f_s)/R$ or $C(f_v)/R$ after integration in the opposite time by the rotation formula above. Apply \eqref{eq:C} and \eqref{eq:sum} to get
+\[
+ D_R^2 Y_\perp\le C z^2 u \log(e/m)(1+I_z)(1+u q).
+\]
+Since $1+u q=D_R/R$, this is the stated upper bound. The lower bound is \textup{[\BookPlace{A135-t2.1}{A135}, Lemma 2.1]}.
+\end{proof}
+
+\begin{corollary}\label{co:cut}
+Suppose $0<z=2\pi/g\le w\le1$, $\nu$ is supported on $[w,\infty)$ with total mass at most one, and $\nu([0,x])\le C_1 T x$ for $w\le x\le1$ with $T\ge1$. Then
+\[
+ Y_\perp(J,R,z)\le
+ C\,\frac{z^2 m\log(e/m)}{R^3} T(1+\log(1/w))
+\]
+with $C$ depending only on $C_1$.
+\end{corollary}
+\begin{proof}
+Use $I_z\le C T(1+\log(1/w))$ by dyadic summation and $R+qm\ge R$.
+\end{proof}
+The estimate includes all $R>0$. No stationarity of the single-spin bath or of a mass recursion was used.
+
+\end{document}

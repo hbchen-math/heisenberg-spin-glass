@@ -1,0 +1,341 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cT}{\mathcal T}
+\title[Random deletion and local swap records]{Random edge deletion and local laws for swap records in the Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O048}\par\smallskip
+{\raggedright\Large\bfseries Random edge deletion and local laws for swap records in the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For repeated weak swap measurements, marginalizing the records of an edge amounts to deleting that edge in the large-depth limit, uniformly in the system size. For the configuration model we bound the specific relative entropy by optimizations over states on percolated trees. Linear constraints arise by cutting a region away from its exterior. The bounds admit finite-radius approximations and agree when the trees are almost surely finite. At general densities a selection problem remains on infinite trees. We also obtain a positive edge gain at every positive inverse temperature and a finite-depth formula at small retention probabilities.
+\par\endgroup\smallskip
+
+\section{Random edge deletion}
+Let $d\ge2$, $Nd$ even. A uniform perfect matching of $Nd$ stubs, $d$ at each vertex, defines a random graph $G$ with $b=Nd/2$ edge copies. It may have multiple edges and loops. Each vertex carries a qubit. Let $U_e$ be the exchange of the factors on $e$, equal to $I$ for a loop. Each edge is retained independently with probability $u\in[0,1]$, forming an open set $S$. Use independent uniform edge signs $\eps_e$ and put
+\[
+ a=\frac{\beta}{2\sqrt d},\qquad K_S=a\sum_{e\in S}\eps_e U_e,\qquad
+ F_N(u)=\frac1N\E\log\Tr e^{K_S}.
+\]
+We use $\beta\ge0$ and natural logarithms. For nonloops $U_e=2\Sop_i\cdot\Sop_j+I/2$ with $\Sop=\boldsymbol\sigma/2$. Thus $F_N$ is the corresponding expected Heisenberg pressure, since scalar shifts have zero mean.
+
+Use the experiment of \textup{[\BookPlace{O057}{O057}]} on the entire graph. Choose an edge coloring into $q\le2d$ matchings, including loops. Visit the matchings in forward and reverse order alternately, with $m$ passes for even $m$. At each visit use Kraus operators
+\[
+ M_{e,\pm}=(2\cosh\theta)^{-1/2}\exp(\pm\theta U_e/2),
+ \qquad \theta=a/m .
+\]
+The initial state is $2^{-N}I$. For fixed $G,S$ let $Q_S$ be the marginal outcome law on the visits to $S$ and let $P_S$ repeat one independent fair sign on all visits to each edge in $S$. Set
+\[
+ \cJ_{N,m}(u)=\log2+\frac{du}2\big((m-1)\log2+m\log\cosh\theta\big)
+       -\frac1N\E_{G,S}\cD(P_S\Vert Q_S)
+\]
+with ordinary classical relative entropy.
+\begin{theorem}\label{th:partial}
+Uniformly for $u\in[0,1]$, for even $m\ge\max(2,8\beta\sqrt d)$,
+\[
+ |\cJ_{N,m}(u)-F_N(u)|
+ \le C\left(\frac{\beta^2}{m}+\frac{\beta^3 d^{3/2}}{m^2}\right).
+\]
+This estimate holds also for a deterministic graph, and for any fixed subset with $du/2$ replaced by $|S|/N$.
+\end{theorem}
+
+To state the local bounds first consider adding an edge joining vertices $i,j$ in an open graph $H$, with exponent $K$ as above. Define
+\begin{equation}\label{eq:gain}
+ Z_\pm=\frac{\Tr e^{K\pm aU_{ij}}}{\Tr e^K},
+ \qquad \Delta(H,i,j)=g(Z_+,Z_-),\qquad
+ g(z_+,z_-)=\tfrac12(\log z_++\log z_-).
+\end{equation}
+Here $e^{-a}\le Z_\pm\le e^a$ and $0\le\Delta\le a^2/2$ by convexity and the unit upper bound on the second derivative of the log trace in this direction. The latter bound follows from the logarithmic mean being bounded by the arithmetic mean in the trace Hessian. Differentiating the product Bernoulli law gives
+\begin{equation}\label{eq:edge}
+ F_N'(u)=\frac d2\E \Delta(H,i,j).
+\end{equation}
+In this expectation choose a uniformly distinguished edge of $G$ with endpoints $i,j$, remove it and keep each other edge with probability $u$ to get $H$, with independent signs on its edges. The derivative concerns the retention probability. The bond strength stays fixed.
+
+\section{Tree states and the bounds}\label{sec:tree}
+We use a local perturbation operator from quantum belief propagation \cite{H}, with a proof of the needed properties in Section~\ref{sec:belief}. If $K$ is an exponent and $B$ a bounded Hermitian perturbation on finitely many vertices, let $O_K(B)$ be the operator of \eqref{eq:ode} below. In finite volume
+\begin{equation}\label{eq:prop}
+ e^{K+B}=O_K(B)e^K O_K(B)^* .
+\end{equation}
+The operator can be approximated in norm by using only a large fixed neighborhood of the support of $B$. The error is uniform at fixed degree, strengths and support size. Thus $O_K(B)$ also makes sense on an infinite bounded-degree graph. Here $K$ on an infinite graph signifies the interaction, with no assertion that its total sum is a bounded operator.
+
+Let $\cT_u$ be a rooted signed tree with $d-1$ possible child slots at each vertex. Each child is present independently with probability $u$, and each present edge has an independent fair sign. Given such a tree $T$, a state means a consistent family of density matrices on its finite subsets. It acts by continuity on operators approximable in norm by local ones. Write $\cL(T)$ for the states $\omega$ satisfying the following linear tests. For each finite region $A$ use $B_A$ equal to minus all terms in $K$ crossing from $A$ to its complement. Write $O_A=O_K(B_A)$ and $\omega_A^0$ for the Gibbs state using only edges within $A$. Require
+\begin{equation}\label{eq:cut}
+ \omega(O_A^* X Y O_A)=\omega_A^0(X)\,\omega(O_A^*Y O_A)
+\end{equation}
+for every operator $X$ on $A$ and every local operator $Y$ in its complement. This identity follows in finite Gibbs states by \eqref{eq:prop}, since deleting the crossing terms produces a tensor product. On a finite tree it forces the ordinary Gibbs state by taking $A=T$. On an infinite tree limits of free finite-volume states satisfy the tests, by locality. Thus $\cL(T)$ is nonempty, convex and compact. One may use just a countable list of tests on Pauli strings.
+
+For two marked trees $x=(T,\omega)$ and $y=(T',\omega')$ take the disjoint union with interaction $K$ and let $U$ exchange the two root qubits. Define
+\[
+ z_\pm(x,y)=(\omega\otimes\omega')\big(O_K(\pm aU)^*O_K(\pm aU)\big).
+\]
+The values lie in $[e^{-a},e^a]$ by the operator bounds in Section~\ref{sec:belief}.
+
+For an integer $k\ge1$ let $\cM_k(u)$ consist of probability laws of $(T,\omega_1,\ldots,\omega_k)$ with tree marginal $\cT_u$ and $\omega_l\in\cL(T)$ almost surely. There is no independence requirement within a tuple. For $\lambda\in\cM_k(u)$ take two independent tuples with law $\lambda$ and write $x_l,y_l$ for their respective tree-state pairs. Set
+\begin{align}
+ J_k(\lambda)&=\E_{\lambda\otimes\lambda}\,
+  g\left(\frac1k\sum_{l=1}^k z_+(x_l,y_l),
+         \frac1k\sum_{l=1}^k z_-(x_l,y_l)\right),\nonumber\\
+ L_k(u)&=\min_{\lambda\in\cM_k(u)}J_k(\lambda),\qquad
+ U_k(u)=\max_{\lambda\in\cM_k(u)}J_k(\lambda).\label{eq:objectives}
+\end{align}
+Here $k$ counts independent copies of an auxiliary conditioning experiment in the proof. The graph, the state constraints and the two functions $z_\pm$ specify the optimization without any system-size pressure input.
+
+\begin{theorem}\label{th:tree}
+At every fixed $d,\beta$ and $0\le u<1$,
+\begin{equation}\label{eq:tree}
+ L_k(u)\le\liminf_N\frac2d F_N'(u)
+ \le\limsup_N\frac2d F_N'(u)
+ \le U_k(u)+\frac{e^{4a}}{2k}.
+\end{equation}
+One can intersect these bounds for different $k$ and with $[0,a^2/2]$. In particular with $L(u)=\max(0,\sup_k L_k(u))$ and $U(u)=\min(a^2/2,\inf_k(U_k(u)+e^{4a}/(2k)))$,
+\begin{equation}\label{eq:int}
+ \log2+\frac d2\int_0^v L(u)\,\dd u
+ \le\liminf_N F_N(v)\le\limsup_N F_N(v)
+ \le\log2+\frac d2\int_0^v U(u)\,\dd u .
+\end{equation}
+The same bounds hold for $\cJ_{N,m_N}(v)$ whenever $m_N\to\infty$ through even integers. If $\cL(T)$ is a singleton almost surely at $u$, both bounds in \eqref{eq:tree} agree after sending $k$ to infinity. In particular \eqref{eq:int} is an equality for $(d-1)v\le1$, since the tree is almost surely finite at subcritical parameters. The possible endpoint $u=1$ does not affect the integral.
+\end{theorem}
+
+The bounds at $v=1$ apply also to the fully connected Gaussian pressure $p_N(\beta)$ up to an additive error $C_\beta d^{-c_\beta}+C\beta^4/d$, with $c_\beta>0$, using the cut comparison in \textup{[\BookPlace{O095}{O095}]}. Indeed for the adjacency matrix $A_G$ with loops counted twice and $P_N=\one\one^{\mathsf T}/N$ one has
+\[
+ \E\max_{I,J\subseteq[N]}\frac1N\left|\sum_{i\in I,j\in J}(A_G/d-P_N)_{ij}\right|
+ \le C/\sqrt d .
+\]
+For fixed $I,J$ the expectation before subtracting $P_N$ and normalizing is $(d|I||J|-|I\cap J|)/(Nd-1)$, by matching each stub. Generate the matching by a uniform permutation of stubs, pairing consecutive entries. A transposition changes the unnormalized edge count by at most eight, so the martingale of exposing the permutation has bounded increments by coupling completions through a transposition. Azuma's inequality and a union bound over at most $4^N$ choices give the estimate. Apply the cut comparison by concavity of a power at most one. Replacing independent Gaussian edge coefficients by signs costs $C\beta^4/d$ by matching three moments as in \textup{[\BookPlace{O095}{O095}]}. Thus the tree bounds give a sufficient criterion for identification if their integrated gap times $d$ vanishes as $d$ increases. We have no proof of this at low temperature.
+
+\section{Forgetting the inactive swap outcomes}
+\begin{proof}[Proof of Theorem~\ref{th:partial}]
+Fix $G,S$ and the repeated signs on $S$. Let $Q^{\rm del}$ be the experiment with inactive edges deleted. Summing over the unobserved outcomes of an inactive visit implements the channel
+\[
+ \rho\longmapsto (1-p)\rho+p U_e\rho U_e,\qquad
+ p=(1-\operatorname{sech}\theta)/2\le\theta^2/4 .
+\]
+The equality follows by expanding both Kraus operators using $U_e^2=I$. Thus on inactive visits insert independent swaps with probability $p$ and otherwise do nothing. A record probability is the expected normalized squared Hilbert--Schmidt norm of the resulting ordered product, including the observed scalar normalizations. Inserting no swaps gives
+\[
+ \frac{Q_S(\omega)}{Q^{\rm del}(\omega)}
+ \ge(1-p)^{m(b-|S|)}.
+\]
+
+For the upper bound use Schatten H\"older over the $m$ passes, with exponent $2m$ on each pass. Without inserted swaps the passes alternate between a matrix $D$ and its adjoint, giving equality in this bound since $m$ is even. Within any pass remove the rightmost inserted swap $U$ first. If the remaining product has the form $A U C$, its Schatten norm is bounded by that of $A C$ times $\|C^{-1}UC\|_{\op}$. Here $C$ contains only observed factors. Expanding the successive conjugations in nested commutators gives
+\[
+ \|C^{-1}UC\|_{\op}
+ \le\sum_{n\ge0}(n+1)\left(\frac{q\beta}{2m\sqrt d}\right)^n
+ \le \exp(C_0\beta\sqrt d/m).
+\]
+Indeed an initial two-site operator has support size at most $2+n$ after $n$ commutators. The commutator with a partial matching generator costs at most twice the support size times $\beta/(4m\sqrt d)$ in the sum of term norms. The multinomial formula, with at most $q$ partial matchings, yields the series. Its ratio parameter is at most $1/8$. Repeat for each insertion in each pass, using the remaining observed tail after all later swaps have been removed. If $Z$ is the total number inserted, then
+\[
+ Q_S(\omega)/Q^{\rm del}(\omega)
+ \le\E\exp(2C_0\beta\sqrt d\,Z/m).
+\]
+The binomial exponential moment and the no-swap bound yield an absolute normalized log ratio at most $C m b p/N\le C\beta^2/m$. For the deleted experiment apply the symmetric product estimate of \textup{[\BookPlace{O057-s2}{O057}, Section 2]}. Its proof uses only the matching count and the maximum incident strength, which only decrease upon deletion. This contributes $C\beta^3d^{3/2}/m^2$ and proves the theorem.
+\end{proof}
+
+\section{Locality of changing an edge}\label{sec:belief}
+Here are the quantum belief propagation facts used above, following \cite{H}. Work first in finite volume. For a Hermitian $L$ define
+\[
+ \Phi_L(B)=\int_\R\gamma(t)e^{itL}Be^{-itL}\,\dd t,
+ \qquad
+ \gamma(t)=\frac4\pi\sum_{n\ge1,\ n\text{ odd}}\frac{e^{-\pi n|t|}}n.
+\]
+This is a probability density with Fourier transform
+\[
+ \widehat\gamma(w)=8\sum_{n\ge1,\ n\text{ odd}}\frac1{(\pi n)^2+w^2}
+     =\frac{2\tanh(w/2)}w
+\]
+with the continuous value at $w=0$. For the second identity the Dirichlet Green kernel of $-\partial^2+w^2$ on $[0,1]$, evaluated at $(1/2,1/2)$, gives one fourth of both expressions by sine expansion and by solving the elementary boundary value problem, respectively. In an eigenbasis of $L$, the entrywise derivative of the exponential in direction $B$ is $B_{ij}$ multiplied by the logarithmic mean of $e^{L_{ii}},e^{L_{jj}}$. This is the arithmetic mean multiplied by $\widehat\gamma(L_{ii}-L_{jj})$. Consequently
+\[
+ \partial_s e^{K+sB}=\tfrac12\{\Phi_{K+sB}(B),e^{K+sB}\}
+\]
+where braces denote the anticommutator. Solve
+\begin{equation}\label{eq:ode}
+ O'(s)=\tfrac12\Phi_{K+sB}(B)O(s),\qquad O(0)=I,\qquad O_K(B)=O(1).
+\end{equation}
+Differentiating $O(s)e^KO(s)^*$ gives the same linear equation and proves \eqref{eq:prop}. Both $O_K(B)$ and its inverse have norms at most $e^{\|B\|_{\op}/2}$ by the differential equation.
+
+We record a uniform locality argument to cover infinite trees and varying finite graphs. Write $L$ as a sum of at most two-site terms with total incident norm at most $J$ at each vertex, including the support edges of any added interaction in the graph. For an operator $X$ supported on $h$ vertices, the exponential series of $e^{itL}Xe^{-itL}$ has order-$n$ term bounded in the sum of operator norms by
+\[
+ \|X\|_{\op}(2J|t|)^n \binom{h+n-1}{n}.
+\]
+Each nonzero nested commutator can increase support by at most one site, and the next commutator costs at most $2J$ times the current support size. This proves the estimate. For $|t|\le1/[4(1+J)]$ the series therefore has a uniform effective truncation, supported in the ball of the truncation radius around the initial support. For a fixed larger time interval split into finitely many such steps. At each step choose the truncation using the support size and norm of the previous approximant. Earlier errors are preserved by exact unitary conjugation, so one may allocate the total error equally among steps. The resulting approximation is uniform on the interval. Truncate the time integral outside this interval using the integrable tail of $\gamma$. This proves that $\Phi_{K+sB}(B)$ is uniformly approximable by its counterpart computed in large balls, uniformly for $0\le s\le1$. Stability of \eqref{eq:ode} by Gronwall's inequality gives the same for $O_K(B)$. All bounds are independent of the graph size at fixed degree and fixed initial support, for the perturbations used here. The infinite-volume operators and their continuity under local convergence follow by taking limits of the ball approximations.
+
+\section{Conditional states and independent roots}
+\begin{proof}[Proof of Theorem~\ref{th:tree}]
+Fix $u<1$ and consider the experiment in \eqref{eq:edge}, revealing only the open signed matching $H$. Each unpaired stub is called free. Conditional on $H$, the ordered endpoints of the distinguished edge are two uniformly sampled free stubs without replacement, by symmetry of the completions of the matching. The number of free stubs has law
+\[
+ D_N=2+2\operatorname{Bin}(Nd/2-1,1-u).
+\]
+In particular $D_N$ exceeds $cN$ with probability tending to one for some $c>0$. We can sample with replacement at a cost $o(1)$ for bounded quantities. A root stub specifies its vertex and a list of $d-1$ other slots in increasing order. At each descendant order the slots similarly, omitting the incoming stub.
+
+The empirical law of the rooted signed neighborhoods over the free stubs tends in probability to $\cT_u$. To see this, couple with ordinary independent edge retention on the entire matching. Forcing one edge absent changes only a bounded number of radius-$r$ neighborhoods at each fixed $r$. For ordinary retention, sample a uniform stub and test that it is free and its rooted neighborhood has a specified pattern. Exploration of its matching and the retained neighborhood uses boundedly many stubs at fixed radius with collision probability $O_{d,r}(1/N)$. Thus the test probability tends to $1-u$ times the corresponding tree probability. Two independent tests have asymptotically independent outcomes by the same exploration, giving convergence by the second moment method after normalizing by the free fraction. Also the distance between two fresh roots diverges in probability by the bounded size of each ball and the lower bound on $D_N$.
+
+\medskip
+\noindent\emph{Conditioning on a small set.}
+For a fixed open graph let $\rho=e^K/\Tr e^K$. Consider on each qubit the measurement with six effects $(I\pm\sigma^j)/6$, $1\le j\le3$. Its classical law on all vertices is given by the tensor product measurement on $\rho$. Fix a radius $r$ and take a list of independent uniform free stubs. Let $W_i$ be the vector of classical outcomes on the radius-$r$ ball of the $i$th stub. Order the vertices in each ball by any deterministic rule. For $\ell=\lfloor\sqrt N\rfloor$ choose $h$ uniform on $\{0,\ldots,\ell-1\}$. Measure the union of the first $h$ balls once. The conditioning record $o$ consists of these roots, $h$ and the measured outcomes. Let $\rho_o$ be the conditional state on the unmeasured vertices, extended to the measured ones by a tracial product state. For two fresh independent stubs $s,t$ write $A_s,A_t$ for their balls.
+
+Conditional on all root positions, the classical chain rule bounds the sum of the mutual informations
+\[
+ \sum_{j=1}^{\ell} I(W_{\ell+1};W_j\mid W_1,\ldots,W_{j-1})
+ \le H(W_{\ell+1})\le C_{d,r}\log6 .
+\]
+Averaging over positions gives conditional mutual information at most $C_{d,r}\log6/\ell$ for the outcomes in two fresh balls given the record and the fresh positions. On $D_N\ge cN$ the chance that the fresh balls overlap each other or the measured set is $O_{d,r,c}(\ell/N)$. When disjoint, the conditional classical law is the same measurement applied to the two-ball marginal of $\rho_o$. Its product marginals are the measurement on the product of the corresponding reduced states. Since the effects span the single-qubit matrices, the tensor product measurement map is injective on matrices of each fixed size. A finite inverse norm bound and Pinsker's inequality give
+\[
+ \E\big[\one_{\rm disjoint}
+ \|(\rho_o)_{A_s\cup A_t}-(\rho_o)_{A_s}\otimes(\rho_o)_{A_t}\|_1\mid H\big]
+ \le C'_{d,r}/\sqrt\ell.
+\]
+By a diagonal choice use a radius $r_N\to\infty$ slowly enough that this bound and the collision probability tend to zero. The same assertions then hold on every fixed radius by restriction. The random record is sampled independently of the fresh positions given $H$.
+
+\medskip
+\noindent\emph{Survival of the cut tests.}
+We claim that any limiting distribution of a uniformly rooted graph marked by $\rho_o$ obeys \eqref{eq:cut} almost surely. Take a fixed finite test near the root, with $X,Y$ of norm at most one. Write $W=(X-\omega_A^0(X)I)Y$. Approximate $O_A$ by $O_R$ computed on a fixed larger ball, with error at most $\eta$. Except on a set of vanishing probability the measured vertices avoid this whole ball. Fix such positions and let $E_b$ denote the joint effect for outcome $b$ of the conditioning measurement. Since $YE_b$ lies in the exterior, the original Gibbs state satisfies
+\[
+ \Tr(\rho O_A^* W E_b O_A)=0.
+\]
+Replacing $O_A$ by $O_R$ costs at most $C\eta$ even after summing absolute errors over all outcomes. Indeed, taking arbitrary complex scalars $|c_b|\le1$, the operator $\sum_b c_b E_b$ has norm at most one by Cauchy--Schwarz and $\sum_b E_b=I$. Apply the norm error bound with this sum in place of $E_b$ and then take the supremum over the scalars. The operator $O_R$ commutes with the effects, so the resulting absolute sum is exactly the conditional expectation over outcomes of $|\Tr(\rho_o O_R^* W O_R)|$. Return to $O_A$ with another $C\eta$ error. Letting $\eta$ decrease to zero proves the claim by locality and the countable list of tests. In particular the argument avoids a uniform lower bound on the probabilities of the records.
+
+\medskip
+\noindent\emph{Recovering the edge gain.}
+For the moment extend $z_\pm$ to finite rooted signed graphs with arbitrary marked states by the same two-copy prescription. For fixed $H,s,t,o$, let $Y_\pm(o;s,t)$ be $z_\pm$ with the two separately rooted copies of $H$ both carrying the state $\rho_o$. Then
+\begin{equation}\label{eq:sur}
+ \E_{H,s,t}\left|Z_\pm-\E_{o\mid H}Y_\pm(o;s,t)\right|\longrightarrow0 .
+\end{equation}
+Indeed $Z_\pm=\Tr(\rho O_K(\pm aU)^*O_K(\pm aU))$ on the actual graph. Approximate the operator product on fixed balls to error $\eta$, using the same approximation for the two-copy expression. With probability tending to one the two balls in $H$ are disjoint, have no joining edge and avoid the conditioning measurement. The two approximants then coincide under the natural identification. Averaging the conditional marginal on the two actual balls recovers its unconditioned value whenever the measured set avoids them. Replacing each conditional joint marginal by the product costs $o(1)$ on average by the preceding trace norm estimate. The total error is at most $2\eta+o(1)$ since all expressions are uniformly bounded. This proves \eqref{eq:sur}.
+
+Take $k$ independent records given $H$ and denote their sample averages of $Y_\pm$ by $\overline Y_\pm$. By concavity and Taylor's theorem on $[e^{-a},e^a]$,
+\[
+ 0\le g(\E_{o\mid H}Y_+,\E_{o\mid H}Y_-)
+       -\E_{o_1,\ldots,o_k\mid H} g(\overline Y_+,\overline Y_-)
+ \le e^{4a}/(2k).
+\]
+Here the second derivative of $\log$ has absolute value at most $e^{2a}$ and each sample mean has variance at most $e^{2a}/k$. By \eqref{eq:sur} and Lipschitz continuity of $g$, these inequalities compare the expected sample statistic to the expected true edge gain up to $o(1)$.
+
+Finally form the empirical probability law $\lambda_N$ of a uniform free stub with the $k$ conditional states as marks, given $H,o_1,\ldots,o_k$. Restrict each marked state to the component of the root. With replacement, the average over fresh positions of the sample statistic is exactly $J_k(\lambda_N)$. The space of rooted bounded-degree graphs with ordered slots, edge signs and $k$ consistent families of density matrices on rooted balls is compact in the topology of agreement on each finite graph ball and convergence of its marked matrices. This follows by diagonal extraction on the finitely many graph types per radius and compactness of the matrix sets. One may remember all stub labels during extraction and forget them except for the child order upon passing to the tree. Locality gives continuity of $z_\pm$, and hence of $J_k$ on laws. Pass to a subsequential limit in distribution of $\lambda_N$. Its tree marginal is almost surely the deterministic law $\cT_u$ by the neighborhood argument, and every mark obeys the tests almost surely by the preceding cut argument. Thus every limiting random law takes values in $\cM_k(u)$ almost surely. This proves nonemptiness and \eqref{eq:tree}.
+
+The graph of $u\mapsto\cM_k(u)$ is compact by locality and continuity of the tree probabilities, including $u=1$ by limits. Therefore the extrema exist and are measurable by semicontinuity. Fatou's lemma applied in both directions using $0\le\Delta\le a^2/2$ gives \eqref{eq:int}. Theorem~\ref{th:partial} transfers the result to swap records. When the state is unique almost surely all $k$ marks necessarily coincide and the tree marginal fixes the objective, independently of $k$. The finite-tree assertion follows by extinction of the branching process, including the nondegenerate critical case. For $d=2$ the exceptional endpoint $u=1$ is irrelevant to integration.
+\end{proof}
+
+\section{Finite approximations and additional estimates}
+\subsection{Finite-radius relaxations}
+The tree optimizations in \eqref{eq:objectives} can be approximated from outside at every fixed $u,d,\beta,k$. Enumerate the countable cut tests using vertex addresses, Pauli strings and cylinders where the required vertices are present. For the first $n$ tests replace the cut operators by ball operators to accuracy $1/n$ in norm and relax each equality by its resulting error bound. For example for contractions $X,Y$ a tolerance $4(e^{\|B_A\|_{\op}/2}+1)/n$ suffices. Also approximate the operators in $z_\pm$ to error $1/n$ before forming the products. Choose a common finite radius large enough for these tasks and for all previous tests, increasing to infinity. Retain all previous constraints. On each of finitely many tree balls optimize over laws of $k$ density matrices on that ball satisfying the relaxed constraints, with the tree-ball marginal prescribed. Use the approximate objective with additive slack tending to zero in both directions, from the norm estimate and the Lipschitz constant $e^a$ for the logarithm on $[e^{-a},e^a]$.
+
+Every true law restricts to a feasible law. Conversely a sequence of optimizing laws admits a diagonal subsequential limit on every fixed radius. The resulting consistent law on infinite marked trees obeys all true tests since each fixed test is eventually imposed with arbitrarily small error. The objectives converge along this subsequence by uniform locality. Thus the outer extrema converge to the extrema in \eqref{eq:objectives}. Even the laws over matrices can be replaced by finitely many weights for an outer approximation. At stage $n$ choose a sufficiently fine finite trace-norm net of density matrices, padding each test and the objective by its uniform continuity error, at most $1/n$. The same compactness argument applies. This uses no estimate on the rate at which the two tree bounds approach each other.
+
+\subsection{A positive edge gain at every temperature}
+There are simple bounds one can intersect with \eqref{eq:tree}. They remain nontrivial when the degree becomes large. Put
+\[
+ v_a(u)=\tfrac34\exp(-2a-u\beta^2/2).
+\]
+\begin{theorem}\label{th:gain}
+At $0\le u<1$,
+\begin{align*}
+ \frac{a^2}2\frac{v_a(u)^2}{v_a(u)+u\beta^2/2}
+ &\le\liminf_N\frac2d F_N'(u)\\
+ &\le\limsup_N\frac2d F_N'(u)
+ \le \frac12\log(1+\tfrac34\sinh^2 a).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Write $U=U_{ij}$ for the new swap. For the upper bound, the Golden--Thompson inequality gives $Z_\pm\le\cosh a\pm m\sinh a$, where $m=\Tr\rho U$. Averaging $m$ over two independent free stubs conditional on $H$ gives at least $1/2-o(1)$ in expectation. Indeed, with $w_i$ the fraction of free stubs at $i$, this average is
+\[
+ \tfrac12+\tfrac12\sum_{\alpha=1}^3
+ \Tr\rho\Big(\sum_i w_i\sigma_i^\alpha\Big)^2-\sum_i w_i^2,
+\]
+using $U_{ii}=I$, and $\sum_i w_i^2\le d/D_N$. Sampling without replacement has vanishing effect. Apply Jensen's inequality to the logarithm of the product of the two upper bounds, using $\E m^2\ge(\E m)^2$.
+
+For the lower bound fix the full matching and distinguished edge. Except with probability $o(1)$ the roots are distinct, have no incident loops and no other joining edge, by exposing their stubs. Restrict to this event. For $|t|\le a$ put $L=K+tU$, $\rho_t=e^L/\Tr e^L$ and write $\langle\cdot\rangle_t$ for this state. Let
+\[
+ V_t=1-\langle U\rangle_t^2,\qquad D_t=\partial_t^2\log\Tr e^L .
+\]
+Delete the $q_0$ open bonds incident to the two roots to form $K_0$, and write $Z_0=\Tr e^{K_0}$, $Z_t^*=\Tr e^L$. Here $K_0$ also omits $tU$. Conditional on the open set, Jensen's inequality on each vector of a Bell basis at the two roots tensored with an eigenbasis of the exterior gives, for $P_\pm=(I\pm U)/2$,
+\[
+ \Tr(P_\pm e^L)\ge c_\pm Z_0
+       \exp\left(\pm t+\frac a2\sum_{e\text{ incident, open}}\eps_e\right),
+ \qquad c_+=3/4,\quad c_-=1/4 .
+\]
+Indeed each root has tracial marginal in each Bell vector and the swap with an exterior qubit then has expectation $1/2$. Since $V_t=4\langle P_+\rangle_t\langle P_-\rangle_t$, the linear terms in $t$ cancel in the product. On the other hand, removing one open incident term at a time, Golden--Thompson followed by averaging the sign gives
+\[
+ \E\log(Z_t^*/Z_0)\le |t|+\E q_0\log\cosh a .
+\]
+Use $\E q_0=2(d-1)u$ and $\log\cosh a\le a^2/2$. Averaging the logarithm of the bound on $V_t$ and exponentiating gives $\E V_t\ge v_a(u)$.
+
+To compare the static and logarithmic-mean variances one has
+\begin{equation}\label{eq:falk}
+ V_t^2\le D_t\left(V_t+\tfrac12\langle K-UKU\rangle_t\right).
+\end{equation}
+For clarity take an eigenbasis of $L$ and write $p_i$ for the eigenvalues of $\rho_t$. For the centered matrix $X=U-\langle U\rangle_t I$, the expressions $V_t,D_t$ are the sums of $|X_{ij}|^2$ weighted by the arithmetic mean $A_{ij}$ and logarithmic mean $M_{ij}$ of $p_i,p_j$, respectively. Cauchy--Schwarz uses the second weight $A_{ij}^2/M_{ij}$. With $x=(\log p_i-\log p_j)/2$ it satisfies
+\[
+ A_{ij}^2/M_{ij}\le A_{ij}+\tfrac14(p_i-p_j)(\log p_i-\log p_j)
+\]
+by $x\coth x\le1+x\tanh x$, equivalent for positive $x$ to $2x\le\sinh(2x)$. Summing proves \eqref{eq:falk}, since $U$ commutes with $tU$.
+
+Only the open incident bonds contribute to $K-UKU$. For each, varying its signed coefficient through $[-a,a]$ changes the expectation of a fixed contraction at rate at most one by Cauchy--Schwarz for the log-trace Hessian and the unit variance bound. Averaging the sign therefore bounds the contribution of $a\eps_e(U_e-UU_eU)$ by $2a^2$. Hence $\E\langle K-UKU\rangle_t\le4du a^2=u\beta^2$. Apply Cauchy--Schwarz once more to \eqref{eq:falk} after taking square roots, obtaining
+\[
+ \E D_t\ge \frac{(\E V_t)^2}{\E V_t+u\beta^2/2}
+ \ge \frac{v_a(u)^2}{v_a(u)+u\beta^2/2}.
+\]
+Integrate this estimate using $\Delta=\tfrac12\int_{-a}^a(a-|t|)D_t\,\dd t$. The exceptional matchings can be discarded by nonnegativity. This proves the lower bound.
+\end{proof}
+
+In particular, with $v_0(u)=\tfrac34 e^{-u\beta^2/2}$ the comparison of Section~\ref{sec:tree} and the limit through even $d\to\infty$ give
+\[
+ \log2+\frac{\beta^2}{16}\int_0^1
+        \frac{v_0(u)^2}{v_0(u)+u\beta^2/2}\,\dd u
+ \le\liminf_N p_N(\beta)\le\limsup_N p_N(\beta)
+ \le\log2+\frac{3\beta^2}{64}.
+\]
+The elementary bounds agree to second order at zero. The lower estimate is intended for the increment from inserting a random edge. Its integrated version loses information at large $\beta$.
+
+\section{An exact record formula at finite depth}
+Here is an independent small-retention observation. Fix $m,d$, pad the schedule to $q=2d$ matchings and assume that the colored graphs converge locally in distribution around a uniform edge. This assumption is available along subsequences by compactness. It can also be arranged along all sizes in the configuration model by greedy edge coloring in independent continuous random priority order. Indeed, determining an edge color only requires following paths of strictly decreasing priority among incident edges. The probability of any such path of length $r$ starting at a fixed edge is at most $(2d)^r/(r+1)!$ by a union bound. For each fixed truncation the local convergence of the underlying priority-marked graphs follows by matching exploration. Letting the truncation increase gives the claimed convergence of the colors.
+
+Define a graph on edge copies by joining two distinct copies whenever the graph distance between their endpoint sets is at most $2qm+2$ in $G$. Let $D$ bound its maximum degree, a finite number depending only on $d,m$. In the local limit around a uniform edge $e$, retain edge copies independently with probability $u$ and write $C_e$ for its retained component in this auxiliary graph. Take $C_e=\varnothing$ if $e$ is absent. For $Du<1$,
+\[
+ \lim_N\frac1N\E_{G,S}\cD(P_S\Vert Q_S)
+ =\frac d2\,\E\left[\frac{\cD(P_{C_e}\Vert Q_{C_e})}{|C_e|}\right],
+\]
+where the empty summand is zero. The marginal $Q_{C_e}$ on the right only uses a finite neighborhood of the component.
+
+To prove this, specify outcomes on one retained component and sum over all unrecorded visits. In the adjoint evolution of an effect, an unrecorded visit acts by a unital map and thus cannot enlarge support unless its edge meets the current support. A specified visit can additionally introduce its own endpoints. Accordingly all required operations lie in the backward neighborhood of radius at most $qm$ around the component. Distinct components have disjoint such neighborhoods, even allowing one extra layer. Starting from the tracial product state, the laws of the specified visits therefore factor across components. The same holds for the repeated signs. Relative entropy adds over components, so the finite-size expression equals $d/2$ times the expected component contribution per edge under uniform rooting. Each recorded outcome has conditional probability at least $\delta=(1-\tanh\theta)/2$ under $Q$, from the smallest eigenvalue of its effect, even after summing over previous unrecorded outcomes. Hence the contribution per edge is bounded by $m\log(1/\delta)$. The probability of a retained path of length $r$ without repeated vertices in the auxiliary graph starting at a fixed copy is at most $u(Du)^r$. Truncation at fixed component radius, local convergence and then removal of the truncation prove the formula. The allowable retention interval may shrink rapidly as the depth grows.
+
+\begin{thebibliography}{9}
+\bibitem{H} M. B. Hastings, \emph{Quantum belief propagation}, \href{https://arxiv.org/abs/0706.4094}{arXiv:0706.4094}.
+
+
+\end{thebibliography}
+\end{document}

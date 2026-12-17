@@ -1,0 +1,899 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\allowdisplaybreaks
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{claim}[proposition]{Claim}
+\newtheorem{conjecture}[proposition]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{question}{Question}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+
+\numberwithin{equation}{section}
+\numberwithin{proposition}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\ep}{\varepsilon}
+\newcommand{\eps}{\varepsilon}
+
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\newcommand{\ls}{\lesssim}
+\renewcommand{\subset}{\subseteq}
+\renewcommand{\bar}{\overline}
+\newcommand{\ov}{\overline}
+\renewcommand{\tilde}{\widetilde}
+\newcommand{\td}{\widetilde}
+\renewcommand{\hat}{\widehat}
+\newcommand{\un}{\underline}
+\newcommand{\Ll}{\left}
+\newcommand{\Rr}{\right}
+\renewcommand{\d}{\mathrm{d}}
+\newcommand{\dr}{\partial}
+
+\newcommand{\1}{\mathbf{1}}
+
+\newcommand{\mcl}{\mathcal}
+\newcommand{\msf}{\mathsf}
+\newcommand{\mfk}{\mathfrak}
+\newcommand{\msc}{\mathscr}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\ga}{\gamma}
+\newcommand{\de}{\delta}
+\newcommand{\si}{\sigma}
+
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sign}{sign}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\cQ}{\mathcal{Q}}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\bb}{\mathcal B_b}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Cov}{\mathsf C}
+\newcommand{\overlap}{\mathsf R}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{Convexity of the constrained initial condition}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{C001}\par\smallskip
+{\raggedright\Large\bfseries Convexity of the constrained initial condition\par}\medskip
+
+
+
+\section{The initial condition for a prescribed law}
+\label{s.intro}
+
+The classical assignment problem in the spin glass leads to a free energy with a prescribed empirical distribution. In the Hamilton--Jacobi formulation the covariance path is an independent variable \cite{chenmourrat2025,HJbook,mourrat2021nonconvex,mourrat2023free}. The initial condition, obtained by setting the bond variance to zero, need not be convex in that variable. The constraint on the empirical distribution restores convexity. For the Ising case see \cite{boursier2026,chen2026ising,ho2026concavity}. We give the vector argument, including the finite-system covariance inequality that will also apply when a common Gaussian energy is attached to all leaves of a cascade.
+
+Fix an integer $D \ge 1$ and denote by $\B$ the closed unit ball of $\R^D$. We write $S^D$ for the space of $D$-by-$D$ real symmetric matrices, and $S^D_+$ and $S^D_{++}$ for the subsets of positive semidefinite and positive definite matrices respectively. For $a,b \in S^D$, we write $a \preceq b$ to mean that $b-a \in S^D_+$. For matrices or vectors $a$ and $b$ of the same size, we write $a \cdot b := \tr(a b^\intercal)$ and $|a| := (a \cdot a)^{1/2}$. Notice that $|a| \le |b|$ whenever $a,b \in S^D_+$ are such that $a \preceq b$, since $|b|^2 - |a|^2 = (b-a) \cdot (b+a) \ge 0$. For every integer $N \ge 1$, we view an element $\si = (\si_{\cdot,1},\ldots,\si_{\cdot,N})$ of $(\R^D)^N$ as a $D$-by-$N$ matrix with columns $\si_{\cdot,1}, \ldots, \si_{\cdot,N}$. For $\si,\tau \in (\R^D)^N$, we write $\overlap_N(\si,\tau) := N^{-1}\si\tau^\intercal$. The matrix $\si \tau^\intercal = \sum_{i = 1}^N \si_{\cdot,i} (\tau_{\cdot,i})^\intercal$ is of size $D$-by-$D$, and we have $|\si \tau^\intercal| \le |\si| \, |\tau| \le N$ whenever $\si,\tau \in \B^N$.
+
+We denote by $\cQ$ the set of right-continuous paths $q : [0,1) \to S^D_+$ that are increasing, in the sense that $q(u) \preceq q(u')$ whenever $u \le u'$, and for every $r \in [1,\infty]$, we set $\cQ_r := \cQ \cap L^r([0,1];S^D)$. We say that $q \in \cQ$ is a \emph{step path} if there exist an integer $K \ge 0$ and parameters
+\begin{equation}
+\label{e.def.zeta}
+0 = \zeta_0 < \zeta_1 < \cdots < \zeta_K < \zeta_{K+1} = 1 \quad \text{ and } \quad q_0 \preceq q_1 \preceq \cdots \preceq q_K \ \text{ in } S^D_+
+\end{equation}
+such that
+\begin{equation}
+\label{e.def.step}
+q = \sum_{k = 0}^K q_k \1_{[\zeta_k, \zeta_{k+1})}.
+\end{equation}
+For such a path, we write $q(1) := \lim_{s\uparrow1}q(s) = q_K$. Given $K$ and $(\zeta_k)_{0 \le k \le K+1}$ as in \eqref{e.def.zeta}, we let
+\begin{equation*}
+\mcl A := \N^0 \cup \N^1 \cup \cdots \cup \N^K
+\end{equation*}
+denote the rooted tree of depth $K$ in which every vertex that is not a leaf has countably many children. The root of the tree is the unique element $\emptyset$ of $\N^0$, the children of $(n_1,\ldots,n_k) \in \N^k$ with $k < K$ are the vertices $(n_1,\ldots,n_k,n)$ with $n \in \N$, and the leaves are the elements of $\N^K$. For every leaf $\al = (n_1,\ldots,n_K)$ and every $k \le K$, we write $\al_{|k} := (n_1,\ldots,n_k)$ for the ancestor of $\al$ at depth $k$, and for any two leaves $\al$ and $\al'$, we write
+\begin{equation*}
+\ell(\al,\al') := \max \Ll\{ k \le K \ : \ \al_{|k} = \al'_{|k} \Rr\}.
+\end{equation*}
+The Poisson--Dirichlet cascade with parameters $(\zeta_k)_{1 \le k \le K}$ is a random family of weights $(v_\al)_{\al \in \N^K}$ with $v_\al \ge 0$ and $\sum_{\al} v_\al = 1$, constructed below. See also \cite[Section~2.3]{pan} or \cite[Section~5.6]{HJbook} for more details. Independently for every $k \in \{1,\ldots,K\}$ and every vertex $\be \in \N^{k-1}$, we sample a Poisson point process on $(0,\infty)$ with intensity measure $x^{-1-\zeta_k} \dd x$, and we denote its points, in decreasing order, by $(u_{\be n})_{n \in \N}$, where $\be n$ stands for the $n$-th child of $\be$. For every leaf $\al$, we then set
+\begin{equation}
+\label{e.def.v}
+v_\al := \frac{\prod_{k = 1}^K u_{\al_{|k}}}{\sum_{\al' \in \N^K}\prod_{k = 1}^K u_{\al'_{|k}}},
+\end{equation}
+the sum in the denominator being almost surely finite. When $K = 0$, there is only one leaf, and its weight is $1$. Independently of $(v_\al)_{\al\in \N^K}$, we give ourselves a family $(z_\be)_{\be \in \mcl A}$ of independent random $D$-by-$N$ matrices whose entries are independent standard Gaussians, and for every leaf $\al$, we set
+\begin{equation}
+\label{e.def.w}
+W_N^q(\al) := \sum_{k = 0}^K (q_k - q_{k-1})^{1/2} z_{\al_{|k}},
+\end{equation}
+with the understanding that $q_{-1} = 0$. For all leaves $\al, \al'$ and all $\si, \tau \in (\R^D)^N$, we have
+\begin{equation}
+\label{e.cov.w}
+\E \Ll[ \Ll(W_N^q(\al) \cdot \si\Rr) \Ll(W_N^q(\al') \cdot \tau\Rr) \Rr] = N q_{\ell(\al,\al')} \cdot \overlap_N(\si,\tau).
+\end{equation}
+For every nonzero finite Borel measure $\lambda_N$ on $\B^N$, we define
+\begin{equation}
+\label{e.def.F}
+\bar F_{N,\lambda_N}(0,q) := -\frac 1 N \E \log \int \sum_{\al \in \N^K} \exp \Ll( \sqrt{2} \, W_N^q(\al) \cdot \si - q(1) \cdot \si \si^\intercal \Rr) v_\al \, \lambda_N(\mathrm d\si).
+\end{equation}
+The subtraction equals half the variance of the random term, so each exponential has mean one. We verify the two properties needed for paths of arbitrary length and general reference measures. First, \eqref{e.def.F} depends only on $q$, so one can insert levels with zero increment. Second, for step paths $q,q'$,
+\begin{equation}
+\label{e.lipschitz}
+\Ll| \bar F_{N,\lambda_N}(0,q) - \bar F_{N,\lambda_N}(0,q') \Rr| \le |q - q'|_{L^1} := \int_0^1 |q(u) - q'(u)| \dd u.
+\end{equation}
+
+\begin{proof}[Proof of the path estimates]
+For $0<\zeta<1$ let $S$ be the sum of points of a Poisson process of intensity $x^{-1-\zeta}\dd x$. There are finitely many points above one almost surely, and the sum below one has finite mean. The full sum has Laplace transform
+\[
+ \E e^{-t S}=\exp(-c_\zeta t^\zeta),\qquad
+ c_\zeta=\int_0^\infty(1-e^{-x})x^{-1-\zeta}\dd x\in(0,\infty).
+\]
+Indeed, first use the generating function of the independent Poisson counts for a simple function in the exponent, then use monotone convergence. The identity
+$\int_0^\infty (1-e^{-tx})t^{-1-b}\dd t=c_b x^b$ gives finite moments of orders $0<b<\zeta$. The bound $\P(S<x)\le e\exp(-c_\zeta x^{-\zeta})$ gives integrability of the negative part of the logarithm. If at each point $u_i$ we attach an independent copy $A_i$ of a positive mark $A$, independent of the points, with $\E A^\zeta<\infty$, the same calculation gives
+\[
+ \sum_i u_i A_i\ \stackrel{\rm law}{=}\ (\E A^\zeta)^{1/\zeta} S .
+\]
+For this equality one conditions on the points and integrates the marks in the Laplace transform. At level $k$ the sum of unnormalized weights in the subtree below each child is such a mark. Its moment of order $\zeta_k$ is finite by backward induction, since $\zeta_k<\zeta_{k+1}$. This proves finiteness and logarithmic integrability of the normalizing sum in \eqref{e.def.v}.
+
+Along one branch let the $D$-by-$N$ innovations $H_j$ have independent columns of covariance $2(q_j-q_{j-1})$, independently at different levels. Write $\E_j$ for integration in $H_j$ alone. Define
+\begin{align*}
+ F_K&=\log\int\exp\left(\Big(\sum_{j=0}^K H_j\Big)\cdot\si
+                               -q_K\cdot\si\si^\intercal\right)\lambda_N(\mathrm d\si),\\
+ F_{j-1}&=\zeta_j^{-1}\log\E_j\exp(\zeta_j F_j),\qquad j=K,\ldots,1.
+\end{align*}
+The growth of $F_K$ in the fields is at most linear, so all these operations are finite. Conditional on the fields through level $j-1$, the subtree sum starting at level $j$ with leaf factors $e^{F_K}$ has the law of the unmarked sum times $e^{F_{j-1}}$. Indeed in applying the marked identity above its mark moment is the product of the unmarked subtree moment and $\E_j e^{\zeta_j F_j}$. This proves the assertion inductively. Subtracting the two expected logarithms gives
+\[
+ \bar F_{N,\lambda_N}(0,q)=-N^{-1}\E_0 F_0 .
+\]
+No independence of the numerator and denominator is required. The formula also holds for $K=0$ and is unchanged by inserting a zero innovation at any positive level, since the logarithmic average of a constant returns that constant.
+
+For the path estimate take a common refinement and vary the path linearly between $q$ and $q'$. Use the probability kernels $\exp(\zeta_j(F_j-F_{j-1}))\dd\P_j$ at levels $j\ge1$ and the original Gaussian law at level zero. Denote joint expectation by $\widehat\E$. With the terminal spin distributed according to the normalized integrand defining $F_K$, write $M_j$ for the conditional mean spin matrix given the fields through $j$. Then $M_j$ is also the first derivative of $F_j$ in its accumulated field. Write $L_j$ for its Hessian traced over the site coordinate, so
+$(L_j)_{ab}=\sum_i\partial_{ai}\partial_{bi}F_j$.
+Differentiation of the logarithmic averages first at the terminal point and then at each earlier level gives
+\begin{align*}
+ \widehat\E L_K &=\widehat\E(\si\si^\intercal-M_K M_K^\intercal),\\
+ \widehat\E L_{j-1}&=\widehat\E L_j+
+     \zeta_j\widehat\E(M_j M_j^\intercal-M_{j-1}M_{j-1}^\intercal).
+\end{align*}
+Thus the coefficient of the variation of the $j$th covariance increment $q_j-q_{j-1}$ in $\E_0F_0$ is
+\[
+ \widehat\E(L_j+\zeta_j M_jM_j^\intercal)
+ =\widehat\E(\si\si^\intercal)
+ -\sum_{k=j}^K(\zeta_{k+1}-\zeta_k)\widehat\E M_k M_k^\intercal.
+\]
+The coefficient at level zero uses $\zeta_0=0$, so the formula covers ordinary averaging at the root. The first expression follows by differentiating a Gaussian integral in its covariance, with the factor $2$ canceling $1/2$ from the heat equation. Equivalently, differentiate the density and integrate by parts twice. On an open interpolation segment one can restrict each increment to the sum of its two endpoint ranges, on which the covariance is positive definite. All differentiations are justified by the bounded spins and Gaussian integrability of exponentials of linear growth. Continuity at the endpoints follows by coupling via square roots and dominated convergence.
+
+The first term cancels the derivative of the terminal subtraction. With dots denoting path variations this leaves
+\[
+ \frac{\mathrm d}{\mathrm ds}\bar F_{N,\lambda_N}(0,q(s))
+ =\frac1N\sum_{k=0}^K(\zeta_{k+1}-\zeta_k)
+                      \,\dot q_k\cdot\widehat\E M_k M_k^\intercal .
+\]
+Since $|M_k|\le\sqrt N$, integration gives \eqref{e.lipschitz}.
+\end{proof}
+
+Step paths are dense in $\cQ_1$ by the left-endpoint approximation proved in Section~\ref{s.approx}. Consequently \eqref{e.lipschitz} defines a unique continuous extension of $\bar F_{N,\lambda_N}(0,\cdot)$ to $\cQ_1$.
+
+We consider two ways of prescribing the empirical measure of the spins. The first is to constrain the configurations of a system of finite size. We say that $\nu$ is an empirical measure of $N$ points of~$\B$ if there exist $x_1,\ldots,x_N \in \B$ such that $\nu = \frac 1 N \sum_{i = 1}^N \de_{x_i}$. For such $\nu$, we let
+\begin{equation*}
+\Sigma_N(\nu) := \Ll\{ \si \in \B^N \ : \ \frac 1 N \sum_{i = 1}^N \de_{\si_{\cdot,i}} = \nu \Rr\},
+\end{equation*}
+which is the finite set of all configurations that can be obtained from $(x_1,\ldots,x_N)$ by a permutation of the coordinates. We denote by $\lambda_N(\nu)$ the uniform probability measure on $\Sigma_N(\nu)$, and we set
+\begin{equation*}
+\bar F_N^\nu(0,\cdot) := \bar F_{N,\lambda_N(\nu)}(0,\cdot).
+\end{equation*}
+The second way does not involve any constraint on the configurations, and is better suited to the limit of large $N$. Write $\cP(E)$ for the probability measures on $E$ and $\bb(E)$ for the bounded Borel functions from $E$ to $\R$. For every $\nu \in \cP(\B)$ and $q \in \cQ_1$, we set
+\begin{equation}
+\label{e.def.phi}
+\psi_{\nu,h}(q) := \bar F_{1,e^h \nu}(0,q), \qquad \text{and} \qquad \varphi^\nu(q) := \sup_{h\in\bb(\B)} \Ll\{ \psi_{\nu,h}(q) + \int h \dd \nu \Rr\},
+\end{equation}
+where the supremum is over all bounded Borel functions $h : \B \to \R$ (equivalently, $h\in\bb(\supp\nu)$), and where $e^h \nu$ denotes the measure with density $e^h$ with respect to $\nu$. We will see below that this supremum is finite. Heuristically, the optimization over $h$ serves to prescribe that the law of the spin under the Gibbs measure associated with \eqref{e.def.F}, once averaged over the randomness, be equal to $\nu$. See Remark~\ref{r.gibbs} for a precise statement in a closely related setting. Taking the supremum over tilts before passing to continuous spin laws will require a uniform displacement estimate. This is proved in Section~\ref{s.approx}.
+
+\begin{theorem}[Convexity at prescribed empirical measure]
+\label{t.main}
+For every integer $N \ge 1$ and every empirical measure $\nu$ of $N$ points of $\B$, the function $\bar F_N^\nu(0,\cdot)$ is convex on $\cQ_1$. Moreover, for every $\nu\in\cP(\B)$, the function $\varphi^\nu$ is convex on $\cQ_1$.
+\end{theorem}
+
+The two parts of Theorem~\ref{t.main} are consequences of a single statement, which we now present. For every integer $N \ge 1$, every $\lambda_N \in \cP(\B^N)$ and every $q \in \cQ_1$, we set
+\begin{equation}
+\label{e.def.phi.N}
+\varphi_N^{\lambda_N}(q) := \sup_{h\in\bb(\B^N)} \Ll\{ \bar F_{N,e^h \lambda_N}(0,q) + \frac 1 N \int h \dd \lambda_N \Rr\},
+\end{equation}
+where the supremum is over all bounded Borel functions $h : \B^N \to \R$. In particular, we have $\varphi^\nu = \varphi^\nu_1$. For $q = 0$, we have $\bar F_{N,e^h \lambda_N}(0,0) = -\frac 1 N \log \int e^h \dd \lambda_N$, so by Jensen's inequality, the quantity between braces in \eqref{e.def.phi.N} is nonpositive, and it vanishes for $h = 0$. Since each function $\bar F_{N,e^h \lambda_N}(0,\cdot)$ satisfies \eqref{e.lipschitz}, it follows that $\varphi_N^{\lambda_N}$ is finite, that $\varphi_N^{\lambda_N}(0) = 0$, and that for every $q,q' \in \cQ_1$,
+\begin{equation}
+\label{e.lipschitz.phi}
+\Ll| \varphi_N^{\lambda_N}(q) - \varphi_N^{\lambda_N}(q') \Rr| \le |q - q'|_{L^1}.
+\end{equation}
+
+\begin{theorem}[Convexity after optimization over the tilt]
+\label{t.general}
+For every integer $N \ge 1$ and every $\lambda_N \in \cP(\B^N)$, the function $\varphi_N^{\lambda_N}$ is convex on $\cQ_1$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{t.main} assuming Theorem~\ref{t.general}]
+Since $\varphi^\nu = \varphi^\nu_1$, the second part of Theorem~\ref{t.main} is the case $N = 1$ of Theorem~\ref{t.general}. For the first part, we fix an empirical measure $\nu$ of $N$ points of $\B$, we write $\Sigma := \Sigma_N(\nu)$, and we show that
+\begin{equation}
+\label{e.orbit.identity}
+\varphi_N^{\lambda_N(\nu)} = \bar F_N^\nu(0,\cdot).
+\end{equation}
+By \eqref{e.lipschitz} and \eqref{e.lipschitz.phi}, it suffices to show that these two functions coincide at every step path~$q$. For every function $h : \Sigma \to \R$, we set
+\begin{equation*}
+\mcl G(h) := \bar F_{N,e^h \lambda_N(\nu)}(0,q) + \frac 1 N \int h(\si)\,\lambda_N(\nu)(\mathrm d\si).
+\end{equation*}
+Since the measure $\lambda_N(\nu)$ is carried by the finite set $\Sigma$, the quantity $\varphi_N^{\lambda_N(\nu)}(q)$ is the supremum of $\mcl G$. By H\"older's inequality, the function $\mcl G$ is concave. For every permutation $\pi \in \mathfrak S_N$ of $\{1,\ldots,N\}$ and every $\si \in \Sigma$, we write $\si^\pi_{\cdot,i} := \si_{\cdot,\pi(i)}$ for $i\in\{1,\ldots,N\}$ and $h^\pi(\si) := h(\si^\pi)$. The measure $\lambda_N(\nu)$ is invariant under the mapping $\si \mapsto \si^\pi$, we have $\si^\pi (\si^\pi)^\intercal = \si \si^\intercal$, and since the law of the family $(z_\be)_{\be \in \mcl A}$ is invariant under a simultaneous permutation of the columns of these matrices, the family $(W_N^q(\al) \cdot \si^\pi)_{\al \in \N^K, \si \in \Sigma}$ has the same law as $(W_N^q(\al) \cdot \si)_{\al \in \N^K, \si \in \Sigma}$. It follows that $\mcl G(h^\pi) = \mcl G(h)$. By concavity, the function $\bar h := (N!)^{-1} \sum_\pi h^\pi$ therefore satisfies $\mcl G(\bar h) \ge \mcl G(h)$. Since every element of $\Sigma$ can be obtained from any other by a permutation of its coordinates, the function $\bar h$ is constant on $\Sigma$, and thus $\mcl G(\bar h) = \mcl G(0) = \bar F_N^\nu(0,q)$. This shows~\eqref{e.orbit.identity}.
+\end{proof}
+
+\begin{remark}[Necessity of the optimization over the tilt]
+\label{r.tilt}
+The supremum over $h$ in \eqref{e.def.phi} cannot be dispensed with, since the function $\psi_{\nu,0}$ is not convex in general. For instance, let $D = 1$, $m \in (-1,1)$, and $\nu := \frac{1+m}{2} \de_1 + \frac{1-m}{2} \de_{-1}$. For the constant path equal to $x \ge 0$, we have
+\begin{equation*}
+\psi_{\nu,0}(x) = x - \E \log \Ll( \frac{1+m}{2} \exp\Ll(\sqrt{2x} \, z\Rr) + \frac{1-m}{2} \exp\Ll(-\sqrt{2x} \, z\Rr) \Rr),
+\end{equation*}
+where $z$ is a standard Gaussian. To compute the right second derivative, put $a=\operatorname{arctanh}(m)$ and $f(y)=\log\cosh y$. Up to the irrelevant additive constant in the tilt, optimizing amounts to maximizing
+\[
+ J(x,b)=x+mb+f(a)-\E f(a+b+\sqrt{2x}\,z)
+\]
+over $b\in\R$. Gaussian differentiation gives $J_{xx}(0,0)=-f^{(4)}(a)=2(1-m^2)(1-3m^2)$, negative for $m^2>1/3$. The optimizing $b$ solves $\E f'(a+b+\sqrt{2x}\,z)=m$. It is zero at $x=0$, with right derivative $-f^{(3)}(a)/f''(a)=2m$. Indeed strict increase gives continuity of this root, and the mean value formula in $b$ yields the derivative since $f''(a)>0$. Thus at the optimum the right second derivative is $J_{xx}-J_{xb}^2/J_{bb}=2(1-m^2)^2$. We refer to \cite[Section~6]{mourrat2021nonconvex} and \cite{boursier2026} for more on this. In the first part of Theorem~\ref{t.main}, no optimization is needed, because the uniform measure on $\Sigma_N(\nu)$ is invariant under permutations of the spins, as was seen in the proof of \eqref{e.orbit.identity}.
+\end{remark}
+
+The following argument proves convexity by prescribing the average Gibbs measure. Section~\ref{s.poincare} gives a weighted Poincar\'e bound whose centering vector is deterministic. In Section~\ref{s.concave}, that vector supplies a perturbation of the optimal tilt under a change of Gaussian covariance. The resulting concavity applies to finite sets of states. Section~\ref{s.step} uses a finite tree of Gumbel variables to bring the cascade into this setting. In Section~\ref{s.approx} we pass to continuous reference laws and general paths.
+\section{A Poincar\'e inequality with a matrix-valued weight}
+\label{s.poincare}
+
+For every integer $m \ge 1$ and $\theta \in \R^m$, we denote by $p(\theta)$ the probability vector with coordinates
+\begin{equation}
+\label{e.def.p}
+p_i(\theta) := \frac{\exp(\theta_i)}{\sum_{i' = 1}^m \exp(\theta_{i'})}, \qquad i \in \{1,\ldots,m\},
+\end{equation}
+and for every probability vector $p \in \R^m$ and every $u \in \R^m$, we write
+\begin{equation*}
+\Var_p(u) := \sum_{i = 1}^m p_i u_i^2 - \Ll( \sum_{i = 1}^m p_i u_i \Rr)^2
+\end{equation*}
+for the variance of $u$ under $p$. The goal of this section is to show the following inequality, in which $\dr_j$ denotes the partial derivative with respect to the $j$-th coordinate.
+
+\begin{proposition}[Poincar\'e inequality]
+\label{p.poincare}
+Let $m,d,d' \ge 1$ be integers, let $A$ be an $m$-by-$d$ matrix, let $M$ be an $m$-by-$d'$ matrix, and let $\theta \in \R^m$. Let $Z$ be a standard Gaussian vector in $\R^d$, let $Y$ be a random vector in $\R^{d'}$ that is independent of $Z$ and whose law has a density of the form $e^{-V}$, where $V : \R^{d'} \to \R$ is a convex and twice continuously differentiable function, and let $p := p(\theta + A Z + M Y)$. For every continuously differentiable function $v : \R^d \to \R^m$ with bounded first derivatives, there exists $c \in \R^m$ such that
+\begin{equation}
+\label{e.poincare}
+\E \Ll[ \Var_p \Ll( v(Z) + c \Rr) \Rr] \le \sum_{j = 1}^d \E \Ll[ \Var_p \Ll( \dr_j v(Z) \Rr) \Rr].
+\end{equation}
+\end{proposition}
+
+In \eqref{e.poincare}, the probability vector $p$ depends on both $Z$ and $Y$, while the function $v$ and the vector $c$ do not depend on $Y$. If we allowed $c$ to depend on $Y$, then we could argue conditionally on $Y$, and no assumption on the law of $Y$ would be needed. The log-concavity of the density of $Y$ is what allows us to choose the same vector $c$ for all the values of $Y$. When $A = 0$ and $M = 0$, the probability vector $p$ is deterministic, and \eqref{e.poincare} follows from the classical Gaussian Poincar\'e inequality. When $m = 2$, the variance $\Var_p(u)$ is $p_1 p_2 (u_1 - u_2)^2$, and \eqref{e.poincare} follows from the Brascamp--Lieb inequality \cite{brascamp1976}, since $p_1 p_2$ is a log-concave function of $(Z,Y)$. In general, we need to handle a quadratic form that depends on $(Z,Y)$, and we rely on the following result. There and below, the derivatives of matrix-valued functions are computed entrywise.
+
+\begin{theorem}[Brascamp--Lieb inequality for matrix weights \cite{cordero2019}]
+\label{t.cordero}
+Let $d,\ell \ge 1$ and $d' \ge 0$ be integers, and let $g : \R^{d+d'} \to S^\ell_{++}$ be a twice continuously differentiable function such that $\int_{\R^{d+d'}} |g| < \infty$ and, for every $x \in \R^{d+d'}$ and $u_1,\ldots,u_{d+d'} \in \R^\ell$,
+\begin{equation}
+\label{e.curvature}
+- \sum_{j,k = 1}^{d+d'} u_k \cdot \Ll( g \, \dr_k \Ll( g^{-1} \dr_j g \Rr) \Rr)(x) \, u_j \ge \sum_{j = 1}^d u_j \cdot g(x) u_j.
+\end{equation}
+For every continuously differentiable function $F : \R^{d+d'} \to \R^\ell$ that depends only on the first $d$ coordinates of its argument and is such that $\int_{\R^{d+d'}} F \cdot g F < \infty$, there exists $c \in \R^\ell$ such that
+\begin{equation}
+\label{e.cordero}
+\int_{\R^{d+d'}} (F + c) \cdot g \, (F+c) \le \int_{\R^{d+d'}} \sum_{j = 1}^d \dr_j F \cdot g \, \dr_j F.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{t.cordero} is a special case of \cite[Theorem~4]{cordero2019}. There, the conclusion is stated with $c = -(\int g)^{-1} \int g F$, for every continuously differentiable function $F$ such that $\int F \cdot g F < \infty$, under the sole assumption that the quadratic form on the left side of \eqref{e.curvature} be nonnegative, and with the integrand on the right side of \eqref{e.cordero} replaced by the polar of this quadratic form, with respect to the scalar product $(U,U') \mapsto \sum_{j} u_j \cdot g(x) u'_j$, evaluated at $(\dr_1 F, \ldots, \dr_{d+d'} F)$. The assumption \eqref{e.curvature} states that this quadratic form is bounded from below by the square of the norm of the first $d$ components of its argument. Its polar, evaluated at a point whose last $d'$ components vanish, is therefore bounded from above by the square of the norm of this point. When $\ell = 1$, $d' = 0$ and $g = e^{-V}$, the assumption \eqref{e.curvature} states that the Hessian of $V$ is bounded from below by the identity matrix. We prove Theorem~\ref{t.cordero} in Appendix~\ref{s.cordero}.
+
+\begin{proof}[Proof of Proposition~\ref{p.poincare}]
+If $m = 1$, then both sides of \eqref{e.poincare} vanish, so we assume that $m \ge 2$. The quadratic form $u \mapsto \Var_p(u)$ is degenerate, since it does not change if we add the same constant to all the coordinates of $u$. We start by rewriting it in terms of a positive definite matrix of size $m-1$. For every $u \in \R^m$, we write
+\begin{equation*}
+\tilde u := (u_1 - u_m, \ldots, u_{m-1} - u_m) \in \R^{m-1},
+\end{equation*}
+and for every probability vector $p \in \R^m$ with positive coordinates, we write
+\begin{equation*}
+\hat p := (p_1, \ldots, p_{m-1}) \quad \text{ and } \quad B := \operatorname{diag}(\hat p) - \hat p \, \hat p^\intercal,
+\end{equation*}
+where $\operatorname{diag}(\hat p)$ is the diagonal matrix with diagonal entries $p_1, \ldots, p_{m-1}$. Since the vector $(\tilde u_1, \ldots, \tilde u_{m-1}, 0)$ differs from $u$ by a vector with constant coordinates, we have, for every $u \in \R^m$,
+\begin{equation}
+\label{e.var.B}
+\Var_p(u) = \sum_{i = 1}^{m-1} p_i \tilde u_i^2 - \Ll(\sum_{i = 1}^{m-1} p_i \tilde u_i\Rr)^2 = \tilde u \cdot B \tilde u.
+\end{equation}
+In particular, the matrix $B$ is positive definite. Indeed, if $\tilde u \cdot B \tilde u = 0$, then the vector $(\tilde u_1, \ldots, \tilde u_{m-1},0)$ has constant coordinates, and thus $\tilde u = 0$.
+
+From now on, we write $x = (z,y)$ for a generic element of $\R^{d+d'} = \R^d \times \R^{d'}$, and we let $p = p(\theta + A z + M y)$ depend on $x$ as in the statement, so that $\hat p$ and $B$ are smooth functions of $x$. We denote by $a_1, \ldots, a_{d+d'} \in \R^m$ the columns of $A$ followed by those of $M$, so that $\theta + A z + M y = \theta + \sum_{j} x_j a_j$. For every $j \in \{1,\ldots,d+d'\}$, we have $\dr_j p_i = p_i ((a_j)_i - p \cdot a_j)$ for every $i \in \{1,\ldots,m\}$, where $(a_j)_i$ denotes the $i$-th coordinate of $a_j$. Since the quantity between parentheses does not change if we add the same constant to all the coordinates of $a_j$, this can be rewritten as
+\begin{equation}
+\label{e.dr.p}
+\dr_j \hat p = B \tilde a_j.
+\end{equation}
+Differentiating the definition of $B$ and using \eqref{e.dr.p}, we obtain that
+\begin{equation*}
+\dr_j B = \operatorname{diag}(B \tilde a_j) - (B \tilde a_j) \, \hat p^\intercal - \hat p \, (B \tilde a_j)^\intercal.
+\end{equation*}
+Since
+\begin{align*}
+\operatorname{diag}(B \tilde a_j) & = \operatorname{diag}(\hat p) \operatorname{diag}(\tilde a_j) - (\hat p \cdot \tilde a_j) \operatorname{diag}(\hat p), \\
+\hat p \, (B \tilde a_j)^\intercal & = \hat p \, \hat p^\intercal \operatorname{diag}(\tilde a_j) - (\hat p \cdot \tilde a_j) \, \hat p \, \hat p^\intercal,
+\end{align*}
+this can be rewritten as
+\begin{equation}
+\label{e.dr.B}
+\dr_j B = B G_j, \qquad \text{ where } \quad G_j := \operatorname{diag}(\tilde a_j) - (\hat p \cdot \tilde a_j) I_{m-1} - \tilde a_j \, \hat p^\intercal,
+\end{equation}
+and where $I_{m-1}$ denotes the identity matrix of size $m-1$. Using \eqref{e.dr.p} once more, we get that, for every $j,k \in \{1,\ldots,d+d'\}$,
+\begin{equation}
+\label{e.dr.G}
+-B \, \dr_k G_j = (\tilde a_j \cdot B \tilde a_k) B + (B \tilde a_j)(B \tilde a_k)^\intercal.
+\end{equation}
+
+We now set
+\begin{equation*}
+\Upsilon(z,y) := \frac{|z|^2}{2} + \frac d 2 \log(2\pi) + V(y) \quad \text{ and } \quad g := e^{-\Upsilon} B,
+\end{equation*}
+so that $e^{-\Upsilon}$ is the density of the law of $(Z,Y)$. The function $g$ is twice continuously differentiable, it takes values in $S^{m-1}_{++}$, and it is integrable since the entries of $B$ are bounded. By \eqref{e.dr.B}, we have $g^{-1} \dr_j g = G_j - (\dr_j \Upsilon) I_{m-1}$, and thus, by \eqref{e.dr.G},
+\begin{equation*}
+- g \, \dr_k \Ll( g^{-1} \dr_j g \Rr) = e^{-\Upsilon} \Ll( (\dr_j \dr_k \Upsilon) B + (\tilde a_j \cdot B \tilde a_k) B + (B \tilde a_j)(B \tilde a_k)^\intercal \Rr).
+\end{equation*}
+Let $u_1, \ldots, u_{d+d'} \in \R^{m-1}$, let $U$ and $\tilde A$ denote the $(m-1)$-by-$(d+d')$ matrices with columns $u_1, \ldots, u_{d+d'}$ and $\tilde a_1, \ldots, \tilde a_{d+d'}$ respectively, and let $W := B^{1/2} U \tilde A^\intercal B^{1/2}$. The previous display yields that
+\begin{align*}
+& - \sum_{j,k = 1}^{d+d'} u_k \cdot \Ll( g \, \dr_k \Ll( g^{-1} \dr_j g \Rr) \Rr) u_j \\
+& \qquad = e^{-\Upsilon} \Ll( \sum_{j,k = 1}^{d+d'} (\dr_j \dr_k \Upsilon) \, u_k \cdot B u_j + \tr\Ll(\tilde A^\intercal B \tilde A \, U^\intercal B U\Rr) + \tr \Ll( \Ll(U^\intercal B \tilde A\Rr)^2 \Rr) \Rr) \\
+& \qquad = e^{-\Upsilon} \Ll( \sum_{j,k = 1}^{d+d'} (\dr_j \dr_k \Upsilon) \, u_k \cdot B u_j + |W|^2 + \tr\Ll(W^2\Rr) \Rr).
+\end{align*}
+We have $|W|^2 + \tr(W^2) = \frac 1 2 |W + W^\intercal|^2 \ge 0$. Moreover, the Hessian of $\Upsilon$ is block diagonal, its two diagonal blocks being the identity matrix of size $d$ and the Hessian of $V$, so that
+\begin{equation*}
+\sum_{j,k = 1}^{d+d'} (\dr_j \dr_k \Upsilon) \, u_k \cdot B u_j = \sum_{j = 1}^d u_j \cdot B u_j + \sum_{j,k = 1}^{d'} (\dr_j \dr_k V) \, u_{d+k} \cdot B u_{d+j}.
+\end{equation*}
+The last sum is the trace of the product of the Hessian of $V$ and of the matrix $(u_{d+j} \cdot B u_{d+k})_{1 \le j,k \le d'}$. Since $V$ is convex, these two matrices are positive semidefinite, so this trace is nonnegative. We have thus shown that the function $g$ satisfies the assumption \eqref{e.curvature} of Theorem~\ref{t.cordero}, with $\ell = m-1$.
+
+Let $v$ be as in the statement, and for every $(z,y) \in \R^d \times \R^{d'}$, let $F(z,y) := \tilde v(z)$, where $\tilde v(z)$ stands for the image of $v(z)$ under the mapping $u \mapsto \tilde u$. The function $F : \R^{d+d'} \to \R^{m-1}$ is continuously differentiable, it depends only on the first $d$ coordinates of its argument, and it has bounded first derivatives, so the integral $\int F \cdot g F$ is finite. By Theorem~\ref{t.cordero}, there exists $c' \in \R^{m-1}$ such that \eqref{e.cordero} holds with $c$ replaced by $c'$. We set $c := (c'_1, \ldots, c'_{m-1}, 0) \in \R^m$, so that $\tilde c = c'$. By \eqref{e.var.B}, the left and right sides of the inequality thus obtained are the left and right sides of \eqref{e.poincare} respectively.
+\end{proof}
+
+\section{Finite systems with a prescribed average Gibbs measure}
+\label{s.concave}
+
+Throughout this section, we fix a finite set $\mcl I$, a probability vector $\rho = (\rho_i)_{i \in \mcl I}$ with positive coordinates, an integer $d' \ge 1$, a matrix $M$ with rows indexed by $\mcl I$ and with $d'$ columns, and a random vector $Y$ in $\R^{d'}$ such that $\E |Y| < \infty$ and whose law has a density of the form $e^{-V}$, where $V : \R^{d'} \to \R$ is a convex and twice continuously differentiable function. The integrability of $Y$ is in fact a consequence of the other assumptions, since a log-concave density decays exponentially fast at infinity, but we will not use this fact. We denote by $S^{\mcl I}_+$ the set of symmetric positive semidefinite matrices indexed by $\mcl I$, and by $S^{\mcl I}_{++}$ the subset of positive definite matrices. For every $\Cov \in S^{\mcl I}_+$ and $h \in \R^{\mcl I}$, we set
+\begin{equation}
+\label{e.def.J}
+J_\rho(\Cov,h) := \E \log \Ll( \sum_{i \in \mcl I} \rho_i \exp \Ll(X_i + (MY)_i + h_i\Rr) \Rr) - \sum_{i \in \mcl I} \rho_i h_i,
+\end{equation}
+where $X = (X_i)_{i \in \mcl I}$ is a centered Gaussian vector with covariance matrix $\Cov$, independent of $Y$, and
+\begin{equation}
+\label{e.def.Phi}
+\Phi_\rho(\Cov) := \inf_{h \in \R^{\mcl I}} J_\rho(\Cov,h).
+\end{equation}
+We think of $X_i + (MY)_i$ as the energy of the state $i \in \mcl I$, and of $h$ as a tilt of the reference measure $\rho$. The energies are Gaussian when $M = 0$.
+
+\begin{proposition}[Concavity in the covariance]
+\label{p.concave}
+The function $\Phi_\rho$ is concave on $S^{\mcl I}_+$.
+\end{proposition}
+
+We start by recording some elementary properties of the function $J_\rho$. For every $x \in \R^{\mcl I}$, we write
+\begin{equation*}
+\Lambda_\rho(x) := \log \Ll( \sum_{i \in \mcl I} \rho_i \exp(x_i) \Rr),
+\end{equation*}
+so that $J_\rho(\Cov,h) = \E \, \Lambda_\rho(X + MY + h) - \rho \cdot h$. The function $\Lambda_\rho$ is smooth and convex. Identifying $\mcl I$ with $\{1,\ldots,m\}$ and writing $\log \rho := (\log \rho_i)_{i \in \mcl I}$, we have, in the notation of~\eqref{e.def.p}, that for every $x,u \in \R^{\mcl I}$,
+\begin{equation}
+\label{e.der.Lambda}
+\nabla \Lambda_\rho(x) = p(x + \log \rho) \quad \text{ and } \quad u \cdot \nabla^2 \Lambda_\rho(x) u = \Var_{p(x + \log \rho)}(u).
+\end{equation}
+In particular, the derivatives of $\Lambda_\rho$ of every positive order are bounded, and for every $x,y \in \R^{\mcl I}$,
+\begin{equation}
+\label{e.Lambda.lip}
+\Ll| \Lambda_\rho(x) - \Lambda_\rho(y) \Rr| \le \max_{i \in \mcl I} |x_i - y_i| \le |x-y|.
+\end{equation}
+Since $\Lambda_\rho(0) = 0$ and $\E|Y| < \infty$, this ensures that the expectation in \eqref{e.def.J} is well-defined and finite.
+
+\begin{lemma}[Elementary properties of $J_\rho$]
+\label{l.elementary}
+The following three properties hold.
+\begin{enumerate}
+\item For every $\Cov \in S^{\mcl I}_+$, the function $J_\rho(\Cov,\cdot)$ is convex, it does not change if we add the same constant to all the coordinates of its argument, and it achieves its infimum.
+\item For every $\Cov,\Cov' \in S^{\mcl I}_+$ and $h \in \R^{\mcl I}$, we have
+\begin{equation*}
+\Ll| J_\rho(\Cov,h) - J_\rho(\Cov',h) \Rr| \le \Ll| \Cov^{1/2} - (\Cov')^{1/2} \Rr|.
+\end{equation*}
+In particular, the function $\Phi_\rho$ is continuous on $S^{\mcl I}_+$.
+\item Let $\Cov \in S^{\mcl I}_+$, and let $\Gamma$ be a group of permutations of $\mcl I$ such that, for every $\pi \in \Gamma$, we have $\rho_{\pi(i)} = \rho_i$ and $\Cov_{\pi(i) \pi(j)} = \Cov_{ij}$ for every $i,j \in \mcl I$, and the random vector $((MY)_{\pi(i)})_{i \in \mcl I}$ has the same law as $MY$. Then the infimum of $J_\rho(\Cov,\cdot)$ is achieved at some $h \in \R^{\mcl I}$ such that $h_{\pi(i)} = h_i$ for every $\pi \in \Gamma$ and $i \in \mcl I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first two properties in part (1) are clear. Let $h \in \R^{\mcl I}$ be such that $\max_{i} h_i = 0$, and let $i_0 \in \mcl I$ be such that $h_{i_0} = 0$. Since $\Lambda_\rho(X + MY + h) \ge \log \rho_{i_0} + X_{i_0} + (MY)_{i_0}$, we have
+\begin{equation*}
+J_\rho(\Cov,h) \ge \log \rho_{i_0} + \E \Ll[ (MY)_{i_0} \Rr] - \sum_{i \in \mcl I} \rho_i h_i \ge \min_{i \in \mcl I} \log \rho_i - \E |MY| + \Ll(\min_{i \in \mcl I} \rho_i\Rr) \max_{i \in \mcl I} |h_i|.
+\end{equation*}
+By \eqref{e.Lambda.lip}, the function $J_\rho(\Cov,\cdot)$ is continuous. It therefore achieves its infimum over the set of $h \in \R^{\mcl I}$ such that $\max_i h_i = 0$, and by invariance under the addition of a constant to all the coordinates, this is also the infimum over $\R^{\mcl I}$. For part (2), we let $Z$ be a standard Gaussian vector in $\R^{\mcl I}$, independent of $Y$, so that $\Cov^{1/2} Z$ and $(\Cov')^{1/2} Z$ are centered Gaussian vectors with covariance matrices $\Cov$ and $\Cov'$ respectively. By \eqref{e.Lambda.lip} and Jensen's inequality,
+\begin{equation*}
+\Ll| J_\rho(\Cov,h) - J_\rho(\Cov',h) \Rr| \le \E \Ll| \Ll(\Cov^{1/2} - (\Cov')^{1/2}\Rr) Z \Rr| \le \Ll| \Cov^{1/2} - (\Cov')^{1/2} \Rr|.
+\end{equation*}
+The same bound holds for $|\Phi_\rho(\Cov) - \Phi_\rho(\Cov')|$, and the square root is a continuous function on~$S^{\mcl I}_+$. We now turn to part (3). For every $\pi \in \Gamma$ and $h \in \R^{\mcl I}$, we write $h^\pi := (h_{\pi(i)})_{i \in \mcl I}$. Since the vectors $(X_{\pi(i)})_{i \in \mcl I}$ and $((MY)_{\pi(i)})_{i \in \mcl I}$ are independent and have the same laws as $X$ and $MY$ respectively, and since $\rho$ is invariant under $\pi$, a change of index in the sums in \eqref{e.def.J} yields that $J_\rho(\Cov,h^\pi) = J_\rho(\Cov,h)$. Let $h$ be a point at which $J_\rho(\Cov,\cdot)$ achieves its infimum, and let $\bar h := |\Gamma|^{-1} \sum_{\pi \in \Gamma} h^\pi$. The vector $\bar h$ is invariant under the action of $\Gamma$, and by convexity, we have $J_\rho(\Cov,\bar h) \le J_\rho(\Cov,h)$.
+\end{proof}
+
+We will show that $\Phi_\rho$ is concave by means of the following criterion.
+
+\begin{lemma}[A criterion for concavity]
+\label{l.criterion}
+Let $a < b$ be real numbers, and let $f : [a,b] \to \R$ be a continuous function. Suppose that for every $s \in (a,b)$, there exists $\ell \in \R$ such that, as $t$ tends to zero,
+\begin{equation}
+\label{e.criterion}
+f(s+t) \le f(s) + \ell t + o(t^2).
+\end{equation}
+Then the function $f$ is concave.
+\end{lemma}
+
+\begin{proof}
+Suppose that $f$ is not concave. Then there exist $s_0 < s_1$ in $[a,b]$ and $s_2 \in (s_0,s_1)$ such that $f(s_2) < \mathsf L(s_2)$, where $\mathsf L$ denotes the affine function that coincides with $f$ at $s_0$ and at $s_1$. We fix $\ep > 0$ sufficiently small that the function
+\begin{equation*}
+\tilde f(s) := f(s) - \mathsf L(s) + \ep (s-s_0)(s_1-s)
+\end{equation*}
+satisfies $\tilde f(s_2) < 0$. Since $\tilde f$ is continuous and vanishes at $s_0$ and at $s_1$, it achieves its minimum over $[s_0,s_1]$ at some point $s \in (s_0,s_1)$. By \eqref{e.criterion}, there exists $\ell' \in \R$ such that, as $t$ tends to zero,
+\begin{equation*}
+0 \le \tilde f(s+t) - \tilde f(s) \le \ell' t - \ep t^2 + o(t^2).
+\end{equation*}
+Letting $t$ tend to zero along positive and then along negative values, we obtain that $\ell' = 0$. The previous display then states that $\ep t^2 \le o(t^2)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.concave}]
+We identify $\mcl I$ with $\{1,\ldots,m\}$. By part (2) of Lemma~\ref{l.elementary}, it suffices to show that $\Phi_\rho$ is concave on $S^{\mcl I}_{++}$. We fix $\Cov_0,\Cov_1 \in S^{\mcl I}_{++}$, we set $\Delta := \Cov_1 - \Cov_0$, and for every $s \in [0,1]$, we let $f(s) := \Phi_\rho(\Cov_0 + s \Delta)$. The function $f$ is continuous, and by Lemma~\ref{l.criterion}, it suffices to show that for every $s \in (0,1)$, there exists $\ell \in \R$ such that \eqref{e.criterion} holds.
+
+We fix $s \in (0,1)$, we write $\Cov := \Cov_0 + s \Delta \in S^{\mcl I}_{++}$, and using part (1) of Lemma~\ref{l.elementary}, we fix $h \in \R^{\mcl I}$ such that $\Phi_\rho(\Cov) = J_\rho(\Cov,h)$. We let $Z$ be a standard Gaussian vector in $\R^{\mcl I}$, independent of $Y$, and for every $t$ in a neighborhood of zero, we let $R_t := (\Cov + t \Delta)^{1/2}$. Since the square root is a smooth function on $S^{\mcl I}_{++}$, the mapping $t \mapsto R_t$ is smooth. We write $R$, $\dot R$ and $\ddot R$ for the values at $t = 0$ of $R_t$ and of its first and second derivatives. These are symmetric matrices. Differentiating twice the identity $R_t^2 = \Cov + t \Delta$, we obtain that
+\begin{equation}
+\label{e.ddot.R}
+R \ddot R + \ddot R R = -2 \dot R^2.
+\end{equation}
+For $\dot h \in \R^{\mcl I}$ to be chosen below, and for every $t$ in a neighborhood of zero, we set
+\begin{equation*}
+\phi(t) := J_\rho(\Cov + t \Delta, h + t \dot h) = \E \, \Lambda_\rho \Ll( R_t Z + MY + h + t \dot h \Rr) - \rho \cdot (h + t \dot h).
+\end{equation*}
+Since the derivatives of $\Lambda_\rho$ of every positive order are bounded, the function $\phi$ is twice continuously differentiable. Writing $p := p(R Z + MY + h + \log \rho)$ and $\mathsf H := \nabla^2 \Lambda_\rho(RZ + MY + h)$, we obtain from \eqref{e.der.Lambda} that
+\begin{equation*}
+\phi''(0) = \E \Ll[ \Var_p \Ll( \dot R Z + \dot h \Rr) \Rr] + \E \Ll[ p \cdot \ddot R Z \Rr].
+\end{equation*}
+By Gaussian integration by parts with respect to $Z$ and \eqref{e.der.Lambda}, we have $\E [ p \cdot \ddot R Z ] = \E \tr( \ddot R \, \mathsf H R )$. Since the matrices involved are symmetric, we have $\tr(\ddot R \, \mathsf H R) = \tr(\mathsf H R \ddot R) = \tr(\mathsf H \ddot R R)$, and thus, by \eqref{e.ddot.R},
+\begin{equation*}
+\tr \Ll( \ddot R \, \mathsf H R \Rr) = \frac 1 2 \tr \Ll( \mathsf H \Ll( R \ddot R + \ddot R R \Rr) \Rr) = - \tr \Ll( \mathsf H \dot R^2 \Rr) = - \sum_{j = 1}^m \dot R_j \cdot \mathsf H \dot R_j,
+\end{equation*}
+where $\dot R_1, \ldots, \dot R_m$ denote the columns of $\dot R$. Using \eqref{e.der.Lambda} once more, we conclude that
+\begin{equation}
+\label{e.second.der}
+\phi''(0) = \E \Ll[ \Var_p \Ll( \dot R Z + \dot h \Rr) \Rr] - \sum_{j = 1}^m \E \Ll[ \Var_p \Ll( \dot R_j \Rr) \Rr].
+\end{equation}
+We now apply Proposition~\ref{p.poincare} with $d = m$, $A = R$, $\theta = h + \log \rho$, and $v(z) = \dot R z$, so that $\dr_j v = \dot R_j$, and with the matrix $M$ and the random vector $Y$ fixed at the beginning of this section. This yields the existence of $\dot h \in \R^{\mcl I}$ such that the right side of \eqref{e.second.der} is nonpositive. For this choice of $\dot h$, and since $\phi(0) = J_\rho(\Cov,h) = f(s)$, we obtain that, as $t$ tends to zero,
+\begin{align*}
+f(s+t) = \Phi_\rho(\Cov + t \Delta) \le \phi(t) & = f(s) + \phi'(0) t + \frac 1 2 \phi''(0) t^2 + o(t^2) \\
+& \le f(s) + \phi'(0) t + o(t^2).
+\end{align*}
+This is \eqref{e.criterion}, so the proof is complete.
+\end{proof}
+
+\begin{remark}[Average Gibbs measure, and the role of symmetries]
+\label{r.gibbs}
+By \eqref{e.der.Lambda}, we have $\dr_{h_i} J_\rho(\Cov,h) = \E [ p_i(X + MY + h + \log \rho) ] - \rho_i$ for every $i \in \mcl I$. Since the function $J_\rho(\Cov,\cdot)$ is convex, it achieves its infimum at $h$ if and only if the Gibbs measure with weights proportional to $\rho_i \exp(X_i + (MY)_i + h_i)$ has average $\rho$. In this sense, the quantity $\Phi_\rho(\Cov)$ is the free energy of the system once the average of its Gibbs measure has been prescribed to be $\rho$. This property was however not used in the proof of Proposition~\ref{p.concave}. If a group $\Gamma$ as in part (3) of Lemma~\ref{l.elementary} acts transitively on $\mcl I$, then $\rho$ is the uniform measure, the infimum of $J_\rho(\Cov,\cdot)$ is achieved at $h = 0$, and Proposition~\ref{p.concave} implies that the function $\Cov \mapsto \E \log \sum_{i \in \mcl I} \exp(X_i + (MY)_i)$ is concave on the convex set of matrices in $S^{\mcl I}_+$ that are invariant under the action of $\Gamma$. This is the mechanism behind the first part of Theorem~\ref{t.main}. In the absence of such symmetries, the function $J_\rho(\cdot,h)$ is not concave in general, as can be seen from the example in Remark~\ref{r.tilt}.
+\end{remark}
+
+\section{Step paths and measures with finite support}
+\label{s.step}
+
+In this section, we prove Theorem~\ref{t.general} for measures with finite support, and for step paths with a fixed sequence of jump points. Throughout the section, we fix integers $N \ge 1$ and $K \ge 1$, parameters $(\zeta_k)_{0 \le k \le K+1}$ as in \eqref{e.def.zeta}, and $\lambda_N \in \cP(\B^N)$ whose support $\Sigma$ is a finite set. For every $\si \in \Sigma$, we write $\lambda_{N,\si} := \lambda_N(\{\si\}) > 0$. We denote by $\mcl S$ the set of step paths of the form of \eqref{e.def.step}, with $q_0 \preceq \cdots \preceq q_K$ ranging in $S^D_+$. The set $\mcl S$ is convex, and we identify each $q \in \mcl S$ with the family $(q_0, \ldots, q_K) \in (S^D)^{K+1}$.
+
+\begin{proposition}[Convexity on $\mcl S$]
+\label{p.step}
+The function $\varphi_N^{\lambda_N}$ is convex on $\mcl S$.
+\end{proposition}
+
+\subsection{Approximation of the cascade on a finite tree}
+\label{s.tree}
+
+The cascade has infinitely many leaves, so Proposition~\ref{p.concave} cannot be applied to it directly. We approximate its weights by weights that are defined in the same way on a finite tree, with the points of the Poisson point processes replaced by independent random variables. For every integer $L \ge 1$, we denote by
+\begin{equation*}
+\mcl A_L := \bigcup_{k = 0}^K \{1,\ldots,L\}^k \quad \text{ and } \quad \mcl L_L := \{1,\ldots,L\}^K
+\end{equation*}
+the subtree of $\mcl A$ in which every vertex that is not a leaf has $L$ children, and its set of leaves. Independently of $(z_\be)_{\be \in \mcl A}$, we give ourselves independent random variables $(Y_\be)_{\be \in \mcl A_L \setminus \{\emptyset\}}$, each distributed according to the standard Gumbel law, whose density is $y \mapsto \exp(-y - e^{-y})$. Equivalently, the random variables $E_\be := \exp(-Y_\be)$ are independent and follow the exponential law of parameter one. For every $\al \in \mcl L_L$, we set
+\begin{equation}
+\label{e.def.vL}
+v^L_\al := \frac{\prod_{k = 1}^K E_{\al_{|k}}^{-1/\zeta_k}}{\sum_{\al' \in \mcl L_L} \prod_{k = 1}^K E_{\al'_{|k}}^{-1/\zeta_k}} = \frac{\exp \Ll( \sum_{k = 1}^K \zeta_k^{-1} Y_{\al_{|k}} \Rr)}{\sum_{\al' \in \mcl L_L} \exp \Ll( \sum_{k = 1}^K \zeta_k^{-1} Y_{\al'_{|k}} \Rr)}.
+\end{equation}
+The first expression in \eqref{e.def.vL} is the analogue of \eqref{e.def.v}, the point $u_\be$ attached to a vertex $\be$ at depth $k$ being replaced by $E_\be^{-1/\zeta_k}$. It is a classical fact from the theory of extreme values that if $E_1, \ldots, E_L$ are independent exponential random variables of parameter one, then as $L$ tends to infinity, the largest elements of the family $((L E_n)^{-1/\zeta_k})_{1 \le n \le L}$ converge in law to the largest points of a Poisson point process with intensity measure $\zeta_k x^{-1-\zeta_k} \dd x$. Up to a multiplicative constant, which plays no role in \eqref{e.def.v}, this is the point process that enters the construction of the cascade. The proof of Lemma~\ref{l.cv.F} below relies on an explicit version of this fact. The second expression in \eqref{e.def.vL} shows that the weights $(v^L_\al)_{\al \in \mcl L_L}$ are the Gibbs weights of a system whose energies are linear functions of a random vector with a log-concave density, since the function $y \mapsto y + e^{-y}$ is convex. For every nonzero finite measure $\lambda_N'$ on $\B^N$ and every $q \in \mcl S$, we define $\bar F^L_{N,\lambda_N'}(0,q)$ as in \eqref{e.def.F}, with the weights $(v_\al)_{\al \in \N^K}$ replaced by $(v^L_\al)_{\al \in \mcl L_L}$, that is,
+\begin{equation}
+\label{e.def.FL}
+\bar F^L_{N,\lambda_N'}(0,q) := -\frac 1 N \E \log \int \sum_{\al \in \mcl L_L} \exp \Ll( \sqrt{2} \, W_N^q(\al) \cdot \si - q(1) \cdot \si \si^\intercal \Rr) v^L_\al \, \lambda_N'(\mathrm d\si).
+\end{equation}
+
+\begin{lemma}[Convergence of the free energy]
+\label{l.cv.F}
+For every nonzero finite measure $\lambda_N'$ on $\B^N$ and every $q \in \mcl S$, we have
+\begin{equation*}
+\lim_{L \to \infty} \bar F^L_{N,\lambda_N'}(0,q) = \bar F_{N,\lambda_N'}(0,q).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Multiplying $\lambda_N'$ by a positive constant shifts both sides by the same constant, so we may assume that $\lambda_N'$ is a probability measure. For every $\al \in \N^K$, we set
+\begin{equation*}
+\Xi_\al := \int \exp \Ll( \sqrt{2} \, W_N^q(\al) \cdot \si - q(1) \cdot \si \si^\intercal \Rr) \, \lambda_N'(\mathrm d\si),
+\end{equation*}
+so that the integrals in \eqref{e.def.F} and \eqref{e.def.FL} are $\sum_{\al} v_\al \, \Xi_\al$ and $\sum_{\al} v^L_\al \, \Xi_\al$ respectively. By \eqref{e.def.w}, the random variable $\Xi_\al$ is a function of $(z_{\al_{|k}})_{0 \le k \le K}$, and this function does not depend on $\al$. In particular, the law of $\Xi_\al$ does not depend on $\al$. By Jensen's inequality, \eqref{e.cov.w}, and the fact that $q(1) \cdot \si \si^\intercal \le N |q(1)|$ for every $\si \in \B^N$, we have
+\begin{equation}
+\label{e.moments.Xi}
+\E \Ll[ \Xi_\al \Rr] = 1, \qquad \E \Ll[ \Xi_\al^2 \Rr] \le \exp \Ll( 2 N |q(1)| \Rr), \qquad \E \Ll[ \Xi_\al^{-2} \Rr] \le \exp \Ll( 6 N |q(1)| \Rr).
+\end{equation}
+
+\smallskip
+
+\noindent \emph{Step 1.} We show that for every $\mcl L \subset \N^K$ and every random family $(\msf v_\al)_{\al \in \mcl L}$ of nonnegative weights that sum to one and are independent of $(z_\be)_{\be \in \mcl A}$, the random variable $\msf Z := \sum_{\al \in \mcl L} \msf v_\al \, \Xi_\al$ satisfies
+\begin{equation}
+\label{e.log.moment}
+\E \Ll[ (\log \msf Z)^2 \Rr] \le 4 \exp \Ll( 6 N |q(1)| \Rr).
+\end{equation}
+Since $|\log x| \le x + x^{-1}$ for every $x > 0$, Jensen's inequality, applied first to the function $x \mapsto x^{-1}$ and then to the function $x \mapsto x^2$, yields that
+\begin{equation*}
+(\log \msf Z)^2 \le \Ll( \msf Z + \msf Z^{-1} \Rr)^2 \le \Ll( \sum_{\al \in \mcl L} \msf v_\al \Ll( \Xi_\al + \Xi_\al^{-1} \Rr) \Rr)^2 \le 2 \sum_{\al \in \mcl L} \msf v_\al \Ll( \Xi_\al^2 + \Xi_\al^{-2} \Rr).
+\end{equation*}
+Taking the expectation and using the independence between the weights and the random variables $(\Xi_\al)_{\al \in \mcl L}$, we obtain \eqref{e.log.moment} from \eqref{e.moments.Xi}.
+
+\smallskip
+
+\noindent \emph{Step 2.} We represent the free energies in terms of a single family of exponential random variables. Independently of $(z_\be)_{\be \in \mcl A}$, we give ourselves a family $(e_\be)_{\be \in \mcl A \setminus \{\emptyset\}}$ of independent exponential random variables of parameter one. For every $L \in \N \cup \{\infty\}$, every $k \in \{1,\ldots,K\}$, every $\be \in \N^{k-1}$ and every $n \in \N$ such that $n \le L$, we set
+\begin{equation}
+\label{e.def.s}
+s^L_{\be n} := \sum_{i = 1}^n \frac{L}{L+1-i} \, e_{\be i},
+\end{equation}
+with the understanding that the ratio in \eqref{e.def.s} is equal to one when $L = \infty$. Writing $\mcl L_\infty := \N^K$, we also set, for every $L \in \N \cup \{\infty\}$,
+\begin{equation}
+\label{e.def.RL}
+\msf Z_L := \frac{\sum_{\al \in \mcl L_L} \prod_{k = 1}^K \Ll(s^L_{\al_{|k}}\Rr)^{-1/\zeta_k} \, \Xi_\al}{\sum_{\al \in \mcl L_L} \prod_{k = 1}^K \Ll(s^L_{\al_{|k}}\Rr)^{-1/\zeta_k}}.
+\end{equation}
+With the convention that $\bar F^\infty_{N,\lambda_N'}(0,\cdot) := \bar F_{N,\lambda_N'}(0,\cdot)$, we show that for every $L \in \N \cup \{\infty\}$,
+\begin{equation}
+\label{e.F.RL}
+\bar F^L_{N,\lambda_N'}(0,q) = -\frac 1 N \E \log \msf Z_L.
+\end{equation}
+We start with the case $L = \infty$. For every $k \in \{1,\ldots,K\}$ and $\be \in \N^{k-1}$, the partial sums $(s^\infty_{\be n})_{n \in \N}$ are the points of a Poisson point process on $(0,\infty)$ whose intensity is the Lebesgue measure, listed in increasing order. The image of the Lebesgue measure on $(0,\infty)$ under the mapping $s \mapsto (\zeta_k s)^{-1/\zeta_k}$ is the measure $x^{-1-\zeta_k} \dd x$, so the random variables $((\zeta_k s^\infty_{\be n})^{-1/\zeta_k})_{n \in \N}$ are the points of a Poisson point process with intensity measure $x^{-1-\zeta_k} \dd x$, listed in decreasing order. Since these point processes are independent of one another, the family made of all these random variables has the same law as the family $(u_\be)_{\be \in \mcl A \setminus \{\emptyset\}}$ from which the cascade is built. The factors $\zeta_k^{-1/\zeta_k}$ cancel out in the ratio in \eqref{e.def.v}, so the denominator in \eqref{e.def.RL} is almost surely finite when $L = \infty$, and $\msf Z_\infty$ has the same law as $\sum_{\al} v_\al \, \Xi_\al$. This shows \eqref{e.F.RL} for $L = \infty$.
+
+We now fix an integer $L \ge 1$ and show \eqref{e.F.RL} for this choice of $L$. We say that a vertex is \emph{internal} if it belongs to $\mcl A_L \setminus \mcl L_L$. For every internal vertex $\be$, we let $\pi_\be$ denote the permutation of $\{1,\ldots,L\}$ such that the mapping $n \mapsto E_{\be \pi_\be(n)}$ is increasing, which is almost surely well-defined, and we write $E^\uparrow_\be := (E_{\be \pi_\be(n)})_{1 \le n \le L}$ for the increasing rearrangement of the random variables attached to the children of $\be$. Since the random variables $(E_\be)_{\be \in \mcl A_L \setminus \{\emptyset\}}$ are independent and identically distributed, and since their law has no atoms, the pairs $(\pi_\be, E^\uparrow_\be)$ are independent as $\be$ ranges over the internal vertices, and for each internal vertex $\be$, the permutation $\pi_\be$ is independent of $E^\uparrow_\be$. The random vectors $(E^\uparrow_\be)$ are therefore independent and identically distributed, and they are independent of the family $(\pi_\be)$. Their law is identified by the following classical observation \cite{renyi1953}. The increasing rearrangement of $L$ independent exponential random variables of parameter one has the density $(t_1,\ldots,t_L) \mapsto L! \, \exp(-\sum_{n} t_n)$ on the set $\{0 < t_1 < \cdots < t_L\}$, and the change of variables $x_i := (L+1-i)(t_i - t_{i-1})$, with $t_0 := 0$, whose Jacobian determinant is $L!$ and which is such that $\sum_i x_i = \sum_n t_n$, maps this density to the function $(x_1,\ldots,x_L) \mapsto \exp(-\sum_{i} x_i)$ on $(0,\infty)^L$. Since $t_n = \sum_{i \le n} x_i/(L+1-i)$, this shows that for every internal vertex $\be$,
+\begin{equation}
+\label{e.renyi}
+E^\uparrow_\be \quad \text{ has the same law as } \quad \Ll(L^{-1} s^L_{\be n}\Rr)_{1 \le n \le L}.
+\end{equation}
+We now define a random mapping $\tau : \mcl A_L \to \mcl A_L$ by setting $\tau(\emptyset) := \emptyset$ and, recursively, for every internal vertex $\be$ and every $n \in \{1,\ldots,L\}$,
+\begin{equation*}
+\tau(\be n) := \tau(\be) \, \pi_{\tau(\be)}(n).
+\end{equation*}
+In words, the vertex $\tau(\be n)$ is the child of $\tau(\be)$ that carries the $n$-th smallest of the random variables attached to the children of $\tau(\be)$, so that
+\begin{equation}
+\label{e.sorted}
+\Ll(E_{\tau(\be n)}\Rr)_{1 \le n \le L} = E^\uparrow_{\tau(\be)}.
+\end{equation}
+The mapping $\tau$ is a bijection. It maps internal vertices to internal vertices, and it satisfies $\tau(\al)_{|k} = \tau(\al_{|k})$ for every $\al \in \mcl L_L$ and $k \le K$. Moreover, it is a function of the family $(\pi_\be)$, and it is therefore independent of the family $(E^\uparrow_\be)$. Since the latter is made of independent and identically distributed random vectors, the family $(E^\uparrow_{\tau(\be)})$, indexed by the internal vertices $\be$, has the same law as $(E^\uparrow_\be)$. By \eqref{e.renyi} and \eqref{e.sorted}, and since the random vectors $(s^L_{\be n})_{1 \le n \le L}$ are independent as $\be$ ranges over the internal vertices, we obtain that
+\begin{equation}
+\label{e.sorted.law}
+\Ll(E_{\tau(\be)}\Rr)_{\be \in \mcl A_L \setminus \{\emptyset\}} \quad \text{ has the same law as } \quad \Ll(L^{-1} s^L_{\be}\Rr)_{\be \in \mcl A_L \setminus \{\emptyset\}}.
+\end{equation}
+On the other hand, the mapping $\tau$ is a function of $(E_\be)_{\be \in \mcl A_L \setminus \{\emptyset\}}$, so it is independent of $(z_\be)_{\be \in \mcl A}$, and since the matrices $(z_\be)_{\be \in \mcl A_L}$ are independent and identically distributed, their joint law is invariant under any deterministic permutation of the indices. Recalling that $\Xi_{\tau(\al)}$ is the image of $(z_{\tau(\al_{|k})})_{0 \le k \le K}$ under a function that does not depend on $\al$, we deduce that conditionally on $(E_\be)_{\be \in \mcl A_L \setminus \{\emptyset\}}$, the family $(\Xi_{\tau(\al)})_{\al \in \mcl L_L}$ has the same law as $(\Xi_\al)_{\al \in \mcl L_L}$. Recalling the first expression for the weights in \eqref{e.def.vL}, and using the bijection $\tau$ to change the index of summation, we can write
+\begin{equation*}
+\sum_{\al \in \mcl L_L} v^L_\al \, \Xi_\al = \frac{\sum_{\al \in \mcl L_L} \prod_{k = 1}^K E_{\tau(\al_{|k})}^{-1/\zeta_k} \, \Xi_{\tau(\al)}}{\sum_{\al \in \mcl L_L} \prod_{k = 1}^K E_{\tau(\al_{|k})}^{-1/\zeta_k}},
+\end{equation*}
+and by \eqref{e.sorted.law} and the previous sentence, this random variable has the same law as $\msf Z_L$, the factors $L^{1/\zeta_k}$ cancelling out in the ratio in \eqref{e.def.RL}. This shows \eqref{e.F.RL} for every integer $L \ge 1$.
+
+\smallskip
+
+\noindent \emph{Step 3.} We conclude the proof. For every $\be n \in \mcl A \setminus \{\emptyset\}$, the ratio in \eqref{e.def.s} is a nonincreasing function of $L \ge n$ that tends to one as $L$ tends to infinity, so the quantity $s^L_{\be n}$ decreases to $s^\infty_{\be n}$ as $L$ increases to infinity. Hence, for every $\al \in \N^K$, the quantity $\1_{\{\al \in \mcl L_L\}} \prod_{k = 1}^K (s^L_{\al_{|k}})^{-1/\zeta_k}$ is a nondecreasing function of the integer $L$, and it converges to $\prod_{k = 1}^K (s^\infty_{\al_{|k}})^{-1/\zeta_k}$ as $L$ tends to infinity. By the monotone convergence theorem, the numerator and the denominator in \eqref{e.def.RL} converge almost surely to the corresponding quantities for $L = \infty$. We have seen in Step~2 that the denominator in \eqref{e.def.RL} is almost surely finite when $L = \infty$. By \eqref{e.moments.Xi} and the independence between $(e_\be)_{\be \in \mcl A \setminus \{\emptyset\}}$ and $(z_\be)_{\be \in \mcl A}$, the conditional expectation of the numerator given $(e_\be)_{\be \in \mcl A \setminus \{\emptyset\}}$ is equal to the denominator, so the numerator is almost surely finite as well. We have thus shown that $\log \msf Z_L$ converges almost surely to $\log \msf Z_\infty$ as $L$ tends to infinity. By Step~1, the second moment of $\log \msf Z_L$ is bounded uniformly over $L$, so the family $(\log \msf Z_L)_{L \ge 1}$ is uniformly integrable, and therefore $\E \log \msf Z_L$ converges to $\E \log \msf Z_\infty$. In view of \eqref{e.F.RL}, the proof is complete.
+\end{proof}
+
+\begin{remark}[Gaussian energies]
+\label{r.grem}
+A more classical way to approximate the cascade is to replace the random variables $(\zeta_k^{-1} Y_\be)$ in \eqref{e.def.vL} by independent centered Gaussian random variables with variance $2 \zeta_k^{-2} \log L$. The weights $(v^L_\al)_{\al \in \mcl L_L}$ then become the Gibbs weights of a generalized random energy model, which are known to converge to the Poisson--Dirichlet cascade as $L$ tends to infinity \cite{bovier2004}. With this choice, the energies of the system considered in Subsection~\ref{s.proof.step} are Gaussian, and only the case $M = 0$ of Proposition~\ref{p.concave} is needed there. However, the convergence to the cascade is then a more delicate matter than Lemma~\ref{l.cv.F}.
+\end{remark}
+
+\subsection{Reduction to a finite covariance matrix}
+\label{s.proof.step}
+
+For every $q \in \mcl S$ and $h \in \R^\Sigma$, we write $\lambda_N \cdot h := \sum_{\si \in \Sigma} \lambda_{N,\si} h_\si$, and
+\begin{equation*}
+G(q,h) := N \bar F_{N,e^h \lambda_N}(0,q) + \lambda_N \cdot h \quad \text{ and } \quad G_L(q,h) := N \bar F^L_{N,e^h \lambda_N}(0,q) + \lambda_N \cdot h,
+\end{equation*}
+where $e^h \lambda_N$ stands for the measure $\sum_{\si \in \Sigma} \lambda_{N,\si} \exp(h_\si) \de_\si$. By \eqref{e.def.phi.N}, we have
+\begin{equation}
+\label{e.phi.sup}
+N \varphi_N^{\lambda_N}(q) = \sup_{h \in \R^\Sigma} G(q,h).
+\end{equation}
+
+\smallskip
+
+\noindent \emph{Step 1.} We show that, for every $L$, the function $q \mapsto \sup_{h \in \R^\Sigma} G_L(q,h)$ is convex on $\mcl S$. To do so, we place ourselves in the setting of Section~\ref{s.concave}, with the following choices. We set $\mcl I := \Sigma \times \mcl L_L$ and, for every $(\si,\al) \in \mcl I$,
+\begin{equation*}
+\rho_{(\si,\al)} := \lambda_{N,\si} L^{-K} \quad \text{ and } \quad X_{(\si,\al)} := \sqrt{2} \, W_N^q(\al) \cdot \si.
+\end{equation*}
+The vector $X = (X_i)_{i \in \mcl I}$ is a centered Gaussian vector. By \eqref{e.cov.w}, its covariance matrix, which we denote by $\Cov(q)$, is given by
+\begin{equation*}
+\Cov(q)_{(\si,\al),(\si',\al')} = 2N \, q_{\ell(\al,\al')} \cdot \overlap_N(\si,\si').
+\end{equation*}
+The mapping $q \mapsto \Cov(q)$ is thus the restriction to $\mcl S$ of a linear mapping, and it takes values in $S^{\mcl I}_+$. We also let $Y := (Y_\be)_{\be \in \mcl A_L \setminus \{\emptyset\}}$ be the family of Gumbel random variables entering the definition of the weights in \eqref{e.def.vL}, which is independent of $X$ and which we view as a random vector in $\R^{d'}$, with $d'$ the cardinality of $\mcl A_L \setminus \{\emptyset\}$, and we let $M$ be the matrix such that, for every $(\si,\al) \in \mcl I$,
+\begin{equation*}
+(MY)_{(\si,\al)} = \sum_{k = 1}^K \zeta_k^{-1} Y_{\al_{|k}}.
+\end{equation*}
+Since the function $y \mapsto y + e^{-y}$ is smooth and convex, the random vector $Y$ satisfies the assumptions of Section~\ref{s.concave}. It is integrable, and its law has a density of the form $e^{-V}$, where $V$ is a smooth and convex function. For every $h \in \R^\Sigma$, we let $\hat h \in \R^{\mcl I}$ be such that $\hat h_{(\si,\al)} := h_\si - q(1) \cdot \si \si^\intercal$. By the second expression for the weights in \eqref{e.def.vL}, we can rewrite the argument of the logarithm in the definition \eqref{e.def.FL} of $\bar F^L_{N,e^h \lambda_N}(0,q)$ as
+\begin{equation*}
+\msf W_L^{-1} \sum_{i \in \mcl I} \rho_i \exp \Ll( X_i + (MY)_i + \hat h_i \Rr),
+\end{equation*}
+where $\msf W_L$ denotes the product of $L^{-K}$ and of the denominator in the second expression in \eqref{e.def.vL}. The random variable $\log \msf W_L$ is integrable, since it lies between the smallest and the largest of the coordinates of $MY$. Since $\sum_{i \in \mcl I} \rho_i \hat h_i = \lambda_N \cdot h - q(1) \cdot \int \si \si^\intercal \, \lambda_N(\mathrm d\si)$, we obtain that, in the notation of \eqref{e.def.J},
+\begin{equation}
+\label{e.psi.J}
+G_L(q,h) = q(1) \cdot \int \si \si^\intercal \, \lambda_N(\mathrm d\si) + \E \log \msf W_L - J_\rho \big(\Cov(q),\hat h\big).
+\end{equation}
+As $h$ ranges in $\R^\Sigma$, the vector $\hat h$ ranges in the set of all elements of $\R^{\mcl I}$ whose coordinate indexed by $(\si,\al)$ does not depend on $\al$. We now observe that, identifying $\{1,\ldots,L\}$ with $\Z/L\Z$, the group $(\Z/L\Z)^K$ acts on $\mcl I$ by translation of the leaves, that is, by the mappings $(\si,\al) \mapsto (\si,\al+\al'')$ with $\al'' \in (\Z/L\Z)^K$. This action preserves $\rho$, and since $\ell(\al + \al'',\al' + \al'') = \ell(\al,\al')$, it also preserves the matrix $\Cov(q)$ in the sense of part (3) of Lemma~\ref{l.elementary}. It preserves the law of $MY$ as well. Indeed, we have $(\al + \al'')_{|k} = \al_{|k} + \al''_{|k}$, the translation by $\al''_{|k}$ is a bijection of $\{1,\ldots,L\}^k$ for every $k \in \{1,\ldots,K\}$, and the random variables $(Y_\be)_{\be \in \mcl A_L \setminus \{\emptyset\}}$ are independent and identically distributed. Moreover, a vector in $\R^{\mcl I}$ is invariant under this action if and only if its coordinate indexed by $(\si,\al)$ does not depend on $\al$. By part (3) of Lemma~\ref{l.elementary} and the definition of $\Phi_\rho$ in \eqref{e.def.Phi}, the supremum over $h \in \R^\Sigma$ of the last term in \eqref{e.psi.J} is therefore $-\Phi_\rho(\Cov(q))$, and we have shown that
+\begin{equation*}
+\sup_{h \in \R^\Sigma} G_L(q,h) = q(1) \cdot \int \si \si^\intercal \, \lambda_N(\mathrm d\si) + \E \log \msf W_L - \Phi_\rho(\Cov(q)).
+\end{equation*}
+The first term on the right side is a linear function of $q$, the second term does not depend on $q$, and by Proposition~\ref{p.concave}, the last term is a convex function of $q$.
+
+\smallskip
+
+\noindent \emph{Step 2.} We show that, for every $q \in \mcl S$,
+\begin{equation}
+\label{e.cv.sup}
+\lim_{L \to \infty} \sup_{h \in \R^\Sigma} G_L(q,h) = \sup_{h \in \R^\Sigma} G(q,h).
+\end{equation}
+In view of Step 1 and of \eqref{e.phi.sup}, this implies Proposition~\ref{p.step}. We fix $q \in \mcl S$, and write $G_\infty := G$. By Lemma~\ref{l.cv.F}, the quantity $G_L(q,h)$ converges to $G_\infty(q,h)$ as $L$ tends to infinity, for every $h \in \R^\Sigma$. In order to show \eqref{e.cv.sup}, we derive some estimates on $G_L(q,\cdot)$ that hold for every $L$, including $L = \infty$. First, the quantity $G_L(q,h)$ does not change if we add the same constant to all the coordinates of $h$, and for every $h,h' \in \R^\Sigma$,
+\begin{equation}
+\label{e.psi.lip}
+\Ll| G_L(q,h) - G_L(q,h') \Rr| \le 2 \max_{\si \in \Sigma} |h_\si - h'_\si|.
+\end{equation}
+Second, we have
+\begin{equation}
+\label{e.psi.bounds}
+- \log \sum_{\si \in \Sigma} \lambda_{N,\si} \exp(h_\si) \le G_L(q,h) - \lambda_N \cdot h \le - \log \sum_{\si \in \Sigma} \lambda_{N,\si} \exp(h_\si) + N |q(1)|.
+\end{equation}
+Indeed, each of the exponentials in \eqref{e.def.F} and \eqref{e.def.FL} has expectation $1$, and the expectation of its logarithm is $-q(1) \cdot \si \si^\intercal \ge -N |q(1)|$. The first inequality in \eqref{e.psi.bounds} thus follows from Jensen's inequality for the expectation, and the second inequality follows from Jensen's inequality for the probability measure whose weights are proportional to $\lambda_{N,\si} \exp(h_\si) v_\al$ or to $\lambda_{N,\si} \exp(h_\si) v^L_\al$. We now set
+\begin{equation*}
+\lambda_* := \min_{\si \in \Sigma} \lambda_{N,\si}, \qquad \kappa := \frac{N |q(1)| - \log \lambda_*}{\lambda_*}, \qquad \mcl H := [-\kappa,0]^\Sigma.
+\end{equation*}
+Let $h \in \R^\Sigma \setminus \mcl H$ be such that $\max_{\si} h_\si = 0$. We have $\sum_{\si} \lambda_{N,\si} \exp(h_\si) \ge \lambda_*$ and $\lambda_N \cdot h < -\lambda_* \kappa$, so the second inequality in \eqref{e.psi.bounds} yields that $G_L(q,h) < 0$. On the other hand, the first inequality in \eqref{e.psi.bounds} yields that $G_L(q,0) \ge 0$. By the invariance under the addition of a constant to all the coordinates, we deduce that, for every $L$, including $L = \infty$,
+\begin{equation*}
+\sup_{h \in \R^\Sigma} G_L(q,h) = \sup_{h \in \mcl H} G_L(q,h).
+\end{equation*}
+Since the set $\mcl H$ is compact, the estimate \eqref{e.psi.lip} ensures that the convergence of $G_L(q,h)$ to $G_\infty(q,h)$ is uniform over $h \in \mcl H$, and \eqref{e.cv.sup} follows. \qed
+
+\section{Discretization and passage to general paths}
+\label{s.approx}
+
+In this section, we complete the proof of Theorem~\ref{t.general}, using Proposition~\ref{p.step} and approximation arguments. We start by estimating the effect on the free energy of a small displacement of the reference measure. For every Borel mapping $T : \B^N \to \B^N$ and every measure $\lambda_N$ on $\B^N$, we denote by $T_\# \lambda_N$ the image of $\lambda_N$ under $T$.
+
+\begin{lemma}[Continuity in the reference measure]
+\label{l.displacement}
+Let $N \ge 1$ be an integer, let $\de > 0$, and let $T : \B^N \to \B^N$ be a Borel mapping such that $|T(\si) - \si| \le \de$ for every $\si \in \B^N$. For every nonzero finite measure $\lambda_N$ on $\B^N$ and every step path $q$ as in \eqref{e.def.zeta}--\eqref{e.def.step}, we have
+\begin{equation}
+\label{e.displacement}
+\Ll| \bar F_{N,\lambda_N}(0,q) - \bar F_{N,T_\# \lambda_N}(0,q) \Rr| \le \frac{2 \de}{\sqrt N} |q(1)|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Interpolate between the two systems by using the field pair $(\sqrt{s}\,H_j,\sqrt{1-s}\,H'_j)$ where $H_j,H'_j$ are independent copies of the innovations from the proof of \eqref{e.lipschitz}. Couple them to the enlarged spin $(\si,T(\si))$ with reference law the image of $\lambda_N$ under $\si\mapsto(\si,T(\si))$. Use the block diagonal path $\operatorname{diag}(s q,(1-s)q)$. The terminal subtraction is then
+\[
+ -s\,q(1)\cdot\si\si^\intercal
+ -(1-s)\,q(1)\cdot T(\si)T(\si)^\intercal .
+\]
+The derivative calculation in the path estimate used only boundedness of the spin variables, so it applies in this doubled space. Write $M_k,M'_k$ for the conditional means of $\si,T(\si)$ under the very same tilted distribution. The derivative of the negative normalized expected log trace is
+\[
+ \frac1N\sum_{k=0}^K(\zeta_{k+1}-\zeta_k)\,q_k\cdot
+      \widehat\E(M_kM_k^\intercal-M'_k(M'_k)^\intercal).
+\]
+Both conditional means have norm at most $\sqrt N$ and their difference has norm at most $\de$. Hence each matrix difference has norm at most $2\sqrt N\de$. Integrate from zero to one, using $|q_k|\le|q(1)|$, to obtain \eqref{e.displacement}.
+\end{proof}
+
+\begin{lemma}[Discretization of the reference measure]
+\label{l.discretization}
+Let $N$, $\de$ and $T$ be as in Lemma~\ref{l.displacement}, and suppose that the image of $T$ is a finite set. For every $\lambda_N \in \cP(\B^N)$ and every step path $q$ as in \eqref{e.def.zeta}--\eqref{e.def.step}, we have
+\begin{equation}
+\label{e.discretization}
+\Ll| \varphi_N^{\lambda_N}(q) - \varphi_N^{T_\# \lambda_N}(q) \Rr| \le \frac{2 \de}{\sqrt N} |q(1)|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $h : \B^N \to \R$ be a bounded Borel function. We define a bounded Borel function $\tilde h : \B^N \to \R$ by setting, for every $\tau$ in the image of $T$ such that $\lambda_N(T^{-1}(\{\tau\})) > 0$,
+\begin{equation*}
+\tilde h(\tau) := \log \Ll( \frac{1}{\lambda_N(T^{-1}(\{\tau\}))} \int_{T^{-1}(\{\tau\})} e^h \dd \lambda_N \Rr),
+\end{equation*}
+and $\tilde h(\tau) := 0$ for every other $\tau \in \B^N$. We have $T_\# (e^h \lambda_N) = e^{\tilde h} \, T_\# \lambda_N$, and by Jensen's inequality, $\int h \dd \lambda_N \le \int \tilde h \dd (T_\# \lambda_N)$. Lemma~\ref{l.displacement} therefore yields that
+\begin{align*}
+\bar F_{N,e^h \lambda_N}(0,q) + \frac 1 N \int h \dd \lambda_N & \le \bar F_{N,e^{\tilde h} \, T_\# \lambda_N}(0,q) + \frac 1 N \int \tilde h \dd (T_\# \lambda_N) + \frac{2 \de}{\sqrt N} |q(1)| \\
+& \le \varphi_N^{T_\# \lambda_N}(q) + \frac{2 \de}{\sqrt N} |q(1)|.
+\end{align*}
+Taking the supremum over $h$, we obtain that $\varphi_N^{\lambda_N}(q) \le \varphi_N^{T_\# \lambda_N}(q) + 2 \de |q(1)|/\sqrt N$. Conversely, let $h : \B^N \to \R$ be an arbitrary bounded Borel function. We have $T_\# (e^{h \circ T} \lambda_N) = e^h \, T_\# \lambda_N$ and $\int h \circ T \dd \lambda_N = \int h \dd (T_\# \lambda_N)$, so Lemma~\ref{l.displacement} yields that
+\begin{align*}
+ &\bar F_{N,e^h \, T_\# \lambda_N}(0,q) + \frac 1 N \int h \dd (T_\# \lambda_N) \\
+ &\qquad \le \bar F_{N,e^{h \circ T} \lambda_N}(0,q) + \frac 1 N \int h \circ T \dd \lambda_N + \frac{2 \de}{\sqrt N} |q(1)| \\
+ &\qquad \le \varphi_N^{\lambda_N}(q) + \frac{2 \de}{\sqrt N} |q(1)|,
+\end{align*}
+and taking the supremum over $h$ completes the proof of \eqref{e.discretization}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.general}]
+We fix an integer $N \ge 1$, $\lambda_N \in \cP(\B^N)$, two paths $q, q' \in \cQ_1$, and $\theta \in [0,1]$, and we aim to show that
+\begin{equation}
+\label{e.goal}
+\varphi_N^{\lambda_N} \Ll( (1-\theta) q + \theta q' \Rr) \le (1-\theta) \varphi_N^{\lambda_N}(q) + \theta \varphi_N^{\lambda_N}(q').
+\end{equation}
+We first assume that $\lambda_N$ has finite support and that $q$ and $q'$ are step paths. By adding jump points at which the paths do not vary if necessary, we can represent $q$ and $q'$ as in \eqref{e.def.zeta}--\eqref{e.def.step} with the same integer $K \ge 1$ and the same parameters $(\zeta_k)_{0 \le k \le K+1}$. Recall that the definition in \eqref{e.def.F} does not depend on the choice of the representation of the path. The inequality \eqref{e.goal} is then a consequence of Proposition~\ref{p.step}.
+
+We now let $\lambda_N$ be arbitrary, and still assume that $q$ and $q'$ are step paths. For every $\de > 0$, we can partition $\B^N$ into finitely many Borel sets of diameter at most $\de$, and choose a point in each of these sets. We denote by $T_\de : \B^N \to \B^N$ the mapping that sends every point of $\B^N$ to the chosen point of the set of the partition that it belongs to. The measure $(T_\de)_\# \lambda_N$ has finite support, so by the previous step, the inequality \eqref{e.goal} holds with $\lambda_N$ replaced by $(T_\de)_\# \lambda_N$. Since $q$, $q'$ and $(1-\theta) q + \theta q'$ are step paths, we can apply Lemma~\ref{l.discretization} to each of them and let $\de$ tend to zero to obtain \eqref{e.goal}.
+
+Finally, we let $q$ and $q'$ be arbitrary elements of $\cQ_1$. For every integer $n \ge 1$, the step path $q^{(n)} := \sum_{k = 0}^{n-1} q(k/n) \1_{[k/n,(k+1)/n)}$ satisfies $|q^{(n)}| \le |q|$, and it converges to $q$ at every point of continuity of $q$, hence almost everywhere. By the dominated convergence theorem, the path~$q^{(n)}$ converges to $q$ in $L^1$ as $n$ tends to infinity. Defining $q'^{(n)}$ similarly, we have by the previous step that \eqref{e.goal} holds with $q$ and $q'$ replaced by $q^{(n)}$ and $q'^{(n)}$ respectively. By \eqref{e.lipschitz.phi}, we can pass to the limit in this inequality and obtain \eqref{e.goal}.
+\end{proof}
+
+\subsection*{Consequences for a classical orbit}
+
+Two features of the proof explain its use for vector spins of prescribed law. First take $N=1$, a finitely supported law $\nu$ and a fixed grid of masses. At an interior path choose a maximizing tilt in \eqref{e.def.phi}, which exists by the compactness argument following \eqref{e.psi.bounds}. Differentiation with respect to every tilt coordinate shows that the terminal spin has marginal law $\nu$ under the successive tilted averages and final Gibbs draw. By the path derivative in Section~\ref{s.intro}, the supporting slope in the pairing weighted by cell lengths is $r_j=\widehat\E M_j M_j^\intercal$. Indeed the fixed-tilt function touches the convex supremum from below, so its derivative bounds every directional secant from below. The conditional means form a martingale. Thus
+\[
+ 0\preceq r_0\preceq\cdots\preceq r_K\preceq\int xx^\intercal\,\nu(\mathrm dx).
+\]
+Approximate a boundary path by interior paths, and a general law by the finite pushforwards in Lemma~\ref{l.discretization}. The slopes lie in a fixed compact set. Passing the supporting inequality to a convergent subsequence gives the same conclusion on the full grid cone. This argument does not require existence of an optimal tilt for a continuous reference law.
+
+Second, let $\Sigma$ be one orbit under permutations of the $N$ columns and add a centered Gaussian energy $G_\si$ shared by all leaves, independent of the fields and tree, with permutation-invariant covariance. On a finite tree the product of site permutations and leaf translations acts transitively on $\Sigma\times\mcl L_L$. By Remark~\ref{r.gibbs}, the expected log partition function before the negative normalization is concave in all variance parameters entering the Gaussian covariance affinely. The terminal variance correction is constant on this orbit and affine in these parameters. For each fixed finite orbit, conditioning on $G$ in Lemma~\ref{l.cv.F} is legitimate by replacing the reference measure by $e^{G_\si}\lambda_N(\mathrm d\si)$. The change of the unnormalized log integral is bounded by $\max_{\si\in\Sigma}|G_\si|$, an integrable random variable. Passing to the cascade preserves concavity. This permits a common bond energy in the classical application. No analogue for a prescribed quantum density is required.
+
+\appendix
+\section{The matrix Brascamp--Lieb inequality}
+\label{s.cordero}
+
+We prove Theorem~\ref{t.cordero}, following \cite{cordero2019}. Throughout this appendix, we fix integers $d,\ell \ge 1$ and $d' \ge 0$, we write $n := d+d'$, and we fix a function $g : \R^n \to S^\ell_{++}$ satisfying the assumptions of the theorem. Unless otherwise specified, the functions that we consider are defined on $\R^n$ and take values in $\R^\ell$. We denote by $L^2(g)$ the space of measurable functions $F$ such that $\int_{\R^n} F \cdot g F$ is finite, where we identify functions that coincide almost everywhere, and for every $F,H \in L^2(g)$, we write
+\begin{equation*}
+\langle F, H \rangle_g := \int_{\R^n} F \cdot g H \quad \text{ and } \quad \|F\|_g := \langle F,F \rangle_g^{1/2}.
+\end{equation*}
+The mapping $F \mapsto g^{1/2} F$ is an isometry from $L^2(g)$ onto the usual space of square-integrable functions, so $L^2(g)$ is a Hilbert space, and since $g$ is integrable, it contains the constant functions. We also use the notation $\langle F, H \rangle_g$ when $F$ and $H$ are continuous and one of them has compact support. We denote by $C^\infty_c$ the space of smooth functions with compact support, and for every $\Psi \in C^\infty_c$, we set
+\begin{equation*}
+\mathscr L \Psi := g^{-1} \sum_{j = 1}^n \dr_j \Ll( g \, \dr_j \Psi \Rr) = \Delta \Psi + \sum_{j = 1}^n \Ll( g^{-1} \dr_j g \Rr) \dr_j \Psi.
+\end{equation*}
+Since $g$ is twice continuously differentiable, the function $\mathscr L \Psi$ is continuously differentiable, and it has compact support.
+
+\smallskip
+
+\noindent \emph{Step 1.} We show that for every continuously differentiable function $F$ and every $\Psi \in C^\infty_c$,
+\begin{equation}
+\label{e.ibp}
+\langle F, \mathscr L \Psi \rangle_g = - \sum_{j = 1}^n \langle \dr_j F, \dr_j \Psi \rangle_g,
+\end{equation}
+and that for every $\Psi \in C^\infty_c$,
+\begin{equation}
+\label{e.bochner}
+\| \mathscr L \Psi \|_g^2 \ge \sum_{j = 1}^d \| \dr_j \Psi \|_g^2.
+\end{equation}
+We stress that the sum in \eqref{e.bochner} is only over the first $d$ coordinates. The identity \eqref{e.ibp} follows from the definition of $\mathscr L \Psi$ and an integration by parts. In order to show \eqref{e.bochner}, we observe that for every $k \in \{1,\ldots,n\}$,
+\begin{equation*}
+\dr_k \Ll( \mathscr L \Psi \Rr) = \mathscr L \Ll( \dr_k \Psi \Rr) + \sum_{j = 1}^n \dr_k \Ll( g^{-1} \dr_j g \Rr) \dr_j \Psi.
+\end{equation*}
+We now use \eqref{e.ibp} with $F = \mathscr L \Psi$, and then once more for each $k \in \{1,\ldots,n\}$, with both $F$ and $\Psi$ replaced by $\dr_k \Psi$. Since $g$ is symmetric, this yields that
+\begin{align*}
+\| \mathscr L \Psi \|_g^2
+& = - \sum_{k = 1}^n \Ll\langle \dr_k \Ll( \mathscr L \Psi \Rr), \dr_k \Psi \Rr\rangle_g \\
+& = \sum_{j,k = 1}^n \| \dr_j \dr_k \Psi \|_g^2 + \int_{\R^n} \Ll( - \sum_{j,k = 1}^n \dr_k \Psi \cdot \Ll( g \, \dr_k \Ll( g^{-1} \dr_j g \Rr) \Rr) \dr_j \Psi \Rr).
+\end{align*}
+By the assumption \eqref{e.curvature}, applied at each point of $\R^n$ to the partial derivatives of $\Psi$ at this point, the last integral is bounded from below by $\sum_{j = 1}^d \| \dr_j \Psi \|_g^2$, and \eqref{e.bochner} follows.
+
+\smallskip
+
+\noindent \emph{Step 2.} We show that if $u \in L^2(g)$ is such that $\langle u, \mathscr L \Psi \rangle_g = 0$ for every $\Psi \in C^\infty_c$, then $u$ is constant. Let $u$ be such a function. Since $g$ is continuous with values in $S^\ell_{++}$, the functions $u$ and $w := g u$ are locally square-integrable. By the definition of $\mathscr L \Psi$ and the symmetry of $g$, the assumption on $u$ states that for every $\Psi \in C^\infty_c$,
+\begin{equation}
+\label{e.very.weak}
+\int_{\R^n} w \cdot \Delta \Psi = - \sum_{j = 1}^n \int_{\R^n} (\dr_j g) u \cdot \dr_j \Psi.
+\end{equation}
+We first show that $u$ has locally square-integrable weak derivatives. Let $\chi : \R^n \to \R$ be a smooth function with compact support, and let $\Theta : \R^n \to \R^\ell$ be a smooth function. Using \eqref{e.very.weak} with $\Psi = \chi \Theta$ and the identity $\chi \Delta \Theta = \Delta(\chi \Theta) - 2 \sum_j (\dr_j \chi) \dr_j \Theta - (\Delta \chi) \Theta$, we obtain that
+\begin{equation}
+\label{e.localized}
+\int_{\R^n} \chi w \cdot \Delta \Theta = \int_{\R^n} f_0 \cdot \Theta + \sum_{j = 1}^n \int_{\R^n} f_j \cdot \dr_j \Theta,
+\end{equation}
+where
+\begin{align*}
+f_0 & := - \sum_{j = 1}^n (\dr_j \chi) (\dr_j g) u - (\Delta \chi) w, \\
+f_j & := - \chi (\dr_j g) u - 2 (\dr_j \chi) w, \qquad j \in \{1,\ldots,n\}.
+\end{align*}
+The functions $\chi w$, $f_0$, $f_1$, \ldots, $f_n$ are square-integrable and have compact support. By linearity, the identity \eqref{e.localized} remains valid for smooth functions $\Theta$ with values in $\mathbb{C}^\ell$, provided that we extend the dot product to $\mathbb{C}^\ell$ as a bilinear form. For every square-integrable function $f$ with compact support and every $\xi \in \R^n$, we write $\mcl F f(\xi) := \int_{\R^n} \exp(-i \xi \cdot x) f(x) \dd x$ for the Fourier transform of $f$ at $\xi$. Choosing $\Theta(x) = \exp(-i \xi \cdot x) \, \mathsf v$ in \eqref{e.localized}, with $\mathsf v$ ranging in the canonical basis of $\R^\ell$, we get that for every $\xi \in \R^n$,
+\begin{equation*}
+- |\xi|^2 \, \mcl F(\chi w)(\xi) = \mcl F f_0(\xi) - i \sum_{j = 1}^n \xi_j \, \mcl F f_j(\xi).
+\end{equation*}
+In particular, we have $|\xi| \, |\mcl F(\chi w)(\xi)| \le \sum_{j = 0}^n |\mcl F f_j(\xi)|$ whenever $|\xi| \ge 1$. By Plancherel's identity, it follows that the function $\xi \mapsto |\xi| \, \mcl F(\chi w)(\xi)$ is square-integrable, which means that $\chi w$ has square-integrable weak derivatives. Since $\chi$ was arbitrary, and since $g^{-1}$ is continuously differentiable, we conclude that $u = g^{-1} w$ has locally square-integrable weak derivatives.
+
+We can therefore integrate by parts in the assumption on $u$, and obtain that the identity $\sum_{j} \int \dr_j u \cdot g \, \dr_j \Psi = 0$ holds for every $\Psi \in C^\infty_c$. By density, this identity remains valid for every square-integrable function $\Psi$ with compact support and square-integrable weak derivatives. We now fix a smooth function $\chi : \R^n \to [0,1]$ with compact support that is equal to $1$ on the unit ball, and for every $r \ge 1$, we let $\chi_r := \chi(\cdot/r)$. Choosing $\Psi = \chi_r^2 u$ in the identity above and using the Cauchy--Schwarz inequality, we get that
+\begin{align*}
+\int_{\R^n} \chi_r^2 \sum_{j = 1}^n \dr_j u \cdot g \, \dr_j u
+& = - 2 \int_{\R^n} \chi_r \sum_{j = 1}^n (\dr_j \chi_r) \, \dr_j u \cdot g u \\
+& \le 2 \Ll( \int_{\R^n} \chi_r^2 \sum_{j = 1}^n \dr_j u \cdot g \, \dr_j u \Rr)^{1/2} \Ll( \int_{\R^n} |\nabla \chi_r|^2 \, u \cdot g u \Rr)^{1/2},
+\end{align*}
+and thus
+\begin{equation*}
+\int_{\R^n} \chi_r^2 \sum_{j = 1}^n \dr_j u \cdot g \, \dr_j u \le 4 \int_{\R^n} |\nabla \chi_r|^2 \, u \cdot g u \le \frac{4}{r^2} \Ll( \sup_{\R^n} |\nabla \chi| \Rr)^2 \|u\|_g^2.
+\end{equation*}
+Letting $r$ tend to infinity, we obtain that the weak derivatives of $u$ vanish almost everywhere, and thus that $u$ is constant.
+
+\smallskip
+
+\noindent \emph{Step 3.} We conclude the proof. Let $F$ be a continuously differentiable function in $L^2(g)$ that depends only on the first $d$ coordinates of its argument. We may assume that the right side of \eqref{e.cordero} is finite. We let $c \in \R^\ell$ be such that $-c$ is the orthogonal projection of $F$ onto the space of constant functions in $L^2(g)$, and we set $H := F + c$, so that $H$ is orthogonal to the constant functions. By Step~2, every element of $L^2(g)$ that is orthogonal to the linear space $\{\mathscr L \Psi \, : \, \Psi \in C^\infty_c\}$ is constant, and therefore the function $H$ belongs to the closure of this space in $L^2(g)$. For every $\Psi \in C^\infty_c$, since $\dr_j F = 0$ for every $j > d$, we have by \eqref{e.ibp} and \eqref{e.bochner} that
+\begin{align*}
+\|H\|_g^2
+& = 2 \langle H, \mathscr L \Psi \rangle_g - \| \mathscr L \Psi \|_g^2 + \| H - \mathscr L \Psi \|_g^2 \\
+& \le - 2 \sum_{j = 1}^d \langle \dr_j F, \dr_j \Psi \rangle_g - \sum_{j = 1}^d \| \dr_j \Psi \|_g^2 + \| H - \mathscr L \Psi \|_g^2 \\
+& \le \int_{\R^n} \sum_{j = 1}^d \dr_j F \cdot g \, \dr_j F + \| H - \mathscr L \Psi \|_g^2.
+\end{align*}
+Taking the infimum over $\Psi \in C^\infty_c$, we obtain \eqref{e.cordero}. \qed
+
+\medskip
+
+\begin{thebibliography}{10}
+
+\bibitem{boursier2026}
+Jeanne Boursier and Jean-Christophe Mourrat.
+\newblock Free energy of non-convex multi-species {I}sing spin glasses with external fields.
+\newblock Preprint, 2026.
+
+\bibitem{bovier2004}
+Anton Bovier and Irina Kurkova.
+\newblock Derrida's generalised random energy models 1: models with finitely many hierarchies.
+\newblock {\em Ann. Inst. H. Poincar\'e Probab. Statist.}, 40(4):439--480, 2004.
+
+\bibitem{brascamp1976}
+Herm~Jan Brascamp and Elliott~H. Lieb.
+\newblock On extensions of the {B}runn--{M}inkowski and {P}r\'ekopa--{L}eindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation.
+\newblock {\em J. Funct. Anal.}, 22(4):366--389, 1976.
+
+\bibitem{chen2026ising}
+Hong-Bin Chen, Victor Issa, and Jean-Christophe Mourrat.
+\newblock Free energy of non-convex multi-species spin glasses with centered {I}sing spins.
+\newblock Preprint, arXiv:2606.16636, 2026.
+
+\bibitem{chenmourrat2025}
+Hong-Bin Chen and Jean-Christophe Mourrat.
+\newblock On the free energy of vector spin glasses with nonconvex interactions.
+\newblock {\em Probab. Math. Phys.}, 6(1):1--80, 2025.
+
+\bibitem{cordero2019}
+Dario Cordero-Erausquin.
+\newblock On matrix-valued log-concavity and related {P}r\'ekopa and {B}rascamp--{L}ieb inequalities.
+\newblock {\em Adv. Math.}, 351:96--116, 2019.
+
+\bibitem{HJbook}
+Tomas Dominguez and Jean-Christophe Mourrat.
+\newblock {\em Statistical mechanics of mean-field disordered systems: a {H}amilton--{J}acobi approach}.
+\newblock Zurich Lectures in Advanced Mathematics. EMS Press, 2024.
+
+\bibitem{ho2026concavity}
+Fu-Hsuan Ho.
+\newblock A concavity theorem for the {P}arisi {PDE}.
+\newblock Preprint, arXiv:2606.15432, 2026.
+
+\bibitem{mourrat2021nonconvex}
+Jean-Christophe Mourrat.
+\newblock Nonconvex interactions in mean-field spin glasses.
+\newblock {\em Probab. Math. Phys.}, 2(2):281--339, 2021.
+
+\bibitem{mourrat2023free}
+Jean-Christophe Mourrat.
+\newblock Free energy upper bound for mean-field vector spin glasses.
+\newblock {\em Ann. Inst. Henri Poincar\'e Probab. Stat.}, 59(3):1143--1182, 2023.
+
+\bibitem{pan}
+Dmitry Panchenko.
+\newblock {\em The {S}herrington--{K}irkpatrick model}.
+\newblock Springer Monographs in Mathematics. Springer, New York, 2013.
+
+\bibitem{renyi1953}
+Alfr\'ed R\'enyi.
+\newblock On the theory of order statistics.
+\newblock {\em Acta Math. Acad. Sci. Hungar.}, 4:191--231, 1953.
+
+\end{thebibliography}
+
+\end{document}

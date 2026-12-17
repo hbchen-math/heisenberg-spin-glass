@@ -1,0 +1,177 @@
+\chapter{A polynomial table for a random spectrum}\label{ch:10}
+
+\section{The entropy of a spectral weight}
+\symdef{10:phi}Suppose we could draw an eigenvalue of $A_n$ uniformly, counting multiplicities. Could we arrange to draw one with its Gibbs probability instead? For a particular matrix the answer is simple. Write $\nu$ for the probability law of the first draw, put $y=\beta x/\sqrt n$, and change the density to
+\begin{equation*}
+ u_*(x)=\frac{e^y}{\nu(e^y)}.
+\end{equation*}
+We write $\nu(h)$ for the integral of $h$ against $\nu$. The change in the mean of $y$ comes at a cost $\nu(u_*\log u_*)$. In fact, with
+\begin{equation*}
+ \phi(s)=s\log s-s+1,\qquad s\ge 0,\qquad 0\log 0=0,
+\end{equation*}
+we have
+\begin{equation}\label{10:gv}
+ \log\nu(e^y)=\max_{u\ge0,\ \nu(u)=1}\nu(uy-\phi(u)).
+\end{equation}
+The difference between the two sides at a trial $u$ is $\nu(u_*\phi(u/u_*))$. In the spin glass we have to make the change separately for each realization of the bonds. If we know only the law of an eigenvalue averaged over the disorder, we have lost the denominator in $u_*$.
+
+Consider the following information about a random spectrum. We are allowed to sample from it as many times as we like, independently given the spectrum. We know the joint moments of these samples. There are two questions. Can we write down a single table of moments that will serve at all temperatures and for all sizes? And if we know this table, can we use polynomial trials in \eqref{10:gv} without losing anything in the average of the maximum? The second question involves two approximations. We have to evaluate the entropy, and we have to normalize a trial for each spectrum. Small errors in the normalization can be quite expensive.
+
+We shall give the table first. Its probabilistic interpretation will explain the particular weights in it. The approximation theorem at the end of the chapter applies to any change of density on the spectrum. We shall need this freedom in Chapter~\ref{ch:12} when we vary the entropy while keeping the energy fixed.
+
+\section{Words and pairings}
+
+\symdef{10:algebra}Let $\mathcal A=\R[w,m_1,m_2,\ldots]$, set $m_0=1$, and adjoin a further variable $x$. Every polynomial uses only finitely many of the variables. Define the $\mathcal A$-linear map $\mathcal M\colon\mathcal A[x]\to\mathcal A$ by
+\begin{equation*}
+ \mathcal M(x^j)=m_j.
+\end{equation*}
+Thus $\mathcal M(x)^2=m_1^2$ and $\mathcal M(x^2)=m_2$. This distinction will enter the normalization of every trial.
+
+\symdef{10:table}Here are the entries of a real linear functional $\mathcal W$ on $\mathcal A$. Write
+\begin{equation*}
+ a_h=\frac{(2h)!}{4^h h!}\quad(h\ge0).
+\end{equation*}
+For $w^d m_{j_1}\cdots m_{j_b}$ form $b$ words of lengths $j_1,\ldots,j_b$. The entry vanishes if $d$ or the total length is odd. Otherwise put $d=2l$ and $\sum_i j_i=2k$.
+\begin{enumerate}
+\item Pair the $2k$ positions, allowing a pair to join two words. Give each pair two ordered slots. Its two occurrences use the same two slots.
+\item Partition the $2k$ slots into $v$ nonempty unlabelled classes, called vertices. The two slots of any one pair must lie in distinct classes.
+\item At each of the $2k$ positions choose one of the three axes $a$. Place $\sigma^a$ at both vertices of that occurrence, respecting the order in its word.
+\item For every word and every vertex take half the trace of the product of the matrices placed there. An empty product gives one. Let $d_*$ be the product of all these normalized traces.
+\end{enumerate}
+Sum over the choices just described, with the convention that the empty configuration has $v=0$ and $d_*=1$. The entry is
+\begin{equation}\label{10:table}
+ \mathcal W(w^{2l}m_{j_1}\cdots m_{j_b})
+   =32^{-k}\sum a_{l+v} d_* .
+\end{equation}
+A nonzero normalized trace of a Pauli word is real for even length and purely imaginary for odd length. There are $4k$ matrices in all, so $d_*$ belongs to $\{0,1,-1\}$. In particular the table is rational.
+
+There is just one pair in the entry for $m_2$. The two vertices have nonzero traces precisely when the two occurrences choose the same axis. Thus
+\begin{equation*}
+ \mathcal W(m_2)=\frac{3a_2}{32}=\frac9{128}
+ \quad\text{and}\quad
+ \mathcal W(m_1^2)=0.
+\end{equation*}
+One should resist imposing agreement of the axes as a rule for forming a pair. For example, in the fourth moment it is possible to use the same two vertices four times, choose the axes $1,2,1,2$, and pair the first position with the second and the third with the fourth. The product at each vertex is $-I$. The pairing contributes to the table.
+
+\section{An auxiliary probability space}
+
+\symdef{10:auxiliary}Give $w$ density $\pi^{-1/2}e^{-w^2}$ on the real line and put $T=w^2$. Given $w$, take a Poisson variable $N$ of mean $T$. Given $w,N$, draw the $\binom N2$ bonds independently from the standard normal law. We use
+\begin{equation}\label{10:spec}
+ \nu=2^{-N}\sum_{i=1}^{2^N}\delta_{\lambda_i(A_N)},
+ \qquad m_j=\nu(x^j).
+\end{equation}
+\symdef{10:laws}For $N=0$ take $A_0=0$ in dimension one. Denote the law of $(w,\nu)$ by $\mu$, and denote by $\widehat\mu$ the law obtained by adjoining one more variable $x$ of conditional law $\nu$. The random measures in this construction are Borel random variables for the weak topology on probability measures on $\R$.
+
+\begin{proposition}\label{10:representation}
+For $P\in\mathcal A[x]$,
+\begin{equation*}
+ \mathcal W(\mathcal M P)=\E_{\widehat\mu}P .
+\end{equation*}
+In particular both $\mathcal W$ and $\mathcal W\mathcal M$ are nonnegative on squares.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the identity for monomials in $\mathcal A$. Expand the product of the traces in \eqref{10:spec}. The expectation over the Gaussian bonds is a sum over pairings, each requiring equality of the unordered bonds at the two positions in a pair. The Gaussian variable is the same for the three axes. Hence this expectation puts no constraint on the two axis choices. The factors $S^a=\sigma^a/2$ give $4^{-2k}$.
+
+Orient the bond of each pair. This counts an assignment $2^k$ times, even when several pairs use the same bond. Identifying equal endpoints gives just the partition in the second step of the rule. For each partition we have $(N)_v=N(N-1)\cdots(N-v+1)$ injections of its vertices into the sites. The trace factors over the sites, giving $d_*$. Finally,
+\begin{equation*}
+ \E[w^d(N)_v]=\E[w^{d+2v}].
+\end{equation*}
+For $d=2l$ this is $a_{l+v}$, by integration by parts. All the expansions are integrable since $N$ has moments of every order and the conditional Gaussian moments grow at most polynomially with the number of sites.
+\end{proof}
+
+The Poisson law turns a count of injections into a power. There is a second reason for the choice of variables. Conditional on $T=t$, the typical number of spins is close to $t$ when $t$ is large. In the exponential we shall use $\beta x/w$. Multiplying this exponent by $T$ leaves the polynomial $\beta wx$. The random sign of $w$ can be absorbed into the bonds. The small values of $|w|$ require a little care, even for a two-spin system.
+
+\section{Density in the presence of large eigenvalues}
+
+Let $z=m_2$. Orthogonality of Pauli strings and the norm $3/4$ of a bond give
+\begin{equation}\label{10:z}
+ z=\frac3{16}\sum_{i<j}G_{ij}^2,
+ \qquad
+ \|A_N\|_{\op}\le\frac34\sqrt{\binom N2}\Big(\sum_{i<j}G_{ij}^2\Big)^{1/2}
+                  \le 2N\sqrt z .
+\end{equation}
+The law of $N$ has generating function $\E s^N=(2-s)^{-1/2}$ for $1<s<2$. Also $\sqrt z$ has an exponential moment. Indeed, conditional on $N=n\ge1$,
+\begin{equation*}
+ \E[e^{c\|G\|_2}\mid N=n]
+ \le e^{cn/2}(1-c/n)^{-\binom n2/2}\le e^{cn}
+ \qquad(0<c\le1/2).
+\end{equation*}
+The last two bounds give all polynomial moments of $x$. They need not give an exponential moment of $x$ because of the product on the right of \eqref{10:z}. We shall use the fact that $z$ itself is in the table.
+
+\begin{theorem}\label{10:density}
+For $1<s<\infty$, $\mathcal A$ is dense in $L^s(\mu)$ and $\mathcal A[x]$ is dense in $L^s(\widehat\mu)$. Both conclusions persist on multiplying the respective measure by the absolute value of any polynomial in the corresponding algebra.
+\end{theorem}
+
+\begin{proof}
+Given $(w,\nu)$, draw $X_1,X_2,\ldots$ independently with law $\nu$. For a fixed $b\ge1$ let $Y=(w,X_1,\ldots,X_b)$. We first prove density of polynomials in $(z,Y)$ for their joint law. Suppose $h=h(z,Y)$ belongs to the dual space $L^{s/(s-1)}$ and integrates to zero against every such polynomial. For each multi-index $\alpha$ consider
+\begin{equation*}
+ D_\alpha(u)=\E[hY^\alpha\cos(u\sqrt z)] .
+\end{equation*}
+By H\"older's inequality, the exponential moment of $\sqrt z$ and the polynomial moments of $Y$, this function is analytic in a strip about the real axis. The odd derivatives at zero vanish by symmetry and the even derivatives by our hypothesis on $h$. It follows that $D_\alpha$ vanishes everywhere on the real axis. Apply uniqueness of the Fourier transform to the even reflection of the signed measure with mass $hY^\alpha$ at $\sqrt z$, averaged over the auxiliary space. We obtain
+\begin{equation}\label{10:condition}
+ \E[hY^\alpha\1_{\{z\in B\}}]=0
+\end{equation}
+for every Borel set $B$.
+
+Fix $M<\infty$ and take $B\subset[0,M]$. On $\{z\in B\}$ all the $X_i$ have absolute value at most $2N\sqrt M$. Thus the signed measure $\E[h\1_{\{z\in B\}}\1_{\{Y\in\cdot\}}]$ has an exponential moment in a neighborhood of the origin. By \eqref{10:condition} every moment is zero. Applying analyticity and Fourier uniqueness along each line in the dual of $\R^{b+1}$ shows that the measure is zero. Rectangles generate the joint Borel sets, and $M$ was arbitrary. This proves $h=0$ and the density assertion for $(z,Y)$.
+
+To recover $\nu$ it suffices to know the empirical distribution of the infinite sequence of samples. For instance, apply the conditional strong law to the countable family of indicators of half-lines with rational endpoints. The conditional expectations of any $L^s$ function of $(w,\nu)$ given $(w,z,X_1,\ldots,X_b)$ therefore converge to it in $L^s$ as $b$ increases. Approximate each such expectation by a polynomial as above. Conditioning the approximation back on $(w,\nu)$ contracts the error and replaces $X_i^j$ by $m_j$ in each monomial. The result belongs to $\mathcal A$. To approximate a function of $(w,\nu,X_1)$, keep $X_1$ when conditioning back and integrate out only $X_2,\ldots,X_b$. This gives the second assertion. For the weighted version first truncate any function in the weighted space to make it bounded. Approximate it in unweighted $L^{2s}$. For polynomial weight $|H|$ and approximation error $v$ the estimate $\E[|H||v|^s]\le\|H\|_2\|v\|_{2s}^s$ completes the argument.
+\end{proof}
+
+The proof localizes the samples by a quantity available from the spectrum. A truncation in $N$ would require an additional argument that the number of spins can be recognized from the spectral probability measure. Indeed, $N=0$ and $N=1$ give the same measure.
+
+\section{A polynomial upper bound for entropy}
+
+\symdef{10:cost}The approximation to $\phi$ must be one-sided even far outside the range on which it is accurate. Otherwise a polynomial amplitude large on an exceptional set might profit from the error in the entropy. For positive integers $j,k$ define
+\begin{equation}\label{10:H}
+ d_{j,k}=(1+1/k)^{jk},\qquad
+ H_{j,k}(s)=1-s+s\left(j-\sum_{i=1}^{2k+1}\frac{(1-s/d_{j,k})^i}{i}\right).
+\end{equation}
+
+\begin{lemma}\label{10:entropy}
+We have $H_{j,k}\ge\phi$ on $[0,\infty)$ and
+\begin{equation*}
+ H_{j,k}(s)-\phi(s)\le \frac{js}{2k}+\frac{d_{j,k}}{2k+2}
+ \quad(0\le s\le d_{j,k}).
+\end{equation*}
+In particular, on each bounded subinterval of $[0,\infty)$ the uniform error can be made arbitrarily small.
+\end{lemma}
+
+\begin{proof}
+Write $d=d_{j,k}$ and $v=1-s/d$. For $s>0$,
+\begin{equation*}
+ H_{j,k}(s)-\phi(s)
+   =s(j-\log d)+s\int_0^v\frac{t^{2k+1}}{1-t}\dd t .
+\end{equation*}
+The last term is nonnegative on both sides of $v=0$. For $0\le v<1$ use $s/(1-t)\le d$ throughout the integral. The elementary bounds $0\le j-\log d\le j/(2k)$ give the claimed estimate, also at zero by continuity. Fix $j$ so that $e^j$ exceeds the right endpoint of the interval and let $k$ increase.
+\end{proof}
+
+\symdef{10:weight}Hereafter write $q=Q(T)$, where $Q$ is a nonzero real polynomial in one variable. The letters $q,Q$ will have this local meaning throughout the polynomial variational principle. For a nonnegative density $r=r(w,\nu,x)$ with $\nu(r)=1$ almost surely, set
+\begin{equation*}
+ I_q(r)=\E[q^2w\,\nu(xr)],\qquad
+ D_q(r)=\E[q^2T\,\nu(r\log r)] .
+\end{equation*}
+Both expressions are finite. Indeed, $|\nu(xr)|\le\|A_N\|_{\op}$ and $0\le\nu(r\log r)\le N\log2$, since each atom has mass at least $2^{-N}$. The latter expression measures the loss of entropy from the uniform state on the $2^N$ eigenvectors.
+
+\begin{theorem}[Approximation of a conditional density]\label{10:approximation}
+For each fixed $q$ and $r$ as above there are trials $F\in\mathcal A[x]$, $j,k\ge1$ along which $u=F^2$ and $U=\mathcal M(u)$ satisfy
+\begin{align*}
+ \|U-1\|_{L^2(\mu)}&\longrightarrow0,\\
+ \mathcal W(q^2w\,\mathcal M(xu))&\longrightarrow I_q(r),\\
+ \mathcal W(q^2T\,\mathcal M(H_{j,k}(u)))&\longrightarrow D_q(r).
+\end{align*}
+For any fixed $1\le m<\infty$ the same trials can be chosen so that
+\begin{equation*}
+ \E[q^2T^2\nu(|u-r|)]\longrightarrow0,\qquad
+ \E[q^2T^2|U-1|^m]\longrightarrow0 .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+On the event $\{\nu(\1_{\{r>L\}})>0\}$ replace the whole density by $1$. The resulting $r_L$ is normalized, bounded for each $L\ge1$, and agrees with $r$ eventually on almost every spectrum since its support is finite. The estimates preceding the theorem give convergence of the energy and the entropy by dominated convergence. Also $\nu(|r_L-r|)\le2$.
+
+Fix $L$. By Lemma~\ref{10:entropy} choose $j,k$ to approximate $\phi$ uniformly on $[0,L]$. The energy is unchanged by this choice, and the cost error in expectation is at most the uniform error times $\E[q^2T]$. By Theorem~\ref{10:density} we can approximate $\sqrt{r_L}$ by polynomials $F$ in $L^s(\widehat\mu)$ with $s>4\max(m,\deg H_{j,k})$. Factor the differences of powers and apply H\"older's inequality. Both $F^2$ and $H_{j,k}(F^2)$ converge in $L^2(\widehat\mu)$ to the respective functions of $\sqrt{r_L}$. In addition $F^2\to r_L$ in $L^{2m}$. Conditional expectation is a contraction in both spaces and $\nu(r_L)=1$, while $q^2wx$, $q^2T$ and $q^2T^2$ are in $L^2(\widehat\mu)$. Cauchy--Schwarz therefore gives all the weighted convergences, including the last one from $\|U-1\|_{2m}^m$. Choose the cutoff, cost and amplitude successively with errors tending to zero.
+\end{proof}
+
+There is a useful distinction between the order of these approximations and the order of optimization. To approximate a density we fixed its bound before choosing the polynomial cost. In an upper bound on the variational value we shall have to consider every cost and every amplitude at once. Lemma~\ref{10:entropy} handles the cost on that larger set. The next chapter deals with the error in $U$.

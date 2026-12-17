@@ -1,0 +1,258 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I_3}
+\DeclareMathOperator{\Tr}{tr}
+\newcommand{\D}{\mathcal D}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[Alternating pulses]{Schatten norms and signed thermal tests in finite quantum spin systems}
+\date{}
+\raggedbottom
+\allowdisplaybreaks
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A003}\par\smallskip
+{\raggedright\Large\bfseries Schatten norms and signed thermal tests in finite quantum spin systems\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We represent the complement of the integrated thermal correlation
+by a positive combination of slopes of real finite-volume pressures.
+One construction uses fractional powers of a deformed transfer
+matrix and gives all individual lags, with a global Lipschitz estimate
+in the source. A second construction uses alternating real pulses
+at equally spaced times. The dyadic sum of their responses recovers
+all nonconstant Fourier modes exactly. All identities hold without
+a commutativity assumption on the Hamiltonian. At active source
+the transfer matrices differ from ordinary Gibbs semigroups, and
+a pressure comparison for the spin glass would require further work.
+\par\endgroup\smallskip
+
+
+\section{A transfer at prescribed lag}
+Let $H=H^*$ act on a finite-dimensional Hilbert space. Let
+$A_i=A_i^*=A_i^{-1}$ for $1\le i\le N$ and write
+\[
+ Z=\Tr e^H,\qquad c_i(s)=Z^{-1}\Tr e^{(1-s)H}A_i e^{sH}A_i,\qquad
+ c(s)=\frac1N\sum_i c_i(s).
+\]
+The trace is unnormalized, and the Schatten norms are
+$\|X\|_p=(\Tr |X|^p)^{1/p}$.
+Define a real linear deformation on self-adjoint matrices by
+\[
+       \D X=\tfrac12\sum_i(X-A_i X A_i),\qquad
+       T_s(u)=e^{u\D}e^{sH}\quad (u\in\R,\ 0<s<1).
+\]
+In a joint eigenbasis of commuting $A_i$, this multiplies the
+matrix entries of $e^{sH}$ by $e^{u d}$, where $d$ is the number
+of disagreeing eigenvalue signs. The undeformed transfer may
+lose positivity at $u>0$.
+
+\begin{theorem}\label{th:lag}
+For $p=1/s$ put
+\[
+       P_s(u)=\tfrac1N\log\Tr |T_s(u)|^p .
+\]
+This is continuously differentiable on $\R$ and
+\[
+      0\le P_s'(u)\le p,\qquad
+      P_s'(0)=\tfrac p2(1-c(s)).
+\]
+Consequently the real function
+\[
+    P(u)= 4\int_{1/2}^1 s\big(P_s(u)-P_s(0)\big)\dd s
+\]
+is nondecreasing, $2$-Lipschitz and satisfies
+\[
+                P'(0)=1-\int_0^1 c(s)\dd s.
+\]
+For $s=1/2$ the function $P_s$ is convex.
+\end{theorem}
+\begin{proof}
+$T=T_s(u)$ is self-adjoint and nonzero since $e^{u\D}$ is
+invertible. For $p>1$ the scalar function $|x|^p$ is continuously
+differentiable. The derivative of the trace is the trace pairing
+with its scalar derivative applied by spectral calculus, including
+at a zero eigenvalue. This follows, for example, by approximating
+the derivative by polynomials on a local compact spectral interval
+and integrating. Thus
+\begin{equation}\label{eq:derivative}
+ P_s'(u)=\tfrac p{2N}\sum_i
+   \left(1-\frac{\Tr |T|^{p-2}T A_i T A_i}{\Tr |T|^p}\right),
+\end{equation}
+where $|T|^{p-2}T$ vanishes on the nullspace. The trace quotient
+has absolute value at most one by Schatten H\"older, since $A_i$
+is unitary. At zero it is $c_i(s)$. Integrate using $c(s)=c(1-s)$
+and dominated convergence. For $s=1/2$, $\D$ is self-adjoint in
+the Hilbert--Schmidt inner product and the squared norm
+$\|e^{u\D}e^{H/2}\|_2^2$ is a positive exponential sum.
+\end{proof}
+
+A useful issue with this construction is visible already at
+$p=2$. At general $u$ the first variation in $H$ for a
+self-adjoint direction $V$ is
+\begin{equation}\label{eq:Hder}
+ D_H P_s(u)[V]=\frac{1}{N\Tr |T|^p}
+ \int_0^1 \Tr\big[
+ e^{u\D}(|T|^{p-2}T) e^{(1-v)sH}V e^{vsH}\big]\dd v.
+\end{equation}
+This follows by the same trace differentiation and self-adjointness
+of $\D$ on matrices. The first factor in the trace need not be
+positive. For example take $N=1$, $A_1=\sigma^z$, $s=1/2$,
+$H=2a\sigma^x$ with $a>0$. That factor is
+$\cosh(a)I+e^{2u}\sinh(a)\sigma^x$. For $e^{2u}\tanh(a)>1$,
+taking $V$ to be the negative-spin spectral projection of
+$\sigma^x$ makes \eqref{eq:Hder} negative. Thus the Lipschitz
+estimate in Theorem~\ref{th:lag} does not automatically recover
+the usual monotonicity in the Hamiltonian.
+
+\section{An alternating sequence of pulses}
+Assume now the $A_i$ commute with each other. For $m\ge1$ put
+$p=2m$, $X=e^{H/p}$, $G=\sum_i g_i A_i$ and
+\[
+        Z_m(G)=\Tr (X e^G X e^{-G})^m.
+\]
+Here $m$ is an integer. Denote by $W_i$ either independent
+standard normal variables or independent symmetric signs. With
+$G_\eta=\sqrt{\eta}\sum_i W_i A_i/p$ and $\eta\ge0$ define
+\[
+ \begin{split}
+ P_m^{\rm a}(\eta)&=N^{-1}\log \E Z_m(G_\eta),\\
+ P_m^{\rm q}(\eta)&=N^{-1}\E\log Z_m(G_\eta).
+ \end{split}
+\]
+
+\begin{proposition}\label{pr:pulse}
+$Z_m(G)$ is positive and its logarithm is even and convex in
+the vector of pulse amplitudes $g$. For all $\eta\ge0$,
+\begin{equation}\label{eq:bound}
+  N^{-1}\log Z\ \le\ P_m^{\rm q}(\eta)
+     \ \le\ P_m^{\rm a}(\eta)\ \le\ N^{-1}\log Z+\tfrac12\eta.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $Y=e^{G/2}Xe^{-G/2}$. Cyclicity gives
+$Z_m(G)=\Tr(Y^*Y)^m=\|Y\|_p^p$. Evenness follows by adjunction.
+In the strip $0\le \Re z\le1$ replace $G$ by $G_0+z(G_1-G_0)$.
+At either vertical boundary the imaginary increment gives unitary
+conjugation, since the generators commute. Apply the three-lines
+lemma to trace pairings with matrices of Schatten dual norm one
+and take the supremum. This proves log convexity and the lower
+bound in \eqref{eq:bound}. The middle inequality is Jensen's.
+For the upper bound use
+\[
+ \|Y\|_p^p\le
+      \|e^{G/2}X^{1/2}\|_{2p}^p
+      \|X^{1/2}e^{-G/2}\|_{2p}^p
+ \le (\Tr e^H e^{pG}\ \Tr e^H e^{-pG})^{1/2}.
+\]
+The second step is the Araki--Lieb--Thirring trace inequality
+$\Tr(B^{1/2}AB^{1/2})^p\le\Tr B^p A^p$ for positive $A,B$ and
+$p\ge1$. By commutation and the moment generating functions,
+$\E e^{\pm p G_\eta}\preceq e^{N\eta/2}I$. Cauchy--Schwarz
+in $W$ now gives the result.
+\end{proof}
+
+Use the Fourier convention $\wh c_n=\int_0^1 c(s)e^{-2\pi\ii ns}\dd s$.
+\begin{theorem}\label{th:recover}
+The right derivatives at zero of $P_m^{\rm a}$ and $P_m^{\rm q}$
+are equal. Their common value $S_m$ satisfies
+\begin{align}
+ 2S_m &=\frac1p\sum_{\ell=0}^{p-1}(-1)^\ell c(\ell/p)
+        =\sum_{\substack{k\in\Z\\ k\ {\rm odd}}}\wh c_{mk},
+       \label{eq:S}\\
+ 2\sum_{j\ge0}S_{2^j}&=1-\int_0^1 c(s)\dd s .
+       \label{eq:dyadic}
+\end{align}
+Moreover $p^2 S_m\to-c'(0+)/4$ as $m\to\infty$ at fixed $H$.
+\end{theorem}
+\begin{proof}
+The linear derivative in $G$ vanishes by evenness. Twice
+differentiating in $g_i$ at zero gives the sum over ordered
+pairs of the $p$ pulse positions with alternating signs, including
+the terms in which the same position is used twice. After division
+by $Z$ and cyclic permutation this equals
+$p\sum_{\ell=0}^{p-1}(-1)^\ell c_i(\ell/p)$. Averaging the
+quadratic term over $W$ and using the factor $1/p$ in the pulse
+yields the first identity for both derivatives. Taylor expansion
+under the integral is valid in finite volume. Indeed on a bounded
+interval of $\sqrt\eta$, derivatives through order three of the
+trace are bounded by a constant times a polynomial in $\sum |W_i|$
+times $\exp(C\sum |W_i|)$ by operator norms. The log derivatives
+satisfy the same type of bound by $Z_m(G)\ge Z$.
+
+Diagonalizing $H$ expresses $c$ as a convex combination of the
+functions
+\[
+ k_x(s)=\frac{\cosh(x(1/2-s))}{\cosh(x/2)},\qquad x\ge0 .
+\]
+For $x>0$, $\wh k_{x,n}=2x\tanh(x/2)/(x^2+(2\pi n)^2)$,
+and $k_0=1$. Thus the Fourier series is absolutely summable
+with nonnegative coefficients. The alternating average keeps
+precisely the modes congruent to $m$ modulo $2m$. Every nonzero
+integer is a unique power of two times an odd integer, giving
+\eqref{eq:dyadic}. Finally the alternating average of $k_x$ is
+\[
+          \tfrac1p\tanh(x/2)\tanh(x/(2p))
+\]
+by a geometric sum. Multiplying by $p^2/2$ gives the asserted
+limit for each mode, since $-k_x'(0+)=x\tanh(x/2)$.
+\end{proof}
+
+\section{What remains at high frequency}
+For fixed $G$, without rescaling the amplitude by $1/p$, one has
+\begin{equation}\label{eq:limit}
+ Z_m(G)\le Z_{2m}(G),\qquad
+ \lim_{m\to\infty} Z_m(G)=\Tr\exp\!
+   \left\{\tfrac12(e^{G/2}H e^{-G/2}+e^{-G/2}H e^{G/2})\right\}.
+\end{equation}
+Indeed the matrix $Y$ in the proof of Proposition~\ref{pr:pulse}
+is the square of the corresponding matrix at $2m$. Apply Schatten
+H\"older for the first statement and the Lie product formula
+to $(Y^*Y)^m$ for the second. If
+\[
+ H=\sum_{i<j}J_{ij}\,\bm\sigma_i\cdot\bm\sigma_j,
+ \qquad G=\sum_i g_i\sigma_i^z ,
+\]
+the limiting exponent is
+\[
+ \sum_{i<j}J_{ij}
+ \left[\sigma_i^z\sigma_j^z+
+   \cosh(g_i-g_j)
+     (\sigma_i^x\sigma_j^x+\sigma_i^y\sigma_j^y)\right].
+\]
+This follows by writing the transverse part in raising and
+lowering matrices. The high-frequency limit can therefore be an
+ordinary Gibbs pressure with modified bonds. Its infinitesimal
+test is the endpoint derivative in Theorem~\ref{th:recover},
+whereas the exact integrated response in \eqref{eq:dyadic}
+also needs finite pulse numbers. Neither the deformed transfer
+nor the alternating pulses at a nonzero amplitude are established
+here as feasible variations in a comparison on the physical
+covariance cone of the Heisenberg glass.
+\end{document}

@@ -1,0 +1,587 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\op}{\rm op}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\rank}{\operatorname{rank}}
+\raggedbottom
+\date{}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\opnorm}[1]{\lVert #1\rVert_{\op}}
+\newcommand{\pr}{\operatorname{Pr}}
+\title[Polynomial evaluation from spectral windows]{Polynomial evaluation on the original Heisenberg spectrum\\from macroscopic energy windows}
+\author{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T004}\par\smallskip
+{\raggedright\Large\bfseries Polynomial evaluation on the original Heisenberg spectrum from macroscopic energy windows\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the Gaussian Heisenberg glass, a polynomial of degree $O(n)$
+at energy density $x$ is controlled, to exponential accuracy, by
+its tracial norm and the mass of any shrinking spectral window about
+$x$. No spacing assumption or smoothing of the spin trace is required.
+The converse holds for estimates uniform over all fixed linear degree
+bounds. Thus the missing local polynomial inequality for the Jacobi
+equilibrium law reduces exactly to a macroscopic microcanonical lower
+bound. We prove the inequality at every exposed energy and its closure.
+The only possible exceptions are interiors of jumps of the energy
+as a function of inverse temperature. The proof spreads a spectral
+window across total-spin sectors using a product channel, then uses the
+independent scalar component of the disorder to separate interpolation
+nodes in different sectors.
+\par\endgroup\smallskip
+
+
+\section{Window masses and polynomial evaluation}
+Use Pauli matrices and ordinary traces. For $G_{ij}$ independent
+standard real Gaussians on unordered edges put
+\[
+ J_{ij}=J_{ji}=G_{ij}/\sqrt n,\quad J_{ii}=0,\quad
+ X=X_n=\frac1n\sum_{i<j}J_{ij}\bs_i\cdot\bs_j .
+\]
+Let $\mu_n$ be the normalized spectral counting measure, or its
+symmetrization. In the spin convention $S=\sigma/2$ the positive
+exponent is $ngX$, $g=\beta/4$. The results below apply on one
+event of probability one, for arbitrary coupling of the samples
+at different sizes. For $A>0$ put
+\[
+ K_{n,A}(z)=\sup_{\deg Q\le An}
+       \frac{|Q(z)|^2}{\int |Q|^2\,\dd\mu_n}.
+\]
+The supremum is over nonzero complex polynomials, with value
+$+\infty$ allowed if evaluation is unbounded.
+
+\begin{theorem}\label{thm:window}
+Almost surely the following holds simultaneously for both trace laws.
+On any subsequence let $z_n\to x\in\R$ be real and $r_n\downarrow0$
+with $\mu_n([x-r_n,x+r_n])>0$. Then for each fixed $A>0$,
+\begin{equation}\label{eq:window}
+ \limsup_n\frac1n\log\Big(K_{n,A}(z_n)
+              \mu_n([x-r_n,x+r_n])\Big)\le0 .
+\end{equation}
+At $x=0$ the stronger conclusion
+$\lim_n n^{-1}\log K_{n,A}(z_n)=0$ holds without any window condition.
+\end{theorem}
+
+This estimate uses only the Pauli system and its Gaussian coefficients.
+No thermodynamic limit is assumed in it. A consequence below uses the
+log moment limit
+\begin{equation}\label{eq:pressure}
+ \Lambda(h)=\lim_n n^{-1}\log\int e^{nhy}\mu_n(\dd y),\qquad
+ I(x)=\sup_h(hx-\Lambda(h)).
+\end{equation}
+As in \textup{[\BookPlace{T003}{T003}]}, take the common even convex $\Lambda$, with
+limiting spectral endpoints $\pm E$, $I$ finite and continuous on
+$[-E,E]$, and $I(0)=0$. These are the pressure and edge inputs from
+the preceding analysis, used only for the following statements.
+
+\begin{theorem}\label{thm:equiv}
+Under \eqref{eq:pressure} the following conditions at any fixed
+$x\in[-E,E]$ are equivalent on the event of Theorem~\ref{thm:window}.
+\begin{enumerate}
+ \item For each $\delta>0$,
+ \begin{equation}\label{eq:micro}
+ \liminf_n \frac1n\log\mu_n((x-\delta,x+\delta))\ge-I(x).
+ \end{equation}
+ \item For every $A>0$ and every real sequence $z_n\to x$,
+ \begin{equation}\label{eq:eval}
+ \limsup_n\frac1n\log K_{n,A}(z_n)\le I(x).
+ \end{equation}
+\end{enumerate}
+Both hold on the closure of the set of values $\Lambda'(h)$ at
+differentiability points of $\Lambda$. In particular they hold at
+the left and right energy slopes at every finite inverse temperature.
+For a compact set of energies where \eqref{eq:micro} holds pointwise,
+the error in \eqref{eq:eval} is uniform for $z_n$ in that set, with
+$I(z_n)$ on the right.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv} assuming Theorem~\ref{thm:window}]
+Under \eqref{eq:micro} choose $r_n\downarrow0$ sufficiently slowly for
+the lower bound to hold on these windows up to $o(1)$, and apply
+\eqref{eq:window}. Conversely take $B$ larger than every $|y-x|$ on the
+eventual common support bound, and use
+$Q(y)=(1-(y-x)^2/B^2)^{\lfloor Cn\rfloor}$. Its value at $x$ is one.
+Its squared modulus off the window is at most
+$\exp(-2\lfloor Cn\rfloor\delta^2/B^2)$, and it is bounded by one on
+the support. Taking $C$ large compared with $B^2(1+I(x))/\delta^2$
+and applying \eqref{eq:eval} at $x$ proves \eqref{eq:micro}.
+
+At a differentiability point $h$ the measure tilted by $e^{nhy}$
+concentrates exponentially in every fixed neighborhood of
+$x=\Lambda'(h)$ by the two exponential Markov bounds at $h\pm u$
+for sufficiently small $u>0$. Untilt on an arbitrarily small
+subinterval about $x$ to obtain \eqref{eq:micro}. Continuity of $I$
+extends this to the closure, which contains every one-sided slope by
+convexity, including the limiting endpoints as $|h|\to\infty$.
+The uniform version follows by compactness and taking a convergent
+subsequence of possible violating points.
+\end{proof}
+
+\begin{corollary}\label{cor:depth}
+If \eqref{eq:micro} holds throughout $(-E,E)$, in particular if
+$\Lambda$ is differentiable on $\R$, the full positive-depth Jacobi
+conclusions of \textup{[\BookPlace{T003-t1.2}{T003}, Theorem 1.2]} hold on the original
+symmetrized spin trace. No independent spectral copies or smoothing
+are then necessary.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:equiv} gives the compact interior evaluation bound in
+\textup{[\BookPlace{T003}{T003}, equation (8)]}. To check its use in place of a density,
+for any probability density $p$ on a compact interior interval,
+integrate $2\log|Q(y)|/n\le n^{-1}\log\|Q\|_{L^2(\mu_n)}^2+I(y)+o(1)$
+against $p(y)\dd y$. This gives the two needed lower norm estimates,
+first with an arcsine density and then with a continuous test density.
+The remaining uses are the evaluation inequality itself.
+The upper norm, edge exclusion and quadrature estimates in that
+proof now apply verbatim.
+\end{proof}
+
+In general the union of the possible exceptional open intervals in
+$(-E,E)$ is
+$\bigcup_h(\Lambda'_-(h),\Lambda'_+(h))$. This follows from the
+supporting slopes of $I$. We make no differentiability assumption
+in Theorem~\ref{thm:window} and no claim that this union is empty.
+
+\section{Two features of the exchange matrix}
+
+The first feature is an independent scalar acting differently on the
+total-spin sectors. Let $M=\binom n2$, $Z=M^{-1/2}\sum_{i<j}G_{ij}$,
+and replace each $G_{ij}$ by $G_{ij}-Z/\sqrt M$ to define $J^0$ and
+$X^0$. Thus $Z$ is standard normal independent of the centered array.
+Put
+\[
+ T^a=\frac1n\sum_i\sigma_i^a,\qquad D=\sum_a(T^a)^2 .
+\]
+On the total-spin-$j$ sector, for the allowed $j$ in steps of one from
+$0$ or $1/2$ up to $n/2$, the operator $D$ acts by $4j(j+1)/n^2$.
+Each exchange term commutes with the total spin vector. Hence
+\begin{equation}\label{eq:scalar}
+ X|_j=X^0|_j+c_j ZI,\qquad
+ c_j=\frac{2j(j+1)-3n/2}{n^{3/2}\sqrt M}.
+\end{equation}
+In particular $|c_j|\le Cn^{-1/2}$ and distinct sectors have
+$|c_j-c_l|\ge c n^{-5/2}$. The operator norms of $J,J^0$ are
+bounded almost surely for all sufficiently large $n$, by a usual
+sphere net with Gaussian tails, and $|Z|\le\log n$ eventually almost
+surely.
+
+We will work also with $-X$ by replacing $J^0$ by $-J^0$ and $c_j$
+by $-c_j$ in the same argument. To keep subsequent choices of
+windows and states completely adaptive we record a uniform consequence
+of \eqref{eq:scalar}. For each sign separately consider all pairs
+consisting of a sector $j$ and a window
+\[
+ [a-n^{-1/200},a+n^{-1/200}],\qquad
+ a\in n^{-1}\mathbb Z,\quad |a|\le n.
+\]
+Whenever the window contains residual eigenvalues, use their uniform
+law with multiplicity in that sector of $\pm X^0$ and translate it
+by the corresponding $\pm c_j Z$. Call the resulting probability
+measure $\lambda_{j,a}$.
+
+\begin{lemma}\label{lem:spacing}
+Almost surely, for all large $n$, any two such laws of the same sign
+in distinct sectors satisfy
+\[
+ (\lambda_{j,a}\otimes\lambda_{l,b})
+      \{|v-w|<n^{-24}\}\le n^{-6}.
+\]
+\end{lemma}
+\begin{proof}
+Conditional on the residual matrix, a pair of individual locations
+has a difference affine in $Z$ with slope at least $c n^{-5/2}$
+in absolute value. The probability is at most $C n^{5/2-24}$ by
+the bounded Gaussian density. Average over the two locations,
+then apply Markov with threshold $n^{-6}$. A union bound over
+$O(n^6)$ pairs and both signs is summable.
+\end{proof}
+
+The second feature is the possibility of changing a few sites while
+retaining a spectral count at a specified total spin. We give a
+deterministic version below. We use the usual spin addition rule
+and the sector deletion idea of \textup{[\BookPlace{O089}{O089}, \BookPlace{O053}{O053}]}. Here a count
+on an energy interval must survive, and the target sector may be
+any nearby sector.
+
+
+\begin{lemma}\label{lem:shift}
+Let $J^0$ be any real symmetric array with zero diagonal and
+$\|J^0\|_{\op}\le L$, with $X^0$ defined accordingly.
+Suppose $l=l(n)\to\infty$, $l=o(n)$, and $j,j'$ are allowed spins
+satisfying $j'\le(1-\delta)n/2$ and $|j-j'|=o(l)$ for fixed
+$\delta>0$. If $H_0=X^0$ has $K$ eigenvalues in $[y-w,y+w]$ in
+sector $j'$, then for all sufficiently large $n$ it has at least
+\[
+              K/(2(n+1)2^l)
+\]
+eigenvalues in sector $j$ within $C(w+ L\sqrt{l/n})$ of $y$.
+\end{lemma}
+\begin{proof}
+Let $A$ be a uniform set of $l$ sites, $B$ the remaining sites,
+and $H_B$ the part of $H_0$ supported entirely in $B$.
+The deterministic estimate
+$\|H_0-H_B\|_{\op}\le C L\sqrt{l/n}$ follows by writing the quadratic
+form of each axis at a unit vector $\psi$ using the direct-sum
+vector $(\sigma_i^a\psi)_i$. Its norm is $\sqrt n$ and the restriction
+to $A$ has norm $\sqrt l$.
+
+Let $S=\sum_i\bs_i/2$, $S_B=\sum_{i\in B}\bs_i/2$, $p=1-l/n$.
+Then $S^2,S_B^2,S\cdot S_B$ commute by spin addition. Sampling
+without replacement gives
+\[
+ \E_A(S_B-pS)^2
+     =\frac{p(1-p)}{n-1}\left(\tfrac34 n^2 I-S^2\right)\preceq C l I.
+\]
+On total spin $j'$ and remaining spin $k$, Cauchy--Schwarz for
+the three components gives a lower bound by
+$(\sqrt{k(k+1)}-p\sqrt{j'(j'+1)})^2$ for the squared difference.
+Consequently on the normalized state of the $K$ original levels
+there exists a choice of $A$ with at least three quarters of the mass on
+$|k-pj'|\le\delta l/8$. For all such $k$,
+$|k-j|\le l/2$ when $n$ is large.
+
+Let $R$ be the sum of these good remaining-spin projections, and
+$P$ the original rank-$K$ projection. Since $\Tr PRP\ge3K/4$ and $0\preceq PRP\preceq P$,
+on a subspace of dimension at least $K/2$ inside the range of
+$P$ the projection $R$ is bounded below in norm by $1/\sqrt2$.
+Also $H_B$ commutes with $R$ and preserves total spin. On the
+range of $P$ one has
+$\|(H_B-y)\psi\|\le (w+C L\sqrt{l/n})\|\psi\|$.
+The bound on the image of the chosen subspace under $R$ is
+at most $\sqrt2(w+C L\sqrt{l/n})$ times the vector norm.
+By the min--max principle for $(H_B-y)^2$ this yields $K/2$
+levels with that accuracy, in total spin $j'$ and good remaining
+spin $k$.
+
+For each $k$, the eigenvalues on its multiplicity space for $H_B$
+are tensored with identity on the spin factor and the $l$ unused
+qubits. Each occurrence contributes at most $(n+1)2^l$ levels
+in spin $j'$. It contributes at least one in spin $j$, since
+$|k-j|\le l/2$ is an allowed added spin by parity, and tensoring
+it with spin $k$ contains $j$. Thus the count transfers to
+sector $j$ with the stated loss. Returning from $H_B$ to $H_0$
+on that sector by the operator norm estimate proves the lemma.
+\end{proof}
+
+\section{From a single window to a family of sectors}
+
+In this section assume $\|J^0\|_{\op}\le L$ and
+$\sum_{i<j}J^0_{ij}=0$. We work at a positive limiting energy $x$,
+and constants may now depend on $L,x$. Use
+\[
+ s_n=n^{-1/20},\qquad h_i=\sum_j J^0_{ij},\qquad
+ B=\frac1n\sum_i h_i\sigma_i^3 .
+\]
+We suppress $n$ on $s_n$ in the estimates. The norm of $B$ is at most
+$L$, since $\sum_i h_i^2\le L^2 n$.
+A density matrix $\rho$ is said here to have error $\epsilon$ for
+a Hermitian observable $A$ about $a$ if
+$\|(A-aI)\sqrt\rho\|_2\le\epsilon$, with the ordinary Hilbert--Schmidt norm.
+
+\begin{lemma}\label{lem:windowstate}
+Suppose $X^0$ has $K$ eigenvalues in a shrinking window about $x$.
+Then there are a state $\rho$, and real numbers $x_n\to x$,
+$0\le m_n\le1$, $|b_n|\le L$, such that
+$\|\rho\|_{\op}\le n^C/K$ and the four observables
+\[
+        X^0,\qquad D,\qquad T^3,\qquad B
+\]
+have respective errors at most $Cs$ about
+$x_n,m_n^2,0,b_n$ on this state.
+\end{lemma}
+\begin{proof}
+Select a subinterval of width at most $s^2$ and a common total spin
+$j_0$ retaining at least $K/n^C$ levels by pigeonholing. Restrict
+further to the magnetic quantum number $0$ or $1/2$ of smallest
+nonnegative magnitude. This costs at most another factor $n+1$
+because $X^0$ acts identically on each spin factor. Call the
+resulting projection $P$, let $x_n$ be the center of the interval
+and put $m_n=2j_0/n$. On $P$, $D$ is within $2/n$ of $m_n^2$.
+
+For $A=X^0,D$ one has
+\begin{equation}\label{eq:comm}
+                 \|[A,B]\|_{\op}\le C n^{-1/2}.
+\end{equation}
+For $X^0$ the triangle bound is
+$C n^{-2}\sum_{ij}|J^0_{ij}|(|h_i|+|h_j|)$.
+Use $\sum_j |J^0_{ij}|\le L\sqrt n$ and
+$\sum_i |h_i|\le Ln$. For $D$ use the identical calculation with
+a bounded-norm array having off-diagonal entries $2/n$.
+The observable $T^3$ commutes with $B$.
+
+Choose a smooth real function $f$ supported on $[-1,1]$, bounded by
+one, equal to one on $[-1/2,1/2]$. For some $b_n\in[-L,L]$,
+$F=f((B-b_n I)/s)$ satisfies
+$\Tr P F^2\ge c s\Tr P$ by covering $[-L,L]$.
+Also $\|[A,F]\|_{\op}\le C n^{-1/2}/s$ by the Fourier representation
+of $f$ and $\|[A,e^{iuB}]\|_{\op}\le |u|\|[A,B]\|_{\op}$.
+Normalize $FPF$ to trace one to obtain $\rho$. Its operator norm
+has the required bound. For the error of $A=X^0,D$ use
+\[
+ \frac{\|(A-aI)FP\|_2}{\sqrt{\Tr P F^2}}
+ \le C s^{-1/2}(s^2+n^{-1/2}/s)\le Cs ,
+\]
+where $a$ is the indicated center. The other two bounds follow
+from the spectral support and commutation.
+\end{proof}
+
+For $0\le q\le1$ and $|w|\le1-q$ apply independently at every site
+the channel
+\[
+ \mathcal C_{q,w}(\sigma)=q\sigma+\Tr(\sigma)
+          \big((1-q)I+w\sigma^3\big)/2 .
+\]
+Its adjoint sends the Pauli vector to $q\bs+w e_3 I$.
+Let $\rho'$ be the output of the product channel on $\rho$.
+
+\begin{lemma}\label{lem:spread}
+For every allowed $q,w$, $\|\rho'\|_{\op}\le(1+|w|)^n\|\rho\|_{\op}$.
+On $\rho'$ the observables $X^0,D$ have errors at most $Cs$ about
+\begin{equation}\label{eq:map}
+  y=q^2 x_n+q w b_n,\qquad z=q^2 m_n^2+w^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Positivity and the image of the identity prove the norm estimate.
+Write $\Phi$ for the product adjoint. Then
+$\Phi(X^0)=q^2 X^0+qw B$ because the constant array sum vanishes.
+Likewise $\Phi(D)=q^2D+2qw T^3+w^2 I+O(1/n)$ in norm,
+since only the on-site terms require correction. Hence these pulled-back
+observables have the stated centers and errors by Lemma~\ref{lem:windowstate}.
+
+We verify the additional variance bound
+$\|\Phi(A^2)-\Phi(A)^2\|_{\op}\le C/n$ for $A=X^0,D$.
+Use a tensor product of one-site isometries $V_i$ representing the
+channel, so $\Phi(A)=V^*(A\otimes I)V$, $V=\bigotimes_i V_i$.
+The variance operator is the square in the sense of $R^*R$ of
+$R=(I-VV^*)(A\otimes I)V$.
+For each Pauli insertion write
+$(\sigma^a\otimes I)V_i=V_i M_i^a+W_i^a$, with
+$M_i^a=V_i^*(\sigma^a\otimes I)V_i$, $(V_i)^*W_i^a=0$.
+Both have norm at most one. Terms with different nonempty sets
+of $W$ insertions have orthogonal ranges.
+For two insertions at distinct sites the sum of squared norms on a
+unit vector $\psi$ is bounded by
+$C n^{-2}\sum_{ij}|J^0_{ij}|^2=O(1/n)$.
+For one insertion the bound is
+\[
+ C n^{-2}\sum_{i,a}
+     \left\|\sum_j J^0_{ij}M_j^a\psi\right\|^2
+ \le C n^{-2} L^2\sum_{j,a}\|M_j^a\psi\|^2=O(1/n).
+\]
+The same proof applies to $D$ with the previous coefficient array
+and an irrelevant scalar. This proves the variance bound and the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:rectangle}
+Under the hypotheses of Lemma~\ref{lem:windowstate} fix a sufficiently
+small $\eta>0$, independently of $n$. For all large $n$ and every
+$y\in[x-\eta,x-\eta^2]$ there are at least $c_\eta n$ distinct
+sectors $j$ such that $X^0|_j$ has at least
+\begin{equation}\label{eq:many}
+ K\exp\{-C\eta^2 n-o(n)\}
+\end{equation}
+levels in $[y-n^{-1/200},y+n^{-1/200}]$.
+The constants in the exponential bound are independent of $\eta$,
+and the little-oh is uniform in $y$ at fixed $\eta$.
+\end{proposition}
+\begin{proof}
+Use the centers from Lemma~\ref{lem:windowstate}. For
+$v\in[a\eta^2,2a\eta^2]$ put $w=-v\,\mathrm{sgn}(b_n)$
+with $\mathrm{sgn}(0)=1$. Choose $q$ by the positive root of
+\[
+                 y=q^2x_n-qv|b_n|.
+\]
+For a sufficiently small fixed $a>0$ depending on $L,x$, and
+all sufficiently large $n$ at fixed $\eta$, we have
+$1-C\eta\le q\le1-c\eta^2$ and $q+v\le1-c'\eta^2$.
+Indeed $x_n-y$ is between $\eta^2/2$ and $2\eta$.
+At $q=1$ the right side exceeds $y$ by at least $\eta^2/4$
+if $2aL\le1/4$. Near $q=1$ its derivative is bounded above and
+below by positive constants, so a further decrease of $a$ suffices.
+The root $q$ is nondecreasing in $v$. The spin center
+$r(v)=\sqrt{q^2m_n^2+v^2}$ therefore satisfies
+\[
+ a\eta^2\le r(v)\le1-c'\eta^2,\qquad r'(v)\ge v.
+\]
+Its image contains an interval of length at least $c\eta^4$.
+For each allowed $j$ with $2j/n$ in this interval choose $v$
+so that $r(v)=2j/n$.
+
+Lemma~\ref{lem:spread} and Chebyshev's inequality on the commuting
+pair $X^0,D$ give mass at least $1-Cs$ on
+$|X^0-y|\le s^{1/2}$, $|D-r(v)^2|\le s^{1/2}$. On this joint window
+all occurring spins $j'$ satisfy
+$|j'-j|\le C_\eta n s^{1/2}$ by the lower bound on $r(v)$.
+The operator norm bound on $\rho'$ and pigeonholing among at most
+$n+1$ sectors imply the existence of such a $j'$ with at least
+$K e^{-2a\eta^2 n}/n^C$ levels in the energy window. The input
+projection used to construct $\rho$ did not vary with $v$.
+Now apply Lemma~\ref{lem:shift} with
+$l=\lceil n s^{1/4}\rceil$, $w$ there equal to $s^{1/2}$ and
+a fixed positive margin depending on $\eta$. The cost in level
+count is $e^{o(n)}$ and the resulting energy error is at most
+$C s^{1/8}=C n^{-1/160}$, eventually less than $n^{-1/200}$.
+This gives \eqref{eq:many} for the stated number of target sectors.
+\end{proof}
+
+\section{Polynomial interpolation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window} at $x\ne0$]
+By reflection assume $x>0$, using either sign of the matrix.
+Write $p_n=\mu_n([x-r_n,x+r_n])$. For a symmetrized trace at least
+one orientation of the original trace has window mass at least
+$p_n$. The sign can depend on $n$. By \eqref{eq:scalar} at least
+$K=2^n p_n$ levels of that orientation of $X^0$ lie within
+$r_n+C n^{-1/2}\log n$ of $x$, interpreting this as a lower bound
+on their integer count. Work on the probability-one event of
+Lemma~\ref{lem:spacing} and the norm bounds.
+
+Fix $\eta$ as in Proposition~\ref{prop:rectangle}. On the interval
+$I_\eta=[x-\eta,x-\eta^2]$ put the arcsine probability $\rho_\eta$,
+the affine image of the arcsine law on $[-1,1]$. Split the interval
+into $m_n'=\lfloor n^{1/400}\rfloor$ equal cells and round their
+midpoints to the nearest multiple of $1/n$.
+At each such point $a$ use the sector windows in
+Proposition~\ref{prop:rectangle}. Allocate $k_n=\lfloor An\rfloor+1$
+nodes among the cells proportionally to their $\rho_\eta$ masses
+with rounding errors at most one per cell. Each cell receives at
+most $C k_n/\sqrt{m_n'}+1=o(n)$ nodes by the arcsine density.
+For each allocated node choose a different available sector in
+its cell. Distinct cells need not use distinct sectors.
+
+Each resulting law $\lambda_{j,a}$ with its actual scalar shift
+is dominated by $\mu_n$ times
+\[
+              2p_n^{-1}\exp\{C\eta^2 n+o(n)\}
+\]
+by the retained level count, allowing the factor two for symmetry.
+For any nonzero $Q$ of degree at most $An$, restrict each law to the
+set where
+\begin{equation}\label{eq:good}
+ |Q(v)|^2\le 4p_n^{-1}\exp\{C\eta^2 n+o(n)\}\int |Q|^2\dd\mu_n ,
+\end{equation}
+and renormalize. Each restriction retains at least half the mass.
+Draw the nodes independently from these restricted laws. The
+probability that a pair within one cell is closer than $n^{-24}$
+is at most $4n^{-6}$ by Lemma~\ref{lem:spacing}. Distinct cells
+are separated by at least half the cell width for all large $n$,
+since the window widths and scalar shifts are smaller.
+A union bound therefore yields a choice of $k_n$ distinct nodes
+$v_i$ obeying \eqref{eq:good} and the polynomial separation.
+This argument is deterministic after the probability-one disorder
+event, so the polynomial can depend on the disorder.
+
+The empirical probability of the nodes converges weakly to $\rho_\eta$,
+uniformly over the choices just made. For each interval of radius
+$u>0$ its mass is at most
+\begin{equation}\label{eq:modulus}
+          C_\eta\sqrt{u}+C_\eta(m_n')^{-1/2}
+                          +C m_n'/k_n .
+\end{equation}
+Indeed include every intersecting cell enlarged by its displacement,
+use the arcsine mass of the resulting interval and add the rounding
+errors. Thus with $U_\eta(v)=\int\log|v-w|\rho_\eta(\dd w)$ one has
+\begin{align}
+ \liminf_n\min_i \frac1{k_n}\sum_{j\ne i}\log|v_i-v_j|
+       &\ge \log(|I_\eta|/4),\label{eq:den}\\
+ \limsup_n\max_i \frac1{k_n}\sum_{j\ne i}\log|z_n-v_j|
+       &\le U_\eta(x).\label{eq:num}
+\end{align}
+For \eqref{eq:den} truncate the logarithm from below at $\log u$
+for $0<u<1$, using weak convergence and the constant arcsine
+potential on the interval. Omitting the term at $i$ costs at most
+$|\log u|/k_n$ for the truncated logarithm. By integration of
+\eqref{eq:modulus} against $\dd r/r$ for $n^{-24}\le r\le u$,
+the loss on untruncating is at most
+\[
+ C_\eta\sqrt u+
+ C_\eta\big((m_n')^{-1/2}+m_n'/k_n\big)\log n .
+\]
+This proves \eqref{eq:den} by letting $u\downarrow0$. For
+\eqref{eq:num}, $x$ lies at positive distance from $I_\eta$.
+
+Lagrange interpolation now bounds $|Q(z_n)|$ by the maximum of
+$|Q(v_i)|$ times $k_n$ times the largest ratio of the products
+in \eqref{eq:num} and \eqref{eq:den}. This also rules out zero norm
+for a nonzero $Q$ of the prescribed degree.
+Using the arcsine potential outside the interval gives
+\[
+ \limsup_n n^{-1}\log\big(K_{n,A}(z_n)p_n\big)
+ \le C\eta^2+2 A\,\operatorname{arcosh}
+                          \left(1+\frac{2\eta^2}{\eta-\eta^2}\right).
+\]
+All estimates were uniform in $Q$. Sending $\eta$ to zero proves
+the assertion at $x\ne0$.
+\end{proof}
+
+\begin{proof}[Proof at zero]
+Almost surely, eventually a sign vector $u$ has
+$V=n^{-1}\sum_{i<j}J_{ij}u_i u_j\ge c>0$.
+To see this, set the first half of the signs equal to one,
+and choose the remaining signs by the signs of their respective
+fields from the first half. The crossing term is a normalized sum
+of independent absolute Gaussians with limiting positive mean
+and exponentially small fixed-deviation tails. The other terms,
+conditionally on the crossing block, are centered Gaussians
+of variance $O(1/n)$ after normalization. This proves the claim.
+
+For each $0<x<c$ take the product state with Bloch vectors
+$\sqrt{x/V}\,u_i e_3$. Its mean of $X$ is $x$, its operator norm is
+at most $2^{-n}\exp(C\sqrt x\, n)$, and its energy variance is
+$O(1/n)$. For the variance, use the same one- and two-insertion
+calculation as in Lemma~\ref{lem:spread} with independent preparation
+of the prescribed one-site states. It follows that a window of
+radius $n^{-1/4}$ about $x$ has tracial mass at least
+$\tfrac14\exp(-C\sqrt x\,n)$, including the symmetrized case.
+The result already proved for nonzero $x$ therefore implies for
+fixed $0<\eta<c$ sufficiently small
+\[
+ \limsup_n\ \sup_{y\in[\eta^2,\eta]}
+       n^{-1}\log K_{n,A}(y)\le C\sqrt\eta .
+\]
+Indeed a violating sequence has a subsequence converging to a
+point of that interval. Extrapolate the polynomial from
+$[\eta^2,\eta]$ to $z_n\to0$ by the Chebyshev inequality. For a
+complex polynomial one can take the real part after a phase rotation
+at $z_n$. The additional cost in $n^{-1}\log K_{n,A}$ is at most
+$2A\,\operatorname{arcosh}(1+2\eta^2/(\eta-\eta^2))+o(1)$.
+Send $\eta$ to zero and use the constant polynomial for the lower
+bound.
+\end{proof}
+
+
+\end{document}

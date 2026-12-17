@@ -1,0 +1,149 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\newcommand{\CC}{\mathbb C}
+\newcommand{\SSph}{\mathbb S^2}
+\newcommand{\ee}{e_{\mathrm{vec}}}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\ddotg}{\mathcal D}
+\newcommand{\cb}{\mathcal C}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\calL}{\mathcal L}
+\hypersetup{pdftitle={A second rounding step for the classical vector energy}}
+\numberwithin{equation}{section}
+\title[A second rounding step]{A second rounding step for the classical vector energy}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O086}\par\smallskip
+{\raggedright\Large\bfseries A second rounding step for the classical vector energy\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+After rounding three leading eigenvectors to unit vectors, we rotate each vector in the direction of the orthogonal component of a Gaussian field. A regression calculates the energy of this trial. It gives a lower bound $0.88$ for the classical vector energy, and $0.24303$ for the quantum energy in the normalization $\Sop=\boldsymbol\sigma/2$ by the Brownian rotation estimate.
+\par\endgroup\smallskip
+
+Let $M$ be a Gaussian orthogonal ensemble matrix of size $N$, with variance $1/N$ above the diagonal and $2/N$ on the diagonal. Use the unit-sphere convention
+\[
+ \ee=\lim_N\frac1{2N}\E\max_{Z:\, |Z_i|=1}\Tr(Z^{\mathsf T}MZ),
+ \qquad Z\in\R^{N\times3}.
+\]
+Rows are identified with vectors. A random diagonal of mean zero has no effect on the expected optimum. We use the existence argument and elementary spectral facts in Section 6 of \textup{[\BookPlace{O043}{O043}]}.
+
+\begin{theorem}
+For independent $g,h\sim\mathcal N(0,I_3)$ set $R=|g|$, $c=\E R/3$, $e_0=3c^2=8/(3\pi)$ and $b=(1-e_0)/3$. Put $W=\sqrt{b(h_1^2+h_2^2)}$, independent of $R$. For any continuous $\theta(R,W)$ vanishing at $W=0$,
+\begin{equation}\label{eq:trial}
+ \ee\ge
+ \frac{(\E R\cos\theta)^2}{3}
+ +\frac{\E[(1-cR)\cos\theta]\,\E[W\sin\theta]}{1-e_0}.
+\end{equation}
+In particular $\ee>0.88$. For $\Sop=\boldsymbol\sigma/2$ this gives
+\[
+ \liminf_N\frac1N\E\lambda_{\max}\left(
+   \sum_{i<j}M_{ij}\Sop_i\cdot\Sop_j\right)>0.24303 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Spectral coupling.}
+Let $V$ be a uniform orthonormal three-frame in $\R^N$ and $P=I-VV^{\mathsf T}$. Use an independent copy $M'$ of the ensemble and put
+\[
+ M_*=2VV^{\mathsf T}+P M' P.
+\]
+We may work with this matrix at an expected cost $o(1)$ in the normalized maximum. Indeed the eigenbasis of $M_*$ can be taken Haar and independent of its eigenvalues, with the first three directions the columns of $V$ and the others ordered by descending eigenvalue on the orthogonal complement. Use this basis and independent ordered GOE eigenvalues of size $N$ to construct $M$. The top three eigenvalues tend to $2$. The remaining ordered eigenvalues differ uniformly by $o_{\mathbb P}(1)$ from those on the complement, since on that space the compressed matrix is a GOE of size $N-3$ rescaled by $\sqrt{(N-3)/N}$. Indeed both empirical spectral laws tend to the semicircle law and both spectral edges converge to its endpoints. On any finite mesh of interior quantiles the ordered eigenvalues thus approach the corresponding semicircle quantiles. Monotonicity between them and continuity of the quantile function on $[0,1]$ give uniform convergence including the edges. Uniform second moments of the norms give $\E\|M-M_*\|_{\op}\to0$. The normalized objective changes by at most half the norm difference.
+
+\smallskip
+\noindent\emph{Step 2. The Gaussian field.}
+Take $Z_i=V_i/|V_i|$ and set
+\[
+ U=PZ,\quad H=P M'U,\quad L=U^{\mathsf T}U,\quad R_i=\sqrt N\,|V_i|.
+\]
+Represent $V=G(G^{\mathsf T}G)^{-1/2}$ with $G$ standard Gaussian of size $N$ by $3$. The law of large numbers gives
+\[
+ \frac{V^{\mathsf T} Z}{\sqrt N}\to c I_3,\qquad
+ \frac{Z^{\mathsf T} Z}{N}\to I_3/3,\qquad L/N\to b I_3
+\]
+in probability, by the normalized row argument of \textup{[\BookPlace{O043}{O043}]}. On the event $L/N\succeq b I_3/2$, put $Q=U L^{-1/2}$. We can ignore the complementary event by the norm moment bound. Given $V$, on the decomposition of the range of $P$ into the columns of $Q$ and their complement, the two blocks of $PM'Q$ are independent Gaussian blocks. Consequently $H$ may be realized conditionally as
+\[
+ H=\big\{(P-QQ^{\mathsf T})G'/\sqrt N+Q D\big\} L^{1/2},
+\]
+where $G'$ has independent standard normal entries and $D$ is a $3$ by $3$ GOE matrix with upper off-diagonal variance $1/N$. These variables are independent of each other and of $G$. In particular
+\[
+ N^{-1/2}\|H-\sqrt b G'\|_{\rm F}\to0,\qquad
+ N^{-1}\|U^{\mathsf T} H\|_{\rm F}\to0
+\]
+in probability. The omitted projection has rank six, and $U^{\mathsf T}H=L^{1/2}D L^{1/2}$.
+
+Let $H_i^\perp$ be the orthogonal component of row $H_i$ relative to $Z_i$, $W_i=|H_i^\perp|$, and choose the new direction
+\[
+ Y_i=Z_i\cos\theta(R_i,W_i)
+          +\frac{H_i^\perp}{W_i}\sin\theta(R_i,W_i).
+\]
+At $W_i=0$ the second term is zero. The empirical law of $(\sqrt N V_i,H_i)$ tends in probability to that of $(g,\sqrt b h)$ by the preceding mean square approximations. Its second moments are bounded in probability. Thus multiplying bounded continuous functions, or bounded functions continuous off a limit null set, by at most one linear factor preserves convergence of empirical averages by truncation. Since $U_i=Z_i-(\sqrt N V_i)(V^{\mathsf T}Z/\sqrt N)$, isotropy gives
+\begin{align*}
+ \tfrac1{\sqrt N}V^{\mathsf T}Y &\to \tfrac13 I_3\E[R\cos\theta],\\
+ \tfrac1N U^{\mathsf T}Y &\to \tfrac13 I_3\E[(1-cR)\cos\theta],\\
+ \tfrac1N H^{\mathsf T}Y &\to \tfrac13 I_3\E[W\sin\theta].
+\end{align*}
+In the last identity the longitudinal component of the limiting field is centered and independent of $W$ conditionally on $g$.
+
+\smallskip
+\noindent\emph{Step 3. Regression.}
+Conditionally on $V,H$, the unobserved diagonal block on the orthogonal complement of $Q$ in $P$ has mean zero. Thus
+\[
+ \E[PM'P\mid V,H]=
+ HL^{-1}U^{\mathsf T}+UL^{-1}H^{\mathsf T}
+ -UL^{-1}(U^{\mathsf T}H)L^{-1}U^{\mathsf T}.
+\]
+Test $Y$ in the normalized energy of $M_*$. The contribution of $2VV^{\mathsf T}$ tends to $(\E[R\cos\theta])^2/3$. The first two terms of the conditional mean yield the product of the other two scalar expectations divided by $3b$, and the last term tends to zero. The conditional normalized energy is uniformly integrable by conditional Jensen and the norm bound. This proves \eqref{eq:trial}.
+
+\smallskip
+\noindent\emph{Step 4. Explicit choice.}
+Take $\theta=t(R)W$ with $t(R)=1.246-0.584R+0.091 R^2$, positive on $\R$. Using $1-x^2/2\le\cos x\le1-x^2/2+x^4/24$ and $\sin x\ge x-x^3/6$ for $x\ge0$ gives
+\begin{align*}
+ \E[R\cos\theta]&\ge A=3c-b\E[R t^2],\\
+ \E[(1-cR)\cos\theta]&\ge B=1-b\E[t^2]-c(A+b^2\E[R t^4]/3),\\
+ \E[W\sin\theta]&\ge C=2b\E[t]-4b^2\E[t^3]/3.
+\end{align*}
+Here $\E W^2=2b$, $\E W^4=8b^2$. For clarity the elementary arithmetic uses $m_0=1$, $m_1=3c$ and $m_j=(j+1)m_{j-2}$ for $m_j=\E R^j$, $j\ge2$. Expanding the powers using $0.53192304053<c<0.53192304054$ gives
+\[
+ \begin{array}{c|ccccc}
+   &\E[Rt^2]&\E[t^2]&\E[Rt^4]&\E[t]&\E[t^3]\\\hline
+   \text{lower}&0.4587921&0.3794030&0.1872937&0.5870708&0.2670761\\
+   \text{upper}&0.4587923&0.3794032&0.1872940&0.5870709&0.2670764
+ \end{array}
+\]
+and hence $A>1.572649$, $B>0.144268$, $C>0.058262$. With $e_0>0.848826$ the right side of \eqref{eq:trial} exceeds $0.88$. Finally Theorem 1.1 of \textup{[\BookPlace{O043}{O043}]} at $u=0.949$ gives
+\[
+ \liminf_N e_N\ge\tfrac14(0.88 u^2+\sqrt{2u(1-u)/3})>0.24303 .
+\]
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,357 @@
+\chapter{Three finite constructions for the pressure}\label{ch:21}
+
+Suppose one can multiply by the spin Hamiltonian but cannot diagonalize it. How many moments of its spectral measure will recover the pressure? A second question concerns the random input. Can we integrate the bonds out before extracting the quenched pressure? These questions lead to two quite different eigenvalue problems. The first matrix has order proportional to the number of sites and is random. The second is deterministic, acts on polynomials of the bonds, and has just one positive eigenvalue after a reflection. Finally we shall encode the multiplicities of energy levels by tensor products of shared indices. The cost of the common disorder index will determine the power of the partition function.
+
+All three constructions compare finite objects with the same-size pressure. We use the thermodynamic limit theorem of Chapter~\ref{ch:04} when passing to their limits. The size of a final matrix alone says little about the work required to form it.
+
+\section{Compression in the energy variable}
+
+The tridiagonal representation is the Jacobi matrix construction of Gaussian quadrature \cite[Section~2]{GW}. Here the measure as well as the exponential being integrated varies with the system size.
+
+\symdef{21:Y}Put
+\begin{equation*}
+ Y_N=\frac1{N^{3/2}}\sum_{i<j}G_{ij}\,
+         \boldsymbol\sigma_i\cdot\boldsymbol\sigma_j,\qquad
+ \tau=2^{-N}\Tr,\quad\text{and}\quad K_N=NgY_N .
+\end{equation*}
+Let $\mu_N$ be the symmetrized normalized eigenvalue counting law of $Y_N$. Its odd moments vanish and its even moments are $\tau Y_N^{2j}$. These can be formed by a finite word rule. For a word of $2j$ edges sum over all assignments of one axis to each edge occurrence. At each site take half the trace of the Pauli letters in their order in the word. Multiply the site factors and the bond factors $G_{ab}/N^{3/2}$, then sum over words. For example
+\begin{equation*}
+ \tau Y_N^2=\frac3{N^3}\sum_{i<j}G_{ij}^2 ,
+\end{equation*}
+since an unpaired endpoint gives zero and the two axes on a repeated edge have to agree. At higher orders retaining the order at every site is essential.
+
+For a probability measure of finite support, apply Gram--Schmidt to $1,x,x^2,\ldots$ with positive leading coefficients. Write $r$ for the support size. Multiplication by $x$ has a real symmetric tridiagonal matrix because $x$ raises degree by at most one. Let $J_k$ be its first $k$ rows and columns, $1\le k\le r$, and $b_i>0$ its off-diagonal entries. Define
+\symdef{21:jac}
+\begin{equation*}
+ D_k(z)=\det(zI-J_k),\qquad h_k=\prod_{i=1}^k b_i^2,\quad\text{and}\quad
+ T_k(t)=(e^{tJ_k})_{11}.
+\end{equation*}
+Take $D_0=h_0=1$ and $T_0=0$, and use $h_k$ only for $k<r$. At depth $r$, $T_r$ is the exponential integral of the measure. At depth $k$ the first $2k-1$ moments still agree with those of the measure, since a walk starting and ending at coordinate one needs at least $2k$ steps to visit coordinate $k+1$. In the case of $\mu_N$ the diagonal vanishes by symmetry and every walk has nonnegative weight.
+
+\begin{theorem}\label{21:depth}
+For $\mu_N$, fixed $g>0$ and $K=\min(r,\lceil20g^2N\rceil)$,
+\begin{equation*}
+ p(4g)=\log2+\lim_N\frac1N\log T_K(Ng)
+\end{equation*}
+almost surely and in $L^1$.
+\end{theorem}
+
+\begin{proof}
+At full depth $T_r(Ng)=\tau\cosh(NgY_N)$. The normalized log traces for the two signs have the same almost sure and $L^1$ limit by Gaussian symmetry and concentration. Taking their arithmetic mean before the logarithm changes the larger logarithm by at most $\log2$.
+
+Averaging the word rule and bounding the norm of each bond operator by three yields
+\begin{equation*}
+ \E\tau Y_N^{2j}\le (2j-1)!!\left(\frac9{2N}\right)^j .
+\end{equation*}
+Indeed there are $(2j-1)!!$ Gaussian pairings and at most $N^2/2$ choices for each paired edge. The nonnegative walks and exact agreement of short walks give
+\begin{equation*}
+ 0\le\E(T_r(Ng)-T_K(Ng))
+ \le\sum_{j\ge\lceil20g^2N\rceil}\frac{(9g^2N/4)^j}{j!}.
+\end{equation*}
+This bound also covers early termination. By $j!\ge(j/e)^j$ the right side decays exponentially for fixed $g>0$. Since $T_K\ge1$, the same bound holds for the expected log difference. Summability concludes the proof.
+\end{proof}
+
+\begin{example}
+At depth two for the symmetric law the two nodes are $\pm b_1$ with $b_1^2=\tau Y_N^2$. Thus $T_2(Ng)=\cosh(Ng b_1)$. Almost surely $Nb_1^2\to3/2$, and the exponential integral can grow on the scale $e^{c\sqrt N}$ while contributing zero to the limiting normalized logarithm.
+\end{example}
+
+\begin{proposition}[Depth at high temperature]\label{21:small}
+For the symmetrized spin law, depth $o(N)$ gives only $\log2$ after the trace normalization. Put $v=3/2$. For each $u>0$, almost surely
+\begin{equation*}
+ \lim_{g\downarrow0}\limsup_{N\to\infty}
+ \left|\frac{\log T_{\lceil ug^2 N\rceil}(Ng)}{Ng^2}
+       -\left(\frac v2-2(\sqrt v/2-\sqrt u)_+^2\right)\right|=0 .
+\end{equation*}
+At all sufficiently small fixed $g>0$ the exact limiting pressure is recovered for $u>3/8$ and the upper limit is strictly smaller for $u<3/8$. Here $u$ is fixed before $g$ is chosen. See \BookPlace{T002-t4.1}{[T002, Theorems~4.1 and~5.1]}, using the deterministic small-depth bounds on the top node and on $h_k$. The exact recovery assertion requires the additional tail estimate in that proof.
+\end{proposition}
+
+\section{A positive sum of complex spherical integrals}
+
+The Haar integral of Chapter~\ref{ch:20} was real and acted on the bond matrix. Another spherical integral occurs in the compressed energy problem. Its dimension is determined by the depth and its sphere is complex.
+
+\symdef{21:sphere}For a Hermitian $d\times d$ matrix $A$ put
+\begin{equation*}
+ \mathcal I_t(A)=\int_{\|u\|=1,\ u\in\C^d} e^{t u^*Au}\dd\omega_d(u),
+\end{equation*}
+with uniform probability $\omega_d$. Let $A_k=J_k\oplus J_{k-1}$, using the empty block at $k=1$, and $\theta_k=\lambda_{\max}(J_k)$.
+
+\begin{proposition}\label{21:inc}
+For every finite-support probability measure, using its actual Jacobi diagonal, and $1\le K\le r$,
+\begin{equation}
+ T_K(t)=\sum_{k=1}^K h_{k-1}\frac{t^{2k-2}}{(2k-2)!}\mathcal I_t(A_k)
+ \qquad(t\ge0).
+ \label{21:sum}
+\end{equation}
+In particular every increment is positive for $t>0$.
+\end{proposition}
+
+\begin{proof}
+For $z>\theta_k$ set $R_k(z)=((zI-J_k)^{-1})_{11}$, $R_0=0$. The corner entry of the previous inverse is $b_1\cdots b_{k-2}/D_{k-1}(z)$ by its cofactor. The last diagonal entry of the new inverse is $D_{k-1}(z)/D_k(z)$. The Schur complement therefore gives
+\begin{equation*}
+ R_k(z)-R_{k-1}(z)=\frac{h_{k-1}}{D_k(z)D_{k-1}(z)} .
+\end{equation*}
+At $k=1$ the identity is immediate. The left side is the Laplace transform of $T_k-T_{k-1}$. If $a_i$ are the $2k-1$ eigenvalues of $A_k$, the inverse transform of $\prod_i(z-a_i)^{-1}$ is the convolution of $e^{a_i t}\1_{\{t\ge0\}}$. The change from nonnegative times of sum $t$ to fractions of sum one gives the factor $t^{2k-2}/(2k-2)!$ and a uniform probability on the simplex. The squared moduli of a uniform complex unit vector have precisely this distribution, by normalizing independent standard complex Gaussians. This proves the increment formula even for repeated eigenvalues. Summing gives \eqref{21:sum}.
+\end{proof}
+
+The integral in \eqref{21:sum} can be estimated with subexponential relative loss by solving one scalar equation. Define
+\symdef{21:score}
+\begin{equation*}
+ L_k(g)=\frac1N\log h_{k-1}+
+  \inf_{z>\theta_k}\left\{gz-\frac1N\log(D_k(z)D_{k-1}(z))\right\}.
+\end{equation*}
+The minimizing $z$ is the unique solution of $\tr(zI-A_k)^{-1}=Ng$. Indeed the trace decreases from infinity to zero.
+
+\begin{proposition}\label{21:score}
+With $t=Ng>0$, there is an absolute constant $C$ such that
+\begin{equation*}
+ \left|\frac1N\log T_K(t)-\max_{k\le K}L_k(g)\right|
+ \le \frac{C+2\log(2K)+|\log t|}{N}.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+At the minimizing $z$ take independent exponential variables of rates $z-a_i$. Their sum has mean $t$ and variance $v=\sum_i(z-a_i)^{-2}\le t^2$. Denote its density by $f$. The convolution in Proposition~\ref{21:inc} gives the exact equality
+\begin{equation*}
+ T_k(t)-T_{k-1}(t)=e^{N L_k(g)} f(t).
+\end{equation*}
+One summand has mean at least $t/(2k-1)$, hence density bounded by $(2k-1)/t$. Convolution with the other probability densities preserves this bound.
+
+For the opposite bound $f$ is log concave. To see this inductively, convolving a log concave density $f_0$ on $(0,\infty)$ with an exponential of rate $b$ gives a constant times $e^{-bx}\int_0^x e^{by}f_0(y)\dd y$. For positive log concave $F$, the ratio $\int_0^x F(y)\dd y/F(x)$ is increasing because $F(x-s)/F(x)$ increases for $0<s<x$. Thus the logarithmic derivative of the integral is decreasing. Jensen's inequality for $\log f$ and nonnegativity of relative entropy against the normal of the same mean and variance give
+\begin{equation*}
+ f(t)\ge\exp\left(\int f\log f\right)\ge(2\pi e v)^{-1/2}
+ \ge(2\pi e)^{-1/2}/t .
+\end{equation*}
+For the lower estimate retain a maximizing summand. For the upper one sum the bounds $(2k-1)/t$ over $k\le K$.
+\end{proof}
+
+The construction in Propositions~\ref{21:inc} and~\ref{21:score} follows \BookPlace{T002-s2}{[T002, Section~2]}. In conjunction with Theorem~\ref{21:depth} this gives a maximum over depths followed by a one-dimensional minimum. No approximation to a complex oscillatory integral is involved.
+
+\section{Which spectral data are needed?}
+
+\symdef{21:weights}Write $\lambda_j$ for the nodes of $J_k$ and $w_j$ for the squared first coordinates of its normalized eigenvectors. Then
+\begin{equation*}
+ T_k(Ng)=\sum_{j=1}^k w_j e^{Ng\lambda_j}.
+\end{equation*}
+At one fixed depth the nodes alone generally fail to give the weights. Even for a symmetric three-point measure on $\{-1,0,1\}$ the total mass at the two ends is arbitrary. The following result is special to the spin measure at linear depth.
+
+\begin{proposition}[The last coordinate at linear depth]\label{21:last}
+For the symmetrized Gaussian spin law and $k/N\to t>0$, almost surely the compression eventually has dimension $k$, and the squared last coordinate $v_j$ of every normalized eigenvector satisfies
+$\max_j|\log v_j|=o(N)$. Furthermore, if $t>\sqrt{2gE\log2}/\pi$, with $E=3\sqrt{\log2}$ sufficient, then $\log2+N^{-1}\log T_k(Ng)\to p(4g)$ almost surely. See \BookPlace{T005-t1.1}{[T005, Theorems~1.1--1.2 and Sections~4--6]}. The estimates use the polynomial bound obtained from the Gaussian coordinate acting on total-spin sectors and a subsequential logarithmic potential argument. No differentiability of the limiting pressure is required.
+\end{proposition}
+
+\begin{corollary}\label{21:bary}
+Under the depth condition for recovery in Proposition~\ref{21:last}, let
+$a_j=\prod_{i\ne j}|\lambda_j-\lambda_i|^{-2}$. Then almost surely
+\begin{equation*}
+ p(4g)=\log2+\lim_N\frac1N\log
+             \frac{\sum_j a_j e^{Ng\lambda_j}}{\sum_j a_j}.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+The nodes are simple since all off-diagonal entries are positive and the first coordinate determines an eigenvector by the recurrence. The residue of the corner resolvent at $\lambda_j$ is the product of the first and last coordinates. The cofactor formula thus gives
+$w_jv_j=h_{k-1}/D_k'(\lambda_j)^2=h_{k-1}a_j$.
+By Proposition~\ref{21:last}, replacing $v_j$ by one in the weighted sum and its normalization changes the logarithmic ratio by $o(N)$.
+\end{proof}
+
+There is also a version starting from a single vector in the spin Hilbert space. This time one keeps the weights and does not symmetrize the energy.
+
+\begin{proposition}[One deterministic vector]\label{21:weighted}
+There are deterministic unit vectors $u_N$, independent of the Gaussian bonds, such that the following holds. Fix $G>0$, $E=3\sqrt{\log2}$ and choose $t>0$ with
+\begin{equation*}
+ \Psi_{GE}(2t)>\log2,\qquad
+ \Psi_x(y)=\sup_{b\ge0}\{by-x(\cosh b-1)\}.
+\end{equation*}
+At depth $\lceil tN\rceil$ in the Lanczos recursion for $Y_N$ starting at $u_N$, stop at exact termination if earlier. With its own nodes and first-coordinate weights put $\widehat Z_N(g)=2^N\sum_j w_j e^{Ng\lambda_j}$. Almost surely, uniformly for $|g|\le G$, $\widehat Z_N(g)/Z_N(g)-1$ and the differences of every fixed derivative of the two logarithms are $o(N^{-A})$ for every $A>0$, where $Z_N(g)=\Tr e^{NgY_N}$. This is \BookPlace{T001-t1.1}{[T001, Theorem~1.1 and Sections~2--3]}. The vectors are products over blocks of $\lceil\log_2 N\rceil^2$ to $2\lceil\log_2 N\rceil^2$ qubits, as constructed in \BookPlace{T006-t1.1}{[T006, Theorem~1.1 and Sections~2--4]}.
+\end{proposition}
+
+The appearance of $\Psi$ is elementary. Let $S$ be the difference of two independent Poisson variables of mean $Nx/2$. Then $\E e^{i\theta S}=\exp\{Nx(\cos\theta-1)\}$. Consequently the Chebyshev expansion of $e^{Nx y}$ on $[-1,1]$ has coefficients $e^{Nx}\P(|S|=j)$ in front of $\cos(j\arccos y)$. Quadrature captures the terms of degree less than twice the depth. The omitted tail is controlled by $\P(|S|\ge 2tN)\le2e^{-N\Psi_x(2t)}$. The factor $e^{Nx}$ has to be compared with the leading spin contribution to the trace. One uses the actual norm for rescaling and the bound $\Tr e^{NgY_N}\ge e^{Ng\lambda_{\max}(Y_N)}$ for $g\ge0$. The two edges have the same limiting magnitude, so this comparison costs $2^N e^{o(N)}$ for the normalized trace. This explains the threshold in Proposition~\ref{21:weighted}. The separate estimate comparing the chosen vector with the normalized trace is indispensable.
+
+For example, no deterministic unit vector can test every positive matrix of permutation-invariant law to small relative error. In the symmetric subspace, of dimension $N+1$, choose a unit vector orthogonal to the test vector. The projector onto its line is invariant under site permutations, has normalized trace $2^{-N}$, and gives test value zero. The pure-vector estimate in the cited result uses instead a lower bound exponential in $N$ on the effective rank $\Tr A/\|A\|_{\op}$ of the positive matrix being tested.
+
+
+\section{Reflection of the constant polynomial}
+
+The preceding matrices depend on the bonds. To integrate the bonds first we change polynomial spaces. Let $\mathcal P_d$ consist of real Gaussian polynomials in the bonds of total degree at most $d$, with norm from the Gaussian law. Write $\mathbf e$ for the constant unit vector. Given a strictly positive weight $e^F$ with finite polynomial moments, let $C$ be the matrix of its quadratic form, and set
+\symdef{21:reflection}
+\begin{equation*}
+ \langle P,CQ\rangle=\E[PQ e^F],\quad\text{and}\quad
+ \mathscr R=2\mathbf e\mathbf e^\top-I .
+\end{equation*}
+
+\begin{lemma}\label{21:reflection}
+There is exactly one positive eigenvalue $\lambda_d$ of $\mathscr RC$. It is simple and
+\begin{equation*}
+ \lambda_d=\max\{t\ge0:C-t\mathscr R\succeq0\}
+    =\inf_{2(\E P)^2>\E P^2}\frac{\E[e^F P^2]}{2(\E P)^2-\E P^2},
+ \qquad P\in\mathcal P_d .
+\end{equation*}
+If $F$ is $L$-Lipschitz, $L>0$, then $\log\lambda_d\ge\E F-4L-\log5$ at every depth.
+\end{lemma}
+
+\begin{proof}
+The positive definite matrix $C$ makes $\mathscr RC$ similar to $C^{1/2}\mathscr RC^{1/2}$, which has the inertia of $\mathscr R$. Its inverse is $C^{-1/2}\mathscr RC^{-1/2}$. Congruence by $C^{-1/2}$ gives the maximum formula and testing on polynomials gives the infimum. Normalize an admissible polynomial so that $\E P^2=1$ and $\E P>1/\sqrt2$. Gaussian Poincar\'e gives $\P(F<\E F-4L)\le1/16$. Thus on the complementary event $A$,
+\begin{equation*}
+ \|\1_A P\|_2\ge\E P-\sqrt{\P(A^c)}>1/\sqrt2-1/4>1/\sqrt5 .
+\end{equation*}
+Bound the numerator on $A$ and the denominator by one.
+\end{proof}
+
+For a deterministic matrix polynomial in inverse temperature choose $0\le\beta\le B$, set $r=\lceil(1+B^2)N\rceil$ and take
+\begin{equation*}
+ e^F=\tau f_r(K_N),\quad\text{and}\quad f_r(x)=\sum_{j=0}^r x^{2j}/(2j)! .
+\end{equation*}
+In a Hermite basis every entry is a finite contraction of Gaussian moments and ordered Pauli traces. At depth zero this gives just $\E e^F$. The sign change on the orthogonal complement of constants creates the constraint in Lemma~\ref{21:reflection}, which forces a trial polynomial to see typical samples.
+
+\begin{proposition}[Polynomial localization]\label{21:loc}
+For an $L$-Lipschitz function $F$ of standard Gaussians, $L\ge1$, and integers $J\ge0$, $2^J\le L^2$, $d\ge[16L(2J+13)]^2$, each $h\ge\E F$ admits $P\in\mathcal P_d$ with
+\begin{equation*}
+ \E P=\P(F\le h),\qquad \E P^2\le1,\quad\text{and}\quad
+ \E[e^FP^2]\le10^5(J+2)^2 e^{h+L^2 2^{-J}}.
+\end{equation*}
+For the proof see \BookPlace{N004-s3}{[N004, Section~3, proof of the upper bound]}. There $P=T\1_{\{F\le h\}}$ for a self-adjoint contraction $T$ fixing constants. These properties imply the first two assertions. The support of the multiplier of the square root of the Gaussian number operator gives the degree bound. The last tail estimate uses $h\ge\E F$.
+\end{proposition}
+
+\begin{theorem}\label{21:quenched}
+For the matrix with the preceding polynomial weight, if $d_N/N\to\infty$, then uniformly for $0\le\beta\le B$,
+\begin{equation*}
+ p(\beta)=\log2+\lim_N N^{-1}\log\lambda_{d_N}.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+For $x\ge0$, $f_r-f_r'$ is the even Taylor truncation of $e^{-x}$ and bounds it from above by the integral remainder. Parity therefore gives $|f_r'|\le f_r$ everywhere. By differentiating the trace, $F$ has Lipschitz bound $L=\max(1,3B\sqrt{N/2}/4)$. Use Proposition~\ref{21:loc} with $h=\E F+4L$. Poincar\'e gives $\E P\ge15/16$, so the denominator in Lemma~\ref{21:reflection} exceeds $1/2$. It follows that
+\begin{equation*}
+ \log\lambda_{d_N}\le\E F+4L+L^2 2^{-J}+\log(2\cdot10^5(J+2)^2).
+\end{equation*}
+For $B>0$ take $J$ tending to infinity sufficiently slowly to obey both conditions. The case $B=0$ is immediate. With the lower bound already proved this gives $\log\lambda_{d_N}=\E F+o(N)$ uniformly.
+
+The truncation costs at most
+\begin{equation*}
+ 0\le\E\log\tau\cosh K_N-\E F
+ \le 4^{-r}\E\tau\cosh(2 K_N)
+ \le 4^{-r}\exp(9B^2N/16).
+\end{equation*}
+Indeed $e^F\ge1$, and the last inequality follows from the same pairing bound as in Theorem~\ref{21:depth} with $g=B/2$ in the exponential. Finally the two normalized traces at opposite signs have log means $N(p_N-\log2)$ and log standard deviations at most $L$. The log of their average lies between the average of their logs and the larger log. The difference in expectation from the common mean is thus $O(L)$. Uniform convergence of $p_N$ completes the proof.
+\end{proof}
+
+Theorem~\ref{21:quenched} is the positive eigenvalue formula of \BookPlace{N019-t1.1}{[N019, Theorem~1.1]}. At depth zero the sole entry instead gives $a(\beta)$ after restoring $\log2$ and taking the limit. If one includes a GOE diagonal and restricts even a large polynomial space to functions invariant under orthogonal conjugation of the bond matrix, the resulting value for $d_N/N\to\infty$ is $\mathscr F_N(\lambda_N)+o(1)$ after the same normalization, by \BookPlace{S002-t4.1}{[S002, Theorem~4.1]}. In fact the conditional expectation of the weight given the spectrum is then all the quadratic form sees. The angular entropy of Chapter~\ref{ch:20} measures the loss from this restriction.
+
+\section{Energy multiplicities and collective spin}
+
+The trace of the identity on a subspace of dimension $r$ is $r$. As a scalar it can be produced by a map from a one-dimensional space. The trilinear form $(A,B,C)\mapsto\Tr(ABC)$ on that subspace retains much more information. In matrix units its indices form a triangle,
+\begin{equation*}
+ \Tr(ABC)=\sum_{u,v,w=1}^r A_{uv} B_{vw} C_{wu}.
+\end{equation*}
+This observation lets one represent disorder powers through the geometry of an additional shared index.
+
+Take $N\ge1024$ and a uniform list of $M$ real symmetric bond matrices $W_\omega$, with repetitions allowed, $\log_2 M\le N^4$. Write
+\begin{equation*}
+ H_\omega=\tfrac14\sum_{i<j}(W_\omega)_{ij}\,
+ \boldsymbol\sigma_i\cdot\boldsymbol\sigma_j,\qquad
+ B_\omega=N^{-3/2}H_\omega,\quad\text{and}\quad \|B_\omega\|_{\op}\le1 .
+\end{equation*}
+The sign is chosen so that the exponential is $e^{\beta H_\omega}$. For each integer $|j|\le N^2$ use the filter
+\begin{equation*}
+ F_{j,\omega}=\left(I-\tfrac14(B_\omega-jN^{-2}I)^2\right)^{N^4}.
+\end{equation*}
+Let $\Pi$ be orthogonal projection in real matrix space onto the matrices commuting with common spin rotations. Introduce three arrays of real matrices and a fourth vector of disorder labels. Our tensor is
+\symdef{21:tensor}
+\begin{equation*}
+ \mathcal T_j(A,D,C,z)=\sum_{\omega=1}^M z_\omega
+ \Tr\big(F_{j,\omega}\Pi(A_\omega) F_{j,\omega}\Pi(D_\omega)
+                                  F_{j,\omega}\Pi(C_\omega)\big).
+\end{equation*}
+
+
+\symdef{21:rank}Let $r^-_\omega,r^+_\omega$ count eigenvalues of the normalized interaction in the windows about $j/N^2$ of radii $1/(2N^2)$ and $4/N$, respectively. The filter has eigenvalues at least $15/16$ on the smaller window and at most $e^{-4N^2}$ outside the larger one. Both claims follow by the scalar inequalities $(1-a)^k\ge1-ka$ and $(1-a)^k\le e^{-ka}$ on $[0,1]$.
+
+How many matrix units survive the projection $\Pi$? Decompose the qubit space under collective spin as $\bigoplus_\ell V_\ell\otimes U_\ell$, where $\dim V_\ell=2\ell+1\le N+1$ and there are at most $N+1$ summands. The interaction acts on the multiplicity spaces $U_\ell$, tensored with identity on $V_\ell$. Real bases suffice by choosing real highest weight vectors and using the lowering operator. For a label with $r^-_\omega\ge R$ some multiplicity space therefore contains at least $\lceil R/(N+1)^2\rceil$ narrow-window eigenvectors. In that space use
+\begin{equation*}
+ E_{uv}=d^{-1/2} I_{V_\ell}\otimes |u\rangle\langle v|,\qquad d=2\ell+1 .
+\end{equation*}
+They are orthonormal and fixed by $\Pi$. The contraction on $E_{uv},E_{vw},E_{wu}$ equals $d^{-1/2}f_u f_v f_w$, where the $f$'s are filter eigenvalues. All inconsistent triples vanish. Multiplying the first test by $d^{1/6}/f_u$ and the others cyclically recovers the triangle exactly. Thus the spin constraint costs at most a polynomial factor in the recovered dimension.
+
+\section{A conditional formula from arithmetic tensor geometry}
+
+We spell out the arithmetic hypothesis needed to turn the preceding restriction into a cost bound. Fix $0<m\le1$. Place the first three tensor factors at the vertices of an equilateral triangle of side one, the first two at $(0,0),(1,0)$ and the third above the axis. Place the fourth at $(1/2,-h)$ with
+\begin{equation*}
+ \Delta=1+\sqrt{h^2+1/4}=3/m .
+\end{equation*}
+For a subset $I$ of the points let $\Delta(I)$ be the half-perimeter of its convex hull, with the segment length for two points and zero for one. A shared index of size $d$ on $I$ is $\sum_{i=1}^d\bigotimes_{a\in I}e_i$, with trivial factors elsewhere. Form products of such indices and allow separate complex linear maps at the four points. Give a product cost $w=\sum_I\Delta(I)\log_2 d_I$ in bits, adding costs for repeated indices. Give a sum of terms of costs $w_l$ the cost $\Delta\log_2\sum_l 2^{w_l/\Delta}$, with empty cost $-\infty$.
+
+\symdef{21:cost}Define $\mathfrak C_m(\mathcal T_j)$ as the infimal cost of a sum $U$ such that
+\begin{equation*}
+ \mathcal T_j=U+G+L,\qquad U\in2^{-30N}\Z,\quad G\in2^{N^6}\Z
+ \quad\text{entrywise},\quad\text{and}\quad
+ \max_\omega\|L_\omega\|_{\rm F}\le 2^{-N}.
+\end{equation*}
+A slice $L_\omega$ fixes only the first label. No norm bound is placed on the coarse lattice term $G$. These two errors matter for the lower estimate. A restriction with arbitrary real coefficients need not preserve a lattice.
+
+\begin{hypothesis}[Arithmetic tensor estimate]\label{21:arithmetic}
+The planar spectral functionals and the two-error estimate of Theorem~1.1 of \cite{OAIATG} hold in the following restricted form, used in \BookPlace{W007-s2}{[W007, Section~2, transport of both errors]}. There is a functional $\mathcal P$ in bits, nonincreasing under separate linear maps and equal to the stated cost on direct sums of products of shared indices. Suppose $Y$ is such a nonzero product, $D_Y$ the product of its four local dimensions, $S$ the planar configuration and
+\begin{equation*}
+ Y=Z+G'+L',\qquad Z\in 2^{-60N}\Z,\qquad G'\in2^{N^6-30N}\Z
+ \quad\text{entrywise}.
+\end{equation*}
+For $\alpha=\log_2(1+3\|L'\|_{\rm F}/\|Y\|_{\rm F})$, $\gamma=60N/(N^6+30N)$ and $\alpha+\gamma<1$, assume
+\begin{equation*}
+ w(Y)-\mathcal P(Z)\le
+ \frac{(\alpha+\gamma)\operatorname{diam}(S)\log_2 D_Y+\Delta\log_2 3}
+      {1-\alpha-\gamma}.
+\end{equation*}
+Only the placement and lattice scales in this chapter are needed here.
+\end{hypothesis}
+
+\begin{proposition}[Arithmetic lower bound]\label{21:atg}
+Under Hypothesis~\ref{21:arithmetic} and the list and size assumptions above,
+\begin{equation*}
+ \mathfrak C_m(\mathcal T_j)\ge
+ \Delta\log_2\sum_\omega (r^-_\omega)^m
+        -\Delta(4+4\log_2(N+1)).
+\end{equation*}
+This application is proved in \BookPlace{W007-s2}{[W007, Section~2]}. Its arithmetic step rounds the restriction maps while controlling the fine and coarse errors simultaneously. We retain the external theorem as a hypothesis in the tensor conclusions.
+\end{proposition}
+
+The exponent $m$ can be checked before using the arithmetic estimate. Group narrow ranks into dyadic layers. Some layer $[2^k,2^{k+1})$ with $a$ labels satisfies
+\begin{equation*}
+ a\,2^{km}\ge \frac{\sum_\omega (r^-_\omega)^m}{2^m(N+1)}
+\end{equation*}
+if the sum is positive. Restriction on these labels gives a shared index of size $a$ on all four points and three pair indices of size $\lceil2^k/(N+1)^2\rceil$ on the triangle. Their cost is $\Delta\log_2 a+3\log_2\lceil2^k/(N+1)^2\rceil$. The ratio $3/\Delta=m$ produces the fractional power.
+
+Conversely one always has
+\begin{equation*}
+ \mathfrak C_m(\mathcal T_j)\le\Delta\log_2\sum_\omega(r^+_\omega)^m .
+\end{equation*}
+Indeed discard all outside indices in the filtered triangle. The Frobenius error per label is at most $2^{3N/2}e^{-4N^2}$ before the contractive projections. Each remaining label uses three indices of size $r^+_\omega$. The maps on the triangle have norm at most one, by orthogonality of the matrix units and contraction of the filters and projections. Round each entry to a multiple of $2^{-10N}$. Each map has at most $2^{4N}$ entries in its label block, so has operator error at most $2^{-8N}$. Telescoping gives additional Frobenius error at most $12\cdot2^{-8N}2^{3N/2}$ per slice. The fine lattice condition holds by multiplication of three rounded maps, with $G=0$. Summing their costs proves the claim.
+
+\begin{proposition}[Conditional on Hypothesis~\ref{21:arithmetic}]\label{21:geom}
+\symdef{21:value}Put
+\begin{align*}
+ V_{N,m}(\beta)&=\max_{|j|\le N^2}
+ \left\{\frac{\beta j}{N^{3/2}}+
+   \frac{\log2}{3N}\big(\mathfrak C_m(\mathcal T_j)-\Delta\log_2 M\big)\right\},\\
+ P^{\rm list}_{N,m}(\beta)&=\frac1{mN}\log\left(\frac1M
+                    \sum_{\omega=1}^M(\Tr e^{\beta H_\omega})^m\right).
+\end{align*}
+Then $|V_{N,m}-P^{\rm list}_{N,m}|\le 4\beta/\sqrt N+20\log(2N)/(mN)$ for $\beta\ge0$.
+\end{proposition}
+
+\begin{proof}
+Each wide-window level contributes at least $e^{\beta(j/\sqrt N-4\sqrt N)}$ to its partition function. Use the upper cost bound to get $V_{N,m}\le P^{\rm list}_{N,m}+4\beta/\sqrt N$. Conversely the narrow windows cover the spectrum. In window $j$ each Boltzmann factor is at most $e^{\beta(j+1/2)/\sqrt N}$. Sum these upper bounds over windows, use $(\sum x_j)^m\le\sum x_j^m$ for $x_j\ge0$, then sum over labels. Replacing the resulting sum by $(2N^2+1)$ times its maximum and applying Proposition~\ref{21:atg} gives
+\begin{equation*}
+ P^{\rm list}_{N,m}-V_{N,m}\le
+ \frac{\beta}{2N^{3/2}}+
+ \frac{\log(2N^2+1)+(4+4\log_2(N+1))\log2}{mN}.
+\end{equation*}
+This proves the claimed bound.
+\end{proof}
+
+The deterministic Gaussian lists of \BookPlace{W007-s3}{[W007, Section~3]} approximate the Gaussian power pressure with error $O_b(N^{-1})$ uniformly for $0\le\beta\le b$ and $N^{-1/2}\le m\le1$. The construction cuts off large operator norms, rounds entries, and realizes the rounded probabilities by integer multiplicities. Take $m_N=\sqrt{\log(2N)/N}$. The bound on $P_N'$ in Chapter~\ref{ch:19} makes the power error at most $9g^2m_N/4$. Thus, with the arithmetic hypothesis,
+\begin{equation*}
+ V_{N,m_N}(\beta)=p_N(\beta)+O_b\big(\sqrt{\log(2N)/N}\big).
+\end{equation*}
+A variant keeps the fourth point fixed at $m=1$ and permits exceptional first-label slices of fraction $N^{-4}$ in each window, obtaining the same order of error under the corresponding arithmetic hypothesis, by \BookPlace{W008-t1.1}{[W008, Theorem~1.1 and Section~2]}.
+
+In this construction the temperature enters only through the final affine functions of $\beta$. The multiplicities have moved into the tensor cost. Evaluating that cost by the restriction proof itself would require identifying the energy bands. The formula therefore separates two tasks, the representation of the thermodynamic quantity and the efficient computation of the data appearing in it.
+

@@ -1,0 +1,505 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Id}{\mathrm{Id}_3}
+\newcommand{\D}{\mathrm D}
+\newcommand{\la}{\lambda}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\KL}{K_*}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Idm}{\mathrm{Id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ac}{\mathrm{in}}
+\newcommand{\sm}{\sigma}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\avnorm}{\mathrm{av}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cc}{\mathrm{c}}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Eph}{\mathbb E_{\mathrm{mix}}}
+
+\newcommand{\cI}{\mathcal I}
+\title[An unperturbed overlap test]{A real-time drive and the onset of overlap in the unperturbed quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P214}\par\smallskip
+{\raggedright\Large\bfseries A real-time drive and the onset of overlap in the unperturbed quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound individual thermal components of the unperturbed Gibbs state by the one-sided pressure response to physical pair sources. The proof couples a probe qubit to every spin and turns on the coupling by a slow unitary evolution. A row deletion estimate controls the change of local observables under this extensive drive. Localization by empirical words permits testing each limiting thermal component separately. It follows that the two-replica overlap vanishes through the annealing transition and has strictly positive limiting lower second moment above it through inverse temperature $7.2$. On that interval its second moment is at most the integrated square of the variational path. These statements concern ordinary independent measurements from two Gibbs replicas in the same disorder. They do not assert that the distribution of the observed overlap is the variational law.
+\par\endgroup\smallskip
+
+
+\section{Results}\label{sec:main}
+
+Use the Pauli matrices $\s$, $g=\beta/4>0$, independent standard normal variables $G_{ij}$, and the Gibbs state and pressure
+\begin{equation}\label{eq:model}
+ K_n=\frac g{\sqrt n}\sum_{i<j}G_{ij}\s_i\cdot\s_j,\qquad
+ \rho_n=\frac{e^{K_n}}{\Tr e^{K_n}},\qquad
+ p_n(g)=\frac1n\E\log\Tr e^{K_n}.
+\end{equation}
+The ordinary spin matrices in the convention of \textup{[\BookPlace{O046}{O046}]} are $\s/2$. With $a,b=1,2,3$ set
+\begin{align}
+ R_n^{ab}&=\frac1n\sum_i \sigma_i^a\otimes\sigma_i^b,\qquad
+ M_n^a=\frac1n\sum_i\sigma_i^a,\nonumber\\
+ I_n&=\sum_{a,b}\E\Tr\rho_n^{\otimes2}(R_n^{ab})^2,\qquad
+ I_n^{\cc}=\sum_{a,b}\E\Tr\rho_n^{\otimes2}(R_n^{ab}-M_n^a\otimes M_n^b)^2.\label{eq:overlap}
+\end{align}
+For example, at each spin use the six effects $(I\pm\sigma^a)/6$ and report $\pm3 e_a$ in $\R^3$. With two independent replicas form the empirical matrix of the outer products of these outcomes, or first subtract their spatial means in each replica. The mean squared Frobenius norms differ from $I_n$ and $I_n^{\cc}$ by $O(1/n)$, since the first moments of the measurements are the Pauli matrices and repeated sites cost $O(1/n)$.
+
+Write $g_c$ for the annealing transition of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Use the scalar saddle of \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]} at $0<4g\le7.2$, writing $C=c_g\Id$ for its real thermal kernel and $Q(a)=q_g(a)\Id$ for the overlap path with no added jump at one. Set
+\begin{equation}\label{eq:path}
+ d=q_g(1-),\qquad \cI=\int_0^1 |Q(a)|^2\dd a,\qquad
+ \|C\|^2=\int_0^1|C(u)|^2\dd u .
+\end{equation}
+Here $|\cdot|$ is the Frobenius norm, with absolute squares for complex entries. In particular $\cI=0$ through $g_c$.
+
+\begin{theorem}\label{thm:main}
+With the hypotheses below, for $0<4g\le7.2$,
+\begin{equation}\label{eq:upper}
+ \limsup_{n\to\infty} I_n\le\cI .
+\end{equation}
+For $0<g\le g_c$ both quantities in \eqref{eq:overlap} tend to zero. For $g_c<g\le9/5$ one has
+\begin{equation}\label{eq:lower}
+ \liminf_{n\to\infty} I_n>0,\qquad \liminf_{n\to\infty} I_n^{\cc}>0 .
+\end{equation}
+The upper bound in \eqref{eq:upper} is $3(gm(g)-1)^2/g^2+O((g-g_c)^3)$ as $g\downarrow g_c$, with $m(g)$ the integrated scalar annealed kernel.
+\end{theorem}
+
+A real physical kernel is a nonnegative matrix mixture of the functions
+\begin{equation}\label{eq:mode}
+ k_r(u)=\frac{\cosh((1/2-u)r)}{\cosh(r/2)},\qquad 0\le u\le1,\quad r\ge0,
+\end{equation}
+with a finite positive semidefinite matrix measure. For real matrices use the entrywise inner product $A:B$ and its time integral $\ip A B$. Write $\overline B=\int_0^1 B(u)\dd u$.
+
+We use the thermal mixture of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}. On a further subsequence of any sequence of sizes, all fixed real-time words of Pauli marks at finitely many distinct sites have limiting expected moments given by a mixture of products over sites. A component $\omega$ is a one-site state on the words, stationary in real time and satisfying the equilibrium strip identity. The representation also holds for ordered imaginary-time words. Denote the normalized same-site two-mark kernel of a component by $C_\omega$, using Pauli marks. With this normalization $\Rea C_\omega$ is real physical with $(\Rea C_\omega)(0)=\Id$, and $\Ima C_\omega$ is skew and lag-odd. In particular for every real unit vector $v$ the spectral representation is
+\begin{equation}\label{eq:scalar}
+ \omega(\sigma(v)\alpha_t(\sigma(v)))=\int e^{\ii t x}\mu_{\omega,v}(\dd x),\qquad
+ v\topT C_\omega(u)v=\int e^{u x}\mu_{\omega,v}(\dd x),
+\end{equation}
+where $\sigma(v)=v\cdot\s$, $\alpha_t$ is real-time translation with exponent convention $e^{\ii tK_n}$, and $\mu_{\omega,v}(-\dd x)=e^x\mu_{\omega,v}(\dd x)$. These measures have mass one. Denote the mixture expectation by $\Eph$.
+
+\begin{theorem}\label{thm:response}
+At every $0<4g\le7.2$ and for every such subsequential mixture, almost surely
+\begin{equation}\label{eq:cone}
+ \ip{\Rea C_\omega}{U}\le\ip C U\qquad\text{for every real physical }U.
+\end{equation}
+Along its subsequence one has
+\begin{equation}\label{eq:joint}
+ \Eph\|C_\omega-C\|^2+\limsup_n I_n\le\cI .
+\end{equation}
+In particular through $g_c$ the one-replica two-mark kernel is deterministic in every limiting mixture. The averaged empirical two-mark functions then converge in $L^2$ to $C$.
+\end{theorem}
+
+The pairing in \eqref{eq:cone} is against physical probes only. This is enough because $\Rea C_\omega$ itself is such a probe. The result applies to the Gibbs state in \eqref{eq:model} before any additional cavity tests. For \eqref{eq:lower} we use that $C-d\Id$ is physical, and do not need equality of $d\Id$ with the entire static atom of $C$.
+
+\paragraph{Inputs.}
+We use the real-time construction and the zero-frequency and centering implications in \textup{[\BookPlace{O046-t2.1}{O046}, Theorems 2.1--2.2, 12.4--12.5]}, the pressure identification and deterministic comparisons in \textup{[\BookPlace{P135}{P135}, \BookPlace{P066}{P066}, \BookPlace{P178}{P178}]}, the radial estimate of \textup{[\BookPlace{O061-s3}{O061}, Section 3]} and the local onset calculation in \textup{[\BookPlace{P117}{P117}]}. For the directional pressure estimate in Section~\ref{sec:probe} the high-temperature proof uses just the real annealed formula with a source and \textup{[\BookPlace{P221}{P221}]}. Near $g_c$ we can use \textup{[\BookPlace{P188-t1.1}{P188}, Theorem 1.1]}. To give the upper bound through inverse temperature $7.2$ we also detail the use of the upper-limit selection in \textup{[\BookPlace{P136}{P136}]} with the source extension of \textup{[\BookPlace{P188}{P188}]}. The Gaussian approximation in this argument concerns auxiliary pairs only, and the dynamics used for the lower estimate is that of finite matrices.
+
+\section{One probe and the pressure upper bound}\label{sec:probe}
+
+Fix a frequency $r>0$ and a real unit vector $v$. Introduce one independent probe qubit at each site with Pauli matrices $X_i,Z_i$, and set
+\begin{align}
+ D&:=K_n+\sum_i r Z_i/2,\qquad A_i:=\sigma_i(v)X_i,\qquad A:=\sum_i A_i,\nonumber\\
+ P_n(h)&:=\frac1n\E\log\frac{\Tr e^{D+hA}}{(2\cosh(r/2))^n},\qquad U:=k_r vv\topT .
+ \label{eq:probe}
+\end{align}
+Here $\rho=e^D/\Tr e^D$ is the original Gibbs state times the probe free state. The probe has free correlation $k_r$.
+
+\begin{lemma}\label{lem:upper}
+For $0<4g\le7.2$ one has
+\begin{equation}\label{eq:upperprobe}
+ \limsup_{h\downarrow0}\limsup_{n\to\infty}
+       \frac{P_n(h)-p_n(g)}{h^2}\le \tfrac12\ip C U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Replace a single probe by the ordered pair coefficient $h^2 U/2$. Equivalently take many copies of this probe with amplitude divided by the square root of the number of copies. The relative trace change at that site matches through degree two, with the odd terms zero by sign reversal. The remaining series in the normalized trace is bounded by $O(h^4)$, uniformly in the background and the number of copies. Indeed trace H\"older bounds the inserted marks by one and the label count at order $2j$ after scaling is at most $(2j-1)!!$, as in \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. Both traces dominate the uncoupled trace by convexity and sign reversal. Passing to logarithms and replacing all sites successively gives
+\begin{equation}\label{eq:replace}
+ |P_n(h)-p_n(g,h^2U/g^2)|\le C_1 h^4
+\end{equation}
+for small $h$, where the second pressure uses the pair-source convention of \textup{[\BookPlace{P188-s1}{P188}, Section 1]}.
+
+For $g\le g_c$ the pressure at zero source is annealed by \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. By Jensen and the real-source annealed maximum of \textup{[\BookPlace{P188-s3.2}{P188}, Section 3.2]}, the upper derivative in $h^2$ is bounded by the derivative of the annealed maximum at zero. This maximum is unique there by the scalar reduction and scalar uniqueness in \textup{[\BookPlace{P221}{P221}, \BookPlace{P163}{P163}]}. Its derivative is $\ip C U/2$ by the two-mark equation. More explicitly, take maximizing kernels at $h\to0$ and use physical compactness and continuity of the bounded two-mark derivatives to compare their values with the same trials at zero. Their limits must maximize there, proving the upper bound. For all $g$ on both sides sufficiently close to $g_c$, the same conclusion follows directly from the pressure differential of \textup{[\BookPlace{P188-t1.1}{P188}, Theorem 1.1]} with source $h^2U/g^2$.
+
+For completeness let $g_c<g\le9/5$ and write $p^+(t)=\limsup_n p_n(g,t^2U/g^2)$. This function is convex in $t$ and locally Lipschitz, by the amplitude realization and pair derivative bound. At differentiability points $t>0$ there is a real candidate $(C_t,Q_t)$ at source $t^2 U/g^2$ with
+\begin{equation}\label{eq:plus}
+ p^+(t)=\PP_{g,t^2U/g^2}(C_t,Q_t),\qquad (p^+)'(t)=t\ip{C_t}U ,
+\end{equation}
+where $\PP$ is the sourced trial of \textup{[\BookPlace{P188-s1}{P188}, Section 1]}. This is the upper-limit part of \textup{[\BookPlace{P136-t1.2}{P136}, Theorem 1.2]} with the same source extension as \textup{[\BookPlace{P188-t2.1}{P188}, Proposition 2.1]}. We specify why the equality version holds. At a fixed added field grid use \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1, part 3]} instead of its size-profile part, giving equality with the upper limiting value and the lower support in the source amplitude. The two-site comparison and the cancellation at a common size are unchanged, since at any varied field the upper limit along the selected sizes is bounded by the full upper limit there. Use the good amplitude points of \textup{[\BookPlace{P136-s5}{P136}, Section 5]} with no average in the size variable. The upper limit at these points tends to $p^+(t)$ by the uniform small-field bound. The supports pass to lower supports for $p^+$ and thus have the asserted slope. The proof of minimality, reality and cut stability in \textup{[\BookPlace{P188-s2.2}{P188}, Section 2.2]} applies to these same selections.
+
+Along every sequence $t\downarrow0$ of such points the kernels tend in $L^2$ to $C$. Indeed compactness and closedness of the real candidate equations, as in \textup{[\BookPlace{P161-t8.1}{P161}, Lemma 8.1]}, give a candidate at zero source of value $p^+(0)$, retaining the limiting endpoint separately at mass one. The vanishing source changes the terminal trace and its derivatives by $O(t^2)$ by the ordered bounds. The zero-source maximizing real candidate is unique by \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]}. Thus integrating \eqref{eq:plus} from zero proves the bound in \eqref{eq:upperprobe} using \eqref{eq:replace}.
+\end{proof}
+
+\section{Local observables under an extensive drive}\label{sec:drive}
+
+Fix $T>0$. Let the Hamiltonian at time $0\le t\le T$ be
+\begin{equation}\label{eq:drive}
+ D_h(t)=D+h\frac{t}{T}\sum_j \theta_j A_j,\qquad |\theta_j|\le1
+\end{equation}
+with deterministic coefficients. Use the propagator $V_h(0)=I$, $\partial_t V_h(t)=\ii V_h(t)D_h(t)$, and let $\alpha_t^h(B)=V_h(t)B V_h(t)^*$. At $h=0$ write $\alpha_t^0$. The initial Gibbs state is always $\rho$ for $D$. Define
+\begin{equation*}
+ \|B\|_{\rho,\avnorm}^2=\E\Tr\rho B^*B .
+\end{equation*}
+A spectator $P$ in the following lemma is a finite linear combination of products of deterministic contractions and bare real-time propagators $e^{\ii tD}$, with the sum of absolute coefficients and the total absolute time in each product bounded uniformly in $n$. We will use polynomials in empirical averages of real-time words as spectators.
+
+\begin{lemma}\label{lem:local}
+For any one-site contraction $B_i$ on a spin and its probe, and any such spectator, uniformly in $n,i,\theta_j$, $0\le t\le T$ and $|h|\le1$,
+\begin{equation}\label{eq:local}
+ \|(\alpha_t^h(B_i)-\alpha_t^0(B_i))P\|_{\rho,\avnorm}\le C|h|,
+\end{equation}
+with $C$ depending on $g,T$ and the spectator bounds.
+\end{lemma}
+
+The point of the estimate is that the perturbation in \eqref{eq:drive} has norm of order $n$. We give the derivative argument, adapting the row expansion of \textup{[\BookPlace{O046}{O046}, proof of Theorem 2.1]}.
+
+\begin{proof}
+\noindent\emph{Step 1. The norm to be propagated.}
+Permit any subset of active spins with bonds only among them, using the original denominator $\sqrt n$. Keep the free probes and the on-site drive at every site. Use $D,D_h(t),V_h(t)$ for the corresponding exponent and propagator. A propagator on a subinterval $[s,t]$ means $V_h(s)^*V_h(t)$, with the adjoint also permitted. Fix a time budget $L$ larger than $2T$ plus the spectator budget. Use products $Y$ of deterministic contractions, propagators on subintervals, bare real-time propagators, and $e^{wD}$ with $w\ge0$ and total $w$ equal to $1/2$. Require the total of the real lengths, including absolute bare times, to be at most $L-t$. Then $\|Y\|_2\le Z^{1/2}$ in Hilbert--Schmidt norm, $Z=\Tr e^D$, by Schatten H\"older. Use $\|X\|_{\avnorm}^2=\E\Tr X^* X$.
+
+With a dot denoting the derivative in $h$, consider a continuous common majorant $b(t)$ for
+\begin{equation}\label{eq:envelope}
+ \left\|Z^{-1/2}\dot\alpha_t^h(B_i)V_h(t)Y\right\|_{\avnorm}
+\end{equation}
+over all these choices, with $i$ active. The bound $2nT$ suffices at fixed $n$ by differentiation of the unitary propagator. We claim that another majorant is
+\begin{equation}\label{eq:volterra}
+ C_2+C_2\int_0^t b(s)\dd s ,
+\end{equation}
+where $C_2$ does not depend on $n$.
+
+\smallskip\noindent\emph{Step 2. Deletion of one row.}
+Delete all bonds meeting $i$ and use a superscript $\circ$ for the resulting system. Then $D-D^\circ=J$, with
+\begin{equation*}
+ J=\frac g{\sqrt n}\sum_{k\ne i\ {\rm active}}\sum_{a=1}^3 G_{ik}\sigma_i^a\sigma_k^a
+\end{equation*}
+using symmetric bond labels. The ratio $Z/Z^\circ$ is at least one by convexity in $J$ and tracelessness of the free physical spin at $i$. Put $U(t)=V_h(t)V_h^\circ(t)^*$ and $J_h(s)=\alpha_s^{h,\circ}(J)$. Since $U'=\ii U J_h$ in time,
+\begin{align}
+ \dot\alpha_t^h(B_i)
+ &=U(t)\dot\alpha_t^{h,\circ}(B_i)U(t)^*
+    +\left[\ii\int_0^t U(s)\dot J_h(s)U(s)^*\dd s,\ \alpha_t^h(B_i)\right].
+ \label{eq:row}
+\end{align}
+The first term has norm at most $2T$ since the spin and probe at $i$ are isolated. In the commutator use $\alpha_t^h(B_i)V_h(t)=V_h(t)B_i$ and
+\begin{equation*}
+ U(s)^* V_h(t)=V_h^\circ(s)\big(V_h(s)^* V_h(t)\big).
+\end{equation*}
+Dropping left contractions and replacing $Z$ by $Z^\circ$, we thus only need bounds for
+\begin{equation}\label{eq:row2}
+ \left\|(Z^\circ)^{-1/2}\dot J_h(s)V_h^\circ(s)Y'\right\|_{\avnorm},
+ \qquad Y'=\big(V_h(s)^*V_h(t)\big)B'Y,\qquad B'=I\ \text{or}\ B_i .
+\end{equation}
+The remaining real length in $Y'$ is at most $L-s$. In each summand of $\dot J_h(s)$ the coefficient of $(g/\sqrt n)G_{ik}$ is a sum over $a$ of
+\begin{equation}\label{eq:dotJ}
+ \dot\alpha_s^{h,\circ}(\sigma_i^a)\alpha_s^{h,\circ}(\sigma_k^a)
+     +\alpha_s^{h,\circ}(\sigma_i^a)\dot\alpha_s^{h,\circ}(\sigma_k^a).
+\end{equation}
+The first product is uniformly bounded by $2T$. In the second, the undifferentiated factor is a contraction, and the derivative at $k$ is of exactly the form needed in \eqref{eq:envelope}.
+
+\smallskip\noindent\emph{Step 3. Expansion of the spectators.}
+Expand every propagator and positive exponential of $Y'$ around the system with row deleted. For degree $m$ in $J$ the total variation of the time weights is at most $(L+1/2)^m/m!$ by ordered Duhamel expansion and the multinomial formula. This applies to the driven propagators as well, because the deleted and full instantaneous Hamiltonians differ by the same $J$ at all times. At fixed times, indices and axes the remaining factors are deleted-system products of the admissible kind, with extra deterministic contractions. In particular \eqref{eq:dotJ} followed by the factors in \eqref{eq:row2} has averaged norm at most $2T+b(s)$ before summing the axes and Gaussian row. These coefficients, including $(Z^\circ)^{-1/2}$, are independent of that row.
+
+There are $m+1$ row variables including the one in $\dot J_h$. In the squared norm Wick pairing leaves at most $n^{m+1}$ assignments for each of the $(2m+1)!!$ pairings. Cauchy--Schwarz on each coefficient pair and the count cancel the factor $n^{-(m+1)}$. Thus \eqref{eq:row2} is at most
+\begin{equation*}
+ (2T+b(s))\sum_{m\ge0}(3g)^{m+1}\sqrt{(2m+1)!!}
+                    \frac{(L+1/2)^m}{m!} .
+\end{equation*}
+The series converges and justifies the expansion in averaged norm. This proves \eqref{eq:volterra} with a larger constant. Iterating from $2nT$ and then letting the iteration number tend to infinity at fixed $n$ gives a bound $C_2 e^{C_2 t}$ uniform in $n$. Take $Y=V_h(t)^*P e^{D/2}$ term by term, and integrate in $h$ to prove \eqref{eq:local}.
+\end{proof}
+
+\section{A localized trial state}\label{sec:phase}
+
+We now work along a subsequence with the thermal mixture of Section~\ref{sec:main}. For a one-site word $X$ in Pauli marks at finitely many real times, let
+\begin{equation*}
+ M_n(X)=\frac1n\sum_{i=1}^n X_i
+\end{equation*}
+with the evolution from $K_n$. We use $X_i$ here for a word at site $i$, reserving the probe Pauli matrix $X_i$ for the expressions in \eqref{eq:probe}. Let $P$ be a polynomial in the numbers $\omega(X)$ and their conjugates, for a fixed finite list of words at rational times. Form $P_n^\circ$ by replacing these evaluations by the empirical operators and their adjoints, with fixed order in each monomial. These are spectators of Lemma~\ref{lem:local}, tensored with the identity on the probes. By multiplying $P$ by a constant we may suppose $\|P_n^\circ\|_{\op}\le1$. Write
+\begin{equation*}
+ z_n=\Tr\rho (P_n^\circ)^* P_n^\circ,\qquad b_P=\Eph|P(\omega)|^2 .
+\end{equation*}
+By the distinct-site mixture formula, $\E z_n\to b_P$. Indeed expand the empirical sums and discard repeated site choices at $O_P(1/n)$ cost using the operator norm bound. The same rule applies with an additional average over a site carrying a fixed word of real-time marks in the same trace.
+
+\begin{lemma}\label{lem:entropy}
+For the state $\rho_P=P_n^\circ\rho(P_n^\circ)^*/z_n$ when $z_n>0$,
+\begin{equation}\label{eq:entbound}
+ \E z_n\operatorname{Ent}(\rho_P\mid\rho)\le C_P .
+\end{equation}
+Take the left integrand to be zero when $z_n=0$.
+\end{lemma}
+\begin{proof}
+Put $B=\rho^{1/2}(P_n^\circ)^*P_n^\circ\rho^{1/2}\preceq\rho$. Since $B$ and $z_n\rho_P$ have the same nonzero eigenvalues,
+\begin{equation*}
+ \Tr(z_n\rho_P)\log(z_n\rho_P)=\Tr B\log B\le\Tr B\log\rho .
+\end{equation*}
+The inequality follows by operator monotonicity of the logarithm, with positive regularization if needed. Subtracting the remaining terms in the relative entropy gives
+\begin{equation*}
+ z_n\operatorname{Ent}(\rho_P\mid\rho)
+ \le\Tr\rho(P_n^\circ)^*[P_n^\circ,D]-z_n\log z_n .
+\end{equation*}
+The first term has bounded expected absolute value by Cauchy--Schwarz and the one-derivative bound in \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2, Step 2]}. To see the uniformity explicitly, commute $K_n$ through each empirical monomial and its propagators, leaving one commutator with a Pauli mark at a specified site. The commutator contains that site's Gaussian row with coefficients bounded by $2g/\sqrt n$ per axis. Delete that row in each remaining propagator and in $e^{K_n/2}$ on the right, as in the proof of Lemma~\ref{lem:local}. The normalized Hilbert--Schmidt norm averaged in squared mean at order $m$ is bounded by
+\begin{equation*}
+ C_P(3g)^{m+1}\sqrt{(2m+1)!!}\,(L_P+1/2)^m/m!
+\end{equation*}
+for a fixed time budget $L_P$. The row variables are paired exactly as in Step 3 there. This is summable independently of the sites in the empirical monomial. Averaging the monomials proves the required bound. The free probe exponent commutes with every spectator here, and $-z_n\log z_n\le1/e$.
+\end{proof}
+
+Take now $\theta_j=1$ in \eqref{eq:drive} at every site. Define a possibly subnormalized expectation
+\begin{equation*}
+ \mathcal E_n(B)=\E\Tr\rho(P_n^\circ)^* B P_n^\circ .
+\end{equation*}
+The following identity gives the linear response to this drive, with an error uniform in size at a fixed time horizon.
+
+\begin{lemma}\label{lem:linear}
+For every fixed $T$, uniformly in $i,n,0\le t\le T$ and $|h|\le1$,
+\begin{equation}\label{eq:linear}
+ \mathcal E_n(\alpha_t^h(A_i))=
+ \ii h\int_0^t \frac{s}{T}
+       \mathcal E_n\big([\alpha_s^0(A_i),\alpha_t^0(A_i)]\big)\dd s+O_{P,T}(h^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use as a background the drive with coefficient $\theta_i=0$ and every other coefficient one, denoting its evolution by $\widehat\alpha_t$. Since the free probe at $i$ sees no coupling in this background, $\mathcal E_n(\widehat\alpha_t(A_i))=0$ by its off-diagonal mark. Switch on only the remaining local term $h(t/T)A_i$. The unitary interaction expansion at first order gives
+\begin{equation*}
+ \alpha_t^h(A_i)=\widehat\alpha_t(A_i)
+ +\ii h\int_0^t \frac{s}{T}[\widehat\alpha_s(A_i),\widehat\alpha_t(A_i)]\dd s
+ +O_T(h^2)
+\end{equation*}
+in operator norm. For example differentiate the product of the full propagator with the adjoint of the background propagator. Its time generator on the right is $\ii h (s/T)\widehat\alpha_s(A_i)$ of norm at most $|h|$, which gives this expansion and the uniform error.
+
+To replace the two driven marks in the commutator by bare marks inside $\mathcal E_n$, use the Cauchy--Schwarz inequality for the two vectors with right factor $P_n^\circ\rho^{1/2}$. Both marks are Hermitian contractions and the squared mean norm of the difference on this vector is $O_{P,T}(h^2)$ by Lemma~\ref{lem:local}. The product expectation changes by $O_{P,T}(|h|)$, proving \eqref{eq:linear}. In particular a second uniform derivative bound with respect to the extensive drive is unnecessary.
+\end{proof}
+
+\begin{proposition}\label{prop:response}
+Suppose for a given $g$ and a given $r,v$ that the limsup in \eqref{eq:upperprobe} is at most $b/2$ for a finite number $b$. Let $\nu_{\omega,r,v}$ be the convolution of $\mu_{\omega,v}$ in \eqref{eq:scalar} with the two-point measure
+\begin{equation}\label{eq:nu}
+ \pi_r=\frac{\delta_r+e^r\delta_{-r}}{1+e^r}.
+\end{equation}
+Then
+\begin{equation}\label{eq:weighted}
+ \Eph |P(\omega)|^2
+ \left(\ip{\Rea C_\omega}{k_r vv\topT}-\nu_{\omega,r,v}(\{0\})\right)
+ \ \le\ b\,\Eph|P(\omega)|^2 ,
+\end{equation}
+where the expectation on the left includes both factors.
+\end{proposition}
+
+\begin{proof}
+\noindent\emph{Step 1. Work along the drive.}
+By the Gibbs variational principle at $D+hA$, use the trial state $V_h(T)^*\rho_P V_h(T)$ in each disorder sample with $z_n>0$. Its entropy is that of $\rho_P$. Multiplying the comparison by $z_n$ and averaging gives
+\begin{equation}\label{eq:gibbs}
+ \E z_n\log\frac{\Tr e^{D+hA}}{\Tr e^D}
+ \ge \mathcal E_n\big(\alpha_T^h(D+hA)-D\big)-C_P
+\end{equation}
+by Lemma~\ref{lem:entropy}, with the expectation on the left applied to the product. Both log traces have variance $O_g(n)$ by Gaussian Poincar\'e, since each bond derivative is bounded by $3g/\sqrt n$. Thus the left side divided by $n$ differs from $(\E z_n)(P_n(h)-p_n(g))$ by at most $O_g(n^{-1/2})$.
+
+Since $D_h(0)=D$, $D_h(T)=D+hA$ and the commutator with its own instantaneous generator vanishes,
+\begin{equation*}
+ \alpha_T^h(D+hA)-D=\frac hT\int_0^T \alpha_t^h(A)\dd t .
+\end{equation*}
+Inserting Lemma~\ref{lem:linear} into \eqref{eq:gibbs} and dividing by $nh^2$ gives
+\begin{align}
+ (\E z_n)\frac{P_n(h)-p_n(g)}{h^2}
+ &\ge\frac{\ii}{T^2}\int_0^T\int_0^t s\,
+       \frac1n\sum_i\mathcal E_n\big([\alpha_s^0(A_i),\alpha_t^0(A_i)]\big)\dd s\dd t
+       -C_{P,T}|h|-\frac{C_{P,g}}{\sqrt n\,h^2}.
+ \label{eq:work}
+\end{align}
+
+\smallskip\noindent\emph{Step 2. The component spectral measure.}
+For fixed $s,t$, the average of the product in this last integrand, in the order $s,t$, tends to
+\begin{equation}\label{eq:char}
+ \Eph\left[|P(\omega)|^2\int e^{\ii(t-s)x}\nu_{\omega,r,v}(\dd x)\right].
+\end{equation}
+Indeed the spectator acts on the spins alone. The independent free probe contributes its two-mark function, with measure $\pi_r$ by the free eigenbasis calculation. For the spin factors expand the empirical words. Repeated site choices are negligible and the remaining products have the limits of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}, with the two specified spin marks at the extra site. By stationarity their component value is the first function in \eqref{eq:scalar} at $t-s$. This gives \eqref{eq:char}. In the opposite order the complex exponential is conjugated.
+
+The integrands are uniformly bounded. Send $n\to\infty$ on the mixture subsequence at fixed $h>0,T$, and then $h\downarrow0$. The assumed upper bound and $\E z_n\to b_P$ give
+\begin{equation*}
+ \frac b2\, b_P\ \ge\
+ \Eph\left[|P(\omega)|^2
+      \int \left(-\frac2{T^2}\int_0^T\int_0^t s\sin((t-s)x)\dd s\dd t\right)
+                 \nu_{\omega,r,v}(\dd x)\right].
+\end{equation*}
+For $x\ne0$ the parenthesis is $-x^{-1}(1-\operatorname{sinc}^2(Tx/2))$, where $\operatorname{sinc}(z)=\sin(z)/z$ and $\operatorname{sinc}(0)=1$. Its value at zero is zero. Both factors of the convolution obey the thermal reflection relation, so $\nu(-\dd x)=e^x\nu(\dd x)$ for $\nu=\nu_{\omega,r,v}$. Averaging the expression with its reflection gives
+\begin{equation}\label{eq:sinc}
+ \int \frac{e^x-1}{2x}\big(1-\operatorname{sinc}^2(Tx/2)\big)\nu(\dd x).
+\end{equation}
+The function $(e^x-1)/x$ is interpreted as one at zero. Its integral against $\nu$ is
+\begin{equation*}
+ \int_0^1 \int e^{u x}\nu(\dd x)\dd u
+   = \int_0^1 k_r(u)\,v\topT C_\omega(u)v\dd u
+   = \ip{\Rea C_\omega}{k_r vv\topT}\le1 .
+\end{equation*}
+The product in this calculation uses independence of the probe in the initial state. The last bound follows by interpolation between the two endpoint values one. Dominated convergence in \eqref{eq:sinc}, sending $T\to\infty$ last, gives half this integral less half the mass at zero. This proves \eqref{eq:weighted}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cone}]
+For fixed $v$ the measure $\Eph\mu_{\omega,v}$ has at most countably many atoms. Choose a countable dense set of $r>0$ avoiding these atoms and their negatives. Then $\nu_{\omega,r,v}(\{0\})=0$ almost surely. Use Lemma~\ref{lem:upper} in Proposition~\ref{prop:response} with $b=\ip C{k_r vv\topT}$. This gives
+\begin{equation*}
+ \Eph\left[|P(\omega)|^2\ip{\Rea C_\omega-C}{k_r vv\topT}\right]\le0
+\end{equation*}
+for every polynomial $P$ as above, by homogeneity removing its norm restriction. The rational-time moment coordinates and their conjugates form a countable family generating the component law. The scalar spectral measures and the indicated pairing are measurable in these coordinates by continuity and Fourier uniqueness. Polynomials in finitely many of these coordinates are dense in $L^2$ of the law by boundedness and approximation on the product of compact disks. Thus one can approximate the indicator of the set where the pairing is positive. The squares converge in $L^1$, proving the inequality almost surely at this $r,v$.
+
+Use a countable dense set of unit vectors and the indicated countable frequencies for each. Continuity in $r,v$ gives the assertion simultaneously for all $r\ge0$ and all unit vectors. Integrating against positive semidefinite spectral weights proves \eqref{eq:cone}. In particular the static probe is obtained by continuity, without dropping a possible atom at resonance.
+\end{proof}
+
+\section{The energy and the two-replica overlap}\label{sec:energy}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:response}]
+For $B_{ij}=\s_i\cdot\s_j$ Gaussian integration by parts gives
+\begin{equation}\label{eq:energy}
+ p_n'(g)=\frac g{n^2}\sum_{i<j}\E\left(
+    \int_0^1\Tr\rho_n^{1-u} B_{ij}\rho_n^u B_{ij}\dd u
+    -(\Tr\rho_n B_{ij})^2\right).
+\end{equation}
+The first term divided by $g/2$ tends on the mixture subsequence to
+\begin{equation*}
+ \Eph[C_\omega,C_\omega]
+     =\Eph\left(\|\Rea C_\omega\|^2-\|\Ima C_\omega\|^2\right),
+ \qquad [X,X]=\int_0^1\sum_{a,b}X^{ab}(u)^2\dd u .
+\end{equation*}
+Indeed at two distinct sites the two ordered pairs have the same time ordering, so their entries multiply without conjugation in the same component by \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}. Trace H\"older gives bounded domination in $u$. The second term divided by $g/2$ equals $I_n+O(1/n)$ before subtraction, by expanding the squares in \eqref{eq:overlap}.
+
+The pressure limit $p$ has derivative $p'(g)=g(\|C\|^2-\cI)/2$ by \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]}, using the left derivative at $9/5$. Through $g_c$ the same formula follows independently by \textup{[\BookPlace{P221}{P221}]} and stationary differentiation of the annealed branch, using the derivative from the left at $g_c$. Convexity gives $\liminf_n p_n'(g)\ge p'_-(g)$. Consequently
+\begin{equation}\label{eq:energyineq}
+ \limsup_n I_n\le\cI+\Eph\left(\|\Rea C_\omega\|^2-\|\Ima C_\omega\|^2\right)-\|C\|^2 .
+\end{equation}
+This uses the limsup on the given subsequence. At interior differentiability points the derivative actually converges, though the one-sided bound suffices.
+
+By \eqref{eq:cone} with $U=\Rea C_\omega$,
+\begin{equation}\label{eq:proj}
+ \|\Rea C_\omega\|^2\le\ip C{\Rea C_\omega},\qquad
+ \|C-\Rea C_\omega\|^2\le \|C\|^2-\|\Rea C_\omega\|^2
+\end{equation}
+almost surely. Applying \eqref{eq:proj} to \eqref{eq:energyineq} proves \eqref{eq:joint}. We also record the consequence
+\begin{equation}\label{eq:strong}
+ \ip C{C-\Rea C_\omega}\le\|C\|^2-\|\Rea C_\omega\|^2 .
+\end{equation}
+When $\cI=0$, \eqref{eq:joint} forces $C_\omega=C$ almost surely. The averaged empirical two-mark function at volume $n$ is
+\begin{equation*}
+ C_n^{ab}(u)=\frac1n\sum_i\E\Tr\rho_n^{1-u}\sigma_i^a\rho_n^u\sigma_i^b.
+\end{equation*}
+Its entries are bounded by one and converge pointwise to $C^{ab}(u)$ on every mixture subsequence, giving the asserted $L^2$ convergence. More generally the kernel before the disorder average also converges in squared mean $L^2$ here. Expand the squared entries of the empirical average in two replicas. Distinct sites give the products of the two component marginal kernels, both almost surely $C$, by \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]} for two replicas and the one-replica conclusion. Coincidences cost $O(1/n)$, proving the squared mean assertion.
+\end{proof}
+
+For the lower bound we give a scalar criterion that does not require full support of the variational law.
+
+\begin{proposition}\label{prop:criterion}
+If $0<4g\le7.2$ and
+\begin{equation}\label{eq:criterion}
+ d\left(\overline{c_g}-\frac1g\right)>\int_0^1 q_g(a)^2\dd a ,
+\end{equation}
+then both bounds of \eqref{eq:lower} hold.
+\end{proposition}
+\begin{proof}
+Suppose $I_n\to0$ on a subsequence and pass to a further thermal mixture. By the zero-frequency test \textup{[\BookPlace{O046-t12.4}{O046}, Theorem 12.4]} in Pauli units,
+\begin{equation}\label{eq:zero}
+ g\,\overline{\Rea C_\omega}\preceq\Id\qquad\text{almost surely}.
+\end{equation}
+This conversion uses $\beta=4g$ and the factor four from two spin marks. The hypotheses are precisely the unperturbed mixture and vanishing of \eqref{eq:overlap}. The scalar saddle in \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]} is a real candidate at its reduced endpoint. Thus $C-d\Id$ is physical. Use \eqref{eq:cone} at $U=C-d\Id$ and then \eqref{eq:zero} to obtain
+\begin{equation*}
+ \ip C{C-\Rea C_\omega}
+ \ge d\tr\big(\overline C-\overline{\Rea C_\omega}\big)
+ \ge 3d\left(\overline{c_g}-\frac1g\right).
+\end{equation*}
+But by \eqref{eq:strong} and \eqref{eq:energyineq} the expectation of the left side is at most $\cI=3\int_0^1 q_g(a)^2\dd a$. This contradicts \eqref{eq:criterion}. The equivalence in \textup{[\BookPlace{O046-t12.5}{O046}, Theorem 12.5]} of vanishing centered and uncentered overlaps on any subsequence gives the other bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every subsequence has a further mixture so \eqref{eq:joint} proves \eqref{eq:upper} on the full sequence. For $g\le g_c$ the right side vanishes. The centered quantity is at most the uncentered one, by orthogonal projection off the constant vector in the matrix of two-site spin expectations, as in \textup{[\BookPlace{O046-t12.5}{O046}, Theorem 12.5]}.
+
+Take $g_c<g\le9/5$. The scalar candidate in \textup{[\BookPlace{P178}{P178}]} has $d>0$ and no added jump at one. We prove
+\begin{equation}\label{eq:marginal}
+ \overline{c_g}-\int_0^1 q_g(a)\dd a=\frac1g,\qquad
+ 0<q_g(a)<d\quad\text{for all sufficiently small } a>0 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 1. Behavior near zero.}
+Use the scalar covariance clock $0\le t\le d$, its inverse mass $u(t)$ with quantile $q_g$, the remaining function $F_t$, and the tilted field $H_t$ of \textup{[\BookPlace{P135}{P135}]}, ending at $F_d=\log Z_g(c_g-d,\cdot)$. Write $m_t,L_t$ for its gradient and Hessian at $H_t$. The cut equations and stability apply before and after every jump. In particular $\E|m_t|^2=3t$ and $g^2\E\tr L_t^2\le3$ at each cut, by testing with $\Id$. The initial value $q_g(0)$ is zero by \textup{[\BookPlace{P161-t1.2}{P161}, Theorem 1.2]}.
+
+We record how the opening argument of \textup{[\BookPlace{O061-t3.1}{O061}, Theorem 3.1]} applies here using only the two cut tests, so that no variation to masses larger than one is needed. If $q_g$ begins with a jump to $b>0$ at a positive mass $v$, then $H_b=g\sqrt b X$ for a standard normal $X$ tilted by $\exp V(X)$ with $V(x)=v F_b(g\sqrt b x)$. The terminal bath $(c_g-d)\Id$ is scalar physical. By the radial monotonicity in \textup{[\BookPlace{O061-s3}{O061}, Section 3]}, $V$ is smooth, convex, radial with $V'(r)/r$ nonincreasing. Its first two derivatives are bounded by the mark and recursion bounds, and it is nonconstant by the end cut. The cut at $b$, and Gaussian integration by parts followed by the Hessian recursion at zero, give
+\begin{align*}
+ \E|\nabla V(X)|^2&=3v^2g^2b^2,\qquad
+ \E|\nabla^2 V(X)|^2\le3v^2g^2b^2,\\
+ \E[X\cdot\nabla V(X)]&=\E[\Delta V(X)+|\nabla V(X)|^2]
+        =vg^2 b\tr L_0\le3vgb .
+\end{align*}
+The last inequality is stability at zero. These are precisely the two inequalities excluded by \textup{[\BookPlace{O061-t3.2}{O061}, Lemma 3.2]}. Thus there are positive cut values of $t$ tending to zero. In particular $q_g(a)>0$ for every $a>0$, and $q_g(a)<d$ near zero by right continuity.
+
+\smallskip
+\noindent\emph{Step 2. The averaged Hessian.}
+Set $h(t)=\E|m_t|^2/3-t$. This function vanishes at every point in the support of $\dd u$ by the cut equations and continuity, and at $0,d$. The gradient martingale and Hessian drift give
+\begin{equation*}
+ h'(t)=g^2\E\tr L_t^2/3-1,\qquad
+ \partial_t \E L_t=-g^2 u(t)\E L_t^2=-u(t)(1+h'(t))\Id .
+\end{equation*}
+The first identity holds continuously and the second almost everywhere, with an absolutely continuous mean Hessian. The last equality uses rotational symmetry. The cut values approaching zero give $h'(0)=0$, so $L_0=\Id/g$ by positivity and radial symmetry. Integration by parts gives $\int_0^d u h'=0$, including when there are gaps in the support. At the terminal point the integrated two-mark identity gives $\E L_d=(\overline{c_g}-d)\Id$, after subtracting the mean outer product $d\Id$. Integrate the drift and use $\int_0^d u(t)\dd t=d-\int_0^1 q_g(a)\dd a$ to conclude \eqref{eq:marginal}.
+
+Now the difference of the two sides of \eqref{eq:criterion} equals $\int_0^1 q_g(a)(d-q_g(a))\dd a>0$. Proposition~\ref{prop:criterion} proves \eqref{eq:lower}. Finally near $g_c$ the saddle agrees with the local one by uniqueness and the scalar restriction of \textup{[\BookPlace{P110-t1.2}{P110}, Theorem 1.2]}. The mass at $d$ is $1-O(d)$ and $d=(gm(g)-1)/g+O((g-g_c)^2)$ by \textup{[\BookPlace{P117-t1.1}{P117}, Theorem 1.1]}. Hence $\cI=3d^2+O(d^3)$, as asserted.
+\end{proof}
+
+
+\end{document}

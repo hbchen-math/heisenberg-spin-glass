@@ -1,0 +1,350 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\gm}{\operatorname{gm}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\signs}{\mathcal E}
+\newcommand{\pbar}{\bar p}
+\title[Walk counts for the Heisenberg glass]{The pressure of the quantum Heisenberg glass from signed walks on binary strings}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O114}\par\smallskip
+{\raggedright\Large\bfseries The pressure of the quantum Heisenberg glass from signed walks on binary strings\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A sequence of polynomials with positive algebraic coefficients encodes the quenched pressure curve. The coefficients are geometric means of sums of squares of signed walk counts. The boundary of convergence of one power series gives the upper limiting pressure at every temperature, with a finite-size error bound before taking the radius. Given existence of the thermodynamic limit, consecutive polynomials recover the inverse pressure by an ordinary ratio limit, including at corners. The same polynomials give the ground energy and the canonical internal energy. They require no thermal order parameter. There is also a rational series using only interchanges on sparse graphs. Its polynomial of order $k$ takes $\exp(O(kL(k)))$ bit operations for arbitrarily slowly diverging $L$.
+\par\endgroup\smallskip
+
+
+\section{The counting formula}
+For $n\ge2$ let $\signs_n=\{-1,1\}^{\binom n2}$. Write $T_{ij}y$ for the binary string obtained by interchanging bits $i$ and $j$ of $y\in\{0,1\}^n$. Given $\epsilon\in\signs_n$, use the integer recursion
+\begin{align}
+ W_0(x,y)&=\1_{\{x=y\}},\nonumber\\
+ W_{k+1}(x,y)&=\sum_{i<j}\epsilon_{ij}
+        \big(2 W_k(x,T_{ij}y)-W_k(x,y)\big).\label{eq:walk}
+\end{align}
+Each step chooses an edge, with two ways to interchange its bits and one way to stay with opposite sign. Let $\gm_\epsilon$ denote the geometric mean over the whole finite set $\signs_n$. Define
+\begin{equation}\label{eq:polys}
+ b_{n,k}=\frac{\gm_\epsilon\big(\sum_{x,y} W_k(x,y)^2\big)}
+                      {2^n(16n)^k},
+ \qquad
+ P_k(x)=\frac1{(2k)!}\sum_{n=2}^{k^2+2} b_{n,k}x^n .
+\end{equation}
+For example $b_{n,0}=1$, $b_{n,1}=3(n-1)/32$ and $P_1(x)=3(x^2+2x^3)/64$. All coefficients displayed in the sum are positive algebraic numbers. These polynomials are specified by counting alone.
+
+Consider one independent standard normal $g_{ij}$ for each unordered pair. With $\Sop=\boldsymbol\sigma/2$ and ordinary trace, set
+\begin{equation*}
+ H_n=\frac1{\sqrt n}\sum_{i<j}g_{ij}\Sop_i\cdot\Sop_j,\qquad
+ p_n(\beta)=\frac1n\E\log\Tr e^{\beta H_n},\qquad
+ p^+(\beta)=\limsup_{n\to\infty}p_n(\beta).
+\end{equation*}
+Thus the physical Hamiltonian is $-H_n$. Put $\pbar^+=p^+-\log2$.
+
+\begin{theorem}[A single series]\label{th:radius}
+For every $\beta\ge0$,
+\begin{equation}\label{eq:radius}
+ \boxed{\displaystyle
+ p^+(\beta)=\log 2-\log\sup\left\{0<x<1:
+                    \sum_{k\ge0}P_k(x)\beta^{2k}<\infty\right\}.}
+\end{equation}
+The convention is that the supremum is one if the whole interval is admissible. In fact for $0\le\beta\le B$ and $n\ge2$,
+\begin{equation}\label{eq:qty}
+ \left|p_n(\beta)-\log2-
+ \frac1n\log\left(\sum_{k\ge0}b_{n,k}\frac{\beta^{2k}}{(2k)!}\right)\right|
+       \le C_B\sqrt{\frac{\log(2n)}n}.
+\end{equation}
+No thermodynamic convergence is assumed in these assertions.
+\end{theorem}
+
+For the rest of the conclusions we use just the following input from the earlier convergence section \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}.
+\begin{equation}\label{eq:input}
+ p_n(b)\longrightarrow p(b)\quad\text{for every } b\ge0 .
+\end{equation}
+We do not need the identification of any constrained pressure in that section. Put $\pbar=p-\log2$. For $a\ge0$ let $\beta(a)$ be the unique solution of $\pbar(\beta(a))=a$ on $[0,\infty)$. Its existence is proved below.
+
+\begin{theorem}[Ratio and inversion]\label{th:ratio}
+Assume \eqref{eq:input}. Then for every $a\ge0$,
+\begin{equation}\label{eq:ratio}
+ \boxed{\displaystyle \beta(a)=
+      \lim_{k\to\infty}\left(\frac{P_k(e^{-a})}{P_{k+1}(e^{-a})}\right)^{1/2}.}
+\end{equation}
+For a direct formula at a given $\beta>0$, let $x_k>0$ be the unique positive root of
+$\beta^{2k}P_k(x_k)=1$ for $k\ge1$. Then
+\begin{equation}\label{eq:roots}
+ p(\beta)=\log2-\lim_{k\to\infty}\log x_k .
+\end{equation}
+This convergence is uniform on every compact subinterval of $(0,\infty)$. For every $a_k\to\infty$ with $a_k/k\to0$, the maximal energy per spin satisfies
+\begin{equation}\label{eq:ground}
+ \boxed{\displaystyle
+ e_*=\lim_{n\to\infty}\frac{\E\lambda_{\max}(H_n)}n
+     =\lim_{k\to\infty}a_k
+       \left(\frac{P_{k+1}(e^{-a_k})}{P_k(e^{-a_k})}\right)^{1/2}.}
+\end{equation}
+In particular one may take $a_k=\sqrt k$. Both polynomials in each ratio have the same argument.
+\end{theorem}
+
+The temperature-dependent free energy is $-p(\beta)/\beta$ and its zero-temperature value is $-e_*$. Theorem~\ref{th:radius} identifies a boundary of convergence. Theorem~\ref{th:ratio} is stronger than a root test and uses the full convergence input. Neither result gives a useful bound on how large $k$ must be for a desired accuracy. In particular \eqref{eq:qty} controls an approximation at a given $n$, not the distance of $p_n$ to its limit. The recursions retain walks on arbitrarily many bits and the geometric mean can be very expensive. They give a combinatorial description of the value and do not select a thermal kernel. Section~\ref{sec:sparse} gives a less expensive rational series with the same limits.
+
+\section{A finite-size comparison}
+Write $H_n^\epsilon$ for $H_n$ with signs in place of Gaussians. The two-qubit identity $4\Sop_i\cdot\Sop_j=2T_{ij}-\id$ follows on the four basis vectors. The array in \eqref{eq:walk} is the matrix of $(4\sqrt n H_n^\epsilon)^k$. Squaring the entries and summing gives
+\begin{equation}\label{eq:ident}
+ b_{n,k}=\exp\E_\epsilon\log(2^{-n}\Tr (H_n^\epsilon)^{2k}).
+\end{equation}
+Distinct Pauli strings are orthogonal for normalized trace. Thus
+$2^{-n}\Tr(H_n^\epsilon)^2=3(n-1)/32$ for every signing. This proves positivity and fixes the normalization.
+
+Below, $C,c$ denote positive absolute constants which may change. A one-sign change of $H_n^\epsilon$ has operator norm at most $3/(2\sqrt n)$. Consequently each of
+\begin{equation*}
+ Y_k=\left(2^{-n}\Tr (H_n^\epsilon)^{2k}\right)^{1/(2k)}
+ \quad(k\ge1),\qquad Y_\infty=\|H_n^\epsilon\|_{\op}
+\end{equation*}
+has bounded differences at this scale by the triangle inequality for normalized Schatten norms. We will use the bounds
+\begin{align}
+ \Pp_\epsilon(|Y_k-\E_\epsilon Y_k|\ge t)&\le 2e^{-ct^2/n},\nonumber\\
+ c\sqrt n\le Y_1\le Y_k\le Y_\infty&\le Cn^{3/2},\qquad
+ \E_\epsilon Y_\infty\le C n .\label{eq:bd}
+\end{align}
+For the last bound consider each of the three axes separately. Its operator norm is the largest absolute value among $2^n$ signed sums with coefficients of magnitude $1/(4\sqrt n)$. The Gaussian or sign tail bound and a union bound give the assertion, also for Gaussian couplings.
+
+Write $y_k=\exp \E_\epsilon\log Y_k$. If $r=C_0\sqrt{n\log(2n)}$ with $C_0$ sufficiently large then
+\begin{equation}\label{eq:gm}
+ 0\le \E_\epsilon Y_k-y_k\le 2r .
+\end{equation}
+Indeed the claim is immediate when the mean is below $2r$. Otherwise $Y_k\ge\E_\epsilon Y_k-r$ except on a set of probability $\le(2n)^{-10}$. On that set its log differs from the logarithm of the mean by at most $C\log(2n)$ by \eqref{eq:bd}. Exponentiating gives \eqref{eq:gm}, increasing $C_0$ if needed.
+
+Let $M=\sum_{k\ge0}\beta^{2k}b_{n,k}/(2k)!$ and $Z=2^{-n}\Tr\cosh(\beta H_n^\epsilon)$. The convexity of the log of a sum of exponentials gives
+\begin{equation*}
+ \log M\le\E_\epsilon\log Z.
+\end{equation*}
+This holds first for a finite sum, then by monotone convergence. For the reverse inequality, truncate after $K=\lceil C_B n^2\rceil$ terms so that the tail in $Z$ is bounded by one for all signings, using $m!\ge(m/e)^m$ and \eqref{eq:bd}. With probability at least $1-(2n)^{-4}$, one has $Y_k\le y_k+3r$ for every $1\le k\le K$, enlarging $C_0$ depending on $B$. For $m=2k$ we have
+\begin{equation*}
+ \frac{(\beta Y_k)^m}{m!}
+ \le\max\left(1,\frac{(\beta y_k)^m}{m!}\right)
+       \left(1+\frac{3\beta r}{(m!)^{1/m}}\right)^m
+ \le M e^{3e\beta r}.
+\end{equation*}
+Summing and using the deterministic bound $\log Z\le C_B n^{3/2}$ on the exceptional event proves
+\begin{equation}\label{eq:log}
+ 0\le\E_\epsilon\log Z-\log M\le C_B\sqrt{n\log(2n)}.
+\end{equation}
+
+The logarithm of $Z$ lies between the average and the maximum of
+$\log(2^{-n}\Tr e^{\pm\beta H_n^\epsilon})$. These two variables have equal means by symmetry and standard deviations at most $C\beta\sqrt n$ by bounded differences. Finally changing signs to Gaussians in the expected log trace costs at most $C\beta^4$ in total. Indeed for Hermitian $A,V$ the fourth derivative in $u$ of $\log\Tr e^{A+uV}$ has absolute value at most $26\|V\|_{\op}^4$. For the trace itself, the ordered simplex formula and trace H\"older bound its $j$th derivative divided by the trace by $\|V\|_{\op}^j$. The fourth logarithmic derivative then gives the constant $1+4+3+12+6$. Taylor replacement through degree three matches the first three moments on every edge and sums the stated errors. This proves \eqref{eq:qty}.
+
+For $0<x<1$ consider $\sum_{n\ge2}x^n\sum_{k\ge0} b_{n,k}\beta^{2k}/(2k)!$. Its radius in $x$ is $e^{-\pbar^+(\beta)}$ by \eqref{eq:qty}. Removing the terms $n>k^2+2$ discards a summable family at every such $x$. Indeed for fixed $n$ the removed terms have $k<\sqrt n$ and their sum before weighting is at most $\exp(C_\beta\sqrt n\log(2n))$ by \eqref{eq:bd}. All remaining summands are nonnegative. Interchanging the sums proves Theorem~\ref{th:radius}.
+
+\section{The large-order limit}
+Suppose \eqref{eq:input} holds. The function $p$ is finite, convex and even by symmetry and the norm estimate. For $b>0$,
+\begin{equation}\label{eq:strict}
+ \pbar(b)\ge\frac12\E\log\cosh\left(\frac{b g}{4\sqrt2}\right)>0,
+ \qquad g\sim\mathcal N(0,1).
+\end{equation}
+Indeed take diagonal entries in the third-axis basis and use scalar Jensen on the spectral measure of each basis vector. This gives the classical sign model with coefficient $b/(4\sqrt n)$. Average out the edges within each half of a balanced split using convexity of the log partition function. Sum over the second half and use Jensen over uniform signs on the first half. Each resulting field is Gaussian of variance tending to $b^2/32$. This proves \eqref{eq:strict}, which with convexity proves strict increase and unboundedness on the positive half-line.
+
+Let $a>0$, $\beta=\beta(a)$, $m=2k$ and
+\begin{equation*}
+ S_k(a)=\sum_{n\ge2}e^{-an}b_{n,k}.
+\end{equation*}
+The series is finite by \eqref{eq:bd}. We claim
+\begin{equation}\label{eq:large}
+ \log S_k(a)=m\big(\log(m/\beta)-1\big)+o(m).
+\end{equation}
+The same estimate holds for $m!P_k(e^{-a})$ and the ratio of the two quantities tends to one. Indeed for any $0<b<\beta$, \eqref{eq:qty} gives, for all sufficiently large $n$ and all $k$,
+\begin{equation}\label{eq:upper}
+ e^{-an} b_{n,k}\le m!\,b^{-m}e^{-cn},\qquad
+ c=(a-\pbar(b))/2.
+\end{equation}
+The finite initial segment contributes at most $C_b^m$ times a constant. Stirling's formula and $b\uparrow\beta$ imply the upper estimate. The part with $n>k^2+2$ is negligible once the lower estimate holds.
+
+For the lower estimate choose a positive differentiability point $b$ of $p$ and put $u=p'(b)>0$. Use a size $n$ closest to $m/(bu)$. For $0<w<u$, with probability $\ge1-Ce^{-cn}$ in the signing, the interval $[n(u-w),n(u+w)]$ contains at least
+\begin{equation}\label{eq:band}
+ \tfrac12\exp\{n(p(b)-w-b(u+w))\}
+\end{equation}
+eigenvalues of $H_n^\epsilon$ with multiplicity. To see this, write $F_n^\epsilon(b)=n^{-1}\log\Tr e^{bH_n^\epsilon}$. At the three parameters $b,b\pm h$ with $0<h<b$ fixed, its mean converges to $p$ by Taylor replacement, and it has exponential concentration at any fixed positive tolerance by bounded differences. For small $h$ both secants at $b$ are within $w/2$ of $u$ with the stated probability, and $F_n^\epsilon(b)\ge p(b)-w$. In the spectral distribution proportional to $e^{bH_n^\epsilon}$, the upper tail is at most
+\begin{equation*}
+ \exp\{n(F_n^\epsilon(b+h)-F_n^\epsilon(b)-h(u+w))\}
+ \le e^{-nhw/2}.
+\end{equation*}
+The lower tail has the same bound by the left secant. At least half the mass remains in the interval, giving \eqref{eq:band}.
+
+On the good event, multiply the count in \eqref{eq:band} by $(n(u-w))^m/2^n$ to bound the normalized moment from below. On the exceptional event use $Y_k\ge Y_1$. Its effect on the logarithmic lower bound is $o(m)$ by \eqref{eq:bd}. Taking the geometric mean and using this one term of the sum gives
+\begin{equation*}
+ \liminf_{k\to\infty}
+ \left(\frac{\log S_k(a)}m-\log m+1\right)
+ \ge -\log b+\log(1-w/u)
+       +\frac{\pbar(b)-a-(1+b)w}{bu}.
+\end{equation*}
+First send $w$ to zero. Then take $b\to\beta$ through differentiability points. The inequality $bu\ge\pbar(b)$ keeps the denominator bounded away from zero. The chosen size belongs to the polynomial for all sufficiently large $k$. This proves \eqref{eq:large} and the claim about the cutoff even at a corner.
+
+\section{Consecutive orders}
+For each fixed $n$ the sequence $k\mapsto b_{n,k}$ is log convex by Cauchy--Schwarz on the spectrum followed by averaging the logarithms. Another Cauchy--Schwarz inequality gives log convexity of $S_k(a)$. Write $f(j)=\log S_j(a)$. For $l=\lfloor\delta k\rfloor$ and $0<\delta<1$,
+\begin{equation}\label{eq:sec}
+ \frac{f(k)-f(k-l)}l\le f(k+1)-f(k)
+       \le\frac{f(k+l)-f(k)}l .
+\end{equation}
+By \eqref{eq:large}, after subtracting $2\log(2k/\beta)$ the outer bounds are $O(\delta)+o_{k\to\infty}(1)$ for fixed small $\delta$. Sending $\delta$ down to zero proves
+\begin{equation*}
+ \frac{S_{k+1}(a)}{S_k(a)}
+       =\left(\frac{2k}{\beta}\right)^2(1+o(1)).
+\end{equation*}
+Restoring the factorials and the cutoff gives \eqref{eq:ratio} at $a>0$.
+
+At $a=0$, define $D_j=\sum_{n=2}^{k^2+2}b_{n,j}$ with the same cutoff for $j=0,k,k+1$. Log convexity gives $D_{k+1}/D_k\ge (D_k/D_0)^{1/k}$. Here $D_0=k^2+1$ and $D_k\ge (2k)!P_k(e^{-a'})$ for every $a'>0$. By \eqref{eq:large} and the cutoff estimate,
+\begin{equation*}
+ \limsup_k\sqrt{P_k(1)/P_{k+1}(1)}\le e\beta(a').
+\end{equation*}
+Let $a'\downarrow0$. This proves the endpoint. For \eqref{eq:roots}, \eqref{eq:large} gives $(2k)^{-1}\log P_k(e^{-a})\to-\log\beta(a)$ at every $a>0$. Testing on either side of $a=\pbar(\beta)$ proves the assertion by monotonicity. The resulting functions of $\beta$ are increasing, so convergence to the continuous limit is locally uniform by a finite grid.
+
+\subsection*{Which sizes contribute}
+Normalize the weights $b_{n,k}e^{-an}$ in the polynomial to a probability distribution on $n$. For each $a>0$ and $\beta=\beta(a)$, the variable $n/(2k)$ is exponentially concentrated in any fixed open neighborhood of the interval
+\begin{equation}\label{eq:int}
+ \left[\frac1{\beta p'_+(\beta)},\,\frac1{\beta p'_-(\beta)}\right].
+\end{equation}
+Indeed $(2k)^{-1}\log P_k(e^{-a})$ converges to $-\log\beta(a)$. Tilt $a$ to $a\pm h$ and apply exponential Markov on either side using the two derivatives of this limit. In particular, at a differentiability point,
+\begin{equation}\label{eq:energy}
+ p'(\beta)=\lim_{k\to\infty}
+ \frac{2k P_k(x)}{\beta xP'_k(x)},\qquad x=e^{-\pbar(\beta)}.
+\end{equation}
+The polynomial cutoff makes the exponentially small tails negligible for the first moment.
+
+\section{Zero temperature}
+The elementary bound
+\begin{equation*}
+ 0\le p_n(b)/b-\E\lambda_{\max}(H_n)/n\le(\log2)/b
+\end{equation*}
+and \eqref{eq:input} imply convergence of the maximal energy and $e_*=\lim_{b\to\infty}p(b)/b>0$ by \eqref{eq:strict}. The same comparison and Taylor replacement at each fixed $b$ give this limit for signs. By bounded differences applied separately to the maximal eigenvalues of $H_n^\epsilon$ and $-H_n^\epsilon$, $Y_\infty/n$ is within any fixed positive tolerance of $e_*$ except with exponentially small probability for large $n$. The logarithmic bounds in \eqref{eq:bd} imply
+\begin{equation*}
+ L_n=\E_\epsilon\log(Y_\infty/n)\longrightarrow \log e_*.
+\end{equation*}
+For all $j\ge1$ we have
+\begin{equation}\label{eq:maxmom}
+ n^{2j}e^{2jL_n-n\log2}\le b_{n,j}\le n^{2j}e^{2jL_n}.
+\end{equation}
+
+Fix $a=a_k\to\infty$, $a_k=o(k)$, and keep it fixed at the neighboring orders $j$ with $j/k$ tending to a strictly positive finite constant. Then
+\begin{equation}\label{eq:grow}
+ \log S_j(a)=2j\big(\log(2je_*/a)-1\big)+o(j).
+\end{equation}
+For the lower bound use $n$ nearest $2j/(a+\log2)$ in \eqref{eq:maxmom}. For the upper bound discard a fixed initial set of sizes at cost $C^{2j}$ and bound $L_n$ above by $\log e_*+\eta$ elsewhere. The sum of $n^{2j}e^{-an}$ is bounded by the maximum of $x^{2j}e^{-ax}$ on the positive half-line plus its integral $(2j)!/a^{2j+1}$, by unimodality. Stirling and $\eta\downarrow0$ prove \eqref{eq:grow}. The tail beyond $j^2+2$ is negligible by splitting $e^{-an}$ into two equal factors and applying the same estimate with $a/2$. Apply \eqref{eq:sec} with this common $a$ and \eqref{eq:grow}. This gives \eqref{eq:ground}.
+
+\section{One signing per size}
+There is a version with rational coefficients. At each $n$ use one signing $\epsilon(n)$ for every order. Replace $b_{n,k}$ by
+\begin{equation*}
+ \widehat b_{n,k}=\frac{\sum_{x,y}W_k(x,y)^2}{2^n(16n)^k}
+\end{equation*}
+at this signing. If the signings are sampled uniformly at each size, all conclusions concerning limits and the radius hold almost surely, with no independence needed between sizes. We give also a deterministic selection rule.
+
+For each $1\le j\le n^2$ compute $Y_j$ from \eqref{eq:walk} and let $m_j$ be its lower median over the signings. Choose the lexicographically first signing for which
+\begin{equation}\label{eq:choose}
+ |Y_j-m_j|\le 100\sqrt n\,\lceil\log_2(2n)\rceil
+ \quad\text{for every }1\le j\le n^2 .
+\end{equation}
+All comparisons involve real algebraic numbers. The standard bounded differences tail here is at most $2\exp(-16t^2/(9n))$ since the sum of squared differences is at most $9n/8$. In particular each median is within $2\sqrt n$ of its mean. A union bound gives a positive fraction of signings satisfying \eqref{eq:choose} and a summable failure probability. Thus randomly sampled signings satisfy it eventually almost surely.
+
+For either selection, \eqref{eq:gm} gives $|Y_j-y_j|\le C\sqrt n\log(2n)$ for $j\le n^2$ eventually. At each fixed $b>0$ the even series beyond order $n^2$ is bounded by one for sufficiently large $n$, for both tables, by \eqref{eq:bd}. The argument of \eqref{eq:log} in both directions now compares their log sums up to $O_b(\sqrt n\log(2n))$. This proves the radius assertion and convergence of the chosen normalized log cosh trace under \eqref{eq:input}. To prove \eqref{eq:large} for this table use the symmetric spectral measure assigning mass $2^{-n-1}$ to each eigenvalue and its negative. Its Laplace transform is the normalized cosh trace and it has the required even moments. The argument using three temperatures for \eqref{eq:band} applies deterministically to this measure. The rest of the ratio proof is unchanged. Finally its largest point divided by $n$ tends to $e_*$ by the elementary log-sum comparison at fixed $b$ followed by $b\to\infty$. This gives the ground formula as well.
+
+\smallskip
+For a check at small sizes, the accompanying script compares the two sides of the walk identity before taking a geometric mean. It uses integer Kronecker products for the three Pauli terms and enumerates all $1{,}098$ signings for $2\le n\le5$. All $5{,}490$ comparisons for $0\le k\le4$ agree. These checks verify the recursion and its scaling only.
+
+\section{A rational series using only interchanges}\label{sec:sparse}
+One can simplify the walks to a single kind of step and reduce the cost of computing the polynomials. We give a self-contained version using the cut comparison and permutation construction of \textup{[\BookPlace{O095}{O095}]}. In this section the graphs and signings are deterministic. The construction involves no $\beta$.
+
+Choose a nondecreasing integer function $L(k)$ on the positive integers with $1\le L(k)\le k$ and $L(k)\to\infty$. Put
+\begin{equation*}
+ r_n=\lfloor\sqrt{L(\lfloor\sqrt n\rfloor)}\rfloor,\qquad
+ d_n=2r_n,\qquad N_k=\max\{2,\lfloor k\sqrt{L(k)}\rfloor\}\quad(k\ge1).
+\end{equation*}
+On $n$ bits take $r_n$ permutations as below, each providing $n$ edge copies $\{i,\pi(i)\}$. Retain loops as well. Use one signing $\epsilon(n)$ chosen below. With $T_e$ the interchange for $e$, equal to the identity on a loop, set
+\begin{align}
+ A_0(x,y)&=\1_{\{x=y\}},\quad
+ A_{j+1}(x,y)=\sum_e\epsilon_e A_j(x,T_e y),\nonumber\\
+ \widetilde b_{n,j}&=\frac{\sum_{x,y}A_j(x,y)^2}{2^n(4d_n)^j},
+ \qquad
+ \widetilde P_k(x)=\frac1{(2k)!}\sum_{n=2}^{N_k}\widetilde b_{n,k}x^n .
+ \label{eq:sparse}
+\end{align}
+Take $\widetilde P_0=x^2$.
+
+\begin{theorem}\label{th:sparse}
+The radius formula \eqref{eq:radius} holds for $\widetilde P_k$. Under \eqref{eq:input}, the ratio, root, internal energy and ground energy formulas hold for the same polynomials, using sufficiently large orders. Given the values of $L$ through $k$, the coefficients of $\widetilde P_k$ can be computed exactly in $\exp(O(k L(k)))$ bit operations. The function $L$ may diverge arbitrarily slowly. This bound concerns the order of the series, with no error tolerance specified.
+\end{theorem}
+
+\subsection*{The permutations}
+Write $r=r_n$, $d=2r$, and $W$ for the sum of the $r$ permutation matrices and their transposes divided by $d$. We require
+\begin{equation}\label{eq:cut}
+ \delta=\frac1n\max_{u,v\in\{-1,1\}^n}|u^{\mathsf T}(W-\1\1^{\mathsf T}/n)v|
+ \le12/\sqrt r .
+\end{equation}
+Start with independent uniform permutations. For fixed $u,v$ put $S=\sum_{i,l}u_i v_{\pi_l(i)}$. Under exposure of one image at a time, two possible next images give conditional means of $S$ differing by at most four, by exchanging two images. The bounded interval exponential inequality yields $\E e^{t(S-\E S)}\le e^{2rnt^2}$. Put $b=1+1/\lceil\sqrt r\rceil$, $t=\log b$. At each step choose a next image minimizing the conditional expectation of the sum of $b^{S-\lfloor\E S\rfloor}$ over $u,v$, resolving ties by the smallest image. Its initial value is at most $4^n b e^{2rnt^2}$. Since both $u$ and $-u$ occur, at the end
+\begin{equation*}
+ |S-\E S|\le(n\log4+t+2rnt^2)/t\le12n\sqrt r .
+\end{equation*}
+Here $\E S$ denotes the original mean. Averaging over the two orientations gives \eqref{eq:cut}. For each sign pair the number of remaining positive $u$ positions mapped to positive $v$ positions is hypergeometric, so each conditional expectation is a finite rational sum computable in polynomial time per sign pair. Independent unused permutations multiply the expectations. Common denominators may use $(n!)^r$ and powers of the numerator and denominator of $b$ with exponents $O(nr)$. Thus the total work here is $4^n$ times a polynomial in $n,r$.
+
+\subsection*{The sign rule}
+For each $j=1,\ldots,n^2$, sort the integers $\sum_{x,y}A_j(x,y)^2$ over all $2^{nr}$ signings. At each end discard the first $\lfloor 2^{nr}/(8n^2)\rfloor$ entries, breaking ties lexicographically. Use the first signing in lexicographic order discarded by none of the lists. At least three quarters remain by a union bound.
+
+\subsection*{Comparison with the complete graph}
+Let $H'=(2\sqrt d)^{-1}\sum_e\epsilon_e T_e$. The coefficients in \eqref{eq:sparse} are normalized even moments of $H'$ for the chosen signing. First use independent uniform signs. Removing the scalar part, including loops, preserves the expected log trace. Replacement by independent Gaussians costs $O_\beta(1/d)$ per site by the fourth derivative bound. On every unordered pair of distinct sites the Gaussian coefficient of $\Sop_i\cdot\Sop_j$ has variance $W_{ij}$.
+
+For clarity, we give the qualitative comparison needed here. Write $D=W-\1\1^{\mathsf T}/n$ and interpolate the variances linearly from the constant matrix to $W$. Put $V_{ij}=\Sop_i\cdot\Sop_j$ and $V_{ii}=3I/4$. For the normalized Gibbs density $\rho$ of the interpolated exponent the derivative of the expected pressure is
+\begin{equation}\label{eq:interp}
+ \frac{\beta^2}{4n}\sum_{i,j}D_{ij}\E\left(
+ \int_0^1\Tr(\rho^{1-u}V_{ij}\rho^u V_{ij})\,\dd u
+       -(\Tr\rho V_{ij})^2\right).
+\end{equation}
+This is Gaussian differentiation in each variance. The diagonal terms cancel. For unit vectors $x_i,y_j$,
+\begin{equation*}
+ \left|\sum D_{ij}\langle x_i,y_j\rangle\right|
+             \le n\delta\sinh(\pi/2)
+\end{equation*}
+in a real Hilbert space. Indeed the signs of two projections of a standard Gaussian have correlation $(2/\pi)\arcsin\langle x_i,y_j\rangle$ by the angular formula. Invert by expanding the sine, using independent copies for each power. Orthogonal padding gives the result for vectors of norm at most one. The second term of \eqref{eq:interp} is controlled by this inequality on tensor squares of $(S_i^a\sqrt\rho)_a$.
+
+In an eigenbasis of $\rho$, with weights $p,q$, the first term uses the logarithmic mean $\sqrt{pq}\,f(\log(p/q))$, where $f(z)=\int_{-1/2}^{1/2}e^{uz}\,\dd u$. Multiply $f$ by a smooth even cutoff between zero and one equal to one on $[-R,R]$ and zero outside $[-2R,2R]$. The discarded weight is at most $(p+q)/R$, so the cost in \eqref{eq:interp} is $O(\beta^2/R)$ since $\sum_{ij}|D_{ij}|\le2n$. The truncated function has integrable Fourier transform, with norm $C_R<\infty$ by two integrations by parts. At frequency $v$ the matrix to estimate is
+\begin{equation*}
+ \Tr(\rho^{1/2+\mathrm i v}V_{ij}\rho^{1/2-\mathrm i v}V_{ij})
+ =\sum_{a,b}\langle S_i^a X S_i^b,S_j^a X S_j^b\rangle_{\rm HS},
+ \qquad X=\rho^{1/2-\mathrm i v}.
+\end{equation*}
+Its vectors have squared norm $9/16$. Apply the real bound to the real part. Integrating gives a pressure error at most $C\beta^2((1+C_R)\delta+1/R)$. Take $n\to\infty$ and then $R\to\infty$.
+
+\subsection*{The selected signing and the cutoff}
+Changing one sign changes $H'$ by $1/\sqrt d$ in operator norm. Thus all its normalized Schatten norms at orders $2j$ have deviations bounded by $2e^{-ct^2/n}$ under uniform signs. The sign rule ensures that each selected norm for $1\le j\le n^2$ lies within $C\sqrt{n\log(2n)}$ of its mean. Indeed the fraction strictly outside this interval can be made less than $1/(8n^2)$ on each side, so all such entries are discarded. A random signing satisfies the same bounds with probability $1-O(n^{-4})$ on enlarging $C$. Using the termwise comparison of Section 2 in both directions compares the selected log cosh trace with its expectation up to $O_\beta(\sqrt{n\log(2n)})$. The tail after $n^2$ is negligible for large $n$ since $\|H'\|_{\op}\le C n\sqrt d\le Cn^{3/2}$. The logs of the two ordinary traces at $\pm\beta$ have equal means and standard deviations $O_\beta(\sqrt n)$. Hence the selected normalized log cosh trace divided by $n$ differs from $p_n(\beta)-\log2$ by $o(1)$, at every fixed $\beta$.
+
+The selected operator norm is at most $C n$. This follows by testing the cosh trace at $\beta=1$ and using $\cosh u\ge e^{|u|}/2$. Write $m=2k$. The summands before the $x^n$ weight are therefore bounded by $(eC\beta n/m)^m$. At fixed $n$ the removed terms $n>N_k$ have $k=o(n)$ uniformly as $n\to\infty$, since $N_k/k\to\infty$. Their sum is at most $\exp(o(n))$, using $v\log(1/v)\to0$ and at most $n$ terms. This gives the radius. Under \eqref{eq:input}, the symmetric spectral measure proof of Section 6 applies since $N_k/k\to\infty$. In \eqref{eq:upper} the omitted tail now costs at most a constant times $m!\,b^{-m} e^{-cN_k}$, still negligible. The fixed-cutoff argument at zero uses $N_k$ nondecreasing and $\log N_k=o(k)$. In the proof of \eqref{eq:grow} the negligible tail follows as before from $N_j/j\to\infty$. Any finitely many sizes with identically zero selected moments of positive order may be dropped in that argument. At all sufficiently large sizes the selected norm divided by $n$ tends to $e_*>0$.
+
+Finally, for $n\le N_k$ we have $nr_n=O(kL(k))$. Given a signing, the table of walks is computed by \eqref{eq:sparse} in $4^n$ times a polynomial in $n,k$, using integers of polynomial bit length. Sorting the lists, computing the polynomials and the preceding permutation construction all fit the claimed time. This proves Theorem~\ref{th:sparse}.
+
+
+\end{document}

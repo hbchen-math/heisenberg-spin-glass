@@ -1,0 +1,202 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ipL}[2]{\langle #1,#2\rangle_{L^{-1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\allowdisplaybreaks
+\raggedbottom
+\title[Unique minimizing matrix paths]{Unique minimizing matrix paths with a strictly increasing exterior covariance}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A050}\par\smallskip
+{\raggedright\Large\bfseries Unique minimizing matrix paths with a strictly increasing exterior covariance\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a Gaussian log recursion with a convex terminal payoff and a quadratic cost in the cumulative covariance, a positive lower bound on the slope of the exterior covariance gives a quadratic growth estimate in $L^1$. The estimate is uniform in system size, the terminal Hessian and the regularization used to prove matrix path minimax. It is preserved by convex combinations, uniform limits and upper envelopes admitting the minimax theorem. We also prove a joint lower support in terminal amplitudes and arbitrary competing paths. These estimates permit additional fixed Gaussian coordinates at prescribed masses.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Use the setting of \textup{[\BookPlace{A099}{A099}]}. We recall the hypotheses needed here. There are finitely many species of weights $\pi_i>0$ summing to one. For an array of symmetric matrices $D=(D_i)$ write
+\[
+ |D|^2=\sum_i\pi_i\tr D_i^2,\qquad |D|_{L^{-1}}^2=\ip{D}{L^{-1}D},
+ \qquad \mathbf I=(I_d)_i .
+\]
+The operator $L$ is positive definite and self-adjoint for the weighted Frobenius inner product, with $LD\succeq0$ whenever $D\succeq0$ in componentwise matrix order. In particular we allow the action $Z\mapsto Z+\epsilon\tr(Z)I_d$, $\epsilon>0$, composed with the species operators of \textup{[\BookPlace{A099}{A099}]}. The same pairings on paths include the Lebesgue integral over $[0,1]$. Use $\|D\|_{L^{-1}}$ for the corresponding quadratic norm and $\|D\|_1=\int |D(r)|\,\mathrm dr$.
+
+Let $\cQ_T$ be the nondecreasing positive semidefinite paths $q$ on $[0,1)$ with $q(1-)\preceq T$. Use right-continuous representatives with $q(0-)=0$ and $q(1)=T$. Fix $k>0$ and suppose
+\begin{equation}\label{eq:ass}
+ \eta\in\cQ_T,\qquad \mathrm d\eta\succeq\alpha\mathbf I\,\mathrm dr,\qquad
+ T\succeq\eta(1-)+kL\mathbf I
+\end{equation}
+for some $\alpha>0$.
+
+In a finite system of $N$ sites, a spin field $h_a\in\R^d$ is attached to site $a$ of species $i$. Use the Gaussian log recursion on $q$ from a terminal function $f(h)$, convex and one-Lipschitz in each site field. At each mass $r$ integrate independent field increments of covariance $\Delta q_i(r)$ at the sites of species $i$, using $r^{-1}\log\mathbb E\exp(rf)$ with ordinary expectation at zero. Include the terminal increment to $T$ at mass one. We allow finitely many extra Gaussian coordinates with fixed covariance paths independent of the site fields, provided the terminal function is jointly convex and Lipschitz in all fields. Their Lipschitz bounds may depend on the finite system. Take the value from zero, divided by $N$, and allow an outside expectation over random terminal functions integrable at zero, with integrable expected absolute value of the resulting recursion. For random bounds on the extra Lipschitz constants assume finite second moments of those bounds.
+
+Allow additive constants, convex combinations and uniform limits in $C(\cQ_T)$ of these functions with site fractions $N_i/N$ tending to $\pi_i$ uniformly among the summands. Call the resulting functions $F$ and their objective
+\[
+ J(F,q;\eta)=F(q)+\frac1{4k}\|q-\eta\|_{L^{-1}}^2.
+\]
+Let $\cF$ be a compact nonempty family of them. All constants below are independent of $F$.
+
+\begin{theorem}\label{th:main}
+The minimax value is
+\begin{equation}\label{eq:minimax}
+ \min_{q\in\cQ_T}\max_{F\in\cF} J(F,q;\eta)
+ =\max_{\nu\in\mathcal P(\cF)}\min_{q\in\cQ_T}J(F_\nu,q;\eta),
+ \qquad F_\nu=\int F\,\mathrm d\nu .
+\end{equation}
+There is exactly one minimizing path $q$ on the left. It is the unique minimizer on the right for every maximizing $\nu$. There is $c>0$, depending only on $L$, the weights, $d$, $T$ and $\alpha$, such that for every such $\nu$ and every $p\in\cQ_T$,
+\begin{equation}\label{eq:growth}
+ J(F_\nu,p;\eta)-J(F_\nu,q;\eta)\ge\frac{c}{k}\|p-q\|_1^2 .
+\end{equation}
+The same growth bound applies to the left objective, and to the minimization for any one $F$.
+\end{theorem}
+
+\begin{corollary}\label{co:lip}
+For fixed $k,L,T,\cF$ the minimizing paths satisfy
+\[
+ \|q(\eta_1)-q(\eta_2)\|_1
+ \le C\|\eta_1-\eta_2\|_\infty
+\]
+if the two inputs satisfy \eqref{eq:ass} with the same $\alpha$. The value in \eqref{eq:minimax} has differential
+\[
+  \frac1{2k}\ipL{\eta-q(\eta)}{\mathrm d\eta}
+\]
+with error bounded by $C\|\mathrm d\eta\|_\infty^2/k$ along allowed changes preserving \eqref{eq:ass}.
+\end{corollary}
+\begin{proof}
+Add the two growth estimates, each with the other minimizer as competitor. Expand the costs and apply the $L^1$--$L^\infty$ bound for the pairing. Using the two minimizers again in the two elementary upper bounds on the value increments gives the differential assertion.
+\end{proof}
+
+In a smooth finite system the thermal and bond amplitudes can enter as an extra parameter $z$ in a convex domain, assuming joint convexity and smoothness of $f(z,h)$ including the extra fields and bounds on positive-order derivatives locally uniform in $z$ and uniform in the fields. The next lower support uses the original amplitude slope at the minimizing path. We first state it with the regularization
+\begin{equation}\label{eq:reg}
+ J_\delta(F,q;\eta)=J(F,q;\eta)+\frac\delta{4k}\|q'\|_{L^{-1}}^2,
+ \qquad q\in\mathcal A_T,
+\end{equation}
+where $\mathcal A_T$ consists of increasing $H^1$ paths with $q(0)=0$, $q(1)=T$ and $\delta>0$.
+
+\begin{theorem}\label{th:joint}
+Use a finite convex combination $F_z$ of smooth finite recursions as above, smooth exterior $\eta$ and strict endpoint allowance
+$T\succ\eta(1-)+kc_*L\mathbf I$ for $c_*$ an upper bound on $N_i/(N\pi_i)$ in all summands. Let $q$ minimize \eqref{eq:reg} at $z$. Then for all $z_1$ and all $p\in\mathcal A_T$,
+\begin{equation}\label{eq:joint}
+ J_\delta(F_{z_1},p;\eta)-J_\delta(F_z,q;\eta)
+ \ge \mathrm D_z F_z(q)[z_1-z]+\frac{c}{k}\|p-q\|_1^2
+\end{equation}
+with the same dependence of $c$ as in Theorem~\ref{th:main}. The estimate passes to limits with the indicated derivative replaced by any limit of the slopes on the left base points, provided the functions converge uniformly in the path at the two amplitudes.
+\end{theorem}
+
+\section{A uniform Hessian estimate}
+We detail the extensions of \textup{[\BookPlace{A099}{A099}]} used in the proof. Work first in the smooth finite setting of Theorem~\ref{th:joint}, with smooth positive definite covariance derivatives in the extra coordinates. On $C^1$ paths with $q'\succ0$, the Gaussian recursion has the first and second variation formulas
+\begin{align}
+ 2\,\mathrm D_q F_z(q)[D]&=-\ip{R}{D},\label{eq:first}\\
+ R'&\succeq\cT q',\qquad
+ 2\,\mathrm D^2 F_z(q)[(v,D),(v,D)]\ge-\ip{D}{\cT D}.\label{eq:second}
+\end{align}
+Here $D$ vanishes at both ends, $v$ is an amplitude direction and $R_i(r)$ is the sum of the expected outer products of conditional terminal site gradients after cut $r$, divided by $N\pi_i$, with the same mixture as $F_z$. The pointwise operator $\cT$ is positive for matrix order and self-adjoint. For a single recursion with remaining field Hessian $H$,
+\[
+ (\cT D)_i=\frac1{N\pi_i}
+      \sum_{a\in i}\mathbb E[(H\widehat D H)_{aa}],
+\]
+evaluated under the tilted law at each mass, with $\widehat D$ the direct sum of the site matrices and a zero block in the extra coordinates.
+
+Indeed the covariance variation on the augmented fields is $\widehat D$. The proofs of \textup{[\BookPlace{A099-s2}{A099}, Section 2]} give exactly \eqref{eq:first} and the second inequality in \eqref{eq:second}, since the augmenting coordinates have zero variation. The identity for $R'$ there acquires additional diagonal blocks of the sandwich of the extra covariance derivative between two copies of $H$. These blocks are positive semidefinite. This explains the inequality in \eqref{eq:second}. The regularity and step approximations of that section apply in the combined finite dimension.
+
+Every minimizer of \eqref{eq:reg} satisfies
+\begin{equation}\label{eq:crit}
+ q-\delta q''=\eta+k L R,\qquad q(0)=0,\quad q(1)=T .
+\end{equation}
+Indeed solving with the current $R$ on the right gives a feasible path since $L$ preserves order, $\tr R_i\le c_*$ and the endpoint allowance is strict. The chord from $q$ toward that path has nonpositive derivative and equality forces coincidence by \textup{[\BookPlace{A099-s3}{A099}, Section 3]}. The Dirichlet Green formula there shows that $a=q'$ is positive definite even at the endpoints. The proof uses only order preservation and commutation of the constant map $L$ with the scalar Green kernel. Define
+\[
+  w(r)=\frac{\alpha}{2(1+\sum_i\tr a_i(r))}.
+\]
+
+\begin{lemma}\label{le:uniform}
+At every solution of \eqref{eq:crit}, with $\eta'\succeq\alpha\mathbf I$,
+\begin{equation}\label{eq:strong}
+ 2k\,\mathrm D^2_{z,q} J_\delta[(v,D),(v,D)]\ge
+ \int_0^1 w(r)|D(r)|_{L^{-1}}^2\,\mathrm dr\ge c_0\|D\|_1^2 ,
+\end{equation}
+where
+$c_0=\alpha/(2\|L\|_{\rm op}(1+\sum_i\tr T_i))$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:second} and the differentiated equation \eqref{eq:crit},
+\[
+ a-\delta a''\succeq\eta'+k L\cT a\succeq w a+k L\cT a.
+\]
+Let $S^0$ be the Dirichlet inverse of $1-\delta\partial_r^2$ with zero boundary conditions, and $\cK=S^0(w I+k L\cT)$. Here $I$ is the identity operator on arrays. The Green kernel is nonnegative. Thus $a-\cK a$ dominates the solution of the homogeneous equation with boundary values $a(0),a(1)$. The latter is strictly positive on the closed interval by its hyperbolic sine formula. Consequently $\cK a\preceq(1-\gamma)a$ for some $\gamma>0$ that can depend on this particular problem. Positivity of $\cK$ gives operator norm at most $1-\gamma$ in the norm
+\[
+ D\longmapsto\inf\{t:-ta\preceq D\preceq ta\}
+\]
+of continuous paths. On $H^1_0$ with scalar product $\ipL{D}{E}+\delta\ipL{D'}{E'}$ the same operator is compact and self-adjoint. Indeed in this pairing $S^0$ cancels by integration by parts, $w$ is scalar, and $L^{-1}L\cT=\cT$ is self-adjoint in the original pairing. Compactness follows by factoring through the compact embedding in continuous paths. Its eigenfunctions are continuous, so all eigenvalues have modulus at most $1-\gamma$. The spectral theorem gives
+\[
+ \|D\|_{L^{-1}}^2+\delta\|D'\|_{L^{-1}}^2
+       -k\ip{D}{\cT D}
+ \ge\int_0^1 w|D|_{L^{-1}}^2\,\mathrm dr .
+\]
+This proves the first assertion by \eqref{eq:second}. Cauchy--Schwarz and
+$\int_0^1 w^{-1}=2(1+\sum_i\tr T_i)/\alpha$
+give the second.
+\end{proof}
+
+In particular the uniqueness and continuation proof of \textup{[\BookPlace{A099-s3}{A099}, Section 3]} applies. More explicitly, replace $F_z$ by $\theta F_z$ in \eqref{eq:reg} for $0\le\theta\le1$. The same argument applies with $\theta\cT$ and $\theta R$. At each solution the derivative of the fixed point equation is the identity minus a compact operator on $C^1$ directions vanishing at the endpoints. Its kernel is trivial by \eqref{eq:strong}. The implicit function theorem gives local uniqueness. Compactness of the solutions follows from the uniform right side bound in \eqref{eq:crit} for fixed $\delta$, the strict slope bound from the common terminal allowance and continuity of $R$. The number of solutions is locally constant from $\theta=0$ to one, hence is one. This also gives differentiability of the minimizing path in smooth parameter families.
+
+\section{A global remainder in the path variable}
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+Let $W$ be smooth, supported in $(0,1)$, with
+$\|LW'\|_{\infty,\mathrm{op}}\le\alpha/2$ in every species. For $0\le t\le1$ minimize the regularized objective with parameters $z_t=z+t(z_1-z)$ and $\eta_t=\eta+tLW$, and write $g(t)$ for the value and $q_t$ for the minimizer. Stationarity eliminates the derivative in $q_t$ from $g'$. Differentiating once more along this curve gives
+\[
+ 2k g''(t)
+ \ge \tfrac12 c_0\|\dot q_t\|_1^2
+       -2\ip{W}{\dot q_t}+\|W\|_L^2
+ \ge -C_0\|W\|_\infty^2,
+\]
+by \eqref{eq:strong} for slope $\alpha/2$. The calculation uses only a first derivative of $q_t$, since the first derivative of the objective in path directions is identically zero along the solutions. Compare $g(1)$ with the objective at $p$. Taylor's inequality and expansion of the endpoint costs yield
+\begin{align}
+ &J_\delta(F_{z_1},p;\eta)-J_\delta(F_z,q;\eta)
+ -\mathrm D_z F_z(q)[z_1-z]\nonumber\\
+ &\hspace{30mm}\ge
+ \frac1{2k}\left(\ip{W}{p-q}-C_1\|W\|_\infty^2\right).\label{eq:tilt}
+\end{align}
+All constants here depend only on the parameters of Theorem~\ref{th:main}.
+
+We give the choice of $W$ because a jump in $p$ is allowed after taking the limit. Set $D=p-q$ and $b=\|D\|_1$. Extend $D$ by zero outside $[0,1]$. Its supremum norm and total variation are bounded by a constant $C_T$ for every pair of paths, since positive semidefinite increments have norm at most their trace. For $b>0$ use the bounded function $Z=D/|D|$, zero at zeros. Convolve $Z$ with a smooth even probability kernel of support $[-\rho,\rho]$ obtained by dilation. The resulting function has norm at most one, derivative at most $C/\rho$, and pairing with $D$ at least $b-C_T\rho$ by translation in $L^1$ of the bounded-variation function $D$. Multiply by a smooth cutoff in $[0,1]$, equal to one on $[2\rho,1-2\rho]$, vanishing near both ends and with derivative at most $C/\rho$. This loses at most $4C_T\rho$. Take $\rho=c_2 b<1/8$ with $c_2$ sufficiently small. The resulting $Z_*$ satisfies $\ip{Z_*}{D}\ge b/2$ and $\|Z_*'\|_\infty\le C/b$. Thus $W=c_3 b Z_*$ meets the slope restriction for small fixed $c_3>0$. Reducing $c_3$ further in \eqref{eq:tilt} yields the claimed remainder. Use $W=0$ for $b=0$.
+
+Fixed extra covariance paths can be approximated by smooth ones of positive definite derivative, with atoms allowed in the limit. At every fixed finite system, convergence of the values and fixed amplitude derivatives follows by Gaussian rounding, as in \textup{[\BookPlace{A099-s2}{A099}, Section 2]}, applied in the combined dimension. Singular endpoints can first be made positive definite by a small addition and then restored by continuity. Uniformity over the compact physical path set follows from the common path Lipschitz bound on the values and the uniform derivative bounds at fixed system size, using secants. The compactness of the minimizing $H^1$ paths at fixed $\delta$ and the growth bound preserve uniqueness and \eqref{eq:joint}. The same proof works for outside expectations by finite convex combinations approximating the averages. In passing a derivative formula for such expectations we assume integrable local bounds on the derivatives, as holds at each fixed volume for Gaussian coefficients in a log trace.
+\end{proof}
+
+\begin{proof}[Passage to limits and proof of Theorem~\ref{th:main}]
+First take one $F$ and let smooth finite combinations $F_n$ approach it uniformly. Smooth the exterior path by writing $\eta=\alpha r\mathbf I+\eta_0$, then convolving the constant extension of $\eta_0$ using a nonnegative smooth probability kernel. This keeps the lower slope and does not increase the endpoint. Choose $k_n\to k$ from below with $k_n c_{*,n}<k$ to give strict endpoint allowance. Here $L\mathbf I$ is positive definite because the invertible order-preserving linear map $L$ takes the interior of the positive cone into itself. Choose $\delta_n\downarrow0$. Each regularized minimizer $q_n$ belongs to the compact set $\cQ_T$. Take a subsequence converging to $q$. In \eqref{eq:joint} use fixed $p\in\mathcal A_T$, drop the nonnegative derivative cost at $q_n$ on the right after moving that cost to the right, and pass to the limit. The set $\mathcal A_T$ is dense in $\cQ_T$ in $L^2$ by monotone piecewise linear interpolation, so the resulting inequality holds for all $p$. Using $z_1=z$ gives \eqref{eq:growth} for the single function. For two amplitudes the same passage gives the last assertion of Theorem~\ref{th:joint} along any subsequence with converging slopes.
+
+Every mixture $F_\nu$ is a uniform limit of finite mixtures by compactness. Thus its minimizer $q_\nu$ is unique and varies continuously in $\nu$ with the weak topology. The maximizer $\nu$ of the minimum exists. For $F\in\cF$, replace $\nu$ by $(1-t)\nu+t\delta_F$. The right derivative of the minimum at zero is $F(q_\nu)-F_\nu(q_\nu)$ by uniqueness, since the difference quotients are bounded between the differences at the old and new minimizers. This is nonpositive. Thus the mixture is supported on the functions attaining the maximum at $q_\nu$, proving \eqref{eq:minimax}. Any minimizer on the left must minimize each maximizing mixture by equality of the values. The single-function bound now proves \eqref{eq:growth} and its version for the maximum.
+\end{proof}
+
+\begin{remark}\label{re:interval}
+All estimates for the regularization also hold on $[a,1]$ for $0<a<1/2$, with the path fixed at zero before $a$ and regularized paths starting at zero at $a$. In this case keep the original Gaussian mass $r$ in each update. The Green kernel is translated to the shorter interval and the proof of \eqref{eq:strong} uses $\int_a^1 w^{-1}\le2(1+\sum_i\tr T_i)/\alpha$. For the tilt use functions supported in $(a,1)$, reducing $c_2$ by a fixed factor. The constants are uniform in $a$. The limiting unrestricted comparison follows as $a\downarrow0$ by testing fixed smooth competitors vanishing near zero, which are dense for the path norm.
+\end{remark}
+
+
+\end{document}

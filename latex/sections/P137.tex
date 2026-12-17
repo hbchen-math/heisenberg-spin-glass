@@ -1,0 +1,425 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\eD}{\mathsf D}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\spn}{\boldsymbol\sigma}
+\newcommand{\tnorm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Measurements of a purification]{Resolving the empirical thermal correlations by measurements of a purification}
+\hypersetup{pdftitle={Resolving the empirical thermal correlations by measurements of a purification}}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P137}\par\smallskip
+{\raggedright\Large\bfseries Resolving the empirical thermal correlations by measurements of a purification\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We construct random near-maximizing states for the Gibbs variational problem of the quantum Heisenberg glass. Each state's entire empirical two-time kernel is recorded to vanishing error, and within the canonical purification of that state the corresponding observables have vanishing variance. Their limiting first moments agree with the original Gibbs correlations. On qubits the same states can be chosen to have vanishing connected correlations between arbitrary fixed thermal words on distinct random sites. The records may remain random. The construction measures a vanishing fraction of real-time Pauli observables on a purification. A pair of primal and dual quadratic identities transfers the measured observables to the canonical purification of the conditional physical state. The qubit states can be chosen as an exact ensemble of the original Gibbs state with entropy of the record $o(N)$. No differentiability or uniqueness of a pressure profile is assumed.
+\par\endgroup\smallskip
+
+\raggedbottom
+
+\section{The states and their records}
+
+Take a quantum spin system with exponent $H$ on $N$ sites in the setting of \textup{[\BookPlace{P133-s6}{P133}, Section 6]}, including its optional tilted Gaussian law. Thus each term of the exponent is a deterministic Hermitian contraction times $d_e$, or one times $v_e G_e$ for independent standard real Gaussian coordinates before tilting. The term is supported on a set $e$ of bounded cardinality. The sums of $d_e+v_e^2$ over terms meeting a given site and over terms meeting a given pair of distinct sites are at most $L$ and $L/N$, respectively. Coefficients are nonnegative and terms may repeat. Assume the site dimensions are bounded. The primary example on $N$ qubits is
+\[
+ H=\frac{\beta}{4\sqrt N}\sum_{i<j} G_{ij}\,\spn_i\cdot\spn_j .
+\]
+Use ordinary trace. Write $Z=\Tr e^H$, $\rho=e^H/Z$, $V=\rho^{1/2}$, and for positive definite densities $\gamma$ use the notation
+\begin{align*}
+ \alpha_r^\gamma(A)&=\gamma^{\ii r} A\gamma^{-\ii r},&
+ T_z(\gamma;A,B)&=\Tr\gamma^{1-z} A^*\gamma^z B,\\
+ S(\gamma)&=-\Tr\gamma\log\gamma,&
+ \eD(\gamma\mid\rho)&=\log Z-\Tr\gamma H-S(\gamma).
+\end{align*}
+Here $r\in\R$, $0\le\Re z\le1$. The Hilbert space of matrices has the Hilbert--Schmidt inner product. On this space, a test $l$ consists of a real $r_l$ and deterministic single-site Hermitian unitaries $A_{li},B_{li}$, one pair at each site. The operators
+\begin{equation}\label{eq:obs}
+ \cX_{li}^\gamma W=\alpha_{-r_l}^\gamma(A_{li})\, W B_{li},
+ \qquad
+ \cX_l^\gamma=\frac1N\sum_i\cX_{li}^\gamma
+\end{equation}
+are Hermitian contractions. Individual summands are involutions. The construction tests real times along the middle line of the strip, since
+\begin{equation}\label{eq:mid}
+ \ip{\gamma^{1/2}}{\cX_{li}^\gamma\gamma^{1/2}}_{\HS}
+ =T_{1/2+\ii r_l}(\gamma;A_{li},B_{li}).
+\end{equation}
+The countable family of tests can include all Pauli pairs at rational real times.
+
+\begin{theorem}\label{thm:main}
+Given countably many tests there exist random records $y$ with probabilities $p_y$ and positive definite conditional densities $\gamma_y$ on the full physical spin system, constructed from $V$ and the tests. They use $o(N)$ binary measurement outcomes, with a separate independent random sample of their site locations. There are real numbers $c_{l,y}\in[-1,1]$ determined by the binary outcomes, such that
+\begin{align}
+ \E\sum_y p_y\,\eD(\gamma_y\mid\rho)&=o(N),\label{eq:cost}\\
+ \E\sum_y p_y\,\tnorm{(\cX_l^{\gamma_y}-c_{l,y})\gamma_y^{1/2}}_{\HS}^2
+ &\longrightarrow0\qquad\text{for each fixed }l.\label{eq:var}
+\end{align}
+The expectation includes the random locations and disorder. At each fixed test the records also recover the spectral law of $\cX_l^\rho$ in $V$. For every continuous $f$ on $[-1,1]$,
+\begin{equation}\label{eq:law}
+ \E_G\left|
+ \E_{\rm sites}\sum_y p_y f(c_{l,y})
+   -\ip{V}{ f(\cX_l^\rho)V}_{\HS}
+ \right|\longrightarrow0 .
+\end{equation}
+Here $\E_G$ is expectation in the stipulated disorder law. For any fixed $z$ in the closed strip and deterministic single-site contractions $A_i,B_i$,
+\begin{equation}\label{eq:first}
+ \E\left|\sum_y p_y\frac1N\sum_i T_z(\gamma_y;A_i,B_i)
+                -\frac1N\sum_i T_z(\rho;A_i,B_i)\right|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The conditional densities are actual states of the original spin system. The operators in \eqref{eq:var} use the modular translations of these states. This last point matters since the measured observables themselves use $\rho$. For example, measurement on a purification need not produce the canonical purification of the resulting reduced density.
+
+\section{Sparse measurements}
+
+Fix a finite ordered list of $M$ tests with possible repetitions and sample $M$ distinct sites uniformly without replacement. At entry $j$ with test $l(j)$ and site $i_j$, write $\cZ_j=\cX_{l(j)i_j}^\rho$. Measure the two spectral projections
+\[
+ P_j^\pm=(\Id\pm\cZ_j)/2,\qquad
+ K_y=P_M^{y_M}\cdots P_1^{y_1},\quad y\in\{-1,1\}^M .
+\]
+Use a small probability $\eps_N\downarrow0$ of giving independent fair bits with no measurement, to keep all conditional states faithful. Concretely introduce rectangular matrices with two column blocks
+\begin{equation}\label{eq:isom}
+ (\cW W)_y=\big(\sqrt{1-\eps_N}\,K_y W\mid
+          2^{-M/2}\sqrt{\eps_N}\,W\big),\quad
+ X_y=(\cW V)_y,\quad
+ p_y=\|X_y\|_{\HS}^2,\quad \gamma_y=X_yX_y^*/p_y.
+\end{equation}
+Right multiplication on a rectangular matrix will act identically on the two column blocks. The map $\cW$ is an isometry into the Hilbert direct sum over the records, by $\sum_y K_y^* K_y=\Id$.
+
+\begin{lemma}\label{lem:cost}
+For fixed or growing $M\le N$ the densities of \eqref{eq:isom} satisfy
+\[
+ \E\sum_y p_y \eD(\gamma_y\mid\rho)\le M\log2+C M\sqrt N .
+\]
+\end{lemma}
+
+\begin{proof}
+The density $\bar\gamma=\sum_y X_yX_y^*$ is a convex combination of unitary conjugates of $\rho$ by products of the left factors $\alpha_{-r_{l(j)}}^\rho(A_{l(j)i_j})$, each used at most once in its prescribed position. Indeed dephasing at each step averages the identity channel and conjugation by $\cZ_j$ on the matrix Hilbert space. The right unitary disappears on taking the physical marginal. Therefore $S(\bar\gamma)\ge S(\rho)$, while the entropy of mixing gives $\sum_y p_y S(\gamma_y)\ge S(\bar\gamma)-M\log 2$.
+
+Each left factor $U$ at site $i$ satisfies $\|[H,U]\|_{\op}=\|[H,A_{li}]\|_{\op}\le2\|H^{(i)}\|_{\op}$ for the sum $H^{(i)}$ of terms meeting $i$. Its expected norm is $O(\sqrt N)$. Under the original Gaussian law, Golden--Thompson successively on the row terms gives
+\[
+ \E_{\rm row}\Tr e^{\pm a H^{(i)}}\le
+ \exp(CN+aL+a^2 L/2)\qquad(a>0).
+\]
+Taking $a=\sqrt N$ and integrating the tail bound gives $\E_{\rm row}\|H^{(i)}\|_{\op}^2\le C'N$. With a tilted law, use the uniform conditional second moment bound for the ratio of the full density to the row-deleted density in \textup{[\BookPlace{P133}{P133}, proof of Theorem 6.1]}, and Cauchy--Schwarz in the row, then integrate the deleted density of total mass one. Telescoping the conjugations gives the asserted energy cost. Together with the entropy estimate this proves the lemma.
+\end{proof}
+
+Write $o_2(1)$ for convergence to zero in expected squared Hilbert norm at fixed $M$, using the sum of squared norms for vectors with record components. Bounds below are uniform over disjoint choices of the sites in the measurements and tests, for a fixed list of real times. For a fixed product $P$ of real-time translates by $\rho$ of deterministic single-site contractions and a similar product $Q$, assume all their sites are outside the measurement list. A consequence of \textup{[\BookPlace{P133-t2.1}{P133}, Lemma 2.1 and Theorem 6.1]} is
+\begin{equation}\label{eq:commute}
+ \cW(P V Q)=(P X_y Q)_y+o_2(1).
+\end{equation}
+Indeed expand each $K_y$ into a finite sum of left and right products. Commuting one real-time factor through another at a different site in a fixed product has vanishing expected squared state norm $\|Z\|_{\rho,2}^2=\Tr\rho Z^*Z$. This is the spectator estimate in the proof of that lemma, translating both times together and enlarging its fixed time budget to include the suffix. It applies to adjoints in reverse order as well. Left and right products are separated by dropping the opposite contractions in Hilbert--Schmidt norm and using $\|PV\|_{\HS}=\|P\|_{\rho,2}$ and $\|VQ\|_{\HS}=\|Q^*\|_{\rho,2}$. The same argument allows fixed finite sums with bounded scalar coefficients, and products initially supported on a bounded number of sites. It also shows that a product of a fixed number of the $\cZ_j$ on $V$ changes by $o_2(1)$ under any permutation, since their sites are distinct.
+
+\section{The modular calculation}
+
+For a faithful state $\gamma$ define $\Delta_\gamma B=\gamma B\gamma^{-1}$ on the matrix space with inner product $\Tr\gamma A^* B$. This operator is positive self-adjoint. With $s>0$ and $f_s(x)=x/(x+s)$ put
+\begin{equation}\label{eq:witness}
+ Y=f_s(\Delta_\rho)B,\qquad Z_s=\Delta_\rho^{-1/2}Y .
+\end{equation}
+The identities
+\begin{equation}\label{eq:dual}
+ Y V=V Z_s,\qquad (B-Y)^* V=s V Z_s^*
+\end{equation}
+follow from $sY\rho=\rho(B-Y)$. They provide a witness on each side of the purification. The next estimate uses both witnesses, since the measurement can act on both sides.
+
+\begin{lemma}\label{lem:filter}
+Let $B$ be a deterministic contraction supported on a bounded number of sites outside the list. For every fixed $r\in\R$ and $s>0$, and for the three functions $f(x)=f_s(x),x^{\ii r},x^{1/2}$ we have
+\begin{equation}\label{eq:filter}
+ \cW\big((f(\Delta_\rho)B)V\big)
+      =\big((f(\Delta_{\gamma_y})B) X_y\big)_y+o_2(1).
+\end{equation}
+In particular
+\begin{equation}\label{eq:right}
+ \big((\Delta_{\gamma_y}^{1/2}B)X_y-X_y B\big)_y=o_2(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The spectral measure in $\log\Delta_\rho$ at $B$, with weight $1+x$ where $x$ denotes the eigenvalue of $\Delta_\rho$, has mass at most two and uniformly bounded expected second moment in $\log x$. This is the row commutator estimate for $B$ and $B^*$ in \textup{[\BookPlace{P133}{P133}]}. Both multipliers $f_s(x)$ and $x^{-1/2}f_s(x)$ are bounded and continuous in $\log x$. On any large compact interval in that variable approximate them by trigonometric polynomials with a bound on the whole real line given by their respective suprema. Use a periodic extension with continuous interpolation outside the interval and Fej\'er means. The two weighted tails show that $Y,Z_s$ can be approximated in both $\|\cdot\|_{\rho,2}$ and its adjoint norm, in expected square, by finite linear combinations $Y',Z'$ of real-time translates of $B$. The error can be made arbitrarily small independently of size.
+
+Thus \eqref{eq:dual} and \eqref{eq:commute} give errors
+\begin{equation}\label{eq:error}
+ E_y=Y'X_y-X_yZ',\qquad
+ F_y=(B-Y')^*X_y-s X_y(Z')^*
+\end{equation}
+with arbitrarily small limiting expected sum of squared Hilbert--Schmidt norms. For a rectangular $X$ of full row rank with $XX^*=p\gamma$, minimize over matrices $D$ on the left the expression
+\[
+ J(D)=\|DX\|_{\HS}^2+s^{-1}\|(B-D)^*X\|_{\HS}^2 .
+\]
+The unique minimizer is $D_0=f_s(\Delta_\gamma)B$, by completing the squares in a basis of $\gamma$. Its excess at $D$ is
+\[
+ J(D)-J(D_0)=\|(D-D_0)X\|_{\HS}^2+s^{-1}\|(D-D_0)^*X\|_{\HS}^2 .
+\]
+For $X=X_y$ and $D=Y'$ this excess is at most $\|E_y\|_{\HS}^2+s^{-1}\|F_y\|_{\HS}^2$. In detail, for $L=D-D_0$ the excess equals
+\[
+ \Re \ip{LX}{DX}_{\HS}
+    -s^{-1}\Re\ip{L^* X}{(B-D)^*X}_{\HS}
+\]
+by stationarity at $D_0$. Substituting \eqref{eq:error} cancels the two terms containing $Z'$ by cyclicity and the real part. Apply Cauchy--Schwarz. Summing and using \eqref{eq:commute} for $Y'$ proves \eqref{eq:filter} at $f_s$, by taking the approximation errors to zero.
+
+The span of $1,f_s$ is dense among continuous functions on $[0,\infty]$. Indeed it contains all $(x+s)^{-1}$, products with distinct parameters are partial fractions and repeated parameters follow by uniform approximation. Apply Stone--Weierstrass. Since \eqref{eq:filter} holds for $1$ by \eqref{eq:commute}, it holds for this entire class. The output spectral measures at $B$ summed with weights $p_y$ thus have uniformly small expected tails in $\log x$ in the limit, by testing continuous cutoffs. For the same conclusion with weight $x$, apply the preceding argument to $B^*$ and use reflection in $\log x$, valid separately at every output density. The input weighted tails were already bounded. Truncation now proves \eqref{eq:filter} for $x^{\ii r}$ and $x^{1/2}$. Finally $(\Delta_\rho^{1/2}B)V=VB$ so \eqref{eq:commute} proves \eqref{eq:right}.
+\end{proof}
+
+\begin{corollary}\label{cor:mid}
+For deterministic contractions $A,B$ jointly supported on a bounded number of sites outside the measurement list, and fixed real $r$,
+\begin{equation}\label{eq:midout}
+ \E\sum_y \left|p_y T_{1/2+\ii r}(\gamma_y;A,B)-
+     \ip{X_y}{\alpha_{-r}^\rho(A^*)X_y B}_{\HS}\right|\longrightarrow0 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The first term is
+\[
+ \ip{X_y}{\alpha_{-r}^{\gamma_y}(A^*)\,(\Delta_{\gamma_y}^{1/2}B)X_y}_{\HS}.
+\]
+Replace the final factor by $X_y B$ using \eqref{eq:right}. By \eqref{eq:filter} and \eqref{eq:commute}, $\big((\alpha_{-r}^{\gamma_y}(A^*)-\alpha_{-r}^\rho(A^*)) X_y\big)_y=o_2(1)$. Right multiplication by $B$ is a contraction in Hilbert--Schmidt norm. Cauchy--Schwarz and $\sum_y\|X_y\|_{\HS}^2=1$ prove the claim.
+\end{proof}
+
+\section{Reading the records}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First consider fixed $M$. The cutoff proof of Lemma~\ref{lem:filter} gives \eqref{eq:filter} for $f(x)=x^z$, uniformly for $z$ in any compact subset of $0\le\Re z\le1/2$, since $|x^z|^2\le1+x$ and the cutoffs form a compact family of continuous functions. Using the isometry and \eqref{eq:commute} for $A$, the two inner products
+\begin{align*}
+ \ip{\cW(A V)}{\cW((\Delta_\rho^z B)V)},\qquad
+ \sum_y\ip{A X_y}{(\Delta_{\gamma_y}^z B)X_y}_{\HS}
+\end{align*}
+agree up to vanishing mean absolute error. All terms have bounded norms in the direct sum. These inner products are $T_z(\rho;A,B)$ and $\sum_y p_y T_z(\gamma_y;A,B)$. For the rest of the strip use $T_z(\gamma;A,B)=T_{1-z}(\gamma;B^*,A^*)$. The estimates are uniform in the single-site contractions off the list. Including the sites in the list after averaging over sites costs at most $2M/N$. This proves \eqref{eq:first} for fixed $M$ uniformly on compact subsets of the strip.
+
+Use now the first $k$ tests repeated $m$ times each, so $M=km$. At test $l\le k$, put
+\[
+ J_l=\{j:l(j)=l\},\qquad
+ c_{l,y}=m^{-1}\sum_{j\in J_l} y_j,\qquad X=\cX_l^\rho .
+\]
+Write $c_{l,y}=0$ for $l>k$. We first keep $k,m$ fixed and let $N$ grow. To justify the use of the sample in this noncommuting setting, take a subset $J$ of distinct entries of the measurement list and a fixed product $D$ of test operators of \eqref{eq:obs} at unmeasured sites using $\rho$, or the identity. The commutation estimate after \eqref{eq:commute} implies, in mean absolute error,
+\begin{equation}\label{eq:record}
+ \sum_y\Big(\prod_{j\in J}y_j\Big)\ip{X_y}{D X_y}_{\HS}
+ =
+ \ip{V}{D\prod_{j\in J}\cZ_j\, V}_{\HS}+o(1).
+\end{equation}
+Here $D$ acts on each column block and the product over $J$ is in increasing order. To check this, discard the $\eps_N$ contribution at cost at most $2\eps_N$. Expand $K_y^* D K_y$ into products and commute the individual factors at distinct sites across one another in the matrix vector $V$. Terms at the same measured site reduce by $(P_j^{y_j})^2=P_j^{y_j}$. The sums of the projections with weights $1$ and $y_j$ give $\Id$ and $\cZ_j$. All products have bounded length at fixed $k,m$. The same estimate applies after averaging $D$ over a fixed number of additional site indices, disregarding terms meeting the list at cost $O(M/N)$.
+
+Use \eqref{eq:record} at $D=\Id$ to compute the $d$-th moment of the record at a fixed test $l$. Among all $m^d$ tuples of positions in $J_l$, the fraction with repetition is at most $d(d-1)/(2m)$. The remaining products after averaging over positions of the measured sites are the uniform average of $\ip{V}{\cX_{li_1}^\rho\cdots\cX_{li_d}^\rho V}_{\HS}$ over distinct sites. Its difference from $\ip{V}{X^d V}_{\HS}$ is bounded by $d(d-1)/N$. Hence \eqref{eq:law} holds for $f(x)=x^d$ up to an additional $O_d(1/m)$ in the upper limit at fixed $k,m$.
+
+We next prove, for $l\le k$,
+\begin{equation}\label{eq:sample}
+ \E\sum_y \|(X-c_{l,y})X_y\|_{\HS}^2\le C/m+o(1).
+\end{equation}
+The first term after expansion is $\E\ip{V}{X^2 V}_{\HS}+o(1)$ by \eqref{eq:record} with $J$ empty. The mixed term without its coefficient $-2$ equals the same expression by using singleton $J\subset J_l$, $D=X$ and averaging the sampled site. The last term agrees with it up to $O(1/m)+o(1)$ by the second moment calculation. This proves \eqref{eq:sample}.
+
+Apply Corollary~\ref{cor:mid} to each of the first two moments of $X$. For the second use $A=A_{li}A_{lj}$, $B=B_{lj}B_{li}$ at distinct unmeasured sites, since both left factors are translated at the same time. In either moment the excluded terms cost $O(M/N+1/N)$. The absolute error in \eqref{eq:midout} allows the bounded record weights $c_{l,y}$ for the first moment. Thus
+\[
+ \E\sum_y p_y\|(\cX_l^{\gamma_y}-c_{l,y})\gamma_y^{1/2}\|_{\HS}^2
+ =\E\sum_y\|(X-c_{l,y})X_y\|_{\HS}^2+o(1).
+\]
+By \eqref{eq:sample} this proves the required bound.
+
+Finally take $k=m$ tending to infinity sufficiently slowly as $N$ increases that $k m=o(\sqrt N)$ and all the preceding vanishing errors for $l,d\le k$ and $|\Im z|\le k$ are at most $1/k$. Such a choice is possible by the fixed-list proofs. Now Lemma~\ref{lem:cost} proves \eqref{eq:cost}. The moment result extends to all continuous $f$ by uniform polynomial approximation. This proves all claims.
+\end{proof}
+
+\section{Simultaneous decorrelation of thermal words}
+
+There is a strengthening of Theorem~\ref{thm:main} in the qubit model. It also controls the connected correlations in the conditional physical states, including the correlations of prescribed words at different sites. For a state $\gamma$, a word is a product of $\alpha_z^\gamma(A_i)$ in a prescribed order, where $A_i$ is a Pauli matrix at site $i$ and $z$ a complex time. The definition of $\alpha_z^\gamma$ uses the same formula as at real times. A list with $z_j=r_j-\ii v_j$, $v_j$ nondecreasing from zero to one, gives the usual thermal word convention.
+
+\begin{theorem}\label{thm:words}
+For qubit sites the construction in Theorem~\ref{thm:main} can be made with these additional conclusions. Fix any word on $a$ distinct sites, allowing multiple marks at each. For a uniformly sampled ordered list of distinct sites $\mathbf i=(i_1,\ldots,i_a)$ let $P^\gamma$ denote the full word and $P_d^\gamma$ its restriction to $i_d$ with the same times and order. Then
+\begin{align}
+ \E\sum_y p_y\left|
+  \Tr\gamma_y P^{\gamma_y}-
+      \prod_{d=1}^a \Tr\gamma_y P_d^{\gamma_y}\right|&\longrightarrow0,
+       \label{eq:factor}\\
+ \E\left|\sum_y p_y\Tr\gamma_y P^{\gamma_y}-
+             \Tr\rho P^\rho\right|&\longrightarrow0.\label{eq:pres}
+\end{align}
+The expectation includes the site list, independent of the measurement positions. This holds at arbitrary real times, and for ordered $0\le v_1\le\cdots\le v_j\le1$ with arbitrary real parts. In particular, writing $m_{y,i}^b=\Tr\gamma_y\sigma_i^b$,
+\begin{equation}\label{eq:static}
+ \E\sum_y p_y\frac1{N^2}\sum_{i,j=1}^N\sum_{b,c=1}^3
+ \left|\Tr\gamma_y\sigma_i^b\sigma_j^c-
+              m_{y,i}^b m_{y,j}^c\right|^2\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+Thus the near-optimal states in \eqref{eq:cost} can be taken to satisfy a vanishing cap on the connected spin correlations while retaining the empirical thermal records. Equation \eqref{eq:pres} holds before averaging the site list inside the absolute value. It allows bounded site weights depending on the disorder.
+
+\begin{proof}
+\emph{Additional measurements.}
+After the measurements for Theorem~\ref{thm:main}, but before inserting the small independent probability of fair bits in \eqref{eq:isom}, append a list of measurements acting just on the left. A test $h$ on a site $i$ is
+\[
+ D_{hi}=(U_{hi}+U_{hi}^*)/2,\qquad
+ U_{hi}=\xi\prod_j\alpha_{t_j}^\rho(\sigma_i^{b_j}),
+ \quad \xi\in\{1,-\ii\},\quad t_j\in\mathbb Q .
+\]
+Use the two measurement operators $L_{hi}^\pm=(I\pm U_{hi})/2$ acting by left multiplication. Their effects are $(I\pm D_{hi})/2$, and summing over their two outputs on a physical density averages the identity and conjugation by $U_{hi}$. Take a finite list $\mathcal A$ of these tests, of size $D$. At each extra step sample $h$ uniformly in $\mathcal A$ and $i$ uniformly among all sites independently. Use a number of extra steps uniform on $\{0,\ldots,J-1\}$ and independent of all other variables. At first take $M,D,J$ fixed as $N$ increases.
+
+Lemma~\ref{lem:cost} continues to hold, with the energy bound using the total number of translated Pauli factors in all unitaries. All commutator arguments at fixed lists and all isometry and modular estimates above continue to hold since each new operator is a sum of two such products. For the record identities, the additional measurements enter with their outcomes summed, so that their two effects add to the identity. Collisions among the selected sites have vanishing probability at fixed list sizes. The final independent probability $\eps_N$ of fair bits has no effect on these limiting estimates. The list of extra test choices and the stopping index are included in the independent sampling, jointly with the site locations.
+
+\smallskip
+\emph{Reduction of the connected correlations.}
+Temporarily omit the probability $\eps_N$. Denote by $\tau$ the conditional physical density just before one extra step, and put
+\[
+ B(\tau)=\frac1{DN}\sum_{h,i}(\Tr\tau D_{hi})^2,\qquad 0\le B(\tau)\le1 .
+\]
+The matrices $D_{hi}$ are kept fixed throughout these measurements, using $\rho$ for the translates. For an extra measurement of $D_{hi}$ and a fixed $D_{lj}$, let $b=\Tr\tau D_{lj}$ and $b'$ its conditional expectation in the state after the measurement. Write $s=\pm1$ for the outcome. For $i\ne j$,
+\begin{align*}
+ \mathbf E(b'-b)&=o(1),\\
+ \mathbf E[s(b'-b)]&=\Tr\tau D_{lj}D_{hi}
+                 -(\Tr\tau D_{lj})(\Tr\tau D_{hi})+o(1).
+\end{align*}
+Here $\mathbf E$ averages the two outcomes at this step, and the errors vanish in mean absolute value over all histories, choices and disorder at these fixed list sizes. Indeed the numerator for outcome $s$ is $\Tr\tau (L_{hi}^s)^*D_{lj}L_{hi}^s$. Commuting $(L_{hi}^s)^*$ past $D_{lj}$ gives $\Tr\tau D_{lj}(I+sD_{hi})/2$ up to this error. To bound it in mean, multiply by the history probability before summing. This cancels the history normalization and reduces the estimate to the distinct-site commutations in the original matrix vector $V$ with a fixed number of spectators, as in \eqref{eq:commute}. A site already encountered in the history or a collision $i=j$ costs $O_{M,J}(1/N)$ after averaging positions.
+
+Now $\mathbf E((b')^2-b^2)=\mathbf E((b'-b)^2)+2b\mathbf E(b'-b)$, with the first term at least $|\mathbf E[s(b'-b)]|^2$. Average over both pairs $(h,i),(l,j)$. At each step the expected increase of $B$ is at least the expected quantity
+\begin{equation}\label{eq:energy}
+ \frac1{D^2 N^2}\sum_{h,i,l,j}
+ \left|\Tr\tau D_{lj}D_{hi}
+          -(\Tr\tau D_{lj})(\Tr\tau D_{hi})\right|^2
+\end{equation}
+up to an error tending to zero. Sum this over $J$ steps. At the uniform stopping index the expectation of \eqref{eq:energy} is at most $1/J+o(1)$. Restoring the small probability of independent bits does not change this upper limit. Indeed the total trace-norm difference of the unnormalized output densities is at most $2\eps_N$, and the tests and products in \eqref{eq:energy} are bounded and Lipschitz in trace norm. For normalized outputs weighted by their probabilities one uses $p\|\tau-\tau'\|_1\le\|p\tau-p'\tau'\|_1+|p-p'|$.
+
+\smallskip
+\emph{Returning to the conditional dynamics.}
+For any fixed real-time word $P$ supported on sites outside the list we have
+\begin{equation}\label{eq:prod}
+ \big(P^{\gamma_y} X_y\big)_y
+     =\big(P^\rho X_y\big)_y+o_2(1)
+     =\cW(P^\rho V)+o_2(1).
+\end{equation}
+The second equality is \eqref{eq:commute}. For the first equality the one-factor case follows from \eqref{eq:filter}. For clarity, replace the factors of $P^{\gamma_y}$ by those of $P^\rho$ from left to right. In each error the right suffix consists of actual factors of $P^{\gamma_y}$. One can smooth each of them in its own real time with a centered Gaussian of standard deviation $\delta$. The resulting contractions $A_\delta$ obey
+\[
+ \|\gamma_y^{-1/2}A_\delta\gamma_y^{1/2}\|_{\op}\le e^{1/(8\delta^2)}
+\]
+by shifting the Gaussian contour by $\ii/2$. Thus in $\|\cdot\|_{\gamma_y,2}$ right multiplication by $A_\delta$ costs at most this factor. The unsmoothed minus smoothed factor has multiplier $1-e^{-\delta^2(\log x)^2/2}$ apart from a unit phase, so its expected squared norm summed with weights $p_y$ tends to zero as $\delta\downarrow0$ after the size limit, by the spectral tightness in Lemma~\ref{lem:filter}. Smooth the suffix from the rightmost factor inwards, fixing each width sufficiently small before choosing the next one to its left. The total error can be made arbitrarily small. The fully smoothed suffix has a finite bound, permitting the one-factor result. This proves \eqref{eq:prod}, uniformly for times in each fixed compact interval since the multiplier approximations can be made uniformly there.
+
+It follows that \eqref{eq:energy} at the final state is unchanged up to $o(1)$ if $D_{hi}$ is replaced throughout by $D_{hi}^{\gamma_y}$ using the conditional modular translations. Apply \eqref{eq:prod} to the individual words and to their products, using the boundedness of all normalized expectations. The fraction of measured indices discarded vanishes. By the isometry \eqref{eq:prod} also proves \eqref{eq:pres} at real times. In the construction let $\mathcal A$ exhaust the countable family, and choose $J$ growing so that $D^2/J\to0$. Together with the previous parameters use a sufficiently slow diagonal so the energy and entropy costs per site vanish and all the preceding fixed-list errors vanish, including the bounds in \eqref{eq:prod} for any fixed word length on bounded cubes. This is possible since at every fixed bound only finitely many axes and word lengths occur.
+
+In particular the averaged squared connected correlations of any two fixed one-site real-time words at rational times vanish. Indeed use the two choices of $\xi$ to separate each word into its real and imaginary parts and apply \eqref{eq:energy} with the factor $D^2$. We can replace the rational times by arbitrary real times. To see the needed continuity in the averaged conditional norms, \eqref{eq:prod} carries differences of words back to differences in the input state norms. The latter are uniformly continuous on each bounded cube in mean squared norm. For a single translated factor this follows from the bounded expected second spectral moment in $\log x$. For products use the same successive Gaussian smoothing of the suffix as in the proof of \eqref{eq:prod}, now in the input state. Approximation of both individual words and their products gives the assertion.
+
+\smallskip
+\emph{From two sites to a word on many sites.}
+First reorder any real-time word by site. This costs a vanishing expected error by \eqref{eq:prod} and the input distinct-site commutations. For a fixed one-site word with translates in $\gamma_y$, write $A_i$ for its value at site $i$ and $a_i=\Tr\gamma_y A_i$. In the matrix Hilbert space with scalar product $\Tr\gamma_y L^* R$ use the vectors $v_i=A_i^*-\overline{a_i} I$. Their Gram matrix $G$ satisfies
+\[
+ \E\sum_y p_y N^{-2}\tr(G^*G)\to0
+\]
+by the two-site result with the second word adjointed. For each contraction $R$ possibly depending on the record and disorder,
+\[
+ \frac1N\sum_i|\Tr\gamma_y(A_i-a_i I)R|^2\le
+      \frac{\|G\|_{\op}}N\le\frac{\sqrt{\tr(G^*G)}}N .
+\]
+This is the norm bound on the analysis map of the vectors $v_i$. Apply it to the product of the remaining site words with their indices fixed, averaging the first site over the other positions. Excluding the finitely many used indices changes the bound by a factor tending to one. Cauchy--Schwarz and iteration prove \eqref{eq:factor} at real times.
+
+\smallskip
+\emph{Ordered complex times.}
+In each of \eqref{eq:factor} and \eqref{eq:pres}, align the discrepancies by complex weights of modulus at most one at the desired complex times. The weights are allowed to depend on all the random variables under their respective absolute values. Keep them fixed while replacing the times by $r_j+\zeta v_j$. For $v_{\max}>0$ the resulting expected difference is holomorphic in $-1/v_{\max}<\Im\zeta<0$, bounded by two on the closed strip by Schatten H\"older. At every point of the real boundary its modulus tends to zero. For $v_{\max}<1$ the logarithmic two-constants inequality on the strip proves convergence at $-\ii$, as in \textup{[\BookPlace{P133-s4}{P133}, Section 4]}. If $v_{\max}=1$, cyclically move all trailing factors at height one to the beginning at height zero. This preserves their real parts and works in each restricted trace as well. The preceding proof applies to the resulting word. This proves both claims. The equal-time special case with two sites, boundedness of the Pauli matrices and the negligible diagonal imply \eqref{eq:static}.
+\end{proof}
+
+\section{An exact ensemble of the original Gibbs state}
+
+A variant gives the additional identity that the weighted mean density is exactly the original Gibbs state, at every finite size. The unknown limit of a thermodynamic pressure does not enter the construction.
+
+\begin{theorem}\label{thm:exact}
+In the qubit setting there is an ensemble with all the conclusions of Theorems~\ref{thm:main} and~\ref{thm:words} and, in addition, for each disorder realization and each independent choice of the measurement settings,
+\begin{equation}\label{eq:ensemble}
+ \sum_y p_y\gamma_y=\rho,\qquad
+ \sum_y p_y\eD(\gamma_y\mid\rho)
+     = S(\rho)-\sum_y p_y S(\gamma_y)\le\log |\mathcal Y_N|=o(N)
+\end{equation}
+where $\mathcal Y_N$ is the set of records at those settings. The measurement acts entirely on the purifying system. Its outcomes may include binary labels for a quantization of finitely many conditional means, a deterministic relabeling given the disorder and settings.
+\end{theorem}
+
+\begin{proof}
+In this construction omit the initial two-sided tests altogether. Use the extra tests of Theorem~\ref{thm:words} on the \emph{right}, by $W\mapsto W L_{hi}^\pm$. Thus the unnormalized density on the physical system after the two outcomes sums to the physical density before that step, since $\sum_\pm L_{hi}^\pm (L_{hi}^\pm)^*=I$. As in \eqref{eq:isom} use a vanishing probability of fair bits in order to keep every output faithful. This gives the first identity in \eqref{eq:ensemble}. The entropy identity is its direct consequence, and the bound follows from the entropy of mixing. For the random locations and settings as before, take the number of extra tests bounded by $J=o(N)$, with growth specified below.
+
+For any fixed number of tests the modular estimates \eqref{eq:filter} and \eqref{eq:prod} still hold, with the left intertwining $\cW(P V)=(P X_y)_y$ now exact. The right side of \eqref{eq:commute} continues to follow from the same distinct-site commutators. We need one added fact. For a fixed real-time one-site word $B^\rho$ outside the list,
+\begin{equation}\label{eq:wordright}
+ \big(X_y B^\rho-(\Delta_{\gamma_y}^{1/2}B^{\gamma_y})X_y\big)_y=o_2(1).
+\end{equation}
+To prove this first treat $B^\rho$ as the input $B$ in Lemma~\ref{lem:filter}. The polynomial approximations there use only its common real translates, which are again fixed words. The required expected spectral tightness follows from uniform mean squared norm continuity of common translation of $B^\rho$ and its adjoint, proved by the smoothing argument after \eqref{eq:prod}. Explicitly, the average over $t\in[-a,a]$ of $|e^{\ii t u}-1|^2$ is $2-2\sin(au)/(au)$ and is at least one for $|u|\ge2/a$. This bounds the spectral tail by the averaged squared translation differences. Thus the proof of \eqref{eq:right} is valid with $B^\rho$. To replace it by $B^{\gamma_y}$ after the output half modular power use
+\[
+ \|(\Delta_{\gamma_y}^{1/2} D)X_y\|_{\HS}=\|D^* X_y\|_{\HS}
+\]
+and \eqref{eq:prod} for the adjoint word. This proves \eqref{eq:wordright}, also for finite linear combinations with fixed coefficients.
+
+Let $X$ denote a current matrix vector before a step of the right measurements, normalized to have Hilbert--Schmidt norm one. It may be rectangular because of the small probability of independent bits. Write $\tau=XX^*$. Let $b=\Tr\tau D_{lj}$ and $b'$ the corresponding mean after the step of measuring $D_{hi}$, where all the $D$ use $\rho$ as in Theorem~\ref{thm:words}. Without the small probability of independent bits,
+\[
+ \mathbf E(b'-b)=0,\qquad
+ \mathbf E[s(b'-b)]=\Tr X^* D_{lj} X D_{hi}
+       -(\Tr\tau D_{lj})\Tr X^*X D_{hi}.
+\]
+This is exact because the measurement is on the right. As in the proof of \eqref{eq:energy}, telescope the expected increases of $B(\tau)$ to the uniform stopping index. Hence the expected average of the squared absolute value of the right side over $(h,i),(l,j)$ is at most $1/J$. Restoring the small probability of fair bits changes the bound by $o(1)$, since all these tests are expectations of norm-one operators on the matrix vector and the two column blocks do not interact in the tests. At the final record put $X=p_y^{-1/2}X_y$. By \eqref{eq:wordright} and \eqref{eq:prod}, except for the negligible measured indices, the right side agrees in mean absolute error with
+\begin{equation}\label{eq:half}
+ \Tr\gamma_y^{1/2}D_{lj}^{\gamma_y}\gamma_y^{1/2}D_{hi}^{\gamma_y}
+       -(\Tr\gamma_y D_{lj}^{\gamma_y})(\Tr\gamma_y D_{hi}^{\gamma_y}).
+\end{equation}
+Indeed $\Tr X^*X D_{hi}=\ip{X}{X D_{hi}}_{\HS}$ is transferred by the same calculation with $D_{lj}=I$. The squared absolute values have the same limiting estimates by boundedness.
+
+Choose the slow diagonal with $D^2/J\to0$ as before. Thus \eqref{eq:half} tends to zero in mean absolute value at each fixed pair of rational-time tests on independent random sites. By linear combination this holds for the two words themselves. The following step returns from the middle of the strip to the boundary. For words $P^\gamma,Q^\gamma$ at two distinct random sites define the connected function
+\[
+ f(z)=\Tr\gamma_y^{1-z} P^{\gamma_y}\gamma_y^z Q^{\gamma_y}
+            -(\Tr\gamma_y P^{\gamma_y})(\Tr\gamma_y Q^{\gamma_y}).
+\]
+For rational $r$ the value $f(1/2+\ii r)$ tends to zero in mean absolute value, since one translates all times of $Q$ by $r$. The spectral measure in $\log\Delta_{\gamma_y}$ for the first term has bounded total variation with weight $1+x$ and uniformly small expected weighted tails in the limit. To see this, use spectral Cauchy--Schwarz and the translation continuity argument for $Q^{\gamma_y}$ and its adjoint. The latter is uniform in the limit by \eqref{eq:prod} applied to the translated and untranslated words and the input continuity. The second term is a bounded mass at frequency zero.
+
+For precision, fix arbitrary random weights of modulus at most one and take the expected weighted spectral measures, using the joint probability of disorder, measurement settings, records and test sites. Every subsequential weak limit has zero Fourier transform after multiplication by $e^{u/2}$ in the log variable $u$, by the rational-time identities, the weighted tails and continuity. Fourier uniqueness gives the zero measure. This proves vanishing also at $z=0$ in mean absolute value by choosing the weights aligning $f(0)$. We have proved the two-site premise of the last two steps of Theorem~\ref{thm:words}. Those steps prove \eqref{eq:factor} and \eqref{eq:pres} as stated. All continuity estimates required for this diagonal are on compact real-time cubes for fixed word lengths, as in that proof.
+
+It remains to verify the record conclusions of Theorem~\ref{thm:main}. Define
+\[
+ d_{l,y}=\frac1N\sum_i T_{1/2+\ii r_l}(\gamma_y;A_{li},B_{li}).
+\]
+Each term in the $q$-th moment of $\cX_l^{\gamma_y}$ in $\gamma_y^{1/2}$ for distinct indices is an ordered thermal word with the $q$ left factors at time zero and the $q$ right factors in reverse order at time $r_l-\ii/2$. It follows from \eqref{eq:factor} that this moment differs from $d_{l,y}^q$ by vanishing mean absolute error. Here each deterministic single-site matrix is expanded in the Pauli basis and identity with bounded coefficients, and repeated site indices cost $O_q(1/N)$. Using $q=2$ gives \eqref{eq:var} with $d_{l,y}$ in place of the recorded number. Using \eqref{eq:pres} and the same calculation at each $q$ yields \eqref{eq:law} for polynomials, even before taking the average over settings inside the absolute value. Uniform approximation gives continuous $f$. The same argument at a two-mark word proves \eqref{eq:first}.
+
+Finally append to each binary record the nearest grid values of $d_{l,y}$ at mesh $1/k$ for $l\le k$, with $k\to\infty$ slowly, setting all other reported entries to zero. This is a deterministic refinement of the labels for each fixed disorder and setting. It needs $O(k\log(2k))$ binary symbols and does not alter the probabilities or conditional densities. The errors vanish for each fixed test. Choose $k$ so that $J+k\log(2k)=o(N)$. This completes the proof.
+\end{proof}
+
+\section{Consequences and limitations}
+
+For the Pauli tests taken at all rational times there is a simultaneous statement about the random thermal kernels. Under the joint law of disorder, sample and record, the entries
+\[
+ C_y^{ab}(z)=\frac1N\sum_i T_z(\gamma_y;\sigma_i^a,\sigma_i^b)
+\]
+are bounded by one on the strip and holomorphic in the interior. The laws of these random functions are relatively compact in the topology of locally uniform convergence in the open strip by Montel's theorem. The record coordinates lie in a compact countable product. In any joint limit the values of $C_y^{ab}$ on the rational middle line agree almost surely with the respective records, by \eqref{eq:mid} and \eqref{eq:var}. The identity theorem determines the complete interior function from these numbers. More explicitly restriction to these coordinates is continuous and injective on the compact family of functions bounded by one, so its inverse on the image is continuous. This gives determination of the random limiting function by the limiting record. Formula \eqref{eq:first} shows that the limiting averaged kernel has the original first moments wherever those moments converge.
+
+There is also a useful consequence at points of differentiability in ordinary linear perturbations. Let $H'$ be a Hermitian matrix, possibly depending on the disorder, and suppose the three random pressures $N^{-1}\log\Tr e^{H+aH'}$ for $a=0,\pm b$ converge in probability to deterministic values $p(a)$ for $b$ in a sequence decreasing to zero. If the left and right secants have the same limit $p'(0)$, then
+\[
+ \frac1N\Tr\gamma_y H'\longrightarrow p'(0)
+\]
+in probability under the joint law. Indeed the Gibbs variational inequality bounds this quantity on both sides by the finite-system secants with errors $\eD(\gamma_y\mid\rho)/(Nb)$, which vanish in probability by \eqref{eq:cost} for fixed $b$.
+
+These conclusions do not require differentiability in the signed thermal probes of \textup{[\BookPlace{P133}{P133}]}. They do not imply that the record is deterministic or that the conditional states solve the one-spin equations. A perturbation using $T_z(\gamma;A,B)$ directly as a nonlinear functional of arbitrary trial states does not yield the preceding secant argument for the original Gibbs pressure. The parity example in \textup{[\BookPlace{P133-s8}{P133}, Section 8]} exhibits the difficulty.
+
+
+\end{document}

@@ -1,0 +1,1510 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.96in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={The fully connected quantum Heisenberg spin glass at low temperature}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O052}\par\smallskip
+{\raggedright\Large\bfseries The fully connected quantum Heisenberg spin glass at low temperature\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We bound both parts of the overlap variance in the Hamilton--Jacobi equation after an arbitrarily small perturbation of the field path. Varying the cascade parameters recovers the matrix of conditional means through six directional derivatives. Conditioning on a balanced quantum spin measurement can instead give an unbounded positive curvature of the logarithmic disorder density. A separate cavity argument represents the upper limit of the pressure by a time correlation and a matrix path satisfying two consistency equations. The lower limit is bounded below by a value of the same functional.
+\par\endgroup\smallskip
+
+\section{Model and main results}
+
+Let $\sigma^1,\sigma^2,\sigma^3$ be the Pauli matrices and $S_i^a=\sigma_i^a/2$ on the $i$th factor of $(\mathbb C^2)^{\otimes N}$. For independent standard real Gaussians $g_{ij}$ put
+\begin{equation}
+ H_N=-\frac1{\sqrt N}\sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,\qquad
+ Z_N=\Tr e^{-\beta H_N},\qquad p_N(\beta)=\frac1N\E\log Z_N .
+ \label{eq:model}
+\end{equation}
+The free energy per spin is $-p_N(\beta)/\beta$ for $\beta>0$. Gaussian concentration gives almost sure convergence of $N^{-1}\log Z_N-p_N$ to zero at each fixed $\beta$, since the Lipschitz constant of the normalized log partition function is at most $3\beta/\sqrt{32N}$. We work with expectations. All the estimates below concern fixed finite $\beta$. We use $\Tr$ for the ordinary trace and $\|\cdot\|$ for the operator norm unless another norm is specified.
+
+For the numerical full replica symmetry breaking solution in the physics literature see \cite{KMGP}. We study the thermodynamic limit directly from the finite quantum traces. The model has two types of correlations. In a single replica, two spin insertions separated by imaginary time $u$ give the matrix
+\begin{equation*}
+ C_N^{ab}(u)=\frac1N\sum_i\E\Tr(\rho^{1-u}S_i^a\rho^u S_i^b),\qquad
+ \rho=e^{-\beta H_N}/Z_N,\qquad 0\le u\le1 .
+\end{equation*}
+In distinct replicas the relevant limiting overlaps can be represented by static vectors. Keeping these objects separate leads to two approaches.
+
+\paragraph{Hamilton--Jacobi estimates.}
+Theorems~\ref{thm:defect} and \ref{thm:mass} give an approximate equation for an enriched pressure. At a branching level $j$, let $D_j$ be the empirical second moment of the vector of conditional spin means at the sites. The two errors are the conditional fluctuation of a two-replica overlap and the fluctuation of $D_j$ itself. To control the latter, we vary the parameter of one logarithmic Gaussian average at a time. The derivative of the recursion at that step lies between two nearby conditional second moments, as in \eqref{eq:mass-squeeze}. Six linearly independent field covariance directions determine the entire symmetric matrix. This controls the remainder after averaging on boxes of nearby paths, without using an overlap representation theorem. Equation~\eqref{eq:mass-rate} gives a rate of order $N^{-1/24}$ for the two overlap variances.
+
+The relation to the classical approach of \cite{Ho,CHI} is discussed in Section~\ref{sec:low-bl}. In particular, the conditional Brascamp--Lieb step in \cite{Ho} faces an obstruction even with exactly equal prescribed outcome frequencies in each block. Proposition~\ref{prop:bl-balanced} exhibits the obstruction in the original scalar-bond Hamiltonian. It concerns a particular conditioning method and does not preclude a different inequality for the observables of interest.
+
+Theorem~\ref{thm:hj-upper} gives unconditional upper bounds, one with a time-dependent interaction and another with a scalar step path. Proposition~\ref{prop:hj-strict} identifies a strict improvement by a nonconstant path within the second family. That improvement is a property of the bound and establishes no phase transition.
+
+\paragraph{Cavity equations.}
+The second approach uses the vector-spin synchronization theorem of \cite{Pan} after showing that same-replica insertions factorize and cross-replica insertions become static. Theorem~\ref{thm:selection} identifies the upper limit as a value of \eqref{eq:selection-value}, with $C$ and $q$ satisfying the cavity equations \eqref{eq:selection-self}--\eqref{eq:selection-pair}. The lower limit has a one-sided estimate at another such pair. The proof uses the quantum trace throughout. In particular the ordered products defining the diagonal part need no classical probability representation on spin trajectories.
+
+\smallskip
+For a direct reading of the Hamilton--Jacobi argument, Sections~\ref{sec:low-hj}--\ref{sec:low-bl} can be read with the statements of Lemmas~\ref{lem:bath} and \ref{lem:words}. The second approach begins in Section~\ref{sec:low-gg}.
+
+\section{Time-dependent interactions and single-spin traces}\label{sec:kernel}
+
+\subsection{A single spin coupled to auxiliary spins}
+
+Write $S^v:=\sum_{a=1}^3 v_a S^a$ for $v\in\R^3$. For $\nu\geq0$ define the periodic kernel
+\begin{equation}
+ k_\nu(\tau):=\frac{\cosh(\nu(1/2-\tau))}{\cosh(\nu/2)},\qquad
+ K_{\nu,v}(\tau):=\frac{e^{\nu(1/2-\tau)}vv^*+e^{-\nu(1/2-\tau)}\overline v v^{\mathsf T}}{2\cosh(\nu/2)},\qquad 0\leq\tau\leq1,
+ \label{eq:bath-modes}
+\end{equation}
+where $v\in\mathbb C^3$ with $|v|=1$. In the complex case we extend the kernel periodically off the integers, using the indicated one-sided values at $0$ and $1$. For real $v$ we have $K_{\nu,v}=k_\nu vv^{\mathsf T}$. In general $K_{\nu,v}(\tau)$ is Hermitian and $K_{\nu,v}(1-\tau)=K_{\nu,v}(\tau)^{\mathsf T}$.
+
+Let $\mathcal K_{\mathbb C}$ consist of kernels
+\begin{equation*}
+ B(\tau)=\int_{[0,\infty)}\frac{e^{\nu(1/2-\tau)}b(\dd\nu)+e^{-\nu(1/2-\tau)}b(\dd\nu)^{\mathsf T}}{2\cosh(\nu/2)}
+\end{equation*}
+with $b$ a Hermitian positive semidefinite matrix-valued measure of trace mass at most $3/4$. Its real subset $\mathcal K$ consists of $\int k_\nu(\tau)b(\dd\nu)$ for real $b$, as is seen by taking real parts. In $L^2([0,1],\mathbb C^{3\times3})$ the set with trace mass at most $m$ is compact and is the closed convex hull of $0$ and the $mK_{\nu,v}$. Indeed, both scalar weights in the integral are continuous in $\nu$ in $L^2$ and converge to zero as $\nu\to\infty$ by dominated convergence. Approximation by finitely many frequencies followed by spectral decomposition gives the finite sums. Conversely, extract a weak limit of the positive matrix measures on $[0,\infty]$ and discard the mass at infinity. Uniform finite-rank approximation of the two continuous $L^2$-valued weights on this compact interval gives convergence of the integrals in $L^2$. The following trace construction allows arbitrary finite trace mass.
+
+For a Hermitian exponent $A$ and a list $U=((t_j,O_j))_{j=1}^l$ of marked operators, let
+\begin{equation*}
+ T_A(U):=\Tr\big(e^{(1-t_1)A}O_1e^{(t_1-t_2)A}O_2\cdots O_l e^{t_lA}\big),\qquad T_A(\varnothing):=\Tr e^A,
+\end{equation*}
+where the marks are first ordered by decreasing times in $[0,1]$, keeping the list order at ties. Write $\sqcup$ for concatenation before ordering. Schatten H\"older gives $|T_A(U)|\leq T_A(\varnothing)\prod_j\|O_j\|_{\mathrm{op}}$. For $h\in\R^3$, define the unnormalized single-spin trace by
+\begin{equation}
+ \mathcal Z(B,h;U):=\sum_{r=0}^\infty\frac{(\beta^2/2)^r}{r!}
+ \sum_{a_1,d_1,\ldots,a_r,d_r=1}^3
+ \int_{[0,1]^{2r}}\!\!T_{\beta S^h}\big(U\sqcup U_r\big)
+ \prod_{j=1}^r B_{a_jd_j}(s_j-t_j)\,\dd s_j\,\dd t_j ,
+ \label{eq:single-spin}
+\end{equation}
+where $U_r$ consists of the pairs $(s_j,S^{a_j}),(t_j,S^{d_j})$ and $\mathcal Z(B,h):=\mathcal Z(B,h;\varnothing)=\mathcal Z(B,h;\one)$. The definition also makes sense for arbitrary integrable kernels $B$ satisfying $B(1-\tau)=B(\tau)^{\mathsf T}$. The absolute sum is at most
+\begin{equation*}
+ 2\cosh(\beta|h|/2)\exp\left(\frac{\beta^2}8\sum_{a,d=1}^3\int_0^1|B_{ad}(\tau)|\,\dd\tau\right)\prod_{j=1}^l\|O_j\|_{\mathrm{op}} .
+\end{equation*}
+In particular, the series is continuous in $B$ for the $L^1$ norm, uniformly on bounded sets after dividing by the free spin trace. This follows by telescoping the product in each term. If $z$ is a centered real Gaussian vector of covariance $D$, then
+\begin{equation}
+ \E_z\mathcal Z(B,h+z;U)=\mathcal Z(B+D,h;U).
+ \label{eq:bath-gaussian}
+\end{equation}
+Indeed, expand in $\beta S^z$ with all marks retained. The absolute sum is bounded by the preceding majorant times $e^{\beta|z|/2}$, and the Gaussian pairings insert the constant kernel $D$. The binomial formula combines the two sets of pairs.
+
+For $n$ spins let $A$ be any Hermitian exponent, possibly including additional finite-dimensional degrees of freedom. For $B=\sum_{r=1}^R b_r K_r$, where $K_r=K_{\nu_r,v_r}$ and $b_r\geq0$, introduce independent auxiliary qubits indexed by $(i,r,j)$, with $1\leq i\leq n$, $1\leq r\leq R$ and $1\leq j\leq L$. Denote their Pauli matrices by $X_{irj},Y_{irj},Z_{irj}$. Write $v_r=u_r-\mathrm i w_r$ for real $u_r,w_r$, and put $V_{irj}:=S_i^{u_r}X_{irj}+S_i^{w_r}Y_{irj}$. Set
+\begin{equation}
+ A_L:=A+\sum_{i,r,j}\left(\frac{\nu_r}2 Z_{irj}+\beta\sqrt{\frac{b_r}{L}}\,V_{irj}\right),\qquad
+ Z_L:=\frac{\Tr e^{A_L}}{\prod_{r=1}^R(2\cosh(\nu_r/2))^{nL}},\qquad p_L:=\frac1n\log Z_L .
+ \label{eq:bath-aux}
+\end{equation}
+The two-point function of the original spins in this system is
+\begin{equation*}
+ C_L^{ad}(\tau):=\frac1n\sum_{i=1}^n\frac{\Tr(e^{(1-\tau)A_L}S_i^a e^{\tau A_L}S_i^d)}{\Tr e^{A_L}},\qquad 0\leq\tau\leq1 .
+\end{equation*}
+
+\begin{lemma}\label{lem:bath}
+The limit $Z_\infty$ of $Z_L$ is obtained from \eqref{eq:single-spin} by using $T_A$ and summing each pair independently over a common site for its two marks. For $x_r:=\beta^2 b_r(|u_r|+|w_r|)^2/8$, we have
+\begin{equation}
+ 0\leq p_L-\frac1n\log\Tr e^A\leq\sum_r x_r,\qquad
+ \left|p_L-\frac1n\log Z_\infty\right|\leq\frac1L\sum_r x_r^2 e^{x_r}.
+ \label{eq:bath-log}
+\end{equation}
+For $b_r$ in a bounded interval, with a right derivative at zero, we have
+\begin{equation}
+ \partial_{b_r}p_L=\frac{\beta^2}2\int_0^1 \sum_{a,d=1}^3(K_r)_{ad}(\tau) C_L^{ad}(\tau)\,\dd\tau+O_\beta(b_r/L).
+ \label{eq:bath-derivative}
+\end{equation}
+For a real mode this contraction is $k_{\nu_r}(\tau)v_r^{\mathsf T}C_L(\tau)v_r$. The implicit constant can depend on the upper bound for $b_r$ and is uniform in $n,A,L$, the frequencies and the other couplings. The limit of the derivative is given by the same formula without the error, with the normalized marked traces of the limit series. In particular, for every positive mixture $B$ of the modes in \eqref{eq:bath-modes} of finite trace mass,
+\begin{equation}
+ \mathcal Z(B,h)\geq2\cosh(\beta|h|/2),\qquad
+ |\mathcal Z(B,h;U)|\leq\mathcal Z(B,h)\prod_{j=1}^l\|O_j\|_{\mathrm{op}} .
+ \label{eq:bath-marks}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix one site and one mode, omit their indices and absorb everything else into the background exponent. Divide the trace by the background trace and by the free trace of the $L$ qubits. The resulting ratio is at least one by convexity in the coupling and invariance under changing its sign by conjugation with the product of the $Z_j$. For a free qubit, write $D^a:=u_a X+w_a Y$. All odd ordered moments of the $D^a$ vanish and
+\begin{equation*}
+ \frac{\Tr(e^{(1-\tau)\nu Z/2}D^ae^{\tau\nu Z/2}D^d)}{2\cosh(\nu/2)}=(K_{\nu,v})_{ad}(\tau).
+\end{equation*}
+In an ordered moment of order $2q$ of the fields $L^{-1/2}\sum_j X_j$ and $L^{-1/2}\sum_j Y_j$ in any prescribed order, only lists in which every index occurs an even number of times contribute. Each such list admits a pairing of positions carrying equal indices. There are at most $(2q-1)!!L^q$ assignments counted with a pairing, and each normalized free moment has absolute value at most one. For each pairing, the assignments with distinct labels on distinct pairs give its product of two-point functions multiplied by $(L)_q/L^q$, where $(L)_q$ is the falling factorial. Thus the difference from the Wick sum is bounded by
+\begin{equation*}
+ 2(2q-1)!!\big(1-(L)_q/L^q\big)\leq (2q-1)!!\,q(q-1)/L .
+\end{equation*}
+Expanding the exponential by Duhamel's formula, the ordered simplex has volume $1/(2q)!$ and summing the choices of $X,Y$ with their background spin marks contributes at most $((|u|+|w|)/2)^{2q}$. The ratio is at most $\sum_q x^q/q!=e^x$, with $x=\beta^2 b(|u|+|w|)^2/8$, and its difference from the Wick sum is at most $\sum_q q(q-1)x^q/(Lq!)=x^2e^x/L$.
+
+For fixed $n,R$ the simultaneous expansion of all modes is dominated by the product of these exponential bounds. The same domination holds with fixed additional spin marks, multiplied by the product of their norms. In the limit, symmetrizing the ordered times gives $(2q-1)!!/(2q)!=1/(2^q q!)$ for $q$ pairs and yields the stated series. To obtain the uniform log bound, compare $L$ and $L'$ by changing one site and mode at a time. The two ratios against the same background are at least one. Their logarithms therefore differ by at most $x^2e^x(1/L+1/L')$. Summing, dividing by $n$ and sending $L'$ to infinity proves \eqref{eq:bath-log}. Taking limits in the marked trace inequality and then approximating $B$ by finite sums gives \eqref{eq:bath-marks}.
+
+For the derivative, remove only the coupling to one qubit and put $\lambda:=\beta\sqrt{b_r/L}$, $V:=V_{irj}$. With subscript $0$ denoting the resulting exponent $A_0$ and $\langle\cdot\rangle_L$ the full Gibbs expectation, the expansion of the marked trace gives
+\begin{equation*}
+ \langle V\rangle_L=\lambda\int_0^1 \sum_{a,d=1}^3(K_r)_{ad}(\tau)\frac{\Tr(e^{(1-\tau)A_0} S_i^a e^{\tau A_0}S_i^d)}{\Tr e^{A_0}}\,\dd\tau+O(\lambda^3).
+\end{equation*}
+Indeed, the numerator divided by the background trace has only odd powers, with the coefficient of degree $q$ bounded by $1/q!$ since $\|V\|_{\mathrm{op}}\leq(|u_r|+|w_r|)/2\leq1$. The denominator ratio lies between one and $\cosh(\lambda)$. Replacing the background two-point function by the full one costs $O(\lambda^2)$ uniformly in $\tau$, by the even expansion with the two spin marks. For $b_r>0$ we multiply by $\beta/(2\sqrt{Lb_r})$, sum over $i,j$ and divide by $n$. This proves \eqref{eq:bath-derivative}, including its right limit at zero by evenness. For fixed $n,R$, termwise differentiation in the simultaneous expansion is justified by the differentiated exponential majorant on bounded intervals. This proves the assertion for the limit.
+\end{proof}
+
+For use with a self-correlation, the kernel representation also follows directly from the trace. In an eigenbasis of $A_L$, write $\kappa_m$ for its eigenvalues and $p_m=e^{\kappa_m}/\Tr e^{A_L}$. For fixed $i$ set $z_{ml}:=((S_i^a)_{ml})_{a=1}^3$ and order the eigenvalues decreasingly. Pairing the two orders of every pair of distinct indices gives
+\begin{equation}
+ C_L(\tau)=\frac1n\sum_i\left(\sum_m p_m z_{mm}z_{mm}^{\mathsf T}+\sum_{m<l}(p_m+p_l)|z_{ml}|^2 K_{\kappa_m-\kappa_l,z_{ml}/|z_{ml}|}(\tau)\right).
+ \label{eq:bath-closure}
+\end{equation}
+Zero vectors in the second sum are omitted. The trace mass is $\sum_a\Tr(e^{A_L}(S_i^a)^2)/\Tr e^{A_L}=3/4$. Thus $C_L\in\mathcal K_{\mathbb C}$ and $\operatorname{Re} C_L\in\mathcal K$. These inclusions persist under disorder averages and $L^2$ limits by convexity and compactness.
+
+\section{Factorization of repeated spin insertions}\label{sec:words}
+
+Here and below, disorder expectation can include a probability tilt on external fields, specified when it is needed. In this section it suffices to have an arbitrary distribution of the Hermitian exponent $K_N$. We use $\rho=e^{K_N}/\Tr e^{K_N}$. Every time-ordered word is divided by $\Tr e^{K_N}$, and products of words in different replicas mean products of their normalized traces at the same $K_N$. The estimates use neither a positive spin path measure nor a commutation assumption on different imaginary-time spins.
+
+\subsection{Test spins and compactness}
+
+Use a finite list of test spins at each physical site. One test, indexed by $j=(a,b,\nu,P)$, consists of a qubit with Pauli matrices $X,Y,Z$, a nonnegative integer $\nu$, and $P=X$ or $Y$. Its contribution to the exponent at site $i$ is
+\begin{equation}
+ \nu Z_{ij}/2+\eps S_i^b X_{ij}+\eps^2 y_j S_i^a P_{ij},\qquad 1\le y_j\le2 .
+ \label{eq:probe}
+\end{equation}
+Each test qubit occurs only in the displayed terms for its own test. The pressure subtracts the free contribution $\log(2\cosh(\nu/2))$ per test per site. Enumerate all tests and take increasing finite lists, with $\eps\downarrow0$ so slowly in $N$ that the concentration conditions below hold, but with the list length times $\eps$ tending to zero. The effect on pressure per site is then $o(1)$ by the operator norm bound on the interaction in \eqref{eq:probe}. The expectation in this section is denoted by $\E$ also when the finite list and parameters depend on $N$.
+
+Write
+\begin{equation}
+ M_j:=N^{-1}\sum_i S_i^aP_{ij},\qquad
+ C_N^{ab}(u):=\frac1N\sum_i\E\Tr(\rho^{1-u} S_i^a\rho^u S_i^b),\quad 0\le u\le1 .
+ \label{eq:word-data}
+\end{equation}
+We impose two conditions
+\begin{align}
+ &\E\Tr\rho(M_j-\E\Tr\rho M_j)^2=o(\eps^2)\quad\text{for each fixed }j,\qquad N\eps\longrightarrow\infty, \label{eq:test-conc}\\
+ &\sup_N\frac1N\sum_i\E\Tr\rho[K_N,S_i^a]^*[K_N,S_i^a]<\infty\quad\text{for each }a.
+ \label{eq:comm-moment}
+\end{align}
+For tests in arbitrary ordered words we will in fact use the following slightly stronger version of \eqref{eq:test-conc}. The variance there is $o(\eps^k)$ for each fixed $k$, obtained by taking $N$ sufficiently large at each fixed list and $\eps$. If two nearby systems are compared, their test means will also differ by $o(\eps)$.
+
+We record a continuity estimate, including coincident times. All words considered here have fixed length, with insertions of norm at most one. Suppose one physical spin insertion $A=S_i^a$ is moved by $h$ without crossing other insertions and has an adjacent empty time interval of length at least $a_0>0$ on one side. On the time circle use cyclicity. For $0<h<a_0/2$, one can isolate a piece of total length $a=\min(a_0/2,1/2)$ and, up to taking adjoints or reversing the change, the difference is bounded by
+\begin{equation}
+ \|\rho^{a-h}A\rho^h-\rho^a A\|_{1/a}
+ \le C_a(h^2 D_i)^{a},\qquad D_i:=\Tr\rho[K_N,A]^*[K_N,A],
+ \label{eq:time-continuity}
+\end{equation}
+using Schatten H\"older for the other factors. Apply the interpolation estimate in
+\BookPlace{Ch04-s4.7.2}{Chapter~4, Section~4.7.2} with $c=a$ and $A=A^*$.
+Both commutator terms then equal $D_i$. This estimate holds for each fixed exponent,
+before the tilted average.
+
+By \eqref{eq:comm-moment} the averaged change tends to zero with $h$. For a cluster of tied insertions in fixed order, one may move the cluster as a product by the same estimate. For a possibly non-Hermitian product $A$ use both $\Tr\rho [K_N,A]^*[K_N,A]$ and the analogous term with $A^*$ in the interpolation. The product moment bounds are proved below. To approach an endpoint of a gap with one moving spin insertion only \eqref{eq:time-continuity} is needed.
+
+The functions $C_N$ have a uniformly convergent subsequence by \eqref{eq:time-continuity}. Any such limit $C$ belongs to $\mathcal K_{\mathbb C}$. Indeed, pairing eigenvalues as in the spectral representation of the single-spin correlation gives a sum of modes $K_{\nu,v}$ with total mass $3/4$, since $\sum_a(S_i^a)^2=3I/4$. More explicitly the matrix Laplace measure is
+\begin{equation}
+ \mu_N^{ab}:=\frac1N\sum_i\E\sum_{l,k}p_l(S_i^a)_{lk}(S_i^b)_{kl}\,\delta_{\log(p_k/p_l)} ,\qquad
+ C_N^{ab}(u)=\int_{\R}e^{u\omega}\,\mu_N^{ab}(\dd\omega).
+ \label{eq:spectral}
+\end{equation}
+It is Hermitian positive with $\mu_N(-\dd\omega)=e^\omega\mu_N(\dd\omega)^{\mathsf T}$. The second moments of $(1+e^\omega)\Tr\mu_N$ are uniformly bounded by \eqref{eq:comm-moment} and the reflection identity. Thus no mass is lost at infinity. In particular the limit has the same representation with $\mu$ in place of $\mu_N$, $C(1-u)=C(u)^{\mathsf T}$, and $\mu(\{0\})$ real symmetric. The mean spin at each axis need not be assumed zero.
+
+\subsection{Verification of the moment bounds}
+
+The exponents we use consist of arbitrary free auxiliary terms, bounded on-site interactions of bounded total norm per site, site fields with bounded mean square averaged over sites, and Gaussian sums $\sum_e a_e g_e A_e$ with $\|A_e\|\le1$ supported on sets $e$ of physical sites. The $g_e$ are independent before any tilt. Suppose $\sup_i\sum_{e\ni i}a_e^2\le c$. For a fixed word $A$ of bounded length in the physical spins, supported on $I$, expand the commutator with the Gaussian part. Setting $L_e=[A_e,A]$ gives
+\begin{equation}
+ \E\Tr\rho\left|\sum_{e:e\cap I\ne\varnothing}a_e g_e L_e\right|^2
+ \le C\left(\sum_{e:e\cap I\ne\varnothing}a_e^2+
+             \left(\sum_{e:e\cap I\ne\varnothing}a_e^2\right)^2\right).
+ \label{eq:word-moment-proof}
+\end{equation}
+Indeed, for $F=\Tr\rho L_e^*L_f$, integration by parts twice gives $\E g_e g_f F=\one_{\{e=f\}}\E F+\E\partial_{g_e}\partial_{g_f}F$. The mixed derivative has modulus at most $C|a_e a_f|$ since a derivative inserts the indicated bounded operator at a uniform time and subtracts the derivative of the log partition function. The second derivative gives a fixed finite sum of such products. Schatten H\"older bounds each ordered trace. This proves \eqref{eq:word-moment-proof} and the same estimate for $A^*$. The site fields need only the assumed second moments since $I$ has bounded size and we average over its indices. The free auxiliary terms commute with physical spins. For fixed auxiliary baths with total local interaction norm depending on the bath size this argument is used at fixed size only. For a finite hierarchical tilt the derivative argument applies as stated in Section~\ref{sec:probes} below.
+
+\subsection{Static correlations between different replicas}
+
+We use a fact about a single copy. For an exponent $K_N$ on a finite-dimensional Hilbert space containing the $N$ spins, set $\rho:=e^{K_N}/\Tr e^{K_N}$, $\langle A\rangle:=\Tr(\rho A)$ and $A(t):=e^{itK_N}Ae^{-itK_N}$ for $t\in\R$. The expectation $\E$ includes all randomness of $K_N$. We assume that for $a\in\{1,2,3\}$,
+\begin{equation}
+ \E\left\|\big(\langle[S_i^a,[S_j^a,K_N]]\rangle\big)_{i,j=1}^N\right\|_{\mathrm{op}}=O(\sqrt N).
+ \label{eq:static-block}
+\end{equation}
+The norm acts on $\mathbb C^N$. For the untilted Gaussian models of \eqref{eq:word-moment-proof}, the bound follows if $\sum_e |e|^2 a_e^2=O(N)$. Indeed, set $b_{ij}:=\sum_{e\ni i,j}a_e^2$, which is uniformly bounded. Apply the same twice-integrated Gaussian identity to $[S_i^a,[S_j^a,A_e]]$, vanishing unless $i,j\in e$. By Cauchy--Schwarz in the state, the expected squared entry from the Gaussian terms is at most $c(b_{ij}+b_{ij}^2)$. The sum over $i,j$ is $O(N)$ since $\sum_{i,j}b_{ij}=\sum_e |e|^2a_e^2$. On-site terms contribute only to the diagonal, with sum of expected squares $O(N)$ under the same local moment assumptions. The operator norm is bounded by the Frobenius norm, proving \eqref{eq:static-block}. For the perturbations \eqref{eq:gg-pert}, the contribution to $\sum_e |e|^2 a_e^2$ is at most $4\delta^2N\sum_\theta d_\theta^2 c_\theta^2=O(N)$.
+
+\begin{lemma}\label{lem:static}
+Fix $k$, axes $a_1,\ldots,a_k$ and nonnegative gaps $d_1,\ldots,d_{k-1}$ with $b:=\sum_{j<k}d_j<1$. For $I=(i_1,\ldots,i_k)$ let $A_j:=S_{i_j}^{a_j}$ and
+\begin{equation*}
+ T_I(z):=\Tr\big(\rho^{1-zb}A_1\rho^{zd_1}A_2\cdots \rho^{zd_{k-1}}A_k\big).
+\end{equation*}
+Under \eqref{eq:static-block}, we have
+\begin{equation}
+ \lim_{N\to\infty}\frac1{N^k}\sum_I\E|T_I(1)-T_I(0)|^2=0.
+ \label{eq:static-l2}
+\end{equation}
+The same conclusion holds if we restrict the average to distinct indices, or take $z=it$ in place of $1$ for $t$ in a fixed compact interval.
+\end{lemma}
+
+\begin{proof}
+For a Hermitian $A$, diagonalizing $K_N$ with eigenvalues $k_m$ and writing $p_m=e^{k_m}/\sum_n e^{k_n}$ gives
+\begin{equation}
+ \langle (A(t)-A)^2\rangle
+ =\sum_{m,n}(p_m+p_n)(1-\cos(t(k_m-k_n)))|A_{mn}|^2
+ \le c_t\langle[A,[A,K_N]]\rangle.
+ \label{eq:static-fsum}
+\end{equation}
+Indeed, the expected double commutator is
+$\sum_{m,n}(p_m-p_n)(k_m-k_n)|A_{mn}|^2$.
+The ratio $(1-\cos(tx))/(x\tanh(x/2))$ is uniformly bounded for
+$x\in\R$ and $t$ in a compact interval, using its continuous value at zero.
+
+For fixed $a$ set $L_i:=S_i^a(t)-S_i^a$ and $M_{ij}:=\langle L_i L_j\rangle$. The matrix $M$ is positive semidefinite. Applying \eqref{eq:static-fsum} to $A=\sum_i v_i S_i^a$ with real $v$ gives $\|\operatorname{Re}M\|_{\mathrm{op}}\le c_t\|(\langle[S_i^a,[S_j^a,K_N]]\rangle)_{ij}\|_{\mathrm{op}}$. Since $M\le M+\overline M=2\operatorname{Re}M$, we obtain $\E\|M\|_{\mathrm{op}}=O_t(\sqrt N)$.
+
+Use the entrywise conjugate copy in a fixed basis, with joint density $\eta:=\rho\otimes\overline\rho$. Put
+\begin{equation*}
+ D_a(t,s):=\frac1N\sum_i S_i^a(t)\otimes\overline{S_i^a(s)},\qquad D_a:=D_a(0,0).
+\end{equation*}
+The Gram matrix $P_{ij}:=\langle S_i^a S_j^a\rangle$ has trace $N/4$. By expanding the square, we get
+\begin{equation*}
+ \E\Tr\big(\eta(D_a(t,0)-D_a)^2\big)=\frac1{N^2}\E\Tr(MP)\le\frac1{4N}\E\|M\|_{\mathrm{op}}.
+\end{equation*}
+The same estimate applies to changes in the second time. Stationarity on each copy and the triangle inequality give
+\begin{equation}
+ \sup_{|t|,|s|\le T}\E\Tr\big(\eta(D_a(t,s)-D_a)^2\big)=O_T(N^{-1/2}) .
+ \label{eq:static-twotimes}
+\end{equation}
+
+By the doubled-copy argument of \BookPlace{Ch04}{Chapter~4, proof of Lemma~4.7.1},
+averaging \eqref{eq:static-twotimes} at $(t,-t)$ over $0\le t\le1$ gives
+$\E\|[\eta,D_a]\|_1=o(1)$ in trace norm. That argument only needs a bound
+$o(1)$ in \eqref{eq:static-twotimes}. Thus the proof also works with $o(N)$ in
+\eqref{eq:static-block}, since the Gram estimate above divides this bound by $4N$.
+
+For any bounded real times $t_j,s_j$, it follows that
+\begin{equation}
+ \E\Tr\left(\eta\prod_{j=1}^k D_{a_j}(t_j,s_j)\right)
+ =\E\Tr\left(\eta\prod_{j=1}^k D_{a_j}\right)+o(1).
+ \label{eq:static-align}
+\end{equation}
+Commute successive static factors past $\eta$ and apply Cauchy--Schwarz to the next
+difference as in the same lemma. In \eqref{eq:static-align} use
+$t_j=-t\sum_{m=j}^{k-1}d_m$ and the corresponding $s_j$. This gives the mixed
+products of $T_I(it)$ and $\overline{T_I(is)}$ needed to expand the mean square on
+the imaginary axis. The three-lines step of the same proof on
+$0\le\operatorname{Re}z\le L$, $1<L<1/b$, applies unchanged by $|T_I(z)|\le2^{-k}$.
+For $b=0$ the conclusion is immediate. Repeated indices have proportion $O_k(1/N)$.
+\end{proof}
+
+\subsection{Removing one pair}
+
+The following statement refers to the classical measurement in \eqref{eq:gg-overlap} below. For each replica a physical spin at one site can be replaced in an equal-time expectation by the corresponding coordinate of the outcome, provided that at most one insertion is made at that site in that replica.
+
+\begin{lemma}\label{lem:words}
+Consider products of normalized ordered traces in finitely many replicas, averaged over all assignments of distinct sites to a fixed list of indices. Each index occurs exactly twice in total, either in one replica or in two different replicas. Assume the strengthened \eqref{eq:test-conc}, the moment bounds above including their product version, $C_N\to C$ uniformly, and convergence in law of the measurement overlaps. For a pair in one replica with axes $a,b$ at decreasing times $s,t$, associate $C^{ab}(s-t)$. For a pair at different replicas $\ell,\ell'$ with the indicated axes associate $R_{\ell\ell'}^{ab}$. Then the averaged expectation converges to the expectation of the product of these factors. At a tie use the specified order. The conclusion for words containing only same-replica pairs requires no assumption about the overlaps or \eqref{eq:static-block}. For the other words assume \eqref{eq:static-block}, or the $o(N)$ version of that bound.
+\end{lemma}
+
+\begin{proof}
+Use the pair removal argument of \BookPlace{Ch04}{Chapter~4, proof of Lemma~4.7.2}
+with a single class and zero prescribed mean. Each index has two marks, so no
+linear probes are needed. For a same-replica pair fix the first time $s$ and let $F$
+denote all remaining marks outside the pair, including those in other traces. Write
+$[\,\cdot\,]_N$ for the averaged product of normalized ordered traces. The centered
+probe contributes $o(\eps)$ by the strengthened \eqref{eq:test-conc}. In the
+expansion of its two test-qubit couplings keep the disorder law, including any tilt,
+fixed. Extracting the linear term and restoring the couplings costs $O(\eps^2)$,
+and excluding the sites in $F$ costs $O(1/N)$, both before division by $\eps$.
+Subtracting the calculation with no other insertions, multiplied by $[F]_N$, gives
+\begin{equation}
+ \int_0^1 k_{P,\nu}(s-t)
+ \left([S_i^a(s)S_i^b(t)F]_N-C_N^{ab}((s-t)\bmod 1)[F]_N\right)\,\dd t=o(1).
+ \label{eq:weak-word}
+\end{equation}
+Here the first pair uses the same fixed site index summed uniformly, and the free trace is
+\begin{equation*}
+ k_{X,\nu}(u)=\frac{\cosh(\nu(1/2-u))}{\cosh(\nu/2)},\qquad
+ k_{Y,\nu}(u)=-i\frac{\sinh(\nu(1/2-u))}{\cosh(\nu/2)}
+\end{equation*}
+on $0<u<1$, extended periodically. These formulas follow by multiplying the two Pauli matrices in the qubit trace. The complex span of the tests contains every polynomial in $e^u$ and is dense in $L^1([0,1])$. Thus \eqref{eq:weak-word} holds for every integrable test by the uniform trace bound. On each open interval avoiding the other insertion times the integrands are equicontinuous by \eqref{eq:time-continuity}. At an endpoint use the one-sided limit corresponding to the required order. The same estimate applies up to the endpoint by using the gap on the other side, with continuity of $C_N$ on $[0,1]$ before periodic extension. This proves the desired factorization of one pair at fixed times. Iteration removes every same-replica pair.
+
+Each remaining replica has distinct physical sites. Apply Lemma~\ref{lem:static} to each such word and use Cauchy--Schwarz, bounding all other traces by one. Use times on the circle with a cut in an empty gap, so that $b<1$ there. We obtain equal-time products, represented by the measurement rule. Restoring all assignments in place of distinct indices costs $O(1/N)$ because the outcomes are bounded. The result is exactly a polynomial moment of \eqref{eq:gg-overlap}, proving the assertion.
+\end{proof}
+
+\section{Guerra upper bounds at every temperature}\label{sec:low-hj}
+
+We give two upper bounds for $\overline p:=\limsup_{N\to\infty}p_N(\beta)$. The first retains a time-dependent single-spin interaction. The second allows several levels of replica symmetry breaking and involves only ordinary Gaussian integrals. We use the Frobenius product $A:D=\Tr(A^{\mathsf T}D)$ and norm $|A|$. For kernels we write $\langle A,D\rangle_2:=\int_0^1 A(u):D(u)\,\dd u$ and $\|A\|_2^2:=\langle A,A\rangle_2$, identifying matrices with constant kernels.
+
+Let $0=m_0<m_1<\cdots<m_{k+1}=1$, $0\preceq Q_0\preceq\cdots\preceq Q_k=Q_*$ and $q(v)=Q_j$ on $[m_j,m_{j+1})$. Put $w_j:=m_{j+1}-m_j$ and $Q_{-1}:=0$. The finite recursion for $\Psi(B,q)$ starts from
+\begin{equation*}
+ f_k=\log\mathcal Z\left(B,\sum_{j=0}^k z_j\right),\qquad z_j\sim\mathcal N(0,Q_j-Q_{j-1})\quad\text{independently}.
+\end{equation*}
+Set $f_{j-1}=m_j^{-1}\log\E_j\exp(m_j f_j)$ for $j=k,\ldots,1$, where $\E_j$ integrates $z_j$, and $\Psi(B,q)=\E_0 f_0$. For a constant path $Q$, $\Psi(B,Q)=\E\log\mathcal Z(B,Q^{1/2}g)$ with $g\sim\mathcal N(0,I_3)$.
+
+\begin{theorem}\label{thm:hj-upper}
+For every real symmetric $Q\succeq0$,
+\begin{equation}
+ \overline p\le\max_{B\in\mathcal K}\left\{\Psi(B,Q)-\frac{\beta^2}4\big(\|B+Q\|_2^2-|Q|^2\big)\right\}.
+ \label{eq:hj-rs}
+\end{equation}
+For every nondecreasing finite step function $\ell$ with values in $[0,1/4]$ and last value $\ell_*$,
+\begin{equation}
+ \overline p\le\Psi(0,\ell I_3)+\frac{3\beta^2}4\left(\frac1{16}-\frac{\ell_*}2+\int_0^1\ell(v)^2\,\dd v\right)_+ .
+ \label{eq:hj-path}
+\end{equation}
+In particular, taking $\ell\equiv1/4$ gives
+\begin{equation}
+ \overline p\le\E\log\left(2\cosh\frac{\beta|g|}4\right)\le\log2+\frac{\beta}{\sqrt{2\pi}} .
+ \label{eq:hj-linear}
+\end{equation}
+\end{theorem}
+
+\subsection{The interpolation derivative}
+
+We give the computation for a general matrix path. For $s\in[0,1]$ replace the exponent $-\beta H_N$ by
+\begin{equation}
+ -\beta\sqrt{1-s}\,H_N
+ +\beta\sqrt s\sum_{i=1}^N\sum_{j=0}^k z_{ij}\cdot\boldsymbol S_i
+ +\text{the bath for }sB+\text{the auxiliary probes}.
+ \label{eq:hj-model}
+\end{equation}
+Here $(z_{ij})_{j=0}^k$ are independent copies of the preceding Gaussian family for different $i$. Use a finite list of bath kernels $K_r$ and $B=\sum_r b_r K_r$ with $b_r\ge0$, $\sum_r b_r\le3/4$, and $L$ auxiliary spins per mode and site as in Lemma~\ref{lem:bath}. Omit this bath for \eqref{eq:hj-path}. Normalize all auxiliary traces by their uncoupled partition functions. The extra probes are those of Lemma~\ref{lem:words}. Denote their parameters by $x$ and the penalty by
+\begin{equation*}
+ D_\eps(x):=\eps^4\sum_r\left(\frac1{2-x_r}+\frac1{x_r-1}\right).
+\end{equation*}
+The index in this sum ranges only over the probes. In both arguments we maximize over $x$ after subtracting $D_\eps(x)$.
+
+Let $F_k$ be the log partition function in \eqref{eq:hj-model}, $F_{j-1}=m_j^{-1}\log\E_j e^{m_jF_j}$ and $P_N:=N^{-1}\E F_0$, with the expectation now including $g_{ij}$ from \eqref{eq:model} and the level-zero fields. At level $j\ge1$ use the conditional measure of the fields of that level multiplied by $e^{m_j(F_j-F_{j-1})}$. The product of these successive probability kernels after the initial expectation is denoted by $\widehat\E$. Write $\rho$ for the terminal Gibbs density matrix and $\rho_j$ for its conditional expectation through level $j$, so $\rho_k=\rho$. We use
+\begin{equation}
+ \begin{split}
+ C_{ab}(u)&:=\frac1N\sum_i\widehat\E\Tr\big(\rho^{1-u}S_i^a\rho^u S_i^b\big),\qquad X:=\operatorname{Re}C,\\
+ v_{ij}&:=\Tr(\rho_j\boldsymbol S_i),\qquad M_j:=\frac1N\sum_i\widehat\E\,v_{ij}v_{ij}^{\mathsf T}.
+ \end{split}
+ \label{eq:hj-matrices}
+\end{equation}
+We use the following two properties.
+\begin{equation}
+ 0\preceq M_0\preceq\cdots\preceq M_k\preceq X(u)\preceq I_3/4,\qquad X-M_k\in\mathcal K .
+ \label{eq:hj-order}
+\end{equation}
+Indeed, conditional Jensen gives the first inequalities. In an eigenbasis of $\rho$, with eigenvalues $p_n$, the terms with $n=n'$ contribute the second moment of the diagonal vectors of the spins under the weights $p_n$. Subtracting the outer product of the spin expectation leaves a positive semidefinite constant matrix. Each pair $n<n'$ contributes the kernel at frequency $|\log(p_n/p_{n'})|$ with matrix weight $(p_n+p_{n'})\operatorname{Re}(a a^*)$, where $a_b=(S_i^b)_{nn'}$. These weights are positive semidefinite. Evaluating at $u=0$ gives $X(0)=I_3/4$ by the Pauli anticommutation relations. All scalar kernels take values in $[0,1]$, which proves \eqref{eq:hj-order}, including the mass bound.
+
+At maximizing probe parameters we have the lower estimate
+\begin{equation}
+ \frac4{\beta^2}\partial_sP_N
+ \ge -\|X\|_2^2+2\langle B+Q_*,X\rangle_2
+ +\sum_{j=0}^k w_j\big(|M_j-Q_j|^2-|Q_j|^2\big)-e_N .
+ \label{eq:hj-der}
+\end{equation}
+Here $\beta>0$, and the integrated error tends to zero in the successive limits of Lemma~\ref{lem:words}, followed by $L\to\infty$ for a fixed finite bath list. We detail the argument.
+
+For an exponent linear in a scalar variable $y$ with coefficient $A$, put $a_j:=\Tr(\rho_j A)$. Differentiating the recursion gives $\partial_y F_j=a_j$ for a variable present through level $j$. Differentiating a second time adds at each higher level $r>j$ the conditional variance of $a_r$ multiplied by $m_r$. At the terminal level the second derivative is $\int_0^1\Tr(\rho^{1-u}A\rho^u A)\,\dd u-a_k^2$. Thus the integrated second derivative through level $j$, including the term $m_j a_j^2$ from differentiating the level-$j$ exponential weight, equals
+\begin{equation}
+ \widehat\E\int_0^1\Tr(\rho^{1-u}A\rho^u A)\,\dd u
+ -\sum_{r=j}^k w_r\widehat\E a_r^2 .
+ \label{eq:hj-telescope}
+\end{equation}
+In this formula a variance derivative at level $j$ differentiates the Gaussian integral defining $F_{j-1}$, so only the weights of levels strictly below $j$ remain outside that differentiation. For $j=0$ one differentiates the initial Gaussian expectation directly. This proves \eqref{eq:hj-telescope} also for the original couplings. Polarization gives the corresponding bilinear formula. Gaussian variance differentiation contributes a factor $1/2$.
+
+Apply \eqref{eq:hj-telescope} to the field increments, whose covariances add up through level $j$ to $Q_j$. Their contribution to $4\partial_sP_N/\beta^2$ is
+\begin{equation*}
+ 2\langle Q_*,X\rangle_2-2\sum_j w_j Q_j:M_j.
+\end{equation*}
+Lemma~\ref{lem:bath} adds $2\langle B,X\rangle_2+O(L^{-1})$ by differentiating the terminal partition function and then taking the tilted expectation. For the original Gaussian interaction set $A_{il}:=\boldsymbol S_i\cdot\boldsymbol S_l$. Its contribution is
+\begin{equation*}
+ -\frac1{N^2}\sum_{i,l}\widehat\E\int_0^1\Tr(\rho^{1-u}A_{il}\rho^u A_{il})\,\dd u
+ +\sum_j\frac{w_j}{N^2}\sum_{i,l}\widehat\E\big(\Tr(\rho_j A_{il})\big)^2 .
+\end{equation*}
+The diagonal terms cancel since $A_{ii}=3I/4$. By Lemma~\ref{lem:words} the first term is $-\int_0^1\sum_{a,b} C_{ab}(u)^2\,\dd u$ up to the stated error. This expression is real and at least $-\|X\|_2^2$ because $C$ is Hermitian. For the second term, put $R_{ab}=N^{-1}\sum_i S_i^a\otimes S_i^b$. Then
+\begin{equation*}
+ \frac1{N^2}\sum_{i,l}\widehat\E\big(\Tr(\rho_j A_{il})\big)^2
+ =\sum_{a,b}\widehat\E\Tr(\rho_j^{\otimes2}R_{ab}^2)
+ \ge\sum_{a,b}\big(\widehat\E\Tr(\rho_j^{\otimes2}R_{ab})\big)^2=|M_j|^2.
+\end{equation*}
+Combining the terms proves \eqref{eq:hj-der}. Keeping $|M_j|^2$ is essential in both applications.
+
+\subsection{Maximization over the single-spin interaction}
+
+\begin{proof}[Proof of \eqref{eq:hj-rs}]
+Take $k=0$ and $Q_0=Q$. For the fixed finite list of modes let $\mathcal K_d$ be the set of permitted $B$ and put $\eta_d:=\sup_{D\in\mathcal K}\inf_{B\in\mathcal K_d}\|B-D\|_2$. The list can be chosen with $\eta_d\to0$. In fact the kernels with rank-one weights of trace one form a relatively compact subset of $L^2$, since the scalar kernels tend to zero there as the frequency tends to infinity. A finite net for these kernels and the spectral decomposition of the weights give the assertion by the mass bound.
+
+Consider the function
+\begin{equation}
+ U_N(s):=\max_{b,x}\left\{ P_N(s,b,x)-D_\eps(x)
+ -\frac{s\beta^2}4\big(\|B+Q\|_2^2-|Q|^2\big)\right\}.
+ \label{eq:hj-max}
+\end{equation}
+The penalty keeps maximizing $x$ in a compact subset of the open parameter box. Gaussian differentiation, boundedness of the spins and Lemma~\ref{lem:bath} give a uniform bound on the $s$ derivative for $0<s<1$. Consequently $U_N$ is Lipschitz. At every interior differentiability point its derivative is the partial derivative at any maximizing pair, by testing that pair on both sides.
+
+At such a pair, differentiate in the direction of any other permitted coefficient vector, with corresponding kernel $D$. Lemma~\ref{lem:bath}, after division by $s\beta^2/2$, yields
+\begin{equation*}
+ \langle X-Q-B,D-B\rangle_2\le c_d/L .
+\end{equation*}
+At boundary coefficients the same estimate holds by one-sided differentiation. Expanding $\|X-Q-D\|_2^2$ and approximating $X-M_0$ by an element of $\mathcal K_d$ using \eqref{eq:hj-order}, we get
+\begin{equation}
+ \|X-Q-B\|_2^2\le |M_0-Q|^2+c_Q\eta_d+2c_d/L .
+ \label{eq:hj-project}
+\end{equation}
+On the other hand, \eqref{eq:hj-der} gives
+\begin{equation*}
+ \frac4{\beta^2}U_N'(s)\ge -\|X-Q-B\|_2^2+|M_0-Q|^2-e_N.
+\end{equation*}
+This proves $4(U_N(1)-U_N(0))/\beta^2\ge-c_Q\eta_d-2c_d/L-\int_0^1e_N\,\dd s$.
+
+At zero the bath is uncoupled and $U_N(0)=p_N(\beta)+o(1)$ upon removing the probes. At one the sites are independent, and the normalized pressure before the penalty and the deterministic correction is the single-spin pressure. In both cases the probe error is bounded by the sum of the norms of their couplings per site and the cost of taking all $x_r=3/2$. First take the successive limits for the probes in Lemma~\ref{lem:words}. Then let $L\to\infty$ at fixed $d$. The single-spin pressure converges uniformly on the coefficient simplex by Lemma~\ref{lem:bath}, since the derivative bound gives equicontinuity. Taking $d\to\infty$ proves \eqref{eq:hj-rs}. Compactness of $\mathcal K$ and continuity of the single-spin pressure give attainment.
+\end{proof}
+
+\subsection{A scalar path without a bath}
+
+\begin{proof}[Proof of \eqref{eq:hj-path} and \eqref{eq:hj-linear}]
+Use $B=0$, $Q_j=\ell_j I_3$ and maximize only $P_N-D_\eps$ over $x$. Denote the resulting envelope by $V_N$. As in \eqref{eq:hj-max}, at almost every $s$ we can use \eqref{eq:hj-der} at any maximizer. Rearranging gives
+\begin{equation}
+ -\frac4{\beta^2}V_N'(s)
+ \le\|X-\ell_* I_3\|_2^2-3\ell_*^2
+ +\sum_jw_j\big(3\ell_j^2-|M_j-\ell_jI_3|^2\big)+e_N .
+ \label{eq:hj-scalar-der}
+\end{equation}
+For each $u$ order the eigenvalues of $X(u)$ and $M_j$ increasingly. By \eqref{eq:hj-order}, each eigenvalue $y$ of $M_j$ is at most the corresponding eigenvalue $a$ of $X(u)$. Thus $(y-\ell_j)^2\ge(\ell_j-a)_+^2$. The function
+\begin{equation*}
+ a\longmapsto (a-\ell_*)^2-\sum_jw_j(\ell_j-a)_+^2
+\end{equation*}
+is convex on $[0,1/4]$ since its derivative is continuous and its second derivative between the finitely many knots is $2-2\sum_{j:\ell_j>a}w_j\ge0$. Its maximum is the larger of $\ell_*^2-\sum_jw_j\ell_j^2$ and $(1/4-\ell_*)^2$. Summing over the three eigenvalues and integrating in $u$ now bounds the right side of \eqref{eq:hj-scalar-der} by
+\begin{equation*}
+ 3\left(\frac1{16}-\frac{\ell_*}2+\sum_jw_j\ell_j^2\right)_++e_N.
+\end{equation*}
+Integrate from zero to one and remove the probes. The initial value is $p_N(\beta)$ up to the vanishing error. At one the terminal log partition function is a sum over sites. Each step of the recursion preserves this sum because the fields at each level are independent across sites. This gives \eqref{eq:hj-path}. For $\ell\equiv1/4$, the two eigenvalues of $\beta g\cdot\boldsymbol S/2$ are $\pm\beta|g|/4$, and $\E|g|=2\sqrt{2/\pi}$. This proves \eqref{eq:hj-linear}.
+\end{proof}
+
+\subsection{Two strict improvements of the scalar bound}
+
+For $r\in[0,1/4]$ let $f(h):=2\cosh(\beta|h|/2)$ and $Y_r:=\log f(\sqrt r\,g)$. The right side of \eqref{eq:hj-path} for $\ell\equiv r$ is
+\begin{equation*}
+ J(r):=\E Y_r+\frac{3\beta^2}4(1/4-r)^2 .
+\end{equation*}
+
+\begin{proposition}\label{prop:hj-strict}
+Let $\beta>0$ and let $r$ minimize $J$. Then $r<1/4$, and $r=0$ if and only if $\beta^2\le48/5$. For every $\beta>0$, a two-step path obtained by raising the last value of $r$ on a sufficiently short final interval gives a strictly smaller right side in \eqref{eq:hj-path} than $J(r)$. When $\beta^2>48/5$, replacing $r$ by zero on a sufficiently short initial interval also gives a strict improvement.
+\end{proposition}
+
+These comparisons concern the scalar bound \eqref{eq:hj-path}. The threshold in the proposition describes its constant-path optimization and gives no phase transition criterion for the quantum model.
+
+\begin{proof}
+\emph{Step 1. The constant paths.}
+We have $J'(1/4)>0$. Using $\E|g|^2=3$ and $\E|g|^4=15$ gives
+\begin{equation*}
+ J(r)=J(0)+\left(\frac{3\beta^2}4-\frac{5\beta^4}{64}\right)r^2+O_\beta(r^3)\qquad(r\downarrow0).
+\end{equation*}
+Indeed $\log\cosh y=y^2/2-y^4/12+O(y^6)$ with a global remainder bound. Moreover $\log\cosh y>y^2/2-y^4/12$ for $y\ne0$ by integrating $1-\tanh^2 y>1-y^2$ twice on $y>0$. Thus the quadratic approximation is a strict lower bound for every $r>0$. This proves the assertion about the minimizers.
+
+\smallskip
+\noindent\emph{Step 2. Raising the last value.}
+Put $t=1/8+2r^2$, so $t-r=2(1/4-r)^2>0$ and $t<1/4$. Set $\ell(v)=r$ for $v<m$ and $\ell(v)=t$ for $v\ge m$. The expression inside the positive part tends to $1/16-t/2+r^2=0$ as $m\uparrow1$. With $z$ an independent standard Gaussian vector in $\R^3$, the other term satisfies
+\begin{equation*}
+ \Psi(0,\ell I_3)=\frac1m\E_g\log\E_z f(\sqrt r\,g+\sqrt{t-r}\,z)^m
+ \ \longrightarrow\ \E_g\log\E_z f(\sqrt r\,g+\sqrt{t-r}\,z).
+\end{equation*}
+Dominated convergence follows from $2\le f(h)\le2e^{\beta|h|/2}$, taking $m\ge1/2$. For $h\ne0$ and $a=\beta|h|/2$ we have $\Delta f(h)/f(h)=(\beta^2/4)(1+2\tanh(a)/a)<3\beta^2/4$. Hence for $u>0$,
+\begin{equation*}
+ \frac{\dd}{\dd u}\log\E_z f(h+\sqrt u\,z)
+ =\frac{\E_z\Delta f(h+\sqrt u\,z)}{2\E_z f(h+\sqrt u\,z)}<\frac{3\beta^2}8 .
+\end{equation*}
+Integrating to $u=t-r$ proves that the limit is strictly below $\E Y_r+3\beta^2(t-r)/8=J(r)$. This gives the claimed improvement for $m$ sufficiently close to one.
+
+\smallskip
+\noindent\emph{Step 3. Lowering the first value.}
+Assume $\beta^2>48/5$, so $0<r<1/4$. Write $a:=\beta\sqrt r\,|g|/2$. Applying Gaussian variance differentiation to the radial function $h\mapsto\log(2\cosh(\beta|h|/2))$ gives
+\begin{equation*}
+ \frac{3\beta^2}2(1/4-r)=\frac{\dd}{\dd r}\E Y_r
+ =\frac{\beta^2}8\E\left[1-\tanh^2 a+2\frac{\tanh a}{a}\right]
+ <\frac{\beta^2}8\left(3-\E\tanh^2 a\right).
+\end{equation*}
+Consequently $\E\tanh^2 a<12r$. As $Y_r$ is even in $g$, its centered Hermite expansion has degrees at least two. The Gaussian Dirichlet form multiplies the squared norm of each degree by that degree, giving
+\begin{equation*}
+ \operatorname{Var} Y_r\le\tfrac12\E|\nabla_g Y_r|^2
+ =\frac{\beta^2 r}8\E\tanh^2 a<\frac{3\beta^2r^2}2 .
+\end{equation*}
+Take $\ell(v)=0$ for $v<m$ and $\ell(v)=r$ for $v\ge m$. For sufficiently small $m>0$, the positive part in \eqref{eq:hj-path} is inactive since $(1/4-r)^2>0$. The right side becomes
+\begin{equation*}
+ \frac1m\log\E e^{mY_r}+\frac{3\beta^2}4\big((1/4-r)^2-mr^2\big)
+ =J(r)+m\left(\frac{\operatorname{Var}Y_r}2-\frac{3\beta^2r^2}4\right)+O(m^2).
+\end{equation*}
+All exponential moments exist by $Y_r\le\log2+\beta\sqrt r\,|g|/2$. The coefficient of $m$ is strictly negative.
+\end{proof}
+
+\section{Concentration of the test spins}\label{sec:probes}
+
+We verify the estimates used in Sections~\ref{sec:words} and \ref{sec:low-hj}. There are two settings. One is \eqref{eq:hj-model} at a maximizer of the penalized pressure, including the maximization over the bath if present. The other has no hierarchical tilt and has additional Gaussian perturbations \eqref{eq:gg-exponent} below. In that setting the estimates hold in the average over the test parameters. We write $y$ for these parameters, called $x$ in \eqref{eq:hj-max}, and use $M$ for one of the test observables in \eqref{eq:word-data}.
+
+\begin{lemma}\label{lem:probe-choice}
+Fix the test list and $\eps>0$, and all bath sizes, frequencies and cascade levels. In either setting,
+\begin{equation}
+ \widehat\E\Tr\rho(M-\widehat\E\Tr\rho M)^2\longrightarrow0
+ \label{eq:probe-variance}
+\end{equation}
+in the indicated sense, uniformly in the interpolation parameter and the allowed remaining parameters on compact sets. The moment bounds of Section~\ref{sec:words} hold uniformly as the test list grows with its length times $\eps$ bounded. For the Gaussian perturbations of Section~\ref{sec:low-gg} take $\delta\le1$.
+\end{lemma}
+
+\begin{proof}
+Put $P=F_0/N$, $p=\E P$, $a_j=\Tr\rho_j M$, and let $\mathcal F_j$ contain the initial disorder and fields through level $j$. A prime denotes differentiation in this one test coordinate. From the recursion leading to \eqref{eq:hj-telescope},
+\begin{equation}
+\begin{gathered}
+ P'=\eps^2 a_0,\qquad
+ \frac{p''}{N\eps^4}=\widehat\E V_\rho(M)+
+ \sum_{j=1}^k m_j\widehat\E(a_j-a_{j-1})^2,\\
+ V_\rho(M)=\int_0^1\Tr(\rho^{1-u}M\rho^u M)\,\dd u-(\Tr\rho M)^2 .
+\end{gathered}
+ \label{eq:probe-second}
+\end{equation}
+The $a_j$ form a martingale and all terms on the right are nonnegative. When $k>0$ the sum controls $\widehat\E(a_k-a_0)^2$ with factor $m_1^{-1}$. For $k=0$ this difference vanishes. We have $|P'|\le\eps^2/2$ and $\operatorname{Var} P\le c/N$. The latter follows by Gaussian Poincar\'e since the derivative of $F_0$ in any initial Gaussian coordinate is bounded by the norm of its coefficient and the sum of their squares is $O(N)$.
+
+In the averaged case the integral of $p''$ is bounded by $\eps^2$. Convexity bounds $P'$ between its left and right difference quotients of step $h$. Taking expectations of the deviations from $p'$ and integrating over $[1,2]$ bounds the result by $c/(h\sqrt N)+2h\eps^2$, extending this parameter slightly beyond the interval. In the maximization case $p-D_\eps$ has a local maximum in this coordinate. The equality of first derivatives and $|p'|\le\eps^2/2$ keep the maximizing point a positive distance from the boundary for fixed $\eps$. Thus $p''\le D_\eps''\le c_\eps$ there. Also $p(y\pm h)-p(y)\le D_\eps(y\pm h)-D_\eps(y)$ for the fixed other parameters, by global maximality. The same secant argument at this point gives $\E|P'-p'|\le c/(h\sqrt N)+c_\eps h$. In either case take $h=N^{-1/4}$ and use the boundedness of $P'$ to obtain convergence in mean square at fixed $\eps$.
+
+We compare ordinary thermal variance with $V_\rho$. For a Hermitian $A$ one has
+\begin{equation}
+ 0\le \Tr\rho A^2-\int_0^1\Tr(\rho^{1-u}A\rho^u A)\,\dd u
+ \le \tfrac1{12}\Tr\rho[A,[A,K_N]] .
+ \label{eq:probe-falk}
+\end{equation}
+In an eigenbasis this follows from $0\le x\coth x-1\le x^2/3$ at half the difference of the two eigenvalues of $K_N$. The upper bound follows by multiplying by $\sinh x$ for $x>0$ and comparing power series. For $A=M$, an operator on $d$ sites of norm one contributes at most $c d^2/N^2$ in double commutator norm. The deterministic local terms therefore cost $O(1/N)$ at fixed list, including the free field on the test qubit, and the same holds in mean for the static fields. For each Gaussian summand $a_e g_e A_e$ one integration by parts bounds the absolute value of its expected contribution by $c a_e^2 |e|^2/N^2$. Summing gives $O(1/N)$ by the estimate following \eqref{eq:static-block}. This and \eqref{eq:probe-second} prove \eqref{eq:probe-variance}.
+
+We detail the integrations by parts under a tilt. Relative to the independent Gaussian law the joint density is
+\begin{equation*}
+ W=\exp\left(\sum_{j=1}^k m_j(F_j-F_{j-1})\right).
+\end{equation*}
+For initial Gaussian coordinates the first derivatives of $\log W$ are bounded by $c_k |a_e|$ and the mixed second derivatives by $c_k|a_e a_f|$. Indeed, each derivative of a terminal trace inserts a bounded operator, and at each earlier level a second derivative adds a conditional covariance of first derivatives times $m_j$. Induction gives the bounds also for coordinates of the site fields, with zero derivatives at levels where the variable has been integrated out. Applying the two Gaussian integrations in \eqref{eq:word-moment-proof} to $W\Tr\rho L_e^*L_f$ therefore gives the same estimate, since $\E W=1$. Applying them to $W$ alone bounds the second moments of individual field coordinates. The same reasoning gives \eqref{eq:static-block} under the tilt. Constants can depend on the fixed levels. In the untilted case all required sums over the perturbations are bounded by the summable coefficients in \eqref{eq:gg-pert}. Finally, the free test fields commute with the physical spins and the local test interactions have norm at most a constant times the list length times $\eps$. This proves the uniform moment assertions.
+\end{proof}
+
+For clarity, take a list of length $r$ and $\eps=\eps_r\downarrow0$ with $r\eps_r\to0$. At each fixed $r$ take $N$ sufficiently large that all $r$ variances are at most $\eps_r^{r}$, outside a set of parameter measure at most $1/r$ in the averaged case. Increase the thresholds for $N$ as needed to ensure $N\eps_r\to\infty$. In the maximizing case this works simultaneously at all maximizers for each $s$. Any failure of uniform convergence of the integrated same-replica factorization in \eqref{eq:hj-der} would give a sequence of such parameters on which the error stays bounded away from zero. Extracting a uniformly converging subsequence of $C_N$ and applying Lemma~\ref{lem:words} and dominated convergence in the time variable rules this out. This diagonal choice is available along any prescribed sequence of system sizes, by keeping each list fixed until its threshold has been reached.
+
+\section{The Hamilton--Jacobi remainder}\label{sec:defect}
+
+We separate the two variances in the spirit of \cite[Section 4]{Ho}. The first estimate below is a quantum version of the conditional fluctuation bound. It uses no synchronization and no log-concavity of the tilted laws.
+
+Retain the recursion in Section~\ref{sec:low-hj}, with the interaction $\sqrt{t/N}\sum_{i<l}g_{il} A_{il}$, and field $\sum_i h_i\cdot\boldsymbol S_i$, where $h_i=\sum_{j=0}^k z_{ij}$ with increment covariances $\Delta Q_j=Q_j-Q_{j-1}$. Thus $t,Q$ in this section include the inverse temperature factors. We allow the same local terms as in \eqref{eq:hj-model}. Write $P_N=N^{-1}\E F_0$ and take $m_j=j/(k+1)$, $w=1/(k+1)$. Assume $\Delta Q_j\succeq w\eta I_3$ for $1\le j\le k$ with $\eta>0$. For the conditional state $\rho_j$ define
+\begin{equation*}
+ R_{ab}=\frac1N\sum_i S_i^a\otimes S_i^b,\qquad
+ D_j=\frac1N\sum_i v_{ij}v_{ij}^{\mathsf T},\qquad M_j=\widehat\E D_j,\qquad
+ (D_j)_{ab}=\Tr(\rho_j^{\otimes2}R_{ab}).
+\end{equation*}
+The two terms of interest are
+\begin{equation}
+ \mathcal V_N=\sum_{j=0}^k w\sum_{a,b}\widehat\E\Tr\rho_j^{\otimes2}(R_{ab}-(D_j)_{ab}I)^2,\qquad
+ \mathcal D_N=\sum_{j=0}^k w\widehat\E |D_j-M_j|^2 .
+ \label{eq:variances}
+\end{equation}
+Both are nonnegative. Matrix derivatives in the next formula use the Frobenius inner product on the symmetric matrices.
+
+\begin{theorem}\label{thm:defect}
+For $0<d<1$ we have
+\begin{equation}
+ \mathcal V_N\le c\left(d+w+\frac1{\sqrt{N\eta d}}+\frac{w}{d}+\frac1{\sqrt N}\right).
+ \label{eq:cond-fluc}
+\end{equation}
+The constant is uniform for bounded $t$, $Q_k$ and bounded total on-site interaction norm per site, excluding free auxiliary fields. The estimate holds also with $R_{ab}$ replaced by $N^{-1}\sum_i b_i S_i^a\otimes S_i^b$ and $D_j$ changed accordingly, for deterministic $|b_i|\le1$.
+
+For the unweighted sites, at the concentrating test parameters of Lemma~\ref{lem:probe-choice}, we have
+\begin{align}
+ 2\nabla_{Q_j}P_N&=\one_{\{j=k\}}\int_0^1 X(u)\,\dd u-wM_j,\label{eq:hj-fieldgrad}\\
+ 4\partial_t P_N&=\int_0^1\sum_{a,b} C_{ab}(u)^2\,\dd u
+ -\sum_jw|M_j|^2-\mathcal D_N-\mathcal V_N+o(1).
+ \label{eq:hj-full}
+\end{align}
+The error tends to zero for each fixed hierarchy as in Section~\ref{sec:probes}. The derivatives are computed at fixed parameters, with feasible one-sided derivatives on the boundary.
+\end{theorem}
+
+\begin{proof}
+Let $v_j$ be the vector of the $3N$ spin means through level $j$, and $K_j'$ the Hessian of $F_j$ with respect to a deterministic additional field on these $3N$ coordinates. It is positive semidefinite. Use $\widehat\E_j$ and $\operatorname{Cov}_j$ for expectation and covariance given $\mathcal F_j$. Differentiating the recursion gives the martingale $v_j$ and
+\begin{equation}
+ K_{j-1}'=\widehat\E_{j-1}K_j'+m_j\operatorname{Cov}_{j-1}(v_j),\qquad
+ \sum_{j=1}^k\widehat\E\Tr\operatorname{Cov}_{j-1}(v_j)\le N/4 .
+ \label{eq:hj-hess}
+\end{equation}
+The last bound uses $|v_k|^2\le N/4$. In any deterministic direction $u$ let $A=\sum_i u_i\cdot\boldsymbol S_i$. The terminal Hessian in this direction is $V_\rho(A)$, and $0\preceq K_k'$ with $\Tr K_k'\le 3N/4$. Iterating \eqref{eq:hj-hess} gives
+\begin{equation*}
+ u^{\mathsf T} K_j' u\ge m_j\left(\widehat\E_j V_\rho(A)+\operatorname{Var}_j(\Tr\rho A)\right).
+\end{equation*}
+Let $T_j$ be the real symmetric covariance matrix of the physical spins in $\rho_j$, defined by $u^{\mathsf T}T_j u=\Tr\rho_j A^2-(\Tr\rho_j A)^2$. By \eqref{eq:probe-falk} and total variance,
+\begin{equation}
+ T_j\preceq m_j^{-1}K_j'+\widehat\E_j L/12\quad(j\ge1),\qquad
+ u^{\mathsf T}Lu=\Tr\rho[A,[A,K_N]],\qquad
+ \widehat\E\|L\|_{\mathrm{op}}\le c\sqrt N ,
+ \label{eq:quantum-hess}
+\end{equation}
+where $K_N$ here denotes the terminal exponent. The last estimate follows as in \eqref{eq:static-block}, since the calculation applies to each pair of axes.
+
+For uniformity in $k$, the density in Section~\ref{sec:probes} satisfies $\log W=F_k-\sum_{j=0}^k wF_j$. A direction in the original Gaussians that adds an operator $A$ to the exponent gives first and second derivatives of each $F_j$ bounded by $\|A\|$ and $2\|A\|^2$, respectively, by the martingale telescope in \eqref{eq:hj-hess}. This proves the required uniform derivative bounds for $W$ after polarization. To bound the second moment of one component of the total field $h_i$, integrate by parts twice along its coefficient vector in the underlying independent standard Gaussians. At each level the shift in the field already exposed is $Q_j e_a$ at site $i$, of uniformly bounded norm. The same first and second derivative estimates apply at each level. Thus the moment estimates for \eqref{eq:quantum-hess} are uniform.
+
+In the state $\rho_j^{\otimes2}$ a single entry of the overlap uses just one axis per copy, giving two independent classical vectors of commuting observables. Each vector has squared norm $N/4$ and covariance operator norm at most $\|T_j\|_{\mathrm{op}}$. Conditional variance first in one and then in the other bounds the variance of their normalized weighted inner product by $\|T_j\|_{\mathrm{op}}/(2N)$ for all the stated weights. This reduces the proof to controlling $K_j'$.
+
+For $0\le j<k$ let $\Sigma=I_N\otimes\Delta Q_{j+1}$. The next increment $z$ conditional on the history has density proportional to $\exp(-z^{\mathsf T}\Sigma^{-1}z/2+m_{j+1}F_{j+1})$. Its negative logarithmic gradient $Y=\Sigma^{-1}z-m_{j+1}v_{j+1}$ has mean zero. Two integrations by parts give
+\begin{equation}
+ \widehat\E_j YY^{\mathsf T}=\Sigma^{-1}-m_{j+1}\widehat\E_j K_{j+1}'\preceq (w\eta)^{-1}I,\qquad
+ \widehat\E_j K_{j+1}'=\widehat\E_j (v_{j+1}-v_j)Y^{\mathsf T}.
+ \label{eq:hj-score}
+\end{equation}
+All boundary terms vanish by Gaussian decay and bounded first derivatives at fixed $N$. Write $a_j=\Tr\operatorname{Cov}_j(v_{j+1})$. Applying Cauchy--Schwarz to each row against a unit direction, and using \eqref{eq:hj-hess}, gives
+\begin{equation*}
+ \|K_j'\|_{\mathrm{op}}\le\|\widehat\E_j K_{j+1}'\|_{\mathrm{F}}+a_j\le\sqrt{a_j/(w\eta)}+a_j .
+\end{equation*}
+For $m_j<d$ use the trivial boundedness of the overlaps, and for $j=k$ use the same bound. On the remaining levels \eqref{eq:quantum-hess} costs $O(N^{-1/2})$ for the commutator. For the Hessian term we use $\sum_{j<k}\widehat\E a_j\le N/4$ to get
+\begin{equation*}
+ \frac1N\sum_{d\le m_j,\,j<k}\frac{w}{m_j}\widehat\E\|K_j'\|_{\mathrm{op}}
+ \le \frac{c}{\sqrt{N\eta}}\left(\sum_{d\le m_j,\,j<k}\frac{w}{m_j^2}\right)^{1/2}+\frac{w}{4d}
+ \le \frac{c}{\sqrt{N\eta d}}+\frac{w}{4d}.
+\end{equation*}
+This proves \eqref{eq:cond-fluc}. Finally \eqref{eq:hj-telescope} applied to the differences of consecutive increment derivatives gives \eqref{eq:hj-fieldgrad}. Applying it to the bonds as in \eqref{eq:hj-der}, using the same-replica part of Lemma~\ref{lem:words} and retaining both variances in the square gives \eqref{eq:hj-full}.
+\end{proof}
+
+Thus the conditional fluctuation vanishes by first taking $N\to\infty$, then $k\to\infty$, then $d\downarrow0$ at fixed $\eta$. The correlation $C$ in \eqref{eq:hj-full} is accessible by the local directions in \eqref{eq:bath-derivative} or the test derivatives in Section~\ref{sec:selection}. The difficult term is the fluctuation of the matrix of conditional means. In a two-block comparison this becomes the second moment of the difference of the two block matrices of conditional means. The two-block estimate is a distinct, potentially weaker target than concentration around a deterministic $M_j$. The next section tests a direct method for estimating it.
+
+\subsection{Uniformity of the same-replica estimate}\label{sec:uniform}
+
+In fact, the $o(1)$ in \eqref{eq:hj-full} can be taken uniformly in the number of levels. Fix $T,H<\infty$ and allow every finite hierarchy with $0\le t\le T$, $\Tr Q_k\le H$ and arbitrary increasing levels as in Section~\ref{sec:low-hj}. At each fixed test list and $\eps$, keep the other local terms in a fixed compact family independent of $N$ and $k$, for instance a fixed finite bath list and multiplicity with the coefficients in their closed simplex. Use the maximizing test parameters of Lemma~\ref{lem:probe-choice}. The same argument gives a uniform bound on the integrated variance if the parameters are averaged instead. Uniformity in the latter case refers to the supremum of the integrals for individual models.
+
+\begin{proof}
+We modify the proof of Lemma~\ref{lem:probe-choice} at the levels near zero. Use the notation of that lemma, and put $j=\max\{r\le k:m_r\le N^{-1/2}\}$. Relative to the original Gaussian law through level $j$ the density $W_j$ satisfies
+\begin{equation*}
+ \log W_j=m_jF_j-\sum_{r<j}w_r F_r ,\qquad \sum_{r<j}w_r=m_j .
+\end{equation*}
+Every $F_r$ is $c\sqrt N$-Lipschitz in the independent standard Gaussian coordinates exposed through level $r$. Indeed the squared gradient from the bonds is $O(TN)$ and that from the fields is bounded by $N\sum_{l\le r}\|\Delta Q_l\|_{\mathrm{op}}/4\le NH/4$. Gaussian concentration applied to $\log W_j$, together with $\E\log W_j\le0$, therefore gives $\E W_j^2\le\exp(c m_j^2 N)\le C$. Here $\E$ integrates the independent Gaussian coordinates without tilting.
+
+For a test coordinate $y$, conditional Gaussian concentration in the increment at level $r$ gives
+\begin{equation*}
+ 0\le F_{r-1}(y)-\E_r F_r(y)
+ \le m_r N\|\Delta Q_r\|_{\mathrm{op}}/8.
+\end{equation*}
+Summing the expectations for $1\le r\le j$ shows $0\le Np(y)-\E F_j(y)\le m_j NH/8$. Since $\operatorname{Var}F_j(y)\le cN$, for any fixed $y_0$ and $y$ we obtain
+\begin{equation*}
+ \E\left[W_j(y_0)\left|F_j(y)/N-p(y)\right|\right]\le C N^{-1/2}.
+\end{equation*}
+The density remains evaluated at $y_0$ when $y$ changes. Use this estimate at $y_0$ and $y_0\pm h$ in the convex secant argument of Lemma~\ref{lem:probe-choice}, now for $F_j/N$ with derivative $\eps^2 a_j$. Taking $h=N^{-1/4}$ gives $\widehat\E|\eps^2a_j-p'(y_0)|\le c_\eps N^{-1/4}$ at a maximizer, or the same bound after integration in the averaged setting. Boundedness implies mean square convergence at fixed $\eps$.
+
+If $j<k$, the remaining martingale variance is at most $p''(y_0)/(N\eps^4 m_{j+1})$ by \eqref{eq:probe-second}, which is $O_\eps(N^{-1/2})$ in the corresponding sense. If $j=k$ it vanishes. The Duhamel variance is bounded by $p''(y_0)/(N\eps^4)$. The comparison with ordinary variance and the moment bounds are uniform by the derivative estimates for $W$ in the proof of Theorem~\ref{thm:defect}. This proves \eqref{eq:probe-variance} uniformly. Consequently the thresholds in the diagonal choice of Section~\ref{sec:probes} are independent of the hierarchy. Compactness of $C_N$ and Lemma~\ref{lem:words} give the asserted uniform factorization, with the exceptional sets in the averaged case controlled by boundedness of the traces.
+\end{proof}
+
+\subsection{Controlling the conditional means by varying the cascade parameters}\label{sec:mass}
+
+There is a second use of the cascade recursion which bypasses conditioning on a spin outcome. It gives an averaged estimate on $\mathcal D_N$ after a small perturbation of the path. This is useful for obtaining an approximate equation at nearby paths. The distinction between nearby paths and prescribed paths matters for comparison arguments.
+
+We take bounded, nondecreasing positive semidefinite paths in their
+right-continuous version on $[0,1)$ and use the left limit at $1$.
+Let $B_1,\ldots,B_6$ be positive definite matrices spanning the real symmetric $3$ by $3$ matrices. For instance take $I+uu^{\mathsf T}$ for the three coordinate vectors and the three normalized pairwise sums. Write $k=7b$ with $b\ge1$, $w=1/(k+1)$, $0<\eta\le1$. In each group of seven successive increments of the field, beginning with index $i=7r$, $0\le r<b$, take
+\begin{equation}
+ \Delta Q_{i+l}=\eta w B_l\quad (1\le l\le6),\qquad
+ \Delta Q_{i+7}=A_r+\eta w I,\qquad A_r\succeq0 .
+ \label{eq:mass-grid}
+\end{equation}
+We assume $\Tr Q_k\le H$. Keep $m_0=0$, $m_{k+1}=1$ and vary each $m_j$, $1\le j\le k$, independently and uniformly on $[jw-w/4,jw+w/4]$. Write $\mathbb A$ for the average over the box, and use the actual weights $w_j=m_{j+1}-m_j$ in \eqref{eq:variances} and \eqref{eq:hj-fieldgrad}--\eqref{eq:hj-full}.
+
+\begin{theorem}\label{thm:mass}
+With the bounded parameters of Theorem~\ref{thm:defect}, for any fixed choices of the other couplings independent of the $m_j$ in the box,
+\begin{equation}
+ \mathbb A\mathcal D_N
+ \le c\left(w+\frac{N^{-1/4}}{\eta w^2}+\frac1{N\eta w^3}\right).
+ \label{eq:mass-estimate}
+\end{equation}
+Here and below a fixed choice of couplings means fixed coefficients of the random terms and fixed deterministic terms. In particular, one can approximate any bounded nondecreasing path in $L^1$ by paths for which both remainders in \eqref{eq:variances} tend to zero. The test parameters can be selected simultaneously so that also the $o(1)$ in \eqref{eq:hj-full} vanishes.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Differentiating a single level.}
+Fix $l\in\{1,\ldots,k\}$, put $\Sigma=I_N\otimes\Delta Q_l$, and, given $\mathcal F_{l-1}$, let $f(x)=F_l$ with the increment at level $l$ set to $x$. This is convex and Lipschitz in $x$. Define
+\begin{equation*}
+ u(s,x)=\frac1m\log\E\exp\big(m f(x+\sqrt{1-s}\,\Sigma^{1/2}g)\big),\qquad m=m_l .
+\end{equation*}
+Then $F_{l-1}=u(0,0)$ is convex in $m$. Indeed, $u$ satisfies
+\begin{equation*}
+ \partial_s u+\tfrac12\Tr(\Sigma\nabla^2 u)+\tfrac m2|\Sigma^{1/2}\nabla u|^2=0,\qquad u(1,x)=f(x).
+\end{equation*}
+For a standard Brownian motion $W_s$ and bounded progressively measurable $v_s$, set $X_s=\Sigma^{1/2}W_s+m\Sigma^{1/2}\int_0^s v_r\,\dd r$. It\^o's formula and completion of the square give
+\begin{equation*}
+ u(0,0)=\sup_v \E\left[f(X_1)-\frac m2\int_0^1|v_s|^2\,\dd s\right].
+\end{equation*}
+Equality is attained for $v_s=\Sigma^{1/2}\nabla u(s,X_s)$, bounded and Lipschitz in the state at fixed $N$ by the bounded spin derivatives and the recursion. For a fixed control the expression inside the supremum is convex in $m$. This proves the claim.
+
+Along the maximizing diffusion the terminal increment has the tilted law at level $l$. Indeed, the positive heat solution $e^{mu}$ gives the transition kernels of Brownian motion with covariance $\Sigma$ multiplied from $s$ to $s'$ by $e^{mu(s',x')-mu(s,x)}$ by the heat semigroup identity. Their generator is the one of the maximizing diffusion, by differentiation at $s'=s$. The vector $\nabla u(s,X_s)$ is a martingale from $v_{l-1}$ to $v_l$ by the differentiated equation. Differentiating the equation in $m$ and applying It\^o's formula to $\partial_m u$ yields
+\begin{equation*}
+ \partial_{m_l} F_{l-1}
+ =\tfrac12\E\int_0^1|\Sigma^{1/2}\nabla u(s,X_s)|^2\,\dd s .
+\end{equation*}
+All differentiations are justified at finite $N$ by the Gaussian integral and the bounded field derivatives. The endpoint second moments of the martingale therefore bound this derivative. With $U_l=N^{-1}\partial_{m_l}F_{l-1}$ we obtain
+\begin{equation}
+ \Delta Q_l:D_{l-1}\ \le\ 2U_l\ \le\ \Delta Q_l:\widehat\E_{l-1} D_l .
+ \label{eq:mass-squeeze}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Concentration of this derivative.}
+The earlier logarithmic averages preserve convexity in $m_l$ by H\"older. Let $p=P_N$, $P=F_0/N$, with primes denoting the derivative in $m_l$. Then $P'=\widehat\E_0 U_l$, $p'=\widehat\E U_l$. The second derivative from the level $l$ itself is nonnegative by Step 1. The earlier levels give, as in \eqref{eq:probe-second},
+\begin{equation}
+ p''\ge N\sum_{a=1}^{l-1}m_a\widehat\E|\widehat\E_a U_l-\widehat\E_{a-1}U_l|^2
+ \ge N m_1\widehat\E|U_l-P'|^2 .
+ \label{eq:mass-second}
+\end{equation}
+For $l=1$ the last variance is zero. Consider one of the first six increments in a group, writing $\alpha=\eta w$ and $\Delta Q_l=\alpha B_s$. Then $0\le U_l\le c\alpha$ by \eqref{eq:mass-squeeze}. Integrating \eqref{eq:mass-second} over the box bounds $\mathbb A\widehat\E|U_l-P'|^2$ by $c\alpha/(Nw^2)$.
+
+Since $\operatorname{Var}P\le c/N$, the convex secant argument of Lemma~\ref{lem:probe-choice} on the interval of length $w/2$ gives
+\begin{equation*}
+ \mathbb A\E|P'-p'|\le c\left(\frac1{h\sqrt N}+\frac{\alpha h}w\right),\qquad 0<h\le w/4.
+\end{equation*}
+Indeed, the interval enlarged on both sides by $h$ keeps the levels ordered, and the total variation of $p'$ there is at most $c\alpha$. Taking $h=wN^{-1/4}/4$, bounding the second moment by the first moment times $c\alpha$, and combining the two estimates yields
+\begin{equation}
+ \mathbb A\widehat\E\left|\frac{U_l-\widehat\E U_l}{\alpha}\right|^2
+ \le c\left(\frac{N^{-1/4}}{\eta w^2}+\frac1{N\eta w^3}\right).
+ \label{eq:mass-conc}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. Reconstruction of the matrix.}
+Let $\gamma_a=\Tr(M_a-M_{a-1})\ge0$ for $1\le a\le k$. We have $\sum_a\gamma_a\le1/4$. Since the vectors $v_a$ are martingales and $|v_a|\le\sqrt N/2$,
+\begin{equation}
+ \widehat\E|D_j-D_i|^2\le N^{-1}\widehat\E|v_j-v_i|^2
+ =\sum_{i<a\le j}\gamma_a,\qquad i\le j .
+ \label{eq:mass-change}
+\end{equation}
+The difference $\widehat\E_{l-1}D_l-D_{l-1}$ is positive semidefinite with expected trace $\gamma_l$. Its trace is bounded by $1/4$. Hence \eqref{eq:mass-squeeze} gives
+\begin{equation*}
+ \widehat\E |2U_l/\alpha-B_s:D_{l-1}|^2\le c\gamma_l.
+\end{equation*}
+For $i=7r$ and any $i\le j<i+7$, use \eqref{eq:mass-change} to replace $D_{l-1}$ by $D_j$ for each $l=i+s$, $1\le s\le6$, at total mean square cost at most $c\sum_{a=i+1}^{i+7}\gamma_a$. Apply \eqref{eq:mass-conc} and $|D|^2\le c\sum_s|B_s:D|^2$ on symmetric matrices. Summing with weights $w_j\le 3w/2$ costs $O(w)$ for the changes, including the single terminal level $k$ by boundedness. This proves \eqref{eq:mass-estimate}.
+
+Finally, \eqref{eq:cond-fluc} is valid up to a fixed factor in this box by the same proof, since $w_j$ and $w$ are comparable and $m_j\ge 3jw/4$. Use $\eta\min(1,\min_s\lambda_{\min}(B_s))$ in place of $\eta$ in that estimate. For a target path take $Q_0$ equal to the initial value and $A_r$ equal to its increment from $r/b$ to $(r+1)/b$, with the left limit at $1$. Monotonicity and bounded total trace variation give $L^1$ error $O_H(1/b+\eta)$, uniformly in the box. Allow an extra $O(\eta)$ in the trace cap for the approximations. Take $N\to\infty$ first, then $b\to\infty$, $d\downarrow0$ in \eqref{eq:cond-fluc}, and $\eta\downarrow0$. For the test spins use the averaged version of Lemma~\ref{lem:probe-choice} and average also over the box. Nonnegativity allows simultaneous selection, with the self error controlled in absolute value by the factorization argument of Section~\ref{sec:probes}. The pressure per site changes by $o(1)$ from removing the tests and by $O_H(1/b+\eta)$ from the path perturbation. For the latter statement refine both step paths on the common grid, where inserting a zero increment leaves the recursion unchanged. Interpolate linearly between their values and use \eqref{eq:hj-fieldgrad}, including the endpoint error $O_H(\eta)$.
+\end{proof}
+
+Theorem~\ref{thm:mass} obtains the small remainder on approximating paths without invoking the vector Ghirlanda--Guerra identities. The estimate uses integration in $m_l$. At a specific path the second derivative in \eqref{eq:mass-second} can only be discarded if one has an additional estimate. Moreover, if the six increments are inserted separately in different blocks to test a difference of block means, the ordering of the increments can destroy the block exchange symmetry. Small changes in pressure alone give no bound on that difference of derivatives. Thus this argument does not supply a uniform comparison theorem for the limiting equation.
+
+
+\paragraph{Maximizing over local parameters.}
+The same averaged estimate holds at global maximizers of $p(m,x)-D(x)$ over a compact family of deterministic local parameters $x$, with uniform constants as above and a continuous penalty independent of $m$. Use any deterministic measurable choice of maximizer, and fix all but one coordinate $m_l$. The envelope $p^*(m_l)$ is convex and has the same slope bound $c\alpha$. At a point of twice differentiability its first derivative agrees with that at each maximizer with $x$ held fixed, and its second derivative dominates the corresponding second derivative there. These facts follow from the two one-sided increments and the symmetric second difference. The almost everywhere second derivative of a convex function integrates to at most the total variation of its slope, so \eqref{eq:mass-second} still gives the asserted integrated estimate. In the secant argument for $P$ use the fixed deterministic $x$ chosen at the center point. Each increment of the expected pressure at that $x$ is bounded above by the corresponding increment of $p^*$. The same two-sided estimate follows using $p^*$, since the random pressure about its own expectation at each displaced point has variance at most $c/N$. Steps 1 and 3 are pointwise and remain unchanged. This applies in particular to the test penalty in Section~\ref{sec:low-hj} by restricting to the compact interior set containing all maximizers at fixed list and $\eps$.
+
+
+\paragraph{An explicit scale.}
+Take $b=\lceil N^{1/12}\rceil$ in \eqref{eq:mass-grid} and set $\eta=d=N^{-1/24}$. For a bounded target path $q$ denote a path in the resulting box by $\widetilde q$. Uniformly for bounded $t$ and bounded total trace of the target endpoint, we obtain
+\begin{equation}
+ \sup_{\widetilde q}\left(\|\widetilde q-q\|_{L^1}+|\widetilde q(1)-q(1)|\right)
+ +\mathbb A\left(\mathcal V_N+\mathcal D_N\right)\le c N^{-1/24}.
+ \label{eq:mass-rate}
+\end{equation}
+Indeed $w$ is comparable with $N^{-1/12}$, so $w/d$ in \eqref{eq:cond-fluc} and $N^{-1/4}/(\eta w^2)$ in \eqref{eq:mass-estimate} are both of order $N^{-1/24}$. The bound includes the case of maximizing test parameters as long as the total local interaction norm stays bounded. Combining with Section~\ref{sec:uniform} gives an $o(1)$ estimate on the full averaged absolute residual in \eqref{eq:hj-full}. We have no rate here for the same-replica factorization error. In particular \eqref{eq:mass-rate} is not a rate for convergence of $p_N$.
+
+\section{Conditioning on the spins in the Brascamp--Lieb argument}\label{sec:low-bl}
+
+The classical argument in \cite[Section 4.2]{Ho} uses two properties of the law conditioned on a terminal spin configuration. The balance constraint allows a block exchange fixing that configuration, so a suitable antisymmetric quantity has conditional mean zero. The same conditioning yields a curvature estimate for the remaining randomness. More precisely, in the finite Gaussian coordinates $\zeta$ used in \cite[(4.4)]{Ho}, the conditional density with respect to Lebesgue measure has the form
+\begin{equation*}
+ e^{-V_\tau(\zeta)}\propto
+ \exp\left(-\frac{|\zeta|^2}{2}+\ell_\tau(\zeta)-\int_0^1\Phi(r,X_r;g)\,\dd r\right),
+\end{equation*}
+where $\ell_\tau$ is affine and each $\Phi(r,X_r;g)$ is convex in $\zeta$. Consequently $\nabla^2 V_\tau=I+\int_0^1\nabla^2_\zeta\Phi(r,X_r;g)\,\dd r$. The conditional Brascamp--Lieb inequality bounds the variance of a smooth test $f$ by the conditional expectation of $\nabla f^{\mathsf T}(\nabla^2V_\tau)^{-1}\nabla f$. Retaining the integral of Hessians is what allows the derivatives of the conditional means to be estimated. The role of empirical constraints in the classical Hamilton--Jacobi problem is also developed in \cite{CHI}.
+
+We test the conditioning step in the quantum model. Already in the absence of an auxiliary Gaussian field, a fixed observation on the terminal state can destroy log-concavity. Throughout this section put
+\begin{equation*}
+ K(g):=\frac{\beta}{\sqrt N}\sum_{i<j} g_{ij} A_{ij},\qquad A_{ij}:=\sum_{a=1}^3 S_i^a S_j^a,\qquad Z(g):=\Tr e^{K(g)} .
+\end{equation*}
+For a nonzero positive measurement effect $E_\tau$ independent of $g$, the conditional density of $g$ given outcome $\tau$ satisfies
+\begin{equation}
+ \log p(g\mid\tau)=-|g|^2/2+\log\Tr(E_\tau e^{K(g)})-\log Z(g)+\text{constant}.
+ \label{eq:bl-posterior}
+\end{equation}
+This follows by multiplying the Gaussian density by the probability of the outcome in the Gibbs state.
+
+\begin{proposition}\label{prop:bl-star}
+For every $\beta>4$ and all sufficiently large even $N$, a balanced outcome of the single-site measurements in \eqref{eq:gg-overlap} has a conditional disorder density that is not log-concave.
+\end{proposition}
+\begin{proof}
+Take two blocks of $N/2$ sites. Record the positive $z$ outcome at one site in each block, including site $1$ in the first block, and the positive $x$ outcome at all $m=N-2$ other sites, denoted by $J$. The outcome is fixed by a permutation interchanging the two blocks. The normalized effect $E_\tau/\Tr E_\tau$ is the pure product state with these spin directions. Denote its expectation by $\langle\cdot\rangle_\tau$ and the normalized trace by $\langle\cdot\rangle_0$.
+
+Take the unit vector $v$ with entries $m^{-1/2}$ on the bonds $\{1,j\}$ for $j\in J$ and zero elsewhere. Along $g=sv$ the exponent is $sD$ with $D=\beta (Nm)^{-1/2}\sum_{j\in J}A_{1j}$. By \eqref{eq:bl-posterior},
+\begin{equation}
+ \left.\frac{\dd^2}{\dd s^2}\log p(sv\mid\tau)\right|_{s=0}
+ =-1+\operatorname{Var}_\tau(D)-\operatorname{Var}_0(D).
+ \label{eq:bl-diff}
+\end{equation}
+Each $A_{1j}$ has mean zero in both states because the two recorded directions are orthogonal. Its second moments agree by $A_{1j}^2=3I/16-A_{1j}/2$. For distinct $j,k\in J$, the two outer spins give
+\begin{equation*}
+ \langle A_{1j}A_{1k}\rangle_\tau=\tfrac14\langle(S_1^1)^2\rangle_\tau=\tfrac1{16},
+ \qquad \langle A_{1j}A_{1k}\rangle_0=0 .
+\end{equation*}
+Thus \eqref{eq:bl-diff} equals $-1+\beta^2(m-1)/(16N)$, which is positive for the indicated parameters.
+\end{proof}
+
+The stronger curvature estimate of the classical conditioning argument also faces an algebraic obstruction that is independent of temperature.
+
+\begin{proposition}\label{prop:bl-effects}
+If $N>2$ and $\beta>0$, there is no positive operator-valued measurement for which every nonzero outcome satisfies
+\begin{equation}
+ -\nabla_g^2\log p(g\mid\tau)\succeq I+\nabla_g^2\log Z(g)\qquad\text{at } g=0.
+ \label{eq:bl-target}
+\end{equation}
+For continuously distributed outcomes the condition is understood almost everywhere with respect to the trace measure of the measurement.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:bl-posterior}, the Hessian of $\log\Tr(E_\tau e^{K(g)})$ would be nonpositive at zero. Its second derivative in any direction $v$ there is the variance of $K(v)$ in the state $E_\tau/\Tr E_\tau$, hence must vanish. Taking the coordinate directions shows that each $A_{ij}$ acts as a scalar on the range of $E_\tau$. Indeed, a Hermitian $A$ with mean $a$ and zero variance satisfies $(A-aI)E_\tau^{1/2}=0$.
+
+The transposition of the two spin factors is $2A_{ij}+I/2$. These transpositions generate the permutation group, and on this common eigenspace all transpositions have the same sign by conjugacy. The negative sign would require membership in $\bigwedge^N\mathbb C^2=\{0\}$. Therefore all the effects would be supported on the fully symmetric subspace, a proper subspace, contradicting that they sum to $I$. For a general measurement one applies the same argument to its positive matrix density with respect to the scalar trace measure and integrates the effects.
+\end{proof}
+
+\subsection{Two single-spin tests}
+
+One might try to allow a curvature error in \eqref{eq:bl-target}. Even for a single spin, the logarithmic curvature of an outcome probability need not be bounded uniformly over background fields. Let $X,Z$ be Pauli matrices and use exponent $aZ+xX$ with $a>0$. The probability of the negative $Z$ outcome, with $r=\sqrt{a^2+x^2}$, is $p_-(x)=(1-a\tanh(r)/r)/2$. Direct differentiation gives
+\begin{equation*}
+ (\log p_-)''(0)=\frac{\tanh a-a/\cosh^2 a}{a^2(1-\tanh a)}
+ \sim \frac{e^{2a}}{2a^2}\qquad(a\to\infty).
+\end{equation*}
+
+A different proposal is to retain the matrix density and replace conditional centering by the vanishing of the entire matrix first moment. The following calculation rules out the corresponding bound with a universal constant. Let $\gamma$ be the standard Gaussian law on $\R^3$, and put
+\begin{equation*}
+ H(x)=M x\cdot\boldsymbol\sigma,\qquad
+ V(x)=|x|^2/2+\log\Tr e^{H(x)},\qquad
+ \rho_x=\frac{e^{H(x)}}{\Tr e^{H(x)}}=\tfrac12(I+\tanh(Mr)n\cdot\boldsymbol\sigma)
+\end{equation*}
+for $M>0$, $r=|x|>0$ and $n=x/r$. The matrix measure $\rho_x\gamma(\dd x)$ is proportional to $e^{H(x)-V(x)I}\dd x$. Take $f(x)=n_1^2-n_2^2$. By angular symmetry,
+\begin{equation*}
+ \int f(x)\rho_x\,\gamma(\dd x)=0,\qquad
+ \int f(x)^2\,\gamma(\dd x)=2\left(\tfrac15-\tfrac1{15}\right)=\tfrac4{15}.
+\end{equation*}
+In particular $f$ is centered even after conditioning on the outcome of any fixed measurement of this spin. Its gradient is tangential with norm at most $2/r$. The eigenvalue of $\nabla^2V$ on tangential directions is $1+M\tanh(Mr)/r$. Integrating in polar coordinates gives, for $M\ge1$,
+\begin{equation*}
+ \int \nabla f^{\mathsf T}(\nabla^2 V)^{-1}\nabla f\,\dd\gamma
+ \le c\int_0^\infty\frac{e^{-r^2/2}}{1+M\tanh(Mr)/r}\,\dd r
+ \le \frac cM.
+\end{equation*}
+For the last bound, use the length of $[0,1/M]$ and then $\tanh(Mr)\ge\tanh 1$. Multiplying $f$ by a smooth radial cutoff that vanishes below $\eta$ and is one above $2\eta$ preserves matrix centering. The extra gradient cost is $O(\eta)$ since $\nabla^2V\succeq I$ and the cutoff derivative is $O(1/\eta)$. Sending $\eta$ to zero gives the same contradiction for a proposed bound on smooth tests.
+
+These examples concern specific replacements for the conditional step. They leave open estimates using additional information about the spin-glass observables or a different way of controlling the Hamilton--Jacobi remainder.
+
+\subsection{A fixed empirical distribution in each block}
+
+We can impose the same empirical distribution in both blocks before sampling the outcome. Let $N=2n$ with $n$ divisible by six. Let $\mathcal B$ consist of the records with exactly $n/6$ occurrences of each of the six signed coordinate directions in each block. Write $|\tau\rangle$ for the corresponding unit product vector and $\langle D\rangle_{\mathcal B}:=|\mathcal B|^{-1}\sum_{\tau\in\mathcal B}\langle D\rangle_\tau$. At fixed $g$, restrict the measurement law to $\mathcal B$ and renormalize it. For $\tau\in\mathcal B$ this gives
+\begin{equation}
+ \log p_{\mathcal B}(g\mid\tau)=-|g|^2/2+\log\langle e^{K(g)}\rangle_\tau-\log\langle e^{K(g)}\rangle_{\mathcal B}+\text{constant}.
+ \label{eq:bl-balanced}
+\end{equation}
+Indeed, the measurement effects are common scalar multiples of $|\tau\rangle\langle\tau|$.
+
+\begin{proposition}\label{prop:bl-balanced}
+For every $\tau\in\mathcal B$ and $\beta>4\sqrt3$, the Hessian of \eqref{eq:bl-balanced} at zero has a positive eigenvalue for all sufficiently large $n$. For every $\beta>0$, every positive $n$ divisible by six, and every $\tau\in\mathcal B$, the largest eigenvalue of the Hessian is unbounded above as $g$ varies. The latter assertion also holds for the original posterior \eqref{eq:bl-posterior}.
+\end{proposition}
+
+\begin{proof}
+Choose a site $i$ with record $+z$ and let $J$ consist of the $m=N/3$ sites with record $\eta_j x$, $\eta_j\in\{-1,1\}$. Use the unit direction with coefficient $\eta_j/\sqrt m$ on $\{i,j\}$ for $j\in J$ and zero elsewhere. With $D=\beta(Nm)^{-1/2}\sum_{j\in J}\eta_j A_{ij}$, the calculation in Proposition~\ref{prop:bl-star} gives $\operatorname{Var}_\tau D=\beta^2(m+2)/(16N)$, since the signs cancel in every cross term.
+
+Under the uniform law on $\mathcal B$, distinct sites in the same block have $\langle A_{jl}\rangle_{\mathcal B}=-1/(4(n-1))$ by sampling without replacement from unit vectors with sum zero. Sites in different blocks have zero correlation. The signs sum to zero within each block of $J$, so $\langle D\rangle_{\mathcal B}=0$. Using $A_{ij}^2=3I/16-A_{ij}/2$ and $(A_{ij}A_{il}+A_{il}A_{ij})/2=A_{jl}/4$ for distinct $i,j,l$, we obtain
+\begin{equation*}
+ \operatorname{Var}_{\mathcal B}D
+ =\frac{\beta^2}{Nm}\left(\frac{3m}{16}+\frac{m/2}{8(n-1)}+\frac{m}{16(n-1)}\right).
+\end{equation*}
+In the last term we used $\sum_{j\ne l}\eta_j\eta_l=-m$ when summing over ordered pairs in $J$ from a common block. Thus the second derivative in \eqref{eq:bl-balanced} tends to $-1+\beta^2/48$.
+
+For the second assertion choose distinct sites $i,j,l$ with records $+z,+z,-z$, respectively. Put $P:=I/4-A_{ij}$, the orthogonal projection onto the singlet of the first two sites, and $A:=A_{il}$. Set $c:=\beta/\sqrt N$, $g_{ij}=-t/c$, $g_{il}=s$ and all other couplings equal to zero. The exponent equals $tP+scA$ up to a scalar. We have $P|\tau\rangle=0$ and $\|PA|\tau\rangle\|^2=1/8$, since $A$ exchanges the opposite spins with coefficient $1/2$ and the resulting first pair has squared singlet projection $1/2$. Duhamel's formula gives
+\begin{align*}
+ \left.\frac{\dd^2}{\dd s^2}\log\langle e^{tP+scA}\rangle_\tau\right|_{s=0}
+ &=c^2\left(2\int_0^1(1-u)\langle A e^{utP} A\rangle_\tau\,\dd u-\langle A\rangle_\tau^2\right)\\
+ &=c^2\left(\operatorname{Var}_\tau A+\frac14\int_0^1(1-u)(e^{ut}-1)\,\dd u\right)
+ \sim\frac{c^2e^t}{4t^2}\qquad(t\to\infty).
+\end{align*}
+For either background expectation $\langle\cdot\rangle_*=\langle\cdot\rangle_{\mathcal B}$ or $\langle\cdot\rangle_0$, the denominator at $s=0$ is at least $e^t\langle P\rangle_*\ge e^t/4$. Its second derivative has absolute value at most $c^2e^t\|A\|_{\mathrm{op}}^2$ by the same ordered integral and the operator norm bound. Its logarithmic second derivative is therefore bounded above by $4c^2\|A\|_{\mathrm{op}}^2$. Subtracting this term and the unit Gaussian curvature still leaves a second derivative tending to infinity.
+\end{proof}
+
+\subsection{How much Gaussian smoothing is needed?}\label{sec:smooth}
+
+For an exponent $A=\sum_{i<j}a_{ij}\boldsymbol S_i\cdot\boldsymbol S_j$ and $h\in(\R^3)^N$, set
+\begin{equation*}
+ Z_A(h):=\Tr\exp\left(A+\sum_i h_i\cdot\boldsymbol S_i\right).
+\end{equation*}
+A possible way to introduce a classical conditional law is to multiply $Z_A(h)$ by a Gaussian moment generating function. The following estimate concerns a deterministic smoothing valid for all realizations. The field variable includes any inverse temperature factor.
+
+\begin{proposition}\label{prop:smooth}
+Suppose $c\ge0$ and $e^{c|h|^2} Z_A(h)/Z_A(0)$ is the moment generating function of a probability measure for almost every realization of independent nondegenerate Gaussian coefficients $a_{ij}$. For $N=3n$ with $n$ odd,
+\begin{equation}
+ c\ge\left(\frac1{\sqrt3}-\frac12\right)\frac{(n+1)^2}{24n}.
+ \label{eq:smooth-lower}
+\end{equation}
+Conversely, $c\ge3N/(16\log 2)$ suffices for every Hermitian $A$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. A two-dimensional subspace.}
+A necessary condition on any two-dimensional restriction $f$ of a moment generating function, after any exponential tilt, is
+\begin{equation}
+ (\Delta^2 f)(0)\ge\big((\Delta f)(0)\big)^2,\qquad f(0)=1 .
+ \label{eq:smooth-moments}
+\end{equation}
+This is the nonnegativity of the variance of the squared length of the projected vector. For every fixed tilt and plane the inequality extends to all real $a_{ij}$ by continuity, since the Gaussian law has full support.
+
+Partition the spins into three groups of size $n$. Write $\boldsymbol J_b$ for the total spin in group $b$, $\boldsymbol J:=\sum_b\boldsymbol J_b$, and $\boldsymbol J^2:=\sum_a(J^a)^2$. For $T>0$ use the exponent
+\begin{equation*}
+ T D:=T\left(\sum_{b=1}^3\boldsymbol J_b^2-\boldsymbol J^2+J^3\right).
+\end{equation*}
+The quadratic part is $-2T$ times the sum over pairs in different groups, and the linear term is the tilt by $T e_3$ at every site. Restrict the additional fields to $h_i=x_b e_3/\sqrt n$ in group $b$, with $\sum_b x_b=0$. This is an isometry from the plane in $\R^3$ and is orthogonal to the tilt. The tilted function there is
+\begin{equation*}
+ f_T(x)=e^{c|x|^2}\frac{\Tr\exp(TD+V(x))}{\Tr\exp(TD)},\qquad
+ V(x):=\frac1{\sqrt n}\sum_b x_b J_b^3 .
+\end{equation*}
+
+\emph{Step 2. The maximal eigenspace.}
+We recall the elementary spin decomposition. For generators $L^a$ with $[L^1,L^2]=\mathrm iL^3$ and its cyclic permutations, $L^\pm=L^1\pm\mathrm iL^2$ raise and lower the $L^3$ weight by one. Starting at a highest weight $j$, the identities $L^\mp L^\pm=\boldsymbol L^2-(L^3)^2\mp L^3$ give Casimir $j(j+1)$ and successive weights $j,j-1,\ldots,-j$, each once in that chain. The orthogonal complement is invariant, so iteration decomposes the space. In the product of spins $j,l$ one gets one copy of each spin $|j-l|,\ldots,j+l$, as follows by counting weights in
+\begin{equation*}
+ \left(\sum_{a=-j}^j z^a\right)\left(\sum_{b=-l}^l z^b\right)
+ =\sum_{r=|j-l|}^{j+l}\sum_{a=-r}^r z^a
+\end{equation*}
+with unit increments. In particular each group has maximal spin $s=n/2$ with multiplicity one.
+
+The commuting terms in $D$ are maximized simultaneously at group spins $s$, total spin $j=1/2$ and weight $1/2$, since $-j(j+1)+j=-j^2$ and the total spin is half-integral. There are exactly two ways to obtain this spin, with the other two groups first coupled to $l=s\pm1/2$. Thus the maximal spectral projection $P$ of $D$ has rank two. In the basis indexed by $l$ the matrix $PJ_b^3P$ is diagonal, since $J_b^3$ commutes with $(\boldsymbol J-\boldsymbol J_b)^2$. In a unit highest-weight vector of either type, denoting expectation by brackets, we have
+\begin{equation*}
+ \langle\boldsymbol J\cdot\boldsymbol J_b\rangle
+ =\tfrac12\langle J_b^3\rangle+\tfrac12\langle[J^+,J_b^-]\rangle
+ =\tfrac32\langle J_b^3\rangle .
+\end{equation*}
+Using $2\boldsymbol J\cdot\boldsymbol J_b=\boldsymbol J^2+\boldsymbol J_b^2-(\boldsymbol J-\boldsymbol J_b)^2$ gives the two eigenvalues $(s+1)/3$ and $-s/3$. In a common basis on $P$ we therefore have
+\begin{equation*}
+ PJ_b^3P=\tfrac16 I_2+\tfrac{n+1}6\,u_b\cdot\boldsymbol\sigma,\qquad |u_b|=1,\qquad \sum_b u_b=0 .
+\end{equation*}
+The last identity follows by summing the three compressions. Thus $u_b\cdot u_d=-1/2$ for $b\ne d$ and $PV(x)P$ has eigenvalues $\pm a|x|$ with $a^2=(n+1)^2/(24n)$.
+
+\emph{Step 3. The moment obstruction.}
+Subtract the maximal eigenvalue from $D$. In the ordered expansion of $\Tr\exp(TD+V(x))$, each factor $e^{rTD}$ for $r>0$ converges to $P$ and has norm at most one. At fixed $n$, dominated convergence on the time simplex at each degree gives convergence of all derivatives at zero to those of $\Tr_P\exp(PV(x)P)$. Hence \eqref{eq:smooth-moments} holds for $f(x)=e^{c|x|^2}\cosh(a|x|)$. In two dimensions $\Delta|x|^2=4$ and $\Delta^2|x|^4=64$, so
+\begin{equation*}
+ 64\left(\frac{c^2}2+\frac{ca^2}2+\frac{a^4}{24}\right)\ge16(c+a^2/2)^2 .
+\end{equation*}
+Solving for $c\ge0$ proves \eqref{eq:smooth-lower}.
+
+\emph{Step 4. Sufficiency.}
+For $c>0$ let $Y,G$ be independent centered Gaussian vectors with covariances $2cI$ and $I/(2c)$ respectively. Weight the law of $Y$ by $\E_G Z_A(Y/(2c)+\mathrm iG)/Z_A(0)$. Its Laplace transform is $e^{c|h|^2} Z_A(h)/Z_A(0)$, by shifting the Gaussian $Y$ and using that every nonconstant holomorphic monomial of $Y/(2c)+\mathrm iG$ has mean zero. The power series can be integrated absolutely by the exponential norm bound. For each real $z$, expand in $\mathrm i G$ around the Hermitian exponent at $z$. Odd terms vanish, and Wick pairing and Schatten H\"older give
+\begin{equation*}
+ \left|\frac{\E_G Z_A(z+\mathrm iG)}{Z_A(z)}-1\right|
+ \le\sum_{r\ge1}\frac1{r!}\left(\frac{\sum_{i,b}\|S_i^b\|_{\mathrm{op}}^2}{4c}\right)^r
+ =e^{3N/(16c)}-1.
+\end{equation*}
+Indeed there are $(2r)!/(2^r r!)$ pairings and the simplex volume is $1/(2r)!$. The expectation is real by symmetry and the bound is at most one in the stated range. This proves positivity and completes the proof.
+\end{proof}
+
+\section{Perturbations and static overlaps}\label{sec:low-gg}
+
+We first fix $\delta>0$ and then use a diagonal sequence along which $\delta$ decreases to zero. Denote by $K_N^0$ the exponent before the perturbations of this section, including any auxiliary spins. We use $N$ for the number of bulk spins. Let $\theta$ enumerate all lists $(p,m,\lambda_1,\ldots,\lambda_m)$ with $p,m$ positive integers and $\lambda_j\in([-1,1]\cap\mathbb Q)^3$, allowing repetitions. Set $d_\theta=pm$ and $c_\theta=2^{-\theta-d_\theta^2}$. For an ordered tuple $\boldsymbol i=(i_{jb})_{j\le m,b\le p}$ of distinct bulk sites, put
+\begin{equation}
+ A_{\boldsymbol i,\theta}:=\prod_{j=1}^m\left(\frac13\sum_{a=1}^3\lambda_{ja}\prod_{b=1}^p S_{i_{jb}}^a\right),\qquad
+ h_{N,\theta}:=N^{-d_\theta/2}\sum_{\boldsymbol i}g_{\boldsymbol i,\theta} A_{\boldsymbol i,\theta}.
+ \label{eq:gg-pert}
+\end{equation}
+Here all the $g_{\boldsymbol i,\theta}$ are independent standard real Gaussians independent of $K_N^0$. The operators $A_{\boldsymbol i,\theta}$ are Hermitian and have norm at most one. Use the exponent and state
+\begin{equation}
+ K_N:=K_N^0+\delta\sqrt N\sum_{\theta=1}^r c_\theta x_\theta h_{N,\theta},\qquad
+ \rho_N:=e^{K_N}/\Tr e^{K_N},\qquad x_\theta\in[1,2].
+ \label{eq:gg-exponent}
+\end{equation}
+The traces in the Gibbs state include all auxiliary qubits. The truncation $r$ tends to infinity along the sequence under consideration. Expectations $\E$ are over disorder at fixed parameters. Write $\langle\cdot\rangle$ for the state given by $\rho_N$ or its tensor powers.
+
+For reference, the two-insertion function on the bulk spins is
+\begin{equation}
+ C_N^{ab}(u):=\frac1N\sum_i\E\Tr\big(\rho_N^{1-u}S_i^a\rho_N^u S_i^b\big)
+ \label{eq:gg-thermal}
+\end{equation}
+where $C_N(u)$ is Hermitian and $C_N(1-u)=C_N(u)^{\mathsf T}$ by taking adjoints and using cyclicity.
+
+\subsection{A classical array and a bound on its entries}
+
+On each bulk spin use the six positive operators $M_{a,\pm}:=(I\pm\sigma^a)/6$, $1\le a\le3$, which sum to the identity. The joint law of the outcomes is the trace of the product of these operators against the state. Assign to outcome $(a,\pm)$ the vector $X=\pm3e_a/2$, where $e_a$ is the $a$th coordinate vector. Since $\sum_{a,\pm}(\pm3e_a/2)M_{a,\pm}=\boldsymbol S$, a product of one coordinate at each of several distinct sites represents exactly the corresponding spin product. Measure replicas independently conditional on the disorder, and put
+\begin{equation}
+ R_{\ell\ell'}^{N}:=\frac1N\sum_i X_i^\ell(X_i^{\ell'})^{\mathsf T}.
+ \label{eq:gg-overlap}
+\end{equation}
+We also use $\langle\cdot\rangle$ for conditional measurement expectation. For a bounded real function $f$ of finitely many replicas, its measured observable $\widehat f$ is the sum of $f$ over outcomes weighted by their tensor products of measurement operators. Thus $\|\widehat f\|\le\sup|f|$ and $\langle\widehat f\rangle=\langle f\rangle$. For a fixed polynomial $f$ in off-diagonal overlaps, expand each monomial in site indices. Terms with a repeated site have total operator norm $O_f(N^{-1})$, since each summand is uniformly bounded and only an $O_f(N^{-1})$ fraction has a collision. On the other terms one can replace each measured coordinate by the corresponding spin. The same reasoning applies to a product of such polynomials, including products at different insertion times in a normalized ordered trace, by Schatten H\"older.
+
+Every subsequential distributional limit $(R_{\ell\ell'})$ under $\E\langle\cdot\rangle$ is weakly exchangeable and positive semidefinite as a block matrix. Its diagonal is $3I/4$, since the measured axes are independent uniform choices even conditional on the disorder, by $M_{a,+}+M_{a,-}=I/3$. This diagonal is a feature of the measurement. The off-diagonal matrices satisfy a stronger bound.
+
+\begin{lemma}\label{lem:gg-nuclear}
+For any sequence of states, almost surely $\|R_{\ell\ell'}\|_*\le1/4$ for $\ell\ne\ell'$, where $\|\cdot\|_*$ is the sum of the singular values.
+\end{lemma}
+\begin{proof}
+In each replica independently apply the conditioning argument of
+\BookPlace{Ch04}{Chapter~4, equation~(4.4.5)} with zero targets and $l=k<N$.
+That estimate holds for any density at fixed disorder before the exceptional
+substitution. Write $m_i^\ell$ for the conditional spin means at unrevealed sites
+in replica $\ell$ and set them to zero at the revealed sites. In particular
+$|m_i^\ell|\le1/2$. With $|\cdot|$ denoting Frobenius norm and
+$1/N\le k^{-1/2}$ we obtain
+\begin{equation*}
+ \E\left\langle\left|R^N_{\ell\ell'}-\frac1N\sum_i m_i^\ell(m_i^{\ell'})^{\mathsf T}\right|^2\right\rangle
+ \le C\left(k^{-1/2}+k^2/N^2\right),
+\end{equation*}
+where the extra sampling is included in the expectation. Each rank-one summand on the right inside the norm has nuclear norm at most $1/4$. Taking $k=\lfloor\sqrt N\rfloor$ proves the claim by the triangle inequality and continuity.
+\end{proof}
+
+\subsection{Concentration of perturbation energies}
+
+For $\rho=\rho_N$ or a tensor power, write
+\begin{equation*}
+ (A,B)_\rho:=\int_0^1\Tr(\rho^{1-u}A^*\rho^u B)\,\dd u,\qquad
+ V_\rho(A):=(A,A)_\rho-|\Tr\rho A|^2.
+\end{equation*}
+This is an inner product, as seen in an eigenbasis of $\rho$, and $0\le V_\rho(A)\le\|A\|^2$ by Cauchy--Schwarz and Schatten H\"older. We assume $\operatorname{Var}(\log\Tr e^{K_N})\le C N$ uniformly in the parameters, also with one parameter extended to $[0,3]$. For the scalar-bond model with deterministic qubit terms this follows from Gaussian Poincar\'e, since the squared Lipschitz constant is bounded by
+\begin{equation*}
+ \frac{\beta^2}N\binom N2(3/4)^2+9\delta^2 N\sum_\theta c_\theta^2.
+\end{equation*}
+
+\begin{lemma}\label{lem:gg-concentration}
+For every fixed $\theta$, with $h=h_{N,\theta}$, we have
+\begin{equation}
+ \int_{[1,2]^r}\frac{\E V_{\rho_N}(h)+\operatorname{Var}(\langle h\rangle)}N\,\dd x=o(1)
+ \label{eq:gg-concentration}
+\end{equation}
+as $N\to\infty$ and $r\to\infty$. At fixed $x$ the change in the expected pressure per site from adding the perturbations in \eqref{eq:gg-exponent} lies between zero and $2\delta^2\sum_\theta c_\theta^2$.
+\end{lemma}
+\begin{proof}
+Fix the other parameters and let $P=N^{-1}\log\Tr e^{K_N}$, $p=\E P$, viewed as functions of $x_\theta$. Direct differentiation gives
+\begin{equation*}
+ P'=\delta c_\theta\langle h\rangle/\sqrt N,\qquad P''=\delta^2 c_\theta^2 V_{\rho_N}(h).
+\end{equation*}
+Gaussian integration by parts gives
+\begin{equation}
+ 0\le p'=\delta^2 c_\theta^2 x_\theta N^{-d_\theta}\sum_{\boldsymbol i}\E V_{\rho_N}(A_{\boldsymbol i,\theta})\le \delta^2 c_\theta^2 x_\theta .
+ \label{eq:gg-slope}
+\end{equation}
+Integration first proves the pressure comparison by adding one perturbation at a time. Integrating $\E P''$ over $[1,2]$ also yields $\int_1^2\E V_{\rho_N}(h)\,\dd x_\theta\le2$.
+
+For $0<a<1$, convexity bounds $P'(x_\theta)$ between the two difference quotients with step $a$. Comparing with $p'$ gives
+\begin{equation*}
+ \int_1^2\E|P'-p'|\,\dd x_\theta\le \frac{C}{a\sqrt N}+\int_1^2(p'(x_\theta+a)-p'(x_\theta-a))\,\dd x_\theta
+ \le \frac{C}{a\sqrt N}+C a .
+\end{equation*}
+Taking $a=N^{-1/4}$ gives convergence to zero. For the second moment, $\|h\|$ has fourth moment $O(N^2)$ uniformly. Indeed, $h$ acts only on the $N$ bulk spins and Wick expansion of the normalized trace $2^{-N}\Tr_{\rm bulk} h^{2j}$ bounds its expectation by $(2j-1)!!$, since each paired sum of coefficients in absolute norm is at most one. Taking $j=\max(2,N)$ gives $\E\|h\|^4\le(2^N(2j-1)!!)^{2/j}\le C N^2$. Thus $\E|P'|^4\le C$, and interpolation between the first and fourth moments gives $\int_1^2\operatorname{Var}(P')\,\dd x_\theta=o(1)$. All estimates are uniform in the other parameters. This proves \eqref{eq:gg-concentration}.
+\end{proof}
+
+\subsection{Synchronization and the zero-frequency atom}
+
+We now take a diagonal sequence with $N\to\infty$, $r\to\infty$ and $\delta=\delta_N\downarrow0$ on which Lemma~\ref{lem:words} applies and, for every fixed $\theta$,
+\begin{equation}
+ \frac{\E V_{\rho_N}(h_{N,\theta})+\operatorname{Var}(\langle h_{N,\theta}\rangle)}N=o(\delta_N^2).
+ \label{eq:gg-good}
+\end{equation}
+The energy conditions can be imposed together with the other conditions that hold in parameter average. Indeed, at fixed $\delta>0$ and finite truncation the integral in \eqref{eq:gg-concentration} tends to zero for each of the finitely many coordinates. One can impose a bound $\delta^2/j$ for each of the first $j$ coordinates outside a set of arbitrarily small parameter measure by Markov's inequality, then increase the truncation and decrease $\delta$ along a diagonal sequence. We use deterministic parameter choices along this sequence.
+
+Pass to a subsequence for which \eqref{eq:gg-overlap} converges in distribution and the thermal correlation in Lemma~\ref{lem:words} is $C(u)$. Denote expectation under the limit array by $\mathbb E_\infty$. Use the gap convention
+\begin{equation}
+ C(u)=\int_{\R} e^{u\omega}\,\mu(\dd\omega),\qquad 0<u<1,
+ \label{eq:gg-gap}
+\end{equation}
+where $\mu$ is a positive semidefinite Hermitian matrix measure with $\int(1+e^\omega)\Tr\mu(\dd\omega)<\infty$. Indeed, in an eigenbasis of $\rho_N$ with eigenvalues $p_j$, the matrix measure for $C_N$ places mass $p_j z_{ijk}z_{ijk}^*$ at $\log p_k-\log p_j$, where $z_{ijk}=((S_i^a)_{jk})_{a=1}^3$, averaged over sites and disorder. Both its trace mass and its exponential trace moment of order one are $3/4$. A vague subsequential limit gives \eqref{eq:gg-gap}, since $e^{u\omega}/(1+e^\omega)$ vanishes at infinity for $0<u<1$. Interchanging $j,k$ shows that $\mu(-\dd\omega)=e^\omega\mu(\dd\omega)^{\mathsf T}$, first for the finite measures and then for their vague limit by compactly supported tests. In particular, the atom at zero is real symmetric.
+
+\begin{proposition}\label{prop:gg}
+For the above subsequential limit, there is a deterministic Lipschitz nondecreasing map $\Lambda$ from the support of $\Tr R_{12}$ to the positive semidefinite $3\times3$ matrices, ordered by the positive semidefinite order, such that almost surely
+\begin{equation}
+ R_{\ell\ell'}=\Lambda(\Tr R_{\ell\ell'})\quad(\ell\ne\ell'),\qquad
+ 0\preceq R_{\ell\ell'}\preceq Q_*\preceq \mu(\{0\}),\qquad \Tr Q_*\le\tfrac14,
+ \label{eq:gg-synchronization}
+\end{equation}
+where $Q_*:=\Lambda(\max\operatorname{supp}(\Tr R_{12}))$ and the bounds on $R_{\ell\ell'}$ concern distinct replicas. The array satisfies the vector Ghirlanda--Guerra identities of \cite[Theorem 3]{Pan}.
+\end{proposition}
+\begin{proof}
+\emph{Step 1. The identities.}
+Fix $n\ge2$, a real polynomial $f$ in the off-diagonal overlaps of the first $n$ replicas and a perturbation $\theta$. Let $F=\widehat f$, $h=h_{N,\theta}$ and $a_N=\delta_N\sqrt N c_\theta x_\theta$. A superscript on an operator denotes the replica on which it acts. For $\rho=\rho_N^{\otimes n}$, Cauchy--Schwarz in the centered Duhamel form and \eqref{eq:gg-good} give
+\begin{equation}
+ \frac{\E (h^1,F)_\rho-\E\langle h\rangle\,\E\langle F\rangle}{a_N}=o(1).
+ \label{eq:gg-diff}
+\end{equation}
+Indeed, the absolute numerator is at most $\|F\|((\E V_{\rho_N}(h))^{1/2}+\operatorname{Var}(\langle h\rangle)^{1/2})$. Here $V_\rho(h^1)=V_{\rho_N}(h)$, and the operator norm of $F$ is bounded uniformly in $N$.
+
+Define, for a complex matrix $M$,
+\begin{equation*}
+ P_\theta(M):=9^{-m}\prod_{j=1}^m \lambda_j^{\mathsf T} M^{\circ p}\lambda_j,\qquad
+ b_\theta:=\int_0^1\int_0^1P_\theta(C(|s-u|))\,\dd s\,\dd u ,
+\end{equation*}
+where $M^{\circ p}$ is the entrywise power. We claim that
+\begin{align}
+ \frac{\E(h^1,F)_\rho}{a_N}
+ &= b_\theta\mathbb E_\infty f+\sum_{\ell=2}^n \mathbb E_\infty fP_\theta(R_{1\ell})
+ -n\mathbb E_\infty fP_\theta(R_{1,n+1})+o(1).
+ \label{eq:gg-parts}
+\end{align}
+To see this, integrate by parts in each $g_{\boldsymbol i,\theta}$ in \eqref{eq:gg-pert}. The first occurrence of $A_{\boldsymbol i,\theta}$ is on replica one at time $u$ in the Duhamel integral. The derivative of the numerator inserts another copy on each possible replica $\ell\le n$ at time $s$ integrated over $[0,1]$, with the two intervals on either side of $u$ accounting for the two possible orders. The derivative of the inverse $n$th power of the partition function inserts a copy on replica $n+1$ with coefficient $-n$. After division by $a_N$ all these terms have the same index weight $N^{-d_\theta}$.
+
+Expand $F$ in off-diagonal overlap monomials. We may exclude collisions of the indices of these monomials with each other and with $\boldsymbol i$, with total error $O_{f,\theta}(N^{-1})$ by the ordered trace bound. Each remaining site occurs exactly twice. By Lemma~\ref{lem:words}, for $\ell=1$ the $p$ distinct sites of group $j$ in \eqref{eq:gg-pert} give the factor $\lambda_j^{\mathsf T}C(|s-u|)^{\circ p}\lambda_j/9$. For $\ell\ne1$ they give $\lambda_j^{\mathsf T} R_{1\ell}^{\circ p}\lambda_j/9$. Transposition does not change these quadratic forms, so either time order gives the same value even when $C$ is complex Hermitian. The remaining insertions give $f$. The ordered trace bounds permit integration over $s,u$ by dominated convergence. This proves \eqref{eq:gg-parts}.
+
+Taking $f=1$ gives $\E\langle h\rangle/a_N=b_\theta-\mathbb E_\infty P_\theta(R_{12})+o(1)$. Substituting in \eqref{eq:gg-diff} cancels the self term and yields
+\begin{equation}
+ \mathbb E_\infty f P_\theta(R_{1,n+1})
+ =\frac1n\mathbb E_\infty f\,\mathbb E_\infty P_\theta(R_{12})
+ +\frac1n\sum_{\ell=2}^n\mathbb E_\infty f P_\theta(R_{1\ell}).
+ \label{eq:gg-identities}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Synchronization.}
+The nonzero normalization $9^{-m}$ cancels in \eqref{eq:gg-identities}. Repetition of the $\lambda_j$ gives arbitrary products of powers of the quadratic forms for each fixed $p$. Continuity extends the identity to real $\lambda_j\in[-1,1]^3$. Polynomial approximation on compact sets and the monotone class theorem extend it to bounded measurable functions of finitely many such forms and to every bounded measurable $f$ of the array through replica $n$, since the diagonal is deterministic. These are exactly \cite[(87)--(88)]{Pan}. We use \cite[Theorem 4]{Pan}, which for a bounded weakly exchangeable positive semidefinite block array with these identities and fixed diagonal gives a positive semidefinite, nondecreasing Lipschitz function of the trace representing the overlap matrices almost surely. Applying it to \eqref{eq:gg-overlap} gives $\Lambda$ and $R_{12}\preceq Q_*$. By Lemma~\ref{lem:gg-nuclear}, $\Tr R_{12}\le1/4$. Continuity gives $\Tr Q_*\le1/4$.
+
+\smallskip
+\noindent\emph{Step 3. The spectral atom.}
+Fix $v\in\R^3$, put $S_i^v=v\cdot S_i$, and set $B_i=F((S_i^v)^1-(S_i^v)^2)$. For the eigenvalues $p_j$ of the joint density $\rho$, define the positive measure
+\begin{equation*}
+ \nu_N:=\frac1N\sum_i\E\sum_{j,k}p_j |(B_i)_{jk}|^2\,\delta_{\log p_k-\log p_j}.
+\end{equation*}
+Then $\int(1+e^\omega)\nu_N(\dd\omega)\le 2\sup_i\|B_i\|^2$, uniformly in $N$. Pass to a vague limit $\nu$. For $0<u<1$, the integrals of $e^{u\omega}$ converge since the tails beyond $[-L,L]$ are bounded by $C(e^{-uL}+e^{-(1-u)L})$. Using Lemma~\ref{lem:words} once more gives
+\begin{align*}
+ \int e^{u\omega}\nu(\dd\omega)
+ &=\lim_{N\to\infty}\frac1N\sum_i\E\Tr(\rho^{1-u}B_i\rho^u B_i^*)\\
+ &=2\mathbb E_\infty[f^2]v^{\mathsf T}C(u)v-2\mathbb E_\infty[f^2 v^{\mathsf T}R_{12}v].
+\end{align*}
+Indeed the two copies of $F$ have independent summation indices in the expansion, and collisions including the distinguished site $i$ again cost $O_f(N^{-1})$. The two terms with both copies of $S_i^v$ in one replica give $v^{\mathsf T}C(u)v$ each, and the two terms in different replicas give $v^{\mathsf T}R_{12}v$ each, independently of $u$.
+
+By uniqueness of the bilateral Laplace transform this implies
+\begin{equation*}
+ \nu=2\mathbb E_\infty[f^2]v^{\mathsf T}\mu v-2\mathbb E_\infty[f^2v^{\mathsf T}R_{12}v]\delta_0.
+\end{equation*}
+For this uniqueness, the transforms extend analytically to $0<\operatorname{Re}z<1$ by their exponential moment bounds. On $\operatorname{Re}z=1/2$ they are Fourier transforms of the finite measures tilted by $e^{\omega/2}$. Nonnegativity of the atom at zero gives
+\begin{equation*}
+ \mathbb E_\infty[f^2v^{\mathsf T}(\mu(\{0\})-R_{12})v]\ge0 .
+\end{equation*}
+Taking polynomials in $R_{12}$ approximating square roots of nonnegative continuous functions on its compact range, and then a countable dense set of $v$, yields $R_{12}\preceq\mu(\{0\})$ almost surely. Continuity of $\Lambda$ gives the same bound at the top of the support. This proves \eqref{eq:gg-synchronization}.
+\end{proof}
+
+\section{The cascade associated with a subsequential limit}\label{sec:rpc}
+
+For a matrix $A$ write $|A|^2:=\sum_{a,b}|A_{ab}|^2$. Let $\kappa$ be the right-continuous nondecreasing quantile function of $\Tr R_{12}$ on $[0,1)$, extended at $1$ by its left limit. With $\Lambda$ from Proposition~\ref{prop:gg}, define
+\begin{equation}
+ q(u):=\Lambda(\kappa(u)),\qquad 0\le u\le1,\qquad q(1)=Q_* .
+ \label{eq:rpc-path}
+\end{equation}
+This is a bounded nondecreasing path of real positive semidefinite matrices. In particular, $a(u):=\beta^2|q(u)|^2/2$ is nondecreasing, since $\Tr((D-A)(D+A))\ge0$ for $0\preceq A\preceq D$. We use the value at $1$ given by the left limit for every path below.
+
+\begin{lemma}\label{lem:rpc}
+There exists a random probability measure $G$ on the unit sphere of a separable Hilbert space with ultrametric support. Write $U(\alpha,\alpha')$ for the Hilbert space inner product on this support. For conditionally independent samples $\alpha_\ell$ from $G$, the variable $U(\alpha_1,\alpha_2)$ is uniform on $[0,1]$ after averaging over $G$, and
+\begin{equation}
+ (R_{\ell\ell'})_{\ell\ne\ell'}\ \stackrel{\rm law}{=}\
+ \big(R(\alpha_\ell,\alpha_{\ell'})\big)_{\ell\ne\ell'},\qquad
+ R(\alpha,\alpha'):=q(U(\alpha,\alpha')) .
+ \label{eq:rpc-array}
+\end{equation}
+Conditionally on $G$, take independent centered Gaussian fields $h$ and $y$ with values in $\R^3$ and $\R$, respectively, and covariances $R(\alpha,\alpha')$ and $a(U(\alpha,\alpha'))$. They admit measurable versions continuous in mean square. For $B\in\mathcal K_{\mathbb C}$ put
+\begin{equation}
+ \Psi(B,q):=\E\log\int\mathcal Z(B,h(\alpha))\,G(\dd\alpha).
+ \label{eq:rpc-psi}
+\end{equation}
+Then
+\begin{equation}
+ \E\log\int e^{y(\alpha)}G(\dd\alpha)
+ =\frac{\beta^2}4\left(|Q_*|^2-\int_0^1|q(u)|^2\,\dd u\right)
+ =\frac{\beta^2}4\left(|Q_*|^2-\E|R_{12}|^2\right).
+ \label{eq:rpc-scalar}
+\end{equation}
+For a finite step path $q$ taking values $Q_j$ on $[m_j,m_{j+1})$, with $0=m_0<\cdots<m_{k+1}=1$, the value of \eqref{eq:rpc-psi} is given by
+\begin{equation}
+ f_k=\log\mathcal Z\left(B,\sum_{j=0}^k z_j\right),\qquad
+ f_{j-1}=m_j^{-1}\log\E_{z_j}e^{m_j f_j}\quad(1\le j\le k),\qquad
+ \Psi(B,q)=\E_{z_0}f_0 ,
+ \label{eq:rpc-recursion}
+\end{equation}
+where the $z_j$ are independent centered Gaussians of covariance $Q_j-Q_{j-1}$ and $Q_{-1}=0$. For any uniformly bounded sequence of such paths converging almost everywhere to $q$ and also converging at $1$, the recursion values converge to \eqref{eq:rpc-psi}. This also holds if the kernels in $\mathcal K_{\mathbb C}$ converge to $B$ in $L^1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. The off-diagonal law.}
+We use the cascade representation of scalar overlap arrays in \cite[Theorems 1.7, 2.13 and 2.17]{PanBook}, in the form used in \cite[Section 4 and proof of Proposition 6.10, (6.38)]{CM}. For a bounded weakly exchangeable positive semidefinite real array with constant diagonal, nonnegative off-diagonal entries and the scalar Ghirlanda--Guerra identities, the joint off-diagonal law is the image of the continuous Ruelle probability cascade under the quantile function of one off-diagonal entry. The cascade has inner products in $[0,1]$, with the uniform two-sample law and
+\begin{equation*}
+ U(\alpha,\gamma)\ge \min\{U(\alpha,\alpha'),U(\alpha',\gamma)\}
+\end{equation*}
+on its support almost surely. These statements include degenerate two-sample laws. In our application the array is $(\Tr R_{\ell\ell'})$. Its positive semidefiniteness follows by summing the three coordinate Gram matrices. It has diagonal $9/4$, and nonnegativity follows from Proposition~\ref{prop:gg}. The scalar identities follow from \eqref{eq:gg-identities} with $p=1$ by taking the three coordinate vectors and testing their sum. One can divide the scalar array by $9/4$ before applying the representation and then rescale its quantile. Composing with $\Lambda$ gives \eqref{eq:rpc-array}. Thus $R(\alpha,\alpha)=Q_*$ is the top of the off-diagonal path, whereas the measured array in \eqref{eq:gg-overlap} has diagonal $3I/4$.
+
+\smallskip
+\noindent\emph{Step 2. Gaussian fields.}
+For a finite list of labels, each threshold $s$ partitions the labels by $U(\alpha,\alpha')\ge s$. Hence the covariance matrix for $h$ is a sum over the distinct inner products of block indicator matrices tensored with positive semidefinite increments of $q$, starting with the smallest path value on the list. This proves positivity, and the same argument works for $a$. Moreover,
+\begin{equation*}
+ \E\big[|h(\alpha)-h(\alpha')|^2\mid G\big]
+ =2\Tr\big(Q_*-q(U(\alpha,\alpha'))\big).
+\end{equation*}
+This tends to zero as $\alpha'$ tends to $\alpha$ by continuity at $1$, with the analogous assertion for $y$.
+
+For measurability, draw an auxiliary countable sample from $G$ which is almost surely dense in its support. Conditional on the sample and $G$, construct the fields there by successive Gaussian regression using independent normals for each field. The regression can use the Moore--Penrose inverse, a measurable matrix function given on positive semidefinite matrices by $\lim_{\eps\downarrow0}(A^2+\eps I)^{-1}A$. Choose thresholds $s_j\uparrow1$ such that both mean square increments at inner products at least $s_j$ are bounded by $4^{-j}$. At each label use the first sample point with inner product at least $s_j$. The resulting sequence converges in mean square and almost surely at each fixed label, since successive expected absolute increments are summable. Taking its limit where it exists and zero otherwise gives measurable versions. The finite-dimensional conditional Gaussian laws have the prescribed covariances, independent of the auxiliary sample. Indeed, for two distinct labels the inner product of their approximations eventually equals their inner product by ultrametricity.
+
+\smallskip
+\noindent\emph{Step 3. The logarithmic averages.}
+For a finite step path and a Lipschitz terminal function $g$, \cite[Proposition 4.6, (4.16)]{CM} identifies $\E\log\int e^{g(h(\alpha))}G(\dd\alpha)$ with the expected log average on the finite-depth cascade of parameters $m_1,\ldots,m_k$. In that construction the field is the sum of Gaussian increments of covariance $Q_j-Q_{j-1}$ along the path to a leaf, with the increment $z_0$ common to all leaves. Here $g(h)=\log\mathcal Z(B,h)$ is Lipschitz with constant $\beta/2$. This follows for the finite auxiliary systems from the norm bound on $\beta (h-h')\cdot S$, and passes to the limit by Lemma~\ref{lem:bath}. For the scalar field use the identity function as terminal function.
+
+To recall the finite-depth computation, at level $j$ the child weights before normalization are the points of a Poisson process of intensity $m_j x^{-1-m_j}\dd x$ on $(0,\infty)$. Multiplying them by independent positive marks $W$ rescales the process in law by $(\E W^{m_j})^{1/m_j}$, by the change of variables in its intensity. Apply this conditionally from the leaves upwards with $W=e^{f_j}$, keeping the preceding Gaussian increments fixed. At each step the descendant processes after reordering have their original independent law because the rescaling at the preceding step has already extracted their dependence on the ancestor increments. The total unnormalized weight including the terminal factor thus has the law of the original total weight multiplied by $e^{f_0}$ conditional on $z_0$. Subtracting the log of the original total weight gives \eqref{eq:rpc-recursion} in expectation. One may truncate both logarithms at $\pm L$ before subtracting and then let $L\to\infty$, since their difference is integrable by Jensen's inequality and the Gaussian exponential moments of $|g|$. For $k=0$ the computation is just the expectation over $z_0$. With the scalar path $a$ and the identity terminal function the recursion gives
+\begin{equation*}
+ \frac12\sum_{j=1}^k m_j\big(a(m_j)-a(m_{j-1})\big)
+ =\frac12\left(a(1)-\int_0^1 a(u)\,\dd u\right).
+\end{equation*}
+
+For the approximation assertion, replace each integral over $G$ by the mean over $M$ independent samples conditional on $G$ and the fields. The mean square error is at most $C/M$, uniformly over the approximating paths, by the Gaussian exponential moment bound and \eqref{eq:single-spin}. For fixed $M$, convergence of the joint laws of the sampled fields follows by convergence of the covariance matrices. The off-diagonal arguments are uniform and the diagonal argument is $1$. The series \eqref{eq:single-spin} is continuous in the kernel and field, uniformly on bounded sets by its absolute bounds. Sending $M$ to infinity proves convergence in law of the integrals. The logarithms are uniformly integrable since the integrals have bounded second moments, $\mathcal Z\ge2$ by \eqref{eq:bath-marks}, and $\log\int e^y\,\dd G\ge\int y\,\dd G$ with the latter uniformly bounded in $L^2$. Step approximations with convergent endpoints exist by monotonicity and the left limit at $1$. If strict increments are required in the discrete representation, first use $Q_j+\eps(j+1)I$ at each level of a fixed finite grid. The preceding convergence applies as $\eps\downarrow0$, and the finite recursion converges by coupling the increments through their positive square roots and using Gaussian exponential integrability at each of its finitely many levels. This proves both the approximation assertion and \eqref{eq:rpc-scalar}.
+\end{proof}
+
+\section{The cavity ratios}\label{sec:ass}
+
+We use the bulk exponent $K_N$ with Gibbs density $\rho_N=e^{K_N}/\Tr e^{K_N}$ along any sequence for which Lemma~\ref{lem:words} and Proposition~\ref{prop:gg} apply. All the Gaussian variables added in this section are independent standard real Gaussians, independent of the bulk. We write
+\begin{equation}
+ W_N:=\frac{\beta}{\sqrt{N+1}}\sum_{i=1}^N g_i\sum_a S_i^a S_0^a,\qquad
+ V_N:=\frac{\beta}{\sqrt{N(N+1)}}\sum_{i<j}g_{ij}\sum_a S_i^aS_j^a .
+ \label{eq:ass-couplings}
+\end{equation}
+Here $S_0$ acts on an additional spin. The ratios are
+\begin{equation}
+ Z_N^+:=\frac{\Tr e^{K_N+W_N}}{\Tr e^{K_N}},\qquad
+ Z_N^-:=\frac{\Tr e^{K_N+V_N}}{\Tr e^{K_N}} .
+ \label{eq:ass-ratios}
+\end{equation}
+The numerator of $Z_N^+$ includes the ordinary trace on the extra spin. Let $\langle\cdot\rangle_+$ be the normalized Gibbs expectation with exponent $K_N+W_N$, with time ordering denoted by $\mathcal T$. In different replicas the exponent is the same and the thermal traces are independent. We use the static bulk overlap
+\begin{equation*}
+ R_{N,\ell m}^{ab}:=\frac1N\sum_{i=1}^N S_i^{a,\ell}S_i^{b,m},\qquad \ell\ne m .
+\end{equation*}
+A polynomial in these entries can use any fixed order of multiplication in each monomial. The choices differ in norm by $O(1/N)$ since terms at distinct sites commute.
+
+Use the representation $R_{\ell m}=R(\alpha_\ell,\alpha_m)$ with $\alpha_\ell$ sampled independently from $G$ conditionally on $G$, and $R(\alpha,\alpha)=Q_*$. Set $B:=C-Q_*$. For the centered Gaussian field $h$ with conditional covariance $R(\alpha,\alpha')$ write
+\begin{equation}
+ Z(\alpha;U):=\mathcal Z(B,h(\alpha);U),\qquad Z(\alpha):=Z(\alpha;\varnothing),\qquad Z^+:=\int Z(\alpha)\,G(\dd\alpha).
+ \label{eq:ass-U}
+\end{equation}
+The insertion $U$ denotes a fixed list of tagged spin matrices at prescribed times as in \eqref{eq:single-spin}. We order the times decreasingly, with the list order at ties. In the periodic convention $C^{ab}(u-v)=C^{ba}(v-u)$ for $u\ne v$. We use the bilinear square
+\begin{equation}
+ c_2:=\int_0^1\sum_{a,b} C^{ab}(s)^2\,\dd s.
+ \label{eq:ass-c2}
+\end{equation}
+There is no complex conjugation in this expression. It is real since $C^{ba}(s)=\overline{C^{ab}(s)}$. For a real matrix $R$, $|R|$ denotes its Frobenius norm.
+
+\begin{proposition}\label{prop:ass}
+In the notation above,
+\begin{align}
+ \lim_{N\to\infty}\E\log Z_N^+&=\Psi(B,q),\label{eq:ass-add}\\
+ \lim_{N\to\infty}\E\log Z_N^-&=\frac{\beta^2}4\left(c_2-\E|R_{12}|^2\right).\label{eq:ass-subtract}
+\end{align}
+For $r\ge1$, let $P$ be any polynomial of the bulk overlaps of $r$ replicas with distinct replica labels in each entry, and let $U_\ell$ be a tagged word in replica $\ell$. Then
+\begin{equation}
+ \lim_{N\to\infty}\E\left\langle\mathcal T P(R_N)\prod_{\ell=1}^r U_\ell\right\rangle_+
+ =\E\frac{\displaystyle\int P(R)\prod_{\ell=1}^r Z(\alpha_\ell;U_\ell)\,G^{\otimes r}(\dd\boldsymbol\alpha)}
+ {(Z^+)^r}.
+ \label{eq:ass-observables}
+\end{equation}
+In particular, the two-time autocorrelation uses $r=1$, $P=1$ and $U_1=S_0^a(u)S_0^b(v)$. The overlap tested against $P$ uses $r=2$, $U_1=S_0^a$ and $U_2=S_0^b$.
+\end{proposition}
+
+\begin{proof}
+We prove joint convergence in distribution of the unnormalized numerators and the ratios. In particular we will not need a determinacy assumption on their moments.
+
+\smallskip
+\noindent\emph{Step 1. A comparison using measured spins.}
+Let $\mu_N$ be the conditional law of the single-site measurements of the bulk density, with outcome $x_i=\pm(3/2)e_a$ and effects $(\one\pm2S_i^a)/6$. Thus the first moment at site $i$ is $S_i$, and the second moment matrix is $L\one$ with $L:=3I_3/4$. For independent samples $x^\ell$ from $\mu_N$ given the bulk, set
+\begin{equation*}
+ \widehat R_{\ell m}:=\frac1N\sum_i x_i^\ell(x_i^m)^{\mathsf T},\quad
+ h_N(x):=\frac1{\sqrt{N+1}}\sum_i g_i x_i,\quad
+ y_N(x):=\frac{\beta}{\sqrt{N(N+1)}}\sum_{i<j}g_{ij}\,x_i\cdot x_j.
+\end{equation*}
+We have $\widehat R_{\ell\ell}\to L$ in $L^2$, since the two-site second moments factor at distinct sites. By Lemma~\ref{lem:words} the array of off-diagonal entries converges in law to $R$ on any fixed number of replicas. Indeed, products give the corresponding moments up to errors from repeated sites, and the entries are uniformly bounded.
+
+Write $T_N(P,\boldsymbol U):=(Z_N^+)^r\langle\mathcal T P(R_N)\prod_\ell U_\ell\rangle_+$. Consider the random variables
+\begin{align}
+ \widehat T_N(P,\boldsymbol U)
+ &:=\int P(\widehat R)\prod_{\ell=1}^r\mathcal Z(C-L,h_N(x^\ell);U_\ell)\,\mu_N^{\otimes r}(\dd\boldsymbol x),\label{eq:ass-proxy}\\
+ \widehat Z_N^-&:=\int \exp\left(y_N(x)+\frac{\beta^2}4(c_2-|L|^2)\right)\mu_N(\dd x).\label{eq:ass-proxy-minus}
+\end{align}
+In \eqref{eq:ass-proxy} the time-ordered series defines $\mathcal Z$ also for $C-L$ without a positivity requirement. Its absolute sum is bounded by $c\exp(c|h|)$ for a fixed word and bounded kernel, by expanding the linear and quadratic terms separately. The constants below may depend on the number of replicas, the fixed words, $P$ and $\beta$.
+
+We claim that
+\begin{equation}
+ \lim_{N\to\infty}\E|T_N(P,\boldsymbol U)-\widehat T_N(P,\boldsymbol U)|^2
+ =\lim_{N\to\infty}\E|Z_N^--\widehat Z_N^-|^2=0.
+ \label{eq:ass-l2}
+\end{equation}
+For this purpose consider a product of two factors, the second conjugated, each chosen to be the original expression or its measured counterpart. Expand the original expression by Duhamel's formula around $K_N$ and the measured expression by its time-ordered series. In the original expression the powers of $Z_N^+$ cancel the Gibbs denominators, so the bulk trace in each replica has density $\rho_N$. Conjugation of a thermal trace reverses the insertion order by taking the adjoint, equivalently reflecting the times and reversing the order at ties. The tagged matrices are adjointed as well. We use this convention in the measured expressions too, since $\overline{C^{ab}(s)}=C^{ab}(-s)$.
+
+Here is a uniform justification of truncation. Expand the terms linear in the fresh Gaussians over the combined time intervals of all replicas, using one factorial for the total number of such insertions. Wick's rule at order $2k$ gives $(2k)!/(2^k k!)$ pairings. Each pair has a sum of squared scalar coefficients bounded by $\beta^2$ in \eqref{eq:ass-couplings}, and the same bound before inserting the bounded coordinates $x_i$ in the measured expressions. At a fixed choice of axes, the absolute value of a normalized time-ordered trace is bounded by the product of the insertion norms by Schatten H\"older. The tagged unnormalized trace contributes an additional factor two per replica. Summing over axes and choices of replicas therefore bounds the sum of absolute values \emph{after Wick contraction} at order $2k$ by $c^{k+1}/k!$. The deterministic quadratic terms in the measured expressions have an independent summable bound $c^{j+1}/j!$ at order $j$. For each fixed $N$ the initial exchanges also follow by exponential integrability of the finite family of absolute Gaussian variables. These estimates allow us to compare the three second moments at each fixed order and then sum the limits.
+
+\smallskip
+\noindent\emph{Step 2. Identification of the contractions.}
+For $W_N$, each Wick pair chooses a site with uniform weight, apart from the common factor $N/(N+1)$. At fixed order the choices of sites for the different pairs and the polynomial factors are all distinct except on a set of weight $O(1/N)$. For insertions with axes $a,b$ and times $u,v$, the limiting bulk factors, before taking the expectation over $R$, are
+\begin{equation}
+ \begin{cases}
+ C^{ab}(u-v) & \text{in the same thermal replica},\\
+ L^{ab} & \text{in the same measured replica},\\
+ R_{\ell m}^{ab} & \text{in different replicas } \ell,m.
+ \end{cases}
+ \label{eq:ass-pair}
+\end{equation}
+In fact Lemma~\ref{lem:words} gives the joint product rule including the sites from $P$. A measured site used once inserts its first moment, and a measured site used twice in a single replica inserts the scalar second moment. Thus the same rule also treats mixed products. The bounded time-ordered tagged traces can be left inside the time integrals.
+
+In a measured replica its deterministic quadratic term has coefficient $\beta^2(C-L)/2$. Adding it to the same-replica Wick pairs with kernel $L$ replaces $L$ by $C$. More explicitly, for $k$ prescribed pairs in a replica, assigning any subset to the deterministic term gives the product of $C-L$ on that subset and $L$ on the complement. The sum gives the product of $C$ on all $k$ pairs. The coefficients agree because $j$ deterministic and $k-j$ Gaussian pairs have factorials $1/(j!(k-j)!)$ and the same factor $(\beta^2/2)^k$. This identity is inside the common time ordering and requires no interchange of spin matrices. All three second moments therefore have identical limits.
+
+For $V_N$ a Wick pair chooses an unordered site pair with total coefficient $\beta^2(N-1)/(2(N+1))$. We may orient each edge independently and uniformly by symmetry of its two endpoints. Distinct chosen edges have disjoint endpoints except on a set of weight $O(1/N)$ at fixed order. Their two endpoint factors from \eqref{eq:ass-pair} have the same axes. Thus the limiting integrated covariances are $\beta^2 c_2/2$ in a thermal replica, $\beta^2|L|^2/2$ in a measured replica, and $\beta^2|R_{\ell m}|^2/2$ between replicas. Here $\int_{[0,1]^2} C^{ab}(u-v)^2\,\dd u\,\dd v=\int_0^1 C^{ab}(s)^2\,\dd s$. The constant in \eqref{eq:ass-proxy-minus} supplies half the missing diagonal covariance, giving the identical second moment limits also in this case. Expanding the squared differences proves \eqref{eq:ass-l2}.
+
+\smallskip
+\noindent\emph{Step 3. Convergence of the measured integrals.}
+For each integral in \eqref{eq:ass-proxy}--\eqref{eq:ass-proxy-minus}, use the average of $M$ independent samples of its integrand conditionally on the bulk and the fresh Gaussians. The mean square error is at most $c/M$ uniformly in $N$. Indeed the coordinates are bounded, the fresh fields have bounded conditional variances given the samples and bulk, and the integrands grow at most exponentially in the norms of these fields. We can use disjoint lists of samples for any finite collection of integrals, keeping the same fresh Gaussians in all integrands of the same kind.
+
+For fixed $M$ the conditional fields are jointly Gaussian. Their covariance matrices are given by
+\begin{align*}
+ \E_g h_N(x^\ell)h_N(x^m)^{\mathsf T}&=\frac{N}{N+1}\widehat R_{\ell m},\\
+ \E_g y_N(x^\ell)y_N(x^m)
+ &=\frac{\beta^2}{2N(N+1)}
+ \left(N^2|\widehat R_{\ell m}|^2-\sum_i |x_i^\ell|^2 |x_i^m|^2\right).
+\end{align*}
+Consequently their joint law with the overlaps converges by continuity of the positive semidefinite square root. The limit for each sample can be represented by
+\begin{equation*}
+ h(\alpha_\ell)+z_\ell,\qquad y(\alpha_\ell)+w_\ell,
+\end{equation*}
+where $y$ is conditionally centered Gaussian with covariance $\beta^2|R(\alpha,\alpha')|^2/2$, independent of $h$ given $G$. The independent residual variables have laws
+\begin{equation*}
+ z_\ell\sim\mathcal N(0,L-Q_*),\qquad
+ w_\ell\sim\mathcal N\left(0,\frac{\beta^2}2(|L|^2-|Q_*|^2)\right).
+\end{equation*}
+They are independent of the sampled labels and fields. These covariances are nonnegative since $0\le Q_*\le L$. The additional noise is independent for different samples even when two sampled labels coincide.
+
+Continuity of each integrand follows from absolute convergence locally uniformly in $h$. Sending $M\to\infty$ now amounts to integrating conditionally on $G,h,y$, with the same $c/M$ mean square bound. In the tagged expression the independent $z$ gives
+\begin{equation*}
+ \E_z\mathcal Z(C-L,h+z;U)=\mathcal Z(C-Q_*,h;U)
+\end{equation*}
+by Wick's rule, since its covariance adds the constant kernel $L-Q_*$. For the scalar expression, $\E e^{w_\ell}=\exp(\beta^2(|L|^2-|Q_*|^2)/4)$. Using \eqref{eq:ass-l2}, we have proved joint convergence in law of any finite collection to the corresponding variables
+\begin{align*}
+ T_N(P,\boldsymbol U)&\ \Longrightarrow\ \int P(R)\prod_{\ell=1}^r Z(\alpha_\ell;U_\ell)\,G^{\otimes r}(\dd\boldsymbol\alpha),\\
+ Z_N^-&\ \Longrightarrow\ Z^-:=\exp\left(\frac{\beta^2}4(c_2-|Q_*|^2)\right)\int e^{y(\alpha)}G(\dd\alpha).
+\end{align*}
+Taking $r=1$, $P=1$ and $U_1=\varnothing$ includes $Z_N^+$ and its limit $Z^+$.
+
+\smallskip
+\noindent\emph{Step 4. Division and logarithms.}
+Convexity of $s\mapsto\log\Tr e^{K_N+sW_N}$ and the vanishing trace of each tagged spin give $Z_N^+\ge2$. Also $\log Z_N^-\ge\Tr(\rho_N V_N)$, a conditionally centered Gaussian of variance at most $9\beta^2/32$, since $\|\sum_a S_i^aS_j^a\|_{\mathrm{op}}=3/4$. The second moment bounds in Step~1 thus imply uniform integrability of both logarithms. The limit satisfies $Z^+\ge2$ almost surely, and $Z^->0$ by its representation. Taking expectations of the logarithms and applying Lemma~\ref{lem:rpc} with covariance $\beta^2|R(\alpha,\alpha^\prime)|^2/2$, namely
+\begin{equation*}
+ \E\log\int e^{y(\alpha)}G(\dd\alpha)=\frac{\beta^2}4\left(|Q_*|^2-\E|R_{12}|^2\right)
+\end{equation*}
+proves \eqref{eq:ass-add} and \eqref{eq:ass-subtract}. Finally, division by $(Z_N^+)^r$ gives bounded random variables by Schatten H\"older and the uniform norm bounds on the overlaps. Joint convergence and the positive lower bound on $Z_N^+$ give \eqref{eq:ass-observables}.
+\end{proof}
+
+\section{Selecting the cavity parameters}\label{sec:selection}
+
+Call a pair $(C,q)$ admissible if $C$ has the representation \eqref{eq:spectral} in the limit, with $\operatorname{Re}C(0)=I_3/4$, and $q$ is a nondecreasing right-continuous positive semidefinite matrix path, $q(1)=q(1-)=Q_*\preceq\mu(\{0\})$ and $\Tr Q_*\le1/4$. We require the measure in the representation to have the positivity, reflection and integrability properties stated after \eqref{eq:spectral}. In particular $B=C-Q_*\in\mathcal K_{\mathbb C}$. Define
+\begin{equation}
+ \mathcal P_\beta(C,q)=\Psi(C-Q_*,q)
+ -\frac{\beta^2}4\left(\int_0^1\sum_{a,b} C^{ab}(u)^2\,\dd u-\int_0^1|q(v)|^2\,\dd v\right).
+ \label{eq:selection-value}
+\end{equation}
+For this pair write $\mathcal A_{C,q}(P;U_1,\ldots,U_r)$ for the right side of \eqref{eq:ass-observables}, using $R_{\ell m}=q(U(\alpha_\ell,\alpha_m))$ for distinct labels. Say the pair satisfies the cavity equations if
+\begin{align}
+ C^{ab}(u)&=\mathcal A_{C,q}(1;S^a(u) S^b(0)),\qquad 0<u<1,\label{eq:selection-self}\\
+ \E[P(R)R_{12}^{ab}]&=\mathcal A_{C,q}(P;S^a,S^b,\varnothing,\ldots,\varnothing)
+ \label{eq:selection-pair}
+\end{align}
+for all axes and each polynomial $P$ in off-diagonal overlaps among $r\ge2$ replicas. On the left in \eqref{eq:selection-pair} the samples are from the original cascade. On the right the reweighting by the single-spin partition function is included. An empty word means no insertion.
+
+\begin{theorem}\label{thm:selection}
+At every finite $\beta>0$ there exist admissible pairs $(C_-,q_-)$ and $(C_+,q_+)$ satisfying both cavity equations such that
+\begin{equation}
+ \mathcal P_\beta(C_-,q_-)\le\liminf_{N\to\infty}p_N(\beta)
+ \le\limsup_{N\to\infty}p_N(\beta)=\mathcal P_\beta(C_+,q_+).
+ \label{eq:selection}
+\end{equation}
+The convergence theorem in \BookPlace{Ch04}{Chapter~4} thus gives an admissible
+solution realizing the pressure. No comparison of different solutions is required
+for this existence assertion.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Coupling consecutive sizes.}
+For lists of length $r$ take the tests \eqref{eq:probe} and perturbations \eqref{eq:gg-exponent} with parameters $z=(y,x)\in[1,2]^{2r}$, $\eps=\eps_r>0$ and $\delta=\delta_r>0$. Let $a_n(z)$ be the expected log partition function at size $n$ with the free test logs subtracted, $p_n^z=a_n(z)/n$. We have uniformly, also with the parameter box extended to $[0,3]^{2r}$,
+\begin{equation}
+ |p_n^z-p_n|\le c(r\eps+\delta^2)=:e_r\longrightarrow0 .
+ \label{eq:selection-cost}
+\end{equation}
+Here the lengths tend to infinity with $r\eps\to0$ and $\delta\to0$. Use Lemma~\ref{lem:gg-concentration} and the norm bound on the test interactions. We keep $r$ fixed when sending the size to infinity in each selection step.
+
+Let $K_n^b$ denote the exponent on $n$ spins with all tests and perturbations normalized at size $n$, but the original interaction divided by $\sqrt{n+1}$ instead of $\sqrt n$. Write $p_n^b$ for its normalized expected pressure. Take $K_N=K_n^b$ with $N=n$ in \eqref{eq:ass-couplings}. Then $K_n^b+V_n$ has the original perturbed law at size $n$, by addition of independent Gaussian variances. Also
+\begin{equation}
+ a_{n+1}-a_n=\E\log Z_n^+-\E\log Z_n^-+O(r\eps+\delta^2).
+ \label{eq:selection-ratios}
+\end{equation}
+Indeed, starting at $K_n^b+W_n$, adding the test qubits and interactions at the new spin costs $O(r\eps)$ after normalization. For the degree $d=d_\theta$ Gaussian perturbation the original tuples change their variance coefficient from $n^{1-d}$ to $(n+1)^{1-d}$ up to the common factor $\delta^2 c_\theta^2 x_\theta^2$. Multiplying the absolute difference by at most $n^d$ gives at most $d-1$ by the mean value theorem. The new tuples containing the extra site cost at most $d$ by counting their possible positions. The derivative of the expected log partition function in a Gaussian variance is at most half the squared norm of its operator. Summing uses $\sum_\theta d_\theta c_\theta^2<\infty$. The same comparison holds for expectations of any fixed normalized ordered word in finitely many replicas with bounded insertions, and for the overlap polynomials with a fixed tagged word. In fact the derivative in an interaction inserts one bounded operator in a trace or a normalization term, and differentiating in a Gaussian variance takes one half of a second derivative. The bounds are uniform by Schatten H\"older, with constants depending only on the word or polynomial. One may tensor with the free new tests before making the comparison.
+
+Both log ratios have bounded expectation uniformly in size and parameters by the same variance derivative bound and the zero-coupling values $\log2$ and $0$. In particular $|a_{n+1}-a_n|\le c$. We have
+\begin{equation}
+ |p_n^b-p_n^z|+|p_{n+1}^z-p_n^z|\le c/n ,
+ \label{eq:selection-close}
+\end{equation}
+using also uniform boundedness of the pressures. The same estimates with $n-1$ apply to the preceding pair of sizes.
+
+\smallskip
+\noindent\emph{Step 2. Matching the limiting data.}
+We describe sufficient conditions on a diagonal sequence of sizes and parameters. Require \eqref{eq:test-conc} in its strengthened form and \eqref{eq:gg-good} for the systems being compared, and require the differences of the derivatives of their normalized expected pressures to be $o(\eps^3)$ in each fixed $y_j$ coordinate and $o(\delta^2)$ in each fixed $x_\theta$ coordinate. We will use either the systems $p_n^b,p_{n+1}^z$ or all four systems $p_{n-1}^b,p_n^z,p_n^b,p_{n+1}^z$. For the bulk exponents the variance and commutator estimates hold with the same constants since the main Gaussian variances are smaller.
+
+Extract subsequential limits of the functions $C_N$ and the measured arrays for each system. The limits $C$ coincide. Indeed, denoting any of the normalized expected pressures by $p$, the one-qubit expansion used for \eqref{eq:weak-word} gives
+\begin{equation}
+ \eps^{-3}\partial_{y_j}p=\eps^{-1}\E\Tr\rho M_j
+ =\int_0^1 k_{P,\nu}(u) C_N^{ab}(u)\,\dd u+O(\eps).
+ \label{eq:selection-test}
+\end{equation}
+The density of the test functions and continuity of $C$ give the equality. Next, \eqref{eq:gg-parts} with $f=1$ gives
+\begin{equation}
+ (\delta^2 c_\theta^2 x_\theta)^{-1}\partial_{x_\theta}p
+ =b_\theta-\mathbb E_\infty P_\theta(R_{12})+o(1).
+ \label{eq:selection-gg}
+\end{equation}
+The term $b_\theta$ depends only on $C$. By Proposition~\ref{prop:gg} the limiting off-diagonal matrices are symmetric. The tests with $p=1$ in the index $\theta$ determine all their polynomial moments by polarization. The compact support then implies equality of their laws. The quantile path $q$ is determined by this law since the matrix is a nondecreasing continuous function of its trace on the support. Lemma~\ref{lem:rpc} gives the same array law in all systems.
+
+By Proposition~\ref{prop:ass} and \eqref{eq:selection-ratios}, each of the corresponding consecutive increments tends to the same $\mathcal P_\beta(C,q)$. To verify the cavity equations compare $K_n^b+W_n$ with the full perturbed system of $n+1$ spins. By Step 1 their tagged expectations in \eqref{eq:ass-observables} differ by $o(1)$. In the full system the expected tagged two-time correlation is the site average by permutation invariance in law. For the two distinct replicas, replacing the bulk overlap in $P$ by the full overlap costs $O_P(1/n)$ in operator norm. Permutation invariance now replaces the tagged product of two spins by the full averaged overlap entry. The measured and operator polynomial expectations agree up to $O_P(1/n)$ by the collision estimate following \eqref{eq:gg-overlap}. Passing to the limit proves \eqref{eq:selection-self} and \eqref{eq:selection-pair}.
+
+\smallskip
+\noindent\emph{Step 3. The lower limit.}
+Let $T\to\infty$ through a sequence with $p_T\to\underline p:=\liminf_n p_n$. At fixed $r$ average over the parameter box and uniformly over $\lfloor T/2\rfloor\le n<T$. Telescoping and \eqref{eq:selection-cost} give
+\begin{equation*}
+ \operatorname{average}_{n,z}(a_{n+1}-a_n)\le\underline p+3e_r+o_T(1).
+\end{equation*}
+The conditions in Step 2 can be imposed outside sets of arbitrarily small measure for large $T$ at fixed $r$. For the variance bounds use Lemmas~\ref{lem:probe-choice} and \ref{lem:gg-concentration}. For slope matching, each normalized expected pressure is convex in a single coordinate and has uniformly bounded slopes on the extended box by \eqref{eq:gg-slope} and the test norm bound. For two such functions within $c/n$ the integrated absolute difference of derivatives is bounded by $c/(nh)+c h$ by comparing secants of step $h$ and integrating the variation of slopes. Use \eqref{eq:selection-close}. By Markov's inequality we may enforce the conditions to any prescribed accuracy depending on $r$ before increasing $r$. The increments are uniformly bounded, so discarding the exceptional sets costs $o(1)$ in the average along a diagonal sequence. Select one good increment no larger than this remaining average and apply Step 2. This proves the left inequality in \eqref{eq:selection}.
+
+\smallskip
+\noindent\emph{Step 4. The upper limit.}
+We select a point at which both neighboring increments have the same limit. Take $T\to\infty$ with $p_T\to\overline p$ and maximize over integers $T/2\le n\le 2T$ and $z\in(1,2)^{2r}$ the expression
+\begin{equation}
+ p_n^z-D_r(z)-\gamma_r|\log(n/T)|,\qquad
+ D_r(z)=r^{-3}\sum_{i=1}^{2r}\left((z_i-1)^{-1}+(2-z_i)^{-1}\right).
+ \label{eq:selection-max}
+\end{equation}
+Choose $\gamma_r\downarrow0$ sufficiently slowly that $e_r+r^{-2}=o(\gamma_r)$. For all large $r$ and then large $T$ the maximizing size is interior by comparison with $n=T$ and the midpoint parameters, since $\sup_{n\ge T/2}p_n\le\overline p+o_T(1)$. Let $z_*$ be maximizing. The slope bounds place it in a compact subbox at each fixed $r$. By convexity of $p_n^z$ and equality of its gradient to $\nabla D_r$ at $z_*$, replacing $z_*$ by any $z$ within coordinate distance $n^{-2/3}$ costs at most $c_r n^{-4/3}$ in \eqref{eq:selection-max}. Thus for every such $z$,
+\begin{equation}
+ a_{n+1}-a_n\le p_n^z+c\gamma_r+O_r(n^{-1/3}),\qquad
+ a_n-a_{n-1}\ge p_n^z-c\gamma_r-O_r(n^{-1/3}).
+ \label{eq:selection-two}
+\end{equation}
+Here we used the same $z$ at both neighboring sizes. Comparison with $T$ and \eqref{eq:selection-cost} also give $p_n^z\to\overline p$ in the successive limits.
+
+We check that the small box contains parameters satisfying Step 2 for all four systems. For each normalized expected pressure $p$ under consideration, \eqref{eq:selection-close}, maximality in $z$, and the preceding cost estimate give at each point of the small box, for a coordinate vector $e$ and $h=n^{-1/4}$,
+\begin{equation*}
+ p(z\pm he)-p(z)\le D_r(z\pm he)-D_r(z)+O_r(1/n).
+\end{equation*}
+Convexity bounds its derivative within $O_r(h+1/(nh))$ of that of $D_r$. The corresponding random normalized log partition function has variance $O(1/n)$ at these three points. Hence its derivative differs in mean absolute value from the same deterministic slope by $O_r(h+1/(h\sqrt n))$. Its fourth moment is bounded by the norm estimate of Lemma~\ref{lem:gg-concentration} for the perturbations and directly for the tests. This gives the required disorder variance bounds by interpolation, uniformly on the small box.
+
+Finally, the average of each nonnegative second derivative of an expected pressure over the small box is $O_r(n^{2/3})$ by bounded slopes. Dividing by the size makes this $o(1)$ at fixed $r$. Equations \eqref{eq:probe-second}, \eqref{eq:probe-falk} and the formula for $P''$ in Lemma~\ref{lem:gg-concentration} give the remaining thermal variance bounds in this average. As in Step 3 choose a common point in the box, with all required accuracies as $r$ increases. Step 2 forces both increments in \eqref{eq:selection-two} to have the same subsequential limit. The inequalities then identify it with $\overline p$. This proves \eqref{eq:selection}.
+\end{proof}
+
+The upper-limit selection uses a maximum in the perturbation parameters to bound two-sided derivatives. Replacing it with a minimum gives no such bound for a convex pressure. The equations alone do not select the physical value if different solutions carry different values. Neither the upper bounds in Section~\ref{sec:low-hj} nor the averaged Hamilton--Jacobi estimate of Section~\ref{sec:mass} establishes that selection.
+
+\begin{thebibliography}{9}
+
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa.
+\emph{A formula for the free energy of non-convex vector spin glasses}.
+\href{https://arxiv.org/abs/2610.18744}{arXiv:2610.18744}, 2026.
+
+\bibitem{CM} H.-B. Chen and J.-C. Mourrat.
+\emph{On the free energy of vector spin glasses with non-convex interactions}.
+\href{https://arxiv.org/abs/2311.08980}{arXiv:2311.08980}.
+
+\bibitem{Ho} F.-H. Ho.
+\emph{Convergence of the free energy of vector spin glasses with non-convex interactions}.
+\href{https://arxiv.org/abs/2609.39307}{arXiv:2609.39307}, 2026.
+
+\bibitem{KMGP} N. Kavokine, M. M\"uller, A. Georges and O. Parcollet.
+\emph{Exact numerical solution of the fully connected classical and quantum Heisenberg spin glass}.
+Phys. Rev. Lett. \textbf{133} (2024), 016501.
+\href{https://doi.org/10.1103/PhysRevLett.133.016501}{doi:10.1103/PhysRevLett.133.016501}.
+
+\bibitem{PanBook} D. Panchenko.
+\emph{The Sherrington--Kirkpatrick Model}.
+Springer, 2013.
+
+\bibitem{Pan} D. Panchenko.
+\emph{Free energy in the mixed $p$-spin models with vector spins}.
+\href{https://arxiv.org/abs/1512.04441}{arXiv:1512.04441}.
+
+\end{thebibliography}
+\end{document}
+

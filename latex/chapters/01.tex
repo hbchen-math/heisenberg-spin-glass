@@ -1,0 +1,117 @@
+\chapter{Three questions about a spin glass}\label{ch:01}
+
+Put two spins at the ends of a bond. For a strongly favorable ferromagnetic bond the two spins prefer the triplet. Reverse its sign and they prefer the singlet. On a complete graph every spin participates in $N-1$ such choices. There is no state in which a given spin forms a singlet with each of two different neighbors. There is a second difficulty even in asking how well all these preferences can be met. The two operators that test the preferences in general do not commute.
+
+This book concerns the following questions.
+\begin{enumerate}
+\item What is the free energy per spin when the number of spins is large?
+\item At what temperature can one detect glass order without adding a field?
+\item What information about this order is contained in a variational formula for the free energy?
+\end{enumerate}
+The first question has several useful answers. The formula that applies at every temperature uses polynomials of unbounded degree. A second formula uses a single quantum spin with a retarded interaction and a Gaussian field. In the range where we can identify the latter with the pressure, a probability measure in the formula has a direct interpretation in terms of repetitions of an experiment. One of our aims is to follow this interpretation back to the polynomials.
+
+\section{The model and its units}\label{01:model}
+\symdef{01:model}Let $G_{ij}$, $1\le i<j$, be independent standard real Gaussian random variables. On the tensor product $\mathscr H_N=(\C^2)^{\otimes N}$ let $S_i^a$ act on the $i$th factor by one half of the $a$th Pauli matrix, $1\le a\le3$. Write
+\begin{equation}\label{01:H}
+ A_N=\sum_{i<j\le N}G_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,\quad
+ H_N=-\frac{A_N}{\sqrt N},\quad K_N=-\beta H_N .
+\end{equation}
+There is \emph{one real number per unordered pair}. It multiplies all three components of the dot product. For example the covariance of the three coefficients on one pair before scaling is the $3\times3$ all-ones matrix. Replacing it by the identity changes the model.
+
+\symdef{01:g}The spin length convention in \eqref{01:H} gives $\sum_a(S_i^a)^2=3I/4$. In many formulas it is convenient to use the Pauli matrices themselves. Put
+\begin{equation*}
+ g=\beta/4,\qquad W_{ij}=W_{ji}=G_{ij}/\sqrt N\ (i<j),\quad W_{ii}=0,\qquad
+ K_N=g\sum_{i<j}W_{ij}\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j .
+\end{equation*}
+All numerical inverse temperatures in this book refer to $\beta$ unless explicitly given in $g$. We take Boltzmann's constant to be one and use natural logarithms.
+
+\symdef{01:pressure}With the ordinary trace put
+\begin{align}
+ Z_N&=\Tr e^{K_N},\qquad \rho_{N,G}=Z_N^{-1}e^{K_N},\qquad
+ \langle X\rangle=\Tr(\rho_{N,G}X),\label{01:gibbs}\\
+ p_N(\beta)&=\frac1N\E\log Z_N,\qquad
+ a_N(\beta)=\frac1N\log\E Z_N .\label{01:pressures}
+\end{align}
+We call $p_N$ the quenched pressure and $a_N$ the annealed pressure. In particular $p_N(0)=a_N(0)=\log2$. Write $p,a$ for their limits. The physical limit free energy per spin at $\beta>0$ is
+\begin{equation}\label{01:free}
+ f_{\rm phys}(\beta)=-p(\beta)/\beta .
+\end{equation}
+Using $\tau_N=2^{-N}\Tr$ in the definition of $Z_N$ would subtract $\log 2$ from the pressure. We use that normalization for polynomial moments and restore the constant in the answer.
+
+\section{Three forms of the pressure}\label{01:three}
+
+\subsection{Prescribed means}
+The finite-size variational problem maximizes the entropy plus the expected value of $K_N$ over states. Prescribe the means $x_i=\langle\boldsymbol S_i\rangle$ of a trial state. The energy splits into the classical energy of the vectors $x_i$ and an energy involving centered correlations. The length of each vector is at most $1/2$. Theorem~\ref{04:limit} gives, at every finite $\beta\ge0$,
+\begin{equation*}
+ p(\beta)=\max_{\nu}\{\beta e(\nu)+R_\beta(\nu)\},
+\end{equation*}
+where $\nu$ is a probability on this ball. In $e(\nu)$ one arranges a list of vectors of prescribed empirical distribution among the sites to maximize a classical energy. In $R_\beta(\nu)$ one keeps the list fixed and optimizes the centered problem under a bound on the matrix of connected correlations. Both values are constructed by limits. The surprising point is that this additional bound on the correlations is compatible with recovering the full pressure after maximization. This is our route to existence. Theorem~\ref{03:universality} and Corollary~\ref{03:ground} pass from Gaussian means to typical disorder samples and to the ground energy.
+
+\subsection{An optimization over polynomials}
+The second answer has no volume parameter. Its data can be prepared before $\beta$ is specified. To see what data one should keep, consider the two numbers
+\begin{equation*}
+ \E\tau_N(A_N^4)\qquad\text{and}\qquad
+ \E\big[\tau_N(A_N^2)^2\big].
+\end{equation*}
+Both occur in the fourth derivative of the pressure, as we show in Proposition~\ref{03:fourth}. A single draw from the mean spectral distribution usually gives access only to the first kind of moment. The second requires two draws on the same bonds. Chapter~\ref{ch:10} encodes arbitrarily many such draws in a rational table $\mathcal W$, using pairings of occurrences of the bonds and the traces of words of two by two matrices.
+
+Here is a precise description of the form of the answer. The table assigns to two polynomials $Q,F$ and two positive integers $j,k$ three numbers $b_q,E_q,S_q$ by \eqref{11:trial} and the definitions immediately preceding it. The polynomial $Q$ chooses a weight $q=Q(T)$ on a positive auxiliary variable. The square of $F$ is an unnormalized density on a random spectrum. The integers specify a polynomial upper cost for its entropy deficit. There is a charge in $E_q$ for failure of normalization. These prescriptions involve finite arithmetic and square roots for rational trials. Theorem~\ref{11:main} gives
+\begin{equation}\label{01:poly}
+ \boxed{\displaystyle p(\beta)=\log2+
+   \inf_{c\ge0}\ \sup_{Q\ne0,F,j,k}\{\beta E_q-S_q-cb_q\}.}
+\end{equation}
+One may take all coefficients and $c$ rational. There is a reverse formula \eqref{11:lower} with an extra optimization. The two values are first proved to give the upper and lower limits separately. The existence proof ensures they agree.
+
+Why is there a penalty $cb_q$? The random intensity used to combine sizes must eventually leave every bounded interval. Increasing $c$ enforces this condition. After taking a closure at $b_q=0$ there is an ordinary compact convex set of pairs $(e,s)$ whose support in the direction $(\beta,-1)$ is $p(\beta)-\log2$. Its complete description is Theorem~\ref{12:body}. Even when this direction exposes a single point, the two numbers at that point need not describe a state. Chapters~\ref{ch:13} and~\ref{ch:14} explain both how to recover the physical law by additional tests and how information can be lost in approximate optimization. Formula~\eqref{01:poly} supplies no a priori degree at which to stop for a given accuracy.
+
+\subsection{The one-spin problem}
+The third answer involves two functions. One, $c(t)$, describes an imaginary-time correlation of a single Pauli component, $0\le t\le1$. The other, $q(u)$, is the quantile of a probability $\xi$ on an interval $[0,e]$. Its argument is a probability level. Starting at $e$ with the logarithm of a paired one-spin trace, solve the backward equation
+\begin{equation*}
+ -\partial_v F_v=\frac{g^2}{2}\big(\Delta F_v+\xi([0,v])|\nabla F_v|^2\big),
+ \qquad F_e(h)=\log Z(g^2(c-e),h),\quad h\in\R^3.
+\end{equation*}
+The trace $Z$ is defined by ordered insertions in Chapters~\ref{ch:07} and~\ref{ch:08}. At zero field the functional is
+\begin{equation*}
+ S^e_{g,0}(c,\xi)=F_0(0)-\frac{3g^2}{4}\int_0^1 c(t)^2\dd t
+                   +\frac{3g^2}{4}\int_0^1 q(u)^2\dd u .
+\end{equation*}
+On the domain of Section~\ref{08:domain} the following formula holds with $e=0.305$ for $0<\beta\le8.20+\delta$, where $\delta>0$ is not quantified,
+\begin{equation}\label{01:scalar}
+ p(\beta)=\max_{c\ge e}\min_{\xi} S^e_{g,0}(c,\xi)
+          =\min_{\xi}\sup_{c\ge e} S^e_{g,0}(c,\xi).
+\end{equation}
+See Theorem~\ref{08:saddle}. At $\beta=0$ the value follows by inspection. A proof of scalar uniqueness reaches $\beta=10$. This concerns the scalar equations. In order to use them for the pressure one has to exclude competing matrix responses, including responses with a nonreal thermal kernel. Chapters~\ref{ch:05}, \ref{ch:06} and~\ref{ch:26} explain the issue.
+
+\section{When can one see order?}
+Rotation invariance makes the one-site mean vanish in the Gibbs state at every size. An order parameter must therefore record more. Prepare two replicas at the same bonds. In each replica measure at every site a uniformly chosen Pauli component with an independent choice of the axis. Record $y=\pm3e_a$ for the sign on axis $a$. Use $i,j$ to label replicas and $p$ to label sites. The measured overlap is
+\begin{equation*}
+ R_{ij}=\frac1N\sum_{p=1}^N y_{p,i}y_{p,j}^{\mathsf T}.
+\end{equation*}
+Spins can be measured independently in the different replicas even though the components in each do not commute. The measurement probabilities and the error at repeated sites are worked out in Chapter~\ref{ch:02}.
+
+\symdef{01:critical}There is one inverse temperature $\beta_c$ with
+\begin{equation*}
+ 6.7883596<\beta_c<6.7883597
+\end{equation*}
+at which annealing ends and glass order starts. More precisely, for $\beta\le\beta_c$ we have $p=a$ and $\E\langle\|R_{12}\|_{\rm F}^2\rangle\to0$. For each $\beta>\beta_c$ the inequality $p<a$ is strict and the lower limit of this expectation is positive. The statement concerns the original unperturbed Gibbs state. See Theorem~\ref{07:transition}. Close to the transition one can compute both the small continuous part of $\xi$ and the cost of restricting it to a finite number of atoms. This is the subject of Chapter~\ref{ch:09}.
+
+There is a more detailed answer throughout the interval of \eqref{01:scalar}. Under the joint law of the measurement and the bonds the entire off-diagonal array has limit
+\begin{equation}\label{01:array}
+ \big(q(U_{ij})O_iO_j^{\mathsf T}\big)_{i\ne j},
+\end{equation}
+where $U$ is a uniform probability cascade, each $U_{ij}$ is uniform on $[0,1]$, and the $O_i$ are independent Haar orthogonal matrices independent of $U$. Here $q$ is the quantile from the saddle. In particular the root mean square of the three singular values of one overlap has limiting law $\xi$. Theorem~\ref{15:physical} proves a stronger result with chains of bonds inserted. Removing the marks from these chains by closing them into cycles gives the macroscopic correlation spectrum in Chapter~\ref{ch:18}.
+
+The order of the experiments matters. At given disorder let $M_N$ be the conditional mean of $\|R_{12}\|_{\rm F}^2/3$. Its second moment uses four replicas. Above the transition in inverse temperature this sample mean can retain nontrivial fluctuations even when the pressure concentrates. Chapter~\ref{ch:16} computes its limiting variance in terms of the overlap and the randomness of a one-label response. Chapter~\ref{ch:27} turns this computation into the first in a sequence of polynomial tests for \eqref{01:array}.
+
+\section{Relation to other models}
+
+The question of freezing without a net magnetization goes back to Edwards and Anderson \cite{EA}. The mean-field Ising model was introduced by Sherrington and Kirkpatrick \cite{SK}. For the stability of the symmetric solution and the corresponding problem with vector spins see \cite{AT,AJKT}. Two ideas in Parisi's work deserve to be kept separate. There is an optimization over a hierarchy \cite{Pa79}, and there is the interpretation of this hierarchy in terms of the distribution of an overlap \cite{Pa83}. For the classical problem, the interpolation of Guerra and Toninelli \cite{GuTo}, Guerra's bound \cite{Gu} and Talagrand's proof \cite{Ta} provide distinct answers to existence, comparison and equality. Panchenko \cite{PanMix} proved the formula for mixed models including odd interactions. For extended treatments see \cite{TaBook,PanBook}. The identities of Ghirlanda and Guerra \cite{GG} and Panchenko's ultrametricity theorem \cite{PanUM} concern the structure of an array. We use the latter implication in Theorem~\ref{27:criterion} only after recovering all the required identities.
+
+For the quantum model the closest comparison is the replica calculation of Kavokine, M\"uller, Georges and Parcollet \cite{KMGP}. Their Supplemental Material, equation~(47), already gives the scalar free-energy functional. Section~\ref{08:domain} translates their variables into ours. The problem here is to deduce this description from the finite system, to determine which solution gives its pressure, and to interpret the scalar path by measurements in the original Gibbs state. Theorem~\ref{08:saddle} and Theorem~\ref{15:physical} give these conclusions in a common interval of temperatures.
+
+The treatment of a spin coupled to its own past goes back to Bray and Moore \cite{BM}. Grempel and Rozenberg \cite{GR} studied the instability of the paramagnetic solution. Numerical diagonalization gives independent information about spin dynamics and freezing \cite{AR1,AR}. Sachdev and Ye \cite{SY} studied an enlarged symmetry group. For the transverse-field Ising glass, a path representation underlies the rigorous formulas of Adhikari and Brennecke \cite{AB} and Manai and Warzel \cite{MW}. The random terms in \eqref{01:H} already fail to commute in the absence of a field.
+
+Another useful comparison comes from random matrix theory. Finite-rank spherical integrals detect an extreme eigenvalue at a threshold set by a Cauchy transform \cite{GM}. Chapter~\ref{ch:20} derives the relevant elementary integral. In our problem one must also keep track of the conditional law of eigenvectors. The cost left after matching the outliers helps explain why a knowledge of the typical bond spectrum does not immediately give the quenched pressure.
+
+The \hyperref[lit:notes]{bibliographical notes} give further comparisons by topic and indicate which results hold for other choices of disorder, spin space or normalization.
+

@@ -1,0 +1,499 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Two variance parameters for the quantum Heisenberg spin glass}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\numberwithin{equation}{section}
+\title[Two variance parameters]{Two variance parameters for the quantum Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O096}\par\smallskip
+{\raggedright\Large\bfseries Two variance parameters for the quantum Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prescribe the distribution of the spin means before averaging an independent Gaussian bond field. At fixed total bond variance the entire change in the constrained quantum pressure is classical. We solve the resulting two-parameter Hamilton--Jacobi problem by a variational formula. The argument uses covariance concavity and conditional overlap concentration on a finite orbit. An exact maximization over refinements then recovers the pressure with the constraint imposed after annealing. We evaluate an initial maximum by a one-site formula and describe the information lost by maximization at low temperature. The identification of the absolute quantum contribution at an arbitrary prescribed law remains open.
+\par\endgroup\smallskip
+
+
+\section{Two different orders of imposing the constraint}
+Set $K=\{x\in\R^3:|x|\le1/2\}$ and $\Sop_i=\boldsymbol\sigma_i/2$. We use positive pressure and absorb inverse temperature into the variances. Write
+\begin{equation*}
+ W_{ij}=(\sqrt t\,g_{ij}+\sqrt s\,g'_{ij})/\sqrt N\quad(i<j),\qquad
+ T=t+s,\qquad D_\mu=\int yy^{\mathsf T}\,\dd\mu(y).
+\end{equation*}
+Here $g,g'$ are independent families of standard Gaussians, with $g$ quenched and $g'$ averaged inside the logarithm. The original model has $(t,s)=(\beta^2,0)$. Let $x_i$ be deterministic centers, taking finitely many values $x_a$ in proportions tending to $p_a>0$ with $\sum_a p_a=1$. Use a table $\pi$ specifying a probability law $\pi_a$ of the new mean $y_i$ in each class. Its marginal is $\mu=\sum_a p_a\pi_a$. Put $z_i=y_i-x_i$ and
+\begin{equation*}
+ D=D(\pi)=\sum_a p_a\int(y-x_a)(y-x_a)^{\mathsf T}\,\dd\pi_a(y).
+\end{equation*}
+A martingale table satisfies $\int y\,\dd\pi_a(y)=x_a$ for every $a$, and then $D=D_\mu-D_\nu$, $\nu=\sum_a p_a\delta_{x_a}$. Otherwise no mean condition is imposed. We approximate tables by empirical tables with the given class sizes. An orbit consists of all assignments realizing the table.
+
+For a step covariance path $q$ on $[0,\infty)$ with finitely many jumps, constant from some finite mass on, we apply the Gaussian hierarchy to a payoff of the site field $h$. A jump $A_i$ at mass $m_i$ adds a field of covariance $I_N\otimes A_i$ to $h$. Integrate increments from the largest mass to the smallest by $m_i^{-1}\log\E_i e^{m_i\,\cdot}$, with expectation at zero. The annealed bonds $g'$ are inserted at mass one, even when there is no field jump there. Quenched bonds are at mass zero. Variables at equal masses are integrated together. Denote the procedure including the root average by $\cR$, and by $\cR_q$ its single-site version with fields alone. All paths are right continuous, positive semidefinite and increasing for the matrix order. The value just before zero is zero.
+
+For the classical terminal payoff use
+\begin{equation}\label{eq:orbit}
+ L_{N,\pi}=\max_{\text{orbit}}\left\{\sum_{i<j} W_{ij}z_i\cdot z_j+\sum_i h_i\cdot z_i\right\},
+ \qquad G_{N,\pi}(t,s,q)=N^{-1}\cR L_{N,\pi}.
+\end{equation}
+The quantum terminal payoff $U_{N,\pi}$ is the maximum of
+\begin{equation}\label{eq:quantum}
+ \mathcal S(\rho)+\Tr\rho\left(\sum_{i<j}W_{ij}(\Sop_i-x_i)\cdot(\Sop_j-x_j)
+             +\sum_i h_i\cdot(\Sop_i-x_i)\right)
+\end{equation}
+over states whose means $y_i=\Tr\rho\Sop_i$ realize the table and whose off-site connected covariance tensor has Frobenius norm at most $N/\log N$. In particular this constraint is imposed for each realization of $g'$ and $h$. Set $U^\pi_N=N^{-1}\cR U_{N,\pi}$.
+
+For a fixed assignment $y$ write $T_N(W,y)$ for the normalized maximum of the entropy plus the bond term centered at $y$, under the same cap with those exact means. Let $R_{T,N}(L_y)=\E T_N(W,y)$, with $L_y$ the empirical law. In this definition alone all bonds are quenched, of total variance parameter $T$.
+
+\begin{theorem}[Change of the variance split]\label{th:split}
+The classical limit $G_\pi(t,s,q)$ exists for every fixed table and step path as above. It is given by Theorem~\ref{th:classical}. For each such choice,
+\begin{equation}\label{eq:split}
+ U^\pi_N(t,s,q)= R_{T,N}(\mu_N)+G_{N,\pi}(t,s,q)+o(1).
+\end{equation}
+Consequently, if $t+s=t'+s'$, for the same approximating tables,
+\begin{equation}\label{eq:diff}
+ \lim_N\big(U^\pi_N(t,s,q)-U^\pi_N(t',s',q')\big)
+ =G_\pi(t,s,q)-G_\pi(t',s',q').
+\end{equation}
+No convergence theorem for the residual is needed in \eqref{eq:diff}.
+\end{theorem}
+
+\begin{proof}[Proof of the reduction in Theorem~\ref{th:split}]
+Here and below $W$ denotes also the symmetric matrix with these off-diagonal entries and diagonal zero unless specified otherwise. For a fixed assignment the objective splits exactly into its classical energy and $N T_N(W,y)$ after maximization over the state. Put
+\begin{equation*}
+ \Omega=\max_{y\text{ in orbit}}|T_N(W,y)-R_{T,N}(\mu_N)|.
+\end{equation*}
+Each normalized hard value is $C\sqrt T/(\sqrt N\log N)$-Lipschitz in the joint standard bond variables, by the cap. All expectations are equal by permutation invariance. A union bound over at most $N!$ assignments gives $\E\Omega\le C\sqrt{T/\log N}$. The same Lipschitz bound holds for $\Omega$.
+
+The estimate survives annealing. For either terminal payoff the log density of the full tilted hierarchy is $\sum_{i\ge1}m_i(F_i-F_{i-1})$, where $F_i$ are the unnormalized conditional payoffs. The norm of each field gradient is at most $\sqrt N$ and the bond gradients are bounded by $C\sqrt{NT}$ in the standard variables. The bounds persist through the logarithmic averages. Telescoping the density gives a Lipschitz constant $C\sqrt N$ with $C$ depending on the largest mass, $T$ and the total field covariance. Gaussian log-Sobolev bounds its relative entropy by $CN$. The entropy inequality for a Lipschitz Gaussian observable gives
+\begin{equation*}
+ \EE\Omega\le \E\Omega+\operatorname{Lip}(\Omega)\sqrt{2\Ent(\PP\mid\mathbb P)}=o(1).
+\end{equation*}
+This holds also on linearly interpolating the terminal payoffs. Differentiating the recursion along this interpolation gives the tilted expectation of the terminal difference. This proves \eqref{eq:split}, uniformly over tables at bounded parameters and bounded largest mass. The common residual then cancels.
+\end{proof}
+
+\section{The classical Hamilton--Jacobi formula}
+For a table of finite support define the single-site initial value
+\begin{equation}\label{eq:psi}
+ \Psi_\pi(b)=\sum_a p_a\inf_{\ell_a}
+ \left\{\cR_b\left(h\mapsto\max_{y\in\operatorname{supp}\pi_a}
+       \{\ell_a(y)+h\cdot(y-x_a)\}\right)-\int\ell_a\,\dd\pi_a\right\}.
+\end{equation}
+The infimum is over real functions on the indicated finite set. For general tables one takes the limit after discretizing the table in the entire formula below, as justified in Section~\ref{sec:initial}. Write $\cA_D$ for increasing positive semidefinite step paths $r$ which equal $D$ from some finite mass on. Put
+\begin{equation*}
+ c(u)=t+s\one_{\{u\ge1\}} .
+\end{equation*}
+
+\begin{theorem}[Two bond variances]\label{th:classical}
+With the normalization of \eqref{eq:orbit},
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle G_\pi(t,s,q)=
+ \inf_{r\in\cA_D}\left\{\Psi_\pi(q+cr)
+       -\frac14\int_0^\infty c(u)(|D|^2-|r(u)|^2)\,\dd u\right\}
+       -\frac s4|D|^2 .}
+\end{equation}
+For arbitrary compactly supported tables the assertion is understood by finite-alphabet approximation of the entire right side. For finite alphabets its initial value is \eqref{eq:psi}.
+\end{theorem}
+
+The last constant is necessary. For a single assignment the annealed bond contributes $s|D|^2/4$ in the limit. In \eqref{eq:main} the mass-one field $sD$ contributes $s|D|^2/2$ before the subtraction. The coefficient $c$ is increasing. This permits the use of a characteristic with increment $cr$. Transferring variance at fixed $T$ directly would instead involve the decreasing weight $\one_{[0,1)}$.
+
+\subsection{The compensated equations}
+First fix an integer $\lambda>1$ larger than every mass appearing in $q$. Replace the maximum in \eqref{eq:orbit} by $\lambda^{-1}\log\sum\exp(\lambda\,\cdot)$ over distinct assignments. Include the Gaussian diagonal by using independent entries on the diagonal of variance $2/N$ for each symmetric matrix in the half-sum convention. This makes the bond covariance of unit strength exactly $N|R|^2/2$, where $R=N^{-1}\sum_i z_i^1(z_i^2)^{\mathsf T}$. At fixed $\lambda$ the change in normalized pressure is $O(\lambda T/N)$ by Gaussian differentiation, since the omitted covariance is uniformly bounded. For the hard maximum the diagonal also costs $o(1)$ by bounding its absolute sum under the tilt, or by first softening on a finite alphabet.
+
+Write $G^\lambda_N$ for the softened pressure and $D$ for the empirical second moment of the displacements in finite-size formulas. Use
+\begin{equation*}
+ g_N(t,s,q)=G^\lambda_N(t,s,q)-\frac{\lambda}4(t+s)|D|^2-\frac{\lambda}2 q(\lambda-):D .
+\end{equation*}
+Use levels $0=m_0<\cdots<m_k<m_{k+1}=\lambda$ including mass one. Let $w_i=m_{i+1}-m_i$. Draw the assignment according to the terminal exponential weights after tilting the Gaussian increments by the recursion. Write $v_i$ for the conditional expectation of the displacement vector given the exposed variables through level $i$, and put $D_i=N^{-1}\sum_j v_{i,j}v_{i,j}^{\mathsf T}$, $M_i=\EE D_i$. Draw two independent continuations including the terminal assignment given this prefix, and let $R_i$ be their overlap. Then $\EE R_i=M_i$, and $M_i$ is an increasing path of matrices between zero and $D$.
+
+For cumulative covariances $q_i$ the Gaussian derivative identities are
+\begin{align}
+ \partial_{q_i}g_N&=-w_i M_i/2,\nonumber\\
+ \partial_t g_N&=-\tfrac14\sum_i w_i\EE |R_i|^2,\qquad
+ \partial_s g_N=-\tfrac14\sum_{m_i\ge1} w_i\EE |R_i|^2 .\label{eq:two}
+\end{align}
+Indeed the terminal Hessian is $\lambda$ times the covariance of the terminal observables. Each earlier recursion adds its mass times the conditional covariance of the gradients. For an increment first appearing at level $j$, Gaussian integration by parts thus gives half the diagonal covariance times $\lambda$ less half the sum of conditional replica covariances with weights $w_i$ for $i\ge j$, using normalized covariances. Subtract consecutive field increment derivatives for the cumulative coordinates. The diagonal compensators give \eqref{eq:two}, including the last field interval. The bond $g'$ first appears at mass one.
+
+These are approximate Hamilton--Jacobi equations with Hamiltonians $\int_0^\lambda|\partial_q g|^2$ and $\int_1^\lambda|\partial_q g|^2$ on the left of the equations, using the $L^2$ derivative. Along $(t,s)=(u,T-u)$ the exact finite-size derivative is
+\begin{equation}\label{eq:transfer}
+ \frac{\dd}{\dd u}G^\lambda_N(u,T-u,q)
+ =-\tfrac14\sum_{m_i<1} w_i\EE|R_i|^2.
+\end{equation}
+In particular the difference in \eqref{eq:diff} for $q=q'$ and $t\ge t'$ lies in $[-(t-t')|D|^2/4,0]$, by Cauchy--Schwarz on the two self matrices.
+
+
+\subsection{Concentration with an annealed bond at level one}\label{sec:bl}
+We give details since the same disorder is shared by some of the leaves. Use equal steps $w=1/n$ on $[0,\lambda)$, and $A_l=q_l-q_{l-1}\succeq\eta wI$ for $l\ge1$. At fixed $\lambda,\eta$ we claim, uniformly over the orbits and bounded variances,
+\begin{equation}\label{eq:con}
+ \sum_i w\,\EE|R_i-M_i|^2\longrightarrow0
+ \quad\text{as }\min(n,N)\longrightarrow\infty .
+\end{equation}
+
+Let $H_i$ be the Hessian of the conditional unnormalized payoff with respect to the accumulated field, and use $\EE_i$ for conditional expectation given the prefix. The covariance recursion yields
+\begin{equation*}
+ H_{l-1}=\EE_{l-1}H_l+m_l\Cov_{l-1}(v_l),\qquad
+ H_i\succeq m_{i+1}\Cov_i(z).
+\end{equation*}
+For the next increment $\xi_l$ of covariance $\Sigma_l=I_N\otimes A_l$ set $Y_l=\Sigma_l^{-1}\xi_l-m_l v_l$. Conditional integration by parts, also when $g'$ is integrated at the same step, gives
+\begin{equation*}
+ \EE_{l-1}Y_lY_l^{\mathsf T}=\Sigma_l^{-1}-m_l\EE_{l-1}H_l,\qquad
+ \EE_{l-1} H_l=\EE_{l-1}(v_l-v_{l-1})Y_l^{\mathsf T}.
+\end{equation*}
+With $a_l=\EE_{l-1}|v_l-v_{l-1}|^2$, Cauchy--Schwarz row by row gives
+$\|H_{l-1}\|_{\op}\le\sqrt{a_l/(\eta w)}+\lambda a_l$ and $\sum_l\EE a_l\le N$.
+The variance of the overlap conditional on the prefix is bounded by $C\|\Cov_i(z)\|_{\op}/N$ by conditioning in turn on the two independent draws. Thus after discarding levels with $m_i<d$ and the last level, its weighted sum is at most $C_\lambda d^{-1}((N\eta)^{-1/2}+w)$. The discarded contribution is $O(d+w)$.
+
+For the fluctuation of $D_i$, fix a symmetric matrix $B$ with $|B|\le1$. Define the scalar observable
+\begin{equation*}
+ X_l=N^{-1}z^{\mathsf T}(I_N\otimes B)\Sigma_l^{-1}\xi_l,\qquad l\ge1 .
+\end{equation*}
+For $i<l$, integration by parts against the conditional density at $l$ gives
+\begin{equation*}
+ \EE_i X_l=N^{-1}\EE_i\tr\big((I_N\otimes B)(H_l+m_lv_lv_l^{\mathsf T})\big),
+ \qquad
+ \EE_i(X_{l+1}-X_l)=w\,\EE_i(B:D_l).
+\end{equation*}
+For the second equality substitute the Hessian recursion. The identity is valid also across mass one.
+
+Condition on the terminal assignment. Relative to the independent standard Gaussians the density of all disorder variables is proportional to
+\begin{equation*}
+ \exp\left\{\lambda\,\mathcal L(z)-\sum_{i=0}^k w F_i\right\},
+\end{equation*}
+where $\mathcal L(z)$ is its linear Gaussian energy including the diagonal and $F_i$ are unnormalized conditional payoffs. This follows by telescoping the tilted density and multiplying by the probability of the assignment. Every $F_i$ is convex in its exposed Gaussian variables by H\"older's inequality. Hence the conditional law is strongly log-concave with curvature at least one. The conditional means of every linear combination of the $X_l$ are constant over the orbit by permutations within classes. Brascamp--Lieb applied conditionally therefore gives
+\begin{equation}\label{eq:lin}
+ \Var_{\PP}\left(\sum_l b_l X_l\right)
+ \le \frac{C}{N\eta w}\sum_l b_l^2 .
+\end{equation}
+Here we used disjoint coordinates for the field increments and $|z|\le\sqrt N$.
+
+Take $L=\lceil d/w\rceil$, $p_r=6r(L+1-r)/(L(L+1)(L+2))$ for $1\le r\le L$, with $p_0=p_{L+1}=0$. For $i+L+1\le k$ the projection of
+\begin{equation*}
+ Z_i=\sum_{r=1}^L p_r(X_{i+r+1}-X_{i+r})/w
+\end{equation*}
+onto the prefix is $\sum_r p_r\EE_i(B:D_{i+r})$. The variance of $Z_i$ is at most $C/(N\eta d^3)$ by \eqref{eq:lin} and $\sum_r(p_{r+1}-p_r)^2\le C/L^3$. Since $\EE|D_j-D_i|^2\le4N^{-1}\sum_{i<l\le j}\EE a_l$, the total weighted mean square error on replacing these projections by $B:D_i$ is at most $C_\lambda(d+w)$. This includes the missing final levels by boundedness. Testing a basis gives \eqref{eq:con} upon sending $d$ to zero. The argument is a discrete linear observable version of the conditional concentration method of \cite[Section 3]{CHI}.
+
+\subsection{Both inequalities}
+The function $g_N$ is jointly concave in $(t,s,q)$ for every fixed grid and fixed orbit. We use the transitive covariance lemma in \textup{[\BookPlace{O019}{O019}, Appendix A]}, based on \textup{[\BookPlace{C001}{C001}]}. To see the hypotheses, attach independent field increments to tree edges, with a fresh copy of $g'$ at each vertex at mass one. Use the same $g$ throughout. The covariance on pairs of a leaf and an assignment is affine in all the parameters. Tree automorphisms and within-class site permutations act transitively. Independent Gumbel marks divided by the mass on each positive-level edge, and divided by $\lambda$ on each final assignment, give invariant log-concave noise after summation. Applying the lemma to the expected maximum and taking branching numbers to infinity from the bottom up yields concavity of the recursion. At each step the extra constant is independent of the covariance, since the next inner mass is strictly larger. The compensation is affine.
+
+Write $g_N^0(b)=g_N(0,0,b)$. For increasing $0\preceq r\preceq D$ on the grid, integrate \eqref{eq:two} along $(ut,us,q+(1-u)cr)$ for $0\le u\le1$. The derivative is
+\begin{equation*}
+ \tfrac14\int_0^\lambda c(v)\big(|r(v)|^2-\EE|R(v)-r(v)|^2\big)\,\dd v
+\end{equation*}
+with the expectation at the current parameters. Thus $g_N(t,s,q)$ is bounded above by the infimum of $g_N^0(q+cr)+\int c|r|^2/4$. Conversely the tangent of the concave function at $(t,s,q)$ tested at $(0,0,q+cM)$ gives
+\begin{equation*}
+ g_N^0(q+cM)+\tfrac14\int_0^\lambda c|M|^2
+ \le g_N(t,s,q)+\tfrac14\int_0^\lambda c\,\EE|R-M|^2.
+\end{equation*}
+The trial is admissible by monotonicity of $M$ and $c$. This is the opposite bound by \eqref{eq:con}. At a degenerate covariance the derivatives used in the tangent can be taken along the segment by the Gaussian heat formula. Equivalently regularize first and take limits.
+
+For a fixed initial step path, approximate by equal grids with an added ramp of slope $\eta I$. The derivative formula in \eqref{eq:two} gives a uniform $L^1$ Lipschitz bound for compensated pressures, on comparing any two paths on their common refinement. The same bound applies to the variational value by using the same trials. More explicitly, on each sequence of such grids the lower estimate tests one admissible grid path and therefore bounds the infimum over all steps from above by the pressure plus the error. In the opposite direction a fixed step trial is allowed on a common refinement without any concentration estimate. Send $N,n$ to infinity and then $\eta$ to zero.
+
+\section{Initial value and passage to the hard maximum}\label{sec:initial}
+We detail convergence for fixed finite alphabets. For a fixed step field $b$ and terminal inverse temperature $\lambda$, let $J_N$ be the expected normalized initial pressure without compensation. At zero bonds this pressure is additive for a Cartesian product of sets of assignments, since all field coordinates at different sites are independent. For one class of rational proportions the unnormalized constrained value is superadditive along multiples of a common denominator by restricting to such Cartesian products. It has a linear upper bound by the unconstrained finite-alphabet value. Hence a limit exists along these multiples.
+
+Here are the approximation details for this argument and for general tables. If two counts on the same alphabet differ by a fraction $\alpha$ in total variation, one can transform each assignment into an admissible one by changing at most $\alpha N$ letters. At most $\sum_{j\le\alpha N}\binom Nj L^j$ original words map to the same new word, where $L$ is the alphabet size. The normalized field error is bounded by $C\sqrt\alpha |h|/\sqrt N$ and the logarithmic multiplicity cost by $\lambda^{-1}o_\alpha(1)$ uniformly in size as $\alpha\downarrow0$. The field bound survives the hierarchy by the entropy estimate of Theorem~\ref{th:split}, since bounded field covariance gives $\EE|h|^2\le C N$. For integrable errors of this form one interpolates terminal payoffs. To compare nearby sizes at rational proportions, pad to a multiple of the denominator by a bounded number of sites with fixed letters, using a larger multiple if necessary so old counts fit. Freeing the positions of these letters costs at most the same matching error and a vanishing multiplicity term. This yields convergence for rounded rational counts. Rational approximation gives convergence for any sequence, with a continuous limit. Applying the product restriction to rational mixtures and using continuity makes the limit concave in the proportions.
+
+For a one-site tilt $\ell$ the unconstrained single-site value is obtained by maximizing the constrained limit plus $\pi_a(\ell)$ over the proportions. In fact at the terminal level the log sum differs from the maximum over count vectors of the tilted constrained payoffs by $O_\lambda(\log N)$. For the positive-mass hierarchy, the exponential of each step acting on $e^{m_*F}$ is an $L^{m/m_*}$ norm, with $m_*$ the smallest positive mass. The triangle inequality moves a maximum over $B$ terms outside at cost at most $\log B/m_*$. At the root the expected maximum of the centered payoffs is $O(\sqrt{N\log(2B)})$ by Gaussian concentration. Omit the positive-mass step if empty. Since there are polynomially many counts, normalization removes the cost. Finite-dimensional concave duality now gives $J^\lambda_\pi(b)=\lim_N J_N$ from \eqref{eq:psi} with the pointwise maximum replaced by the soft logarithmic sum. Product factorization covers the finitely many classes. In particular
+\begin{equation}\label{eq:softcost}
+ 0\le J^\lambda_\pi(b)-\Psi_\pi(b)\le\log L/\lambda .
+\end{equation}
+
+The convergence of the compensated initial values is uniform over bounded increasing paths on $[0,\lambda)$ by their common $L^1$ Lipschitz estimate and compactness of bounded monotone paths. For the latter use scalar Helly compactness on a basis of positive matrix projections. For varying tables with the same finite alphabet the trial condition $r\preceq D_N$ poses no issue. Limits satisfy $r\preceq D$ almost everywhere. In the other direction write any fixed step trial as $D^{1/2}bD^{1/2}$ using the pseudoinverse, where $0\preceq b\preceq I$ is increasing, and use $D_N^{1/2}bD_N^{1/2}$. General monotone paths may be approximated by interval averages.
+
+To undo compensation, extend the trial to $D$ at mass $\lambda$. Adding a field jump $A$ at $\lambda$ to the softened recursion changes the value by exactly $\lambda A:D/2$, by integration of the terminal exponential sum. Thus the soft formula after compensation is
+\begin{equation*}
+ \inf_{r=D\text{ from }\lambda}
+ \left\{J^\lambda_\pi(q+cr)-\tfrac14\int_0^\lambda c(|D|^2-|r|^2)\right\}
+ -\tfrac s4|D|^2 .
+\end{equation*}
+Indeed $\int_0^\lambda c=\lambda(t+s)-s$. The step at $\lambda$ is included in $J^\lambda_\pi$ here. By \eqref{eq:softcost} and the identical bound for the interacting problem we may send the integer $\lambda$ to infinity. The trial sets increase to $\cA_D$, proving \eqref{eq:main} for finite alphabets.
+
+For general tables couple two lists by optimal matching inside each class. For any assignment there is a corresponding assignment with normalized squared distance at most a constant times the weighted $W_1$ distance between the lists. The difference in normalized hard maxima is bounded by its square root times $C(\|W\|_{\op}+|h|/\sqrt N)$. The tilted second moments of this factor are bounded at fixed original masses and variances by the entropy estimate and the sphere-net Gaussian tail for $\|W\|_{\op}$. This gives a common modulus for the original hard values. Finite discretization proves the claimed limit and its interpretation for general tables, independently of the approximations. This completes the proofs of Theorems~\ref{th:split} and \ref{th:classical}.
+
+
+\section{The constraint after annealing}\label{sec:expose}
+We now impose a class mean constraint after the Gaussian integration at mass one. This distinction creates a maximization over finer laws. For $P\succeq0$ let $q_P$ be the single jump $P$ at mass one. For a finite parent law $\nu$ consider
+\begin{equation}\label{eq:post}
+ R_{t,s,P}^{\rm c}(\nu)=\lim_{\kappa\to\infty}\lim_N
+ \frac1N\E_g\log\E_{g',h}\Tr\exp\left(
+ \sum_{i<j}W_{ij}Y_i\cdot Y_j+\sum_i h_i\cdot Y_i
+ -\frac{\kappa}{N}\sum_a\left|\sum_{i\in I_a}Y_i\right|^2\right),
+\end{equation}
+where $Y_i=\Sop_i-x_iI$, the $I_a$ are the classes and the $h_i$ are independent with law $\mathcal N(0,P)$. For a subsequential assertion all limits in size are along the same subsequence.
+
+We state the dependencies for this section explicitly. We use the uniform hard-value compactness and pinning estimates of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]} and \textup{[\BookPlace{O112-s2}{O112}, Section 2]}, also given for the combined bond matrix in \textup{[\BookPlace{O098}{O098}, the comparison with the fully quenched residual]}. Namely, take a subsequence on which $R_{T,N}$ converges uniformly on empirical laws to a continuous function $R_T$, and
+\begin{equation}\label{eq:uniform}
+ \E\sup_y|T_N(W,y)-R_T(L_y)|=o(1).
+\end{equation}
+These preliminary estimates do not require uniqueness of $R_T$. For full limits one may invoke the separate prescribed-law convergence argument in \textup{[\BookPlace{Ch04}{Chapter~4}]}. The identification of \eqref{eq:post} with the joint-state hard residual, when used, is the hard/soft equivalence of \textup{[\BookPlace{O112}{O112}]}.
+
+\begin{theorem}[Exposing the annealed disorder]\label{th:post}
+Under \eqref{eq:uniform} and the pinning input, the successive limits in \eqref{eq:post} exist along the indicated subsequence, and
+\begin{equation}\label{eq:exact}
+ \boxed{\displaystyle R_{t,s,P}^{\rm c}(\nu)=
+ \max_{\pi:\,\E[y\mid x]=x}\big\{ R_T(\mu)+G_\pi(t,s,q_P)\big\}.}
+\end{equation}
+For a single class with center zero, dropping the penalty gives the same formula with no martingale condition. In particular the pressure of the mixed model with no field is $\max_\mu\{R_T(\mu)+G_\mu(t,s,0)\}$, where the subscript $\mu$ now denotes one unconstrained class of center zero.
+\end{theorem}
+
+\begin{proof}
+Fix $\kappa$. At fixed $W,h$ the normalized log trace in \eqref{eq:post} differs from
+\begin{equation*}
+ \max_y\left\{R_T(L_y)+\frac1N\sum_{i<j}W_{ij}z_i\cdot z_j
+       +\frac1N\sum_i h_i\cdot z_i
+       -\kappa\sum_a\left|\frac1N\sum_{i\in I_a}z_i\right|^2\right\}
+\end{equation*}
+by at most the supremum in \eqref{eq:uniform} plus $o_{N,\kappa}(1)(1+\|W\|_{\op}+|h|/\sqrt N)$. Indeed the pinning procedure measures at most $\lceil\sqrt N\rceil$ physical spins with the six effects $(I\pm\sigma^a)/6$. The mutual information chain rule bounds the expected squared connected covariance by $C N^2/\sqrt N$. Failures of the cap therefore have probability $O(\log^2 N/\sqrt N)$. Entropy loss is $O(\sqrt N)$, and bonds and fields meeting the measured set have normalized cost bounded by $C N^{-1/4}(\|W\|_{\op}+|h|/\sqrt N)$. The extra penalty costs $O(\kappa/\sqrt N)$ there. Under the cap its normalized difference from the displayed mean penalty is at most $C\kappa(1/\log N+1/N)$ by Cauchy--Schwarz. Testing hard optimizers gives the reverse estimate.
+
+The supremum in \eqref{eq:uniform} is $O(1/(\sqrt N\log N))$-Lipschitz in the standard bond variables. As in Theorem~\ref{th:split} this error remains $o(1)$ under the tilt of the log integral. The other error is integrable uniformly under that tilt by the Gaussian norm and operator norm tails. We can therefore make the replacement inside the logarithmic average.
+
+Quantize all $y$ on a fixed finite net. The normalized error vanishes with its mesh by continuity of $R_T$, the Gram bound on the bond energy, the field moment bound and continuity of the penalty at fixed $\kappa$. There are polynomially many empirical tables. The maximum over these tables passes through the mass-one average and the root expectation as in Section~\ref{sec:initial}. This gives the maximum of $R_T(\mu)+G_\pi(t,s,q_P)$ less
+$\kappa\sum_a p_a^2|\int (y-x_a)\,\dd\pi_a|^2$
+in the limit. Remove the net using the matching estimate and compactness. Finally send $\kappa$ to infinity. Each class has strictly positive weight, so the limiting restriction is exactly the martingale condition. For the unpenalized formula take $\kappa=0$ from the start.
+\end{proof}
+
+In particular the $O(\log(2+\sqrt s))$ uncertainty of the elementary estimate in \textup{[\BookPlace{O098}{O098}]} is replaced by the explicit classical cost in \eqref{eq:main}. Applying \eqref{eq:exact} with $t=0$, $s=T$ gives an exact transform of the unknown fully quenched residual by the annealed data. It is important to ask whether this transform can be inverted.
+
+\section{Loss of information at low temperature}
+We give a quantitative answer for direct inversion. Fix $T$ and let the input $R$ be a continuous function of a law on $K$ with
+\begin{equation}\label{eq:Rbd}
+ 0\le R(\mu)\le\log 2+C_0\sqrt T .
+\end{equation}
+This holds for $R_T$ by the product trial, entropy subadditivity and the Gram bound. Write $b_\mu=1/4-\tr D_\mu$. In \eqref{eq:exact} one may add an arbitrary fixed field path $q$ supported in masses strictly below one, interpreted as constant after its last jump. Define the associated family of maxima by
+\begin{equation*}
+ \mathcal M_{t,s,P,q,\nu}(R)=
+ \sup_{\pi:\,\E[y\mid x]=x}\{R(\mu)+G_\pi(t,s,q+q_P)\}.
+\end{equation*}
+We also allow the version with no mean condition. This section is an assertion about these transforms as maps of $R$. It does not impose any differential or other conditions on $R$ beyond those stated.
+
+\begin{theorem}[Non-injectivity]\label{th:loss}
+For each $b_*>0$ and all sufficiently large $T$ depending only on $b_*,C_0$, none of the above maxima can use a table with $b_\mu\ge b_*$ whenever, for a sufficiently large constant $L=L(b_*,C_0)$,
+\begin{equation}\label{eq:strip}
+ t+s=T,\quad s,t\ge0,\qquad P\succeq0,\qquad s+\tr P\ge L\sqrt T .
+\end{equation}
+This includes the entire annealed initial face $t=0$, as well as the region $P\succeq(t-16)_+ I_3/8$. The exclusion is by a uniform positive gap, independent of the parent law and of the field path below mass one. Consequently an arbitrary sufficiently small continuous perturbation of $R$ supported on $\{b_\mu\ge b_*\}$ changes none of these maxima.
+\end{theorem}
+
+\begin{proof}
+For fixed $g$ and the fields of mass less than one, denote the normalized quenched orbit maximum without the additional annealed variables by $L_0$. As a function of the latter standard Gaussians the unnormalized full maximum has squared Lipschitz constant at most $N(s|D|^2/2+P:D)$, by the common Gram matrix on the orbit. Its ordinary Gaussian mean is at most $NL_0+CN(\sqrt s+\sqrt{\tr P})$ by the operator norm and field norm bounds. Gaussian concentration applied to the exponential moment shows
+\begin{equation}\label{eq:anncost}
+ G_\pi(t,s,q+q_P)\le G_\pi(t,0,q)
+        +\tfrac s4 |D|^2+\tfrac12 P:D+C(\sqrt s+\sqrt{\tr P}).
+\end{equation}
+Conversely, using an assignment maximizing the quenched part before integrating the extra Gaussians gives the reverse estimate without the last error, i.e.\ a lower bound by the first three terms. Omitted diagonals have vanishing effect.
+
+Take a unit top eigenvector $e$ of $P$. Refine each $y$ to the two endpoints of $(y+\R e)\cap K$ with weights preserving its mean, leaving boundary points unchanged. Write $\pi'$ for the new table. Its marginal is supported on the sphere and $D'=D+b_\mu ee^{\mathsf T}$. Also
+\begin{equation}\label{eq:monclass}
+ G_{\pi'}(t,0,q)\ge G_\pi(t,0,q).
+\end{equation}
+Here is a direct verification. For finite alphabets, at each realization of the fields and bonds take a maximizing old assignment. Within each group of common parent and old letter, assign the rounded proportions of chord endpoints by a uniform permutation. Their individual expectations differ from the old letter by $O(1/n)$ in a group of size $n$. Distinct groups are independent. Within a group the off-diagonal covariance is $O(1/n)$, since the sum is fixed. For finitely many groups the matrix of these off-diagonal covariances has bounded Frobenius norm. Its inner product with the bond matrix divided by $N$ tends to zero since $\|W\|_{\rm F}\le\sqrt N\|W\|_{\op}$ at $s=0$. The mean errors cost $o(1)(1+\|W\|_{\op}+|h|/\sqrt N)$. The new table is fixed independently of the maximizing assignment. Averaging the randomized trial and using the tilted moment bound gives \eqref{eq:monclass}. Approximation proves it for general tables, since the chord distribution varies continuously, including where its two endpoints collapse.
+
+Applying the lower bound for $\pi'$ and \eqref{eq:anncost} for $\pi$ proves that the increase in the objective is at least
+\begin{equation}\label{eq:excess}
+ \frac{s b_\mu^2}4+\frac{b_\mu\tr P}6
+ -C(\sqrt s+\sqrt{\tr P})-\log2-C_0\sqrt T .
+\end{equation}
+For $b_\mu\ge b_*$ the positive terms dominate $\min\{b_*^2/4,b_*/6\}(s+\tr P)$. Under \eqref{eq:strip}, \eqref{eq:excess} therefore tends to infinity uniformly if $L$ is large enough. The indicated region has $s+\tr P\ge 3(T-16)/8$. This proves the exclusion and the perturbation assertion.
+\end{proof}
+
+\begin{corollary}[Relevance at the physical endpoint]\label{cor:relevance}
+Assume the strict quantum advantage estimate of \textup{[\BookPlace{O113-t1.1}{O113}, Theorem 1.1]}. Then for all sufficiently large $T$, the transforms of Theorem~\ref{th:loss} fail to determine
+$\sup_\mu\{R_T(\mu)+G_\mu(T,0,0)\}$
+among continuous inputs. In fact arbitrarily small positive perturbations leaving all those transforms unchanged can change this last supremum.
+\end{corollary}
+\begin{proof}
+The estimate in \textup{[\BookPlace{O113}{O113}]} bounds the limiting pressure from below by $\sqrt T(e_{\rm vec}/4+1/300)$, with $e_{\rm vec}/4$ the maximum product-state energy density. For every law $G_\mu(T,0,0)\le\sqrt T e_{\rm vec}/4$. Moreover
+$R_T(\mu)\le\log 2+2\sqrt{T b_\mu}$
+by the near-pure estimate of \textup{[\BookPlace{O098}{O098}, the centered gap theorem]}. Thus each maximizing law satisfies
+$2\sqrt{b_\mu}\ge1/300-(\log2)/\sqrt T$.
+Take $b_*>0$ sufficiently small that these laws all have $b_\mu\ge 2b_*$ at large $T$. Add a small continuous nonnegative function of $b_\mu$ vanishing for $b_\mu\le b_*$ and constant positive for $b_\mu\ge2b_*$. The conclusion follows from Theorem~\ref{th:loss}.
+\end{proof}
+
+\subsection{Keeping the temperature dependence and the refinement bounds}
+The preceding obstruction persists under several simultaneous conditions. Here $S(\mu)$ denotes the average one-site von Neumann entropy, and $e_{\rm c}(\pi)=G_\pi(1,0,0)$ for a martingale table. Let $\tau=1/\beta$ and use energy units
+\[
+ F(\tau,\mu)=\tau R_{1/\tau^2}(\mu),\qquad e(\mu)=G_\mu(1,0,0)
+\]
+where $e$ uses an unrestricted single class centered at zero. In this subsection assume the simultaneous residual convergence of \textup{[\BookPlace{Ch04}{Chapter~4}]} and the refinement inequalities of \textup{[\BookPlace{Ch04}{Chapter~4}, \BookPlace{O112}{O112}]}. Then $F$ is nonnegative, nondecreasing, convex and $S(\mu)$-Lipschitz in $\tau$, by the variational principle at fixed means. It extends continuously to $\tau=0$ with this same modulus. In particular $F(0,\mu)$ is continuous in the law. For a parent $\nu$ and child $\mu$ one has
+\begin{equation}\label{eq:tworef}
+ F(\tau,\nu)-F(\tau,\mu)
+ \ge\max\{e_{\rm c}(\pi),\tau(S(\nu)-S(\mu))\}.
+\end{equation}
+The first inequality follows by the refinement formula at zero annealed variance. The second follows by independent mixing of the refined means. The pinning cap and the equivalence between hard and soft constraints in these statements are among the inputs from the cited sections.
+
+\begin{theorem}[An obstruction for a family of temperatures]\label{th:family}
+Under these inputs and the strict advantage in Corollary~\ref{cor:relevance}, there is another family $\widetilde F$, arbitrarily close to $F$ uniformly in $(\tau,\mu)$, with the following properties.
+\begin{enumerate}
+\item It has the continuity, monotonicity, convexity, entropy Lipschitz bound and both inequalities \eqref{eq:tworef}. It has the same rotation symmetry and the same values at pure laws. The associated pressures $\widetilde R_{\beta^2}=\beta\widetilde F(1/\beta,\cdot)$ are convex and nondecreasing in $\beta$ and agree with the original ones on any prescribed bounded interval of $\beta$.
+\item All annealed initial maxima of Theorem~\ref{th:loss} agree at every temperature, as do all the stated maxima on $P\succeq(t-16)_+I_3/8$ and on \eqref{eq:strip}.
+\item Nevertheless,
+\[
+ \max_\mu\{\widetilde F(0,\mu)+e(\mu)\}>
+ \max_\mu\{F(0,\mu)+e(\mu)\}.
+\]
+Consequently even the limiting ground energy cannot be reconstructed using only these constraints and data.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use $b_*$ from Corollary~\ref{cor:relevance} and take $\tau_0>0$ small. Choose a continuous nonincreasing $d(b)$ equal to $\tau_0\log 2$ on $b\le b_*$ and zero on $b\ge2b_*$. Fix $0<a<1$ and put
+\begin{equation}\label{eq:modify}
+ \tau'=a\tau+(1-a)\tau_0,\qquad
+ \widetilde F(\tau,\mu)=\max\{F(\tau,\mu),F(\tau',\mu)-d(b_\mu)\}.
+\end{equation}
+The second branch cannot improve the first for $\tau\ge\tau_0$ or $b_\mu\le b_*$. The uniform difference is at most $\tau_0\log2$. Each branch is convex and nondecreasing in $\tau$ with Lipschitz constant at most $S(\mu)$. For $\tau<\tau_0$ the second branch satisfies \eqref{eq:tworef} because $\tau'\ge\tau$, $S(\nu)\ge S(\mu)$ and $b_\nu\ge b_\mu$. Taking the maximum preserves the two inequalities by testing the branch selected at the child. Convexity in $\beta$ follows by the perspective operation. Monotonicity in $\beta$ follows since $\widetilde F(\tau,\mu)\ge\tau S(\mu)$ and every slope in $\tau$ is at most $S(\mu)$.
+
+Both families satisfy \eqref{eq:Rbd} for a fixed enlarged constant $C_0$ independent of $\tau_0\le1$. In fact one can keep $S(\mu)+2\beta\sqrt{b_\mu}$ as an upper bound. The penultimate bound in the proof of the near-pure estimate of \textup{[\BookPlace{O098}{O098}]} gives $F(\tau,\mu)\le \tau S(\mu)+\sqrt{15/4}\sqrt{b_\mu}$. The available slack for $b_\mu>b_*$ absorbs $\tau_0\log 2$. Apply Theorem~\ref{th:loss} simultaneously to both inputs for $\tau<\tau_0$ by choosing $\tau_0$ sufficiently small. At higher temperatures the inputs are identical. This proves the second assertion.
+
+Write $P_*(u)=\max_\mu(F(u,\mu)+e(\mu))$. By Corollary~\ref{cor:relevance} each maximizer at $u=(1-a)\tau_0$ has $b_\mu\ge2b_*$. Thus the modified ground value equals $P_*((1-a)\tau_0)$. To see that $P_*(u)>P_*(0)$ for every $u>0$, take a top eigenstate of the positive bond sum and apply independently on each qubit the depolarizing channel $\rho\mapsto(1-\delta)\rho+\delta I/2$. Its energy is multiplied by $(1-\delta)^2$. By additivity of minimum output entropy for a depolarizing channel \cite[Theorem 3]{King}, the entropy per site is at least $h_2(\delta/2)$, where $h_2$ is the binary entropy in nats. Testing this state in the physical variational principle and passing to the limit gives
+\[
+ P_*(u)\ge(1-\delta)^2P_*(0)+u h_2(\delta/2)>P_*(0)
+\]
+for small enough $\delta>0$. Here the top energy converges in expectation to $P_*(0)$ by the entropy bound $\log 2$ per site and the physical pressure decomposition. This proves the strict difference.
+\end{proof}
+
+We do not assert that the modified input is a quantum residual. For example, the construction does not impose the identity obtained by deleting a positive fraction of sites with pure prescribed means and rescaling the variance on the others. Nor do we impose the thermal cavity equations. The theorem concerns exactly the listed constraints.
+
+\section{Evaluating the initial maximum in the transport bound}
+For the unweighted classical payoff in \textup{[\BookPlace{O108}{O108}]} the preceding results combine with the reflection estimate in \textup{[\BookPlace{O066}{O066}]}. Put $\nu^\pm=(\nu+\nu^-)/2$, where $\nu^-$ is reflection through the origin. Write $\mathcal A(T,P,\nu)=R^{\rm c}_{0,T,P}(\nu)$.
+
+\begin{corollary}\label{cor:sym}
+Use the continuity inputs of \textup{[\BookPlace{O108}{O108}]}. For $P\succeq0$, $z,\theta,\kappa\ge0$, the quantity
+\[
+ \max_{\nu}\left\{\mathcal A(T,P+\kappa D_\nu,\nu)
+ +\tfrac\kappa4|D_\nu|^2+\tfrac12P:D_\nu+\sqrt z\,e(\nu)+\theta\tr D_\nu\right\}
+\]
+equals the supremum over sign-symmetric finite rational laws. Thus the initial maximum for the scalar transport at zero extra classical field is given by the one-site formula of \textup{[\BookPlace{O066-t4.2}{O066}, Corollary 4.2]} and Theorem~\ref{th:classical}. This applies in particular to both sides of the bounds on the physical pressure in \textup{[\BookPlace{O108}{O108}]}.
+\end{corollary}
+\begin{proof}
+For a finite law, take an optimal classical assignment, then multiply its sites by independent uniform signs $\epsilon_i$. At the same time replace $g_{ij}$ by $\epsilon_i\epsilon_j g_{ij}$. The energy is unchanged and the new matrix has the original distribution. Conditional on the old assignment the new empirical law converges in probability to $\nu^\pm$. Correct its counts to a fixed rounded approximation of $\nu^\pm$ by changing an expected $o(N)$ sites. The normalized energy change tends to zero in expectation by Cauchy--Schwarz and the operator norm bound. Thus $e(\nu^\pm)\ge e(\nu)$. By \textup{[\BookPlace{O066-t1.1}{O066}, Theorem 1.1]} the same inequality holds for the annealed term, since $D_{\nu^\pm}=D_\nu$. Every other term is unchanged. Continuity and rational approximation prove the assertion.
+\end{proof}
+
+\subsection{An exact identity for the initial maximum}
+There is a further simplification of the initial value which involves precisely the jump at mass one. We keep the label $\nu$ arbitrary, with $D=D_\nu$ in this subsection.
+
+\begin{theorem}\label{th:collapse}
+Let $T>0$, $z,\kappa\ge0$, $\ell=z+\kappa\le T$ and $P\succeq0$. Then
+\begin{align}
+ &\mathcal A(T,P+\kappa D,\nu)+\tfrac\kappa4 |D|^2+\tfrac12P:D+\sqrt z\,e(\nu)
+ \nonumber\\
+ &\hspace{35mm}\le \mathcal A(T,P,\delta_0)
+       -\tfrac{\ell}{4}(1-\ell/T)|D|^2 .\label{eq:collapse}
+\end{align}
+In particular the maximum of the left side is $\mathcal A(T,P,\delta_0)$. For $0<\ell<T$ the zero law is the unique maximizer. At $P=0$, $z=T$ and $\kappa=0$, the quantity $W_0(T)$ of \textup{[\BookPlace{O108}{O108}]} is exactly the ordinary annealed pressure at every temperature.
+\end{theorem}
+\begin{proof}
+By the reflection argument it suffices to work with finite symmetric laws. Use the notation of \textup{[\BookPlace{O066-s4}{O066}, Section 4]}. Put $a=T/2$ and let $C$ be a real physical kernel with integral $M_C$. Set $Q=P+\kappa D$, $H=aM_C+Q/2$ and
+\[
+ \phi(h)=\log Z_0(aC,Q,h),\qquad I(x)=\sup_h\{h\cdot x-\phi(h)\}.
+\]
+In these expressions the subscript zero denotes the unshifted spin. The ordered series for the centered spin satisfies
+\[
+ \log Z_x(aC,Q,h)=\phi(h-2Hx)+x^{\mathsf T}Hx-h\cdot x.
+\]
+Indeed the static Gaussian can first be expanded into ordered pairs with coefficient $Q/2$. In the pair series each constant mark $-x$ commutes with the other insertions. Collecting the linear and scalar terms gives the identity by absolute convergence. Taking the infimum in $h$ yields $-I(x)-x^{\mathsf T}Hx$. The values of $I$ are finite on the whole ball since the uncentered log trace dominates the free spin log trace by the auxiliary representation and Jensen. For $x=0$ the infimum is attained at the zero field, by time reversal and convexity.
+
+The classical formula at variance $z$ admits the trial $r=D\one_{[1,\infty)}$. Taking the one-site tilt $-I$ on the prescribed alphabet in \eqref{eq:psi}, we obtain for $g\sim\mathcal N(0,zD)$
+\[
+ \sqrt z\,e(\nu)-\int I(x)\,\dd\nu(x)
+ \le \log\E\exp\max_{x\in\operatorname{supp}\nu}\{g\cdot x-I(x)\}
+            -\tfrac z4|D|^2
+ \le \log\E e^{\phi(g)}-\tfrac z4|D|^2 .
+\]
+The last Gaussian integral adds $zD$ to $Q$. Consequently the contribution of $C$ to the left side of \eqref{eq:collapse} is bounded by
+\[
+ \log Z_0(aC,P+\ell D,0)
+   -\tfrac T4\|C\|_2^2-\tfrac T2 M_C:D-\tfrac{\ell}4 |D|^2.
+\]
+Write $C'=C+(\ell/T)D$, adding a constant kernel. Expanding its squared norm gives the expression
+\[
+ \log Z_0(aC',P,0)-\tfrac T4\|C'\|_2^2
+ -\tfrac{T-\ell}2 M_C:D-\tfrac{\ell}4(1-\ell/T)|D|^2 .
+\]
+The first two terms are bounded by $\mathcal A(T,P,\delta_0)$ even if $C'$ exceeds the mass cutoff in the one-site formula. To verify this, take the packet trial $B=\sqrt a\,C'$ in \textup{[\BookPlace{O066-t1.1}{O066}, Theorem 1.1]} for the all-zero list. The auxiliary representation and the product trial in the proof of Corollary 4.2 there give the asserted bound after sending packet size to infinity at fixed penalty. The trial is valid for every finite-mass real physical kernel. The trace product $M_C:D$ is nonnegative. Maximizing in $C$ yields \eqref{eq:collapse}.
+
+Finally the unconstrained annealed value at center zero has the same one-site maximum. Indeed take penalty zero and packet size one in \textup{[\BookPlace{O066}{O066}]}. The proof of Corollary 4.2 there places a maximizing kernel in the physical class, and the zero-field minimizer just established shows that the infinite-penalty maximum is the same. This proves the last assertion.
+\end{proof}
+
+The identity implies a strict failure of constant transport whenever the physical pressure is strictly below the ordinary annealed pressure. This conclusion is about the unweighted transfer in \textup{[\BookPlace{O108}{O108}]}. It does not exclude Hamilton--Jacobi equations with additional variables. For $0<\ell<T$, a law within $\varepsilon$ of the initial maximum must satisfy $|D|^2\le 4\varepsilon/(\ell(1-\ell/T))$.
+
+\section{An exact Hamilton--Jacobi equation at the low-temperature scale}
+Consider an annealed variance proportional to the quenched amplitude $r$. For $\alpha\ge0$ and $B\succeq0$ let $p_{\rm mix}(r^2,\alpha r,rB)$ be the limiting pressure without penalty or centering, with quenched bond variance $r^2$, annealed bond variance $\alpha r$ and annealed static covariance $rB$. We use the convergence input of \textup{[\BookPlace{Ch04}{Chapter~4}]}. Put $E_0(\mu)=F(0,\mu)$ and use the Frobenius inner product on symmetric matrices.
+
+\begin{theorem}\label{th:ground}
+Locally uniformly in $(\alpha,B)$ on this cone,
+\begin{equation}\label{eq:ground}
+ \frac1r p_{\rm mix}(r^2,\alpha r,rB)\longrightarrow
+ \Gamma(\alpha,B)=\max_\mu\left\{E_0(\mu)+e(\mu)+\tfrac12 B:D_\mu+\tfrac{\alpha}4|D_\mu|^2\right\}.
+\end{equation}
+Extend the right side to all symmetric $B$. It is a convex, Lipschitz viscosity solution of
+\begin{equation}\label{eq:gHJ}
+ \partial_\alpha\Gamma=|\nabla_B\Gamma|^2,\qquad
+ \Gamma(\alpha+h,B)=\sup_{U\succeq0}
+ \left\{\Gamma(\alpha,B+h U)-\tfrac h4|U|^2\right\}\quad(h>0).
+\end{equation}
+At $B\succeq0$ the evolution needs only positive-semidefinite shifts. The entire forward orbit on $\{\alpha+\tr B\ge L,\ B\succeq0\}$, for sufficiently large $L$, does not in general determine $\Gamma(0,0)$ even among the functions generated by the inputs in Theorem~\ref{th:family}.
+\end{theorem}
+
+\begin{proof}
+Use the unpenalized form of Theorem~\ref{th:post}. By \eqref{eq:anncost} and its lower bound the error in replacing the classical term divided by $r$ by the last three terms in the maximum is at most $C(\sqrt{\alpha}+\sqrt{\tr B})/\sqrt r$. The residual divided by $r$ equals
+\[
+ \sqrt{1+\alpha/r}\,F\big((r^2+\alpha r)^{-1/2},\mu\big),
+\]
+which tends to $E_0(\mu)$ uniformly in the law on bounded parameter sets. This proves \eqref{eq:ground}.
+
+The variational evolution follows by interchanging the two suprema and completing the square at $U=D_\mu$. The solution is a maximum of affine functions of $(\alpha,B)$ with slopes $(|D_\mu|^2/4,D_\mu/2)$. At an interior upper contact every active slope equals the test slope. A lower test has slope in the convex hull of active slopes. Indeed, in each direction the right derivative of the maximum is the largest active directional slope, by compactness, and separation gives the assertion. Jensen's inequality gives $\partial_\alpha\varphi\ge|\nabla_B\varphi|^2$ for the lower test. This verifies both viscosity inequalities on the full matrix space for positive time.
+
+For the last assertion apply \eqref{eq:ground} as a variational definition with each of the two inputs of Theorem~\ref{th:family}. The chord construction of Theorem~\ref{th:loss} increases the static and quadratic terms together by at least $\alpha b_\mu^2/4+b_\mu\tr B/6$ and cannot decrease $e(\mu)$. The two ground residuals are bounded and agree on $b_\mu\le b_*$. For large $L$ both maxima on the stated region therefore use only laws where these inputs agree. Their values at the origin are different by Theorem~\ref{th:family}.
+\end{proof}
+
+In particular the sign in \eqref{eq:gHJ} permits forward evolution from the unknown ground pressure as a function of the static covariance. Knowing the solution far along this evolution does not supply the missing initial value.
+
+\section{Scope of the identification}
+Theorem~\ref{th:classical} provides both bounds for the classical Hamilton--Jacobi evolution at every prescribed terminal law. Equation~\eqref{eq:diff} identifies exactly the variation of the quantum constrained pressure when the total bond variance is preserved. In particular one never needs to differentiate a hard quantum optimizer twice. The remaining additive term is a function of the total variance and the terminal law. The initial datum in \eqref{eq:post} is an envelope over these laws. A comparison theorem for that envelope would need to use further information, as quantified by Theorem~\ref{th:loss}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{King} C. King. \emph{The capacity of the quantum depolarizing channel}. \href{https://arxiv.org/abs/quant-ph/0204172}{arXiv:quant-ph/0204172}.
+
+
+
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa. \emph{A formula for the free energy of non-convex vector spin glasses}. \href{https://arxiv.org/abs/2610.18744}{arXiv:2610.18744}.
+
+
+
+
+
+
+\end{thebibliography}
+\end{document}

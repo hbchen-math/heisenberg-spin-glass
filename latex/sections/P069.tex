@@ -1,0 +1,311 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\avl}[1]{\langle #1\rangle}
+\newcommand{\mS}{\mathsf S}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\mP}{\mathsf P}
+\newcommand{\mT}{\mathsf T}
+\newcommand{\mQ}{\mathsf Q}
+\newcommand{\mV}{\mathsf V}
+\newcommand{\ct}{\mathfrak t}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\del}{\partial}
+\newcommand{\Aff}{\mathsf L}
+\newcommand{\D}{\mathrm D}
+\newcommand{\BCov}{\overline}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Iden}{I_3}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\ran}{ran}
+\raggedbottom
+\allowdisplaybreaks
+
+\newcommand{\PP}{\mathsf P}
+\newcommand{\vol}{\mathsf n}
+\newcommand{\Kball}{\mathbb B}
+\newcommand{\law}{\mathop{\rm Law}}
+\newcommand{\Lip}{\mathop{\rm Lip}}
+\newcommand{\aux}{\mathrm{aux}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Ttil}{\widetilde T}
+\newcommand{\pos}{\succeq}
+\newcommand{\ub}{\mathbf b}
+\newcommand{\Wi}{W_1}
+\newcommand{\Wii}{W_2}
+\newcommand{\suppp}{\mathop{\rm supp}}
+\newcommand{\OO}{\mathcal O}
+
+\title[Finite approximations to the pressure]{Finite approximations and error certificates for the scalar Heisenberg pressure}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P069}\par\smallskip
+{\raggedright\Large\bfseries Finite approximations and error certificates for the scalar Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove two-sided error estimates for replacing the scalar thermal kernel by a piecewise polynomial and the distribution of the overlap parameter by finitely many masses. The error from $k$ masses is bounded by a constant times $k^{-4}$ even when the distribution has arbitrary singular parts. The thermal error is exponentially small in the square root of the dimension. The proof uses a positive operator formula for the second variation in the distribution and quadrature nodes in the actual support. We also give bounds using just one trial pair and its first derivatives. The second variation estimates hold at all temperatures. Application to the quantum pressure uses the scalar identification over the interval specified in the proofs.
+\par\endgroup\smallskip
+
+
+\section{An approximation theorem}\label{sec:main}
+Let $\s$ be the three Pauli matrices. In the notation of \textup{[\BookPlace{P135-s1}{P135}, Section 1]} put $g=\beta/4$, $s=g^2$, $e=.305$. For a scalar even $L^2$ kernel $k\ge0$ on the circle of circumference one put $\phi_k(h)=\log Z_g(k,h)$ for the ordinary one-spin ordered trace with pair coefficient $sk/2$ and field $h\cdot\s$. We use
+\begin{align}
+ -\partial_t F_t&=\tfrac s2(\Delta F_t+u(t)|\nabla F_t|^2),\qquad F_e=\phi_{c-e},\label{eq:pde}\\
+ S(c,u)&=F_0(0)-\tfrac{3s}4\|c\|_2^2+\tfrac{3s}2\int_0^e t(1-u(t))\dd t,\label{eq:score}\\
+ B_u(t)&=\int_t^e(1-u(l))\dd l=\int (x-t)_+\xi(\dd x).\label{eq:B}
+\end{align}
+The set $\cK$ consists of even $L^2$ functions $c\ge e$. The set $\cU$ consists of distribution functions $u$ of probabilities $\xi$ on $[0,e]$. In the evolution only the almost everywhere values matter. On the pressure interval of \BookPlace{Ch08-t8.1.1}{Chapter~8, Theorem~8.1.1}, the limiting quenched pressure is $v=\max_\cK\min_\cU S=\min_\cU\max_\cK S$. The saddle $(c_*,u_*)$ has $D_c S=0$ and $c_*$ is a probability mixture of the kernels
+\begin{equation}\label{eq:physical}
+ h_x(l)=\frac{e^{-lx}+e^{-(1-l)x}}{1+e^{-x}},\qquad x\ge0,\quad 0\le l\le1 .
+\end{equation}
+
+For integers $m\ge1$, define $\cK_m\subset\cK$ by symmetry and the following requirements on $[0,1/2]$. On $[0,2^{-2m-1}]$ use a constant. On $[2^{-j-1},2^{-j}]$ for $1\le j\le 2m$ use a polynomial of degree at most $m$. Values at their boundaries do not matter. Write $\cU_k$ for the distributions with at most $k$ atoms and no other mass. Define
+\begin{equation*}
+ v_{m,k}^-=\max_{\cK_m}\min_{\cU_k} S,\qquad
+ v_{m,k}^+=\min_{\cU_k}\max_{\cK_m} S .
+\end{equation*}
+
+
+\begin{theorem}\label{thm:finite}
+For $0<\beta\le7.2$, $m\ge1$, $k\ge4$, put $n=\lfloor k/2\rfloor$. Then
+\begin{equation}\label{eq:bound}
+ v-2(M+J^2/\mu)4^{-m}
+ \ \le\ v_{m,k}^-\ \le\ v_{m,k}^+\ \le\
+ v+\tfrac1{96}(H+J^2/\kappa)e^3 n^{-4}.
+\end{equation}
+The constants below are explicit and depend only on $s,e$. Either approximation may also be omitted, deleting the corresponding error. The assertions hold whenever $s>0$, $.292s<1$, and there is a stationary saddle as above with \eqref{eq:physical}, irrespective of pressure identification. One may replace $.292$ here and below by any established constant in the same curvature estimate.
+\end{theorem}
+
+Use the following constants, chosen for simplicity,
+\begin{align}
+ a&=se,\qquad K=1+a\exp(2a),\qquad
+ M=\tfrac{3s}2+\tfrac{9s^2}2,\qquad \kappa=\tfrac{3s}2(1-.292s),\nonumber\\
+ J&=3s^2\sqrt{3s}\,K,\qquad H=3s^3 K,\qquad
+ b=\exp(-2s-2a-2\sqrt{3a}),\nonumber\\
+ \mu&=\frac{9s^3 b^4}{\sqrt{120}}\exp(-2s-14a).\label{eq:constants}
+\end{align}
+The constants involving $\mu$ are conservative. Section~\ref{sec:cert} gives a different estimate using a residual and no $\mu$. Near the critical point the order $k^{-4}$ for the full thermal space agrees with the local sharp result \textup{[\BookPlace{P117-t1.2}{P117}, Theorem 1.2]}. The estimates in \eqref{eq:bound} require no density or assumption about the number of support components.
+
+\section{A formula for the distribution Hessian}\label{sec:hess}
+In this section $e>0$ is arbitrary, with $\cK,\cU$ defined using that $e$. Take any $s>0$. Along a segment of two distribution functions put $d=u_1-u_0$, $w(t)=\int_t^e d(l)\dd l$. Evaluate quantities at the current point $u$. The norms on kernels and on the primitives $w$ are respectively in $L^2$ on the unit circle and on $[0,e]$. We claim that throughout the segment,
+\begin{align}
+ 0\le\partial_d^2 S &\le H\|w\|_2^2,\qquad
+ \|\partial_d D_c S\|_2\le J\|w\|_2,\label{eq:upper}\\
+ \partial_d^2 S&\ge\mu\|w\|_2^2\qquad \text{if }\|c-e\|_1\le1,\label{eq:lower}\\
+ -M I&\preceq D_c^2 S\preceq-\kappa I.\label{eq:thermal}
+\end{align}
+The assertions allow one-sided derivatives at endpoints. In particular \eqref{eq:lower} holds at $c_*$ since $e\le c_*\le1$.
+
+\subsection{Terminal bounds}
+The swap expansion of \textup{[\BookPlace{P164-s2}{P164}, Section 2]} gives the following bounds for $k=c-e\ge0$. At fixed field, an ordered trace with any extra Pauli marks in unit directions divided by the unmarked trace has modulus at most one. Indeed, write $\s\cdot\s=2\,\mathrm{Swap}-I$ at a pair of slots. The identity part factors out, and swaps reconnect directed segments with nonnegative weights. On each loop of length $l$ the trace with marks is bounded by $2\cosh(l|h|)$ by Schatten H\"older, putting the propagators of lengths $l_i$ in norms of orders $l/l_i$ and the marks in operator norm. This bound is exactly the unmarked loop trace. Sum the inequalities with the positive weights after factoring out the identity part. Thus a raw derivative in a kernel direction of norm one costs $3s/2$, a field derivative costs one and the same product bounds hold for mixed raw derivatives after division by $Z_g(k,h)$. Centering gives
+\begin{equation}\label{eq:phi}
+ \|D_k^2\phi_k\|\le9s^2/2,\qquad \|\nabla D_k\phi_k\|\le3s .
+\end{equation}
+At a constant-mass Gaussian step, the Hessian is the tilted mean Hessian plus the mass times the covariance matrix of the incoming gradient. This proves the lower bound in \eqref{eq:thermal} by iteration. Its upper bound is the global loop estimate of \textup{[\BookPlace{P091-t1.1}{P091}, Theorem 1.1]}.
+
+We will use
+\begin{align}
+ 0\prec L_t:=\nabla^2 F_t(X_t)\preceq I,\qquad &m_t:=\nabla F_t(X_t),\qquad |m_t|\le1,\nonumber\\
+ \dd X_t=\sqrt s\,\dd W_t+s u(t)m_t\dd t,\qquad &X_0=0\label{eq:L}
+\end{align}
+with $W$ standard Brownian motion in three dimensions. To verify the bounds, write the radial terminal trace ratio $Z_g(k,h)/Z_g(k,0)=\E\exp(|h|Y)$ with $Y$ the sum of loop lengths times independent fair signs. Hence $|Y|\le1$. The radial eigenvalue of $\nabla^2\phi_k+\nabla\phi_k(\nabla\phi_k)^{\mathsf T}$ is a tilted second moment at most one. The other two are bounded by one by integrating the radial Hessian. The Gaussian step just described preserves this upper bound and positivity of the Hessian. If $\|k\|_1\le1$, the probability of no swaps at zero field is at least $\exp(-2s)$. In fact with $p$ swaps the number of loops is at most $1+p$, so the total unmarked weight relative to the no-swap term is at most $\exp(2s\|k\|_1)$. At field of radius $r$, the no-swap contribution to the average squared distance of $Y$ from any constant is at least $\exp(-2s-2r)$ times its zero-field conditional value, which is at least one. This proves the lower bound for the radial variance. Integrating along the radius gives the tangential bound too. Consequently
+\begin{equation}\label{eq:Llow}
+ L_e\succeq\exp(-2s-2|X_e|)I,\qquad \E L_t\succeq \E L_e\succeq b I
+\end{equation}
+in this case, by Jensen and $\E|X_e|\le\sqrt{3a}+a$.
+
+\subsection{Feedback and a positive inverse}
+Use the two real Hilbert spaces of terminal square integrable vectors and square integrable adapted vector processes for the Brownian filtration, with the latter norm using time integration. Write $\E_t$ for conditional expectation. Let $L$ be multiplication by $L_e$ on the terminal space and define
+\begin{equation*}
+ V\alpha=\int_0^e\!\sqrt{u(t)}\,\alpha_t\dd t,\qquad
+ (V^*f)_t=\sqrt{u(t)}\,\E_t f .
+\end{equation*}
+Then $\|V\|\le\sqrt e$. We claim
+\begin{equation}\label{eq:inverse}
+ I-sV^* L V\succeq\exp(-2a)I .
+\end{equation}
+Indeed $m$ is a martingale with differential $\sqrt s L_t\dd W_t$, and the drift of $L_t$ is $-s u(t)L_t^2$ by \eqref{eq:pde}. Put $Y_t=\int_0^t\sqrt{u(l)}\,\alpha_l\dd l$. The product rule for $sY_t^{\mathsf T}L_tY_t$ gives
+\begin{equation*}
+ \|\alpha\|^2-s\ip{V\alpha}{L V\alpha}
+ =\E\int_0^e|\alpha_t-s\sqrt{u(t)}L_tY_t|^2\dd t .
+\end{equation*}
+It suffices first to use bounded adapted processes and then density. With $\gamma$ the process inside the last norm, $|\alpha_t|\le|\gamma_t|+s\int_0^t|\alpha_l|\dd l$ pathwise. Iteration bounds $|\alpha_t|$ by $|\gamma_t|$ plus its time convolution with $s\exp(st)$ on $[0,e]$. Young's inequality proves \eqref{eq:inverse}. In particular $R=(I-sV^* L V)^{-1}$ exists and $0\preceq R\preceq\exp(2a) I$.
+
+Differentiate using the same Brownian motion along the distribution segment. Let $z_t=\partial_d m_t$ denote the total variation, including motion of the field. Then
+\begin{align}
+ A&:=\int_0^e d(t)m_t\dd t=\sqrt s\int_0^e w(t)L_t\dd W_t,\label{eq:A}\\
+ z_t&=\E_t z_e,\qquad z_e=L\partial_d X_e,\qquad
+ \partial_d X_e=sA+sV V^* z_e .\label{eq:z}
+\end{align}
+The first identity uses $m_0=0$. The second uses the martingale identity and the fixed terminal payoff. Applying $V^*L$ to the last equation gives $V^*z_e=sR V^*L A$. Hence
+\begin{equation}\label{eq:X}
+ \partial_d X_e=s(I+sV R V^*L)A,\qquad \|\partial_d X_e\|\le sK\|A\|.
+\end{equation}
+The first variation and \eqref{eq:z} yield
+\begin{align}
+ \partial_d S&=\tfrac s2\int_0^e d(t)(\E|m_t|^2-3t)\dd t,\label{eq:first}\\
+ \partial_d^2 S&=s\ip A{z_e}
+  =s^2\left(\ip A{L A}+s\ip{V^*L A}{R V^*L A}\right).
+ \label{eq:second}
+\end{align}
+In \eqref{eq:first} differentiate \eqref{eq:pde} and integrate the result along \eqref{eq:L}. Similarly $D_c S=\E D_k\phi_{c-e}(X_e)-3sc/2$. Since $\|A\|^2\le3s\|w\|_2^2$, \eqref{eq:X} with \eqref{eq:phi} proves the mixed bound, and \eqref{eq:second} proves \eqref{eq:upper}.
+
+For the lower bound use $\|A\|^2\ge3s b^2\|w\|_2^2$ by \eqref{eq:Llow} and the isometry. Also $\E|A|^4\le15s^2\|w\|_2^4$. Indeed It\^o's formula for the fourth power of the norm in \eqref{eq:A}, stopped at time $t$, bounds its expected derivative by $10s w(t)^2$ times the second moment up to $t$, at most $3s\int_0^t w^2$. Since $\E\exp(4|X_e|)\le8\exp(28a)$ by bounding the norm of $W_e$ by the sum of three absolute values, Cauchy--Schwarz gives
+\begin{equation*}
+ \ip A{L A}\ge\frac{(\E|A|^2)^2}{\E\big[\exp(2s+2|X_e|)|A|^2\big]}
+ \ge\frac{9s^2 b^4\|w\|_2^4}
+ {\sqrt{120}\,s\exp(2s+14a)\|w\|_2^2}
+\end{equation*}
+for $w\ne0$. Substitution in \eqref{eq:second} proves \eqref{eq:lower}.
+
+For the differentiations, first use a common step partition. Conditional Gaussian integration is smooth in each mass including zero by the bounded spatial increments and Gaussian tails. Differentiation of the drift equation for $X$ on each step gives the stated total variation, with $L^2$ convergence of difference quotients by the bounded derivatives. For the general case approximate the two masses in $L^1$ by step masses. As detailed in \textup{[\BookPlace{P164-s2}{P164}, Section 2]} and \textup{[\BookPlace{P117-s2}{P117}, Section 2]}, spatial derivatives and their kernel derivatives converge uniformly and remain bounded in each fixed positive order. The drift equations driven by the same Brownian motion therefore converge in mean square uniformly in time. In \eqref{eq:second} the multipliers $L$ converge strongly on the terminal space by boundedness and convergence in probability, and $V$ converges in norm since $\sqrt u$ converges in $L^2$. The inverses converge strongly by \eqref{eq:inverse} and the difference of inverses identity. Equations \eqref{eq:A}--\eqref{eq:X} thus give converging second and mixed derivatives with the displayed bounds. Integrating along the segment passes the formulas to the limit. The resulting right sides are continuous in the segment parameter by the same argument.
+
+\section{Two finite trial spaces}\label{sec:trial}
+
+\begin{lemma}\label{lem:knots}
+For every probability $\xi$ on $[0,e]$ of distribution function $u$ and integer $n\ge1$ there is a probability $\widetilde\xi$ supported on at most $2n$ points of $\supp\xi$, of distribution function $\widetilde u$, satisfying
+\begin{equation}\label{eq:knots}
+ \|B_u-B_{\widetilde u}\|_\infty\le e/n^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the two extreme support points of each quantile piece constructed in \BookPlace{Ch09}{Chapter~9, proof of Proposition~9.6.2}. Each replacement preserves the mass $p$ and its first moment, and $ph\le e/n^2$ for image diameter $h$. At any fixed $t$, $(x-t)_+$ is affine except possibly on one of the disjoint interiors. Its integral there changes by at most $ph$. This proves the uniform estimate in addition to the squared integral estimate there.
+\end{proof}
+
+
+\begin{lemma}\label{lem:poly}
+If $c_*\in\cK$ is a probability mixture in \eqref{eq:physical}, some $c_m\in\cK_m$ satisfies $\|c_m-c_*\|_2^2\le4\cdot 4^{-m}$.
+\end{lemma}
+\begin{proof}
+The dyadic Taylor construction of \BookPlace{Ch09}{Chapter~9, proof of Proposition~9.6.2} uses only the mixture representation and feasibility. The error is at most $2\cdot3^{-m}$ off the smallest two reflected intervals and at most one on them. Their total length is $4^{-m}$, so $4\cdot9^{-m}+4^{-m}\le4\cdot4^{-m}$ suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Apply the two tangent comparisons of \BookPlace{Ch09}{Chapter~9, proof of Proposition~9.6.2} with the constants in \eqref{eq:constants}. The proof there uses only \eqref{eq:upper}--\eqref{eq:thermal}, the two saddle inequalities, $D_cS=0$, and the mixture representation. In particular it applies to any stationary saddle in the statement, with this choice of $\kappa$. The lower estimate tests $c_m$ against every distribution and the upper one tests the law in Lemma~\ref{lem:knots} against every thermal kernel. Thus either estimate remains valid when the opposite trial space is unrestricted. If the thermal space is unrestricted one may instead test $c_*$ for zero lower error, and if the law is unrestricted one may test $u_*$ for zero upper error. For attainment, the distribution classes are compact in $L^1$. Uniform coercivity follows by the upper quadratic tangent in \eqref{eq:thermal} at $c=e$. The upper level sets in the kernel variable are weakly closed by continuity and concavity, also after taking an infimum. Weak compactness on balls and lower semicontinuity of the supremum in the law give both extrema.
+\end{proof}
+
+\subsection{A sharper bound for thermal approximation}
+One can replace $M+J^2/\mu$ in \eqref{eq:bound} by
+\begin{equation*}
+ M+9s^2 D_0\,\exp(2a)\big(1+(1+4a)\exp(2a)\big)/2,\qquad D_0=1+2s(1-e).
+\end{equation*}
+At the saddle kernel $k=c_*-e$, the expected number of swaps at any fixed field of radius $r$ is at most $2s\|k\|_1$. Indeed mark one swap in the positive exponential series. Its coefficient is $sk$ and inserting it splits a loop or joins two. The ratio on splitting a loop of length $b+c$ is $2\cosh(br)\cosh(cr)/\cosh((b+c)r)\in[1,2]$ and on joining one takes its reciprocal. The number $N$ of loops is at most one plus the number of swaps. Conditional on the lengths $\ell_i$, the independent signs at radius $r$ have variances $\operatorname{sech}^2(r\ell_i)$. Thus the radial Hessian of $\phi_k$ is at least $\operatorname{sech}^2(r)\E(1/N)\ge\operatorname{sech}^2(r)/D_0$, and the tangential lower bound follows by integration.
+
+Set $G=\sqrt s W_e$ and use the saddle martingale $m^*$ to define $X=G+s\int u_*m^*$, $Y=G+s\int u m^*$. The trial control inequality is
+\begin{equation*}
+ F_0(c,u;0)\ge \E\phi_{c-e}(Y)-\tfrac s2\int u(t)\E|m_t^*|^2\dd t .
+\end{equation*}
+Here $F_0(c,u;0)$ denotes the solution of \eqref{eq:pde} at time and field zero. Indeed by It\^o's formula along the trial field, the difference is the integral of $su/2$ times the expected squared difference of the control from the current gradient at that field. There is equality at the saddle.
+
+Expand the terminal term first from $X$ to $Y$ at $k$ and then in the kernel at $Y$. Move the linear kernel term back to $X$ at cost $3s\Delta|Y-X|$ by \eqref{eq:phi}, where $\Delta=\|c-c_*\|$. The linear thermal term cancels by stationarity after inclusion of the cost. The field term has expectation $\E m^*_e\cdot(Y-X)=s\int(u-u_*)\E|m_t^*|^2\dd t$. This leaves the nonnegative mass first variation after including the control and score terms. The entire field segment has norm bounded by $|G|+a$, giving
+\begin{equation*}
+ S(c,u)-v\ge -\tfrac M2\Delta^2+
+ \E\left(\frac{|Y-X|^2}{2D_0\cosh^2(|G|+a)}-3s\Delta |Y-X|\right).
+\end{equation*}
+Complete the square and use $\cosh(|G|+a)\le\exp(a)\cosh|G|$ with $\E\cosh(2|G|)=(1+4a)\exp(2a)$ by radial Gaussian integration. This proves the stated replacement.
+
+\section{An error certificate for one trial}\label{sec:cert}
+One may test numerical trials without knowing the support used in the preceding construction. At any $c,u$ put
+\begin{align*}
+ f(x)&=\tfrac s2\int_x^e(\E|m_t|^2-3t)\dd t,\qquad
+ D=\E D_k\phi_{c-e}(X_e)-\tfrac{3s}2c,\\
+ A_-&=\int f\dd\xi-\min_{[0,e]}f,\qquad
+ A_+=\tfrac1{2\kappa}\left(\|D\|_2^2-\|(D+\kappa(c-e))_-\|_2^2\right)
+\end{align*}
+where $y_-=\max(0,-y)$. When $\kappa>0$,
+\begin{equation}\label{eq:cert}
+ S(c,u)-A_-\le v\le S(c,u)+A_+ .
+\end{equation}
+Indeed at fixed $c$ the tangent in \eqref{eq:first} bounds the minimum from below by convexity. At fixed $u$ take the supremum of the upper quadratic in \eqref{eq:thermal} by projecting $c+D/\kappa$ onto $\cK$, i.e.\ taking the pointwise maximum with $e$. This proves \eqref{eq:cert}. A grid of covering radius $\eta$ in $x$ costs at most $\eta(s/2)\max(1,3e)$ in the estimate of $\min f$. If the grid includes both endpoints it suffices to pay $3s\eta^2/4$. Indeed $f''=(s/2)(3-s\E\tr L_x^2)\le3s/2$ by the martingale isometry. For any interior minimizer apply Taylor's inequality with vanishing first derivative. Moreover,
+\begin{equation*}
+ \tfrac{\kappa}2\|c-c_*\|_2^2+\tfrac\mu2\|B_u-B_{u_*}\|_2^2\le A_-+A_+ .
+\end{equation*}
+Use $S(c_*,u)-S(c,u_*)$ between the two bounds by strong curvature at the saddle and the same trial estimates.
+
+At the true pair both errors are zero. They are continuous for strong kernel and $L^1$ mass convergence by the derivative bounds and the evolution. Thus a search over finite trials dense at the saddle suffices for any tolerance. For example choose rational polynomials with strict slack over $e$ on each closed interval separately, taking a further arbitrarily small upward shift in Lemma~\ref{lem:poly}, and rational finite distributions. Strict polynomial positivity on a compact rational interval can be verified by subdivision. The certificate uses the one-site value and its first derivatives. Their evaluation also requires error control. We detail computability for fixed rational inputs to distinguish the approximation in \eqref{eq:bound} from quadrature or arithmetic errors.
+
+At a rational grid point $x$, approximate $f(x)-\int f\dd\xi$ by the forward difference quotient along the segment to the point mass at $x$. The error for step $r$ is at most $rHe^3/2$ by \eqref{eq:upper}. It remains to evaluate a finite list of scores and one thermal derivative. Use the raw trace series in \textup{[\BookPlace{P135-s1}{P135}, Section 1]}. At terminal field $h$ its absolute order $j$ bound is
+\begin{equation*}
+ 2\exp(|h|)(3s\|c-e\|_1/2)^j/j! .
+\end{equation*}
+An extra pair at fixed separation, averaged over its starting time and summed over axes with factor $s/2$, costs a further $3s/2$. The ratio of this series to the original trace is the terminal kernel derivative as a function of separation. The unmarked denominator is at least $2\exp(-s\|c-e\|_1/2)$ by keeping no swaps. On bounded field sets, the factorial bounds give computable uniform errors for truncation and the ratios. For each finite integral the exceptional sets for time order and polynomial pieces are finitely many affine hyperplanes in the joint time and separation variables. On bounded fields subdivision with interval estimates converges by uniform continuity on each closed piece and the vanishing total volume meeting the exceptional sets. The same argument for integrals over the separation applies to the squared derivative and the clipped square in $A_+$, using boundedness throughout.
+
+For each Gaussian step of mass $p$ and length $l$, write the logarithmic transform at $h$ by extracting the value at $h$ before integrating. The remaining integrand is bounded by $\exp(\sqrt{sl}|Z|)$ for standard normal $Z$, since $p\le1$. Its mean is bounded below by $\exp(-\sqrt{3sl})$. The step for the kernel derivative takes the corresponding weighted mean of a function bounded by $3s/2$, including at mass zero. The zero mass value uses ordinary integration of increments bounded by $\sqrt{sl}|Z|$. Gaussian tail integrals of all these majorants tend effectively to zero, for instance by completing a square in the radial variable. Thus truncation reduces each step on a compact set to the next one on a larger compact set with controlled errors. Starting at the terminal series and using the finitely many positive denominators gives converging enclosures for both ends of \eqref{eq:cert}. Running the trial searches with increasing precision gives a terminating procedure. This argument makes no efficiency claim.
+
+
+\end{document}

@@ -1,0 +1,178 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{I_3}
+\newcommand{\I}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\hnote}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\wh}{\widehat}
+
+\title[The original static diagonal]{A common Gaussian normalization rate and recovery of the original static diagonal}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P205}\par\smallskip
+{\raggedright\Large\bfseries A common Gaussian normalization rate and recovery of the original static diagonal\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The simultaneous Gaussian reweighting of a thermal mixture can change the overlap law. We prove that when all simultaneous fixed points give one deterministic path, the asymptotic log normalizations for individual compensated Gaussian updates are deterministic even on the original measure. This forces a lower bound on every directional self-overlap in that measure. For the identified scalar branch of the quantum Heisenberg glass, the physical static atom supplies a matching upper bound. Thus the original static diagonal agrees with the terminal path value and exhausts the zero-frequency Gram bound.
+\par\endgroup\smallskip
+
+
+\section{An invariant family of arrays}
+We use a representation by a random probability $\eta$ on labels $\alpha=(B,X)$, where $X:\R^3\to\ell^2$ with $\|X\|_{\op}\le1$ and $B$ is a physical kernel as in \textup{[\BookPlace{P025-s1}{P025}, Section 1]}. Given $\eta$ sample independent labels with that law. The observations are $B_i$ and $R_{ij}=X_i^*X_j$ for $i\ne j$. The hidden diagonal $D_\alpha=X^*X$ is recoverable almost surely on the infinite array by \textup{[\BookPlace{P225-s2}{P225}, Section 2]}. We use the weak topology on the observed array laws. The kernel coordinate plays no role in the Gaussian estimate itself.
+
+Let $\mathcal K$ be a nonempty compact convex family of such laws, invariant under the commuting bounded updates of \textup{[\BookPlace{P225-s6}{P225}, Section 6]}. In particular for each of the polynomial covariances $k$ used there, the family is preserved by the following updates. Let $z_\alpha$ be an independent isonormal field on the covariance features with covariance $k(X^*X')$, $A$ a bound on $k(D_\alpha)$, and $\varphi$ positive continuous and bounded above and away from zero. Multiply $\eta$ by
+\begin{equation}\label{weight}
+ w_\alpha=\E_\xi \varphi(z_\alpha+\sqrt{A-k(D_\alpha)}\,\xi)
+\end{equation}
+and normalize, with $\xi$ an auxiliary standard normal. The integration in \eqref{weight} uses fresh independent noise for every factor of a sampled product. Thus the resulting maps are continuous affine on array laws even if $D_\alpha$ is not continuous as a function of an observed array. We include the continuous bounded positive weights depending only on $B$, also bounded away from zero. Write $\mathcal W$ for this family of updates. We assume the following rigidity property.
+
+\smallskip\noindent
+\textbf{Fixed point hypothesis.}
+Every law in $\mathcal K$ fixed by all updates in $\mathcal W$ has the same off-diagonal distribution
+\begin{equation}\label{cascade}
+ R_{ij}=Q(U_{ij}),\qquad D_i=D_*=Q(1-)
+\end{equation}
+for a deterministic nondecreasing positive semidefinite matrix path $Q$ and the uniform scalar cascade $U$. In particular $U_{ij}$ is uniform on $[0,1]$ for $i\ne j$ and satisfies the scalar Ghirlanda--Guerra identities.
+
+For such a covariance $k$ put
+\[
+ \kappa=\int_0^1 k(Q(a))\dd a,\qquad
+ b_t(\eta,z)=\int e^{\sqrt{t}z_\alpha-t k(D_\alpha)/2}\dd\eta(\alpha),
+ \qquad L_t=\log b_t .
+\]
+The update by this integrand divided by $b_t$ is denoted $T_t$, with the covariance understood. The same notation refers to its Markov action on laws, averaging the fresh independent field. All rates use expectation over both $\eta$ and $z$.
+
+\begin{theorem}\label{speed}
+At every law in $\mathcal K$, for each such $k$,
+\begin{equation}\label{result}
+ \lim_{n\to\infty}\E\left(\frac{L_n}{n}+\frac{\kappa}{2}\right)^2=0
+\end{equation}
+along positive integers. The convergence is uniform on $\mathcal K$. In particular $k(D_\alpha)\ge\kappa$ for almost every directing measure and almost every label. If the covariances include $k(R)=(v^\top R v)^{2p}$ for a dense countable set of unit vectors $v$ and every positive integer $p$, then
+\begin{equation}\label{Dlower}
+ D_\alpha\succeq D_*\quad\text{almost surely}.
+\end{equation}
+\end{theorem}
+
+It is important in \eqref{result} to obtain a common rate in mean square. Constancy of the mean rate on $\mathcal K$ alone would not exclude a small positive set of directing measures concentrated on smaller diagonals.
+
+\section{Proof of the rate theorem}
+\subsection{Continuity and the normalization cocycle}
+For each $t\ge0$, the compensated update and the first two moments of $L_t$ are well defined on observed array laws and continuous there. To verify this, let $X_1,\ldots,X_l$ be the sampled maps and form
+\[
+ b_{t,l}=\frac1l\sum_{i=1}^l
+ \exp\left(\sqrt t\,(z_i+\sqrt{A-k(D_i)}\,\xi_i)-t A/2\right).
+\]
+The Gaussian vector inside the parentheses has off-diagonal covariance $k(R_{ij})$ and diagonal $A$. Its finite-array law is continuous in the observations by continuity of the positive square root. Each summand has finite moments of every positive and negative order bounded in terms of $t,A$ alone. By conditional independence given $\eta,z$, $\E|b_{t,l}-b_t|^2=O_{t,A}(1/l)$ uniformly. Jensen's inequality gives the moment bounds also for $b_{t,l}$ and $b_t$, so the logarithms converge in mean square uniformly as well, for instance by truncating first on a compact positive interval. This proves continuity and affineness of the moments.
+
+The same estimates show that truncating the exponential above and below in \eqref{weight}, with the $\sqrt t$ and $-tA/2$ parameters included, approximates $T_t$ uniformly on laws against bounded cylinder tests. Indeed the mean absolute error of the weight tends uniformly to zero by Gaussian tails, and the reciprocal of the original normalizer has bounded second moment. To see the passage to normalized weights one can restrict first to normalizers exceeding $\delta$, and then let $\delta\downarrow0$. Thus $T_t$ is continuous affine, preserves $\mathcal K$ and commutes with the bounded updates. For independent Gaussian fields multiplication gives $T_{t+s}=T_t T_s$. On labels the corresponding logarithms satisfy the exact cocycle
+\begin{equation}\label{cocycle}
+ L_{t+s}=L_t(\eta,z)+L_s(\eta_t,z')
+\end{equation}
+under the coupling with total Gaussian field $\sqrt t\,z+\sqrt s\,z'$, where $\eta_t$ is the normalized first update. The same identity holds for a product of any finite number of independent updates, with equality in law for the total log normalization. In particular the second moments of the individual terms depend only on the current observed array law.
+
+\subsection{Stationary laws for one update}
+Fix $k$ and consider the compact convex subset of $\mathcal K$ fixed by $T_1$. It is nonempty by averaging iterates and is preserved by every bounded update. For a law $\Lambda$ in this subset put
+\[
+ F_n(\Lambda)=\E_\Lambda(L_n/n+\kappa/2)^2,\qquad
+ F(\Lambda)=\inf_{n\ge1} F_n(\Lambda).
+\]
+In fact $F=\lim_n F_n$ here. By \eqref{cocycle} and stationarity, the numbers $n\sqrt{F_n}$ are subadditive by the triangle inequality in $L^2$, so the assertion follows from the subadditive lemma. Thus $F$ is upper semicontinuous and concave as the infimum of continuous affine functions.
+
+If an independent bounded update has weights $a\le w_\alpha\le b$ with $a>0$, couple the two initial measures as $\eta$ and $w\eta/\eta(w)$ and use the same Gaussian field. The two log normalizations at time $n$ differ by at most $\log(b/a)$ for every realization. The marginal law after the independent update is again stationary. Dividing the bound by $n$ and passing to the limit proves that $F$ is unchanged. Consequently every nonempty superlevel set of $F$ on this stationary subset is compact convex and invariant under all $\mathcal W$. By Markov--Kakutani it contains a simultaneous fixed point.
+
+At a simultaneous fixed point the diagonal covariance is the constant $b_*=k(D_*)$, and $T_t$ preserves the law for every $t$. We verify $F=0$ there directly. Use brackets for sampling from the tilted measure at $t$, including the field in the random integrand, and write $k_{ij}=k(R_{ij})$. Gaussian integration by parts gives
+\begin{align*}
+ \E\avg{z_1}&=\sqrt t\,\E\avg{b_*-k_{12}}
+             =\sqrt t\,(b_*-\kappa),\\
+ \E\avg{z_1^2}
+ &=b_*+t\E\avg{(b_*-k_{12})(b_*+k_{12}-2k_{13})}
+   =b_*+t(b_*-\kappa)^2.
+\end{align*}
+In the last step invariance and \eqref{cascade} give
+$2\E\avg{k_{12}k_{13}}=\kappa^2+\E\avg{k_{12}^2}$.
+The integration by parts can be done first on a finite empirical measure of labels. The integrands and reciprocal normalizers have uniform Gaussian moment bounds at each fixed $t$, so convergence of the empirical sums suffices. Differentiating at fixed field gives
+\[
+ \frac{\dd L_t}{\dd t}=\frac{\avg{z_1}}{2\sqrt t}-b_*/2.
+\]
+For this coupling in $t$ the $L^2$ norm of the derivative plus $\kappa/2$ is at most $\sqrt{b_*}/(2\sqrt t)$ by the two moments and Jensen. This bound is integrable at zero. The derivative and integral can also be justified by finite empirical approximation and the exponential moments on bounded time intervals. Therefore $\|L_n/n+\kappa/2\|_2\le\sqrt{b_*/n}$. This proves $F=0$ at every simultaneous fixed point. The superlevel argument implies $F=0$ at every $T_1$-stationary law.
+
+\subsection{Removing stationarity}
+Allow the starting law $\Lambda_N\in\mathcal K$ to vary with the integer $N$. Construct $N$ successive independent unit updates and let $Y_i$ be the $i$th log increment plus $\kappa/2$, with $i=0,\ldots,N-1$. Then $N^{-1}\sum_i Y_i$ has squared mean norm $F_N(\Lambda_N)$ by \eqref{cocycle}. The second moments of the $Y_i$ are uniformly bounded by the preceding continuity estimates. Extract a subsequence on which the mean of the intermediate laws
+\[
+ \bar\Lambda_N=N^{-1}\sum_{i=0}^{N-1}T_i\Lambda_N
+\]
+converges to some $\bar\Lambda\in\mathcal K$. This limit is $T_1$-stationary by telescoping and continuity. For each fixed $m$ continue the process by $m$ more updates. Replacing each $Y_i$ in the average by the mean of the $m$ increments starting at $i$ costs $O(m/N)$ in $L^2$ by cancellation at the ends. Jensen and \eqref{cocycle} give
+\[
+ \limsup_N F_N(\Lambda_N)
+ \le\lim_N \frac1N\sum_{i=0}^{N-1} F_m(T_i\Lambda_N)
+ =F_m(\bar\Lambda)
+\]
+on this subsequence. Infimizing over $m$ gives zero. Applying the argument to any subsequence proves uniform convergence.
+
+\subsection{The diagonal}
+If there is a positive chance that $\eta$ gives positive mass to $\{k(D_\alpha)\le\kappa-\epsilon\}$, denote this set by $E$ and restrict further to $\eta(E)\ge\delta>0$ on a positive-probability event. Jensen gives there
+\[
+ \frac{L_n}n\ge\frac{\log\delta}{n}
+ +\frac1{\sqrt n}\int_E z_\alpha\frac{\dd\eta(\alpha)}{\eta(E)}
+ -\frac{\kappa-\epsilon}{2}.
+\]
+The Gaussian average in this bound has variance at most $A$ conditionally on $\eta$. This contradicts \eqref{result}. Hence $k(D_\alpha)\ge\kappa$ almost surely. Apply this to the directional even powers. Taking $2p$th roots and letting $p\to\infty$ gives $v^\top D_\alpha v\ge v^\top D_* v$ by monotonicity of the path and the endpoint convention. Countable intersection and continuity in $v$ give \eqref{Dlower}, concluding the proof of Theorem~\ref{speed}. \qed
+
+
+\section{Application to the Heisenberg glass}
+\begin{theorem}\label{heis}
+Under the hypotheses of \textup{[\BookPlace{P025-t1.3}{P025}, Corollary 1.3]}, and the static identity \textup{[\BookPlace{O099-t1.1}{O099}, Theorem 1.1]} and isotropic terminal inequality \textup{[\BookPlace{O103}{O103}]}, the following holds for every thermal array subsequence of the original system with $0<\beta\le7.2$. Write $D_*=q_g(1-)\Id$ for the reduced terminal second moment of the identified scalar candidate. Then
+\begin{equation}\label{exactD}
+ X_i^*X_i=J(B_i)=D_*\quad\text{almost surely for every }i.
+\end{equation}
+Moreover \eqref{result} holds on the original distribution for the test covariances of \textup{[\BookPlace{P225-s6}{P225}, Section 6]} with $Q=q_g\Id$. These conclusions extend without a change of proof to any parameter at which the same scalar identification and probe hypotheses in \textup{[\BookPlace{P025}{P025}]} hold.
+\end{theorem}
+\begin{proof}
+Use the compact family of all array laws obeying the bounds and identities of \textup{[\BookPlace{P025-s6}{P025}, Section 6]}, before imposing a discrepancy constraint. Every simultaneous fixed point on this family has the scalar path $q_g\Id$ and scalar kernel $c_g\Id$, by the synchronization argument and the deterministic matrix inverse theorem there. Its members have $D_i\preceq J(B_i)\preceq\Id$ by the Gram bound and the total real mass. The polynomial covariance directions in Theorem~\ref{speed} are among the tests of \textup{[\BookPlace{P225-s6}{P225}, Section 6]}, so $D_i\succeq D_*$ on the original law.
+
+The kernel on that law is $c_g\Id$ by \textup{[\BookPlace{P025-t1.2}{P025}, Theorem 1.2]}. To identify its static atom use the centered candidate kernel $K=c_g\Id-D_*$. The thermal and terminal moment equations give the centered response equation at the terminal field distribution. Use the spin normalization of \textup{[\BookPlace{O099}{O099}]} with $K/4$, inverse temperature $4g$, and field twice the Pauli field. The static identity yields the first test of \textup{[\BookPlace{O103}{O103}, equation on the two static tests]}. The scalar direction of cut stability at the reduced terminal point gives the second test there, since $s\E\tr(L^2)\le3$ in Pauli units and the field Hessian on the spins $\s/2$ is $L/4$. The isotropic terminal inequality of \textup{[\BookPlace{O103}{O103}]} therefore gives $J(K)=0$. This proves $J(c_g\Id)=D_*$ and completes \eqref{exactD}.
+\end{proof}
+
+In particular, if $d=q_g(1-)>0$, every label map is $\sqrt d$ times an isometry and $\|R_{ij}\|_{\op}\le d$ almost surely. For almost every directing measure and almost every label the conditional essential supremum of the trace of its overlap with a fresh label is $3d$. Indeed each positive-radius neighborhood of the map has positive conditional sampling probability on its support in the separable Hilbert space. This does not determine the distribution inside that bound.
+
+
+\end{document}
+

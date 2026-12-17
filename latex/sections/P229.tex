@@ -1,0 +1,490 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=26mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,hyperref,mathrsfs}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\allowdisplaybreaks
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\mathrm I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\fA}{\mathscr A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathsf U}
+\newcommand{\bS}{\boldsymbol\sigma}
+\newcommand{\wh}{\widehat}
+\newcommand{\ot}{\otimes}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\name}[1]{\texttt{Heisenberg\_#1.tex}}
+\title[Weighted bond chains]{Stability at all cuts of a synchronized Gibbs array from weighted bond chains}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P229}\par\smallskip
+{\raggedright\Large\bfseries Stability at all cuts of a synchronized Gibbs array from weighted bond chains\par}\medskip
+
+\raggedbottom
+\begingroup\small\noindent\ignorespaces
+We derive the full matrix inequality for the second moment of the field Hessian at every cut of a synchronized cavity law. The starting point is the zero-source Gibbs array of the Pauli Heisenberg glass. We carry joint marked row tests through the commuting reweightings of the unperturbed cavity construction. A positive matrix weight, chosen from measurements in reference replicas, is inserted at every internal vertex of a simple bond path. Many pairs of target replicas control the effect of adaptively chosen weights on the largest singular values. On a common branch of the scalar cascade, the leading term of the path is a mixed moment of the cut Hessian and the weight. Reference measurements recover the Hessian itself. This keeps the original profile value in the mixture formula and the original energy in each component.
+\par\endgroup\smallskip
+
+
+\section{Statement and inputs}
+
+Use ordinary trace, Pauli matrices, and one standard real Gaussian $G_{ij}$ per unordered pair, independently over the pairs. With $g=\beta/4>0$, write
+\[
+ W_{ij}=W_{ji}=G_{ij}/\sqrt N,\quad W_{ii}=0,\qquad
+ K_N=g\sum_{i<j}W_{ij}\bS_i\cdot\bS_j,\quad
+ p_N(g)=\frac1N\E\log\Tr e^{K_N}.
+\]
+Let $F(\tau,g)$ be a locally uniform subsequential limit of
+$p_{\lfloor e^\tau N_j\rfloor}(g)$. We use the hypotheses and results of
+\textup{[\BookPlace{P225}{P225}]}, including the mixture and distinct-site estimates in \textup{[\BookPlace{O046}{O046}]}.
+We recall the relevant output. A synchronized component has a kernel $B$,
+a positive semidefinite increasing right-continuous matrix path $Q$ on $[0,1)$,
+and $D=Q(1-)$. The residual kernel $B-D$ is physical.
+In Pauli coordinates put
+\[
+ f(h)=\log Z_g(B-D,h), \qquad
+ M=\int_0^1 B(t)\dd t .
+\]
+The one-spin trace $Z_g$ uses trace divided by two, field $h\cdot\bS$ and ordered pairs at coefficient $g^2(B-D)/2$, as in \textup{[\BookPlace{P225-s1}{P225}, Section 1]}. The Gaussian recursion $\mathsf R$ uses covariance increments $g^2\dd Q$ at masses $u$. At a step from $f_+$ to $f_-$ in backward order, use
+\[
+ f_-(h)=u^{-1}\log \E\exp\{u f_+(h+z)\}
+\]
+for the centered Gaussian increment $z$, with ordinary expectation at $u=0$. The forward walk tilts this increment by $\exp\{u(f_+(h+z)-f_-(h))\}$. Use the step limits of \textup{[\BookPlace{P225}{P225}, \BookPlace{P071}{P071}, \BookPlace{P005}{P005}]}. Let $H_a$ be the field after mass $a$, and $m_a,L_a$ the gradient and Hessian of the remaining function there. The subscript $1$ refers to the terminal cut, without splitting off any additional static atom at that cut. Denote expectation in this walk by $\E_c$ for component $c$. Write $|\,\cdot\,|$ for Euclidean or Frobenius norm and $\|\cdot\|$ for operator norm.
+
+\begin{theorem}\label{thm:result}
+At any point with $F_g$ and $F_\tau$ both existing, the simultaneous invariant law of \textup{[\BookPlace{P225-s6}{P225}, Sections 6--7]} can be chosen so that in almost every synchronized component,
+\begin{equation}\label{eq:AT}
+ g^2\big\|\E_c[L_a\ot L_a]\big\|\le 1
+\end{equation}
+at every cut, including both sides of every positive jump, the cut after any initial jump and the terminal cut. The full thermal and gradient moment equations of \BookPlace{P225}{P225} hold, as do
+\begin{align}
+ F_g&=\tfrac g2\big([B,B]-\int_0^1 |Q(u)|^2\dd u\big)
+             &&\text{in almost every component}, \label{eq:energy}\\
+ F+F_\tau&=\log 2+\E_{\rm comp}\,\mathsf R_{g^2Q} f-\tfrac g2 F_g .
+ \label{eq:score}
+\end{align}
+Here $[B,B]$ uses entrywise squares without conjugation. In particular, for any real symmetric matrix $Y$, \eqref{eq:AT} implies $g^2\E_c\tr(YL_aYL_a)\le |Y|^2$.
+\end{theorem}
+
+The starting array is the unperturbed size-window mixture in \textup{[\BookPlace{P225}{P225}]}. The simultaneous reweighting step can change this array. No source fields are used in the finite systems. Theorem~\ref{thm:result} does not identify a path minimum, prove equality of the values among components, or remove the size derivative in \eqref{eq:score}. The separate profile selection in \textup{[\BookPlace{P136}{P136}, \BookPlace{P064}{P064}]} yields stability for a particular choice obtained using source fields. Here every component of the indicated joint invariant law obeys the bound, with no change to the energy or the mean score.
+
+\section{Simple paths with arbitrary finite-valued weights}\label{sec:free}
+
+Fix a finite alphabet $\mathcal Y$ and a function
+$A:\mathcal Y\to\R^{d\times d}$ with symmetric $0\preceq A(y)\preceq \id$.
+For a string $y=(y_i)_{i\le N}$ write $A_i=A(y_i)$ and $\nu_y$ for its empirical probability. Let
+\[
+ \delta(\nu)=\left\|\sum_{z\in\mathcal Y}\nu(z)\, A(z)\ot A(z)\right\| .
+\]
+For an integer $n\ge3$ use the real $Nd$ by $Nd$ block matrix
+\begin{equation}\label{eq:path}
+ J_n(y)_{ij}=\sum_{\substack{i_0=i,\ i_n=j\\ i_0,\ldots,i_n\ {\rm distinct}}}
+ \left(\prod_{t=1}^n W_{i_{t-1}i_t}\right) A_{i_1}\cdots A_{i_{n-1}} .
+\end{equation}
+For fixed $k\le Nd$, let
+$b_k(T)=(k^{-1}\sum_{j=1}^k s_j(T)^2)^{1/2}$, using decreasing singular values.
+
+\begin{lemma}\label{lem:ky}
+There exists $C_{n,d,\mathcal Y}<\infty$ such that with probability tending to one,
+simultaneously for every string $y$,
+\begin{equation}\label{eq:ky}
+ b_k(J_n(y))\le d(n+1)\,\delta(\nu_y)^{(n-2)/2}
+       + C_{n,d,\mathcal Y}/\sqrt{k} +o_N(1) .
+\end{equation}
+Here $k,n,d,A$ are fixed before $N$ tends to infinity. Also $\sup_y\|J_n(y)\|$ is bounded in each fixed moment, uniformly in $N$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Random coloring.}
+Give each vertex an independent uniform color among $l\ge n+1$ colors. Write $P_n$ for the sub-sum in \eqref{eq:path} on paths with pairwise distinct colors. If $p_l=l(l-1)\cdots(l-n)/l^{n+1}$ then
+$p_lJ_n=\E_{\rm colors}P_n$. For fixed colors $P_n$ is a sum of at most $l^{n+1}$ products of $W\ot\id_d$, diagonal contractions and color projections. In particular, using $l=n+1$,
+\[
+ \sup_y\|J_n(y)\|\le C_n\|W\|^n,\qquad
+ \sup_y |J_n(y,W)-J_n(y,W')|
+ \le C_{n,d} R^{n-1}|W-W'|
+\]
+when $\|W\|,\|W'\|\le R$. These bounds give the moment claim by the ordinary Gaussian norm estimate.
+
+\emph{Step 2. A deterministic string.}
+For fixed colors and string partition the sites according to their pairs $(\mathrm{color},y_i)$. For a large fixed integer $m_0$, enlarge every nonempty cell to a multiple of $b=\lceil N/m_0\rceil$ sites. Call the new total $N'=mb$ and let $\nu'$ be the new empirical probability. We have
+\[
+ 0\le (N'-N)/N\le l|\mathcal Y|\,b/N .
+\]
+Use independent additional Gaussian entries, scaling all entries by $1/\sqrt{N'}$ in the enlarged system. Compress its colored polynomial to the original sites and take conditional expectation given the original Gaussians. Every path using an added vertex contains a fresh centered edge appearing only once, since its colors are distinct. The result is exactly $(N/N')^{n/2}P_n$. Thus we can bound the original expected norm by the enlarged expected norm times $(N'/N)^{n/2}$.
+
+There are now $m$ equal subblocks, each with one color and one weight. For fixed $m_0,l$ there are only finitely many subblock patterns as $N$ grows. With one pattern fixed, only off-diagonal blocks between different colors are used. Above the block diagonal these are independent real Gaussian matrices $X$ with independent entries of variance $1/b$, multiplied by $m^{-1/2}$. Each $X$ is the sum of its symmetric and skew parts. The matrices $(X+X^\top)/\sqrt2$ and $\iu(X-X^\top)/\sqrt2$ are independent self-adjoint Gaussian matrices with expected square $(1+1/b)\id$ and $(1-1/b)\id$, respectively. Their entry covariance norms are $O(1/b)$. The same independence holds across distinct blocks. Hence \cite[Theorem 2.10]{BBH} applies. In the limit these blocks are a free circular family. We use the strong convergence also for fixed matrix coefficients. To see this extension, realize the scalar limits as the subalgebra generated by the sequence classes in the product of matrix algebras modulo the sequences tending to zero in norm. Scalar strong convergence on a countable dense set gives an isometric $*$-isomorphism. It is completely isometric. The quotient norm is the limsup of the norms, also after the fixed matrix amplification. This upper bound suffices, and uniform moments give the upper bound in expectation.
+
+\emph{Step 3. The free bound.}
+Represent the scaled off-diagonal blocks by
+$m^{-1/2}(\ell_{ij}+\ell_{ji}^*)$, where $\ell_{ij}$ are left creation operators on full Fock space for mutually orthogonal unit vectors indexed by ordered pairs of distinct subblocks. This realizes the circular law for $i<j$ and its adjoint for $j<i$. The product on a colored path vanishes whenever it contains an annihilation immediately followed by a creation. Indeed the two outside subblocks would have to coincide. There are at most $n+1$ choices left, with $s$ creations followed by $n-s$ annihilations.
+
+For a path $\gamma=(i_0,\ldots,i_s)$ with fixed last block $p=i_s$, $s\ge1$, put
+$C_\gamma=A_{i_1}\cdots A_{i_{s-1}}$ and
+$\ell_\gamma=\ell_{i_0i_1}\cdots\ell_{i_{s-1}p}$. The map
+$\Phi(Y)=m^{-1}\sum_{i=1}^m A_i Y A_i$ on the Frobenius space has norm $\delta(\nu')$. Dropping the distinct-color restriction in the sum of squares gives
+\begin{equation}\label{eq:halfpath}
+ \sum_{\gamma\to p}|C_\gamma|^2
+ \le m^s\tr\Phi^{s-1}(\id)\le d m^s\delta(\nu')^{s-1}.
+\end{equation}
+For any unit vector $v=(v_i)$ of block-indexed vectors in the tensor product of the channel space and Fock space,
+\[
+ \sum_p\sum_{\gamma\to p}\|(\id\ot\ell_\gamma^*)v_{i_0}\|^2\le1
+\]
+by orthogonality of words of length $s$. For $0<s<n$, test the product between two unit vectors. Split each path at $p$ into a forward path of length $s$ and a reversed path of length $n-s$, with weight $A_p$ in between. Take absolute values in the sum and drop the restriction between the two halves. For each half use Cauchy--Schwarz between $|C_\gamma|$ and $\|(\id\ot\ell_\gamma^*)v_{i_0}\|$, then use Cauchy--Schwarz over $p$. After multiplication by $m^{-n/2}$ the result is at most $d\,\delta(\nu')^{(n-2)/2}$. For pure creation or pure annihilation use \eqref{eq:halfpath} on the whole path and the norm of the other vector at $p$. This gives $\sqrt d\,\delta(\nu')^{(n-1)/2}$. As $\delta\le1$, the bound with $d(n+1)$ follows.
+
+Take $N\to\infty$, then $m_0\to\infty$ for fixed $l$ in the padding bound. The closeness of $\nu'$ to $\nu_y$ and the finite number of patterns for fixed $m_0,l$ give a uniform expected bound for every fixed string and coloring. Average over colors and then let $l\to\infty$, so $p_l\to1$. This proves
+\begin{equation}\label{eq:fixed}
+ \limsup_{N\to\infty}\sup_y
+ \big\{\E\|J_n(y)\|-d(n+1)\delta(\nu_y)^{(n-2)/2}\big\}\le0 .
+\end{equation}
+
+\emph{Step 4. Uniformity over adaptive strings.}
+Project $W$ in Frobenius norm onto the operator-norm ball of radius $4$. This projection is nonexpansive and changes $W$ with probability tending to zero. Its effect on \eqref{eq:fixed} is $o(1)$ by Step 1. The function $b_k$ is $1/\sqrt k$-Lipschitz in Frobenius norm by its variational description as the maximal normalized Frobenius norm on a $k$-dimensional subspace. By Step 1 the resulting function of the independent standard Gaussian coordinates has Lipschitz constant at most $C_{n,d}/\sqrt{kN}$. Gaussian concentration at deviation $C_{n,d,\mathcal Y}/\sqrt k$ permits the union bound over all $|\mathcal Y|^N$ strings. Remove the projection on the common event $\|W\|\le4$. This proves \eqref{eq:ky}.
+\end{proof}
+\section{Coherent rows and marked functionals}\label{sec:multi}
+
+Use the notation of \textup{[\BookPlace{P225}{P225}]}, writing $\Lambda$ for the law of the exchangeable array $\fA=((B_i)_i,(R_{ij})_{i\ne j})$, where the conditional labels $\alpha_i=(B_i,X_i)$ are iid from a random directing measure $\eta$ and $R_{ij}=X_i^*X_j$. The intrinsic diagonal is $D_i=X_i^*X_i\preceq J(B_i)$, with $J(B_i)$ the static atom. Use the compact convex set $\cX$ of array laws in \textup{[\BookPlace{P225-s6}{P225}, Section 6]} at the given point and derivatives. In particular the law is invariant under the one-row update $\cU_Z$. Conditional on $\eta$, use independent isonormal fields $W^v$ for $1\le v\le m$, unrelated to the finite bond matrix $W$ of Section~\ref{sec:free}. Write
+\[
+ h_\alpha^v=gX_\alpha^*W^v,\quad K_\alpha=B_\alpha-D_\alpha,\quad
+ Z_\alpha^v=Z_g(K_\alpha,h_\alpha^v),\quad
+ \eta_m=\frac{\eta\prod_v Z_\alpha^v}{L_m},\qquad
+ L_m=\int\prod_v Z_\alpha^v\dd\eta(\alpha).
+\]
+On $r$ labels and $m$ sites take arbitrary fixed lists $V_{vi}$ of ordered Pauli marks or contractions. For a test $b$ of the first $r$ array labels set
+\begin{equation}\label{eq:marks}
+ \cM_{\Lambda,r}(b;V)=
+ \E\int b(\fA)\prod_{v\le m,\ i\le r}
+      \frac{Z_g(K_i,h_i^v;V_{vi})}{Z_i^v}
+     \prod_{i\le r}\dd\eta_m(\alpha_i) .
+\end{equation}
+Use linearity for linear combinations of products of such lists. The marginal array on these $r$ labels has law $\Lambda$ restricted to the first $r$, by repeated row invariance.
+
+\begin{lemma}\label{lem:rows}
+For continuous $b$, \eqref{eq:marks} is a continuous affine functional of $\Lambda$ in $\cX$. This holds also after integrating the times of the marks against a finite measure with specified ordering at ties. An empty site can be deleted. At the starting unperturbed size-window law of \textup{[\BookPlace{P225-t1.1}{P225}, Theorem 1.1]}, this functional equals the joint distinct-site limit of the indicated words at $m$ specified sites against $b$ in the mixture of \textup{[\BookPlace{O046}{O046}]}.
+\end{lemma}
+\begin{proof}
+We specify the changes to the single-row result in \textup{[\BookPlace{P225-s2}{P225}, Sections 2--3 and 6]}. In the finite experiment take $m$ new spins with independent rows at the old denominator and no couplings among them. In the old replicas of the observation experiment use the same Pauli readouts for all $m$ rows, projecting them once onto each Gaussian row. In the limiting observations the $m$ noisy vectors attached to each old label have respective forms
+\[
+ h_i^v+g(3\id-D_i)^{1/2}\xi_i^v ,
+\]
+with fresh independent standard Gaussian triples $\xi_i^v$. Wick pairs only occur within one row. At fixed total row degree $q$ and degree $p$ in the noisy vectors the absolute majorant in \textup{[\BookPlace{P225-s3}{P225}, Section 3]} is multiplied at most by $m^{q+p}$, still summable in $q$. Distinct pairs having the same old site cost $O(1/N)$ at fixed degrees, including pairs belonging to different rows. Thus the numerator calculation gives the product of marked $Z$ factors of \eqref{eq:marks}, with the common old labels and observations. The denominator removed by these numerators is the $r$th power of the \emph{single} ratio of enlarged to old partition functions, with the free-spin factor $2^m$ removed.
+
+The reconstruction in \textup{[\BookPlace{P225-s2}{P225}, Section 2]} recovers all $m$ fields on each old label separately. Averages of $\prod_v Z_i^v$ over extra labels therefore recover $L_m$. This has all finite moments by bounded diagonals and Gaussian integrability. In the finite experiment the normalized ratio is at least one by convexity at zero row coupling. Approximate $L_m$ in $L^2$ by a bounded continuous function of finitely many observations, clipped below by one. The unnormalized mixed calculation with $r=0,1,2$ gives the same limiting squared error in the finite experiment. The inverse $r$th power is Lipschitz on $[1,\infty)$ and the numerator has bounded second moment, so this proves the normalized assertion. The same argument on the compact set of array laws gives continuity and independence of the representation as in \textup{[\BookPlace{P225-s6}{P225}, Section 6]}. There the old kernels are directly observed as $L^2$ elements. Pairing the fields adds $D_i$ back into $K_i$ within each row, so only $B_i$, cross entries $R_{ij}$ and fixed noisy variances occur in the unnormalized continuous coefficients. Each factor involving $B_i$ is integrated in its two insertion times, even for fixed added-site lists. Uniform domination allows the stated extra time integrations. Affineness follows by mixing representations. An empty row is applied first and disappears by $\cU_Z$ invariance.
+
+For the size-window law, putting back the finitely many missing couplings among fresh spins changes the expectation of bounded ordered lists by $O_m(N^{-1/2})$ by differentiating in each coupling and using trace H\"older. With the old denominator this is the standard system of size $N+m$ at $g'=g\sqrt{1+m/N}$. The replacement argument of \textup{[\BookPlace{P225-s5}{P225}, Section 5]} applies with $(N+m)(g'/g-1)\to m/2$. It uses concentration of $K_{N+m}/(N+m)$ at $gF_g$ in the Gibbs spectral measure and bounded fixed exponential moments. Hence the normalized ordered lists can be taken at $g$. Shifting the uniform size window by $m$ costs vanishing total variation. This gives the assertion for products of old two-mark array entries at distinct sites. They determine the array by interior-time continuity and boundedness, giving the assertion for continuous $b$ by bounded approximation. The use of real-time tests for localization below takes place in the original mixture before this last approximation.
+\end{proof}
+
+Take $r_0$ reference replicas, each measured at every site along a fixed Pauli axis $e_j$ by the two spectral projections of $e_j\cdot\bS$. Thus $\mathcal Y=\{-1,1\}^{r_0}$. Write $Y_i$ for the resulting simultaneous commuting measurements at site $i$ and let $A$ be as in Section~\ref{sec:free}. Under \eqref{eq:marks} the probabilities for these outcomes at finitely many sites, jointly with $\fA$, form a consistent exchangeable sequence in the sites. This follows by positivity of the one-spin responses to a single projection per label and deletion of an empty site. Write $\nu$ for the limiting empirical distribution, which exists almost surely by exchangeability. For a continuous $G$ on the probability simplex, the integral
+\begin{equation}\label{eq:frequency}
+ \cE_\Lambda[b(\fA)G(\nu)]
+\end{equation}
+is continuous affine for continuous cylinder $b$. Indeed for polynomials in $\nu$ it is given by \eqref{eq:marks} on distinct sites with these projections. Approximate $G$ uniformly by polynomials for the general case.
+
+\section{Localized bounds and their persistence}\label{sec:transfer}
+
+Fix $k$ disjoint pairs of target replicas $(l_j,l'_j)$, disjoint also from the references. Let $r$ include all of them and possibly more replicas. For a real $3$ by $d$ matrix $v$ with $|v|=1$, write
+\begin{equation}\label{eq:targets}
+ S_{ij}^a=\sigma_i^a(l_j)-\sigma_i^a(l'_j),\qquad
+ X_{i\mu j}=\sum_{a=1}^3 v_{a\mu} S_{ij}^a,\qquad
+ Z_{i\mu j}=\sum_{p,\gamma} J_n(Y)_{i\mu,p\gamma}X_{p\gamma j}.
+\end{equation}
+Here $Z_{i\mu j}$ is a spin observable, distinct from the scalar one-spin trace. The matrix entries in $J_n(Y)$ are functions of the commuting reference measurements. They commute with all target spins. Thus each $Z_{i\mu j}$ is self-adjoint.
+
+For $a\le3$ let $G^a(\fA)$ be the $k$ by $k$ matrix with diagonal zero and with off-diagonal entries
+\[
+ G^a_{jh}=R_{l_jl_h}^{aa}-R_{l'_jl_h}^{aa}
+          -R_{l_jl'_h}^{aa}+R_{l'_jl'_h}^{aa}.
+\]
+Put
+\[
+ B_{n,k}(\nu)=d(n+1)\delta(\nu)^{(n-2)/2}
+      +C_{n,d,\mathcal Y}/\sqrt k,\qquad
+ H(\fA)=\sum_{a=1}^3(4+|G^a(\fA)|).
+\]
+
+We define a functional $T_{\Lambda,r}(b)$ on tests of the first $r$ labels. It depends on the pairs, references, $A,n,v$. The following instructions are a finite sum of marked integrals \eqref{eq:marks}.
+\begin{enumerate}
+\item Use a path on $n+1$ distinct sites in their ordered sequence. Average over the $k$ target pairs. At the two ends put the two target differences \eqref{eq:targets} for that pair, at times $u$ and $0$, with $u$ integrated uniformly on $[0,1]$. Put $A(Y)$ at each internal site at time zero and contract the $d$ indices in path order. This means ordinary matrix multiplication with the two end vectors. Use $b$ as the array test.
+\item On each edge insert a bond $\bS_i\cdot\bS_j$ in a chosen replica at a uniform time shared by its ends. Integrate these times independently and multiply by $g^n$. The assignment can use any of the first $r$ labels, and it can partition any remaining edges into $t$ nonempty unlabeled blocks, each carried by its own fresh label. For the latter use coefficient
+\[
+ (-1)^t r^{\overline t},\qquad r^{\overline t}=r(r+1)\cdots(r+t-1).
+\]
+Sum once over each such assignment and partition. Evaluate the resulting distinct-site marks by $\cM_{\Lambda,r+t}$.
+\end{enumerate}
+The coefficient is obtained equivalently by processing edges in any fixed order. At each edge sum over the currently available labels with coefficient one and allow one new label with coefficient minus the current number of labels. This is the derivative rule for normalized thermal traces.
+
+\begin{proposition}\label{prop:bound}
+One can carry out the simultaneous fixed point selection of \textup{[\BookPlace{P225-s6}{P225}, Section 6]} with the following extra conditions, for every fixed choice of the above data and all nonnegative bounded array tests $b$ of the first $r$ labels:
+\begin{equation}\label{eq:bound}
+ |T_{\Lambda,r}(b)|\le
+ 2\sqrt{3}\,(\E_\Lambda b)^{1/2}
+   \left(\cE_\Lambda[b H(\fA) B_{n,k}(\nu)^2]\right)^{1/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Finite-system localization.}
+First take the size-window law. As in \textup{[\BookPlace{P123-s2}{P123}, Section 2]}, realize a polynomial $P$ in real-time single-site word coordinates of the limiting mixture by an empirical polynomial $P_N$ on the $r$ replicas with fixed order of the factors. Set $\rho=(e^{K_N}/\Tr e^{K_N})^{\otimes r}$. Consider the mixed form
+\begin{equation}\label{eq:form}
+ \frac1{Nk}\sum_{i,\mu,j}\E\int_0^1
+ \Tr\big(\rho^{1-u} X_{i\mu j} P_N \rho^u P_N^* Z_{i\mu j}\big)\dd u .
+\end{equation}
+In this argument operations at size $N$ are averaged also over the selected window. Gaussian integration by parts on the $n$ distinct edges produces the assignment rule above. Each edge contributes $g/N$, and the $N(N-1)\cdots(N-n)$ vertex choices cancel the remaining powers of $N$. The resulting mixture functional has the localizing multiplier $|P|^2$.
+
+Here and below this assertion for general $P$ uses the mixture before projection onto $\fA$. In particular it does not assert that arbitrary real-time polynomial coordinates are observed in \eqref{eq:marks}. For clarity, expand all empirical site sums and differentiate the normalized ordered traces. Collisions of empirical sites with one another or with a path site cost $O_{P,n,r}(1/N)$ by bounded word and derivative estimates in \textup{[\BookPlace{O046}{O046}, proof of Theorem 12.3]}. A derivative of a real-time spin in an empirical word gives an integral of a commutator with a bond. In every term with such derivatives an innermost commutator with the empirical site vanishes in the distinct-site limit. The bond and the empirical mark are at the same imaginary time, have disjoint sites, and the two orders have identical one-site restrictions. Derivatives also acting on the real-time evolution of the bond do not change its site support in this word calculation, apart from the other inserted path marks. This is the real-time word argument in \textup{[\BookPlace{P123-s2}{P123}, Section 2]}, using the continuation with ties of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}. The reference projections are fixed equal-time matrices independent of the couplings. They introduce no such derivatives. The untouched empirical words each have a common imaginary translation within the word, immaterial by stationarity. This gives $|P|^2$.
+
+\emph{Step 2. Equal-time control.}
+By Cauchy--Schwarz in \eqref{eq:form}, bound its modulus by the square roots of the two corresponding diagonal forms, with $U=X,Z$ respectively. Each diagonal form is at most
+\begin{equation}\label{eq:equal}
+ \frac1{2Nk}\sum_{i,\mu,j}\E\Tr\rho
+ \left(P_N^*U_{i\mu j}^2 P_N+U_{i\mu j}P_NP_N^*U_{i\mu j}\right).
+\end{equation}
+This is the scalar logarithmic-mean upper bound by the arithmetic mean in an eigenbasis of $\rho$. The two summands in \eqref{eq:equal} agree in the limit after summation. For $X$ this is the distinct-site rule. For $Z$ the two paths sharing a starting vertex require an additional count, which we give here.
+
+Classify coincidences of the vertices of the two paths. The union is a connected graph with $v_0$ vertices, $e_0$ distinct edges and edge multiplicities one or two. Apply Gaussian integration by parts to each single edge, and use $\E[W_{ij}^2 f]=N^{-1}\E f+N^{-2}\E\partial_{W_{ij}}^2 f$ on each doubled edge. Fixed-order derivatives are bounded by the same estimates just used. The resulting prefactor is at most $C N^{v_0-e_0-1}$, bounded since the graph is connected. There are only finitely many patterns. Thus any empirical-site coincidence still costs $O(1/N)$, and any surviving differentiated empirical word vanishes by the preceding commutator argument. On the other sites, after removing the separated empirical factors, the two products of path operators have the same order in the two summands. At the empirical sites the marks come from $P_N$ and $P_N^*$ on disjoint sites, so their limiting product is unchanged. This proves the asserted replacement without assuming finite-volume commutation of the empirical polynomial.
+
+For $U=X$ we have $\sum_\mu X_{i\mu j}^2\preceq4\id$ by the Pauli norm and $|v|=1$. For $U=Z$, split the sum defining $X$ into its three axes and bound the square of the sum by three times the sum of squares. At fixed axis all $S_{ij}^a$ commute with each other and with the reference projections. On their joint eigenspaces the $k$ input columns are the spatial vectors $(S_{ij}^a)_i$ tensored with the row $(v_{a\mu})_\mu$. The diagonal entries of their spatial Gram after division by $N$ are at most four. Write $G_N^a$ for the off-diagonal part of this normalized spatial Gram. The Gram norm of the channel columns before normalization is at most $N(4+|G_N^a|)$, since each row of $v$ has norm at most one. Consequently on the event in Lemma~\ref{lem:ky},
+\begin{equation}\label{eq:upper}
+ \frac1{Nk}\sum_{i,\mu,j} Z_{i\mu j}^2
+ \preceq 3\sum_{a=1}^3(4+|G_N^a|)\big(B_{n,k}(\nu_Y)+o_N(1)\big)^2 .
+\end{equation}
+Indeed the squared Frobenius norm after applying $J_n$ to at most $k$ columns is bounded by the input Gram norm times the sum of the first $k$ squared singular values. The inequality is applied separately on each axis, so there is no simultaneous measurement of different target axes. The bad event contributes $o(1)$ for fixed $P,k$ by the uniform moment estimate of Lemma~\ref{lem:ky} and the deterministic bound on $P_N$.
+
+Approximate the continuous functions of the Gram and frequencies in \eqref{eq:upper} uniformly by polynomials on their bounded domains, for each axis separately. The distinct-site rule then gives the respective mixture Gram and frequency variables. The norm bound passes through the sandwich $P_N^*(\cdot)P_N$. Now approximate $\sqrt b$ in $L^2$ of the full mixture by real-time word polynomials $P$. This is allowed by the generating algebra in \textup{[\BookPlace{P123-s2}{P123}, Section 2]}, since the real-time two-point coordinates determine the array. The resulting $|P|^2$ converge in $L^1$, and at fixed path and replica counts the remaining mixture functions in all the limits are uniformly bounded. After this projection, Lemma~\ref{lem:rows} identifies the left side of \eqref{eq:form} with the prescribed functional and the right side with \eqref{eq:frequency}. This proves \eqref{eq:bound} at the starting law.
+
+\emph{Step 3. Closedness and reweighting.}
+For continuous nonnegative tests, \eqref{eq:bound} gives closed convex conditions by Lemma~\ref{lem:rows} and \eqref{eq:frequency}. Convexity follows by Cauchy--Schwarz over the mixing law. Continuous tests suffice by bounded approximation. It remains to prove preservation under each of the weights $w$ of \textup{[\BookPlace{P225-s6}{P225}, Section 6]}. These weights are bounded above and away from zero, are generated independently of the row fields given the labels, and have finite products whose averages over their own field are continuous functions of the observed array. They include continuous positive functions of the individual kernels and bounded functions of Gaussian fields with polynomial covariance and the diagonal noise specified there.
+
+For fixed path, references and pairs, the complex measures $T_{\Lambda,r}$ are consistent in $r$. Indeed a test ignoring the last label at $r+1$ gives the same result as at $r$. In the edge rule this follows by exchangeability, since an additional unused label at a given step changes the count of negative fresh terms by one, cancelled by the new positive term. More explicitly, for $t$ blocks using no original label, assigning none of them to the extra label gives $(-1)^t(r+1)^{\overline t}$, and assigning one gives $t(-1)^{t-1}(r+1)^{\overline{t-1}}$. The sum equals $(-1)^t r^{\overline t}$. All unused samples can be integrated out of \eqref{eq:marks}. By \eqref{eq:bound} their densities with respect to the finite array laws are bounded by a constant independent of $r$. Thus they are the projections of a bounded variable on the infinite array by martingale convergence. In particular the bound extends to nonnegative bounded tests of the infinite array, by approximating with conditional expectations. The positive measure on the right has the same consistency.
+
+Take a test $b\ge0$ of the first $r$ labels. On the infinite array form the nonnegative multiplier
+\[
+ b(\fA)\,\E_w\left[\left(\prod_{i=1}^r w_i\right)\bar w^{-r}\right],
+ \qquad \bar w=\lim_{q\to\infty}\frac1q\sum_{i=r+1}^{r+q}w_i .
+\]
+Here $\E_w$ averages the independent weight field at fixed labels. The limit inside exists almost surely by conditional iid sampling at fixed directing measure and field. Its averaged expression is an array test by approximation with moments on fresh labels. In particular under \eqref{eq:marks} with $m$ sites, $\bar w=\eta_m(w)$ almost surely. This assertion holds for the conditional simulation of the weight field as well, since its finite product averages are the same array functions. On the right side of \eqref{eq:bound}, applying this multiplier gives precisely the expression with $\Lambda$ replaced by $\cU_w\Lambda$ and test $b$. This follows first for polynomials in the frequencies by \eqref{eq:marks}, since the independent update $w$ can be applied after the $m$ row weights, and then by uniform approximation.
+
+For the left side we verify cancellation at every derivative order. Replace $x^{-r}$ on the range of $\bar w$ by a polynomial $P(x)=\sum_j p_j x^j$, to be taken convergent in $C^n$ together with the derivatives. The integrated infinite-array multiplier is evaluated by summing
+\[
+ p_j T_{\Lambda,r+j}\left(b\,\E_w\prod_{i=1}^{r+j}w_i\right).
+\]
+Indeed, powers of the empirical mean may be computed on distinct fresh labels, by exchangeability and consistency of the bounded densities. With $m=n+1$ marked sites, fix the edge assignments to the first $r$ original labels and the partition into $t$ remaining blocks. For a specified subset of $h$ of these blocks assigned to extra labels among the $j$ slots there are $j^{\underline h}=j(j-1)\cdots(j-h+1)$ choices. After integrating the unreferenced slots, set $x=\eta_m(w)$. Apart from weight factors for the first $r$ and the chosen $h$ blocks, the coefficient is
+\begin{align*}
+ &\sum_j p_j j^{\underline h}(-1)^{t-h}(r+j)^{\overline{t-h}}x^{j-h}\\
+ &\qquad=(-1)^{t-h}x^{-r-h}
+    \prod_{q=0}^{t-h-1}\left(x\frac{\mathrm d}{\mathrm dx}+q\right)
+                      [x^{r+h}P^{(h)}(x)] .
+\end{align*}
+For $P(x)=x^{-r}$ this vanishes if $t>h$, by the factor with $q=0$. If $t=h$ it equals $(-1)^t r^{\overline t}x^{-r-t}$. This is the exact coefficient of the marked integral after updating all sampled labels by $w$. The passage to $P(x)=x^{-r}$ follows on the left by bounded density of the infinite functional, and on the right by $C^n$ approximation, using repeated integration of polynomial approximations to the $n$th derivative. Thus \eqref{eq:bound} is preserved.
+
+Intersect $\cX$ with these closed convex conditions before the simultaneous fixed point argument of \textup{[\BookPlace{P225-s6}{P225}, Section 6]}. The starting law is still included, the update maps are commuting and affine, and the same compactness proof applies. This proves the proposition.
+\end{proof}
+
+\section{Evaluating the chains in a component}\label{sec:replica}
+
+Apply the rest of \textup{[\BookPlace{P225-s6}{P225}, Sections 6--7]} to the fixed point in Proposition~\ref{prop:bound}. The resulting component parameters are measurable functions of the infinite observed array, and their values are unchanged by a row update. The conditional array is the image $R_{ij}=Q(U_{ij})$ of a uniform scalar cascade with off-diagonal branch masses $U_{ij}$. We keep this scalar tree as an auxiliary variable for calculations.
+
+\subsection{A marked cascade rule}
+For any fixed number of labels and rows, the marked integral \eqref{eq:marks} can be computed by first drawing the original scalar tree. At each site run the forward tilted walk on this tree, common to labels up to their branching mass and independent along distinct continuations. Different sites use independent walks, conditionally on the tree. Finally use the normalized terminal spin marks on each label and site.
+
+Here are details of this rule. By the finite-sample approximation in \textup{[\BookPlace{P225-s7}{P225}, Section 7]}, the array in the component determines the joint evaluation, since its diagonal is common and the Gaussian fields have precisely these cross covariances. On a step tree the usual Poisson change of variables at a branch of mass $u$ sends each point $x$ to $x\exp(f_+-f_-)$. In intensity $u x^{-1-u}\dd x$ this adds the factor $\exp(u(f_+-f_-))$ to the independent mark law, normalized to have integral one. When there are $m$ sites the functions at each step are sums of the $m$ one-site functions, so the tilt factors into independent tilted increments. Applying the rule from the bottom up gives the same tree law and the stated conditionally independent marks, also when several labels use the same branch. Increments at zero just use expectation. This is the multiple-label version of the two-label rule in \textup{[\BookPlace{P225}{P225}, \BookPlace{O077}{O077}]}. For general paths take step limits. For any finite tree of labels all positive branching masses avoid the countable set of discontinuities almost surely. The spatial gradient and Hessian bounds, and the forward convergence on finite collections of subintervals in \textup{[\BookPlace{P071}{P071}, \BookPlace{P005}{P005}]}, give the tilted walk limits by composition on the tree. Boundedness and continuity of the normalized finite lists in the field then give the claimed rule. On the original side one can first approximate the row normalizers by empirical sums, uniformly in the step approximation by the common second moment bound, and then pass the Gaussian covariances on fixed finite samples. This also proves that extra unmarked labels only enlarge the observed tree in this rule.
+
+\subsection{A common split}
+For a cut $0<a<1$ put $q=Q(a)$. We examine arrays where all pairwise overlaps among the distinguished labels (references and $2k$ targets) equal $q$. If their scalar branching masses differ on a plateau of $Q$, the same description holds because the walk has zero increment there. At one site, conditionally on $H_a$, the outcome $Y$ in the references then has independent signs with means $e_j\cdot m_a$. Denote this law by $\pi_a(\cdot\mid H_a)$ and its marginal by $\pi_a$. In \eqref{eq:frequency} the empirical $\nu$ is $\pi_a$ almost surely on this event, since the walks and the measurements are conditionally independent across sites. Also $H(\fA)=12$.
+
+We give the path calculation on this event, allowing arbitrary extra labels. Define the following pairs of $3d$ by $3d$ matrices, one diagonal matrix and one off-diagonal path per pair. For unweighted vertices use
+\begin{equation}\label{eq:S}
+ S_{\rm d}=(M-q)\ot\id_d,\qquad
+ S(u)=
+ \begin{cases}
+ 0,& u\le a,\\
+ (Q(u)-q)\ot\id_d,&u>a .
+ \end{cases}
+\end{equation}
+For a weighted vertex draw $Y$ conditionally at the cut as above, independently of the future walk given $H_a$. Write
+$P_1=\int_0^1 T_g(B-D,H_1)(t)\dd t$ for the uncentered integrated terminal response. Use
+\begin{align}
+ V_{\rm d}&=\E_c[(P_1-m_a m_a^\top)\ot A(Y)],\label{eq:V}\\
+ V(u)&=
+ \begin{cases}
+ 0,&u\le a,\\
+ \E_c[(m_um_u^\top-m_am_a^\top)\ot A(Y)],&u>a.
+ \end{cases}\nonumber
+\end{align}
+The expectation includes $Y$. These functions vanish on the entire plateau containing $a$ by the martingale property. Both $V$ and $S$ are nondecreasing in the positive semidefinite order, and $V_{\rm d}\succeq V(1-)$, $S_{\rm d}\succeq S(1-)$. Indeed $P_1=L_1+m_1m_1^\top$, and the corresponding expectation without $A(Y)$ uses the two tag equations of \textup{[\BookPlace{P225}{P225}]}.
+
+For two such pairs $C=(C_{\rm d},C(u))$ and $E=(E_{\rm d},E(u))$, allow more generally matrix-valued paths of bounded variation vanishing through $a$. Use the product
+\begin{align}
+ (C*E)_{\rm d}&=C_{\rm d}E_{\rm d}-\int_0^1 C(u)E(u)\dd u ,\label{eq:prod}\\
+ (C*E)(u)&=C_{\rm d}E(u)+C(u)E_{\rm d}-\mathcal L_u(C,E),\nonumber\\
+ \mathcal L_u(C,E)&=\int_0^u C(x)E(x)\dd x+u C(u)E(u)
+      +\int_u^1[C(x)E(u)+C(u)E(x)]\dd x .\nonumber
+\end{align}
+All products are in the displayed order. For $n$ edges define
+\[
+ \mathcal P_n=S*(V*(\cdots*(V*S)\cdots)),
+\]
+where there are $n-1$ weighted vertices. Regard $v$ as a vector in $\R^3\ot\R^d$.
+
+\begin{lemma}\label{lem:eval}
+On the common split just described, the infinite-array density of $T_{\Lambda,r}$ is
+\begin{equation}\label{eq:eval}
+ 2g^n\, v^\top (\mathcal P_n)_{\rm d}\,v .
+\end{equation}
+The expression is unchanged throughout a plateau with value $q$.
+\end{lemma}
+\begin{proof}
+Fix one target pair $(l,l')$. The signed difference at a label $p$ for a pair $E$ with off-diagonal path zero where $Q(u)\preceq q$ means the following matrix:
+\[
+ e(p)=
+ \begin{cases}
+ E_{\rm d},&p=l,\\
+ -E_{\rm d},&p=l',\\
+ E(U_{pl})-E(U_{pl'}),&\text{otherwise}.
+ \end{cases}
+\]
+Only the two strict descendant branches of $l,l'$ above $q$ can contribute. For a label distinct from the two targets, membership in the $l$ branch means $\tr Q(U_{pl})>\tr q$, and likewise for $l'$. Ultrametricity makes these branches disjoint. The references are outside both. The initial target difference, integrated in $u$ at its endpoint and paired with the first inserted edge in label $p$, gives exactly $e(p)$ for $E=S$, independently of the time on that edge. This uses $M$ for coincident labels and $R_{ij}=Q(U_{ij})$ otherwise.
+
+Work successively from the endpoint with the free time integral toward the fixed endpoint. In the edge assignment rule expose the replica choices in the reverse order, from the fixed endpoint back. Given the first $r$ scalar labels, each step of summation against an incoming difference $e(b)$ has the form
+\begin{equation}\label{eq:row}
+ \sum_{b\le r} C_{pb}e(b)
+       -r\,\E_U[C_{p,r+1}e(r+1)\mid\mathcal F_r^U] ,
+\end{equation}
+where $p$ is the current outgoing edge label or the terminal target, $\mathcal F_r^U$ is the scalar tree on the current labels, and the incoming edge time is integrated. The value $C_{pb}$ is the expected on-site pair of spins in $p,b$ tensored with $A(Y)$, using the marked cascade rule. The previous partial chain is independent of the incoming time by induction. Formula \eqref{eq:row} follows by conditioning first on the labels already exposed and, if a new label is chosen, applying the shorter-chain formula with that label included. The same calculation works with arbitrary further labels in $\mathcal F_r^U$.
+
+For any incoming difference the sum with $C_{pb}$ replaced by a matrix independent of $b$ is zero. This follows from the conditional scalar identities
+\begin{equation}\label{eq:GG}
+ r\,\mathcal L(U_{l,r+1}\mid\mathcal F_r^U)
+       =\dd u+\sum_{i\le r,\ i\ne l}\delta_{U_{li}}
+\end{equation}
+and their version at $l'$, since the two Lebesgue terms cancel and the two diagonal contributions cancel. Here $\mathcal L$ without a subscript denotes law.
+
+If $p$ is outside the two strict branches, $C_{pb}$ is independent of the choice of contributing $b$. Indeed the leaf $b$ branches from every reference at value $q$, and from $p$ at the same value for either choice of branch of $b$. The on-site walk up to those cuts is identical in distribution. A mark of $b$ is then a single spin, so its time is immaterial. This reasoning includes the case that $p$ is a reference carrying a measurement, since any resulting ordered product in that reference is unchanged when switching $b$. The output thus vanishes outside the branches, with no dependence on the outgoing time.
+
+If $p$ is in the branch of $l$ or $l'$ (including the target itself), subtract the common baseline
+$\E_c[m_am_a^\top\ot A(Y)]$ in \eqref{eq:row}. Across the two branches the remainder vanishes. Within one branch, for distinct $p,b$ the remaining value is $V(U_{pb})$, by conditioning the two tilted walks at their mutual branch and differentiating the recursion for the conditional end means. For $p=b$, the incoming time integral gives $V_{\rm d}$, independently of the outgoing time, by cyclicity in the one-label response. Thus the remainder is precisely the pair $V$ applied to the signed incoming difference, with no reference branch terms. At the fixed endpoint the same argument gives $S$ in place of $V$.
+
+For completeness, the action of such a pair $C$ in \eqref{eq:row} is the signed difference for $C*E$. For $p=l$ the rule \eqref{eq:GG} yields the diagonal in \eqref{eq:prod}. For distinct $p,l$ in the same branch put $u=U_{pl}$, $x=U_{p,r+1}$, $y=U_{r+1,l}$. Subtract from $r$ times the conditional joint law of $(x,y)$ the $r-2$ observed masses for labels other than $p,l$. Both remaining marginals are $\dd x+\delta_u$ by \eqref{eq:GG}. By ultrametricity, $x<u$ forces $y=x$, $x>u$ forces $y=u$, and $y>u$ forces $x=u$. This determines the signed measure except for a mass $u$ at $(u,u)$ by the total mass two. Integrating $C(x)E(y)$ gives exactly $\mathcal L_u(C,E)$. The terms $b=p,l$ in the sum give the other two products. The branch of $l'$ gives the negative counterpart. The product vanishes off the branches as claimed. This proves the induction. Contracting at $l$ minus $l'$ yields twice the diagonal, and the $k$ pair calculations are identical.
+
+These conditional calculations were made on a larger scalar tree. To pass to the infinite observed array, first condition each finite assignment on the current scalar tree and the component. The just proved expression holds for any number of extra labels on the common observed split event. That event is measurable in the distinguished observed array, and the expression depends only on the component and $q$. Indeed all cut quantities in the formulas are constant on any plateau, the weights are defined through its common field, and both paths vanish there. The component itself is measurable in the infinite observed array. Projecting the formulas for all cylinder tests and using bounded convergence for the increasing sigma fields proves \eqref{eq:eval}.
+\end{proof}
+\section{The leading multiplier and recovery of the Hessian}
+
+For a pair $E$ as in \eqref{eq:prod}, set
+\[
+ \wh E(t)=E_{\rm d}-t E(t)-\int_t^1 E(u)\dd u,\qquad 0\le t<1 .
+\]
+Then
+\begin{equation}\label{eq:fourier}
+ \wh{C*E}(t)=\wh C(t)\wh E(t),\qquad
+ E_{\rm d}=\wh E(0)+\int_0^1\frac{\wh E(0)-\wh E(t)}{t^2}\dd t .
+\end{equation}
+For the product at zero, integrate the last line of \eqref{eq:prod} in $u$, obtaining
+$\int CE+(\int C)(\int E)$. For the increments, $\dd\wh E=-t\dd E$, and differentiating the off-diagonal product in the Stieltjes sense gives
+$\dd(C*E)=\wh C(t)\dd E+\dd C\,\wh E(t-)$ with this choice of sides at jumps. This proves the first identity in the indicated matrix order. The second follows by integrating $\int(1-t)\dd E(t)$ by parts, since the off-diagonal path is zero through $a>0$.
+
+In our application the multipliers are positive semidefinite and nonincreasing in $t$. In fact $\wh V(t)=V_{\rm d}-V(1-)+\int_{(t,1)} u\dd V(u)$, and likewise for $S$. Moreover
+\begin{equation}\label{eq:leading}
+ \wh V(0)=\E_c[L_a\ot A(Y)],\qquad
+ \wh S(0)=\E_c[L_a]\ot\id_d .
+\end{equation}
+To see this condition on $H_a$. Across a step at mass $u$ the earlier Hessian is the tilted mean of the later Hessian plus $u$ times the conditional gradient covariance. Thus the Hessian at $a$ is the conditional terminal Hessian plus the integral over $(a,1)$ of $u$ against the increments of the conditional gradient second moments. This is exactly the first formula by \eqref{eq:V}, since $Y$ is independent of the future given $H_a$. For the second formula remove the reference weight and use the tag equations in \eqref{eq:S}. The identities pass by step approximation, or by the gradient martingale and the Hessian drift in \textup{[\BookPlace{P071}{P071}]}. The matrix $\wh S(0)$ is positive definite by strict positivity of the cut Hessian, as in \textup{[\BookPlace{P005-s2}{P005}, Section 2]}. This strict positivity also follows from that of the terminal Hessian by conditional expectation.
+
+\begin{lemma}\label{lem:leading}
+Suppose $\epsilon\id\preceq A(y)\preceq\id$ for some $\epsilon>0$ on the finite alphabet. For fixed $0<a<1$, put $\lambda=\|\wh V(0)\|$. Then
+\begin{equation}\label{eq:liminf}
+ \liminf_{n\to\infty}\lambda^{-(n-1)}
+          \tr(\mathcal P_n)_{\rm d}>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $\lambda>0$ by \eqref{eq:leading}. For all $t$,
+\begin{equation}\label{eq:dominated}
+ \wh V(0)-\wh V(t)\succeq
+       \epsilon\big(\wh S(0)-\wh S(t)\big)\succeq0 .
+\end{equation}
+Indeed the increments in \eqref{eq:V} are conditional second moments of the gradient martingale increments tensored with $A(Y)$, and their unweighted averages are the increments in \eqref{eq:S}. For each $t$ the matrix $(\wh V(t)/\lambda)^{n-1}$ converges to the orthogonal projection $\Pi_t$ onto the eigenspace of eigenvalue $\lambda$, possibly zero. By order, $\Pi_t\preceq\Pi_0$. On the range of $\Pi_t$, the positive difference on the left of \eqref{eq:dominated} vanishes, so $\wh S(t)\Pi_t=\wh S(0)\Pi_t$. It follows that
+\[
+ \lambda^{-(n-1)}\wh{\mathcal P_n}(t)
+ \ \longrightarrow\ \wh S(0)\Pi_t\wh S(0)
+ \ \preceq\ \wh S(0)\Pi_0\wh S(0).
+\]
+The matrices on the left have uniformly bounded norm and are constant through $a>0$. Hence dominated convergence applies in the diagonal formula \eqref{eq:fourier}. Its integral contributes a positive semidefinite limit. The first term has strictly positive limiting trace because $\wh S(0)$ is invertible and $\Pi_0\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:result}]
+The array satisfies \eqref{eq:bound}, including its infinite-array version, for every fixed choice of data. Hence its density obeys the corresponding pointwise bound
+\[
+ |T_\infty|\le 2\sqrt3\,
+       \big(\cE_\Lambda[H(\fA)B_{n,k}(\nu)^2\mid \fA]\big)^{1/2}.
+\]
+For instance, take conditional averages on increasing finite partitions generating the array and use martingale convergence. On the common split, Lemma~\ref{lem:eval} and the deterministic conditional frequency law give
+\begin{equation}\label{eq:common}
+ 2g^n\big|v^\top(\mathcal P_n)_{\rm d}v\big|
+ \le 12\left(d(n+1)\delta(\pi_a)^{(n-2)/2}
+               + C_{n,d,\mathcal Y}/\sqrt k\right).
+\end{equation}
+
+We justify the use of all pairs at the same cut for arbitrarily large fixed $k$. In a uniform scalar cascade, two labels have uniform split mass. Given $r\ge2$ labels all splitting at the same scalar mass $a$, the probability that a further label keeps this property is $(1-1/r)a$ for almost every such $a$. Indeed by \eqref{eq:GG} and ultrametricity the probability of a smaller split with all of them is $a/r$, while splitting above $a$ with one specified label has probability $(1-a)/r$ and these latter events are disjoint. The remaining mass gives the formula. Iteration gives a strictly positive density on $(0,1)$ for a fully common split of any fixed number of labels. Its observed image lies in the event used for \eqref{eq:common}. Thus, for almost every component, the estimate holds at Lebesgue-almost every $a$ in $(0,1)$. We may intersect these full-measure sets over every integer $n\ge3$, $k$, every finite list of coordinate reference axes, the standard basis choices of $v$, and a countable dense collection of strictly positive definite weight tables in the positive contraction ball. Finite-table continuity then permits all such weight tables, including choices depending on the component and cut.
+
+First let $k\to\infty$ at fixed $n$, reference count and table. Summing over the $3d$ standard basis vectors in \eqref{eq:common}, then taking $n$th roots and using Lemma~\ref{lem:leading}, gives the inequality
+\begin{equation}\label{eq:mixed}
+ g\big\|\E_c[L_a\ot A(Y)]\big\|
+ \le \big\|\E_c[A(Y)\ot A(Y)]\big\|^{1/2} .
+\end{equation}
+This ordered limit is important. The cost for a fixed number of measurements can grow rapidly in the degree, and the common split event can have small probability. Both are harmless because \eqref{eq:common} is first obtained as a conditional bound for each fixed set of data.
+
+Finally use $d=3$ and an increasing sequence of reference labels cycling through the three coordinate axes. Conditionally on $H_a$, the empirical mean in each coordinate converges to that component of $m_a$. The field-to-gradient map at this cut is continuous and injective by positive definite Hessian, so its inverse on the image is Borel. The cut Hessian $L_a$ is therefore measurable in the infinite sign sequence. It satisfies $0\prec L_a\preceq\id$ by the one-spin and recursion bounds in \textup{[\BookPlace{P225}{P225}, \BookPlace{P005}{P005}]}. With $p$ observations take
+\[
+ A_p(Y)=(1-\varepsilon)\E_c[L_a\mid Y_1,\ldots,Y_p]+\varepsilon\id,
+ \qquad 0<\varepsilon<1 .
+\]
+On null sign patterns choose $\id$. This table is admissible. Martingale convergence and then $\varepsilon\downarrow0$ give $A_p\to L_a$ in the iterated $L^2$ limit. Thus \eqref{eq:mixed} implies
+$g\|\E_c[L_a\ot L_a]\|\le\|\E_c[L_a\ot L_a]\|^{1/2}$, proving \eqref{eq:AT}. The right and left cut limits of the Hessian in $L^2$ follow from the forward walk in cumulative trace time and continuity of the remaining derivatives there, as in \textup{[\BookPlace{P071}{P071}, \BookPlace{P005}{P005}]}. Consequently the almost-everywhere bound extends to every stated cut. The score, energy and tag equations are those in \textup{[\BookPlace{P225}{P225}]}, since Proposition~\ref{prop:bound} retained the original compact convex constraints throughout.
+\end{proof}
+
+\begin{remark}
+The order of positive matrix multiplication matters in the proof. No pointwise monotonicity of powers of noncommuting positive matrices is needed. The comparison of maximal eigenspaces in \eqref{eq:dominated} suffices.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{BBH} A. S. Bandeira, M. T. Boedihardjo and R. van Handel, \emph{Matrix concentration inequalities and free probability}, \href{https://arxiv.org/abs/2108.06312}{arXiv:2108.06312}, Theorem 2.10.
+
+
+
+
+
+
+
+\end{thebibliography}
+\end{document}

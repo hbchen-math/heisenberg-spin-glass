@@ -1,0 +1,174 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\numberwithin{equation}{section}
+\newcommand{\Om}{\Omega}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\raggedbottom
+\title[Classical preparation for the quantum glass]{Preparing a single oscillator state for all temperatures of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N005}\par\smallskip
+{\raggedright\Large\bfseries Preparing a single oscillator state for all temperatures of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a temperature-independent state of the bond oscillators determined by classical vector optimization alone. With this state the logarithm goes outside a scalar matrix element and gives the quenched pressure. The state converges to the vacuum faster than every power of the volume and its total occupation tends to zero in every fixed moment. Substitution of the vacuum gives the annealed pressure. For the prepared state it suffices that the allowed total occupation grow faster than the volume, at any rate. Only linearly many applications of a sparse deterministic operator are needed once the state is given, though its dimension and the preparation cost can be very large.
+\par\endgroup\smallskip
+
+
+\section{A scalar matrix element}
+
+For the physical spin $\boldsymbol{\sigma}/2$ put $V_{ij}=\sum_{a=1}^3\sigma_i^a\sigma_j^a/4$. Use independent standard real Gaussians $G_{ij}$, one per pair. Write
+\begin{equation*}
+ H(G)=\frac1{\sqrt n}\sum_{i<j}G_{ij} V_{ij},\qquad
+ Z_\beta=2^{-n}\Tr e^{\beta H(G)},\qquad
+ p_n(\beta)=\log 2+n^{-1}\E\log Z_\beta .
+\end{equation*}
+Take one oscillator per pair, with total occupation at most $D$, vacuum $\Om$ and number operator $\cN$. In the occupation basis $b_e$ lowers $k_e$ with coefficient $\sqrt{k_e}$, giving zero when $k_e=0$, and $b_e^*$ kills the boundary $\sum_e k_e=D$. Define
+\begin{equation*}
+ \cK_D=\frac1{\sqrt n}\sum_{i<j}(b_{ij}+b_{ij}^*)\otimes V_{ij},\quad
+ \cB_D(\beta)=(\mathrm{Id}\otimes 2^{-n}\Tr_{\rm spin})e^{\beta\cK_D}.
+\end{equation*}
+The factor $1/4$ is already in $V_{ij}$. For any unit vector $\psi$ of the oscillators, put $M_\psi(\beta)=\langle\psi,\cB_D(\beta)\psi\rangle$. The cutoff and volume will be clear from the argument.
+
+\begin{theorem}\label{thm:main}
+Suppose $D=D_n$ and $D_n/n\to\infty$. The classical prescription in Section~\ref{sec:prep} gives unit vectors $\psi_n$, independent of temperature, invariant under site permutations and supported on even total occupations at most $D_n/2$. For some absolute $c>0$ and all sufficiently large $n$,
+\begin{equation}\label{eq:close}
+ \|\psi_n-\Om\|\le e^{-c n^{3/5}\log^2 n},\qquad
+ \langle\psi_n,\cN^j\psi_n\rangle\longrightarrow0\quad(j=1,2,\ldots).
+\end{equation}
+Uniformly for $0\le\beta\le B$ with $B$ fixed,
+\begin{equation}\label{eq:press}
+ \log 2+\frac1n\log M_{\psi_n}(\beta)=p_n(\beta)+o(1),\qquad
+ \log M_{\Om}(\beta)=\log\E Z_\beta+o(1).
+\end{equation}
+With $D_n\ge C n\log^4(2n)$ for a sufficiently large absolute $C$, the error in the first identity is $O_B(n^{-1/5}\log^2(2n))$. In particular, using \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]},
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle p(\beta)=\log 2+\lim_{n\to\infty}\frac1n
+                  \log\langle\psi_n,\cB_{D_n}(\beta)\psi_n\rangle .}
+\end{equation}
+\end{theorem}
+
+For $D_n=o(n)$ no sequence of unit vectors in this prescription of the Hamiltonian can give a limit other than $\log2$, since $\|\cK_D\|_{\op}\le(3/2)\sqrt{nD/2}$ by the annihilation column estimate of \textup{[\BookPlace{N027-s2}{N027}, Section 2]}. When the annealed gap is positive, \eqref{eq:press} shows that even convergence as in \eqref{eq:close} does not allow substitution of the vacuum. The order of the logarithm differs from the vacuum formula in \textup{[\BookPlace{N027}{N027}]}.
+
+\section{Preparation from classical vectors}\label{sec:prep}
+
+Let $K$ be the ball of radius $1/2$ in $\R^3$. Set $\eta=n^{-1/5}$, $t_n=\eta\log(2n)$ and choose a deterministic $\eta/4$-net $\mathcal A_n\subset K$ with $O(\eta^{-3})$ points, including zero. For example take the grid of mesh $1/\lceil16/\eta\rceil$ in $K$, rounding coordinates toward zero. For each empirical law $\nu$ of a list in $\mathcal A_n^n$ form the classical maximum
+\begin{equation*}
+ m_\nu(G)=\frac1{n\sqrt n}\max_{x:\,L_x=\nu}\sum_{i<j}G_{ij}x_i\cdot x_j,
+ \qquad L_x=\frac1n\sum_i\delta_{x_i}.
+\end{equation*}
+Use both signs of the bonds in
+\begin{equation}\label{eq:R}
+ R(G)=\max_{\epsilon\in\{-1,1\},\nu}
+             \{m_\nu(\epsilon G)-\E m_\nu(G)\},\qquad
+ E=\{R\le t_n\}.
+\end{equation}
+This is the simultaneous upper test of \textup{[\BookPlace{O031-s1}{O031}, Section 1]} intersected with its reflection. The maxima at prescribed laws are important. We do not replace them by an unconstrained maximum.
+
+Take $u$ the largest positive integer at most $\log(2n)$ such that
+\begin{equation}\label{eq:D}
+ [16u\sqrt n(2u+13)]^2\le D_n/2 .
+\end{equation}
+If the set is empty take $\psi_n=\Om$. Eventually $u$ exists and tends to infinity. Identify the occupation basis with the products of normalized probabilists' Hermite polynomials in $G$. Put $L=u\sqrt n$, $r_j=2^{j-u} L$, $a_j=\lceil Lr_j\rceil$ for $0\le j\le 2u+12$. With $\sinc(x)=\sin(x)/x$ and $\sinc(0)=1$, set
+\begin{equation}\label{eq:T}
+ k(s)=\prod_{j=0}^{2u+12}\sinc(4s/r_j)^{2a_j},\quad
+ T=\frac{\int_\R k(s)\cos(s\sqrt{\cN})\dd s}{\int_\R k(s)\dd s},
+ \quad P=T\1_E,\qquad\psi_n=P/\|P\|_2 .
+\end{equation}
+Here $T$ acts on the full Gaussian space. Equivalently multiply the coefficient $\E[h_{\mathbf k}(G)\1_E]$ at each product Hermite polynomial by the normalized cosine transform at $\sqrt{|\mathbf k|}$. All inputs in this prescription are classical. They involve finite maxima and scalar integrals, possibly in high dimension.
+
+The kernel lemma of \textup{[\BookPlace{N004-s3}{N004}, Section 3]} applies since $2^u\le L^2$ for $n$ large. The multiplier vanishes above degree $d=\lfloor[16u\sqrt n(2u+13)]^2\rfloor$, is one at zero and has modulus at most one. The vector is real, invariant and even by \eqref{eq:R}. Since each $m_\nu$ has Lipschitz constant at most $1/\sqrt n$ and there are at most $(n+1)^{|\mathcal A_n|}$ laws, Gaussian concentration and a union bound give
+\begin{equation}\label{eq:prob}
+ \PP(E^c)\le 2(n+1)^{|\mathcal A_n|}\exp(-nt_n^2/2)
+ \le e^{-c n^{3/5}\log^2 n}.
+\end{equation}
+In particular $\E P=\PP(E)$ and $\|P-1\|_2\le\sqrt{\PP(E^c)}$. This proves the first bound in \eqref{eq:close} with a changed constant. The second follows from $d=O(n\log^4(2n))$ by discarding the vacuum coefficient. At any exceptional initial size with a zero denominator one may use the vacuum.
+
+\section{Control of the two exponential weights}
+
+We recall the finite-size input of \textup{[\BookPlace{O031-s2}{O031}, Section 2]}. For each $0\le\beta\le B$ there is $W_\beta\ge0$ such that
+\begin{align}
+ n^{-1}\log Z_\beta&\le p_n(\beta)-\log2+\beta R+W_\beta,\label{eq:comparison}\\
+ \E W_\beta&\le C_B\eta\sqrt{\log(2n)},\qquad
+ \mathrm{Lip}(W_\beta)\le C_B\eta/\sqrt n .\label{eq:small}
+\end{align}
+To specify the exact dependency, use the upper half of the displayed sandwich in that section at $N=u_{\rm there}=n$. Include the constant $|m_\beta-p_n|$ of that proof in $W_\beta$. Its random part consists of the maximum centered constrained pressure error and $C(1+\beta\|G/\sqrt n\|_{\op})(n^{-1/4}+\eta)$ with the symmetric zero-diagonal convention. The cap on the squared connected correlations is what gives the small Lipschitz constant. The two-sided estimate in \textup{[\BookPlace{O031}{O031}]} implies \eqref{eq:comparison} since $R\ge D_+$ there. No limiting classical formula is used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We first work with the untruncated Gaussian multiplication operator. In the proof of the upper bound in \textup{[\BookPlace{N004-s3}{N004}, Section 3]}, take the Lipschitz function $F=nuR$ with constant bounded by $L$, and $h=nu t_n$. Then $h\ge \E F$ for large $n$ by the Gaussian maximal bound on the same list as in \eqref{eq:prob}. The estimate there for $T\1_{\{F\le h\}}$ yields
+\begin{equation*}
+ \E e^{nuR}P^2\le 10^5(u+2)^2\exp(nu t_n+nu^2 2^{-u}).
+\end{equation*}
+This use of finite propagation controls the polynomial on the complement of $E$. Ordinary $L^2$ approximation of its indicator would not suffice. After normalization, H\"older's inequality under $\psi_n^2\dd\gamma$, with $\gamma$ the Gaussian law, gives for $u\ge 2B$
+\begin{equation}\label{eq:one}
+ n^{-1}\log \E e^{2n\beta R}\psi_n^2
+ \le C_B(t_n+u 2^{-u}+\log(2n)/n).
+\end{equation}
+For the second weight apply the Gaussian polynomial tilt bound of \textup{[\BookPlace{N004-s2}{N004}, Section 2]} to $2n W_\beta$, then Gaussian concentration to its ordinary expectation after exponentiation. This gives
+\begin{align}
+ n^{-1}\log \E e^{2n W_\beta}\psi_n^2
+ &\le 2\E W_\beta+2n\mathrm{Lip}(W_\beta)^2
+        +2\pi\mathrm{Lip}(W_\beta)\sqrt d \nonumber\\
+ &\le C_B\eta\big(\sqrt{\log(2n)}+u^2\big).\label{eq:two}
+\end{align}
+Combining \eqref{eq:comparison}, \eqref{eq:one} and \eqref{eq:two} by Cauchy--Schwarz bounds $n^{-1}\log\E Z_\beta\psi_n^2$ from above by $p_n-\log2+C_B(\eta\log^2(2n)+u2^{-u})$. For the lower bound Gaussian concentration gives $\log Z_\beta\ge\E\log Z_\beta-C_B\sqrt n$ on an event of probability at least $3/4$. The event has probability at least $1/2$ under $\psi_n^2\dd\gamma$ for large $n$ by \eqref{eq:close} and Cauchy--Schwarz. This proves the comparison on the Gaussian space.
+
+Finally the buffer estimate of \textup{[\BookPlace{N027-t2.1}{N027}, Lemma 2.1]} gives $|M_{\psi_n}(\beta)-\E Z_\beta\psi_n^2|\le e^{-cD_n}$, since \eqref{eq:D} leaves half the occupation space free. Its constants are uniform over $[0,B]$ by using the majorants at $B$. Both arguments of the logarithm are at least one. The same estimate with $\Om$ gives the second claim. With the larger cutoff we have $u=\lfloor\log(2n)\rfloor$, so $u2^{-u}=O(\eta)$ as required.
+\end{proof}
+
+\section{Positive squares of finite order}
+
+For any orthonormal spin basis $(v_l)_{l=1}^{2^n}$ put
+\begin{equation*}
+ a_{n,k}=\frac{2^{-n}}{(2k)!}\sum_{l=1}^{2^n}
+                 \|\cK_{D_n}^k(\psi_n\otimes v_l)\|^2 .
+\end{equation*}
+The coefficients are nonnegative, $a_{n,0}=1$, and odd powers have zero scalar trace entry since oscillator parity reverses $\cK_D$. Therefore $M_{\psi_n}(\beta)=\sum_{k\ge0}a_{n,k}\beta^{2k}$. For $k\le D_n/2$ these vectors never meet a forbidden transition. The same coefficients can be computed by multiplying by $H(G)$ on the Hermite basis, or by ordered products of the two-qubit exchanges $(2\,\mathrm{Swap}-I)/4$.
+
+\begin{corollary}\label{cor:positive}
+Take $K_n=\lceil 10(1+B)^2 n\rceil$. Uniformly for $0\le\beta\le B$,
+\begin{equation*}
+ p_n(\beta)=\log2+\max_{0\le k\le K_n}\frac1n\log(a_{n,k}\beta^{2k})+o(1),
+\end{equation*}
+with the constant term interpreted as one before taking its logarithm and $\log 0=-\infty$.
+\end{corollary}
+\begin{proof}
+The terms beyond $K_n$ sum to at most $4^{-K_n}M_{\psi_n}(2B)$. Gaussian integration by parts as in \textup{[\BookPlace{N006-s2}{N006}, Section 2]} gives $p_n(2B)-\log2\le 3(2B)^2(n+1)/(64 n)$ by Jensen. Thus \eqref{eq:press} makes this tail at most $e^{-n}$ for large $n$. The finite sum and its largest term differ by a factor at most $K_n+1$. This proves the assertion.
+\end{proof}
+
+The positive coefficients of \textup{[\BookPlace{O114}{O114}]} use geometric means over signings. Here one fixed vector gives the whole sequence by arithmetic sums of squares. The occupation bound concerns the allowed states, while $K_n$ controls the number of operator applications. The preparation still requires the classical optimizations and integrations of Section~\ref{sec:prep}. Neither the dimension of the matrix nor the error of $p_n$ relative to the limiting pressure is bounded by this truncation estimate.
+
+
+\end{document}

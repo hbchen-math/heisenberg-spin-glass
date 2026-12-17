@@ -1,0 +1,65 @@
+\documentclass[10pt]{article}
+\usepackage[textwidth=450pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ran}{\operatorname{ran}}
+\title{The range of a covariance jump at a product cut}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{C006}\par\smallskip
+{\raggedright\Large\bfseries The range of a covariance jump at a product cut\par}\medskip
+
+
+
+At a split of two previously coupled slots, a possible jump might appear to supply just the difference of their fields. The field support and the gradient martingale rule out this possibility when the post-jump range is a product. We give a range criterion that allows any finite number of slots.
+
+Let $E=E_1\oplus\cdots\oplus E_k$ be a finite product of real Euclidean spaces, with zero factors omitted. For $y\in E$ write $y_i$ for its $i$th component. Let $F$ be convex and continuously differentiable on $E$, with
+\begin{equation}\label{growth}
+ \left|F(y)-\sum_{i=1}^k c_i|y_i|\right|\le C
+ \qquad(y\in E),\qquad c_i>0.
+\end{equation}
+A log trace for $k$ Pauli spins at fields $y_i$, with any fixed bounded Hermitian interaction $B$, has this property for $c_i=1$. Indeed the free log trace is $\sum_i\log(2\cosh|y_i|)$ and the interaction changes it by at most $\|B\|_{\mathrm{op}}$. A Gaussian logarithmic average of mass in $[0,1]$ and fixed covariance preserves a bound of this form. To see this, the change in the comparison function after a Gaussian increment $Z$ is bounded in modulus by $\sum_i c_i|Z_i|$. The log average of this upper bound is at most its mass-one value by monotonicity of the power mean, while for the negative lower bound one may use its expectation. The constant can depend on the number of steps. The proposition below needs only \eqref{growth} at the cut under consideration.
+
+\begin{proposition}
+Let $Q_-\preceq Q_+$ be positive semidefinite matrices on $E$ with $\ran Q_+=E$, and set $H=\ran(Q_+-Q_-)$. Suppose the following assumptions hold in one joint experiment.
+\begin{enumerate}
+\item A pre-jump field $X$ is measurable with respect to a past $\sigma$-field $\mathcal F$ and has support $\ran Q_-$. A field increment $Z$, conditionally on $\mathcal F$, has full support on $H$ almost surely.
+\item The vectors $M_+=\nabla F(X+Z)$ and $M_-=\E[M_+\mid\mathcal F]$ have second moments $\E M_\pm M_\pm^{\mathsf T}=Q_\pm$.
+\end{enumerate}
+Then $H$ is the direct sum of precisely those factors $E_i$ onto which its projection is nonzero. In particular if it projects nontrivially on each of two slots, it contains both coordinate subspaces.
+\end{proposition}
+
+\begin{proof}
+By the two second moments and the conditional expectation identity,
+\begin{equation*}
+ \E[(M_+-M_-)(M_+-M_-)^{\mathsf T}]=Q_+-Q_- .
+\end{equation*}
+Thus the orthogonal projection of the gradient onto $H^\perp$ is conditionally constant. Full conditional support and continuity make $\nabla F(X+z)-\nabla F(X)$ belong to $H$ for every $z\in H$, for almost every past. By full pre-jump support this holds for every $X\in\ran Q_-$. Since the range of a sum of positive semidefinite matrices is the sum of their ranges, $E=\ran Q_-+H$. Taking differences on each translate of $H$ now gives
+\begin{equation}\label{increment}
+ \nabla F(y+z)-\nabla F(y)\in H\qquad(y\in E,\ z\in H).
+\end{equation}
+
+Convexity and \eqref{growth} give $|(\nabla F(y))_i|\le c_i$ by taking one-sided slopes along every unit ray in the $i$th factor. For $y_i\ne0$, the secant from the point with $y_i$ replaced by zero gives
+\begin{equation*}
+ \frac{y_i}{|y_i|}\cdot(\nabla F(y))_i\ge c_i-\frac{2C}{|y_i|}.
+\end{equation*}
+Consequently if every component of $y$ is nonzero, the $i$th component of $\nabla F(ty)$ tends to $c_i y_i/|y_i|$ as $t\to\infty$.
+
+Fix $h\in H$ with $h_i\ne0$. Choose $y_j=2h_j$ whenever $j\ne i$ and $h_j\ne0$, and choose any nonzero $y_j$ at the other indices $j\ne i$. Take $y_i=v$ with $v$ and $v+h_i$ nonzero. Apply \eqref{increment} to $ty,th$ and let $t\to\infty$. The difference of the limiting gradients vanishes at all indices except $i$, since the two rays there have the same direction. Thus $H$ contains the vector supported in $E_i$ with value
+\begin{equation*}
+ \frac{v+h_i}{|v+h_i|}-\frac{v}{|v|}.
+\end{equation*}
+First take $v=-h_i/2$ to obtain the pure $h_i$ direction. Then take any nonzero $v\perp h_i$. Subtracting the pure $h_i$ term leaves a nonzero multiple of $v$, since $|v+h_i|>|v|$. Hence $E_i\subseteq H$. The opposite inclusion in the sum of active factors is immediate.
+\end{proof}
+
+For example, at a two-slot cut with product range the jump cannot have range $\{(v,-Uv):v\in L\}$ for a nonzero subspace $L$ and an isometry $U$ on it. The obstruction applies also when a pure contrast is the only increment on a pair of active axes and other axes change independently. A Gaussian increment with a strictly positive tilt has the required support even for singular covariance. The product assumption is essential to the proof because the rays used to isolate one slot must belong to the post-jump field range. This criterion alone gives no spectral reconstruction across gaps of a scalar overlap distribution.
+\end{document}

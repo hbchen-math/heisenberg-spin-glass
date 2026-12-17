@@ -1,0 +1,389 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\D}{\mathrm D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\fg}{\mathcal G}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\title[Conditional variance under radial precision mixtures]{A conditional Gaussian variance bound at all cuts of a radial Parisi equation}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A136}\par\smallskip
+{\raggedright\Large\bfseries A conditional Gaussian variance bound at all cuts of a radial Parisi equation\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Suppose negative powers of the field partition function along a radial Parisi equation admit Gaussian precision mixtures. In dimension at least two we bound the weighted martingale variance by a conditional variance given the Gaussian precision parameters. Revealing the parameters in time order gives a contraction at each jump of cumulative mass from $p$ to $p+q$, with squared maximal correlation bounded by $q/(p+q)$. These bounds telescope with exactly the required weights. At final tilt one, the thermal Hessian plus the path variance is bounded by an average of zero-field Hessians with added static Gaussian baths. We also address simultaneous displacement of the terminal atom and variation of the static thermal component.
+\par\endgroup\smallskip
+
+
+\section{The variance comparison}\label{sec:main}
+Let $D\ge2$ be an integer, $g,d>0$, and let $u$ be nonnegative, nondecreasing and right continuous on $[0,d)$. Choose a finite $\theta\ge u(d-)$ and put $u(d)=\theta$. Use the radial Parisi equation and associated diffusion
+\begin{align}
+ -\partial_t F_t&=\tfrac{g^2}{2}(\Delta F_t+u(t)|\nabla F_t|^2),\nonumber\\
+ \dd H_t&=g\dd W_t+g^2 u(t)\nabla F_t(H_t)\dd t,\qquad H_0=0.\label{eq:pde}
+\end{align}
+We assume $F_t$ radial with uniformly bounded positive-order spatial derivatives through order three, continuous in time and solving the backward equation in integral form. At a fixed finite $g$ these regularity assumptions hold for the scalar candidates in \textup{[\BookPlace{A097}{A097}]}. Write $F_t(h)=f_t(x)$ with $x=|h|^2/2$.
+
+Our additional assumption is the following precision representation at every $t>0$ in $[0,d]$, for each $q>0$:
+\begin{equation}\label{eq:mix}
+ e^{-q(f_t(x)-f_t(0))}=\int_{[0,\infty)}e^{-x z}\nu_{t,q}(\dd z)
+ \qquad(x\ge0)
+\end{equation}
+with $\nu_{t,q}$ a probability. For $q=0$ take $\nu_{t,0}=\delta_0$. This is equivalent to complete monotonicity of $f_t'$ by the Bernstein function characterization. In particular $f_t''\le0$. Theorem 1.1 of \textup{[\BookPlace{A145}{A145}]} gives a sufficient terminal criterion in dimension three. It holds for the free Pauli spin and constant nonnegative pair coefficients. Verification for every physical bath remains open.
+
+Let $\gamma_s$ be the centered Gaussian law of covariance $s I_D$, including $\gamma_0=\delta_0$, and put
+\[
+ \mu_{s,\theta}(\dd h)=
+ \frac{e^{\theta F_d(h)}\,\gamma_s(\dd h)}{\int e^{\theta F_d}\dd\gamma_s}.
+\]
+For any real square-integrable functional $A$ of the field path, set
+\[
+ M_t^A=\E[A\mid\ff_t],\qquad
+ \cR_u(A)=\int_0^d u(t)\dd\Var(M_t^A),
+\]
+where $\ff_t$ is the Brownian filtration. For smooth terminal functions $A=A(H_d)$ and the forward transition operator $P_{t,d}$, the martingale isometry gives
+$\cR_u(A)=g^2\int_0^d u(t)\E|\nabla P_{t,d}A(H_t)|^2\dd t$.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:mix} there is a probability $\pi_\theta$ on $[0,g^2 d]$, independent of $A$, such that
+\begin{align}
+ \operatorname{law}(H_d)&=\int\mu_{s,\theta}\,\pi_\theta(\dd s),\label{eq:law}\\
+ \cR_u(A)&\le\theta\int\Var_{\mu_{s,\theta}}(A)\,\pi_\theta(\dd s)
+ \qquad\text{for every }A\in L^2(\operatorname{law}(H_d)).\label{eq:main}
+\end{align}
+More generally, fix any partition $0=\tau_0<\dots<\tau_m=d$ and write
+\[
+ X_i=H_{\tau_i}-H_{\tau_{i-1}},\quad
+ \ell_i=g^2(\tau_i-\tau_{i-1}),\quad
+ \Sigma=\diag(\ell_1,\ldots,\ell_m),\quad \one=(1,\ldots,1)^\top .
+\]
+There exists a distribution $\Pi_\theta$ on symmetric $m$ by $m$ matrices $K$ satisfying
+\begin{equation}\label{eq:mat}
+ 0\preceq K\preceq\Sigma,\qquad K_{ij}\le0\ (i\ne j),\qquad
+ 0\le K\one\le\ell\quad\text{entrywise},
+\end{equation}
+such that, writing $\mu_{K,\theta}$ for the Gaussian of covariance $K\otimes I_D$ tilted by $\exp(\theta F_d(\sum_i X_i))$ and normalized, we have
+\begin{equation}\label{eq:vector}
+ \operatorname{law}(X)=\int\mu_{K,\theta}\,\Pi_\theta(\dd K),\qquad
+ \cR_u(A)\le\theta\int\Var_{\mu_{K,\theta}}(A)\,\Pi_\theta(\dd K)
+\end{equation}
+for all square-integrable functions $A=A(X)$.
+
+The same conclusions hold if \eqref{eq:mix} is known along step approximations, meaning that the terminal condition is fixed, step functions $u_k$ converge to $u$ in $L^1$, $0\le u_k\le\theta$ are nondecreasing and each corresponding field function at a jump satisfies \eqref{eq:mix} for its jump size.
+\end{theorem}
+
+The gain over $\theta\Var(A(H_d))$ is the entire variance of the conditional means, multiplied by $\theta$. The one-step Brascamp--Lieb estimate below also appears independently in \textup{[\BookPlace{A102}{A102}]}. For several steps, revealing only precision variables in time order allows one to avoid the additional radial differential inequality in \BookPlace{A102}{A102}.
+
+
+\section{A single precision observation}
+
+\begin{lemma}\label{le:channel}
+Take $p\ge0$, $q>0$, $s>0$ and a radial field $F(h)=f(|h|^2/2)$ satisfying \eqref{eq:mix} with measure $\nu_q$ at this $q$. Let $H$ have law proportional to $e^{pF}\gamma_s$. Observe $Z$ with conditional law
+\[
+ \Pp(Z\in\dd z\mid H=h)=e^{-x z+q(f(x)-f(0))}\nu_q(\dd z),
+ \qquad x=|h|^2/2 .
+\]
+For any square-integrable $A(H)$,
+\begin{equation}\label{eq:channel}
+ (p+q)\Var\big(\E[A(H)\mid Z]\big)\le q\Var(A(H)).
+\end{equation}
+If the law of $H$ is changed by a probability density ratio between $e^{-\eps}$ and $e^\eps$, keeping the same channel, the bound holds with the right side multiplied by $e^{2\eps}$.
+\end{lemma}
+\begin{proof}
+The case $p=0$ is immediate. For bounded real $a$ put $G(x)=\E[a(Z)\mid x]$. Differentiation for $x>0$ gives
+\begin{align}
+ \Var(Z\mid x)&=-q f''(x),\qquad
+ G'(x)=-\Cov(a(Z),Z\mid x),\nonumber\\
+ |G'(x)|^2&\le -q f''(x)\Var(a(Z)\mid x).\label{eq:score}
+\end{align}
+The prior density of $x$ is proportional to $e^{-V(x)}$ with
+\[
+ V(x)=x/s-p f(x)-(D/2-1)\log x,\qquad
+ V''(x)=-p f''(x)+(D/2-1)/x^2\ge -p f''(x).
+\]
+The one-dimensional Brascamp--Lieb inequality and \eqref{eq:score} imply
+\begin{equation}\label{eq:bl}
+ p\Var(G(x))\le q\,\E\Var(a(Z)\mid x).
+\end{equation}
+For completeness, restrict $x$ to $[\eps,R]$ and add $\delta x^2$ to $V$ for $\delta>0$. Solve $U''-V' U'=G-\E G$ with zero derivatives at both endpoints for this modified potential. One integration gives $U'$, and integration by parts gives
+\[
+ \Var G=-\E[G'U'],\qquad
+ \Var G=\E[(U'')^2+V''(U')^2].
+\]
+Hence $\Var G\le\E[(G')^2/V'']$. Applying \eqref{eq:score} and then removing the regularization and interval restriction proves \eqref{eq:bl} by bounded convergence. This also covers dimension two and points where $f''=0$.
+
+By total variance, $(p+q)\Var G\le q\Var(a(Z))$. Under the specified change of prior, the variance of the fixed function $G$ increases by a factor at most $e^\eps$, and that of $a(Z)$ decreases by a factor at most $e^\eps$. This follows by writing variance as a minimum over constants. Approximate an arbitrary square-integrable $a$ by truncation. Finally
+$\Cov(A(H),a(Z))=\Cov(A(H),G(x))$.
+Cauchy--Schwarz and the choice $a(Z)=\E[A(H)\mid Z]$ give \eqref{eq:channel} and its perturbation bound.
+\end{proof}
+
+\section{Revealing the precisions}
+Take a grid $0=t_0<t_1<\cdots<t_n=d$, levels $0\le p_1\le\cdots\le p_{n+1}=\theta$ and jumps $q_j=p_{j+1}-p_j$. Write $\mathbf P$ for the law of $gW$ on path space, with coordinate path $H$. Consider a path law $\mathbf Q$ with density proportional to
+\begin{equation}\label{eq:tilt}
+ \exp\left(\theta F_d(H_d)-\sum_{j=1}^n q_j G_j(H_{t_j})\right)
+\end{equation}
+relative to $\mathbf P$, where $G_j$ are radial fields as in Lemma~\ref{le:channel} with the respective representations at $q_j$. Draw independent $Z_j$ conditionally on the path with those channels at $H_{t_j}$. For zero jumps set $Z_j=0$. The joint law is proportional to
+\[
+ e^{\theta F_d(H_d)}\mathbf P(\dd H)
+             \prod_{j=1}^n e^{-Z_j |H_{t_j}|^2/2}\nu_j(\dd Z_j).
+\]
+Consequently the law of $H_d$ given all precisions is $\mu_{s,\theta}$, with $s=s(Z_1,\ldots,Z_n)\in(0,g^2d]$. Indeed Gaussian propagation adds $g^2(t_j-t_{j-1})$ to the variance and inserting the factor at $t_j$ adds $Z_j$ to its reciprocal.
+
+For the vector of increments on a fixed partition, refine the grid to include the partition points, adding zero jumps as necessary. Given all precisions, before the final tilt the fine increments are centered Gaussian with covariance $\widehat K\otimes I_D$ and $\widehat K$ satisfying \eqref{eq:mat} on the fine grid. In fact start with independent increments and insert the precisions in chronological order. At each new grid point, append an independent increment. For the current covariance $K'$ and $b=K'\one\ge0$, inserting the next precision $z$ at that endpoint replaces $K'$ by
+\[
+ K'-\frac{z b b^\top}{1+z\one^\top b}.
+\]
+Its row sums are $b/(1+z\one^\top b)$. This proves all the assertions by induction. Summing the fine increments over each coarse interval preserves \eqref{eq:mat}, giving a matrix $K$ as claimed. In particular $s=\one^\top K\one$.
+
+Let $\fg_j=\sigma(Z_i:1\le i\le j)$, $\fg_0$ trivial, and
+\[
+ B_j=\E[A\mid\fg_j],\qquad A_j=\E[A\mid H_t:0\le t\le t_j]
+\]
+under this joint law, for any $A=A(X)$. Past draws use only past fields, so conditional independence given the field history through $t_j$ gives $\E[A_j\mid\fg_i]=B_i$ for $i=j-1,j$. Suppose for each $j$ that, conditionally on $\fg_{j-1}$, $H_{t_j}$ has law within density ratios $e^{\pm\eps}$ of
+\begin{equation}\label{eq:prior}
+ \frac{e^{p_j G_j}\,\gamma_{s_j}}{\int e^{p_j G_j}\dd\gamma_{s_j}}
+\end{equation}
+for some $\fg_{j-1}$-measurable $s_j>0$. Then Lemma~\ref{le:channel} applied conditionally on $\fg_{j-1}$ gives
+\[
+ p_{j+1}\big(\Var B_j-\Var B_{j-1}\big)
+ \le e^{2\eps} q_j\big(\Var A_j-\Var B_{j-1}\big).
+\]
+Here the channel from the field history to $Z_j$ depends only on $H_{t_j}$. Projecting $A_j$ further onto $H_{t_j}$ conditional on $\fg_{j-1}$ leaves the channel output unchanged and can only decrease the input variance. The displayed inequality holds also at a zero jump. Moving the last term to the left gives
+$p_{j+1}\Var B_j\le p_j\Var B_{j-1}+ e^{2\eps}q_j\Var A_j$.
+By summing and using $\Var B_0=0$,
+\begin{equation}\label{eq:telescope}
+ \theta\Var B_n\le e^{2\eps}\sum_{j=1}^n q_j\Var A_j .
+\end{equation}
+The error factor is uniform in the number of cuts.
+
+If $u$ is the step function equal to $p_j$ on $[t_{j-1},t_j)$ and $G_j=F_{t_j}$, the law \eqref{eq:tilt} is the diffusion law in \eqref{eq:pde}. This follows by telescoping the heat steps, or by It\^o and Girsanov. Stopping that argument at $t_j$ leaves the last exponent $p_j F_{t_j}$ and only the previous cut factors. Conditioning on $\fg_{j-1}$ replaces those previous factors by Gaussian precisions. Thus \eqref{eq:prior} holds exactly. Also
+\[
+ \cR_u(A)=\sum_{j=1}^n p_j(\Var A_j-\Var A_{j-1})
+          =\theta\Var A-\sum_{j=1}^n q_j\Var A_j .
+\]
+By \eqref{eq:telescope} with $\eps=0$, this proves Theorem~\ref{th:main} in the step case with $\Pi_\theta$ the law of $K$ and $\pi_\theta$ that of $s$.
+
+
+\section{General paths}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $u_k$ be nondecreasing step functions with terminal value $\theta$, converging in $L^1$ to $u$. Use $F^k$ for the corresponding fields. Uniformly in space and time we have
+\begin{equation}\label{eq:approx}
+ \|F^k-F\|_\infty\le C\|u_k-u\|_{L^1} .
+\end{equation}
+Indeed the spatial Lipschitz bound is inherited from the terminal condition by the heat recursion. Subtract the equations and use the bounded drift $g^2u_k(\nabla F^k+\nabla F)/2$ and source $g^2(u_k-u)|\nabla F|^2/2$. The representation by the diffusion with that drift gives the estimate.
+
+Write $\mathbf Q^k$ for the diffusion law for $F^k,u_k$ and $\mathbf Q^\infty$ for the target law. These converge in total variation. In fact the target density relative to $\mathbf P$ is
+\begin{equation}\label{eq:lawcont}
+ \exp\left(\theta F_d(H_d)-u(0)F_0(0)-\int_{(0,d]} F_t(H_t)\dd u(t)\right)
+\end{equation}
+by It\^o's formula applied to $u(t)F_t(H_t)$ under $\mathbf P$ and the exponential martingale formula with bounded integrand. The step density has the analogous expression. The measures $\dd u_k$ with mass $u_k(0)$ added at zero converge weakly to the corresponding measure for $u$, by convergence in $L^1$ and equality of total masses. Therefore \eqref{eq:approx} gives pointwise convergence of the densities on continuous paths. They have a common integrable bound $C\exp(C\sup_t |H_t|)$.
+
+In the step-approximation hypothesis, take $G_j=F^k_{t_j}$ in \eqref{eq:tilt}, for the grid of $u_k$. Under \eqref{eq:mix} for the target fields themselves we may instead choose $G_j=F_{t_j}$. Denote the resulting law \eqref{eq:tilt} by $\widetilde{\mathbf Q}^k$. In both cases put $\delta_k=\max_j\|G_j-F^k_{t_j}\|_\infty\to0$. The density ratio with respect to $\mathbf Q^k$ lies between $e^{\pm2\theta\delta_k}$. Further, \eqref{eq:prior} holds with $\eps=4\theta\delta_k$. To check this last assertion, condition on $\fg_{j-1}$ in \eqref{eq:tilt}. The factors at previous cuts cancel exactly against the precision likelihoods, leaving Gaussian weights. Replace the fields at cuts $i\ge j$ by $F^k_{t_i}$, at cost at most $e^{\pm\theta\delta_k}$ before normalization. Integrating the future now gives the last tilt $p_j F^k_{t_j}$ by the step recursion. Replacing it by $p_j G_j$ costs at most $e^{\pm\theta\delta_k}$ again. Normalizing gives the claim.
+
+Fix a partition as in the theorem. Pass to a subsequence on which the laws of $K$ under the auxiliary models converge weakly on the compact set \eqref{eq:mat}, to $\Pi_\theta$ say. For bounded continuous $A=A(X)$ the first two moments under $\mu_{K,\theta}$ depend continuously on $K$ by Gaussian scaling and the Lipschitz bound. This proves the law assertion in \eqref{eq:vector} and gives convergence of $\Var B_n$ to the variance under $\Pi_\theta$ of $K\mapsto\int A\dd\mu_{K,\theta}$. For the right side in \eqref{eq:telescope}, the variances of the conditional expectations given the field history through $t$ converge uniformly over $t$ under total variation convergence of path laws. Indeed the conditional residual variance in expectation is the infimum of $\E|A-b|^2$ over measurable functions $b$ of this history bounded by $\|A\|_\infty$. The field filtration under the target law equals the Brownian filtration by \eqref{eq:pde}. The target variance $\Var(M_t^A)$ is continuous in $t$ by the Brownian martingale representation and vanishes at zero. Hence \eqref{eq:telescope} gives
+\[
+ \theta\Var_{\Pi_\theta}\!\left(\int A\dd\mu_{K,\theta}\right)
+ \le\int_{(0,d]}\Var(M_t^A)\dd u(t)=\theta\Var A-\cR_u(A).
+\]
+This yields \eqref{eq:vector}. Density of bounded continuous functions in the target $L^2$ extends the result, as both variance forms are bounded there. Taking $m=1$ proves \eqref{eq:law}--\eqref{eq:main}.
+\end{proof}
+
+
+\section{Covariance transport and the static component}\label{sec:transport}
+Use the Pauli conventions of \textup{[\BookPlace{A097}{A097}, \BookPlace{A004}{A004}]}, dimension three, $\lambda=g^2$, and the unit time circle with normalized Lebesgue measure. Let $(c,d,\xi)$ be a positive-endpoint scalar candidate with full support. Write $u(t)=\xi([0,t])$ on $[0,d)$, $z=\lambda(c-d)$, and $F_d(h)=\phi_z(h)$ for the log ordered one-spin trace with scalar pair coefficient $z/2$ and field $h\cdot\s$. A fixed physical source can also be included in $z$. The unreduced score is
+\[
+ \SSS(c,\xi)=F_0(0)-\tfrac{3\lambda}{4}
+             \left(\|c\|_2^2-\int_{[0,d]} t^2\xi(\dd t)\right).
+\]
+The support endpoint is used in both the recursion and $z$. For real even mean-zero $f$ let $\cT(f)$ be the reduced second-variation test of \textup{[\BookPlace{A097-t1.1}{A097}, Theorem 1.1]}, with thermal variation in units of $z$. In particular it is the supremum over $x\in\R$ of the minimum over overlap variations for the thermal velocity $(f+x)/\lambda$ in $c$.
+
+For $\theta>0$ define the single Gaussian step
+\[
+ \Phi^\theta(z,s)=\frac1\theta\log\int_{\R^3} e^{\theta\phi_z(y)}\gamma_s(\dd y).
+\]
+At $\theta=0$ use the ordinary expectation of $\phi_z$. At tilt one the Gaussian pairing identity gives $\Phi^1(z,s)=\phi_{z+s}(0)$. For all $\theta$ write $\D$ for differentiation in $z$ and $\partial_s$ for differentiation in $s$.
+
+Use a partition as in Theorem~\ref{th:main}. For $k=(k_1,\ldots,k_m)\in\R^m$ also write $k(t)=k_i$ on $(\tau_{i-1},\tau_i)$ and set
+\begin{align}
+ h_k(t)&=\int_0^t k(r)\dd r,\qquad
+ e_k=\ell\cdot k=\lambda h_k(d),\qquad s=\one^\top K\one,\nonumber\\
+ v_k&=k^\top K\one,\qquad
+ b_k=-\tfrac12\sum_{i<j}K_{ij}(k_i-k_j)^2\ge0.\label{eq:vk}
+\end{align}
+Use expectation over $K$ with law $\Pi_\theta$ in the next formula.
+
+
+\begin{theorem}\label{th:trans}
+Under the hypotheses of Theorem~\ref{th:main}, for every fixed partition and $\theta\ge u(d-)$,
+\begin{align}
+ \cT(f)\le\sup_{x\in\R}\inf_{k\in\R^m}
+ \bigg\{&\E_{\Pi_\theta}\!\left[
+ \big((\D_{f+x-e_k}+v_k\partial_s)^2+b_k\partial_s\big)
+                  \Phi^\theta(z,s)\right]\nonumber\\
+ &+\tfrac{3\lambda}{2}\int_{[0,d]}h_k(t)^2\xi(\dd t)
+      -\tfrac{3}{2\lambda}\big(\|f\|_2^2+x^2\big)\bigg\}.
+ \label{eq:bound}
+\end{align}
+The coefficients $v_k,b_k$ are held fixed under the derivatives. For $\theta=1$ the expression in the expectation is
+\[
+ \D_{f+x-k\cdot(\ell-K\one)}^2\phi_{z+s}(0)
+             + b_k \D_1\phi_{z+s}(0).
+\]
+In particular the one-interval choice $k=x/(\lambda d)$ gives the upper bound
+\begin{equation}\label{eq:dilation}
+ \cT(f)\le\sup_{x\in\R}
+ \left\{\int\D_{f+x s/(\lambda d)}^2\phi_{z+s}(0)\,\pi_1(\dd s)
+ -\tfrac{3}{2\lambda}
+   \left[\|f\|_2^2+x^2\!\left(1-\frac{\int t^2\xi(\dd t)}{d^2}\right)\right]\right\}.
+\end{equation}
+The coefficient of $x^2$ inside the last square brackets is strictly positive.
+\end{theorem}
+
+\begin{proof}
+Move each overlap location $t$ to $t+\eps h_k(t)$, preserving its mass. Write $\xi_\eps$ for the resulting law. This is increasing transport for sufficiently small $|\eps|$. Simultaneously take $c_\eps=c+\eps(f+x)/\lambda$. The pair coefficient is then $z_\eps=z+\eps(f+x-e_k)$ before the factor $1/2$.
+
+First, the second derivative of $\SSS(c_\eps,\xi_\eps)$ is an admissible upper trial for the minimized Hessian at $(f+x)/\lambda$. Here and below derivatives of this curve are at zero. For clarity, extend the horizon slightly beyond $d$ with terminal mass function one, which leaves the score unchanged by Gaussian pairing. In this fixed chart
+\[
+ \frac{u_\eps(t)-u(t)}\eps\dd t\ \longrightarrow\
+                  -h_k(t)\xi(\dd t)
+\]
+weakly as signed finite measures of uniformly bounded total variation. This follows by integrating a continuous test over every transported interval before averaging over $\xi$. The exact linear term for the mass change is proportional to its integral against $G(t)=\E|\nabla F_t(H_t)|^2-3t$. It is $o(\eps^2)$ because $G=0$ up to $d$, $G'(d)=0$ and the extra interval has length $O(|\eps|)$. The continuous quadratic kernel extension in \textup{[\BookPlace{A004-s3}{A004}, Section 3]} now gives precisely the second variation with that measure. This is an admissible test by weak approximation or the integrated-mass formulation of \textup{[\BookPlace{A097}{A097}]}. Equivalently the derivative of the analytically eliminated mass minimizes this same quadratic form.
+
+
+To compute the same derivative, realize transport on a fixed Gaussian walk by multiplying every increment in interval $i$ by $a_i(\eps)=\sqrt{1+\eps k_i}$. In the original time coordinate this leaves the levels of $u$ unchanged. Put
+\[
+ Y_\eps(X)=\phi_{z_\eps}\left(\sum_i a_i(\eps)X_i\right),\qquad
+ A=Y'_0(X),\qquad B=Y''_0(X).
+\]
+The first and second derivatives of the recursed value at zero field are
+\begin{equation}\label{eq:gauss}
+ \E A,\qquad \E B+\cR_u(A).
+\end{equation}
+Indeed for step $u$, include all the partition points as cuts. For a step of level $p$, differentiating $p^{-1}\log\E\exp(pY_\eps)$ gives the tilted mean of $Y'_\eps$ and then the tilted mean of $Y''_\eps$ plus $p$ times the conditional variance of $Y'_\eps$. This statement extends to $p=0$ by continuity. Iteration gives \eqref{eq:gauss} since the first derivatives are the successive martingale projections of $A$.
+
+We detail why this calculation passes to the continuous recursion. Use step approximations $u_j$ as in Theorem~\ref{th:main}, without requiring precision representations for these steps. At a fixed small $\eps$ the physical variance speed is $\lambda(1+\eps k(t))$ and the terminal payoff is $\phi_{z_\eps}$. The corresponding backward fields on the original time interval converge uniformly as in \eqref{eq:approx}. Their Lipschitz bounds and values at zero are bounded uniformly in $j$ and small $\eps$ by the one-site regularity in \textup{[\BookPlace{A004}{A004}, \BookPlace{A097}{A097}]} and Gaussian recursion. The base walk is still $gW$, and its tilted density is \eqref{eq:lawcont} with these fields evaluated on the walk multiplied increment by increment by $a_i(\eps)$. For each fixed $\eps$ the densities converge in total variation by the same proof as before and have a common bound $C\exp(C\sup_t|H_t|)$ on the base walk. The variables $Y'_\eps,Y''_\eps$ have polynomial growth in the coarse increments, uniformly for small $\eps$. Thus the step first and second derivatives converge pointwise for each $\eps$, applying the conditional-variance convergence argument of Theorem~\ref{th:main} with truncation. The errors after truncation are uniformly small by the common integrable bound and $\cR_{u_j}(A)\le\theta\Var(A)$.
+
+The limiting expressions are continuous in $\eps$ at zero. Indeed the backward fields vary continuously in the uniform norm there. Subtract the two equations as in \eqref{eq:approx}, using the bounded gradient and Hessian of the unperturbed solution for the change of variance speed, and the uniform continuity in the pair parameter supplied by the bounded terminal first derivative. Thus the limiting densities are continuous in total variation, and the same truncation argument applies. Integrating the bounded step second derivatives twice and passing to the limit proves \eqref{eq:gauss}.
+
+Apply \eqref{eq:vector} to $A$ and the law identity to $B$. The second expression in \eqref{eq:gauss} is bounded by
+\[
+ \E_{\Pi_\theta}\!\left[
+       \E_{\mu_{K,\theta}} B+\theta\Var_{\mu_{K,\theta}} A\right]
+ =\E_{\Pi_\theta}\!\left[\left.\frac{\dd^2}{\dd\eps^2}\right|_0
+             \Phi^\theta(z_\eps,a(\eps)^\top K a(\eps))\right].
+\]
+For the equality, first integrate over the centered Gaussian of covariance $K\otimes I_3$. The linear combination in $Y_\eps$ has scalar variance $a(\eps)^\top K a(\eps)$. Differentiating this variance once gives $v_k$. Twice gives
+\[
+ \tfrac12(k^\top Kk-\textstyle\sum_i k_i^2(K\one)_i)=b_k.
+\]
+The heat derivatives extend to variance zero by the bounded field derivatives at fixed parameters. The second derivative of the explicit penalty gives the last two terms in \eqref{eq:bound}. Taking the infimum over the transport velocities and then the supremum over the static thermal velocity proves \eqref{eq:bound}. For uniform dilation at level one, $e_k=x$, $v_k=x s/(\lambda d)$ and $b_k=0$. This proves \eqref{eq:dilation}. Strict positivity follows from full support.
+\end{proof}
+
+
+\begin{corollary}\label{co:moments}
+For the law $\Pi_1$ in \eqref{eq:bound} let $C_s$ be the zero-field thermal response at $z+s$, defined by $\D_l\phi_{z+s}(0)=\tfrac32\langle C_s,l\rangle$ for every thermal test $l$, and let $\bar C_s$ be its time average. Then
+\begin{align}
+ \E_{\Pi_1} C_s&=c,\label{eq:C}\\
+ \E_{\Pi_1}\big[(e_k-v_k)\bar C_s\big]&=
+        \lambda\int_{[0,d]}t h_k(t)\xi(\dd t)\qquad(k\in\R^m).\label{eq:C2}
+\end{align}
+In particular,
+\begin{equation}\label{eq:C3}
+ \E_{\Pi_1}[s\bar C_s]=\lambda\left(d\bar c-\int_{[0,d]} t^2\xi(\dd t)\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first derivative in \eqref{eq:gauss} obeys an equality after conditioning, since no variance is involved. At tilt one the conditioned derivative is $\D_{f+x-e_k+v_k}\phi_{z+s}(0)$. The first derivative of the score vanishes for these variations by stationarity and full support. Setting $k=0$ gives \eqref{eq:C}, and taking $f=x=0$ gives \eqref{eq:C2}. Taking all $k_i=1$ gives \eqref{eq:C3}.
+\end{proof}
+
+The rows of $K$ give a finer version of the scale in \eqref{eq:dilation}. Namely $a_i^*=(K\one)_i/\ell_i$ are nondecreasing in $i$, between zero and one. On the fine grid the updated row sums in the proof of Theorem~\ref{th:main} are multiplied by a common number in $(0,1]$ at each precision insertion, while each new increment starts with relative row sum one. Aggregation averages the ratios with weights given by the fine lengths, and the inequalities pass to weak limits. Thus the random step function $a^*$ satisfies
+\[
+ \E_{\Pi_1}[\bar C_s(1-a_i^*)]=
+ \frac1{\tau_i-\tau_{i-1}}\int_{\tau_{i-1}}^{\tau_i}
+                      \int_{[r,d]} t\,\xi(\dd t)\dd r
+\]
+by \eqref{eq:C2}. These identities constrain the joint law in the second-variation test. We have no general comparison of the zero-field Hessians in \eqref{eq:bound} with the full thermal penalty.
+
+
+\end{document}
+

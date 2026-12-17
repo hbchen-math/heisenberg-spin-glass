@@ -1,0 +1,250 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cT}{\mathcal T}
+\raggedbottom
+\title[Optimization over the endpoint]{Optimization over the endpoint of an overlap path\\ and a bound on the zero-frequency atom}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O036}\par\smallskip
+{\raggedright\Large\bfseries Optimization over the endpoint of an overlap path and a bound on the zero-frequency atom\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We test a formula that minimizes over the terminal covariance, then maximizes over a real physical bath and finally minimizes over paths with the chosen endpoint. It is strictly too small at sufficiently high temperature, even with only isotropic endpoints. The proof bounds the atom at zero of the stationary thermal spectrum by rescaling frequencies by the inverse temperature. The limiting problem is a spin rotating in a stationary Gaussian field. We also give a low-temperature obstruction for isotropic endpoints, a test for fixed static total kernels and a sign obstruction to unrestricted subtraction of a constant covariance.
+\par\endgroup\smallskip
+
+
+\section{The order of optimization}
+Use the pressure $p(\beta)$ of the mean-field Heisenberg glass with $\Sop=\boldsymbol\sigma/2$, independent standard Gaussian bonds above the diagonal divided by $\sqrt N$ and ordinary trace. Write $s=\beta^2/2$ and $c=1/4$. A real physical kernel is
+\[
+ B(u)=\int_{[0,\infty)} k_\omega(u)\,b(\dd\omega),\qquad
+ k_\omega(u)=\frac{\cosh(\omega(1/2-u))}{\cosh(\omega/2)}
+\]
+for a finite positive semidefinite matrix measure $b$. Use $J(B)=b(\{0\})$. Matrices added to kernels are constant in time. The spectral measure is unique by analytic continuation in $0<\operatorname{Re}u<1$ and Fourier uniqueness on the central line. The set $\cK$ of real physical kernels of mass $\tr B(0)\le3/4$ is compact in $L^2$. Compactify frequencies by adding $\infty$, with $k_\infty=0$ in $L^2$, and discard any limiting mass there.
+
+For $D\succeq0$, $\tr D\le c$, let $\cA_D$ be the increasing positive semidefinite paths $q$ on $[0,1]$ with $q(0-)=0$, $q(1)=D$. The recursion $\cR_q$ integrates Gaussian increments of covariance $\dd q(u)$ from the largest mass down by $u^{-1}\log\E e^{u\,\cdot}$, with expectation at zero. Write $\phi(Q,h)=\log Z_0(Q,h)$ for the one-spin ordered log trace with pair coefficient $Q$ and field $h$. Use
+\begin{align}
+ \cP_\beta(B+D,q)
+ &=\cR_q\big(z\mapsto\phi(sB,\beta z)\big)
+       -\frac{\beta^2}4\left(\|B+D\|_2^2-\int_0^1|q|^2\right),\label{pay}\\
+ V_\beta(D)&=\sup_{B\in\cK}\inf_{q\in\cA_D}\cP_\beta(B+D,q).
+ \label{V}
+\end{align}
+Norms in the integrals are Frobenius. Endpoint jumps at one can be approximated by jumps at masses tending to one, by linear growth of the physical log trace.
+
+The selected minimum in \textup{[\BookPlace{O014}{O014}]} concerns one pair $(B,D)$. We test the additional proposal $p(\beta)=\inf_D V_\beta(D)$. This differs both from fixing a path before maximizing over $B$ and from fixing the full kernel $B+D$ before minimizing, two orders tested in \textup{[\BookPlace{O046}{O046}]}.
+
+\begin{theorem}\label{main}
+Under the pressure inputs below there is $\beta_0>0$ such that for $0<\beta<\beta_0$,
+\[
+ \inf_{D\succeq0,\,\tr D\le c}V_\beta(D)
+ \ \le\ \inf_{0\le d\le c/3}V_\beta(dI)
+ \ \le\ V_\beta(I/12)\ <\ p(\beta).
+\]
+The strict upper estimate at $I/12$ persists if the bath set in \eqref{V} is restricted, for instance by $(B+D)(0)=cI$. At the other end of the temperature range,
+\begin{equation}\label{low}
+ \inf_{0\le d\le c/3} V_\beta(dI)\ \ge\ \beta^2/288
+\end{equation}
+also with this equal-time constraint. Thus the isotropic version is strictly too large for sufficiently large $\beta$.
+\end{theorem}
+
+At sufficiently small $\beta>0$ we use the agreement of the pressure with the annealed value and the representation
+\begin{equation}\label{anneal}
+ p(\beta)=\max_{C\in\cK}\Phi_\beta(C),\qquad
+ \Phi_\beta(C)=\phi(sC,0)-\frac{s}{2}\|C\|_2^2 .
+\end{equation}
+Every maximizer satisfies $C(0)=cI$ and the stationarity identity
+\begin{equation}\label{fixed}
+ C(u)=\cT(sC)(u),
+\end{equation}
+where $\cT$ is the uncentered one-spin two-mark function. We use the annealed representation of \textup{[\BookPlace{O046}{O046}, \BookPlace{O098}{O098}]}, which moreover bounds $\Phi_\beta$ by this value on the full real kernel space wherever the ordered trace is positive. We use the auxiliary-qubit construction of the physical log trace and marks, as in \textup{[\BookPlace{O046}{O046}, \BookPlace{O098}{O098}]}. These are earlier section inputs.
+
+For small $\beta$ the maximizer is unique even within the larger convex set of physical kernels with mass at most one. On this bounded set the ordered series and its first two derivatives in $L^2$ kernel directions converge absolutely and uniformly for the pair coefficient $sC$ with $s$ small. Bound a term with $m$ pairs by $2(C_1s\|C\|_2)^m/m!$, using the norms of the marks and integrating each pair separately. Differentiation costs at most the corresponding factorial factors. The series tends uniformly to two. Hence the Hessian of the log term in $\Phi_\beta$ in a direction $L$ is bounded in absolute value by $C_2s^2\|L\|_2^2$, and the negative quadratic term gives strict concavity. The mass bound one covers every $B+D$ of \eqref{V}. Rotation invariance gives $C_\beta(u)=c R_\beta(u)I$ at the maximizer, with $R_\beta(0)=1$.
+
+The mass-one jump path in \eqref{pay} integrates a constant Gaussian field before the logarithm. Pairing this field inserts precisely the added coefficient $sD$, so
+\begin{equation}\label{shortcut}
+ V_\beta(D)\le\max_{B\in\cK}\Phi_\beta(B+D).
+\end{equation}
+A strict gap follows as soon as $J(C_\beta)\not\succeq D$, by uniqueness and compactness. For $D=cvv^{\mathsf T}$, $|v|=1$, one needs only that $R_\beta$ is nonconstant. For $D=I/12$ we prove the stronger bound
+\begin{equation}\label{atom}
+ \boxed{\displaystyle \limsup_{\beta\downarrow0}\tr J(C_\beta)<1/4 .}
+\end{equation}
+Convergence in imaginary time to the constant $cI$ does not identify the limiting atom.
+
+\section{The scaled thermal spectrum}
+
+Write $R_\beta(u)=\int k_\omega(u)\,\pi_\beta(\dd\omega)$ with $\pi_\beta$ a probability measure on $[0,\infty)$. Let $\widehat\pi_\beta$ be the law of $\lambda=\omega/\beta$. 
+
+\begin{lemma}\label{limit}
+These rescaled laws are tight as $\beta\downarrow0$, and each weak limit $\pi$ has finite second moment. Put $r(t)=\int\cos(\lambda t)\,\pi(\dd\lambda)$. Let $Y_t$ be a real centered stationary Gaussian process in $\R^3$ of covariance $c\,r(t-t')I$. For $v\in\R^3$ write $[v]_\times w=v\times w$ and solve
+\begin{equation}\label{ode}
+ \dot U_t=[Y_t]_\times U_t,\qquad U_0=I .
+\end{equation}
+Then $U_t\in SO(3)$ and
+\begin{equation}\label{dyn}
+ r(t)=\tfrac13\E\tr U_t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed $\beta$ use auxiliary realizations with free exponent $D_0$, free fields $Y^a$ and full exponent $G=D_0+\beta\sum_a S^aY^a$. In the auxiliary calculation $Y^a$ denotes a bath operator. Approximate $\pi_\beta$ by finite probability measures, with one independent family for each axis and frequency. For a frequency of probability weight $w$, take $m$ qubits with exponent $\omega\tau^3/2$ and sum their $\tau^1$ with coefficients $\sqrt{cw/m}$ in the corresponding field, using Pauli matrices $\tau^a$. The free covariance at ordered times at separation $u$ tends to $C_\beta(u)$. First send multiplicities to infinity and then pass to the spectral approximation limit.
+
+At every finite approximation the correlator
+\[
+ \frac{1}{3c}\sum_a\frac{\Tr(e^{(1-u)G}S^a e^{uG}S^a)}{\Tr e^G}
+\]
+has a probability spectral measure on nonnegative energy gaps. Pairing the two orientations in an eigenbasis gives the kernels $k_\omega$. At interior times the correlator converges to $R_\beta(u)$ by the auxiliary construction and \eqref{fixed}. The spectral measures converge weakly to $\pi_\beta$ at fixed $\beta$, since compactification at infinity and Laplace uniqueness identify the finite-frequency part, and it has total mass one. In particular the real-time traces at $u=\ii t/\beta$ converge, using the bounded continuous boundary transform.
+
+The second moment of a finite spin gap measure is
+\[
+ \frac1{3c}\sum_a\langle [G,S^a]^*[G,S^a]\rangle_G\le C_3\beta^2
+\]
+for $\beta\le1$, uniformly in the approximations. Indeed $D_0$ commutes with the spin, and $\langle (Y^a)^2\rangle_G$ is uniformly bounded. For the latter assertion expand the Gibbs factor in the interaction, normalizing the trace by $2\Tr_{\rm bath}e^{D_0}$ with the bath trace only in the denominator. Every used qubit label must occur an even number of times including the two extra marks. Bound the absolute sums by pairings. Each pair costs a bounded sum of coefficient squares, and free normalized ordered traces are bounded by the products of the operator norms by Schatten H\"older. At order $j$ the resulting majorant is $\one_{\{j\ {\rm even}\}}(j+1)!!\, C_4^{j+2}/j!$. The full normalized partition function is at least one by convexity in the coupling and zero free expectation. Lower semicontinuity proves the uniform second moment bound for $\widehat\pi_\beta$. The limiting Gaussian process has a continuous version by the second moment bound and the Gaussian fourth moment estimate on increments.
+
+At fixed $t\ge0$ the spectral side of the boundary transform tends to $r(t)$ since
+\[
+ k_\omega(\ii t/\beta)=
+     \frac{e^{-\ii \omega t/\beta}+e^{-\omega}e^{\ii\omega t/\beta}}
+              {1+e^{-\omega}},
+\]
+and $\omega\to0$ in probability. On the operator side expand the Gibbs factor about $D_0$ in imaginary time, and use the interaction picture for the two unitary factors:
+\[
+ W_t=e^{-\ii tD_0/\beta}e^{\ii tG/\beta},\qquad
+ \dot W_t=\ii\sum_a S^a Y^a(t) W_t,\qquad
+ Y^a(t)=e^{-\ii tD_0/\beta}Y^a e^{\ii tD_0/\beta}.
+\]
+Thus $e^{-\ii tG/\beta}S^a e^{\ii tG/\beta}=W_t^* S^a W_t$. For $j$ Gibbs marks and $k,l$ unitary marks the bound in the preceding paragraph becomes, with $n=j+k+l$,
+\[
+ \one_{\{n\ {\rm even}\}} (n-1)!!\, C_5^n
+ \frac{\beta^j t^{k+l}}{j!k!l!}.
+\]
+For $n=0$ use $(-1)!!=1$. The conjugated individual Pauli matrices still have norm one and are off diagonal in the free basis. The sum is finite uniformly at fixed $t$. The terms with $j>0$ vanish as $\beta\downarrow0$, also in the denominator.
+
+In the remaining terms the limit in multiplicity leaves only pairings of distinct labels. Indeed at fixed order every appearance of a label four or more times gives a factor tending to zero by the coefficient bound $O(m^{-1/2})$. The contraction of two fields on one axis at real times $t_1,t_2$ is $c$ times the integral of the displayed boundary transform at $t_1-t_2$, or its conjugate depending on the order. The spectral approximations give these integrals at fixed $\beta$. Along the rescaled subsequence both orders tend to $c\,r(t_1-t_2)$. Thus every remaining coefficient is the Wick coefficient of the real process $Y_t$ in the statement. Absolute summability also justifies this expansion for the Gaussian process by Gaussian moments.
+
+The limiting spin evolution is therefore obtained by replacing the auxiliary fields by $Y_t$ in the differential equation for $W_t$. The commutation relations $[S^a,S^b]=\ii\sum_d\varepsilon_{abd}S^d$ show that conjugation rotates the spin components by \eqref{ode}, up to an overall change of sign of $Y_t$ which has the same law. The normalized free spin trace pairs the components by $cI$. Averaging the three correlations proves \eqref{dyn}.
+\end{proof}
+
+\section{A bound on the invariant component}
+
+\begin{theorem}\label{rot}
+For every probability measure satisfying the hypotheses and identity of Lemma~\ref{limit}, one has $\pi(\{0\})<1/3$.
+\end{theorem}
+
+\begin{proof}
+Let $\alpha=\pi(\{0\})$. If $\alpha=0$ the claim holds. Otherwise write $Y_t=h+Z_t$, where $h$ is a Gaussian vector of covariance $c\alpha I$ and $Z_t$ is independent with covariance $c(r(t-t')-\alpha)I$. The law of $h$ has a density. Work on the continuous path space of $Z$ with its stationary law $\mathbb P$, time shift $\theta_t$, and real separable Hilbert space $\mathcal H=L^2(\mathbb P;\R^3)$. For fixed $h$ the rotations $U_t^h(\omega)$ driven by $h+Z_t(\omega)$ satisfy the composition rule
+\[
+ U_{t+s}^h(\omega)=U_s^h(\theta_t\omega)U_t^h(\omega).
+\]
+Accordingly $L_t^h f(\omega)=(U_t^h(\omega))^{\mathsf T} f(\theta_t\omega)$ is a strongly continuous orthogonal group. Strong continuity follows first for bounded continuous cylinder functions by dominated convergence, then by density. Let $\Pi_h$ denote projection onto its fixed subspace. The mean ergodic theorem gives
+\[
+ \Pi_h f=\lim_{T\to\infty}\frac1T\int_0^T L_t^h f\,\dd t
+ \quad\text{in }\mathcal H .
+\]
+In particular $h\mapsto\Pi_h f$ is strongly measurable since the finite averages are continuous in $h$.
+
+We claim that for almost every $h$ and every two fixed vectors $f,g$ of this group,
+\begin{equation}\label{cross}
+ \E_Z(f\times g)=0 .
+\end{equation}
+First compare $f$ invariant at $h$ with $g'$ invariant at $h'$. The scalar product $\langle f,(L_t^{h'}-L_t^h)g'\rangle$ is zero for every $t$. Divide by $t$ and let $t\downarrow0$. The difference quotient of the two rotation transposes converges pointwise to $-[h'-h]_\times$, with operator norm bounded by $|h'-h|$ by variation of constants and orthogonality. Translation of $g'$ is strongly continuous. It follows that
+\[
+ \langle f,[h'-h]_\times g'\rangle=0 .
+\]
+Take a countable dense set $g_j$ of $\mathcal H$. Along each coordinate line the functions $h\mapsto\Pi_h g_j$ are approximately continuous at almost every point, by one-dimensional differentiation and Fubini. Thus for almost every $h$, each $j$ and each coordinate vector $e_a$, there are nonzero $t_n\to0$ with $\Pi_{h+t_n e_a}g_j\to\Pi_h g_j$ in $\mathcal H$. Use these projections for $g'$ and divide the last display by $t_n$. By density the resulting identity holds for every invariant $g$ at $h$, for each coordinate. This proves \eqref{cross}.
+
+Put $a_j=\Pi_h e_j$ for the three constant basis vectors, and let $A_h(\omega)$ have these columns. This matrix is almost surely a contraction in operator norm, since it is the $L^2$ limit of averages of rotation transposes. Bounded invariant vectors are closed under pointwise cross products by the rotation property. In \eqref{cross} take $f=a_j$ and $g=a_i\times a_j$. The vector $a_j\times(a_i\times a_j)$ is itself invariant. Pairing its zero expectation with $e_i$, then replacing $e_i$ by its projection, gives
+\[
+ 0=\E_Z a_i\cdot(a_j\times(a_i\times a_j))
+   =\E_Z |a_i\times a_j|^2.
+\]
+Hence $A_h$ has rank at most one almost surely and $\tr A_h\le1$. Averaging \eqref{dyn} over $[0,T]$ and letting $T\to\infty$ gives $3\alpha=\E_{h,Z}\tr A_h\le1$ by the cosine transform and the mean ergodic theorem.
+
+If equality held, $A_h$ would almost surely be a rank-one orthogonal projection, since a real rank-one contraction of trace one has that form. Invariance gives $A_h(\theta_t\omega)=U_t^h(\omega)A_h(\omega)$ simultaneously for rational $t$ outside a null set. For a projection $vv^{\mathsf T}$ the product $U_t^h vv^{\mathsf T}$ has trace one only if $U_t^h v=v$. Continuity and \eqref{ode} force all $Y_t$ along the trajectory to be collinear with this nonzero vector. But at $\alpha=1/3$ there is positive spectral mass away from zero and also at zero. Thus some $t$ has $-1<r(t)<1$. The pair $(Y_0,Y_t)$ has a nonsingular Gaussian law and is almost surely not collinear. This contradiction proves strictness.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{atom} and the high-temperature claim]
+Take a subsequence realizing the limsup of $\tr J(C_\beta)$ and then a weakly convergent subsequence of the scaled laws. The closed set $\{0\}$ gives
+\[
+ \limsup_{\beta\downarrow0}\tr J(C_\beta)
+ =3c\limsup_{\beta\downarrow0}\widehat\pi_\beta(\{0\})
+ \le3c\,\pi(\{0\})<c
+\]
+by Theorem~\ref{rot}. Now \eqref{shortcut} and the compactness argument following it apply at $D=I/12$. By the strict inequality in \eqref{atom}, the endpoint can even be chosen with trace slightly less than $1/4$ and still isotropic.
+\end{proof}
+
+\section{Low temperatures and changing the domain}
+
+\begin{proof}[Proof of \eqref{low}]
+Take $D=dI$, $0\le d\le c/3$, a unit vector $v$, $E=vv^{\mathsf T}$, and $B=(c-d)E$. The static Gaussian representation and compression to spin $v/2$ give
+\[
+ \phi(sB,\beta z)\ge \beta v\cdot z/2+\beta^2(c-d)/8 .
+\]
+Write $u=v^{\mathsf T}(\int_0^1q)v\le d$. The recursion of the linear term adds $\beta^2 (d-u)/8$. Using $\int_0^1 |q|^2\ge u^2$, every path gives
+\[
+ \cP_\beta(B+D,q)\ge
+ \frac{\beta^2}{4}\big(2c(c-u)-c^2-2d^2+u^2\big)
+ =\frac{\beta^2}{4}\big((c-u)^2-2d^2\big)
+ \ge\frac{\beta^2}{288}.
+\]
+If the equal-time convention is required, add $(c-d)k_\omega(I-E)$ to $B$ and let $\omega\to\infty$. The same compression bound holds with this additional physical bath, by first compressing in a finite auxiliary realization. The added modes transverse to $v$ give zero compressed interaction. The quadratic penalty tends to the previous one independently of $q$. This proves the bound also under that convention. The true pressure grows at most linearly as $\beta\to\infty$, for example by the Gaussian matrix norm bound on the bond Hamiltonian.
+\end{proof}
+
+\subsection{Keeping a static total kernel fixed}
+The preceding test chooses the bath \emph{after} the endpoint. If a constant total kernel $P\succeq0$ is fixed first, the minimizer has more freedom. In fact there exists $0\preceq D\preceq P$ with $\tr D\le c$ for which the path jumping to $D$ at zero gives
+\begin{equation}\label{water}
+ \cP_\beta(P,q)\le\log2+\frac{\beta}{2}\sqrt{\tr P}.
+\end{equation}
+Indeed for $B=P-D$ constant the recursion is expectation in $z\sim N(0,D)$ of the log of
+$\E_g\,2\cosh(\beta|B^{1/2}g+z|/2)$, with $g$ standard Gaussian. The log moment bound for a Gaussian Lipschitz function gives
+\[
+ \cP_\beta(P,q)\le \log2+\frac{\beta}{2}\sqrt{\tr P}
+   +\frac{\beta^2}{4}\big(2c\lambda_{\max}(P-D)-|P|^2+|D|^2\big).
+\]
+Here the Lipschitz constant at fixed $z$ is $\beta\sqrt{\lambda_{\max}(B)}/2$ for the exponent $\beta|B^{1/2}g+z|/2$, and averaging its mean uses Cauchy--Schwarz. If $\tr P\le c$ take $D=P$. Otherwise choose $a>0$ with $\tr(P-aI)_+=c$ and take $D=(P-aI)_+$. In an eigenbasis of $P$, $|P|^2-|D|^2=2a\tr D+|P-D|^2$, whereas $\lambda_{\max}(P-D)=a$. This proves \eqref{water}. At $P=cI$ the choice is $D=I/12$ and the parenthesis equals $-1/12$. This explains why the fixed static total kernel does not supply a quadratic lower bound. The obstruction for general time-dependent $P$ with $P-D$ required physical is different. The earlier section \textup{[\BookPlace{O046}{O046}]} constructs kernels with no static atom that approximate a static rank-one trial.
+
+\subsection{Signed subtraction}
+One could try to remove the zero-frequency restriction by allowing $P-D$ outside the physical cone and continuing the ordered trace. The continuation fails positivity already for a constant kernel. For $a>0$,
+\begin{equation}\label{signed}
+ Z_0(-aI,0)=2(1-a/2)e^{-a/4}.
+\end{equation}
+For a positive scalar $v$ one has $Z_0(vI,0)=2\E\cosh(\sqrt{2v}|g|/2)=2(1+v/2)e^{v/4}$, by the radial Gaussian integral in dimension three. Both sides are entire in $v$ by the pair series, proving \eqref{signed}. With $P=0$ and $D=I/12$ one gets $a=s/12>2$ when $\beta>\sqrt{48}$. If $P(0)=cI$ is required, take $P=c k_\omega I$ at large finite $\omega$. Continuity of the ordered series in $L^1$ gives the same negative sign, also on a neighborhood of the zero field. A Gaussian jump at zero with this endpoint therefore encounters a negative trace with positive probability. The real logarithmic recursion is undefined there.
+
+The tests distinguish the selected path minimum from an optimization over all endpoints. They do not exclude a principle restricted to stationary pairs, or a different extension of the one-spin problem accompanied by a separate proof of positivity and of comparison with the quantum pressure.
+
+\end{document}

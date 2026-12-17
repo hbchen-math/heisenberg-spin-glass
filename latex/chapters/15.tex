@@ -1,0 +1,380 @@
+\chapter{Recovering the physical cascade}\label{ch:15}
+
+Make three independent preparations of the spin system with the same bonds. At each site measure a uniformly chosen Pauli component, choosing the axes afresh for each preparation. Multiply the signed unit vector obtained in this way by three. If the three lists of vectors are regarded as point clouds with labelled points, one can ask two questions. To what extent do the clouds agree after the best orthogonal change of coordinates? Will the changes of coordinates obtained by comparing them in pairs compose correctly?
+
+The first question concerns singular values. For the second we must keep the orientations even if all three singular values of each comparison are equal. There is also a preliminary difficulty. The scalar path which occurs in the computation of the pressure describes an auxiliary hierarchy. Why should the experiment with the original bonds see that hierarchy? The answer will use observables with a chain of bonds inserted between the two ends of the measurement. The crucial experiment in the proof is to give one of the two ends twice the multiplicity of the other.
+
+\section{The law of the experiment}
+
+In the classical even mixed Ising models, Aronow and Lopatto \cite[Theorems~1.1--1.3]{AL} obtain an independent sign for each replica at zero field. Here a replica carries a whole orthogonal frame. Chapter~\ref{ch:17} explains why one must condition on the matrix history to identify its joint law.
+
+All marks in this chapter are in Pauli units. Use the effects $(I\pm\sigma^a)/6$ and outcomes $y=\pm3e_a$ of Chapter~\ref{ch:02}. Write $W_{pr}=G_{pr}/\sqrt N$ off the diagonal, with $W$ symmetric and $W_{pp}=0$. \symdef{15:polynomials}To distinguish the polynomials from the uniform cascade, put
+\begin{equation*}
+ \mathsf U_0=1,\qquad \mathsf U_1(x)=x,\qquad
+ \mathsf U_{n+1}(x)=x\mathsf U_n(x)-\mathsf U_{n-1}(x).
+\end{equation*}
+\symdef{15:chains}For replicas $i\ne j$ set
+\begin{equation*}
+ V_{n,ij}^{(N)}=\frac1N\sum_{p,r\le N}
+     \mathsf U_n(W)_{pr}y_{p,i}y_{r,j}^{\mathsf T}.
+\end{equation*}
+In particular $V_{0,ij}^{(N)}=R_{ij}^{(N)}$. Retain the scalar interval of Chapter~\ref{ch:08}, including its open extension past $8.20$. \symdef{15:scalar}For the corresponding scalar solution define
+\begin{align*}
+ M&=\int_0^1 c(t)\dd t,\qquad d=q(1-),\qquad
+ \xi=\operatorname{Law}(q(U)),\qquad U\ \text{uniform on }[0,1],\\
+ a(x)&=\xi([0,x]),\qquad
+ L(x)=M-\int_{[0,d]}\max(x,z)\,\xi(\mathrm dz),\\
+ \chi&=L(0),\qquad b_*=L(d)=M-d,\qquad
+ P_n(x)=(n+1)\int_0^x L(v)^n\dd v .
+\end{align*}
+Here $a(x)$ denotes a distribution function, locally in this chapter. Take the right-continuous version of $q$ and set $q(u)=d$ for $u\ge1$.
+
+\begin{theorem}[Physical replicas, \caverify]\label{15:physical}
+Fix $\beta\ge0$ in the scalar interval and let $\beta_N\to\beta$ deterministically. Take the Gibbs replicas at $\beta_N$, conditionally independent given the disorder. Under the joint law of disorder and measurements,
+\begin{equation}\label{15:array}
+ \big(V_{n,ij}^{(N)}\big)_{n,i\ne j}
+ \ \Longrightarrow\
+ \big(g^n P_n(q(U_{ij}))\,O_iO_j^{\mathsf T}\big)_{n,i\ne j},
+ \qquad g=\beta/4 .
+\end{equation}
+\symdef{15:frames}Here $(U_{ij})$ is the uniform cascade and the $O_i$ are independent Haar matrices in $\mathrm O(3)$, independent of the cascade. At $\beta=0$ take $q\equiv0$ and $g^0=1$. Convergence holds on every finite list, in all polynomial moments, and in the corresponding ordered moments with the vectors replaced by equal-time spin operators.
+\end{theorem}
+
+In particular $Z_{ij}^{(N)}=\|R_{ij}^{(N)}\|_F^2/3$ converges in law to $q(U_{ij})^2$. Even when the latter has a diffuse part, the optimizing polynomial states of Chapter~\ref{ch:13} recover all its moments by the replica readout there. Compact moment determinacy then recovers $\xi$ by the positive square root, and $q$ by taking its quantile. This makes the physical content of the scalar solution testable in a different variational problem.
+
+\section{The chain identities}
+
+We specify which information about the selected solution enters the argument. In particular, knowledge of the value of the pressure and uniqueness of the scalar equations would leave some of the following hypotheses unchecked.
+
+\begin{proposition}[Static diagonal and measured insertions, \caverify]\label{15:transfer}
+For the physical sequences of Theorem~\ref{15:physical} with $\beta>0$ the one-label thermal kernel is $c I_3$, its zero spectral atom is $d I_3$, $M>d$, and $q(0)=0$. \symdef{15:labels}In any subsequential measured limit the overlaps of distinct replicas admit a representation $R_{ij}=X_i^*X_j$ with $X_i:\R^3\to\ell^2$ conditionally independent with a common random directing law, and
+\begin{equation*}
+ X_i^*X_i=d I_3\quad\text{almost surely}.
+\end{equation*}
+\symdef{15:static}Write $\ell(u)=L(q(u))$. For $m=n+1$ put
+\begin{equation}\label{15:alpha}
+ \alpha_n=\chi^m+\int_0^1(\chi^m-\ell(u)^m)\frac{\dd u}{u^2}.
+\end{equation}
+\symdef{15:recursion}Define $S_{ii}=M I_3$, $S_{ij}=R_{ij}$ for $i\ne j$, and $T_{n,ii}=\alpha_n I_3$, $T_{n,ij}=g^{-n}V_{n,ij}$ for $i\ne j$. Thus $T_0=S$. If $\mathcal F_r$ records all pair marks of the first $r$ replicas, then, for $i,j\le r$,
+\begin{equation}\label{15:rec}
+ T_{n+1,ij}=\sum_{k=1}^r S_{ik}T_{n,kj}
+   -r\,\E[S_{i,r+1}T_{n,r+1,j}\mid\mathcal F_r].
+\end{equation}
+At any support point of the observations on a finite group of replicas one can also use a synchronized grouped component with those observations fixed, including the inserted chains.
+\end{proposition}
+
+\begin{proof}
+Use \BookPlace{P205-t3.1}{[P205, Theorem~3.1]} for the zero atom and the diagonal of the directing maps, and \BookPlace{P026-t1.1}{[P026, Theorems~1.1 and~1.2]} for the two insertions. Here one must use two different observation conventions. For \eqref{15:rec} take groups of size one and observe all marks among the first $r$ labels. The conditional expectation of each observed chain in the recursion is then the chain itself. For the support conclusion observe all overlaps but retain the chains only within groups, taking one group the size of the prescribed configuration.
+
+For the common scalar hypotheses use \BookPlace{P118-t5.1}{[P118, Corollary~5.1]}. Both one-sided selections for each signed probe and each transferred one-label mark have the pressure value at zero deformation. The ordered equation, stationarity, stability and path minimum hold on each such selection. Reality, strict separation and scalar uniqueness therefore give the same scalar pair for all of them. This fixes the one-label words and gives both probe slopes. The reduced endpoint and $M>d$ are properties of that scalar solution. For the remaining spectral hypotheses in the static diagonal theorem use \BookPlace{P025-s7}{[P025, Section~7]}. A constant $c$ would equal one. Its centered kernel would supply a static Gaussian of variance $g^2(1-d)>0$ since $3d\le1$ by the terminal moment bound. A nonzero field gives positive spectral weight off zero in a transverse spin, which persists after the positive tilt, contradicting constancy. The second spectral moment estimate there uses only bounded centered mass and a terminal field with finite second moment, supplied by the bounded drift and finite covariance clock. Thus the extension clause of the static diagonal theorem applies. The localized path estimates and tagged identities needed when changing weights are proved in \BookPlace{P026-s3}{[P026, Sections~3 and~4]}.
+
+For later use, the precise signed slope in the direction
+$\sum_{p,r}\mathsf U_n(W)_{pr}\,\sigma_p^{\mathsf T}Y\sigma_r$,
+$n\ge1$, $Y$ real symmetric, is
+\begin{equation}\label{15:slope}
+ g^n\tr(Y)\left(\alpha_n+\sum_{k\in\Z\setminus\{0\}}\widehat c(k)^{n+1}\right),
+ \qquad
+ \widehat c(k)=\int_0^1 e^{-2\pi\mathrm i kt}c(t)\dd t .
+\end{equation}
+The expression for the static term agrees with \eqref{15:alpha} since
+$\ell(u)=M-uq(u)-\int_u^1 q(v)\dd v$. Replacing $\beta$ by $\beta_N$ changes the quenched pressure at each fixed probe by $O(|\beta_N-\beta|)$, by the uniform norm estimate on the interaction per spin. In a bulk with finitely many sites removed, retaining the old denominator scales $W$ by a factor tending to one, an $o(1)$ change of each fixed polynomial in mean operator norm. Hence the same squeezing by the right and left secants works for all these sequences.
+\end{proof}
+
+The distinction between the two conclusions is important. Equation~\eqref{15:rec} holds under the original law. Synchronization is available in an auxiliary component selected at a prescribed observation. We shall only use this second conclusion to infer restrictions on the support.
+
+The implication proved below is valid at any $g>0$ for which the conclusions of Proposition~\ref{15:transfer} hold with fixed scalar words and the grouped thermal, field and chain identities of \eqref{15:fullpower} and \eqref{15:cut}--\eqref{15:slotgraph}. In particular it is immaterial how the diagonal chain coefficients were identified. The proof uses no density hypothesis on $\xi$ and no assertion that the stability bound is attained.
+
+Here are details on passing between measurements and operators. For each fixed $n$, the matrix $J_n$ obtained by summing products of $W$ along simple paths of length $n$ between the indicated vertices satisfies $\|J_n-\mathsf U_n(W)\|_{\op}\to0$ in every finite $L^p$, with $J_0=I$, by \BookPlace{P026-t2.1}{[P026, Lemma~2.1]}. The norm of an entry of a chain observable with site matrix $D$ is bounded by $9\|D\|_{\op}$ in the measurement experiment. The operator bound follows as well by factoring through the column of the $N$ site operators, whose norm for a fixed axis is $\sqrt N$. The Wigner norm bounds thus give uniform integrability to every fixed power, and each coordinate of a limiting array has bounded support.
+
+For a product of $k$ normalized simple paths fix a pattern of coincidences with $v$ vertices and $e$ distinct edges. An edge of multiplicity $b$ with $h$ internal Gaussian contractions costs $N^{-(b-h)}$ and leaves $b-2h$ derivatives with respect to its $W$ entry. Derivatives of any fixed order of the normalized spin trace are bounded uniformly by Duhamel expansion and trace H\"older. For measured words sum first over unused outcomes. At a repeated site the sum of a bounded function of the outcome times its effect is a bounded operator, so the same bound applies. The total is $O(N^{v-e-k})$. Since $v-e$ is at most the number of connected components, all patterns with an intersection between paths cost $O(N^{-1})$. For disjoint paths the first moment of each effect gives precisely the desired Pauli matrix. At length zero the two ends live in distinct replicas. This proves the ordered moment comparison, even for products whose finite-volume factors fail to commute.
+
+We can settle $\beta_N\to0$ by a direct comparison. Fix one entry of one chain and $\delta>0$. On $\|W\|_{\op}\le3$, in the tracial experiment the probability $p_0$ that this entry exceeds $\delta$ in absolute value is at most $2e^{-c_n N\delta^2}$ for some $c_n>0$. Indeed, condition on the first list. The entry is a linear combination of independent centered bounded variables from the other list, with coefficient vector of norm at most $3\|\mathsf U_n(W)\|_{\op}/\sqrt N$. Use the exponential bound for sums of bounded independent variables. The ordered moment comparison above is valid also along these sequences since it requires only bounded couplings.
+
+Write $p_G$ for the event probability in the two Gibbs copies conditional on the bonds. The relative entropy of the two measured copies against the tracial experiment is bounded above by $2(N\log2-\mathcal S(\rho_{N,G}))$. Indeed, condition on the axes and take the diagonal in that product basis, which increases entropy by concavity. Grouping the outputs according to the event therefore gives
+\begin{equation*}
+ p_G\log(1/p_0)\le 2(N\log2-\mathcal S(\rho_{N,G}))+\log2
+\end{equation*}
+when $p_0>0$, and $p_G=0$ if $p_0=0$. The mean entropy deficit divided by $N$ is $\beta_N p_N'(\beta_N)-p_N(\beta_N)+\log2=O(\beta_N^2)$ by \eqref{03:unif}. Since $\P(\|W\|_{\op}>3)\to0$, the entry tends to zero in probability. Uniform integrability proves the assertion on moments.
+
+\begin{lemma}\label{15:scalar}
+For all $n\ge0$,
+\begin{equation}\label{15:ident}
+ \alpha_n=\chi^{n+1}+\int P_n(x)\,\xi(\mathrm dx),
+ \qquad
+ M\alpha_n-\alpha_{n+1}=\int xP_n(x)\,\xi(\mathrm dx).
+\end{equation}
+If $d>0$, $L$ is strictly decreasing on $[0,d]$. \symdef{15:threshold}For $b_*<t<\chi$ write $y(t)=L^{-1}(t)$ and $w(t)=1/a(y(t))$. Then
+\begin{equation}\label{15:density}
+ \frac{\alpha_n}{n+1}=\int_0^{b_*}t^n\dd t+\int_{b_*}^\chi t^n w(t)\dd t,
+ \qquad
+ \frac{P_n(x)}{n+1}=\int_{L(x)}^\chi t^n w(t)\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The derivative $L'=-a$ holds almost everywhere. Right continuity of $q$ at zero implies $a(x)>0$ for $x>0$. The change of variables $t=L(x)$ is bi-Lipschitz away from zero, and monotone convergence gives the last integral. In \eqref{15:alpha} write the difference of powers as an integral of $m t^{m-1}$ between the two levels. Except on a null set of thresholds, $\ell$ first falls to $t$ at $a(y(t))$. Hence the coefficient above $b_*$ is $1+\int_{a(y(t))}^1 u^{-2}\dd u=w(t)$. This gives the first density formula. Integrating $P_n$ against $\xi$ gives the same density less the contribution from $\chi^m$, since $(1-a(y(t)))w(t)=w(t)-1$.
+
+For the remaining relation put $h(v)=M-v-L(v)=\int(z-v)_+\,\xi(\mathrm dz)$. Interchanging integrals gives
+\begin{align*}
+ \int\big(P_{n+1}(x)-(M-x)P_n(x)\big)\,\xi(\mathrm dx)
+ &=\int_0^d\big((1-a)L^m+ma h L^{m-1}\big)\dd v\\
+ &=h(0)\chi^m .
+\end{align*}
+Indeed the integrand is $-(hL^m)'$ and $h(d)=0$. Since $h(0)=M-\chi$, substitution proves \eqref{15:ident}. The degenerate case $d=0$ follows directly.
+\end{proof}
+
+For $\beta>0$ with $d=0$, Proposition~\ref{15:transfer} makes every off-diagonal overlap zero. Induction in \eqref{15:rec} gives the same assertion for each chain and proves Theorem~\ref{15:physical} in this case. In the rest of the proof $d>0$.
+
+\section{A pair with one repeated label}
+
+Fix a point of the support of $(R_{12},V_{1,12},\ldots)$ and denote its entries by $R,V_1,\ldots$. It can be extended to a support point on $1,1',2$ with $R_{11'}=dI_3$ and $R_{1'2}=R$. Indeed, in the directing representation, almost surely later maps approach $X_1$ arbitrarily closely in Hilbert--Schmidt norm by separability and conditional independence. This approximation of the two overlaps is an event of the overlap array alone. Intersect it with any neighborhood of our pair observations. The intersection has positive probability, and exchangeability fixing the original pair allows one to choose the third label in advance. Shrink the tolerances and use compactness in the countable product of the coordinate supports. In particular we have used no continuity statement for the chains as functions of the label maps.
+
+Choose singular coordinates so $R=\diag(\lambda_1,\lambda_2,\lambda_3)$, where $0\le\lambda_j\le d$. \symdef{15:group}To compress the repeated slot put
+\begin{equation*}
+ J(x_1,x_2)=(x_1,x_1,x_2),\qquad D=J^{\mathsf T}J=\diag(2I_3,I_3),\qquad
+ B=\begin{pmatrix}dI_3&R\\ R^{\mathsf T}&dI_3\end{pmatrix}.
+\end{equation*}
+The grouped path is bounded above by $JBJ^{\mathsf T}$ and so has the form $JQ(u)J^{\mathsf T}$. Extend $Q$ by $Q(1)=B$. In the isometric coordinates $JD^{-1/2}$ the matrix governing the inserted powers is
+\begin{equation*}
+ A(u)=b_* I_6+D^{1/2}\left(B-uQ(u)-\int_u^1Q(v)\dd v\right)D^{1/2}.
+\end{equation*}
+In particular $\mathrm dA=-uD^{1/2}\mathrm dQ D^{1/2}$, including the possible final jump.
+
+\begin{proposition}[The two-slot planes]\label{15:planes}
+For the repeated support point above, the grouped component of Proposition~\ref{15:transfer} has $Q(0)=0$, $b_* I_6\preceq A(u)\preceq\chi I_6$ and, with $m=n+1$,
+\begin{equation}\label{15:powers}
+ A(0)^m+\int_0^1\big(A(0)^m-A(u)^m\big)\frac{\dd u}{u^2}
+ =
+ \begin{pmatrix}
+ (2\alpha_n-b_*^m)I_3&\sqrt2\,g^{-n}V_n\\
+ \sqrt2\,g^{-n}V_n^{\mathsf T}&\alpha_n I_3
+ \end{pmatrix}.
+\end{equation}
+The matrices $A,Q$ preserve the three planes pairing corresponding singular directions. On each plane $A(0)$ has eigenvalues $\chi,b$ in the respective directions
+\begin{equation*}
+ e_+=(\sqrt2,1)/\sqrt3,\qquad e_-=(1,-\sqrt2)/\sqrt3,
+ \qquad b_*\le b\le\chi.
+\end{equation*}
+The cross entry of $Q$ on each plane is nonnegative. At any cut the range of $Q$ is either a product of slot subspaces or on every plane $Q$ is a nonnegative multiple of the two-by-two matrix of ones. In the product case the cross entry of $A$ vanishes on each active plane.
+\end{proposition}
+
+\begin{proof}
+Write $\mathsf B=JBJ^{\mathsf T}$, $\mathsf Q=JQJ^{\mathsf T}$, $P=JD^{-1/2}$ and
+\begin{equation*}
+ \mathsf A(u)=b_*I_9+\mathsf B-u\mathsf Q(u)-\int_u^1\mathsf Q(v)\dd v .
+\end{equation*}
+Thus $A=P^{\mathsf T}\mathsf A P$, and $\mathsf A=b_*I$ on the orthogonal complement of the columns of $P$. By the grouped insertion of \BookPlace{P026-t1.2}{[P026, Theorem~1.2]}, the matrix
+\begin{equation}\label{15:fullpower}
+ \mathsf B_n=\mathsf A(0)^m+
+ \mathrm D(X^m)_{\mathsf A(0)}[\mathsf Q(0)]+
+ \int_0^1\big(\mathsf A(0)^m-\mathsf A(u)^m\big)\frac{\dd u}{u^2}
+\end{equation}
+has individual slot diagonals $\alpha_n I_3$ and $(1,2)$ block $g^{-n}V_n$. At $n=0$ this follows directly by Fubini, taking $V_0=R$. On the antisymmetric copy it acts by $b_*^m$. In particular its two blocks from $1,1'$ to $2$ coincide, and compression by $P$ gives exactly the right side of \eqref{15:powers}.
+
+\smallskip
+\noindent\emph{The first cut.}
+The path $\mathsf A$ decreases to $b_* I_9$. All the trace differences in \eqref{15:fullpower} are therefore nonnegative, by ordering the eigenvalues. The differentiated term has trace $m\tr(\mathsf A(0)^{m-1}\mathsf Q(0))\ge0$. Thus
+\begin{equation*}
+ \|\mathsf A(0)\|_{\op}^m\le9\alpha_n\le9(\chi^m+md\chi^{m-1})
+\end{equation*}
+by \eqref{15:ident}. Taking roots proves the upper bound. Divide the trace identity by $m$ and use
+$\tr(H^m)/m=\int_0^\chi t^{m-1}\tr\1_{\{H>t\}}\dd t$
+for $0\preceq H\preceq\chi I$. The initial term and the integrated count differences give moments of an absolutely continuous measure, finite by the case $m=1$. The differential gives the moments of the atomic measure with mass
+$\tr(\1_{\{\mathsf A(0)=t\}}\mathsf Q(0))$ at each eigenvalue $t$. Their sum must equal the absolutely continuous measure of \eqref{15:density} multiplied by nine, by polynomial approximation. Thus $\tr\mathsf Q(0)=0$, proving $\mathsf Q(0)=0$ and \eqref{15:powers}. We used the order of the traces of powers here. An order assertion about the matrix powers themselves would require justification.
+
+\smallskip
+\noindent\emph{The law of a terminal field.}
+Let $s=g^2$ and $f$ be the logarithm of the one-spin trace with field $h\cdot\sigma$ and ordered pair coefficient $s(c-d)I_3/2$. Enlarge the grouped path at mass one by $\mathsf B-\mathsf Q(1-)$. Gaussian addition at mass one restores exactly the original grouped end condition, including any fixed insertions, when the new terminal payoff is
+\begin{equation*}
+ F_1(h)=f(h_1)+f(h_{1'})+f(h_2).
+\end{equation*}
+For the step of covariance $s\Delta\mathsf Q$ at mass $u$ the recursion is $F_-=u^{-1}\log\E\exp(uF_+)$ after adding the Gaussian increment, with expectation at zero. The forward density for this step is $\exp(u(F_+-F_-))$. Let $H_u,F_u$ denote the field and remaining payoff just after the cut, and put
+\begin{equation*}
+ X_u=\nabla F_u(H_u),\qquad L_u=\nabla^2 F_u(H_u),\qquad b=H_1 .
+\end{equation*}
+In this proof $X_u$ denotes the vector of means. For $u<1$ and at left limits the grouped construction of \BookPlace{P122-t2.1}{[P122, Proposition~2.1]} gives, for this very component,
+\begin{equation}\label{15:cut}
+ \E X_u X_u^{\mathsf T}=\mathsf Q(u),\qquad
+ \E L_u=\mathsf A(u),\qquad
+ s\|\E[L_u\otimes L_u]\|_{\op}\le1 .
+\end{equation}
+To see the Hessian identity explicitly, at the enlarged terminal cut the mean Hessian is the integrated grouped two-mark matrix minus $\E X_1X_1^{\mathsf T}$. A backward step at mass $v$ adds to its expectation $v$ times the expected conditional covariance of the means across that step. Differentiation gives the martingale property of the bounded means, so the increment of second moments is precisely this expected covariance. Using the terminal identity proved below and summing gives $b_*I_9+\int_{(u,1]}v\,\mathrm d\mathsf Q(v)=\mathsf A(u)$, including for a general path by step approximation. The one-spin and recursion estimates there give positive definite Hessians, gradients of norm at most one in each slot, and a uniform bound on $|F_u(h)-\|h\|_{1,2}|$, where $\|h\|_{1,2}=\sum_i|h_i|$. The slot field identity there and the smooth graph in \BookPlace{P089-t1.1}{[P089, Theorem~1.1]} say that
+\begin{equation}\label{15:slotgraph}
+ (H_u+s\mathsf A(u)X_u)_i
+\end{equation}
+is a smooth function of $(X_u)_i$ alone in the relative interior of its slot ball when the second moment in that slot is nonzero.
+
+After the terminal enlargement, the one-slot words are averaged marked ratios with kernel $(c-d)I_3$ and field $b_i$. The full zero atom before subtraction is $dI_3$. Word reconstruction in \BookPlace{P231-t1.2}{[P231, Theorem~1.2]} thus identifies the law of $b_i$ with the scalar-path field law for $s\,\mathrm dq\,I_3$ and payoff $f$. The scalar terminal moment equation gives the diagonals of $\E X_1X_1^{\mathsf T}$. At distinct slots the tagged two-spin trace factors at the new endpoint, and its average is the prescribed thermal block. Hence $\E X_1X_1^{\mathsf T}=\mathsf B$.
+
+We need a directional consequence of this identification. If $B_u^0$ is the centered Gaussian walk of covariance increments $s\,\mathrm d\mathsf Q$, its path density multiplier under the tilt is
+\begin{equation*}
+ \exp\left(F_1(B_1^0)-\int_0^1 F_u(B_u^0)\dd u\right).
+\end{equation*}
+For steps this follows by telescoping the forward weights. Approximate with steps preserving the endpoint. The fields converge at continuity cuts in a coupling by the common covariance clock, and the remaining payoffs converge locally uniformly there by continuity of the recursion. The uniform linear growth bound gives uniform integrability to every fixed power by Gaussian integration and Jensen's inequality. This proves the formula for general paths. Its strict positivity implies full support of $H_u$ on $\operatorname{ran}\mathsf Q(u)$.
+
+Translating the Gaussian walk by $st\mathsf Q(u)v$ to evaluate the terminal moment generating function gives
+\begin{equation}\label{15:ray}
+ \lim_{t\to\infty}
+ \frac{\log\E e^{t v\cdot b}-st^2v^{\mathsf T}\mathsf Bv/2}{st}
+ =\|\mathsf Bv\|_{1,2}-\int_0^1\|\mathsf Q(u)v\|_{1,2}\dd u .
+\end{equation}
+Indeed, the logarithm of the translated density differs from $st$ times the right side by at most $C+\|B_1^0\|_{1,2}+\int_0^1\|B_u^0\|_{1,2}\dd u$. The exponential of this bound has bounded expectation, and its negative exponential has expectation bounded away from zero. For a unit vector in one actual slot the right side of \eqref{15:ray} equals $d-\int_0^1q$ by the same calculation for the scalar law.
+
+\smallskip
+\noindent\emph{The singular planes.}
+Denote by $e_{ij}$ the vector $e_j$ in compressed slot $i$. Apply \eqref{15:ray} in actual slots $1,2$ separately, adding $M-d$ to each side and bounding each norm below by its $e_j$ component. This gives
+\begin{align*}
+ \chi &= M+d+\lambda_j-\int_0^1(2|Q_{11}e_j|+|Q_{21}e_j|)\dd u\\
+ &\le (e_{1j}+e_{2j}/\sqrt2)^{\mathsf T}A(0)e_{1j},\\
+ \chi &= M+2\lambda_j-\int_0^1(2|Q_{12}e_j|+|Q_{22}e_j|)\dd u\\
+ &\le (\sqrt2e_{1j}+e_{2j})^{\mathsf T}A(0)e_{2j}.
+\end{align*}
+Twice the first plus the second gives $3\chi\le3e_+^{\mathsf T}A(0)e_+$ on plane $j$. Equality holds throughout. In particular each block applied to $e_j$ is a nonnegative multiple of $e_j$ almost everywhere and hence everywhere by right continuity and the endpoint. The planes are invariant, and the eigenvalue statements follow.
+
+\smallskip
+\noindent\emph{The cut ranges.}
+For $E=\operatorname{ran} Q(u)$ the moment equation and full support show that $\nabla F_u$ maps $JE$ to $JE$. Its Hessian preserves this subspace there. Orthogonal projection onto $JE$ contracts the product of the three closed unit balls. Indeed, for $h\in JE$ limit points of the gradients at $th$ belong to the intersection of this product with $JE$ and attain support value $\sum_i|h_i|$ in direction $h$, by convexity and the growth bound. Thus the projection and intersection have identical support functions on $JE$.
+
+A line with two nonzero components in a plane of $E$ has a positive direction $(a,b')$ there. Projecting $(1,1,1)$ in the corresponding actual coordinates onto $(a,a,b')$ gives maximum component $(2a+b')\max(a,b')/(2a^2+(b')^2)$, greater than one unless $a=b'$. A vector supported in just one distinct slot of a different plane would now violate contraction. If supported in the first, take it of norm one in both copies and put the shared direction of norm one in the last slot. Projection adds an orthogonal component of size $1/3$ to the first vectors. If supported in the last, reversing roles adds a component of size $2/3$ there. So either every nonzero range is a shared line or the range is a product.
+
+\smallskip
+\noindent\emph{Decoupling in a product range.}
+Suppose both factors of the product are nonzero and $u<1$. The isometry $P$ identifies $E$ with $JE$ because $D^{1/2}E=E$. Write $L_0$ for the Hessian restricted in these coordinates and $A_0=\E L_0$. The gradient of the restricted payoff at $P^{\mathsf T}H_u$ is $P^{\mathsf T}X_u$. Both field and mean are rescaled by $\sqrt2$ in the first slot. Positive Hessian gives a smooth local inverse, and the means are interior to the rescaled balls since attaining a boundary would contradict strict positive directional curvature and bounded gradient. On such a chart, differentiate \eqref{15:slotgraph} in mean coordinates, using full support and continuity. It gives
+\begin{equation*}
+ L_0^{-1}+s A_0=K
+\end{equation*}
+with $K$ block diagonal, the derivative of the separate field functions. If $Z$ negates the second factor, $L'=ZL_0Z$ and $A'=ZA_0Z$ solve the same equation at each point. For $T_0=A'-A_0$, expanding the inverse identity twice and taking expectations gives
+\begin{equation*}
+ T_0=s\E L_0 T_0 L_0+s^2\E L_0 T_0 L' T_0 L_0 .
+\end{equation*}
+Pair with the positive negative part $T_-$ of $T_0$. The first term is at least $-\|T_-\|_F^2$ by positivity on the positive part and \eqref{15:cut} compressed to $E$. The left side equals this lower bound. Thus $(L')^{1/2}T_0L_0T_-^{1/2}=0$ almost surely. If $T_-\ne0$, the compression of $L_0$ to the negative eigenspace is positive definite, a contradiction. Reversing the conjugation, which preserves the stability bound, proves $T_0=0$. Thus $A_0$ is block diagonal. If only one axis of a plane is active, preservation of $E$ already forces its cross term to vanish. This also covers a zero product factor. At $u=1$ use $A(1)=b_*I_6$.
+\end{proof}
+
+\begin{lemma}[A restriction at a jump]\label{15:jump}
+For $0<u\le1$ with $\Delta\mathsf Q_{ii}(u)\ne0$ one has
+$\ker\Delta\mathsf Q_{ii}(u)\subseteq\ker\mathsf Q_{ii}(u-)$.
+\end{lemma}
+\begin{proof}
+By the martingale and moment identities including the enlarged terminal cut,
+$\E(X_u-X_{u-})(X_u-X_{u-})^{\mathsf T}=\Delta\mathsf Q(u)$.
+If $v$ belongs to the first kernel, $v\cdot(X_u)_i$ equals its pre-jump value. The tilted increment has full support on $\operatorname{ran}\Delta\mathsf Q(u)$ conditionally on the past. For almost every pre-jump field $h$, continuity gives
+\begin{equation*}
+ v\cdot(\nabla F_u(h+tz))_i=v\cdot(X_{u-})_i
+\end{equation*}
+for all $t$ and all $z$ in that range. Choose $z_i\ne0$, necessarily orthogonal to $v$ by positivity of the jump. As $t\to\infty$, the derivative of $F_u(h+tz)$ tends to $\sum_j|z_j|$ by convexity and the growth bound. Each slot contributes at most $|z_j|$, so its $i$th gradient tends to $z_i/|z_i|$. Thus $v\cdot(X_{u-})_i=0$ almost surely, proving the inclusion.
+\end{proof}
+
+\section{Inversion of the two counts}
+
+\begin{proposition}\label{15:invert}
+In the chosen coordinates $g^{-n}V_n$ is diagonal with entries $P_n(\lambda_j)$. All positive singular directions have the same time of splitting from a shared line into a product range. This time is $a(\lambda_j)/2$ for $\lambda_j<d$ and $1$ for $\lambda_j=d$. A zero direction has diagonal path entries $q(2u),q(u)$ and zero cross entry.
+\end{proposition}
+
+\begin{proof}
+Suppress the plane index and write $\lambda$ for the terminal cross entry. If $\lambda=0$, the definition of $A(0)$ gives
+\begin{equation*}
+ 0\le(\chi-b)/3=\lambda-\int_0^1 Q_{12}(u)\dd u\le0
+\end{equation*}
+in the plane coordinates. Hence $b=\chi$ and the cross entry vanishes throughout. In each coordinate the density from the left of \eqref{15:powers}, after dividing by $m$, is $t^n$ times the reciprocal first crossing time down to $t$. On $(b_*,\chi)$ these reciprocal times are $2w(t)$ and $w(t)$ by \eqref{15:density} and moment determinacy. Thus the two entries of $A$ are $\ell(2u)$ and $\ell(u)$. Integrating the differential relation for $A$ yields the asserted path.
+
+Suppose $\lambda>0$. Once a nonzero product range occurs, later ranges contain a vector in a single slot and cannot be shared lines. Let $T$ be the infimum of the cuts in $(0,1)$ with product range and the given plane active, or $1$ if none exist. Before $T$ the plane is shared or zero. From $T$ on, $A$ is diagonal on it, by right continuity and $A(1)=b_*I_6$. Hence $Q_{12}=\lambda$ there. Since $Q(0)=0$, we have $T>0$. The two eigenvalues of $A$ before $T$ are $l(u),b$ along $e_+,e_-$, with $l(0)=\chi$. Only $l$ varies, because the increments of $Q$ are shared. Write $c_-=l(T-)$ and $z_i(u)$ for the diagonal entries after splitting, including $T$. The jump satisfies
+\begin{equation}\label{15:order}
+ \diag(z_1(T),z_2(T))\preceq c_-e_+e_+^{\mathsf T}+be_-e_-^{\mathsf T}.
+\end{equation}
+
+\symdef{15:counts}For $b_*<t<\chi$ let $r(t)$ be the first time $l$ falls to $t$, truncated at $T$. Set
+\begin{equation*}
+ F_i(t)=\int_T^1 \1_{\{z_i(u)>t\}}\frac{\dd u}{u^2},
+ \qquad H_i(t)=1/T-F_i(t).
+\end{equation*}
+Thus $H_i(t)$ is the reciprocal first crossing time for $z_i$ on $[T,1]$. Divide \eqref{15:powers} by $m$ and write each power as an integral of its spectral projections against $t^n\dd t$. The diagonal counts give, almost everywhere,
+\begin{align}
+ 2w(t)&=\frac{2}{3r(t)}+\frac{\1_{\{t<b\}}}{3T}-F_1(t),\notag\\
+ w(t)&=\frac{1}{3r(t)}+\frac{2\1_{\{t<b\}}}{3T}-F_2(t).\label{15:counts}
+\end{align}
+Indeed the weights of $e_+$ are $2/3,1/3$ and its count before splitting, including the initial term and the constant part after $T$, is $1/T+\int_{r(t)}^T u^{-2}\dd u=1/r(t)$. The other eigenvalue stays at $b$. The densities are integrable by the degree-zero formula on the common eigenspaces and $T>0$ for the later subtraction. Thus equality of all moments implies equality of the densities. Subtracting twice the second line from the first yields
+\begin{equation}\label{15:diff}
+ F_1=2F_2\quad(t>b),\qquad H_1=2H_2\quad(t<b).
+\end{equation}
+This is the reason for repeating just one of the labels.
+
+We claim $c_-=b$. If $c_-<b$, both diagonal entries at $T$ are strictly below $b$ by \eqref{15:order}. Just below $b$ both $H_i$ would be $1/T$, contradicting \eqref{15:diff}. If $c_->b$, both diagonal entries at $T$ are strictly below $c_-$. Just below $c_-$, \eqref{15:counts} gives $w=1/(3T)$, so $T\le1/3$. Testing \eqref{15:order} on $e_-$ shows at least one $z_i(T)\le b$. Both must then be at most $b$ by \eqref{15:diff} and right continuity. For $t<b$ we have $r(t)=T$ and hence $H_1=2w$, $H_2=w$. Since $w$ is nondecreasing, these are bounded above by $2/(3T)$. Both curves must therefore stay at $b$ on $[T,3T/2)$, also true if $b=b_*$. The jump of $A$ loses mass only along $e_+$ and the matrix then stays constant on a nontrivial interval. By the differential relation $Q$ remains a nonzero shared line there, contradicting the product range.
+
+It follows that $A(T-)=bI_2$. There is no cross jump and $Q_{12}(T-)=\lambda>0$. In particular $b<\chi$ since $\mathrm dl=-3u\,\mathrm dQ_{12}$ before $T$. A positive shared line immediately before a later split could not coexist with a product range after an earlier split. All positive directions therefore split together.
+
+With $c_-=b$ the equations reduce to $1/r=3w$ above $b$ and $H_1=2w$, $H_2=w$ below $b$. For the cross entry divided by $\sqrt2$ the projection weights are $1/3,-1/3$, with no contribution after splitting. Its count is
+\begin{equation*}
+ \frac13\left(\frac1{r(t)}-\frac{\1_{\{t<b\}}}{T}\right)
+ =\1_{\{t>b\}}w(t).
+\end{equation*}
+Consequently $g^{-n}(V_n)_{jj}=P_n(y(b))$. Degree zero gives $\lambda=y(b)$. All remaining entries vanish by plane invariance.
+
+Finally the crossing times give $l(u)=\max(b,\ell(3u))$ before $T$ and $z_i(u)=\min(b,\ell(k_i u))$ after it, with $k_1=2,k_2=1$. These formulas follow by comparing crossings on a dense set of thresholds and using right continuity. If $b>b_*$ the earliest possible departure below $b$ is at $a(\lambda)/2$. This time must equal $T$, since an interval of constancy of both $z_i$ at $b$ after $T$ would preserve the shared line. If $b=b_*$ the same reasoning gives $T=1$.
+
+The path itself follows by pushing Lebesgue measure on thresholds to their first crossing times. At a jump the entire skipped interval maps to the jump time. Before $T$ the shared value is
+\begin{equation*}
+ \int_{(0,u]}\frac{-\mathrm dl(v)}{3v}
+ =\int_{l(u)}^\chi\frac{\dd t}{3r(t)}
+ =y(l(u))=\min(\lambda,q(3u)),
+\end{equation*}
+extending $y$ by continuity at the endpoints. After the split, including a jump at $T$, coordinate $i$ gains
+$\int_{z_i(u)}^b H_i(t)\dd t/k_i=y(z_i(u))-\lambda$
+from the left value $\lambda$. Its diagonal is thus $\max(\lambda,q(k_i u))$. For a zero direction the same substitution starts at $\chi$ and recovers the two asserted diagonals.
+\end{proof}
+
+
+\section{The sizes and the orientations}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{15:physical}]
+We give the argument without needing strict increase of $a$, so that the assertion also covers scalar laws with gaps. Before assuming any equality of the three singular values $\lambda_j$, take $r=1$ in the diagonal of \eqref{15:rec}. Proposition~\ref{15:invert} and \eqref{15:ident} give
+\begin{equation*}
+ \tfrac13\E\sum_{j=1}^3\lambda_j P_n(\lambda_j)
+ =M\alpha_n-\alpha_{n+1}=\int xP_n(x)\,\xi(\mathrm dx).
+\end{equation*}
+Polynomials in $L$ are dense among continuous functions on $[0,d]$ since $L$ is continuous and strictly monotone. Integrating approximations to derivatives, linear combinations of the $P_n$ approximate every continuously differentiable function vanishing at zero. Thus $1$ and the $xP_n(x)$ approximate every polynomial in $x^2$, and these are dense. The mean empirical measure of the singular values is $\xi$, so almost surely they all lie in its support.
+
+If some singular value is positive and $T=1$, all positive ones are $d$. A zero direction would be active in just the first slot at times above and sufficiently close to $a(0)/2$ if $a(0)>0$, and in both independent slots immediately if $a(0)=0$. Either possibility contradicts nesting and the shared positive line just before the split. For $T<1$ put $h=2T$. Every positive value satisfies $a(\lambda_j)=h<1$. If there is a zero direction, $a(0)<h$ would again give a product range before the split. Thus $a(\lambda_j)=h$ for every direction. If some value is smaller than $\lambda_{\max}=\max_j\lambda_j$, there is no mass between these two, including the upper endpoint. Since $\lambda_{\max}$ belongs to the support, there is mass immediately to its right, so $q(h)=\lambda_{\max}$ in the right-continuous convention. Just before $T$ the first-slot diagonals are $\lambda_j$ and at $T$ all are $q(h)$ by the path formulas. This would give a nonzero jump leaving a positive direction unchanged, contrary to Lemma~\ref{15:jump}. Thus all singular values agree.
+
+Writing $x_{ij}=\|R_{ij}\|_F/\sqrt3$ we have simultaneously on all pairs
+\begin{equation*}
+ R_{ij}=x_{ij}O_{ij},\qquad T_{n,ij}=P_n(x_{ij})O_{ij},
+ \qquad O_{ji}=O_{ij}^{\mathsf T}\in\mathrm O(3).
+\end{equation*}
+At zero take $O_{ij}=I_3$ temporarily.
+
+Take the normalized trace of the diagonal of \eqref{15:rec}. By \eqref{15:ident},
+\begin{equation*}
+ r\,\E[x_{i,r+1}P_n(x_{i,r+1})\mid\mathcal F_r]
+ =\int xP_n(x)\,\xi(\mathrm dx)+\sum_{j\le r,\ j\ne i}x_{ij}P_n(x_{ij}).
+\end{equation*}
+The same density argument gives the full conditional identity
+\begin{equation}\label{15:gg}
+ r\,\operatorname{Law}(x_{i,r+1}\mid\mathcal F_r)
+ =\xi+\sum_{j\le r,\ j\ne i}\delta_{x_{ij}}.
+\end{equation}
+In particular $x_{12}$ has law $\xi$.
+
+To apply the scalar array theorem use the squares. Indeed $X_iX_i^*/\sqrt3$ have Hilbert--Schmidt inner products $x_{ij}^2$ and squared norms $d^2$. The resulting Gram array is nonnegative, weakly exchangeable, with constant diagonal, and satisfies the scalar Ghirlanda--Guerra identities by \eqref{15:gg}. The ultrametricity and cascade characterization used in \BookPlace{P225-s7}{[P225, Section~7]} give the law with quantile $q^2$. Taking square roots identifies the size array.
+
+For the orientations, put $x=x_{12}$ and use the off-diagonal part of \eqref{15:rec} at $n=0$, $r=2$. It gives
+\begin{equation*}
+ 2\E[R_{13}R_{32}\mid\mathcal F_2]=(2Mx-P_1(x))O_{12}.
+\end{equation*}
+Ultrametricity and the two marginal laws from \eqref{15:gg} also give
+\begin{align*}
+ 2\E[x_{13}x_{32}\mid\mathcal F_2]
+ &=\int_{[0,x]}(z^2+x^2)\,\xi(\mathrm dz)
+     +2x\int_{(x,d]}z\,\xi(\mathrm dz)\\
+ &=2Mx-P_1(x).
+\end{align*}
+For the first equality, if one new size is below $x$ then both equal it, and if one exceeds $x$ the other equals $x$. The remaining mass has both sizes $x$. For the second equality integrate $2\max(v,z)$ for $0\le v\le x$. Pair the matrix identity with $O_{12}/3$ in Frobenius inner product and subtract. We obtain zero expectation for
+\begin{equation*}
+ x_{13}x_{32}\left(1-\tfrac13\tr(O_{12}^{\mathsf T}O_{13}O_{32})\right)\ge0 .
+\end{equation*}
+An orthogonal matrix of trace three is the identity. Consequently $O_{12}=O_{13}O_{32}$ on positive triangles, simultaneously for every triple by exchangeability. Positive size defines equivalence classes by ultrametricity. Choosing the least index as anchor in each class yields frames $D_i$ with $O_{ij}=D_iD_j^{\mathsf T}$ whenever $x_{ij}>0$.
+
+Finally the limiting measured law is invariant under independent rotations of the replica axes. This follows from the ordered moment comparison and common spin rotation invariance within each replica. Inversion on a single replica also preserves the law. Time reversal changes the sign of every spin and conjugates the trace, and products on distinct sites in that replica have real expectations. Terms with repeated sites have already been discarded. Hence independent orthogonal transformations preserve the limiting joint moments, which determine the law. Multiplying the $D_i$ on the left by fresh independent Haar matrices makes the frames independent Haar conditional on the entire original array. This proves \eqref{15:array} in every subsequential limit.
+\end{proof}
+
+The trace calculation obtaining \eqref{15:gg} used every degree. At a general temperature a conditional identity at the first degree survives without any assertion that a physical pair has equal singular values. It will suffice to prove sample fluctuations and a support theorem.
+

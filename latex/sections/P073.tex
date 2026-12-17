@@ -1,0 +1,615 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\whE}{\widehat{\mathbb E}}
+\newcommand{\Id}{I_3}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Cov}{Cov}
+\numberwithin{equation}{section}
+\title[Static mass and forward entropy]{A lower bound on static mass and the entropy of the annealed disorder law}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P073}\par\smallskip
+{\raggedright\Large\bfseries A lower bound on static mass and the entropy of the annealed disorder law\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At any real centered thermal solution we give an explicit matrix lower bound
+for the spectral atom at frequency zero. At scalar zero-field solutions we
+reduce the static entropy maximum to one variable, identify its unique
+optimizer and prove a strictly decreasing response ratio. On the glass
+side of the annealing transition the specific relative entropy of the
+partition-function-weighted disorder law with respect to the original
+Gaussian law is $2\eps^3+O(\eps^4)$, where $\eps$ is the excess integrated
+response. We compute the fourth-order term. This last application uses the
+entropy limit and scalar transition in related sections. It requires no
+identification of the low-temperature quenched pressure.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Write $\bs$ for the Pauli matrices and $g>0$ for the coefficient in
+Pauli units. A real physical kernel has the form
+\begin{equation}\label{eq:real}
+ R(u)=\int_{[0,\infty)} k_\omega(u)\,\mu(\mathrm d\omega),\qquad
+ k_\omega(u)=\frac{\cosh((1/2-u)\omega)}{\cosh(\omega/2)},\qquad
+ A=\int_0^1 R(u)\dd u,\qquad J=\mu(\{0\})
+\end{equation}
+with $\mu$ a finite real positive semidefinite matrix measure. The
+representation is unique by continuation to $\Re u=1/2$ and uniqueness
+of the cosine transform. Thus $J$ is well defined. All matrix norms
+without subscripts are Frobenius norms.
+
+Let $\cZ(Q,z)$ be the one-qubit ordered trace with pair coefficient
+$Q/2$ and field $z\cdot\bs$, with ordinary trace. At degree $n$, insert
+$n$ pairs $\sigma^a(t),\sigma^b(u)$ on the time circle, multiplying each
+by $Q^{ab}(t-u)/2$, integrating the two times and summing the axes.
+Order all marks by decreasing time and put $\exp(\ell z\cdot\bs)$
+in each gap of length $\ell$. Divide by $n!$ and sum over $n\ge0$.
+Put $Z_V(z)=\cZ(g^2R-V,z)$ for $0\preceq V\preceq g^2J$, using a
+constant subtraction. Set
+\[
+ y_V(z)=\nabla\log Z_V(z),\qquad
+ \chi_V(z)=\nabla^2\log Z_V(z),\qquad x_h=y_0(h).
+\]
+Write $T_h(u)$ for the normalized two-mark function of the unsplit trace
+$Z_0(h)$ at $u,0$ with $x_hx_h^\top$ subtracted. Thus
+$\int_0^1 T_h(u)\dd u=\chi_0(h)$ by time translation. We assume
+\begin{equation}\label{eq:fixed}
+ R=\int T_h\,\nu(\mathrm dh)
+\end{equation}
+for a probability law $\nu$ on $\R^3$. The individual $T_h$ may be
+complex. The zero-field case means $\nu=\delta_0$.
+
+For a centered Gaussian law $\gamma_V$ of covariance $V$, let
+\[
+ \pi_{V,h}(\mathrm dz)=\frac{Z_V(h+z)}{Z_0(h)}\gamma_V(\mathrm dz),
+ \qquad
+ \whE_V[\cdot]=\int\!\int[\cdot]\,\pi_{V,h}(\mathrm dz)\nu(\mathrm dh).
+\]
+Define
+\begin{align}
+ M(V)&=\whE_V[(y_V(h+z)-x_h)(y_V(h+z)-x_h)^\top],\label{eq:m}\\
+ G(V)&=\int\left(\Ent(\pi_{V,h}\mid\gamma_V)-\tfrac12 x_h^\top V x_h\right)
+       \nu(\mathrm dh)-\frac{|V|^2}{4g^2},
+ \qquad \cI_g=\max_{0\preceq V\preceq g^2J}G(V).
+ \label{eq:G}
+\end{align}
+All formulas include singular covariances. The linear correction vanishes
+in zero field. Only the zero-field case of \eqref{eq:G} is used here
+for the spin-glass pressure.
+
+\begin{theorem}\label{th:atom}
+For every real solution of \eqref{eq:fixed}, let $a_i$ be the eigenvalues
+of $A$ and $u_i=g a_i$. With $f_g(a)=(a-1/(g^2a))_+$ for $a>0$
+and $f_g(0)=0$, one has
+\begin{equation}\label{eq:atom}
+ J\succeq f_g(A).
+\end{equation}
+In fact $J-f_g(A)$ is positive definite on $\ran J$ if that space is
+nonzero. If any $u_i>1$, then
+\begin{equation}\label{eq:lower}
+ \cI_g>\frac14\sum_{i:u_i>1}
+           \big(u_i^2-u_i^{-2}-4\log u_i\big)>0.
+\end{equation}
+Every maximizing $V$ satisfies $V=g^2 M(V)$.
+\end{theorem}
+
+\begin{theorem}\label{th:scalar}
+Suppose $\nu=\delta_0$ and $R=r\Id$. Write $A=m\Id$, $J=j\Id$,
+and $M(t\Id)=b(t)\Id$ for $0\le t\le g^2j$.
+When $j>0$, $b(t)/t$ decreases strictly from its limit $m^2$
+as $t$ increases from zero. For every feasible $V$ with eigenvalues $v_i$,
+\begin{equation}\label{eq:cap}
+ G(V)\le\frac13\sum_{i=1}^3 G(v_i\Id),\qquad
+ G(t\Id)=\frac32\int_0^t\big(b(s)-s/g^2\big)\dd s .
+\end{equation}
+If $gm\le1$, the unique maximum is at zero. If $gm>1$, the unique matrix
+maximizer is $t_*\Id$, where $t_*$ is the unique positive root in
+$(0,g^2j]$ of $b(t)=t/g^2$. In the latter case
+\begin{equation}\label{eq:lowerroot}
+ t_*>\frac{(gm)^2-1}{m}.
+\end{equation}
+\end{theorem}
+
+There is a direct consequence for the disorder law of the quantum
+Heisenberg model. Write $G_{ij}$ for independent standard real Gaussians
+with joint law $\Gamma_N$ and set
+\[
+ Z_N^{\rm spin}=\Tr\exp\left(\frac g{\sqrt N}
+          \sum_{i<j}G_{ij}\bs_i\cdot\bs_j\right),\qquad
+ \Gamma_N^+=\frac{Z_N^{\rm spin}}{\E Z_N^{\rm spin}}\Gamma_N .
+\]
+The usual spin-$1/2$ inverse temperature is $\beta=4g$.
+For $0<g\le7/4$ use the scalar solution $r_g$ and critical $g_c$ of
+\textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Use $m=m(g)=\int_0^1r_g$ and
+$\eps=gm-1$. At the given $g$, let $\kappa$ be the fourth derivative
+of $\log Z_0(te)$ at $t=0$ for any unit vector $e$, for $R=r_g\Id$.
+A subscript $c$ denotes evaluation at $g_c$.
+
+\begin{corollary}\label{cor:entropy}
+Assume the annealed maximum and entropy limit
+of \textup{[\BookPlace{P061}{P061}, Appendix A and Theorem 1.3]}, the scalarity of its maximizers
+from \textup{[\BookPlace{P163-t1.1}{P163}, Theorem 1.1]} and the scalar equation, uniqueness and simple
+crossing of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Then for $0<g\le7/4$,
+\[
+ \mathcal D(g):=\lim_{N\to\infty}\frac1N
+            \Ent(\Gamma_N^+\mid\Gamma_N)=\cI_g .
+\]
+It vanishes for $g\le g_c$ and is strictly positive for $g_c<g\le7/4$.
+As $g\downarrow g_c$ from above,
+\begin{align}
+ \mathcal D(g)&=2\eps^3+
+   \left(-3+\frac{5\kappa_c^2}{3m_c^4}\right)\eps^4+O(\eps^5),
+     \label{eq:cubic}\\
+ t_*&=g\left(2\eps+
+   \left(-1+\frac{10\kappa_c^2}{9m_c^4}\right)\eps^2+O(\eps^3)\right).
+   \label{eq:root}
+\end{align}
+Consequently $j\ge t_*/g^2$. No identity between $j$ and $t_*/g^2$ is
+assumed.
+\end{corollary}
+
+The opposite order of relative entropy gives the finite-volume
+quenched--annealed pressure gap,
+\[
+ \Ent(\Gamma_N\mid\Gamma_N^+)
+   =\log\E Z_N^{\rm spin}-\E\log Z_N^{\rm spin}.
+\]
+Equation \eqref{eq:cubic} concerns the forward entropy alone.
+
+\section{Thermal and Gaussian identities}
+We record the needed positivity facts from the finite auxiliary construction
+used in \textup{[\BookPlace{P061-s2}{P061}, Section 2]} and \textup{[\BookPlace{P148-s2}{P148}, Section 2]}. For real physical $Q$,
+\[
+ 2\cosh|z|\le\cZ(Q,z)\le 2\cosh|z|\exp(C\|Q\|_{L^1}).
+\]
+Normalized ordered traces with bounded extra spin marks are bounded
+by the product of their operator norms. In particular $|y_V(z)|\le1$
+and all fixed positive-order field derivatives of $\log Z_V(z)$ are
+uniformly bounded over the feasible domain and all real fields.
+
+For a proof take $Q=g^2 B$ with
+$B=\sum_\alpha c_\alpha e_\alpha e_\alpha^\top k_{\omega_\alpha}$,
+$|e_\alpha|=1$, $c_\alpha>0$. Introduce $l$ auxiliary qubits per mode,
+with Pauli operators $X_{\alpha k},Z_{\alpha k}$. Use
+\begin{equation}\label{eq:aux}
+ H_0=\sum_{\alpha,k}\frac{\omega_\alpha}2Z_{\alpha k},\quad
+ Y=\sum_{\alpha,k}\sqrt{c_\alpha/l}\,e_\alpha X_{\alpha k},\quad
+ H=H_0+z\cdot\bs+g\bs\cdot Y .
+\end{equation}
+Divide out the free auxiliary traces. Convexity in the coupling and the
+zero derivative at zero prove the lower bound, while Schatten H\"older
+gives the mark bound. The upper trace bound follows directly in the ordered
+series by bounding each spin word by the free spin trace.
+
+In the expansion in $g$, each occupied qubit label occurs an even number
+of times. With $n$ interactions and $k\le2$ extra field marks, the
+absolute sum at even total degree is bounded by
+$2e^{|z|}C^{n+k+1}(n+k-1)!!/n!$, with $(-1)!!=1$ and $C$ depending
+only on $g$ and the mass bound. Pair labels first, summing their squared
+weights for each pair, and use Schatten H\"older. The bound is summable.
+At fixed degree all assignments in which different pairs share a qubit
+index disappear as $l\to\infty$. Each surviving pair gives the free
+correlation $k_{\omega_\alpha}$ in the corresponding direction.
+Symmetrizing the times yields the ordered series with coefficient
+$g^2 B/2$. This works also for prescribed bounded spin marks and equal
+times. General inputs follow by truncation of a small mass tail and
+partition of the remaining compact frequency interval. The series for
+bounded spin marks is continuous in $Q$ in $L^1$ by its exponential bound.
+The field derivative bounds follow by inserting constant spin marks and
+differentiating the logarithm. Evenness under $z\mapsto-z$ follows
+by spin time reversal and changing the signs of all the auxiliary $X$'s.
+
+The real part of a centered ordered correlation of self-adjoint observables
+in a finite Gibbs state is real physical. Indeed for a single observable
+$P$ and eigenvalues $p_i,p_j$ of the state, assign weight
+$(p_i+p_j)|P_{ij}|^2/2$ to $|\log(p_i/p_j)|$ and sum over ordered
+pairs. Polarization gives the matrix version. Subtracting the mean
+product removes a positive matrix no greater than the zero atom, by
+retaining the diagonal entries and applying Jensen's inequality.
+At bounded mass these kernels are compact in $L^2$ since
+$\omega\mapsto k_\omega$ is norm-continuous on the compactified
+half-line with $k_\infty=0$. This proves the same positivity after
+the limits. The expansion estimate with extra $Y$ marks above, divided
+by the lower trace bound, also bounds their diagonal masses uniformly in
+$z$. These arguments apply to centered correlations at any field.
+
+For $0\preceq V\preceq V'\preceq g^2J$, Gaussian pairing gives
+\begin{equation}\label{eq:split}
+ Z_V(h+z)=\int Z_{V'}(h+z+w)\,\gamma_{V'-V}(\mathrm dw).
+\end{equation}
+It holds with prescribed marks as well, by expanding the Gaussian field
+and symmetrizing. In particular $\pi_{V,h}$ is normalized. After tilting
+independent $z\sim\gamma_V$, $w\sim\gamma_{V'-V}$ by
+$Z_{V'}(h+z+w)/Z_0(h)$, the first marginal is $\pi_{V,h}$ and the sum
+has law $\pi_{V',h}$. Differentiation of \eqref{eq:split} gives
+$\E[y_{V'}(h+z+w)\mid h,z]=y_V(h+z)$. In particular
+$\E[y_V(h+z)\mid h]=x_h$. Conditional variance proves that $M$ is
+increasing in matrix order. The split with two additional spin marks
+in \eqref{eq:fixed}, after centering at the new means, gives
+\begin{equation}\label{eq:feasible}
+ R-M(V)\ \text{real physical},\qquad
+ 0\preceq M(V)\preceq J,\qquad \Tr M(V)\le1.
+\end{equation}
+Here one takes real parts of the centered correlations before averaging.
+The trace bound follows from $|y_V|\le1$ and conditional variance.
+
+On feasible segments in direction $W$,
+\begin{equation}\label{eq:diff}
+ D G(V)[W]=\tfrac12 (M(V)-V/g^2):W,\qquad
+ D M(V)[W]=\whE_V[\chi_V(h+z) W \chi_V(h+z)] .
+\end{equation}
+The colon denotes the Frobenius contraction. Indeed the operator
+$\partial_{V,W}+\tfrac12 W:\nabla_z^2$ kills $Z_V$
+and its first field derivatives by the ordered series. Gaussian covariance
+differentiation and the product rule on $Z_V\log Z_V$ and
+$Z_Vy_V y_V^\top$ yield these formulas. Work on the joint range of the
+endpoint covariances in the relative interior of a segment and then
+extend continuously to its ends. For this step the trace ratio and
+its reciprocal are bounded by $C e^{|z|}$ independently of $h$, by
+the two trace bounds. Field derivatives divided by the trace are bounded
+as well. Thus Gaussian domination is uniform and also gives continuity
+of $G,M$ on their compact domain. Testing at a maximum of $G$
+towards the feasible point $g^2 M(V)$ gives derivative
+$|g^2 M(V)-V|^2/(2g^2)$, proving the last assertion of
+Theorem~\ref{th:atom}.
+
+\section{The matrix bound}
+\subsection{The dynamic directions}
+We give a short proof of $g(A-J)\preceq\Id$ by compressing the joint
+kernel used in \textup{[\BookPlace{P148}{P148}, \BookPlace{P031}{P031}]}. Take the real part of the centered thermal
+correlations of $(\bs,Y)$ in \eqref{eq:aux} with $B=R$, first at fixed
+field $h$ and then averaged over $\nu$. The resulting six-coordinate
+kernel is real physical and equals
+\begin{equation}\label{eq:block}
+ \begin{pmatrix}
+ R&gR*R\\gR*R&R+g^2 R*R*R
+ \end{pmatrix}.
+\end{equation}
+Here $*$ is convolution on the time circle with matrix multiplication.
+For one field mark, pairing against an interaction gives its mean
+$g A x_h$. For one spin and one field mark, centering then gives the
+upper-right block $gT_h*R$. Two field marks pair directly or against two
+interactions, giving $R+g^2R*T_h*R$ after centering. Taking real parts,
+averaging, and using \eqref{eq:fixed} prove \eqref{eq:block}. The
+summable bounds in Section 2 justify this argument even for unbounded
+support of $\nu$.
+
+For $u>0$ put
+\[
+ F(u)=\int_{(0,\infty)}\frac{2\omega\tanh(\omega/2)}{\omega^2+u}
+              \,\mu(\mathrm d\omega).
+\]
+The transform of \eqref{eq:block} equals
+$\left(\begin{smallmatrix}F&gF^2\\gF^2&F+g^2F^3\end{smallmatrix}\right)$.
+At $u=4\pi^2 n^2$, $n\ge1$, this is the Fourier convolution identity.
+Setting $u=z^2$ gives bounded analytic functions on $\Re z>\delta$ for
+each $\delta>0$, by the two fractions $1/(\omega\pm\ii z)$.
+A disk map of this half-plane sends the large $2\pi n$ to a sequence
+whose distances to the circle have divergent sum. Jensen's formula
+excludes this zero set for a nonzero bounded analytic difference.
+The identity follows for all $u>0$.
+
+The negative derivative of this transformed matrix is positive
+semidefinite by its representing measure. At fixed $u$ compress it to
+$(e,0),(0,e)$ for a unit eigenvector $e$ of $F(u)$ of eigenvalue $f>0$.
+Writing $d=-e^\top F'(u)e>0$, by the same integral that gives $f>0$,
+the compression gives
+\[
+ d\begin{pmatrix}1&2gf\\2gf&1+3g^2f^2\end{pmatrix}\succeq0 .
+\]
+Its determinant yields $gf\le1$. This also holds for zero eigenvalues.
+Let $u\downarrow0$ to obtain
+\begin{equation}\label{eq:dynamic}
+ g(A-J)\preceq\Id .
+\end{equation}
+
+\subsection{Linear prediction and inversion}
+Let $A_h=\chi_0(h)$, so that $\int A_h\,\nu(\mathrm dh)=A$.
+Under $\pi_{V,h}$, Gaussian integration by parts and \eqref{eq:split} give
+\begin{equation}\label{eq:cov}
+ \E[z\mid h]=Vx_h,\quad
+ \Cov(z\mid h)=V+V A_h V,\quad
+ \Cov(y_V(h+z),z\mid h)=A_h V .
+\end{equation}
+For example the second uncentered moment of $z$ is
+$V+V(A_h+x_hx_h^\top)V$, since the integrated second field derivative
+divided by $Z_0(h)$ is $A_h+x_hx_h^\top$.
+
+Take $V=g^2J$ and let $P=\ran J$. By \eqref{eq:feasible} the vector
+$y_V(h+z)-x_h$ lies in $P$ almost surely, so the last identity in
+\eqref{eq:cov} after averaging shows that $A$ preserves $P$ and $P^\perp$.
+On $P^\perp$, \eqref{eq:dynamic} excludes eigenvalues of $gA$ above one.
+On $P$ both $V$ and $A$ are positive definite since $A\succeq J$.
+All inversions in the next display are on $P$.
+
+Use the covariance of the two vectors $y_V(h+z)-x_h$ and $z-Vx_h$,
+averaging in $h$. Its Schur complement gives
+\begin{equation}\label{eq:prediction}
+ J\succeq M(V)\succ A V(V+V A V)^{-1}V A=A(V^{-1}+A)^{-1}A .
+\end{equation}
+Strictness holds when $P\ne0$. In any nonzero direction the optimal
+linear prediction is an unbounded scalar random variable since its
+coefficient is nonzero and $z$ conditionally has full support on $P$.
+The variable being predicted is bounded. Thus its residual variance
+is strictly positive.
+
+Put $T=(gA)^{-1}$ on $P$. Inversion gives
+$J^{-1}\prec A^{-1}+T J^{-1} T$. Let $E\subseteq P$ be the spectral
+subspace where $gA>1$. If $E\ne0$ write $X$ for the compression of
+$J^{-1}$ to $E$ and use subscripts for restrictions of $A,T$.
+Then $X\prec A_E^{-1}+T_E X T_E$ with $\|T_E\|_{\op}<1$.
+Iteration gives
+\[
+ X\prec\sum_{k\ge0}T_E^{2k} A_E^{-1}
+      =(A_E-g^{-2}A_E^{-1})^{-1}.
+\]
+The first strictly positive deficit remains in every iteration. Inverting
+and using the Schur complement of $J$ on $E\oplus(P\ominus E)$
+proves $J-f_g(A)\succ0$ on $P$ because $X^{-1}$ is that Schur complement.
+This is immediate as well for $E=0$. Together with the complementary
+subspace this proves \eqref{eq:atom}. In particular there is no
+commutation assumption on $J$ and $A$ within $P$.
+
+\subsection{Entropy}
+Use the feasible $V_0=g^2 f_g(A)$. Assume $E\ne0$. On $E$ compare
+$\pi_{V_0,h}$ with the Gaussian having the same mean and covariance
+in \eqref{eq:cov}. Its entropy relative to $\gamma_{V_0}$ is no greater
+than that of $\pi_{V_0,h}$, since the log density ratio of the two
+Gaussians is quadratic. The comparison is strict when
+$V_0^{1/2}A_hV_0^{1/2}\ne0$, since a positive quadratic growth of the
+Gaussian log ratio in some direction is impossible for the spin tilt,
+whose log ratio grows at most linearly. This condition holds on a set
+of positive $\nu$-measure by the definition of $A,E$. Concavity of
+$\log\det$ after averaging now gives
+\[
+ G(V_0)>\frac12\big(\Tr V_0 A-\log\det(\Id+V_0^{1/2} A V_0^{1/2})\big)
+                   -\frac{|V_0|^2}{4g^2}.
+\]
+The removed mean term is $x_h^\top V_0 x_h/2$, also at singular
+covariance by restricting to $E$. Substitution gives \eqref{eq:lower}.
+Positivity follows since $u^2-u^{-2}-4\log u$ vanishes at one and
+has derivative $2(u^2-1)^2/u^3$. This proves Theorem~\ref{th:atom}.
+\qed
+
+\section{A strictly decreasing scalar response ratio}
+
+\begin{lemma}\label{lem:radial}
+Let $q$ be continuous, even and nonnegative on the circle. For a fixed
+unit vector $e$ define $F(r)=\cZ(q\Id,re)/\cZ(q\Id,0)$,
+$f(r)=\log F(r)$, $a=f'(r)/r$ and $c=f''(r)$ at $r>0$. Then
+\begin{equation}\label{eq:strict}
+ 0<c\le a,\qquad (a-c)^2<r^2 a^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the circle argument from \textup{[\BookPlace{O103-s2}{O103}, Section 2]} with a direct
+derivative comparison on the finite polynomials. Rotate $e$ to the third
+axis and use $\sum_a\sigma^a\otimes\sigma^a=2\,\mathrm{Swap}-I$.
+Deleting identity pairs yields the common factor $\exp(-\int q/2)$.
+The remaining pairs interchange the labels at their two endpoints
+with weight $q$. Each consistent labeling by signs on the resulting
+loops contributes $e^{rX}$ with $X$ the signed total length of the
+gaps. There are at most $n+1$ loops from $n$ transpositions. Thus the
+series converges absolutely, and $F$ is the moment generating function
+of a symmetric variable $X$ in $[-1,1]$ with positive mass at both
+extremes by the empty configuration. In particular $c>0$, $a>0$ and
+\begin{equation}\label{eq:sec}
+ c+r^2 a^2=F''(r)/F(r)> F'(r)/(rF(r))=a .
+\end{equation}
+For the strict inequality use $u\cosh u>\sinh u$ for $u>0$.
+
+For clarity we establish $c\le a$. A multiaffine polynomial nonzero
+in the open unit polydisc remains so under averaging with a transposition
+of two variables with arbitrary convex weights. Indeed, fix the other
+variables in the open discs and write $A+Bz+Cw+Dzw$. Then $A\ne0$,
+$|A|\ge\max(|B|,|C|)$ and on $|z|=1$,
+\[
+ |A+Bz|^2-|C+Dz|^2\ge0
+\]
+by continuity from the interior. This also holds on interchanging
+$B,C$. For the averaged coefficients, the displayed difference is the
+same convex combination of differences, as is seen by expanding the
+squares. The quotient of $C+Dz$ by $A+Bz$ for the new coefficients has
+no interior pole, and any boundary zero of the denominator cancels.
+The maximum principle proves the assertion. Integrating both initial
+inequalities on the circle and adding also gives $|D|\le |A|$.
+Thus contracting $z,w$ to one variable $v$ by retaining $A+Dv$
+preserves the same nonvanishing property.
+
+Use an even number $n$ of equal gaps with initial polynomial
+$\prod_{i=1}^n(1+x_i y_{i+1})$, with cyclic indices. Apply, in any
+fixed order, the operators $1+w_{ij}\tau_{ij}$ for $i<j$, where
+$\tau_{ij}$ interchanges $y_i,y_j$ and
+$w_{ij}=2q((i-j)/n)/n^2$. Contract each $x_i,y_i$ to one variable
+and then set all new variables to $v$. By the two operations the
+resulting polynomial $P_n(v)$ has no zeros for $|v|<1$. Each term from
+a permutation of the $y$'s has one factor $1+v^k$ for every cycle of
+length $k$ of the resulting wiring. Hence $P_n$ is real reciprocal
+of degree $n$, with $P_n(1)>0$. All its zeros lie on the circle.
+
+The function $e^rP_n(e^{-2r/n})/P_n(1)$ converges to $F(r)$ with all
+fixed derivatives locally on the real line. Indeed, disjoint transpositions
+give the swap Riemann sums since contraction equates the two labels
+at every joined end. The factor of two in $w_{ij}$ accounts for both
+orientations of a pair. At fixed order $k$, terms sharing a vertex have
+total weight $O_k(1/n)$. The sum of the weights at that order is bounded
+by $\|q\|_\infty^k/k!$, with at most $2^{k+1}$ labelings per wiring.
+Each labeling contributes $e^{rX}$ with $|X|\le1$, giving the same
+majorant for the derivatives. The Riemann integrands are continuous
+away from coincidences.
+
+Pairing the roots, including the even multiplicity at $-1$, gives
+$e^rP_n(e^{-2r/n})$ up to a positive factor as a product of
+$\cosh(2r/n)-d$ with $-1\le d<1$. Each factor has logarithmic
+derivative divided by $r$ decreasing in $r>0$. In fact with $x=2r/n$
+the required sign is
+\[
+ \sinh x\cosh x-x+d(x\cosh x-\sinh x)
+ \ge (1+\cosh x)(\sinh x-x)>0 .
+\]
+Passing to the limit proves $c\le a$. Now
+$0\le a-c<\min(a,r^2a^2)$ by $c>0$ and \eqref{eq:sec}.
+Multiplication proves \eqref{eq:strict}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:scalar}]
+Uniqueness of the representing measure implies $J=j\Id$. Fix
+$0<t\le g^2j$. Apply Lemma~\ref{lem:radial} to $q=g^2r-t$,
+which is pointwise nonnegative. In the lemma use the radius $r=|z|$
+temporarily. The mean is $a z$ and the Hessian has two tangential
+eigenvalues $a$ and radial eigenvalue $c$. Rotations and
+\eqref{eq:diff} give
+\[
+ 3 b(t)=\whE_{t\Id} r^2a^2,\qquad
+ 3 b'(t)=\whE_{t\Id}(2a^2+c^2).
+\]
+Here the law of $z$ has density proportional to
+$\exp(f(|z|)-|z|^2/(2t))$. Integrate the divergence of the vector
+$z a^2$ against this density and use $r a'=c-a$. The result is
+\[
+ \whE_{t\Id}(r^2 a^2/t)
+ =\whE_{t\Id}(3a^2+2a(c-a)+r^2a^3).
+\]
+All singularities at zero are removable by evenness and all boundary
+terms at infinity vanish by Gaussian decay and the derivative bounds.
+Subtraction yields
+\begin{equation}\label{eq:ratio}
+ 3\big(b(t)/t-b'(t)\big)
+ =\whE_{t\Id}\big[r^2a^3-(a-c)^2\big]>0 .
+\end{equation}
+This proves strict decrease. The limit at zero follows from
+\eqref{eq:diff} and $\chi_0(0)=m\Id$.
+
+For a matrix $V$, cap its eigenvalues at $t$, writing
+$V_t=\min(V,t\Id)$ by spectral calculus. Then $V_t\preceq t\Id$,
+and its derivative at almost every $t$ is the spectral projection
+$P_t=\mathbf 1_{\{V>t\Id\}}$. Monotonicity of $M$ and
+\eqref{eq:diff} give
+\[
+ \frac{\dd}{\dd t}G(V_t)
+ \le\tfrac12\Tr(P_t)\big(b(t)-t/g^2\big).
+\]
+Integration proves \eqref{eq:cap}. If $gm\le1$, strict decrease of
+$b(t)/t$ proves uniqueness at zero, also immediate for $j=0$. If
+$gm>1$, Theorem~\ref{th:atom} gives $j>0$, and
+$b(g^2j)\le j$ by \eqref{eq:feasible}. Thus there is a unique positive
+root $t_*$. The scalar objective increases strictly up to $t_*$ and
+decreases strictly thereafter if the interval continues. Equality at the
+maximum in \eqref{eq:cap} requires all $v_i=t_*$. Lastly the strict
+prediction bound in \eqref{eq:prediction} applies at any feasible
+$t\Id$ with $t>0$ and gives $b(t)>m^2t/(1+mt)$. At $t=t_*$ this is
+\eqref{eq:lowerroot}.
+\end{proof}
+
+\section{The forward entropy near the crossing}
+\begin{proof}[Proof of Corollary~\ref{cor:entropy}]
+In spin coordinates $S^a=\sigma^a/2$, $s=\beta^2/2$, the corresponding
+kernel in \textup{[\BookPlace{P061}{P061}]} is $K=R/4$ and the static parameter there is
+$D=V/(4g^2)$, so $V=sD/2$. The field multiplying $\mathbf S$ is $2z$.
+The penalty $s|D|^2/2$ is $|V|^2/(4g^2)$ and relative entropy is
+invariant under this invertible field rescaling. All annealed maximizers
+satisfy the zero-field equation by testing along the segment towards the
+two-mark output. By the hypotheses there is a single maximizing kernel
+$R=r_g\Id$. The endpoint formula of \textup{[\BookPlace{P061-t1.3}{P061}, Theorem 1.3]} now gives
+the asserted entropy limit. Its sign follows from Theorem~\ref{th:scalar}
+and the crossing property.
+
+We give details of the expansion. The optimizing $t_*$ tends to zero as
+$g\downarrow g_c$ from above. Indeed $r_g\to r_{g_c}$ in $L^2$ and
+the feasible covariances are bounded. Any limit $t_0$ is feasible at
+$g_c$ since $g^2r_g-t_*$ is real physical with bounded mass and the
+bounded-mass class is closed in $L^2$. The ordered series, Gaussian
+domination and the lower trace bound give continuity of $M$ along
+these parameters. A positive limit would therefore be a positive root
+at $g_c$, contrary to \eqref{eq:ratio}. This step uses only closedness
+of the feasible graph.
+
+Put $\Phi(t,z)=\log Z_{t\Id}(z)$, $\chi=\nabla^2\Phi$ and
+$\Psi=\nabla^3\Phi$. For a smooth function of $t,z$ the derivative of
+its tilted expectation is the tilted expectation of the operator
+\[
+ \mathcal L=\partial_t+\tfrac12\Delta+\nabla\Phi\cdot\nabla .
+\]
+This follows by the product rule and the backward heat equation for
+$e^\Phi$. In particular $\mathcal L\chi=-\chi^2$ by two derivatives
+of the log equation. From \eqref{eq:diff},
+\begin{equation}\label{eq:derivs}
+ 3b'(t)=\whE_{t\Id}\Tr\chi^2,\qquad
+ 3b''(t)=\whE_{t\Id}\big(|\Psi|^2-2\Tr\chi^3\big).
+\end{equation}
+All required derivatives extend to the one-sided endpoints, with
+uniform bounds for $g$ near $g_c$. Indeed each time derivative of the
+unlogged trace replaces a constant pair by $-\Delta/2$ acting on the
+trace. Mixed derivatives divided by the trace are uniformly bounded by
+the fixed-mark estimates. Repeated applications of $\mathcal L$ to the
+integrands give polynomials in bounded positive-order derivatives of
+$\Phi$. This justifies differentiation through order four in $b$ and a
+uniform Taylor remainder, even if the feasible interval shrinks.
+
+At $t=0,z=0$, $\chi=m\Id$ and $\Psi=0$ by symmetry. Applying $\mathcal L$
+to the second integrand of \eqref{eq:derivs} at that point gives
+$3b'''(0)=|\nabla^4\Phi(0,0)|^2+18m^4$. Indeed the product rule on
+$|\Psi|^2$ leaves just the gradient square and the terms with derivatives
+of $\chi$ in the trace cube vanish except for $\mathcal L\chi=-\chi^2$.
+The isotropic fourth derivative is $\kappa/3$ times the sum of the
+three Kronecker pairings, with squared norm $5\kappa^2$. Hence
+\begin{equation}\label{eq:taylor}
+ b(t)=m^2t-m^3t^2+
+       \left(m^4+\tfrac5{18}\kappa^2\right)t^3+O(t^4).
+\end{equation}
+
+Set $w=mt$, $\delta=1-(gm)^{-2}$ and
+$L=1+5\kappa^2/(18m^4)$. Near $g_c$, $m$ stays bounded away from zero.
+The positive root in \eqref{eq:taylor} satisfies
+$\delta=w_*-L w_*^2+O(w_*^3)$ with $w_*=mt_*\to0$. Thus
+$w_*=\delta+L\delta^2+O(\delta^3)$. Formula \eqref{eq:cap} gives
+\[
+ \cI_g=\frac32\left(
+    \frac{\delta w_*^2}2-\frac{w_*^3}3+\frac{Lw_*^4}4+O(w_*^5)\right)
+     =\frac{\delta^3}4+\frac{3L\delta^4}8+O(\delta^5).
+\]
+The ordered series and analytic dependence of $r_g$ give
+$L=L_c+O(g-g_c)=L_c+O(\eps)$ using the positive slope of the crossing.
+Substitute $\delta=2\eps-3\eps^2+O(\eps^3)$ and $1/m=g/(1+\eps)$ to
+obtain \eqref{eq:cubic} and \eqref{eq:root}.
+\end{proof}
+
+\paragraph{Comparison with the tilted cavity criterion.}
+There is also a direct consequence of \textup{[\BookPlace{P061-t1.1}{P061}, Theorem 1.1]} for
+\textup{[\BookPlace{P217-t1.1}{P217}, Theorem 1.1]}. If the lower limit of the quenched pressure
+is strictly below the annealed maximum, every maximizing real kernel
+has $\cI_g>0$. For each one, choose any maximizer $V$ in \eqref{eq:G}.
+Then $V\ne0$ and $D=V/(4g^2)=M(V)/4$ by Theorem~\ref{th:atom}.
+Thus $0\preceq D\preceq J/4$ and $\Tr D\le1/4$. This gives the
+tilted cavity obstruction with equality and with a point mass at
+the chosen kernel, in the spin coordinates of \BookPlace{P217}{P217}.
+
+
+\end{document}
+

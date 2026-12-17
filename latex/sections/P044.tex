@@ -1,0 +1,140 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\title[Crossings in the swap expansion]{A crossing estimate for the probability of no residual swaps in the quantum Heisenberg glass}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P044}\par\smallskip
+{\raggedright\Large\bfseries A crossing estimate for the probability of no residual swaps in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The longest short arc among residual swaps gives a bound on the number of interchange loops. A crossing forces a merger and costs at least a factor four in the loop weight compared with the maximal count. For a physical scalar input we control the law of the arc lengths by the mass and mean alone. The resulting denominator estimate is convex in the residual mean and can be combined with the one-swap angular gain and the static thermal curvature estimate.
+\par\endgroup\smallskip
+
+
+\section{The bound}
+Use the swap expansion at zero field of \textup{[\BookPlace{P175-s3}{P175}, Section 3]} for Pauli pair input $wI_3/2$. Suppose $w$ is physical, meaning that it is a positive finite mixture of kernels $\cosh(\omega(1/2-t))/\cosh(\omega/2)$ with $\omega\ge0$. Split off constant intensity $v\le w(1/2)$, leaving residual intensity $w-v$. Write $p_0$ for the probability of no residual swaps in the full expansion and $a=\bar w-v$ for the residual mean.
+
+\begin{theorem}\label{thm:cross}
+Suppose $w(0)\le 4.25$ and $0\le a\le 1.5$. For any row of the following table with $V\le v$,
+\[
+ p_0^{-1}\le D_V(a):=1+(1-ca+da^2)(e^{2a}-1).
+\]
+The decimals in this section are exact rationals.
+\begin{center}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+$V$&$c$&$d$&$V$&$c$&$d$\\ \hline
+$.50$&$.150$&$0$&$1.10$&$.320$&$.020$\\
+$.60$&$.180$&$0$&$1.20$&$.340$&$.030$\\
+$.70$&$.210$&$0$&$1.30$&$.360$&$.040$\\
+$.75$&$.225$&$0$&$1.40$&$.380$&$.050$\\
+$.80$&$.240$&$0$&$1.50$&$.400$&$.060$\\
+$.90$&$.270$&$0$&$1.60$&$.420$&$.070$\\
+$1.00$&$.294$&$.010$&$1.70$&$.440$&$.080$
+\end{tabular}
+\end{center}
+Each $D_V$ increases strictly and is strictly convex on this interval. In particular, if $a\le A\le1.5$ and $e,f\ge0$, then
+\[
+ p_0(e+fa)\ge \min\{e,(e+fA)/D_V(A)\}.
+\]
+\end{theorem}
+
+This estimate uses only the mass bound and the residual mean. At $V=1.20$ and $A=.85$, for example, it gives $p_0>.233$. The conditional angular corrections of \textup{[\BookPlace{P223}{P223}, \BookPlace{P230}{P230}]} and the centered mean-direction correction of \textup{[\BookPlace{P175}{P175}]} apply unchanged. The result also applies in \textup{[\BookPlace{P057-t2.2}{P057}, Lemma 2.2]} for the scalar curvature when the displaced input has mass at most $4.25$.
+
+\section{The largest lag}
+The case $a=0$ is immediate, so take $a>0$. Place $j\ge1$ independent chords on the time circle, choosing the two endpoints $t,r$ of each with density $(w(t-r)-v)/a$ against uniform area. Write $X_i\in[0,1/2]$ for their shorter lags and $X_*=\max_i X_i$. In products marked by $i\ne *$ omit the maximizing index, unique almost surely. For $0\le u\le 1/2$ set
+\[
+ W_v(s)=(1+vs^2)e^{vs^2/2},\qquad
+ K_v(u)=W_v(1-2u)/W_v(1).
+\]
+
+\begin{lemma}\label{lem:chords}
+Let $R_j$ be the mean relative weight of the $j$ residual chords, divided by $2^j$, so that
+\[
+ p_0^{-1}=1+\sum_{j\ge1}(2a)^jR_j/j!.
+\]
+Then
+\[
+ R_j\le\frac14+
+ \E\left[\left(\frac14+\frac12K_v(X_*)\right)
+               \prod_{i\ne *}(1-2X_i)\right].
+\]
+\end{lemma}
+\begin{proof}
+For a configuration with $n$ loops of lengths $x_\ell$, the relative weight in \textup{[\BookPlace{P175-t3.1}{P175}, Lemma 3.1, proof]} is
+\[
+ 2^{n-1}\E_{\varepsilon} W_v\Big(\sum_\ell\varepsilon_\ell x_\ell\Big)/W_v(1),
+\]
+with independent symmetric signs $\varepsilon_\ell$. The expansion of $p_0^{-1}$ follows by integration and the factorial weights of the unordered swaps. Each swap splits one loop or joins two loops. Process the longest lag first. After it the two loop lengths are $X_*,1-X_*$. Each subsequent split can only decrease the sign average since $W_v$ is convex. Indeed, conditioning on all other signs, the new signed contribution has mean zero and stays in the interval between the original extremes. The largest expectation for a convex function on this interval with that mean is the average at the two extremes. With no mergers the relative weight after division by $2^j$ is therefore at most $(1+K_v(X_*))/2$.
+
+With any merger we have $n\le j-1$, giving a bound of $1/4$ after division by $2^j$. If any chord crosses the first one, a merger must occur. One can process this crossing chord second, since adding the prescribed swaps in different orders produces the same final loops. Concretely, the switches at distinct endpoint pairs cut and reconnect disjoint pairs of outgoing half-edges of the original oriented circle. The crossing chord joins the two loops formed by the first. Conditional on the lags and the position of the longest chord, a chord of shorter lag $x\le X_*$ crosses it with probability $2x$. In fact there are two disjoint arcs of allowable starting points, each of length $x$, because $x\le X_*\le1-X_*$. The other chords have independent uniform positions. Thus the event of no crossing with the longest chord has conditional probability $\prod_{i\ne *}(1-2X_i)$. Combining the two estimates proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:weights}
+Put $B=4.25-V$ and $t=a/B$. Define
+\[
+ A_{jk}(t)=\prod_{\ell=1}^{j}
+ \frac{\ell}{\ell+(\ell-1+2k)t},\qquad
+ \pi_k(V)=\frac{e^{-V/2}(1+2k)(V/2)^k}{(1+V)k!}.
+\]
+Then
+\begin{equation}\label{eq:weights}
+ R_j\le\frac14+\frac14 A_{j0}(t)+\frac12\sum_{k\ge0}\pi_k(V)A_{jk}(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the cosh series and monotone convergence,
+$w(u)-v=\sum_{r\ge0} b_r(1-2u)^{2r}$ with nonnegative $b_r$ and $\sum b_r=w(0)-v\le B$. The lag law has density $2(w(u)-v)/a$. Therefore
+\[
+ \Pr(X_i\ge u)=\sum_{r\ge0}\frac{b_r}{a(2r+1)}(1-2u)^{2r+1}
+ \ge (1-2u)^{B/a}.
+\]
+Here the coefficients sum to one, their mean exponent is at most $B/a$, and we used Jensen's inequality. Couple the lags by independent uniform variables $Y_i$ so that $X_i\ge(1-Y_i^t)/2$. The function inside the expectation in Lemma~\ref{lem:chords} is nonincreasing in each ordered lag and hence in each lag. Also $K_v(u)\le K_V(u)$ by the formula for $W_v$. We may thus substitute the smaller lags and $V$ for $v$ there.
+
+In these variables the largest lag corresponds to the smallest $Y_i$. Since
+$K_V((1-y^t)/2)=\sum_{k\ge0}\pi_k(V)y^{2kt}$, the term with exponent $2kt$ uses
+\[
+ j\int_0^1 y^{2kt}\left(\int_y^1 x^t\dd x\right)^{j-1}\dd y
+ =A_{jk}(t).
+\]
+This identity follows by substituting $s=y^{1+t}$ and using the beta integral with second parameter $j$. The same formula with $k=0$ handles the constant term. This proves \eqref{eq:weights}.
+\end{proof}
+
+\section{A rational certificate}
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+Since $\sum_k\pi_k(V)=1$, Lemma~\ref{lem:weights} gives
+\begin{align*}
+ \frac{e^{2a}-p_0^{-1}}{a(e^{2a}-1)}
+ &\ge\sum_{j\ge1} P_j(a)F_j(a),\qquad
+ P_j(a)=\frac{(2a)^j}{j!(e^{2a}-1)},\\
+ F_j(a)&=\frac{1-A_{j0}(a/B)}{4a}
+          +\sum_{k\ge0}\pi_k(V)\frac{1-A_{jk}(a/B)}{2a}.
+\end{align*}
+Each $F_j$ is nonnegative and nonincreasing in $a$. Indeed $A_{jk}$ is a product of nonnegative nonincreasing convex reciprocal affine functions, hence convex, and $A_{jk}(0)=1$. Also $F_j$ increases weakly in $j$. The probabilities $P_j(a)$ are stochastically increasing in $a$ by the increasing likelihood ratio, with mass one at $j=1$ in the limit $a=0$. On any interval $[l,h]$ the right side is bounded below by $\sum_{j\ge1}P_j(l)F_j(h)$. For clarity, the stochastic comparison is used before truncating this sum.
+
+Use $[l,h]=[i,i+1]/200$, $0\le i<300$. In the preceding lower bound keep $1\le j\le12$ and $0\le k\le7$. For $\pi_k$ replace $e^{-V/2}$ by the Taylor polynomial of degree thirteen, a positive lower bound. For $l>0$ replace $e^{2l}$ in the denominator by
+\[
+ \sum_{n=0}^{18}\frac{(2l)^n}{n!}+\frac{(2l)^{19}}{19!(1-2l/20)},
+\]
+an upper bound by the geometric series. The file \texttt{verify\_crossing\_gain.py} computes these rational sums. For each of the fourteen rows and every interval the sum exceeds $c-dl$ by more than $.0024$. Hence it exceeds $c-da$, proving the stated bound on $p_0^{-1}$.
+
+For $H(a)=1-ca+da^2$ the table gives $3d\le c$ and $H(1.5)>c$. Thus $-c\le H'\le0$ on the interval, and differentiation gives $D_V'>0$ and $D_V''\ge4e^{2a}(H-c)>0$. The endpoint comparison follows by applying convexity to $D_V$ and linearity to $e+fa$.
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Lop}{\boldsymbol L}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Ent}{Ent}
+\title[Lower tails and minimum spin]{Lower tails, negative moments and the minimum-spin sector of the Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O053}\par\smallskip
+{\raggedright\Large\bfseries Lower tails, negative moments and the minimum-spin sector of the Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We identify the pressure in the minimum-spin sector by negative moments of the unrestricted partition function, with a uniform error in the order of the moment. It is also the smallest asymptotic pressure attainable by changing the disorder at relative entropy cost of order the number of spins, allowing an arbitrary constant in that order. The unrestricted pressure has superexponential lower tails at speed $N$ precisely when restricting to minimum spin has vanishing cost per spin. The proof uses a small-slope convex minorant and a comparison between total-spin sectors. Equality up to a vanishing error at any one fixed negative moment is already equivalent to this property. No thermodynamic limit is assumed.
+\par\endgroup\smallskip
+
+
+\section{Results}
+Let $\Sop_i$ be the Pauli triple divided by two and $\Lop=\sum_i\Sop_i$. Use the positive exponent convention, $\beta>0$ fixed, and put
+\[
+ H(J)=\sum_{i<l}J_{il}\Sop_i\cdot\Sop_l,\qquad
+ J_{il}=J_{li}=g_{il}/\sqrt N,\qquad J_{ii}=0.
+\]
+Write $\gamma$ for the law of independent standard normal $g_{il}$, $i<l$. Use ordinary trace, $Z=\Tr e^{\beta H(J)}$, and $Z_j$ its restriction to the eigenspace of $\Lop^2$ with eigenvalue $j(j+1)$. This projection commutes with $H(J)$. The smallest allowed $j$ is $j_*=0$ for even $N$ and $1/2$ for odd $N$. Set
+\[
+ P=N^{-1}\log Z,\quad P_j=N^{-1}\log Z_j,\quad
+ p=\E P,\quad p_*=\E P_{j_*}.
+\]
+All of these depend on $N$. For $s,B>0$ define
+\[
+ M_N(s)=-\frac1{Ns}\log\E Z^{-s},\qquad
+ A_N(B)=\inf_{\Ent(\eta\mid\gamma)\le BN}\E_\eta P .
+\]
+Here $\Ent$ denotes relative entropy, and bare expectations use $\gamma$. We use positive constants $C_\beta,c_\beta$ depending only on $\beta$, which may change between displays.
+
+\begin{theorem}\label{thm:tail}
+Let $D=\lfloor c_0\log N/\log\log N\rfloor$ with a sufficiently small numerical $c_0>0$. For each fixed $0<\eps\le1$ and all sufficiently large $N$,
+\begin{equation}\label{eq:tail}
+ \gamma\{P_{j_*}\le p_*-\eps\}
+ \le \exp\{-c_\beta \eps^2 N \exp(c_\beta\eps D)\}.
+\end{equation}
+Moreover for all $B,s\ge1$ and all sufficiently large $N$,
+\begin{align}
+ p_* - E_N(B)&\le A_N(B)\le p_*+ C_\beta(B^{-1/2}+N^{-1/2}),\label{eq:entropy}\\
+ p_* - E_N(s)&\le M_N(s)\le p_*+ C_\beta(s^{-1/3}+N^{-1/2}),\label{eq:moment}
+\end{align}
+where $E_N(y)=C_\beta\log(D(2+y))/D$. Thus in either formula one can let the argument tend to infinity arbitrarily slowly with $N$, provided its logarithm is $o(D)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:iff}
+The following properties are equivalent.
+\begin{enumerate}
+\item $p-p_*\to0$.
+\item For every $\eps>0$, $N^{-1}\log\gamma\{P\le p-\eps\}\to-\infty$.
+\item $p-A_N(B)\to0$ for some fixed $B>0$ (equivalently, for all such $B$).
+\item $p-M_N(s)\to0$ for some fixed $s>0$ (equivalently, for all such $s$).
+\end{enumerate}
+If $p_*$ converges, then the large-$s$ limits of both $\limsup_N M_N(s)$ and $\liminf_N M_N(s)$ equal its limit, and likewise for $A_N(B)$ as $B\to\infty$.
+\end{corollary}
+
+\section{Small slopes in the minimum sector}
+We give the argument including the Hermite estimate adapted from \textup{[\BookPlace{Ch04-s4.3}{Chapter~4}, Section 4.3]}. Let $\rho$ be the Gibbs density in the minimum sector, extended by zero elsewhere. The real matrix $f_{il}=\Tr\rho\,\Sop_i\cdot\Sop_l$ is positive semidefinite since each real quadratic form is the expectation of a sum of squares. We have
+\[
+ \Tr f=3N/4,\qquad \one^{\mathsf T} f\one=j_*(j_*+1)\le3/4 .
+\]
+In any state the same trace and positivity give $|\Tr\rho H(J)|\le(3N/8)\|J\|_{\op}$. The Gaussian operator norm has bounded second moment by a fixed mesh net of the unit sphere and the scalar Gaussian tail. In particular $p,p_*$ are bounded uniformly in $N$. Write $F=P_{j_*}$, a convex function with $\partial_{g_{il}}F=\beta f_{il}/N^{3/2}$. Thus $F$ is $C_\beta/\sqrt N$-Lipschitz.
+
+\begin{lemma}\label{lem:graph}
+For independent $g'$ with law $\gamma$, put $g^r=rg+\sqrt{1-r^2}\,g'$ and $T_r f(g)=\E_{g'} f(g^r)$. For $0\le r\le1$ and all sufficiently large $N$,
+\[
+ N^{-2}\E\|T_r f\|_{\rm F}^2\le C(N^{-1/4}+r^{2D}).
+\]
+\end{lemma}
+\begin{proof}
+Let $U=\beta^{-1}\log Z_{j_*}$, and let $U_k$ be its degree $k$ Gaussian chaos. The normalized Hermite polynomials are given by
+$e^{tx-t^2/2}=\sum_{m\ge0}H_m(x)t^m/\sqrt{m!}$.
+Their products give the orthonormal basis in the Gaussian coordinates. Conditional expectation at $g^r$ multiplies the degree $k$ part by $r^k$. Gaussian integration by parts on each coordinate and Parseval give
+\[
+ \frac1{N^2}\sum_{i\ne l}\E |T_r f_{il}|^2
+ =\frac2N\sum_{k\ge1} k r^{2(k-1)}\E U_k^2.
+\]
+Indeed differentiating $U$ in one coordinate gives $f_{il}/\sqrt N$, and a Hermite coefficient of the derivative is the coefficient with that multiplicity increased by one times the square root of the new multiplicity. At $r=1$ the left side is bounded by the trace estimate.
+
+We show that $\E U_k^2/N\le(Ck)^{Ck}N^{-1/2}$ for $1\le k\le D$. Write $C_k$ for a bound of the form $(Ck)^{Ck}$. Since $U$ is permutation invariant, an orthonormal basis for its projection is given by sums over orbits of degree $k$ Hermite products. An orbit corresponds to a loopless multigraph $G$ with $k$ edges and $v\le2k$ vertices, none isolated. For an injective labeling $\phi$ let $H_G(\phi)$ be the product with each distinct edge assigned its multiplicity as Hermite degree. For $a_G$ automorphisms and $(N)_v$ ordered injections, the normalized sum is
+\[
+ Q_G=(a_G(N)_v)^{-1/2}\sum_\phi H_G(\phi).
+\]
+Each distinct monomial appears $a_G$ times. The number of graphs is at most $(2k)^{2k}$ by listing endpoints.
+
+Choose an edge $xy$ of multiplicity $m$, remove one copy to form $G'$ keeping both vertices and put
+\[
+ M_{il}=N^{-v/2}\sum_{\phi:\,\phi(x)=i,\,\phi(y)=l}H_{G'}(\phi).
+\]
+By integration by parts,
+\[
+ \frac{\E U Q_G}{\sqrt N}=
+ \left(\frac{N^v}{m a_G(N)_v}\right)^{1/2}
+ \frac1N\E\sum_{i,l} f_{il} M_{il}.
+\]
+The prefactor is bounded by $C_k$. If $G$ has a leaf take it as $x$. Omit $x$ in the labeling of $G'$ and allow the label $i$ on the other vertices, retaining the normalization. The resulting $M^0$ has identical rows and
+\[
+ \E\|M^0\|_{\rm F}^2\le C_k,\qquad
+ \E\|M-M^0\|_{\rm F}^2\le C_k/N .
+\]
+In each entry there are at most $N^{v-2}$ terms and each monomial occurs at most $v!$ times, since only the fixed vertex $y$ may now be isolated. Off the diagonal a collision with $i$ leaves at most $vN^{v-3}$ terms, none for $v=2$. The diagonal has only $N$ entries. The bounds follow by orthogonality. For $u=\one/\sqrt N$ the Gram estimate gives $\|fu\|^2\le(\Tr f)u^{\mathsf T}fu\le C$. Use $M^0=uu^{\mathsf T}M^0$ and Cauchy--Schwarz to bound the squared coefficient divided by $N$ by $C_k/N$.
+
+Otherwise take an edge on a cycle, including a parallel pair. Then $G'$ has no isolated vertices and contains a path between $x,y$. We claim
+\[
+ \E\|M\|_{\op}^4\le\E\Tr((MM^{\mathsf T})^2)\le C_k/N .
+\]
+The four copies have endpoint labels $(i,l),(j,l),(j,h),(i,h)$. Every labeled edge in a nonzero expectation must occur in at least two copies, so every vertex label occurs at least twice. If exactly $2v$ distinct labels occur, each occurs twice. The path from $i$ to $l$ in the first copy must then repeat edge by edge in the fourth copy, contradicting the two occurrences of $l$ already in the first two copies. Thus there are at most $2v-1$ free labels, at most $(4v)^{4v}$ identification patterns, and normalization $N^{-2v}$. Each product expectation is bounded by $C_k$ by H\"older and the bound $\|H_m\|_4\le(Cm)^{Cm}$ from the generating function and Gaussian moments. This proves the claim. Now $|\sum_{i,l} f_{il} M_{il}|\le(\Tr f)\|M\|_{\op}$, giving squared coefficient divided by $N$ at most $C_k/\sqrt N$.
+
+Summing the squared coefficients proves the asserted chaos estimate. For $c_0$ sufficiently small the sum through $D$ contributes at most $CN^{-1/4}$. The remaining sum is bounded by $Cr^{2D}$ by the bound at one. The diagonal contributes $O(N^{-1})$.
+\end{proof}
+
+\begin{lemma}\label{lem:plane}
+For $0<\delta\le1/2$ there is a convex minorant $G\le F$ such that
+\[
+ \E G\ge p_*-C_\beta(\delta+N^{-1/2}),\qquad
+ \operatorname{Lip}(G)^2\le\frac{C_\beta}{N}
+             (N^{-1/4}+e^{-2\delta D}).
+\]
+\end{lemma}
+\begin{proof}
+Put $r=1-\delta$ and at every $g$ form the affine function
+\[
+ L_g(x)=\E_{g'}\left[F(g^r)+(x-g^r)\cdot\nabla F(g^r)\right].
+\]
+It lies below $F$ by convexity. Its slope has expected squared norm bounded by the displayed estimate by Lemma~\ref{lem:graph}. Moreover
+\[
+ 0\le\E(F(g)-L_g(g))=\delta\E[g\cdot\nabla F(g)]\le C_\beta\delta
+\]
+by Gaussian regression and the spin Gram bound on $H(J)$. Retain all planes with squared slopes at most eight times the bound on their expectation and let $G$ be their supremum. This is finite, convex and Lipschitz. With probability at least $3/4$ the plane at $g$ is retained and $L_g(g)\ge F(g)-8C_\beta\delta$ by Markov's inequality. Both $F$ and $G$ have variance $O_\beta(1/N)$ by Gaussian Poincar\'e. Choosing a point of the preceding event at which both are within $C_\beta/\sqrt N$ of their expectations proves the mean bound.
+\end{proof}
+
+Taking $\delta$ a sufficiently small multiple of $\eps$ in Lemma~\ref{lem:plane} gives \eqref{eq:tail} by Gaussian Lipschitz concentration. For any $\eta$ of entropy at most $BN$, the Gaussian exponential moment bound for $G$ and the entropy inequality yield
+\[
+ \E_\eta P\ge\E_\eta G\ge\E G-\operatorname{Lip}(G)\sqrt{2BN}.
+\]
+Similarly $M_N(s)\ge\E G-sN\operatorname{Lip}(G)^2/2$. For $y=B$ or $s$ choose $\delta=\log(D(2+y))/D$ when this is at most $1/2$. Then $yN^{-1/4}=o(D^{-2})$ uniformly in this range. Otherwise the desired lower bounds follow by increasing $C_\beta$ since $P\ge\log2$ by trace Jensen and $p_*$ is bounded. This proves the lower bounds of Theorem~\ref{thm:tail}.
+
+\section{A comparison near minimum spin}
+The following deterministic estimate is useful for the reverse bounds. Its proof keeps the interaction cost linear in the number of sites set aside.
+\begin{lemma}\label{lem:sector}
+For any real symmetric zero-diagonal $J$ and every allowed spin $j$,
+\begin{equation}\label{eq:sector}
+ \log Z_j\le\log Z_{j_*}+C(1+\beta\|J\|_{\op})(j+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $k=\lceil 8(j+1)\rceil$. If $k\ge N$ use the entropy bound $N\log2$ and the spin Gram bound. Otherwise let $A$ be a uniform subset of $k$ sites and $T$ its complement. Write $Q_A$ for the projection onto spins $l\le k/2$ of $T$, tensored with the identity on $A$. It commutes with total spin. The average over $A$ acts as a scalar $\alpha I$ on the full spin-$j$ space. Indeed the average commutes with both the permutations and the common spin rotations, and Schur--Weyl duality gives one irreducible product representation for each $j$.
+
+Expanding the square of $\Lop_T=\sum_{i\in T}\Sop_i$ in this space and using uniform sampling gives
+\[
+ \E_A\Lop_T^2=
+ \left(\frac{3k(N-k)}{4(N-1)}
+ +\frac{(N-k)(N-k-1)}{N(N-1)}j(j+1)\right)I
+ \preceq(3k/4+j(j+1))I .
+\]
+Markov's inequality with threshold $k^2/4$ gives $\alpha\ge 1-3/k-4j(j+1)/k^2\ge1/2$.
+
+For the Gibbs state $\rho$ in spin $j$ put $q_A=\Tr\rho Q_A$, $\rho_A=Q_A\rho Q_A/q_A$. In the rest of the proof average the conditional states with weights $q_A/\alpha$ relative to the uniform subset law. Denote that average by $\widehat\E$ and omit zero weights. Write $\mathcal S$ for von Neumann entropy. Convexity of $x\log x$ applied to the eigenvectors of a compression gives
+\[
+ \Tr\big[(Q_A\rho Q_A)\log(Q_A\rho Q_A)\big]
+ \le \Tr Q_A\rho\log\rho .
+\]
+Consequently $\widehat\E\mathcal S(\rho_A)\ge \mathcal S(\rho)+\log\alpha$, using also $\E_A q_A\log q_A\ge\alpha\log\alpha$. Set $\tau_A=\Tr_A\rho_A$ on $T$. Its entropy is at least $\mathcal S(\rho_A)-k\log2$.
+
+This marginal is invariant under rotations and supported on spins $l\le k/2$. Extend it to a state $\xi_A$ in total spin $j_*$, preserving the marginal. In detail, in spin $l$ of $T$ the marginal has a normalized identity on the spin factor times a multiplicity density, with the appropriate block weight. On the $k$ added spins choose a single multiplicity vector at spin $l'=l$ for even $N$. For odd $N$ choose an allowed $l'$ with $|l-l'|=1/2$, possible by parity and the size bound. Replace the normalized spin identity by the normalized projection to spin $j_*$ of the tensor product of these two spin factors. Its marginal is the original identity by rotation invariance. Keep all multiplicity densities and block weights. Thus
+\[
+ \mathcal S(\xi_A)\ge\mathcal S(\tau_A)-\log(k+1).
+\]
+
+We verify the energy estimates. Decompose $H=H_T+H_A+W_A$ into the two internal parts and
+\[
+ W_A=\sum_{i\in A,a}S_i^a U_i^a,\qquad
+ U_i^a=\sum_{l\in T}J_{il} S_l^a,\qquad
+ B_A=\sum_{i\in A,a}(U_i^a)^2.
+\]
+Here $\|H_A\|_{\op}\le 3k\|J\|_{\op}/8$. We have
+\begin{equation}\label{eq:field}
+ \E_A B_A\preceq Ck\|J\|_{\op}^2 I,\qquad
+ W_A^2\preceq (3k/4)B_A .
+\end{equation}
+For the first inequality extend the field sums to all sites and subtract the contribution on $A$, paying a factor two for both squares. For each axis the full sum of squares over all rows is bounded by $N\|J\|_{\op}^2/4$ by applying $J$ to the vectors $S_l^a\psi$ for a unit vector $\psi$. Uniform row sampling costs $k/N$ on this part. The submatrix on $A$ has norm at most $\|J\|_{\op}$, giving $k\|J\|_{\op}^2/4$ for the subtracted part. The second estimate is vector Cauchy--Schwarz.
+
+Since $H_T$ commutes with $Q_A$,
+\[
+ \widehat\E\Tr\tau_A H_T
+ =\Tr\rho H-\alpha^{-1}\E_A\Tr\rho Q_A(H_A+W_A).
+\]
+The last term costs at most $Ck\|J\|_{\op}$ by Cauchy--Schwarz and \eqref{eq:field}. To restore the cross energy use that $B_A$ is invariant under rotations of $T$ and hence commutes with $Q_A$. This gives
+\[
+ \widehat\E\Tr\xi_A B_A
+ =\alpha^{-1}\E_A\Tr\rho Q_A B_A Q_A
+ \le \alpha^{-1}\E_A\Tr\rho B_A
+ \le Ck\|J\|_{\op}^2 .
+\]
+Apply \eqref{eq:field} once more to bound the average absolute cross expectation by $Ck\|J\|_{\op}$. Combining the estimates gives
+$\widehat\E\Tr\xi_A H\ge\Tr\rho H-Ck\|J\|_{\op}$.
+The Gibbs variational principle in the minimum sector, averaged over these extensions, proves \eqref{eq:sector}.
+\end{proof}
+
+\section{Shifting the bonds}
+Let $\eta_t$ be the law of $g_{il}-t/\sqrt N$ on every edge, $t>0$. It has entropy $t^2(N-1)/4$ relative to $\gamma$. The exponent changes by
+\[
+ -\frac{\beta t}{2N}\Lop^2+\frac{3\beta t}{8}I .
+\]
+Write $K=C(1+\beta\|J\|_{\op})$ with the constant of Lemma~\ref{lem:sector}. Applying the lemma to all sectors gives
+\begin{align*}
+ P(g-t\one/\sqrt N)
+ &\le P_{j_*}(g)+\frac{3\beta t}{8N}
+   +\frac{K}{N}
+   +\frac1N\log\sum_j \exp\left(Kj-\frac{\beta t}{2N}j^2\right)\\
+ &\le P_{j_*}(g)+\frac{3\beta t}{8N}
+   +\frac{K+\log(N+1)}N+\frac{K^2}{2\beta t}.
+\end{align*}
+The term $3\beta t/(8N)$ limits the useful range of this shift. Take $t=\min(2\sqrt B,\sqrt N)$ for the entropy infimum. For the negative moment use Jensen after changing measure,
+\[
+ M_N(s)\le\E_{\eta_t}P+\frac{\Ent(\eta_t\mid\gamma)}{Ns},
+\]
+and take $t=\min(s^{1/3},\sqrt N)$. Boundedness of $\E K^2$ proves the upper bounds with finite-size error $C_\beta N^{-1/2}$. This completes the proof of Theorem~\ref{thm:tail}.
+
+\section{A single order of negative moments suffices}
+
+The same deterministic comparison bounds the loss under a small shift in terms of the gap $\Delta=p-p_*$. In fact, for $B,s>0$,
+\begin{align}
+ p-A_N(B)&\ge c_\beta\min(1,\sqrt B)\Delta^2-C_\beta\frac{\log(N+1)}{N},\label{eq:singleB}\\
+ p-M_N(s)&\ge c_\beta\min(1,s)\Delta^4-C_\beta\frac{\log(N+1)}{N}.\label{eq:singleS}
+\end{align}
+To see this, enlarge the constant in $K$ so $K\ge1$ and $P-P_{j_*}\le K$ by the spin Gram and entropy bounds. Put
+\[
+ X=(P-P_{j_*}-K/N)_+ .
+\]
+When $X>0$, sectors with $j/N\le X/(2K)$ have $P_j\le P-X/2$ by Lemma~\ref{lem:sector}. All other sectors lose at least $\beta tX^2/(8K^2)$ under the spin-square term in the shift. The latter quantity is at most $X/2$ if $0<t\le\min(1,1/\beta)$. Thus, including $X=0$,
+\[
+ P(g-t\one/\sqrt N)\le P(g)-\frac{\beta t X^2}{8K^2}
+       +\frac{3\beta t/8+\log(N+1)}{N}.
+\]
+Since $\E(X^2/K^2)\ge(\E X)^2/\E K^2$ and $\E X\ge\Delta-\E K/N$, we have
+\[
+ p-\E_{\eta_t}P\ge c_\beta t\Delta^2-C_\beta\log(N+1)/N.
+\]
+Take $t=\min(1,1/\beta,2\sqrt B)$ for \eqref{eq:singleB}. For \eqref{eq:singleS} subtract the entropy cost at most $t^2/(4s)$ and take $t=c'_\beta\min(1,s)\Delta^2$ with $c'_\beta$ sufficiently small, using boundedness of $\Delta$. The zero-gap case follows from Jensen.
+
+\begin{proof}[Proof of Corollary~\ref{cor:iff}]
+Property 1 implies 2 by $P\ge P_{j_*}$ and \eqref{eq:tail}. Property 2 implies 4 for every fixed $s$ since $P\ge\log2$ bounds the contribution below $p-\eps$ to the negative moment by $e^{-Ns\log2}$ times a superexponentially small probability, and Jensen gives $M_N(s)\le p$. This implies 3 for every fixed $B$ by $M_N(s)-B/s\le A_N(B)\le p$, first fixing $s$ and then letting it diverge. Either 3 or 4 for a single fixed parameter implies 1 by \eqref{eq:singleB} or \eqref{eq:singleS}. The last claim follows from \eqref{eq:moment} and \eqref{eq:entropy}.
+\end{proof}
+
+
+\end{document}

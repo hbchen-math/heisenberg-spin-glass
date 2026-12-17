@@ -1,0 +1,813 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\calE}{\mathcal E}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title[Tilted transfer across a static Pauli bath]{A thermal Hessian comparison for static Pauli baths\\
+under tilted Gaussian fields and overlap recursions}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A185}\par\smallskip
+{\raggedright\Large\bfseries A thermal Hessian comparison for static Pauli baths under tilted Gaussian fields and overlap recursions\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a single Pauli spin with an arbitrary nonnegative constant
+pair kernel in an isotropic Gaussian field, we bound the scalar
+Hessian on mean-zero directions by the average of squared transverse
+susceptibilities. The bound includes the variance from tilting
+the Gaussian by a power of the trace when that power times the
+field variance is at most one fifth of the static bath strength.
+We also deduce an analogous comparison for an arbitrary sequence
+of such Gaussian steps with a common bound on the mass. The proof
+uses a heat supersolution to control the variances from conditioning
+on the static bath field. A weighted Neumann estimate
+handles the change of the final radial distribution. The proof
+uses finite certificates involving only rational arithmetic.
+\par\endgroup\smallskip
+
+
+\section{Statement and notation}
+
+Use the ordered one-spin Pauli log trace $\phi(z,h)$ in
+\textup{[\BookPlace{A144}{A144}, \BookPlace{A065}{A065}]}. The field $h\in\R^3$ acts through $h\cdot
+\boldsymbol\sigma$ and the scalar kernel $z(t-s)$ on
+$\T=\R/\mathbb Z$ enters with factor $1/2$ on each pair of identical
+Pauli marks, summed over the three axes. A constant kernel $z=b\ge0$
+will be called a static bath. Write
+\[
+ F_b(r)=\phi(b,h),\quad v_b(r)=F_b'(r)/r,\qquad r=|h|.
+\]
+All functions of a radius are extended continuously to zero, with
+radial derivatives there interpreted through the smooth functions on
+$\R^3$. In particular $F_0=\log(2\cosh r)$.
+
+\begin{theorem}\label{thm:main}
+Let $b\ge0$, $0\le p\le1$, $\sigma\ge0$ and $p\sigma^2\le b/5$.
+Let $H$ have the centered Gaussian law of covariance $\sigma^2 I_3$
+tilted by $\exp(pF_b(|H|))$. For every
+nonzero real even $f\in L^2(\T)$ of mean zero,
+\begin{equation}\label{eq:target}
+ \E D_f^2\phi(b,H)+p\Var(D_f\phi(b,H))
+ <\E[v_b(|H|)^2]\|f\|_2^2 .
+\end{equation}
+Here $D_f$ differentiates the scalar bath. The right side is
+at most $\tfrac12\E|\nabla_h^2\phi(b,H)|^2\,\|f\|_2^2$ in Frobenius
+norm. For $p=0$ the theorem also applies to arbitrary mixtures of
+the centered Gaussian laws.
+\end{theorem}
+
+The matrix comparison uses the two transverse eigenvalues $v_b$.
+The case $b=0,\ p=0$ is the result of \textup{[\BookPlace{A065}{A065}]}. For $b=\sigma=0$
+the variance in \eqref{eq:target} vanishes, also when $p>0$.
+The comparison may fail at an individual field of fixed radius by \textup{[\BookPlace{A144}{A144}]}.
+The new issue is that a nonzero constant kernel adds both a variance
+to the thermal derivative and a radial bias to the final field.
+Section~\ref{sec:path} gives the consequence for overlap recursions.
+The extension to dynamical baths remains open. This section contains
+the earlier comparison without tilt as a special case.
+
+It suffices to prove the theorem for a single $\sigma$ and
+$\|f\|_2=1$. Indeed all normalized derivatives through order two are
+bounded in the field by the ordered expansion and the lower bound
+$e^{F_b(r)}\ge 2\cosh r$. Use $b>0$ from now on. Define
+\begin{align*}
+ T(r)&=\tanh r,\qquad S(r)=\sech r,\qquad v(r)=T(r)/r,\qquad
+ \gamma(r)=r S(r)^2/T(r),\\
+ k_r(t)&=\cosh((1-2t)r)/\cosh r,\qquad
+ A(r)=D_f\phi(0,h)=\ip{k_r}{f},\qquad B(r)=D_f^2\phi(0,h).
+\end{align*}
+The inner product on even functions uses $2\dd t$ on $[0,1/2]$.
+Write $\dot q=r\partial_r q$ and define
+\begin{equation}\label{eq:profiles}
+ \mu=A/v,\qquad
+ J=\frac{2}{r T^2}\left(\frac{1+\gamma}{2v}-1\right),\qquad
+ K=\frac{2(1-v)}{T^2},\qquad
+ M=K-\frac{6\|\partial_r k_r\|_2^2}{5v^3}.
+\end{equation}
+By the mean-zero condition and
+$\|k_r\|_2^2=(v+S^2)/2$, we have
+\begin{equation}\label{eq:J}
+ \mu(r)^2\le \frac{1+\gamma}{2v}-1=\tfrac12 rT^2 J(r).
+\end{equation}
+The profiles in \eqref{eq:profiles} do not depend on $b$ or $\sigma$.
+
+\section{The two variances from a static bath}
+
+Let $P_b$ denote Gaussian convolution on $\R^3$ with component
+variance $b$. Direct radial heat evolution gives
+\begin{equation}\label{eq:heat}
+ e^{F_b(r)}=P_b e^{F_0}(r)=2e^{b/2}\cosh r\,(1+bv(r)),\qquad
+ P_b(e^{F_0}v)(r)=e^{b/2}e^{F_0(r)}v(r).
+\end{equation}
+The first equality also follows from the Gaussian pairing formula.
+Given $H=h$, draw $Y$ with law $N(h,bI_3)$ tilted by $e^{F_0(|Y|)}$
+and write $R=|Y|$. Put
+\[
+ W(r)=\frac{1-v(r)}{r^2v(r)},\qquad
+ \bar v(r)=\frac{v(r)}{1+bv(r)} .
+\]
+By \eqref{eq:heat}, for $r=|h|$,
+\begin{equation}\label{eq:means}
+ \E[v(R)\mid H=h]=\bar v(r),\qquad
+ v_b(r)=\bar v(r)(1+bW(r)).
+\end{equation}
+Gaussian convolution of the trace remains valid on adding an
+arbitrary scalar pair perturbation. Consequently
+\begin{equation}\label{eq:condition}
+ D_f^2\phi(b,h)=\E[B(R)\mid H=h]+\Var(A(R)\mid H=h).
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+For the joint law just defined,
+\begin{align}
+ \E[v_b(|H|)^2-D_f^2\phi(b,H)]-p\Var(D_f\phi(b,H))
+ &\notag\\[-5pt]
+ \qquad\ge \E\big[v(R)^2-B(R)+b\,v(R)^3 M(R)\big]&.
+ \label{eq:transfer}
+\end{align}
+The profile satisfies
+\begin{equation}\label{eq:margin}
+ M(r)>42/100,\qquad M(r)>3/100+(33/20)J(r)
+       \qquad(r>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We will use a heat supersolution verified in Section~\ref{sec:source}.
+It states that
+\begin{equation}\label{eq:super}
+ G_b(r)=e^{b/2}\cosh r\,
+       \frac{v(r)^2 W(r)(2+bW(r))}{1+bv(r)}
+ \quad\text{satisfies}\quad
+ (2\partial_b-\Delta)G_b\ge0 .
+\end{equation}
+Since $G_0=\cosh r\,v^3 K$, integrating the heat inequality
+gives $G_b\ge P_b G_0$. The functions are smooth at zero and grow
+at most exponentially, so this also follows by differentiating
+$P_{b-u}G_u$ on $0\le u\le b$. Divide by
+$e^{F_b}/2$ and multiply by $b$ to get
+\begin{equation}\label{eq:gain}
+ v_b(r)^2-\bar v(r)^2
+   =b\bar v(r)^2 W(r)(2+bW(r))
+   \ge b\E[v(R)^3 K(R)\mid H=h].
+\end{equation}
+
+The density of $R$ given $H=h$ is proportional to
+\[
+ R^2 e^{-R^2/(2b)}\cosh R\,\frac{\sinh(cR)}{cR},\qquad c=r/b.
+\]
+The second derivative of its negative logarithm is
+$b^{-1}+R^{-2}+c^2/\sinh^2(cR)-S(R)^2\ge b^{-1}$ by
+$\cosh R\ge R$, with continuous interpretation at $c=0$.
+Thus the one-dimensional Brascamp--Lieb inequality gives
+\begin{align*}
+ \Var(v(R)\mid H=h)+\Var(A(R)\mid H=h)
+ &\le b\,\E[v'(R)^2+A'(R)^2\mid H=h]\\
+ &\le b\,\E[\|\partial_R k_R\|_2^2\mid H=h].
+\end{align*}
+For the last step project $\partial_R k_R$ onto the two orthonormal
+functions $1,f$. For the variance inequality one can first work
+on compact intervals. With $U$ the negative log density solve
+$u''-U'u'=a-\E a$ with Neumann boundary conditions in the restricted
+law. Integration by parts gives
+$\Var a=-\E a'u'=\E[(u'')^2+U''(u')^2]$. Apply Cauchy--Schwarz and
+exhaust $(0,\infty)$.
+
+We now estimate the additional variance due to the tilt. Put
+$A_b(r)=D_f\phi(b,h)=\E[A(R)\mid H=h]$. Differentiating the
+conditional density of $R$ gives for $r>0$
+\[
+ A_b'(r)=b^{-1}\Cov(A(R),R\coth(cR)-1/c\mid H=h).
+\]
+The second entry of the covariance is $1$-Lipschitz in $R$.
+Indeed $0\le\coth x-x/\sinh^2x\le1$ follows from
+$\sinh x\cosh x\ge x$ and $e^{-x}\sinh x\le x$.
+Cauchy--Schwarz and the preceding conditional variance inequality
+give $A_b'(r)^2\le\E[A'(R)^2\mid H=h]$.
+
+If $\sigma>0$, the density of $|H|$ has negative log curvature
+$\sigma^{-2}+2/r^2-p F_b''(r)\ge \sigma^{-2}$. To check the sign,
+use $F_b=\log(\cosh r+b\sinh(r)/r)$ up to an additive constant.
+The second derivative is a weighted average of the slopes of
+$T$ and $L_*=\coth r-1/r$ plus a variance of these two functions.
+Here $r^2T'\le1/2$, $r^2L_*'\le1$ and
+$r(T-L_*)=1-\gamma\in[0,1]$. Hence $r^2F_b''\le5/4$.
+The same one-dimensional variance inequality gives
+\[
+ p\Var(A_b(|H|))\le p\sigma^2\E[A_b'(|H|)^2]
+                 \le (b/5)\E\|\partial_R k_R\|_2^2.
+\]
+The estimate holds trivially when $\sigma=0$. Combining the three
+variance estimates with \eqref{eq:condition} and \eqref{eq:gain}
+proves \eqref{eq:transfer}. The two inequalities \eqref{eq:margin} are
+verified together with \eqref{eq:super} in Section~\ref{sec:source}.
+\end{proof}
+
+\section{A pointwise estimate and the narrow field laws}
+
+We record two inputs from the free spin analysis. First, with
+$\mathcal E_r=r^3(B(r)-v(r)^2)$ and $D=19/8$, the Neumann
+inequality in \textup{[\BookPlace{A065-t3.1}{A065}, Lemma 3.1]} states that
+\begin{equation}\label{eq:neumann}
+ \mathcal E_r\le T\left[\mu\ddot\mu-(1-2\gamma)\mu\dot\mu
+ -(D-1)\dot\mu^2-(r^2S^2+171\gamma^2/16)\mu^2\right].
+\end{equation}
+Second, a pointwise estimate with a small excess will suffice in
+regions where the bias of the final field may be strong.
+
+\begin{lemma}\label{lem:point}
+For all $r>0$,
+\begin{equation}\label{eq:point}
+ B(r)-v(r)^2\le \tfrac1{100}r\,v(r)^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give a detailed verification in Section~\ref{sec:point}.
+\end{proof}
+
+\begin{proposition}\label{prop:narrow}
+Theorem~\ref{thm:main} holds if $b\ge1/10$ and $\sigma\le20b$.
+\end{proposition}
+\begin{proof}
+Since $v$ is decreasing, $\E[R v(R)^3]\le\E R\,\E[v(R)^3]$.
+Gaussian integration by parts in $Y$ conditionally on $H=h$ gives
+\[
+ \E[|Y-h|^2\mid H=h]\le 3b+b\,\E[|Y-h|\mid H=h]
+\]
+by the gradient bound on $F_0$. Thus $\E|Y-H|\le b+\sqrt{3b}$.
+Similarly $\E|H|^2\le3\sigma^2+p\sigma^2\E |H|$, since
+$|F_b'|\le1$ by \eqref{eq:heat} and the gradient bound on $F_0$.
+Consequently $\E R\le\sqrt3\,\sigma+p\sigma^2+b+\sqrt{3b}<42b$
+throughout the stated range. The comparison follows from \eqref{eq:point},
+\eqref{eq:transfer} and $M>42/100$.
+\end{proof}
+
+\section{The density after the static heat step}
+
+Set $s=\sigma^2/(\sigma^2+b)$, and use $r$ as the running value of
+$R$. Completing the square in the joint law of $H,Y$ gives a
+density for $R$ proportional to $r^2 w(r)$ with
+\begin{equation}\label{eq:density}
+ w(r)=\cosh r\,e^{-r^2/(2(\sigma^2+b))}
+       (P_{sb} e^{-(1-p)F_b})(sr).
+\end{equation}
+This includes $\sigma=0$. Define
+\[
+ a_0=\frac{r^2}{\sigma^2+b},\quad
+ m_u(y)=-\partial_y\log(P_u e^{-(1-p)F_b})(y),\qquad
+ \delta=rT(r)-sr\,m_{sb}(sr).
+\]
+In particular $-\dot w/w=a_0-\delta$.
+
+\begin{lemma}\label{lem:delta}
+For $0\le s\le1$ and $r>0$ the bias satisfies
+\begin{align}
+ 0\le\delta&\le r,\qquad
+ \frac{r\delta}{b}\le \frac75 a_0+\frac{10}3r^3,
+      \label{eq:delta1}\\
+ \frac{r\delta}{b}&\le\frac75 a_0+
+           (s^{-1}+8/5)\frac{r^2}{(r-b)^2}
+            \qquad (s>0,\ r>b). \label{eq:delta2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $0\le u\le b$, the radial equation for $m=m_u(y)$ is
+\[
+ \partial_u m=\mathcal L m-m m',\qquad
+ \mathcal L a=\tfrac12 a''+a'/y-a/y^2 .
+\]
+The functions and their derivatives are bounded uniformly for
+$u\in[0,b]$ at fixed $b$. This follows from the bounded derivatives
+of $F_b$ of positive order and differentiation of the heat
+convolution. The initial condition is
+\[
+ m_0(y)=(1-p)\left(T(y)-\frac{b(v(y)-S(y)^2)}{y(1+bv(y))}\right).
+\]
+In particular $0\le m_0\le T$ by \eqref{eq:means} and
+$T-yS^2=\int_0^y 2xT(x)S(x)^2\dd x\ge0$.
+Also
+\begin{equation}\label{eq:sourceT}
+ 0\le -(\mathcal L T-T T')
+ =\frac{T-yS^2+2y^2TS^2}{y^2}
+ \le \min(8y/3,8/(5y^2)).
+\end{equation}
+Use $T\le y$ for the first upper bound. For the second it
+suffices to use $T\le1$ and $(2y-1)y\le(3/5)\cosh^2 y$.
+The latter follows from the nonnegativity of
+$3/5+y-7y^2/5+y^4/5+2y^6/75$, by expansion at $3/2$ on the right
+and substitution $y=3x/(2(1+x))$ followed by multiplication by
+$(1+x)^6$ on the left. Thus $0\le m_u\le T$ by comparison.
+
+The first lower test is $(1-p)(T(y)-\alpha y)$ with
+$\alpha=2b/3+8u/3$. At $u=0$ it is bounded above by $m_0$ since
+$T-yS^2\le 2y^3/3$. Where the test is positive its quadratic drift
+is at least $-(1-p)TT'$ and $\mathcal L y=0$. By \eqref{eq:sourceT}
+this is a subsolution. The second lower test on $y>u$ is
+\[
+ (1-p)(T(y)-V),\qquad V=\frac{B_*}{(y-u)^2},\qquad B_*=b+8u/5.
+\]
+Its initial inequality uses $T-yS^2\le1$. Directly
+\[
+ \mathcal L V\le\frac{4u B_*}{y(y-u)^4},\qquad
+ \frac{2B_* V}{(y-u)^3}\ge\frac{4u B_*}{y(y-u)^4}.
+\]
+Using $T\le1$ and \eqref{eq:sourceT} we obtain
+\begin{align*}
+ \mathcal L(T-V)-(T-V)(T-V)'
+ &\ge -8/(5y^2)-\mathcal L V-2B_*/(y-u)^3+2B_*V/(y-u)^3\\
+ &\ge -8/(5(y-u)^2)-2B_*/(y-u)^3=\partial_u(T-V).
+\end{align*}
+Multiplying this test by $1-p$ preserves the subsolution property
+where it is positive since $(T-V)'>0$. This proves both comparisons. For clarity, it suffices to compare
+a lower test $l$ to $m$ on the set $l>0$. The difference satisfies
+a linear parabolic inequality with drift $1/y-l$ and zeroth-order
+coefficient $-1/y^2-m'$, bounded above. On a positive maximum the
+term $-1/y^2$ has favorable sign. Subtract
+$\epsilon e^{Cu}(1+y^2)$ with $C$ sufficiently large, and then let
+$\epsilon\downarrow0$, to exclude escape to infinity. The boundary
+at zero has equal zero values $m_u(0)=T(0)=0$ for the regular tests,
+and the singular test is negative near $y=u$. The same argument
+works for the upper comparison.
+
+Finally $(xT(x))'=T+xS^2\le6/5$. Indeed its maximum occurs at
+$xT(x)=1$ and equals this $x$, which is below $6/5$ by
+$e^{12/5}>11$. Hence $rT(r)-srT(sr)\le(6/5)(1-s)r$.
+Since $1-s=b/(\sigma^2+b)$, inserting the two lower tests at
+$y=sr,u=sb$ gives \eqref{eq:delta1} and \eqref{eq:delta2}. Here the
+additional contribution to $r\delta/b$ from the factor $1-p$ is
+at most $p s r^2/b=(p\sigma^2/b)a_0\le a_0/5$.
+\end{proof}
+
+\section{A weighted comparison for the remaining field laws}
+
+Use one of the following two choices for $\zeta$ on $r>0$.
+\begin{align}
+ 0<b\le1/10 &: \qquad \zeta=1, \label{eq:small}\\
+ b\ge1/10,\quad \sigma\ge20 b &: \qquad
+         \zeta=(1-7b/(5r))_+^2. \label{eq:cut}
+\end{align}
+On the interval where $\zeta>0$ put
+\[
+ d=\delta+\dot\zeta/\zeta,\qquad a=a_0-d,\qquad G=w\zeta T.
+\]
+In particular $\dot G/G=-a+\gamma$.
+Multiplying \eqref{eq:neumann} by $w\zeta$ and integrating against
+$\dd\log r$, integrate the term $\mu\ddot\mu$ by parts. In the
+resulting mixed term $(a-1+\gamma)\mu\dot\mu$ integrate the part
+$(-1+\gamma)\mu\dot\mu$ by parts once more. Since
+$\dot\gamma=\gamma(1-2rT-\gamma)$, this gives
+\begin{align}
+ \int_0^\infty r^2 w\zeta(B-v^2)\dd r
+ \le\int_{\zeta>0}G\left[
+ -D\dot\mu^2+a\mu\dot\mu-
+ \left(\tfrac a2(1-\gamma)+\tfrac{171}{16}\gamma^2\right)\mu^2
+ \right]\dd\log r . \label{eq:first}
+\end{align}
+Complete the square with $\dot\mu-(a+a_0/2)\mu/(2D)$.
+Integrate the remaining mixed term $-(a_0/2)\mu\dot\mu$ by parts,
+using $\dot a_0=2a_0$. The result on the right of \eqref{eq:first}
+is bounded above by
+\begin{equation}\label{eq:res}
+ \int_{\zeta>0}G\,\mathcal R\,\mu^2\dd\log r,\qquad
+ \mathcal R=-\frac{(a_0-57\gamma/2)^2}{76}
+       +d\left(\frac{1-\gamma}{2}+\frac{2d}{19}
+                                   -\frac{5a_0}{76}\right).
+\end{equation}
+The integrations are justified by $\mu=O(r^2)$ at zero and the
+same bound for its logarithmic derivatives there. At infinity
+\eqref{eq:density} has Gaussian decay and $\mu,\dot\mu,\ddot\mu$
+grow at most polynomially. The cutoff in \eqref{eq:cut} vanishes
+quadratically at its lower endpoint, so the boundary terms vanish
+and the product of $G$ with $d^2$ remains bounded locally there.
+
+\begin{lemma}\label{lem:res}
+In the two cases \eqref{eq:small} and \eqref{eq:cut},
+\begin{equation}\label{eq:res-bound}
+ \frac{\zeta r}{2b}\mathcal R\le\frac{33}{20}\qquad(\zeta>0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to bound
+\begin{equation}\label{eq:check}
+ \frac{\zeta r d}{152 b}(38+8d-5a_0).
+\end{equation}
+All scalar interval checks below use rational endpoints.
+In \eqref{eq:small} put $X=r\delta/b$. We need only treat
+$5a_0<38+8r$. For $0<r\le1$, Lemma~\ref{lem:delta} gives
+$X\le 7a_0/5+10/3$ and $\delta\le1$. For $r\ge3$,
+$s=1-ba_0/r^2\ge.86$, so \eqref{eq:delta2} gives
+$X\le 7a_0/5+3$ and $\delta\le X/30$. In these two ranges,
+respectively, the upper bounds for $152$ times \eqref{eq:check} are
+\[
+ (7a_0/5+10/3)(46-5a_0),\qquad
+ (7a_0/5+3)(38+8(7a_0/5+3)/30-5a_0).
+\]
+The maxima of the two quadratics are less than $152\cdot33/20$.
+
+For $1\le r\le3$ the needed bounds hold by the following finite
+inequalities, given explicitly to fix the roundings. For
+$i=200,\ldots,599$ and $j=0,\ldots,249$ put
+\[
+ l=i/200,\quad h=(i+1)/200,\quad
+ A=j/20,\quad B_*=(j+1)/20,\quad q=1-B_*/(10l^2).
+\]
+Set $U=7B_*/5+(10/3)h^3$. When $q>0$ replace it by the smaller
+of this value and
+$7B_*/5+(1/q+8/5)(l/(l-.1))^2$.
+For all $100000$ pairs,
+\[
+ U(38+8\min(h,U/(10l))-5A)<152\cdot33/20.
+\]
+By Lemma~\ref{lem:delta}, $U$ bounds $X$ and the minimum bounds
+$\delta$ on the corresponding rectangle.
+
+In \eqref{eq:cut}, put $u=b/r$ and $W_0(u)=1-7u/5>0$.
+Here $s^{-1}\le41/40$ and $a_0\le1/(400u^2)$. By \eqref{eq:delta2},
+\[
+ d\le \frac{u}{W_0(u)}P,\qquad
+ P=\frac{14}5+W_0(u)\left(\frac75a_0+\frac{21}{8(1-u)^2}\right).
+\]
+The numerator in \eqref{eq:check} after multiplying by $152$
+is at most the larger of zero and
+\[
+ P\,\big[W_0(u)(38-5a_0)+8uP\big].
+\]
+For $u\in[.08,5/7)$ use $a_0\le25/64$. For
+$i=80,\ldots,714$ put $l=i/1000$ and $h=(i+1)/1000$.
+Then $P_*=14/5+W_0(l)(35/64+21/(8(1-h)^2))$ satisfies
+\[
+ P_*(38 W_0(l)+8 h P_*)<152\cdot33/20.
+\]
+For $0\le u\le.08$ take the same intervals with
+$i=0,\ldots,79$ and set
+\[
+ U=\tfrac{14}5+\frac{21 W_0(l)}{8(1-h)^2},\quad V=\tfrac75 W_0(l),\quad
+ L=38W_0(l)+8hU,\qquad N=5 W_0(h)-8h V .
+\]
+On each interval the product is bounded above, when positive,
+by $(U+Va_0)(L-Na_0)$. For all these indices
+$N>0$ and $UL+(VL-NU)_+^2/(4VN)<152\cdot33/20$.
+This completes the checks. They can also be reproduced by
+\texttt{static\_tilted\_verify.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In \eqref{eq:small} and \eqref{eq:cut}, divide \eqref{eq:first}
+by the normalizing integral of $r^2w$. Equations
+\eqref{eq:J}, \eqref{eq:res} and \eqref{eq:res-bound} give
+\[
+ \E[\zeta(R)(B(R)-v(R)^2)]
+ \le \frac{33}{20} b\,\E[v(R)^3 J(R)] .
+\]
+The omitted fraction costs at most
+$(3/100)b\,\E[v(R)^3]$ by Lemma~\ref{lem:point}, since
+$r(1-\zeta)\le14b/5<3b$. Both costs together are strictly below the
+gain in Lemma~\ref{lem:transfer}. Proposition~\ref{prop:narrow}
+covers all remaining parameters.
+\end{proof}
+
+\section{Pointwise control of the free Hessian}\label{sec:point}
+
+\begin{proof}[Proof of Lemma~\ref{lem:point}]
+For $0<r\le19/2$ the Hilbert--Schmidt bound of
+\textup{[\BookPlace{A067-t3.1}{A067}, Lemma 3.1]} gives
+\[
+ B(r)\le (2/5+r^2/160)v(r)^2(1+\gamma(r)^2/2)\le v(r)^2.
+\]
+For the last step split at $r=4$, using $\gamma\le1$ on the first
+interval and $\gamma\le8/\sinh(8)<.006$ on the second.
+
+Fix $r\ge19/2$ and write $P(x)=f(x/(2r))$ for $0\le x\le r$.
+Let $u-u''=P$ on $[0,r]$ with $u'(0)=u'(r)=0$, and let $V=u'$.
+Then $u(0)=\mu$. The finite-interval identity and its row estimate
+in \textup{[\BookPlace{A065-t2.1}{A065}, Lemmas 2.1 and 3.1]} give
+\begin{align}
+ \calE_r&\le -(3-3/e+S(5/2-2S))\|V\|^2-T^2\|V'\|^2+2\mu C_*,\notag\\
+ C_*&=\int_0^r(2x S\cosh(r-x)-S\sinh(r-x)-r S)V(x)\dd x.
+ \label{eq:free}
+\end{align}
+Norms here use Lebesgue measure on $[0,r]$.
+The dropped term in the identity is nonpositive.
+Expand $u(x)=\sum_{n\ge1} u_n\cos(p_n x)$ where
+$p_n=\pi n/r$. There is no constant since $\int P=0$.
+The coalesced series at $x=0$ converges absolutely by $u\in H^2$.
+Direct integration gives
+\begin{align}
+ \mu=\sum_{n\ge1}u_n,\qquad
+ C_*=\sum_{n\ge1} u_n\left[-T\,\frac{p_n^2(3-p_n^2)}
+ {(1+p_n^2)^2}+rS\left(1+(-1)^n\frac{p_n^2-1}{1+p_n^2}\right)\right].
+ \label{eq:Ccoeff}
+\end{align}
+For example integrate $S\cosh(r-x)$ against $\cos(px)$ to get
+$(T+pS\sin(pr))/(1+p^2)$, then differentiate in $p$.
+Using $r\ge19/2$, the coefficient in brackets is within $.004$ of
+$-p_n^2(3-p_n^2)/(1+p_n^2)^2$.
+
+Let $\theta=1/5$ and define
+\[
+ d(p)=.0098(1+p^2)^2+1.75p^2+.99p^4,\qquad
+ Q(p)=\frac{(\theta-p^2(3-p^2)/(1+p^2)^2)^2}{2\theta d(p)} .
+\]
+We claim
+\begin{equation}\label{eq:sum}
+ \frac{2}{r}\sum_{n\ge1}Q(p_n)\le\frac23+\frac{.7}{r}.
+\end{equation}
+Indeed, writing $x=p^2$,
+\[
+ Q(p)=\frac{500(6x^2-13x+1)^2}{(1+x)^4(4999x^2+8848x+49)}.
+\]
+The derivative in $x$ has the sign of
+\[
+ -(6x^2-13x+1)(29994x^4-133424x^3-237171x^2+83406x+5159).
+\]
+The quartic has at most two positive roots by the sign rule and
+both are present, at values of $p$ in $[.591,.592]$ and
+$[2.395,2.396]$, as checked by substitution. The two maxima there
+are less than $.33$ and $.02$ respectively, by bounding the
+squared numerator on each interval by its maximum at the endpoints
+and the denominator by its left value. The other two interior
+critical points are zeros. Hence the total positive variation on
+$p>0$ is at most $.35$. The rational sum
+\[
+ \frac1{200}\sum_{j=0}^{1999} Q(j/200)+\frac{.35}{200}
+                      +\frac4{3000}<1
+\]
+bounds the integral over the half-line, since $Q(p)\le 4/p^4$ on
+$p\ge10$. For a right-endpoint sum with mesh $\pi/r$, the excess
+over the integral is at most $.35\pi/r$. This proves
+\eqref{eq:sum}.
+
+As $1/d$ is decreasing on the positive half-line,
+\[
+ \frac2r\sum_{n\ge1}\frac1{2\theta d(p_n)}
+ \le \frac1{2\theta\sqrt{.0098\cdot1.75}}<20 .
+\]
+By \eqref{eq:Ccoeff}, the triangle inequality in the weighted
+sequence norm and Cauchy--Schwarz,
+\[
+ 2\mu C_*\le \frac{(\theta\mu+C_*)^2}{2\theta}
+ \le\left(\sqrt{2/3+.7/r}+.004\sqrt{20}\right)^2
+                   \frac r2\sum_{n\ge1} d(p_n) u_n^2.
+\]
+The coefficient before the final norm is less than one. The norm
+equals $.0098\|P\|^2+1.75\|V\|^2+.99\|V'\|^2$, by orthogonality.
+Since $T^2>.99$ and $3-3/e>1.75$, \eqref{eq:free} now gives
+$\calE_r\le.0098\|P\|^2=.0098r$. This proves \eqref{eq:point}
+because $T^3>.98$ in this range.
+\end{proof}
+
+\section{The heat supersolution and the two margins}\label{sec:source}
+
+Here we verify \eqref{eq:super} and \eqref{eq:margin} by a finite
+calculation. Use $C=\cosh r$ and $S_1=\sinh r$. To rewrite the
+supersolution set
+\[
+ D_*=r C+bS_1,\qquad U=(r C-S_1)^2,\qquad
+ N=(r C-S_1)(2r^2 S_1+b(r C-S_1)).
+\]
+Then $G_b=e^{b/2}N/(r^5 D_*)$. Multiplication of
+$(2\partial_b-\Delta)G_b$ by $r^7 D_*^3 e^{-b/2}$ gives
+\begin{align*}
+ H={}&r^2 D_*^2(N+2U)-2r^2 D_* S_1 N
+        -D_*^2(r^2N''-8rN'+20N)\\
+     &+2r^2D_*D_*'N'-8rND_*D_*'+r^2ND_*D_*''-2r^2N(D_*')^2 ,
+\end{align*}
+with primes denoting derivatives in $r$. Write
+$H=\sum_{i=0}^3 b^i H_i$.
+
+For the margins define
+\begin{align*}
+ I&=\int_0^r \left((r-x)C\sinh(r-x)-r S_1\cosh(r-x)\right)^2\dd x,\\
+ A&=2C^2 S_1(r C-S_1)-6r I/5,\qquad B_*=C^2(r C S_1+r^2-2S_1^2).
+\end{align*}
+Then $\|\partial_r k_r\|_2^2=I/(r^3 C^4)$ by $x=2rt$,
+$M=A/(r C S_1^3)$ and $J=B_* /(r S_1^4)$. Thus we must prove
+positivity also for
+\[
+ H_4=A-\tfrac{42}{100}r C S_1^3,\qquad
+ H_5=S_1(A-\tfrac3{100}r C S_1^3)-\tfrac{33}{20} C B_* .
+\]
+
+For each $0\le i\le 5$, use the integer shift $s_i$ in the table
+and form the exact coefficients
+\[
+ e^{s_i r}H_i(r)=\sum_{j,l} c_{j,l}r^j e^{l r}.
+\]
+Expand hyperbolic functions as sums of two exponentials.
+To compute $I$, expand the square and use the following primitive
+between $0$ and $r$ for every power of $x$,
+\[
+ \int x^k e^{m x}\dd x=
+ \begin{cases}
+ x^{k+1}/(k+1), &m=0,\\
+ e^{m x}\displaystyle\sum_{p=0}^k
+   \frac{(-1)^p k!}{(k-p)!\,m^{p+1}}x^{k-p},&m\ne0 .
+ \end{cases}
+\]
+For each array let $L$ be its largest rate. All have $j\le6$ and
+all rates apart from $L$ satisfy $|l|\le .92 L$. The following
+table gives the checks for $0\le n<1024$ of
+\[
+ T_n=\sum_{\substack{j,l\\j\le n}}
+   c_{j,l}\,n(n-1)\cdots(n-j+1)\, l^{n-j}.
+\]
+Use the empty product and $0^0$ equal to one. The sum is the
+$n$th derivative at zero. Every entry is rational.
+\[
+\begin{array}{c|r|r|r|r|r|r|r}
+ i&s_i&L&\#c_{j,l}\ne0&\sum|c_{j,l}|&
+ \#\{T_n<0\}&\#\{T_n=0\}&\text{first positive }T_n\\ \hline
+ 0&3&7&12&75/2&0&10&1774080\\
+ 1&3&7&15&63&0&10&3870720\\
+ 2&3&7&18&65&0&10&2419200\\
+ 3&3&7&19&99/2&0&10&322560\\
+ 4&20&24&13&209/100&0&4&148/25\\
+ 5&1&6&20&741/200&0&5&382/5
+\end{array}
+\]
+For $n\ge1024$, the leading rate contributes at least $L^n/1000$.
+Indeed its polynomial $\sum_j c_{j,L} r^j$ in the six rows is,
+respectively,
+\begin{align*}
+ &13r^4/8-3r^5/2+3r^6/8,\qquad
+ -15r^2/8+21r^3/4-15r^4/4+r^5,\\
+ &-3r+45r^2/8-7r^3/2+7r^4/8,\qquad
+ -5/4+2r-9r^2/8+r^3/4,\\
+ &-1/8+2r/25,\qquad 13/320+r/1600 .
+\end{align*}
+If its degree is $m$, dividing the contribution by
+$L^n(n)_m/L^m$ bounds each lower-degree negative coefficient in
+modulus by $|c_{j,L}|(L/(1024-m))^{m-j}$, where $(n)_m$ is the
+falling factorial. Substitution proves the claimed lower bound.
+All smaller rates cost at most $100n^6(.92L)^n<L^n/1000$. Use
+$100\cdot1024^6(.92)^{1024}<1/1000$ and
+$.92(1025/1024)^6<1$.
+This proves positivity for every $r>0$ by the Taylor series.
+The heat supersolution extends to the origin by continuity.
+The complete finite calculation is in \texttt{static\_tilted\_verify.py}
+using the elementary exponential-polynomial arithmetic of
+\texttt{gaussian\_hs\_verify.py}.
+
+\section{Overlap recursions at a static bath}\label{sec:path}
+
+We use covariance time here. Let $\tau\ge0$ and let $\alpha$ be
+a nondecreasing function on $(0,\tau)$ with $0\le\alpha\le p\le1$.
+Consider the backward Parisi equation and its tilted field
+\begin{align*}
+ -\partial_t \Phi_t&=\tfrac12\big(\Delta\Phi_t+
+                  \alpha(t)|\nabla\Phi_t|^2\big),&
+ \Phi_\tau(h)&=\phi(z,h),\\
+ \dd H_t&=\dd B_t+\alpha(t)\nabla\Phi_t(H_t)\dd t,& H_0&=0,
+\end{align*}
+where $B_t$ is standard Brownian motion in $\R^3$.
+
+\begin{corollary}
+At $z=b\ge0$ constant, if $p\tau\le b/5$, then for every
+nonzero even real mean-zero $f$,
+\[
+ D_f^2\Phi_0(0)<\E[v_b(|H_\tau|)^2]\|f\|_2^2 .
+\]
+\end{corollary}
+\begin{proof}
+For $p=0$ or $\tau=0$ this follows at once from
+Theorem~\ref{thm:main}. Otherwise take first a finite step path.
+At each cut, every negative power of the unperturbed remaining
+partition function is a Laplace transform in $|h|^2/2$ by
+\textup{[\BookPlace{A145-t1.1}{A145}, Theorem 1.1 and the static example]}. The static example
+applies because the trace with constant bath $b$ is the free trace
+evolved through a mass-one heat step of covariance $b$.
+
+Use the Gaussian precision comparison of \textup{[\BookPlace{A102}{A102}, \BookPlace{A136}{A136}]} with final
+mass $p$. To recall the normalization, write the successive masses
+as $p_j$ and end the list with $p_{n+1}=p$. Put
+$d_j=p_{j+1}-p_j$. The excess variances in the comparison telescope
+by
+\[
+ p_{j+1} Q_j-p_j Q_{j-1}\le d_j V_j.
+\]
+Here $A=D_f\phi(b,H_\tau)$, $V_j$ is the variance of its conditional
+mean given the field at cut $j$, and $Q_j$ is the variance of its
+conditional mean given the first $j$ sampled precisions. The proof
+in \textup{[\BookPlace{A102-s3}{A102}, Section 3]} needs only $p_{n+1}\le1$ in each individual
+jump. The last field conditioned on all the precisions has Gaussian
+law of component variance $\sigma^2\in[0,\tau]$ tilted by
+$\exp(pF_b)$, by telescoping. Thus $pQ_n\le\sum d_j V_j$ and
+\begin{align*}
+ D_f^2\Phi_0(0)
+ &=\E D_f^2\phi(b,H_\tau)+\sum_{j=1}^n p_j(V_j-V_{j-1})\\
+ &\le \E D_f^2\phi(b,H_\tau)+p\,\E\Var(A\mid\text{all precisions}),
+\end{align*}
+where $V_0=0$. Condition on the precisions and apply
+Theorem~\ref{thm:main}, using $p\sigma^2\le p\tau\le b/5$.
+The resulting gap is uniform over the variance in $[0,\tau]$
+for each fixed $f$, by continuity and compactness.
+The same bound passes to general paths by mass rounding. In
+detail, the field laws and the fixed-path derivatives converge
+under step approximation as in \textup{[\BookPlace{A136-s2}{A136}, Section 2]}. The terminal
+functions and the first two thermal derivatives are continuous with
+bounded derivatives in the field, by the ordered series at a
+static bath. The uniform gap therefore persists.
+\end{proof}
+
+This corollary concerns a subset of inputs to the scalar equation.
+In particular a general physical thermal response need not leave a
+constant kernel after subtracting the upper overlap.
+
+
+
+\section{A conditional estimate before tilting the field}
+The part of the transfer estimate before the outer variance has an additional margin. It holds at a fixed initial field. In the notation of \eqref{eq:profiles} put
+\[
+ M_0(r)=K(r)-\|\partial_r k_r\|_2^2/v(r)^3 .
+\]
+\begin{lemma}\label{lem:fixedTransfer}
+For $b>0$, every $h$ of radius $r$, and a mean-zero test $f$ of unit norm,
+\[
+ v_b(r)^2-D_f^2\phi(b,h)
+ \ \ge\ \E\!\left[v(R)^2-B(R)+b\,v(R)^3M_0(R)\mid H=h\right].
+\]
+Moreover $M_0(r)>49/100$ and $M_0(r)>3/100+(42/25)J(r)$ for $r>0$.
+\end{lemma}
+\begin{proof}
+Subtract the sum of the two conditional variances in the proof of Lemma~\ref{lem:transfer} from the gain in \eqref{eq:gain} and use \eqref{eq:condition}. Their combined bound is exactly $b\E[\|\partial_R k_R\|_2^2\mid H=h]$. This accounts for the coefficient one in $M_0$.
+
+For the last two assertions use the coefficient calculation of Section~\ref{sec:source} with
+\[
+ A_0=2 C^2 S_1(r C-S_1)-rI,\qquad
+ H_4^0=A_0-\tfrac{49}{100}r C S_1^3,\qquad
+ H_5^0=S_1(A_0-\tfrac3{100}r C S_1^3)-\tfrac{42}{25}CB_* .
+\]
+Then $M_0=A_0/(r C S_1^3)$. The same primitive for $I$ and formula for the derivatives $T_n$ give the following rational checks for $0\le n<1024$, with columns as in that section,
+\[
+\begin{array}{c|r|r|r|r|r|r|r}
+ i&s_i&L&\#c_{j,l}\ne0&\sum|c_{j,l}|&
+ \#\{T_n<0\}&\#\{T_n=0\}&\text{first positive }T_n\\ \hline
+ 4&16&20&13&787/400&0&4&106/25\\
+ 5&1&6&20&733/200&0&5&382/5
+\end{array}
+\]
+The polynomials of rate $L$ are respectively $-1/8+63r/800$ and $17/400+r/800$. Their contributions for $n\ge1024$ are at least $L^n/1000$, while the smaller rates have modulus at most $.9L$ and cost at most $100n^6(.9L)^n<L^n/1000$. This gives strict positivity of both margins.
+\end{proof}
+
+Here is a second choice of the cutoff in the absence of an outer tilt. For $p=0$ the last term in the proof of Lemma~\ref{lem:delta} vanishes. Thus $7a_0/5$ in both estimates can be replaced by $6a_0/5$. In the second one we may relax $8/5$ to $2$. Equivalently one may take $B_*=b+2u$ in the singular lower test, using $-(\mathcal L T-TT')\le 2/y^2$.
+
+In the range of \eqref{eq:small} Lemma~\ref{lem:res} already gives the stronger constant $33/20$. For $b\ge1/10$ and $\sigma\ge20b$ replace \eqref{eq:cut} by $\zeta=(1-3b/(2r))_+^2$. Then the residual in \eqref{eq:res} satisfies
+\[
+ \frac{\zeta r}{2b}\mathcal R\le\frac{42}{25}\qquad(\zeta>0).
+\]
+Indeed the integration by parts uses only quadratic vanishing at the new lower endpoint. We give the modified rational bounds for \eqref{eq:check}.
+For this cutoff put $u=b/r$ and $W_0(u)=1-3u/2>0$.
+Here $s^{-1}\le41/40$ and $a_0\le1/(400u^2)$. By the untilted form of \eqref{eq:delta2},
+\[
+ d\le \frac{u}{W_0(u)}P,\qquad
+ P=3+W_0(u)\left(\frac65a_0+\frac{121}{40(1-u)^2}\right).
+\]
+The numerator in \eqref{eq:check} after multiplying by $152$
+is at most the larger of zero and
+\[
+ P\,\big[W_0(u)(38-5a_0)+8uP\big].
+\]
+For $u\in[.1,2/3)$ use $a_0\le1/4$. For
+$i=100,\ldots,666$ put $l=i/1000$ and $h=(i+1)/1000$.
+Then $P_*=3+W_0(l)(.3+121/(40(1-h)^2))$ satisfies
+\[
+ P_*(38 W_0(l)+8 h P_*)<152\cdot42/25.
+\]
+For $0\le u\le.1$ take the same intervals with
+$i=0,\ldots,99$ and set
+\[
+ U=3+\frac{121 W_0(l)}{40(1-h)^2},\quad V=\tfrac65 W_0(l),\quad
+ L=38W_0(l)+8hU,\qquad N=5 W_0(h)-8h V .
+\]
+On each interval the product is bounded above, when positive,
+by $(U+Va_0)(L-Na_0)$. For all these indices
+$N>0$ and $UL+(VL-NU)_+^2/(4VN)<152\cdot42/25$.
+
+Thus the weighted cost is at most $(42/25)b\,\E[v(R)^3J(R)]$ as in the proof of Theorem~\ref{thm:main}. Since $r(1-\zeta)\le3b$, the discarded part costs at most $(3/100)b\,\E[v(R)^3]$ by \eqref{eq:point}. Both are covered by Lemma~\ref{lem:fixedTransfer}. For $\sigma\le20b$ and $b\ge1/10$, the estimate $\E R\le1.6\sigma+b+\sqrt{3b}<49b$ follows from $\E|H|=2\sigma\sqrt{2/\pi}$ and the conditional estimate in Proposition~\ref{prop:narrow}. The first margin in Lemma~\ref{lem:fixedTransfer} closes that case. These bounds exhibit the cost of passing from a fixed initial field to the additional variance of the tilted field.
+
+
+
+\end{document}

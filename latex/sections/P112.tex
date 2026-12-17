@@ -1,0 +1,463 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Id}{\mathrm{Id}_3}
+\newcommand{\D}{\mathrm D}
+\newcommand{\la}{\lambda}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\KL}{K_*}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Idm}{\mathrm{Id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ac}{\mathrm{in}}
+\newcommand{\sm}{\sigma}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\avnorm}{\mathrm{av}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cc}{\mathrm{c}}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Eph}{\mathbb E_{\mathrm{mix}}}
+
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\TA}{\mathsf T}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\sym}{\mathrm{sym}}
+\raggedbottom
+\title[The size of the measured overlap]{The leading second moment of the measured overlap at the quantum Heisenberg transition}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P112}\par\smallskip
+{\raggedright\Large\bfseries The leading second moment of the measured overlap at the quantum Heisenberg transition\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We compute the leading asymptotic of the measured overlap second moment in the unperturbed quantum Heisenberg spin glass just above the annealing transition. Both the centered and the uncentered moments are equivalent to the integral of the squared variational path. We first localize the energy derivative within each thermal component, which gives uniform control of its kernel and a conditional overlap identity. We then expand the ratio for adding one spin to second order in the cross-replica correlations. The resulting correction to the averaged two-mark function agrees at leading order with a correction computed from the scalar saddle. The positive derivative of the critical crossing makes the resulting energy comparison nondegenerate. The estimates are uniform over subsequential thermal mixtures and do not assume convergence of the overlap law at fixed temperature.
+\par\endgroup\smallskip
+
+
+\section{Results and notation}
+Let $g=\beta/4$, $\s$ be the Pauli matrices and $G_{ij}$ independent standard normal variables. Use
+\begin{equation*}
+ K_n=\frac g{\sqrt n}\sum_{i<j}G_{ij}\s_i\cdot\s_j,\qquad
+ \rho_n=\frac{e^{K_n}}{\Tr e^{K_n}},\qquad
+ p_n(g)=n^{-1}\E\log\Tr e^{K_n}.
+\end{equation*}
+As in \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]} put $f_{ij}=\Tr\rho_n(\s_i\cdot\s_j)$, $P=I-\boldsymbol 1\boldsymbol 1\topT/n$, and use the Frobenius norm to define
+\begin{equation*}
+ I_n=n^{-2}\E |f|^2,\qquad I_n^{\cc}=n^{-2}\E|PfP|^2.
+\end{equation*}
+These are, up to $O(n^{-1})$, the uncentered and spatially centered second moments of the matrix overlap between two independent measurements in the same disorder, with bounded outcomes and first moment $\s$. With spin $\s/2$ the second moments are divided by sixteen.
+
+Use the scalar zero-field equation and critical point of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Write $A_g=r_g\Id$ for its real annealed kernel and set
+\begin{equation}\label{eq:eps}
+ m(g)=\int_0^1 r_g(t)\dd t,\qquad \eps=gm(g)-1,\qquad
+ C_*=A_{g_c},\qquad m_*=m(g_c)=1/g_c .
+\end{equation}
+The zero of $\eps$ at $g_c$ is simple with positive derivative. Write $C=c_g\Id$ and $Q(a)=q_g(a)\Id$ for the saddle of \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]}, with reduced endpoint $d\Id=Q(1-)$, and $\cI=\int_0^1 |Q(a)|^2\dd a$.
+
+\begin{theorem}\label{thm:main}
+Under the hypotheses specified below, for either $J_n=I_n$ or $J_n=I_n^{\cc}$,
+\begin{equation}\label{eq:main}
+ \lim_{g\downarrow g_c}\limsup_{n\to\infty}
+   \left|\frac{g^2 J_n}{3\eps^2}-1\right|=0 .
+\end{equation}
+Equivalently one can use $J_n/\cI$ inside the absolute difference from one.
+\end{theorem}
+
+We also obtain a conditional identity at fixed $g$. Use the consistent multi-replica thermal mixture of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}, along a further subsequence of any sequence of sizes. Denote expectation in the mixture by $\Eph$, and the ordered single-site moments in replica $\ell$ by $\omega_\ell(V)$, with the list conventions of \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]}. Write
+\begin{equation}\label{eq:components}
+ B_\ell^{ab}(u)=\omega_\ell(\sigma^a(u),\sigma^b(0)),\qquad
+ R_{\ell k}^{ab}=\omega(\sigma_\ell^a(0)\sigma_k^b(0))\quad (\ell\ne k).
+\end{equation}
+Here $\omega$ includes all replica labels at one site. The cross moment is real and independent of both mark times. Products of the single-site evaluations are the limits of disorder-averaged ordered lists with distinct sites for the factors. In particular
+\begin{equation}\label{eq:over}
+ I:=\Eph |R_{12}|^2 =\lim_n I_n
+\end{equation}
+on this subsequence. Let $\cF_1$ be generated by all single-replica ordered moments $\omega_1(V)$. Use the complex $L^2$ norm $\|B\|$ of the Frobenius norm of a kernel, the bilinear pairing $[A,B]=\int_0^1\sum_{a,b} A^{ab}(u)B^{ab}(u)\dd u$ and the real inner product $\ip AB=\Rea[\overline A,B]$, where the bar here denotes entrywise conjugation.
+
+\begin{theorem}\label{thm:cond}
+For $0<4g<7.2$ every such mixture satisfies almost surely
+\begin{align}
+ [B_1,B_1]-\Eph\big[|R_{12}|^2\mid\cF_1\big]
+    &=2p'(g)/g=\|C\|^2-\cI,\label{eq:cond}\\
+ \|B_1-C\|^2+\Eph\big[|R_{12}|^2\mid\cF_1\big]&\le\cI.\label{eq:strong}
+\end{align}
+As $g\downarrow g_c$,
+\begin{equation}\label{eq:mean}
+ \Eph\|B_1-C\|^2=o(\eps^2),\qquad
+ \|\Eph B_1-C\|=o(\eps^2) .
+\end{equation}
+The small errors are uniform over the choices of subsequential mixture.
+\end{theorem}
+
+The pressure limit, energy formula and scalar saddle in this statement use \textup{[\BookPlace{P135}{P135}, \BookPlace{P066}{P066}, \BookPlace{P178}{P178}]}. The pointwise estimate uses the physical probe comparison \textup{[\BookPlace{P214-t1.2}{P214}, Theorem 1.2]}. For the asymptotics we use the local expansion of \textup{[\BookPlace{P117}{P117}]}, the strict thermal curvature in \textup{[\BookPlace{P104-s4.3}{P104}, Section 4.3]}, the imaginary-direction estimate of \textup{[\BookPlace{O075-t1.1}{O075}, Theorem 1.1]} and absence of an atom at frequency zero for $C_*$ by \textup{[\BookPlace{P009-t1.2}{P009}, Corollary 1.2]}, which uses \textup{[\BookPlace{O099}{O099}]}. No static transfer identity for the individual random $B_\ell$ is needed. In this section, error bounds referring to the small parameter $\eps$ concern the mixtures \emph{after} passage to subsequences at fixed $g$.
+
+\section{Conditional energy and frequency zero}
+
+\begin{proof}[Proof of \eqref{eq:cond} and \eqref{eq:strong}]
+\emph{Step 1. Insertion of the energy.}
+Fix $g>0$ in the differentiability interval in Theorem~\ref{thm:cond}. The spectral distribution of $K_n/n$ under $\rho_n$, averaged over disorder, converges in every finite moment to the point mass at $g p'(g)$. Indeed the sample log traces divided by $n$ at $g,g\pm t$ converge in probability to their limits by the Gaussian Lipschitz bound of order $n^{-1/2}$. For the upper tail above $gp'(g)+\delta$ use Markov's inequality with exponent $tK_n/g$, so that the exponential rate is bounded in probability by
+\begin{equation*}
+ p(g+t)-p(g)-tp'(g)-t\delta/g+o(1),
+\end{equation*}
+negative for fixed sufficiently small $t>0$. The lower tail is identical with $-t$. Uniform integrability to each order follows also from uniform boundedness of the moments of $\|K_n\|_{\op}/n$. For example the bound is a constant times $g$ times the operator norm of the symmetric matrix with off-diagonal entries $G_{ij}/\sqrt n$ and zero diagonal. This follows by diagonalizing all spins on a fixed axis, then summing the three norm bounds. A fixed $1/4$-net on the unit sphere of size at most $9^n$, and Gaussian tails of quadratic forms of variance at most $2/n$, give the required moments.
+
+Take any product $F=\prod_j\omega_1(W_j)$ of single-replica ordered moments. Use one distinct site per factor and denote the merged list by $W$. Insert $K_n/n$ in the trace at any fixed time in an open gap of $W$. The averaged trace tends to $g p'(g)\Eph F$. Indeed the centered insertion commutes with $\rho_n$, so by Schatten H\"older it costs at most $(\Tr\rho_n|K_n/n-gp'(g)|^{1/l})^l$ times the norm bounds for the marks, using an adjacent length $0<l<1$. The disorder expectation tends to zero by Step 1 and Jensen.
+
+\smallskip
+\noindent\emph{Step 2. Differentiating the same trace.}
+Expand the energy in bonds and integrate each Gaussian by parts. For a bond $(i,j)$ insert its two spin marks at the fixed time. Differentiation of the exponentials in the gaps of this enlarged list gives a second bond insertion with time integrated from zero to one. The derivative of the denominator subtracts the product with one bond mark in a second replica. Both terms have coefficient $g^2/n^2$ per unordered edge. Edges meeting an old site cost $O(1/n)$ by the trace bound. In all other terms the two distinct new sites have the same pair of axes and times as each other, in the same order. Thus by the thermal mixture the limit of the first term is $(g^2/2)\Eph(F[B_1,B_1])$, using one full period of integration. The limit of the subtracted term is $(g^2/2)\Eph(F|R_{12}|^2)$ by separate stationarity. All terms are bounded at fixed marks, including on time boundaries. Equating the two evaluations yields \eqref{eq:cond} by the bounded monotone class theorem, since the products include conjugates by reversing the lists and taking adjoints at reflected times. The expression for $p'$ is \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]}.
+
+By Hermitian symmetry $[B_1,B_1]=\|\Rea B_1\|^2-\|\Ima B_1\|^2$. Testing the physical probe comparison of \textup{[\BookPlace{P214-t1.2}{P214}, Theorem 1.2]} with the real physical kernel $\Rea B_1$ gives $\|\Rea B_1\|^2\le\ip C{\Rea B_1}$. Thus $\|C\|^2-[B_1,B_1]\ge\|C-B_1\|^2$. This proves \eqref{eq:strong}.
+\end{proof}
+
+\begin{lemma}\label{lem:zero}
+As $g\downarrow g_c$, uniformly over the mixtures, almost surely for all $\ell\ne k$,
+\begin{align}
+ \|B_\ell-C_*\|&=O(\eps),&
+ \Eph |R_{\ell k}|^2&=O(\eps^2),\label{eq:small}\\
+ |R_{\ell k}|+|\boldsymbol m_\ell|&=o(1),&
+ \boldsymbol m_\ell&=\omega_\ell(\s(0)).\label{eq:uniform}
+\end{align}
+The almost sure bounds mean deterministic bounds on the essential suprema. In addition $B_\ell\to C_*$ uniformly in time in this sense, including the one-sided endpoint values.
+\end{lemma}
+\begin{proof}
+The local saddle estimates of \textup{[\BookPlace{P117-t1.1}{P117}, Theorem 1.1]} give
+\begin{equation}\label{eq:on}
+ d=\eps/g+O(\eps^2),\qquad \|C-A_g\|=O(\eps^2),\qquad
+ \cI=3d^2+O(\eps^3).
+\end{equation}
+Indeed the mass at $d$ is $1-O(d)$. Since $A_g$ is analytic near $g_c$, \eqref{eq:small} follows from \eqref{eq:strong} and replica exchangeability.
+
+Write $J(B)$ for the frequency-zero atom of a thermal kernel. Then $\tr J(B_\ell)=o(1)$ uniformly. Otherwise there is a sequence of such kernels tending in norm to $C_*$ with the traces of their static atoms bounded below by a positive number. Their representing positive matrix measures have bounded trace mass and admit a weakly convergent subsequence on $[0,\infty]$. By the representation in \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]}, at each interior time the kernel integrand extends continuously with value zero at infinity. Thus the restriction of the limiting measure to finite frequencies represents $C_*$. Uniqueness for the trace measure follows by continuing the two-sided Laplace transform to the line of real part $1/2$ and using uniqueness of the Fourier transform. By the closed set inequality at zero the limiting trace measure has a positive atom there, contrary to \textup{[\BookPlace{P009-t1.2}{P009}, Corollary 1.2]} at $g_c$.
+
+The same compactness argument upgrades $L^2$ convergence to uniform convergence in time. Indeed the limiting trace measure on the finite frequencies has mass three, exactly the trace mass of every input, since this is the equal-time trace of $C_*$. There is no loss of mass at infinity. Hence the trace measures are uniformly tight on the finite half-line. On every compact frequency interval the representing integrands are uniformly continuous in time, including the one-sided values at both endpoints. Equicontinuity and $L^2$ convergence now give uniform convergence. This applies also to $A_g$ as $g\to g_c$.
+
+For completeness, in the joint single-site state take real-time averages over $[0,T]$ of each Pauli mark in each replica. The squared state norm of any such average tends to its corresponding diagonal entry of $J(B_\ell)$ by the spectral representation and bounded convergence. Pairing two averages in different replicas gives the same $R_{\ell k}^{ab}$ for every $T$, by separate stationarity. Pairing with the identity gives the mean mark. Cauchy--Schwarz therefore gives
+\begin{equation*}
+ |R_{\ell k}|^2\le\tr J(B_\ell)\tr J(B_k),\qquad
+ |\boldsymbol m_\ell|^2\le\tr J(B_\ell).
+\end{equation*}
+This proves \eqref{eq:uniform}.
+\end{proof}
+
+\section{The one-spin response}
+
+Use the series $Z_g(B;V)$ of \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]} with free spin trace divided by two and pair coefficient $g^2B/2$. Write $Z_g(B,h;V)$ when a field $h\cdot\s$ is exponentiated in its gaps. Without $V$ use the unmarked partition function. Define the normalized two-mark kernel
+\begin{equation}\label{eq:T}
+ \cT_g(B,h)^{ab}(u)=
+ \frac{Z_g(B,h;\sigma^a(u),\sigma^b(0))}{Z_g(B,h)},\qquad
+ \cT_g(B)=\cT_g(B,0).
+\end{equation}
+Use the real kernel Hilbert space $\cH$ of symmetric real even $L^2$ functions. Let
+\begin{equation*}
+ \cL=\D_B\cT_{g_c}(C_*)|_{\cH},\qquad
+ \cN=(\Idm-\cL)^{-1}\cL ,
+\end{equation*}
+where $\Idm$ denotes the identity operator. Matrices used as kernel directions mean constant functions. On physical kernels the marked trace bounds and the field-uniform bounds on normalized derivatives follow by the auxiliary representation in \textup{[\BookPlace{O075}{O075}, proof of Theorem 1.1]}. In detail ordered insertions in a normalized physical trace cost at most the product of their matrix norms. A field derivative inserts a mark integrated over time and a kernel derivative inserts a pair with weight $g^2/2$, bounded after integration by a constant times the $L^2$ norm of its direction. Quotients give the bounds at each fixed derivative order. Near $C_*$ at bounded fields one may also differentiate on an open ball by absolute convergence and the lower bound on the denominator. These estimates are uniform in the times of any fixed additional marks.
+
+\begin{lemma}\label{lem:thermal}
+The operator $\cL$ is self-adjoint with $\Idm-\cL$ uniformly positive on $\cH$, and
+\begin{equation}\label{eq:coef}
+ 2\ip{C_*}{\cN\Id}=3g_c m'(g_c).
+\end{equation}
+For $g$ near $g_c$ and physical, possibly complex $B$ sufficiently close to $C_*$,
+\begin{equation}\label{eq:coercive}
+ \ip{B-A_g}{B-\cT_g(B)}\ge c_0\|B-A_g\|^2
+\end{equation}
+for a constant $c_0>0$.
+\end{lemma}
+\begin{proof}
+On real kernels the gradient of $\log Z_g(B,0)$ is $g^2\cT_g(B)/2$ by inserting one pair and integrating its common translation. Thus self-adjointness follows by differentiation and uniform positivity is the strict curvature of the annealed objective at $C_*$ from \textup{[\BookPlace{P104-s4.3}{P104}, Section 4.3]}. In particular the inverse used in $\cN$ exists and is bounded. The dependence on $g$ in $\cT_g$ enters only through $g^2B$. Differentiate $A_g=\cT_g(A_g)$ at $g_c$ to get $A'_{g_c}=2\cN C_*/g_c$. Pairing with the constant $\Id$ and using self-adjointness gives \eqref{eq:coef}.
+
+Write $B=X+\ii Y$ with $X,Y$ real. Then $X$ is symmetric even, $Y$ skew and odd. At $X$ the lower bound in \eqref{eq:coercive} follows by continuity of the strict curvature and $\cT_g(A_g)=A_g$. The interpolated kernels $X+\ii tY$, $-1\le t\le1$, are physical by convexity and conjugation. Spin time reversal gives conjugate two-mark kernels at opposite $t$, hence $\|\Rea\cT_g(B)-\cT_g(X)\|\le K\|Y\|^2$. By \textup{[\BookPlace{O075-t1.1}{O075}, Theorem 1.1]}, the second derivative of $\log Z_g(X+\ii tY,0)$ is bounded below by $-.2163g^4\|Y\|^2/2$, using the kernel $(X+\ii tY)/4$ there and $\beta=4g$. Its first derivative vanishes at zero by evenness and at one equals $-g^2\ip Y{\Ima\cT_g(B)}/2$ by the bilinear pair insertion. Therefore
+\begin{equation*}
+ \ip Y{\Ima\cT_g(B)}\le .2163g^2\|Y\|^2 .
+\end{equation*}
+Since $.2163g_c^2<1$, combining the bounds absorbs the error $K\|X-A_g\|\|Y\|^2$ and proves \eqref{eq:coercive}.
+\end{proof}
+
+We will need the following response identities at the critical kernel. In any field derivative with a subscript $*$ evaluate at $g=g_c,B=C_*,h=0$. For a real symmetric matrix $Y$, write $Y:\nabla_h^2$ for contraction of the two field indices. Then
+\begin{align}
+ \left.\frac{\nabla_h^2 Z_g(B,h)}{Z_g(B,h)}\right|_*&=m_*\Id,\nonumber\\
+ \left.(Y:\nabla_h^2)\cT_g(B,h)\right|_*&=\frac{2}{g_c^2}\cL[Y].
+ \label{eq:pairder}
+\end{align}
+The first equality follows by the integrated two marks and the fixed point condition. For the second, two field derivatives on either unnormalized trace insert the same two marks as a constant pair direction, with coefficient $2/g_c^2$. The first field derivative of the unmarked trace vanishes at the critical kernel, so the same identity holds for the quotient.
+
+\section{The correction at the scalar saddle}
+
+\begin{proposition}\label{prop:det}
+As $g\downarrow g_c$,
+\begin{equation}\label{eq:det}
+ C-A_g=-\frac{g_c}{3}\cI\,\cN[\Id]+o(\eps^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the covariance clock $0\le t\le d$ with inverse mass $u(t)$ and tilted field process in \textup{[\BookPlace{P117-s1}{P117}, Section 1]}. The bound on the mass at $d$ there gives $0\le u(t)\le Kd$ for $t<d$. With $F_t$ the remaining payoff and $W$ a standard Brownian motion in $\R^3$,
+\begin{equation*}
+ H_t=g W_t+g^2\int_0^t u(v)\nabla F_v(H_v)\dd v .
+\end{equation*}
+The gradient is odd, bounded by one, and Lipschitz uniformly by the recursion bounds. Thus $\E|H_t|^2=O(t)$ and $\|H_d-gW_d\|_{L^2}=O(d^{5/2})$. The thermal stationarity equation is
+\begin{equation*}
+ C=\E\,\cT_g(C-d\Id,H_d).
+\end{equation*}
+Indeed the terminal normalized uncentered response averaged along this walk is real by spin time reversal and symmetry of the field. It is scalar by rotation invariance, so the scalar thermal equation gives the full equality. Put $h=gW_d$. Replacing $H_d$ by $h$ has error $O(d^{5/2})$ in kernel norm by the bounded field derivative. By contrast Gaussian pairing with the full exponential tilt gives the exact identity
+\begin{equation*}
+ \cT_g(C)=\E\,\cT_g(C-d\Id,h)
+              \frac{Z_g(C-d\Id,h)}{Z_g(C,0)}.
+\end{equation*}
+The weight has expectation one. Thus $C-\cT_g(C)$ equals minus the covariance of the response with this weight up to $o(d^2)$.
+
+Only the even part of the response contributes to the covariance. Taylor expand each even function of $h$ through degree two. The $L^2$ errors in Gaussian expectation are $O(d^2)$ from the bounded derivatives of the response and an $O(e^{|h|})$ bound for the derivatives of the weight. The centered quadratic parts have $L^2$ size $O(d)$. Use convergence of the quadratic coefficients to their values at $*$, including convergence of the weight at zero to one. The Gaussian covariance of the two quadratic parts, by \eqref{eq:pairder}, is
+\begin{equation*}
+ \frac{g_c^4d^2}{2}
+ \sum_{a,b=1}^3
+ \left.\partial_{h_a h_b}^2\cT_g(B,h)\right|_* m_*\delta_{ab}
+   +o(d^2)
+ =g_c d^2\cL[\Id]+o(d^2).
+\end{equation*}
+Finally Taylor expand $C-\cT_g(C)$ at $A_g$, using $\|C-A_g\|=O(\eps^2)$ and continuity of the derivative. Inverting $\Idm-\cL$ and using \eqref{eq:on} proves \eqref{eq:det}.
+\end{proof}
+
+\section{Expansion with an added spin}
+
+We give details of the denominator calculation, since a bound on the second moment of the ratio alone would lose the coefficient in Theorem~\ref{thm:main}. Work along a subsequence with the mixture \eqref{eq:components}. As in \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]}, add a spin $*$ with independent Gaussian row $J_i$ and set
+\begin{equation}\label{eq:add}
+ K^+=K_n+\frac g{\sqrt n}\sum_{i=1}^n J_i\s_*\cdot\s_i,\quad
+ \rho^+=\frac{e^{K^+}}{\Tr e^{K^+}},\quad
+ L_n=\frac{\Tr e^{K^+}}{2\Tr e^{K_n}},\quad
+ z_n=\E_J L_n .
+\end{equation}
+All edges have denominator $\sqrt n$, so the enlarged system is exchangeable. As there, $L_n\ge1$ and $1\le z_n\le\exp(9g^2/2)$. Define
+\begin{equation*}
+ Z_\ell=Z_g(B_\ell,0),\qquad Z_* = Z_{g_c}(C_*,0),\qquad
+ Z_\infty=\lim_{m\to\infty}m^{-1}\sum_{\ell=1}^m Z_\ell .
+\end{equation*}
+This last limit exists in $L^2$ by bounded exchangeability and lies between one and $\exp(9g^2/2)$. Uniformly almost surely $Z_\ell,Z_\infty=Z_*+O(\eps)$ by \eqref{eq:small}.
+
+\subsection{Tests and graph sums}
+For a fixed one-spin ordered list $V$ of contractions and a product $F=\prod_j\omega_1(W_j)$ of moments of lists of contractions, place the $W_j$ at distinct bulk sites other than site 1. Write $W$ for their merged list. Form the scalar
+\begin{equation}\label{eq:diff}
+ D_n=\av{V^{(*)}\sqcup W}_{\rho^+}
+          -\av{V^{(1)}\sqcup W}_{\rho^+}
+\end{equation}
+using the ordered normalized trace notation of \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]}. Thus $|D_n|\le2$ by trace H\"older, and $\E D_n=0$ by exchangeability. We also use linear combinations of such tests with sum of absolute coefficients bounded independently of all parameters. For each replica index $\ell$ set
+\begin{equation*}
+ U_\ell(h)=Z_g(B_\ell,h),\qquad
+ D_1(h)=Z_g(B_1,h;V)-\omega_1(V)U_1(h).
+\end{equation*}
+Here $D_1(h)$ denotes a one-spin function, distinct from the finite-volume difference $D_n$.
+
+Use graphs on $r$ labelled vertices, with $p_{ij}\ge0$ edges between $i<j$, no loops and $p=\sum_{i<j}p_{ij}$. A graph contributes
+\begin{equation}\label{eq:graph}
+ \left.
+ \prod_{1\le i<j\le r}\frac{\big(g^2 R_{ij}:\nabla_{h_i}\nabla_{h_j}\big)^{p_{ij}}}{p_{ij}!}
+ \prod_{i=1}^r V_i(h_i)\right|_{h=0},
+ \qquad R:\nabla_{h_i}\nabla_{h_j}=\sum_{a,b}R^{ab}\partial_{h_i^a}\partial_{h_j^b}.
+\end{equation}
+At a vertex of degree $k$ the derivatives insert $k$ integrated marks. Use two sums, each defined conditionally on the mixture.
+\begin{itemize}
+\item $\Ga_r$ is the sum with $V_i=U_i$ and all vertices required to meet an edge.
+\item $\Ga_r(V)$ is the sum with $V_1=D_1$, $V_i=U_i$ for $i>1$. Every vertex except possibly 1 must meet an edge. In particular $\Ga_1(V)=D_1(0)$.
+\end{itemize}
+
+\begin{lemma}\label{lem:graphs}
+For $r=2,4$ one has
+\begin{equation}\label{eq:center}
+ \lim_n\E(L_n-z_n)^r=\Eph\Ga_r.
+\end{equation}
+For $1\le r\le3$ one has
+\begin{equation}\label{eq:mark}
+ \lim_n\E\left[
+ z_n^{-r}(L_n-z_n)^{r-1} L_n D_n\right]
+   =\Eph\left[Z_\infty^{-r}F\,\Ga_r(V)\right].
+\end{equation}
+Both limits are taken along the chosen mixture subsequence.
+\end{lemma}
+\begin{proof}
+First use polynomial weights in $z_n$. Represent each factor $L_n$ in a separate replica with a common Gaussian row. For every factor $z_n$ use a further replica with an independent row. In the marked expectation, $L_n D_n$ occupies replica 1. The Duhamel expansion and Wick pairing in the proof of \textup{[\BookPlace{Ch07-s7.5}{Chapter~7}, Section 7.5]} give the absolute majorant $(9g^2s^2/2)^j/j!$ for $2j$ bond insertions over $s$ replicas, times the sum of absolute coefficients of the lists. This estimate uses neither vanishing overlap nor any hypotheses on the kernels. At each fixed degree only assignments with distinct bulk sites for distinct pairs, avoiding old labels, survive the limit, by the same counting and bounded convergence.
+
+A pair internal to replica $i$ uses $B_i$ in the limiting mixture. Resumming those pairs gives its one-spin trace. A pair between replicas $i<j$ uses $R_{ij}$, so its two time variables are independently integrated, giving the two field derivatives in \eqref{eq:graph}. For the coefficient, use a cube of times at each vertex with the reciprocal factorial of the number of insertions there. Allocate its slots to internal pairs and to the edges of each incident type. Permuting internal pairs and their ends leaves the usual factor $1/(2^k k!)$ for $k$ internal pairs. Matching the slots of type $ij$ across the two vertices leaves the single factor $1/p_{ij}!$. The fixed old labels yield $F$, with the difference of the two placements of $V$ giving $D_1$. These manipulations use absolute convergence. For example, at field zero each component of each $k$th field derivative in \eqref{eq:graph} is bounded by twice $\exp(9g^2/2)$ independently of $k$, since it inserts $k$ integrated Pauli marks and internal pair insertion has the same majorant with these marks present.
+
+For each factor $L_n-z_n$ inclusion and exclusion now retains exactly the graphs incident to that vertex. Indeed replacing $L_n$ by $z_n$ forbids all its cross pairs, and does nothing to the terms without such pairs. This proves \eqref{eq:center}. Each extra power of $z_n$ for a polynomial weight yields another factor $Z_\ell$ with a fresh label, since its row is independent. By exchangeability, against any bounded function of the first $r$ labelled components including their cross moments, the product of $k$ such further factors can be replaced in expectation by $Z_\infty^k$. Expand the power of the average and discard repeated indices and the first $r$ indices. This proves the polynomial version of \eqref{eq:mark}. Approximate $z^{-r}$ uniformly by polynomials on $[1,\exp(9g^2/2)]$. The uniform finite-order moment bounds for $L_n$ from the same Wick estimate justify the approximation on the left. The absolute bound on the graphs gives it on the right.
+\end{proof}
+
+\subsection{The size of the correction}
+
+For an ordered list $V$ put
+\begin{equation}\label{eq:M}
+ M_g(B;V)=Z_g(B,0;V)/Z_g(B,0),\qquad
+ \Delta(V)=M_g(B_1;V)-\omega_1(V).
+\end{equation}
+In particular for two marks $\Delta(V)$ is an entry of $\cT_g(B_1)-B_1$ at their separation, and for one mark it is the difference of the two means.
+
+\begin{lemma}\label{lem:inverse}
+For one or two marks in $V$ and the above bounded tests $F$,
+\begin{align}
+ \Eph \left[\frac{Z_1}{Z_\infty}\Delta(V)F\right]
+ &=\Eph\left[\frac F{Z_\infty^2}
+ \left\{
+ g^2\sum_{a,b} R_{12}^{ab} D_{1,a}U_{2,b}\right.\right.\nonumber\\
+ &\hspace{13mm}\left.\left.+
+ \frac{g^4}{2}\sum_{a,b,c,e} R_{12}^{ab}R_{12}^{ce}
+      D_{1,ac} U_{2,be}\right\}\right]+o(\eps^2).
+ \label{eq:inverse}
+\end{align}
+Commas indicate field derivatives at zero. The error is uniform in the times and in tests given by combinations with bounded sum of absolute coefficients. The expectation on the right before the error is bounded in modulus by $K\eps^2\|F\|_\infty$, using the essential supremum under the limiting mixture.
+\end{lemma}
+\begin{proof}
+Let $\delta_g=o(1)$ bound the essential supremum of $|R_{ij}|$ in \eqref{eq:uniform}. A graph with $p\ge2$ edges has expected absolute value bounded by
+\begin{equation*}
+ \frac{K^{p+1}}{\prod_{i<j}p_{ij}!}\,\eps^2\delta_g^{p-2},
+\end{equation*}
+by Cauchy--Schwarz for two factors of $R$ using \eqref{eq:small}, and the field derivative bounds in Lemma~\ref{lem:graphs}. Summing over the finite list of edge types, all graphs with at least three edges contribute $o(\eps^2)$. At an unmarked vertex of degree one the derivative $U_{i,a}$ gives an extra $O(\eps)$ by \eqref{eq:small}, since the critical unmarked trace is even in the field. For one or two marks, $D_1(0)=o(1)$ uniformly, by \eqref{eq:small} for two marks and \eqref{eq:uniform} for one.
+
+In $\Ga_2$ a single edge has two unmarked first derivatives, giving $O(\eps^3)$ in expectation. In $\Ga_4$ there are at least two edges, and exactly two requires two disjoint edges, leaving four such first derivatives. Consequently
+\begin{equation}\label{eq:four}
+ \lim_n\E(L_n-z_n)^2=O(\eps^2),\qquad
+ \lim_n\E(L_n-z_n)^4=o(\eps^2).
+\end{equation}
+In $\Ga_3(V)$ a single edge must connect 2 and 3, again giving two unmarked first derivatives. With exactly two edges there is either a degree-one unmarked vertex or both edges join 2 to 3 and the first vertex contributes $D_1(0)=o(1)$. Thus $\Eph |\Ga_3(V)|=o(\eps^2)$.
+
+Writing $x=L_n-z_n$ gives the identity
+\begin{equation*}
+ D_n=\frac{L_n D_n}{z_n}
+       -\frac{x L_n D_n}{z_n^2}
+       +\frac{x^2 L_n D_n}{z_n^3}
+       -\frac{x^3 D_n}{z_n^3}.
+\end{equation*}
+Take expectations, using $\E D_n=0$. The limsup of the absolute expectation of the last term is $o(\eps^2)$ by Cauchy--Schwarz, \eqref{eq:four}, $z_n\ge1$ and $|D_n|\le2$. Lemma~\ref{lem:graphs} gives the limits of the other three terms. The third is $o(\eps^2)$ as just proved. The first is the left side of \eqref{eq:inverse}. In $\Ga_2(V)$ only one and two edges remain to the precision claimed, giving the two terms on the right. The first is bounded using $U_{2,b}=O(\eps)$ and $\Eph |R_{12}|=O(\eps)$, the second by \eqref{eq:small}. This proves the final bound.
+\end{proof}
+
+\section{Fluctuations and the mean thermal correction}
+
+\begin{proposition}\label{prop:obs}
+Uniformly in the mixtures as $g\downarrow g_c$,
+\begin{align}
+ \Eph\|B_1-A_g\|^2+\Eph|\boldsymbol m_1|^2&=o(\eps^2),\label{eq:obsL2}\\
+ \Eph B_1-A_g&=-\frac{g_c}{3}I\,\cN[\Id]+o(\eps^2)
+ \quad\text{in }L^2 .
+ \label{eq:obsmean}
+\end{align}
+\end{proposition}
+\begin{proof}
+\emph{Step 1. Thermal fluctuations.}
+In \eqref{eq:inverse} take $V=(\sigma^a(u),\sigma^b(0))$ and $F$ the conjugate of $(B_1-A_g)^{ab}(u)$. This is a test with bounded sum of absolute coefficients, since a conjugate is a list evaluation at reflected times with adjoints in reverse order. The limiting test has essential supremum $o(1)$ by Lemma~\ref{lem:zero}. Thus the right side is $o(\eps^2)$. Take real parts, sum over axes and integrate over time. The result is
+\begin{equation*}
+ \Eph\left[\frac{Z_1}{Z_\infty}
+     \ip{B_1-A_g}{B_1-\cT_g(B_1)}\right]=o(\eps^2).
+\end{equation*}
+The ratio is bounded below by a positive constant. Apply \eqref{eq:coercive} to prove the first term of \eqref{eq:obsL2} is $o(\eps^2)$.
+
+For a single mark $\sigma^a$ use $F=\boldsymbol m_1^a$, of essential supremum $o(1)$ by \eqref{eq:uniform}. The right side of \eqref{eq:inverse} is again $o(\eps^2)$. The mean vector of the one-spin trace with kernel $B_1$ is bounded by $K\|B_1-A_g\|$, since it vanishes at the real $A_g$ and its kernel derivative is bounded. By Cauchy--Schwarz in the measure weighted by $Z_1/Z_\infty$, \eqref{eq:inverse} gives the second assertion of \eqref{eq:obsL2}.
+
+\smallskip
+\noindent\emph{Step 2. The mean two-mark correction.}
+Now use two marks and $F=1$. On the left we can replace $Z_1/Z_\infty$ by one with error $o(\eps^2)$ in kernel norm. Indeed this ratio is $1+O(\eps)$, and the root mean square norm of $\cT_g(B_1)-B_1$ is $o(\eps)$ by Step 1 and local Lipschitz continuity. On the right the term with one cross edge is $o(\eps^2)$, since $|U_{2,b}|\le K\|B_2-A_g\|$ and we may use Cauchy--Schwarz with \eqref{eq:small}. This argument works also for the skew entries.
+For the two-edge term evaluate all coefficients except $R_{12}$ at $*$. The error is $O(\eps^3)$ in kernel norm by \eqref{eq:small} and bounded derivatives. In particular the $\omega_1(V)$ inside $D_1$ is replaced by the corresponding entry of $C_*$. For fixed $a,c$, the critical second derivative $D_{1,ac}$, viewed as a two-mark kernel, is then
+\begin{equation*}
+ Z_*\,\left.\partial^2_{h_a h_c}\cT_g(B,h)\right|_* ,
+\end{equation*}
+since the first derivative of the unmarked trace vanishes there. The other derivative is $U_{2,be}=Z_*m_*\delta_{be}$ at $*$. The two factors $Z_*$ cancel the denominator. The matrix $\Eph[R_{12}R_{12}\topT]$ equals $I\Id/3$ since a common spin rotation of all sites in replica 1 leaves its finite-volume state invariant, hence leaves this symmetric matrix invariant under conjugation, and its trace is $I$ by \eqref{eq:over}. The symmetry passes to the mixture by the distinct-site moment formula. Thus \eqref{eq:inverse} and \eqref{eq:pairder} yield
+\begin{equation}\label{eq:source}
+ \Eph[\cT_g(B_1)-B_1]
+   =\frac{g_c^4m_* I}{6}\left.\Delta_h\cT_g(B,h)\right|_*
+       +o(\eps^2)
+   =\frac{g_c I}{3}\cL[\Id]+o(\eps^2).
+\end{equation}
+
+The same finite-volume rotation symmetry implies $\Eph B_1$ is scalar and hence real by Hermitian symmetry. Expand the left side of \eqref{eq:source} at $A_g$, using $\cT_g(A_g)=A_g$. The mean quadratic error is $o(\eps^2)$ by Step 1. The linear term acts on the real even symmetric kernel $\Eph B_1-A_g$. Replacing the derivative by $\cL$ here costs $O(|g-g_c|)o(\eps)=o(\eps^2)$. Invert $\Idm-\cL$ to conclude \eqref{eq:obsmean}.
+\end{proof}
+
+\section{Matching the two energy identities}
+
+\begin{proof}[Completion of Theorems~\ref{thm:main} and \ref{thm:cond}]
+By \eqref{eq:coef} and Proposition~\ref{prop:det},
+\begin{equation*}
+ \|C\|^2-\cI
+     =\|A_g\|^2-(1+g_c^2m'(g_c))\cI+o(\eps^2).
+\end{equation*}
+On the observed side expand the bilinear square about $A_g$. The mean of its quadratic remainder is $o(\eps^2)$ by \eqref{eq:obsL2}. Its linear term uses \eqref{eq:obsmean} and the same coefficient \eqref{eq:coef}, giving
+\begin{equation*}
+ \Eph[B_1,B_1]-I
+     =\|A_g\|^2-(1+g_c^2m'(g_c))I+o(\eps^2).
+\end{equation*}
+By averaging \eqref{eq:cond} the two expressions agree. The common coefficient $1+g_c^2m'(g_c)=g_c(gm(g))'|_{g_c}$ is strictly positive by \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Consequently $I=\cI+o(\eps^2)$ uniformly in the mixtures. Equations \eqref{eq:det}, \eqref{eq:obsL2} and \eqref{eq:obsmean} prove \eqref{eq:mean}.
+
+For the centered overlap put $e=\boldsymbol1/\sqrt n$. The matrix $f$ is positive semidefinite by taking the spin square of every real linear combination of sites, and $\tr f=3n$. Hence
+\begin{equation*}
+ 0\le I_n-I_n^{\cc}
+   \le 2n^{-2}\E e\topT f^2 e
+   \le 6n^{-1}\E e\topT f e .
+\end{equation*}
+By expanding the last expression on distinct sites it tends along the subsequence to $6\Eph|\boldsymbol m_1|^2=o(\eps^2)$ by \eqref{eq:obsL2}. Every sequence admits such a further subsequence, and the errors are uniform. This proves \eqref{eq:main} by \eqref{eq:on}.
+\end{proof}
+
+
+\end{document}

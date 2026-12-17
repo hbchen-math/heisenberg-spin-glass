@@ -1,0 +1,371 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\raggedbottom
+\allowdisplaybreaks
+\title[Zero paths with a shared thermal input]{A susceptibility obstruction for a law of zero paths with a shared thermal input in the Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N010}\par\smallskip
+{\raggedright\Large\bfseries A susceptibility obstruction for a law of zero paths with a shared thermal input in the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We consider a law of Pauli one-spin solutions at zero field. Each bath is a convex combination of its own response and the mean response, multiplied by the total variance. For every inverse temperature at least $8.5$ a single averaged quadratic susceptibility exceeds one. This rules out a common isotropic split test for such a law. The statement allows complex kernels, noncommuting responses and arbitrary mixing weights. A comparison by a real matrix equation and a trace inequality for its derivative yield the same frequency estimates as in the single-response exclusion, with a different linear term in the second estimate. We also bound the mean susceptibility after removal of the whole static atom. No pressure support or path minimality is inferred from the one-spin equation.
+\par\endgroup\smallskip
+
+
+\section{The shared thermal equation}
+
+Use $g=\beta/4>0$ and Pauli marks $\sigma$, corresponding to $S=\sigma/2$ and a single real Gaussian variable per bond. For a physical kernel $U$ write $\phi_U(h)$ for the log ordered one-spin trace in field $h\cdot\sigma$ with pair coefficient $U/2$. Equivalently, sum over $l\ge0$ insertions of pairs of Pauli marks on the unit time circle, each integrated over both times with weight $U_{ab}(t-u)/2$, summed over the axes, divided by $l!$ and placed in decreasing time order with the field exponentiated on the gaps. Write $m_U$ and $T_U$ for the normalized one-mark and uncentered ordered two-mark functions at field zero. These conventions agree with \textup{[\BookPlace{P183-s1}{P183}, Section 1]}. Physical kernels have the representation
+\[
+ C(t)=\int_\R e^{t\omega}\mu(\dd\omega),\qquad
+ \mu(-\dd\omega)=e^\omega\mu(\dd\omega)^\top,\quad 0<t<1,
+\]
+for a finite positive Hermitian matrix measure. Set $J(C)=\mu(\{0\})$ and $\bar C=\int_0^1 C(t)\dd t$.
+
+Let $C$ be a random physical kernel on a probability space of labels. All one-spin equations below hold almost surely at the indicated label. Define
+\[
+ a,b\ge0,\qquad a+b=1,\qquad L X=aX+b\E X,\qquad
+ U=g^2 LC.
+\]
+A law of solutions at zero path will mean
+\begin{equation}\label{eq:solution}
+                 m_U=0,\qquad T_U=C.
+\end{equation}
+The thermal input common to the labels is $b g^2\E C$. This agrees with a real common trial input when $\E C$ is real. The equation itself is meaningful without that restriction. The equal-time Pauli product gives $C(0+)=C(1-)=I$ from \eqref{eq:solution}. In particular the functions are uniformly bounded. Use $\tau=\tr/3$, $\av X=\E\tau X$ and $\ip XY=\av{X^*Y}$. The notation $X\preceq Y$ for random matrices means the pointwise order almost surely.
+
+\begin{theorem}\label{th:main}
+For every law satisfying \eqref{eq:solution} and every $g\ge17/8$,
+\begin{equation}\label{eq:failure}
+ g^2\left(a\E\tau (\bar C)^2+b\tau(\E\bar C)^2\right)>1+1/20000.
+\end{equation}
+At every $g>0$, without a static stability assumption,
+\begin{equation}\label{eq:dynamic}
+                    g\E(\bar C-J(C))\preceq I .
+\end{equation}
+\end{theorem}
+
+Inequality \eqref{eq:failure} shows that even the mean Frobenius test $g^2\E\tau(\bar C)^2\le1$ is impossible at these temperatures. The distinction between $\bar C$ and $\bar C-J(C)$ is essential. Section~\ref{sec:clock} explains which extra clock tests would suffice and where the argument stops.
+
+\section{The joint transform at a label}
+
+Use the notation
+\[
+ C_n=\int_0^1 e^{-2\pi\ii nt} C(t)\dd t,\quad
+ Z_n=g\sym C_n,\quad \sym C_n=(C_n+C_n^\top)/2,\quad t_n=4\pi^2 n^2 .
+\]
+These Fourier matrices $C_n$ are real, with $C_{-n}=C_n^\top$. Define
+\begin{align*}
+ \nu(\dd\omega)&=g\mathbf1_{\omega\ne0}\frac{e^\omega-1}{\omega}\mu(\dd\omega),&
+ G(z)&=\int\frac{\omega}{\omega-z}\nu(\dd\omega),\qquad \operatorname{Im} z>0,\\
+ H&=\nu(\R)=g(\bar C-J(C)),&
+ D&=g^{-2}\int\omega^2\nu(\dd\omega),\qquad d=\av D .
+\end{align*}
+The matrices $H,D$ are real symmetric by reflection. Write $P$ for the projection onto the range of $H$, allowing the zero projection. All inverse matrices of $H,D$ or of a dynamic response are taken on this range and extended by zero. Inverses of compressed expressions are interpreted in the same way.
+
+\begin{lemma}\label{lem:transform}
+One has $0\preceq H\preceq gI$, $D$ is uniformly bounded with the same range as $H$, $Z_n\succeq0$, and
+\begin{equation}\label{eq:moments}
+ \sum_{n\in\mathbb Z} Z_n=gI,\qquad
+ d\le\frac8g\sum_{n\in\mathbb Z}\ip{Z_n}{L Z_n}.
+\end{equation}
+For $u>0$ set $R(u)=\sym G(\ii g\sqrt u)$. Then $0\preceq R(u)\preceq H$, with range $P$, $R(t_n/g^2)=Z_n$ for $n\ge1$, and
+\begin{equation}\label{eq:inverse}
+ R(u)^{-1}\succeq H^{-1}+P L(H-R(u))P+uD^{-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We detail the changes to \textup{[\BookPlace{P038-s2}{P038}, Section 2]} for unequal spin and bath. By pairing the two signs of $\omega$ and using the endpoint masses, $H\preceq gI$ and
+\[
+ R(u)=\int\frac{\omega^2}{\omega^2+g^2u}\nu(\dd\omega).
+\]
+The range assertions follow from positivity. Fourier integration gives the displayed values at $t_n/g^2$. The symmetric part of the kernel is continuous at the joined endpoint, and its Fourier coefficients are positive semidefinite. Fej\'er sums and monotone convergence in each direction give the first assertion of \eqref{eq:moments}.
+
+For the first moment use the auxiliary qubits in \textup{[\BookPlace{P037-s5}{P037}, Section 5]} at each label, with exponent $K=K_0+g\sigma\cdot Y$ and free bath $LC$ in Pauli units. For the finite system with normalized Gibbs state $\rho$ and spin spectral measure $\mu^{\rm fin}$,
+\[
+ \int \omega(e^\omega-1)\mu^{\rm fin}_{jj}(\dd\omega)
+ =\operatorname{Tr}\rho[\sigma^j,[\sigma^j,K]]
+ =4g\sum_{l\ne j}\operatorname{Tr}\rho\,\sigma^lY_l .
+\]
+Sum in $j$ and differentiate the log trace in $g$ with the bath fixed. The derivative converges to $g[C,LC]$, where $[V,W]=\int_0^1\sum_{j,l}V_{jl}(t)W_{jl}(t)\dd t$, by the pair expansion and \eqref{eq:solution}. The degree factor in the derivative preserves the summable majorant of \textup{[\BookPlace{P037-s5}{P037}, Section 5]}. As in \textup{[\BookPlace{P038-t2.1}{P038}, Lemma 2.1]}, the nonnegative weight on the left controls the tails on both half-lines. The limiting measure is identified by the two-mark functions on the interior and Laplace uniqueness. Thus $\tau D\le 8g[C,LC]/3$ by lower semicontinuity, uniformly bounded by the endpoint masses. Parseval gives $\E[C,LC]=\sum_n\E\tr(C_n L C_n)$. The skew terms contribute nonpositively because $L$ is positive on the space of random matrices with the Frobenius product. This proves the second assertion of \eqref{eq:moments}.
+
+By the joint kernel construction of \textup{[\BookPlace{P037-s2}{P037}, Sections 2 and 5]}, with spin and bath kernels divided by four there and inverse temperature $4g$, the block
+\begin{equation*}
+ \mathcal P(z)=
+ \begin{pmatrix}
+ G&G K_z\\ K_zG&K_z+K_zG K_z
+ \end{pmatrix},
+ \qquad K_z=(L G)(z),
+\end{equation*}
+is the transform of a positive matrix measure with factor $\omega/(\omega-z)$. This construction uses an arbitrary physical bath before imposing any self-consistency. The centering of the spin leaves $C$ unchanged by \eqref{eq:solution}. The transform commutes with the label average by linearity, uniqueness of the physical measure and bounded masses.
+
+Compress the spin block to $P$ and the bath block to the range of $LH$. These compressions delete only common zero rows and columns. Both $G$ and $K_z$ are invertible on their respective ranges, by strict positivity of the imaginary part after multiplication by $z$ there. The Schur complement in $\mathcal P$ is $K_z$. Thus the top block of $-(z\mathcal P(z))^{-1}$ is the matrix Herglotz function
+\[
+ F(z)=-\frac{G(z)^{-1}+P K_z P}{z}.
+\]
+Indeed $\operatorname{Im}(z\mathcal P(z))\succeq0$ since $\operatorname{Im}(z\omega/(\omega-z))=\omega^2\operatorname{Im}(z)/|\omega-z|^2$. Apply the Herglotz representation as in \textup{[\BookPlace{P038-t2.2}{P038}, Lemma 2.2]}. For $y>0$ it gives
+\[
+ y\operatorname{Im} F(\ii y)\succeq H^{-1}+P(L H)P+y^2(g^2D)^{-1}.
+\]
+Here the atom at zero follows by dominated convergence. For the coefficient at infinity, $\int\omega\nu(\dd\omega)=0$ by the equal endpoint matrices, so $y^2G(\ii y)\to g^2D$. The bath term divided by $y^2$ tends to zero. The matrix $G(\ii y)$ is real. For its decomposition $R+S$ into symmetric and skew parts,
+$\sym (R+S)^{-1}=(R-SR^{-1}S)^{-1}\preceq R^{-1}$ on the spin range. Taking $y=g\sqrt u$ gives \eqref{eq:inverse}.
+\end{proof}
+
+\section{A real comparison equation}
+
+We work on the Hilbert space of random complex matrices with product $\ip XY$. The operator $L$ is self-adjoint, positive as a quadratic form and order preserving. For $Z\succeq0$ bounded, let $\mathcal A_Z(X)=ZXZ$ and $R_Z(X)=XZ$. Both operators are self-adjoint and positive as quadratic forms. The square roots are obtained by replacing $Z$ by $Z^{1/2}$.
+
+\begin{lemma}\label{lem:comparison}
+For every $u>0$ the equation
+\begin{equation}\label{eq:comparison}
+ Z=\big(H^{-1}+P L(H-Z)P+uD^{-1}\big)^{-1}
+\end{equation}
+has a largest solution in $0\preceq Z\preceq H$. This solution satisfies $R(u)\preceq Z(u)$ and tends to $H$ as $u\downarrow0$. For fixed $u>0$, write $Z=Z(u)$ and $\mathcal A=\mathcal A_Z$. There is $q<1$ for which
+\begin{equation}\label{eq:contractions}
+ \|\mathcal A^{1/2}L\mathcal A^{1/2}\|\le q,\qquad
+ 0\preceq K:=R_{\sqrt Z} L R_{\sqrt Z}\preceq\sqrt q\,\mathrm{Id}.
+\end{equation}
+The solution is differentiable in $L^\infty$ for $u>0$, with
+\begin{equation}\label{eq:derivative}
+           -Z'=\mathcal A(D^{-1})+\mathcal A L(-Z').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The right hand side of \eqref{eq:comparison} is increasing on the indicated interval and maps it to itself. Iterate from $H$. Matrix monotonicity and dominated convergence give a fixed point dominating all others in the interval. By \eqref{eq:inverse} it dominates $R(u)$ as well. This proves the limit at zero by squeezing and shows that $Z$ has range $P$. The construction makes $Z(u)$ decreasing in $u$.
+
+Put $V=H-Z$. On the range of $H$ it is strictly positive. Multiplication of the equation by $Z$ gives
+\[
+ V\succeq Z(LV+uD^{-1})Z,
+\]
+since $V-Z(Z^{-1}-H^{-1})Z=VH^{-1}V$. Take any $c>0$ with $D\preceq cI$. As $LV\preceq gI$ this implies $\mathcal A L V\preceq q V$ with $q=g/(g+u/c)<1$. For $Y=Z^{-1/2}VZ^{-1/2}$ it follows that
+$\mathcal A^{1/2}L\mathcal A^{1/2}Y\preceq qY$.
+
+Here is the norm argument when the label law is infinite. Restrict the operator to the subspace of matrices supported on $P$ and labels where $N^{-1}P\preceq Y\preceq N P$, by orthogonal compression. The order inequality still holds for the restricted $Y$, by positivity. Every bounded Hermitian $X$ on this subspace lies between $-c_X Y$ and $c_X Y$ with $c_X<\infty$. Its image under the $n$th power of the compressed operator lies between $\pm c_X q^nY$. The same norm estimate with a constant applies to general bounded $X$ by decomposition into Hermitian parts. By the spectral theorem and density, the compressed self-adjoint positive operator has norm at most $q$. Exhaustion proves the first bound in \eqref{eq:contractions}, since the operator kills the orthogonal complement of the supported subspace.
+
+For the second bound use $L=a\mathrm{Id}+b\E$. In particular $a\mathcal A\preceq q\mathrm{Id}$, so $a\|Z\|_{\op}^2\le q$ almost surely. Replace $Z$ temporarily by $X=Z/\sqrt{q'}$, $q<q'<1$. The first operator in \eqref{eq:contractions} for $X$ has norm less than one. Factor out $\mathrm{Id}-a\mathcal A_X$ from the inequality $b\mathcal A_X^{1/2}\E\mathcal A_X^{1/2}\preceq \mathrm{Id}-a\mathcal A_X$. Using $TT^*\preceq\mathrm{Id}$ if and only if $T^*T\preceq\mathrm{Id}$ gives, on constant matrices $M$,
+\begin{equation}\label{eq:schur}
+ b\sum_{l\ge0}a^l\E\, X^{l+1} M X^{l+1}\quad
+ \text{as an operator of norm at most one}.
+\end{equation}
+If $b>0$, test against $M=vv^*$ for a unit vector $v$. The weights $ba^l$ sum to one, so Cauchy--Schwarz gives
+\[
+ b\sum_{l\ge0}a^l\E\,v^* X^{l+1}v
+ \le\left(b\sum_{l\ge0}a^l\E\,(v^* X^{l+1}v)^2\right)^{1/2}\le1.
+\]
+This is $b\E X(I-aX)^{-1}\preceq I$. The same factorization in reverse for $R_X$ gives $R_{\sqrt X}L R_{\sqrt X}\preceq\mathrm{Id}$. When $b=0$ this follows from $X\preceq I$. Let $q'\downarrow q$.
+
+For differentiability let $u<v$ be in a compact subinterval of $(0,\infty)$. Subtract the two inverses to obtain
+\begin{equation}\label{eq:difference}
+ Z(u)-Z(v)=(v-u)Z(u)D^{-1} Z(v)+\mathcal M L(Z(u)-Z(v)),
+ \qquad \mathcal M(X)=Z(u)X Z(v).
+\end{equation}
+We have $0\preceq\mathcal M\preceq\mathcal A_{Z(u)}$ as operators. Thus $\|L^{1/2}\mathcal M L^{1/2}\|\le q<1$ uniformly there. It follows by the geometric series that $(\mathrm{Id}-\mathcal M L)^{-1}$ is uniformly bounded in $L^2$. It is also uniformly bounded on $L^\infty$. Indeed, for $X=F+\mathcal M L X$ first bound $\E X$ by the $L^2$ estimate, then invert $\mathrm{Id}-a\mathcal M$ pointwise, using $a\|Z(u)\|_{\op}^2\le q$. From $uZ(u)D^{-1}Z(u)\preceq Z(u)$ it follows that $\|Z(u)D^{-1}Z(v)\|_{\op}\le g/\sqrt{uv}$. Equation \eqref{eq:difference} proves local Lipschitz continuity in $L^\infty$. Its right side after division by $v-u$ has a limit by resolvent continuity and
+\[
+ Z(u)D^{-1}(Z(u)-Z(v))
+ = Z(u)D^{-1}Z(u)\big((v-u)D^{-1}+L(Z(u)-Z(v))\big) Z(v).
+\]
+For the term containing $D^{-1}$ twice, use $\|D^{-1/2} Z(u)D^{-1/2}\|_{\op}\le 1/u$, which follows from \eqref{eq:comparison}. Interchanging the two parameters or taking adjoints yields the same derivative from the other side. This proves \eqref{eq:derivative}.
+\end{proof}
+
+The second estimate in \eqref{eq:contractions} implies $\E Z\preceq I$. Indeed for $b>0$ the preceding factorization gives $b\E Z(I-aZ)^{-1}\preceq I$, and convexity of $x/(1-ax)$ in each scalar spectral measure followed by Jensen in the label gives $\E Z\preceq I$. For $b=0$ the assertion is pointwise. Sending $u\downarrow0$ proves \eqref{eq:dynamic}.
+
+\section{A trace inequality for the derivative}
+
+Let $Z$ be any bounded positive semidefinite random matrix satisfying \eqref{eq:contractions}. Write $\mathcal A=\mathcal A_Z$, $B=LZ$ and
+\[
+ z=\av Z,\qquad Q=\ip ZB,\qquad v=Q/z\quad(z>0).
+\]
+Then $z\le v<1$. The first inequality follows from $Q\ge z^2$ and the second from $Q=\ip{\sqrt Z}{K\sqrt Z}$.
+
+\begin{lemma}\label{lem:trace}
+Let $W$ solve
+\[
+ W=Z(I+2B+LW) Z.
+\]
+It is unique in $L^2$, positive semidefinite, and
+\begin{equation}\label{eq:trace}
+              \av{\sqrt W}\ \ge\ z\sqrt{\frac{1+2v}{1-v^2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The geometric series in $\mathcal A L$ converges in operator norm by \eqref{eq:contractions}, giving the first assertions. The operator $L$ preserves positivity and satisfies $L(F^*F)\succeq (LF)^*(LF)$ by the variance identity. Consequently $L Z^2\succeq B^2$. Subtracting $Z^2$ from the equation for $W$ gives
+\[
+ W\succeq Z^2+\sum_{n\ge0}(\mathcal A L)^n[Z(2B+B^2)Z].
+\]
+Keep the $n=0$ term with $Z^2$, to form $Z(I+B)^2 Z$. For $T=\sqrt B$ or $B$, put $F_0=T Z$, $F_{n+1}=(L F_n)Z$. Repeated use of the variance identity yields
+\[
+ (\mathcal A L)^n[ZT^2 Z]\succeq F_n^* F_n,\qquad
+ \av{F_n}=\ip{T\sqrt Z}{K^n\sqrt Z}.
+\]
+The last equality follows by writing $F_n=(K^n(T\sqrt Z))\sqrt Z$ and using self-adjointness. All these scalar products are real. If $W\succeq\sum_j F_j^* F_j$ then $\av{\sqrt W}^2\ge\sum_j|\av{F_j}|^2$ for any finite list. Indeed every linear combination with coefficients of Euclidean norm one has absolute value as a matrix bounded by $\sqrt W$, so its mean trace has absolute value at most $\av{\sqrt W}$. Apply this fact to finite partial sums and pass to the limit. With $p=\sqrt Z$ we obtain
+\begin{equation}\label{eq:series}
+ \av{\sqrt W}^2\ge z^2(1+v)^2+
+ \sum_{n\ge1}\left(2\ip{\sqrt B p}{K^n p}^2+
+                   \ip{p}{K^{n+1}p}^2\right).
+\end{equation}
+Here $Kp=Bp$. The last scalar products are at least $zv^{n+1}$ by spectral Jensen for $K$.
+
+For the other terms set $w=\sqrt B p$, $h=w-\sqrt v\,p$. We claim
+\begin{equation}\label{eq:res}
+ \ip{w}{K(\mathrm{Id}-vK)^{-1}p}
+         \ge \frac{zv^{3/2}}{1-v^2}.
+\end{equation}
+To see this use the exact identity on $[0,1]$
+\[
+ \frac{x}{1-vx}=\frac{v}{1-v^2}+\frac{x-v}{(1-v^2)^2}
+       +\frac{v}{(1-v^2)^2}\frac{(x-v)^2}{1-vx}.
+\]
+The last fraction $A(x)=(x-v)^2/(1-vx)$ lies in $[0,1]$, since $1-vx-(x-v)^2$ is concave and nonnegative at both endpoints. As $\|w\|_2^2=vz$,
+\[
+ \ip wp=\sqrt v\,z-\frac{\|h\|_2^2}{2\sqrt v},\qquad
+ \ip w{(K-v\mathrm{Id})p}
+ =\av{Z (\sqrt B-\sqrt v I)^2(\sqrt B+\sqrt v I)}
+ \ge \sqrt v\,\|h\|_2^2.
+\]
+In the second identity use $Kp=Bp$ and $\av{Z(B-vI)}=0$. Completing the square with $A(K)^{1/2}$ gives
+\[
+ \ip w{A(K)p}\ge-\frac{\|h\|_2^2}{4\sqrt v}.
+\]
+After substitution the excess over the right side of \eqref{eq:res}, multiplied by $(1-v^2)^2$, is at least $\sqrt v\,\|h\|_2^2(1-(1-v^2)/2-1/4)\ge0$. This proves \eqref{eq:res}. Cauchy--Schwarz with the weights $v^{n-1}$ now gives
+\[
+ \sum_{n\ge1}\ip w{K^n p}^2\ge\frac{z^2 v^3}{1-v^2}.
+\]
+Thus the right side of \eqref{eq:series} is at least
+$z^2((1+v)^2+(2v^3+v^4)/(1-v^2))$, which equals the square of the bound in \eqref{eq:trace}.
+\end{proof}
+
+\section{Summing the frequencies}
+
+Let $x(y)\in[0,1)$ be determined by $x/(1-x)^2=y$ for $y\ge0$. For $u>0$ put $z=\av{Z(u)}$, $Q=\ip{Z(u)}{L Z(u)}$, and $r=z+Q$. We claim
+\begin{equation}\label{eq:two}
+        z\le x(d/u),\qquad r\le x(d/u)+x(d/u)^2 .
+\end{equation}
+When $d=0$ all dynamic matrices vanish and both bounds are immediate. Otherwise $z>0$. From \eqref{eq:derivative} and self-adjointness,
+\begin{equation}\label{eq:slope}
+ -r'=\ip{I+2LZ}{-Z'}=\av{D^{-1}W}
+        \ge \frac{\av{\sqrt W}^2}{d},
+\end{equation}
+with $W$ as in Lemma~\ref{lem:trace}. For the middle equality, move the inverse of $\mathrm{Id}-\mathcal A L$ to the first factor. This gives the pairing of $I+2LZ+LW$ with $Z D^{-1} Z$, which is bounded even when $D^{-1}$ is not. Cyclicity yields the stated equality. The last inequality is Cauchy--Schwarz using the support of $W$ on $P$.
+
+Let $y+y^2=r$. Then $z\le y\le v<1$ since $r=z(1+v)$ and $z\le v$. By \eqref{eq:trace} and \eqref{eq:slope},
+\[
+ -r'\ge\frac{r^2}{d}\frac{1+2v}{(1+v)^2(1-v^2)}
+       \ge \frac{y^2(1+2y)}{d(1-y^2)}.
+\]
+The fraction in $v$ is increasing, as its logarithmic derivative is $6v^2/((1+2v)(1-v^2))$. Hence $((1-y)^2/y)'\ge1/d$. Integrate from an arbitrary positive number below $u$ and send that number to zero, using nonnegativity of $(1-y)^2/y$. This yields \eqref{eq:two}. Both inequalities hold with $Z(u)$ replaced by $R(u)$, since $0\preceq R(u)\preceq Z(u)$ and $L$ preserves order.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, conclusion]
+Put $\eta=1/20000$ and assume $g\ge g_0=17/8$ and $\ip{Z_0}{L Z_0}\le1+\eta$. Then $\av{Z_0}\le1+\eta/2$ by $\av{Z_0}^2\le\ip{Z_0}{L Z_0}$. Write
+\[
+ M_g(d)=\frac{1+2\sum_{n\ge1} x(g^2 d/t_n)}g,\qquad
+ P_g(d)=\frac{1+2\sum_{n\ge1} x(g^2 d/t_n)^2}g .
+\]
+Summing \eqref{eq:two} at $u=t_n/g^2$ for $R(u)$ and using \eqref{eq:moments} gives
+\begin{equation}\label{eq:scalar}
+                 1\le M_g(d)+\frac{\eta}{2g},\qquad 1+d/8\le M_g(d)+P_g(d)+\frac{3\eta}{2g}.
+\end{equation}
+By \textup{[\BookPlace{P031-s4}{P031}, Section 4]} both functions are nonincreasing in $g$ at fixed $d$. To recall the argument, they are the integrals with respective weights $1,2-y$ of
+\[
+ \frac{\sqrt d}{2\sqrt y}\coth\!\left(\frac{g\sqrt{dy}}2\right)
+ \frac{\sqrt{y(4-y)}}{2\pi}\dd y,\qquad 0<y<4,
+\]
+from the Stieltjes transform of the translated semicircle and the Fourier series of the hyperbolic cosine kernel. After differentiation in $g$ the sign for the second weight follows by pairing $y$ with $4-y$ and monotonicity of $1/\sinh^2$. At $d=0$ the result is direct. Use the certified values of \textup{[\BookPlace{P031-s4}{P031}, Section 4]} at $d_0=4.42368$,
+\[
+       M_{g_0}(d_0)<0.999963,\qquad P_{g_0}(d_0)<0.552953.
+\]
+The first inequality in \eqref{eq:scalar} implies $d>d_0$. At $d_0$ even the sum with $3\eta/(2g_0)$ added is strictly below $1+d_0/8$. For $d\ge d_0$ the derivative of $x(y)+x(y)^2$ with respect to its argument is
+$(1+2x)(1-x)^3/(1+x)$, decreasing from one. In the first frequency $x(g_0^2d/t_1)>1/4$, so this derivative is at most $81/160$. Consequently
+\[
+ (M_{g_0}+P_{g_0})'(d)\le \frac{g_0}{12}
+        -\frac{79g_0}{320\pi^2}<\frac18
+\]
+by $\pi<22/7$. This contradicts the second inequality of \eqref{eq:scalar}. The dynamic assertion was proved after Lemma~\ref{lem:comparison}.
+\end{proof}
+
+\section{Consequences and limits for a shared trial}\label{sec:clock}
+
+Take $s=ag^2$, $k=bg^2$. Suppose a common trial has a single increment $A$ at mass one and zero path below it, and the labels have zero path there as well. The total thermal input at a label is $k(B+A)+sC$. In the real case assume the mean thermal residual vanishes, $\E C=B+A$. Absorbing the final jump by pairing gives \eqref{eq:solution} if the one-site thermal and zero-cut equations hold on this very law. In the complex case a real trial will give this equation when also $\E\operatorname{Im} C=0$. Conjugate symmetrization is allowed for the one-site equations with a real common input and zero field, by spin reversal and pairing. The theorem places no requirement on the pressure values of the labels.
+
+\begin{corollary}\label{cor:reveal}
+If the last reveal at each label gives $Q^+=J(C)$ then $\E(\bar C-Q^+)\preceq I/g$. For real $C$, $s>0$ and $A=\E J(C)$, this full reveal is a solution of the field equation $W=kA+sQ^+$ at mass one.
+\end{corollary}
+\begin{proof}
+The first assertion is \eqref{eq:dynamic}. For the second use the real sourced atom identity \textup{[\BookPlace{P186-t1.1}{P186}, Theorem 1.1]} at each label with coupling $\sqrt{s}$, source $(k/s)\E C$, zero field, and response $C$. Its hypotheses hold by \eqref{eq:solution} and spin reversal. Revealing the entire static covariance $k\E J(C)+s J(C)$ at mass one gives second moment $J(C)$. This asserts existence of the indicated solution, without selecting a branch of the equation.
+\end{proof}
+
+Here is a sufficient test for the static inequality contradicted by Theorem~\ref{th:main}. It uses a single isotropic change. Suppose $A\succ0$ and $U$ has a uniformly positive static covariance so small splits are feasible. Fix $0<m<1$ and write
+\[
+ f_U(W)=\frac1m\log\E_G\exp\big(m\phi_{U-W}(G_W)\big),\qquad
+ G_W\sim N(0,W).
+\]
+The unmarked thermal inputs are held fixed in this comparison. Let $\mathcal Q_U(W)$ be the tilted second moment of $\nabla\phi_{U-W}(G_W)$. Put $H_0=\bar C$ and $\mathcal H(M)=H_0 M H_0$. For $V=tI$, consider the mean score change
+\begin{equation}\label{eq:split}
+ \Delta(t)=\E\left[f_U(W)-f_U(0)+\frac{1-m}{4}
+               \big(k|V|^2+s|Q|^2\big)\right],\qquad W=kV+sQ .
+\end{equation}
+The norm here is Frobenius. At a split this is the part of the score that changes when the thermal terms are frozen. The expectation in \eqref{eq:split} uses precisely the law from \eqref{eq:solution}.
+
+\begin{proposition}\label{prop:split}
+For $g\ge17/8$, $\Delta(t)<0$ for all sufficiently small $t>0$ in either of the following tests.
+\begin{enumerate}
+\item Set $Q=V$ as a trial at every label.
+\item Assume $k>0$, $s\|H_0\|_{\op}^2\le1-\delta$ uniformly for some $\delta>0$, and use the small solution $Q=\mathcal Q_U(kV+sQ)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We have $\nabla\phi_U(0)=0$, $\nabla^2\phi_U(0)=H_0$. Uniformly at the labels for small $W\succeq0$,
+\[
+ \mathcal Q_U(W)=\mathcal H(W)+o(|W|),\qquad
+ f_U(W)-f_U(0)=-\tfrac{1-m}{4} W:\mathcal H(W)+o(|W|^2).
+\]
+Indeed the field derivative is $H_0 x+O(|W|+|x|^2)$, by the bounded derivatives of the ordered trace on physical kernels with bounded mass. Such bounds follow by inserting marks, as in \textup{[\BookPlace{P183-s2}{P183}, Section 2]}, or by trace H\"older in the auxiliary approximations. The Gaussian tilt has bounded moments for small covariance, with normalized density tending to one in every fixed $L^p$ by the field Lipschitz bound. Covariance differentiation gives $\mathrm D_W f_U=-(1-m)\mathcal Q_U/2$ by cancellation of the Hessian terms between the outer Gaussian and the inner pairing. This proves the expansions by integration. The same covariance differentiation applied to the tilted gradient products gives $\mathrm D_W \mathcal Q_U=\mathcal H+o(1)$ uniformly, using bounded derivatives through order four. In the second test this gives a contraction on the positive cone in a ball of radius $O(t)$ by the strict margin, with
+\[
+ Q=k(\mathrm{Id}-s\mathcal H)^{-1}\mathcal H(V)+o(t).
+\]
+
+In the first test $4\Delta(t)/(3(1-m)g^2t^2)$ tends to $1-g^2\E\tau H_0^2<0$ by \eqref{eq:failure} and Jensen. In the second test use $W:\mathcal H(W)=W:Q+o(t^2)$. Then $4\Delta(t)/(3(1-m)kt^2)$ tends to
+\[
+                1-k\E\tau\big(H_0^2(I-sH_0^2)^{-1}\big).
+\]
+This is strictly negative by convexity of $x/(1-sx)$, the uniform margin and $g^2\E\tau H_0^2>1$.
+\end{proof}
+
+The first test varies a trial and need not satisfy the field equation. The second test imposes that equation at the earlier split, while retaining the original thermal inputs. Neither test is automatic at a minimum over the mass of an indivisible increment. Nor does a lower support give an upper bound on the perturbed pressure by these scores. Thus the result does not settle simultaneous selection, nonzero paths, or the sign of the thermal variance in the pressure comparison. In particular \eqref{eq:dynamic} cannot replace the full susceptibility bound at a partial reveal.
+
+
+\end{document}

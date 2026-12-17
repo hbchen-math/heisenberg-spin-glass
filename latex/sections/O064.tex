@@ -1,0 +1,238 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={A finite-alphabet variational principle for the Heisenberg spin glass}}
+\numberwithin{equation}{section}
+\title[A finite-alphabet variational principle]{A finite-alphabet variational principle for the Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O064}\par\smallskip
+{\raggedright\Large\bfseries A finite-alphabet variational principle for the Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We express the pressure in terms of a classical extremal problem for integer colorings of two binary cubes. The energy uses signed translations of the first variable. An entropy term is given by a four-corner average of the coloring. For an alphabet of size $2L^2+1$, the pressure error at inverse temperature $\beta$ is at most $C\beta/L^2+O_\beta(\log(2N)/N)$. Averaging over a logarithmic number of binary coordinates gives a sign formulation on the same domain with error $O_\beta(\log(2N)/N)$. The lower estimate uses a binary Fourier transform with quadratic signs and independent randomized rounding of a Gaussian ensemble in a spectral subspace. The result gives an alternative characterization through a temperature-independent energy profile. The combinatorial problem remains exponential in the number of spins, and this argument alone does not prove convergence in size.
+\par\endgroup\smallskip
+
+
+\section{A classical optimization problem}
+Let $V=\F_2^N$ and $D=|V|=2^N$. Fix a basis of the field $\F_{2^N}$ over $\F_2$ to identify its additive group with $V$. The dot product $x\cdot y$ uses the binary coordinates in this basis. For $b\in V$ set
+\[
+ q_b(x)=\tr_{\F_{2^N}/\F_2}(b x^3),\qquad
+ x\cdot B_b r=q_b(x+r)+q_b(x)+q_b(r).
+\]
+Here the first product uses field multiplication. The polarized form is bilinear because squaring is binary linear. In particular $B_b$ is a symmetric binary matrix and $r\cdot B_b r=0$.
+
+Fix an integer $L\ge 1$. A coloring is a nonzero function
+\[
+ f:V\times V\longrightarrow\{-L^2,-L^2+1,\ldots,L^2\}.
+\]
+All averages over lower-case binary variables below are independent and uniform. Put $m_f=\E_{x,y}f(x,y)^2$ and
+\begin{align}
+ h(f)&=-\frac1N\log\frac{\E_{x,x',y,y'}f(x,y)f(x',y)f(x,y')f(x',y')}{m_f^2},\label{eq:entropy}\\
+ C_f(a,r)&=\frac{\E_{x,y}(-1)^{a\cdot x}f(x,y)f(x+r,y)}{m_f}.\label{eq:corr}
+\end{align}
+The four-corner ratio is the squared overlap of two normalized columns averaged with weights proportional to their original squared lengths. Thus a family of $m$ equally weighted orthogonal columns has $h=(\log m)/N$. More generally $0\le h(f)\le\log 2$, as verified below.
+
+For $r=e_i+e_j$, $1\le i<j\le N$, define the signed edge statistic
+\[
+ A_{ij}(b,f)=C_f(0,r)+(-1)^{q_b(r)}
+ \big(C_f(r,B_b r)-C_f(r,B_b r+r)\big).
+\]
+Each $|A_{ij}|\le3$ by Cauchy--Schwarz. For independent uniform signs $\epsilon_{ij}$ let
+\begin{align}
+ E_N(\epsilon,b,f)&=\frac{1}{4N\sqrt N}\sum_{i<j}\epsilon_{ij} A_{ij}(b,f),\label{eq:en}\\
+ P_{N,L}(\beta)&=\E_\epsilon\max_{b,f}\{h(f)+\beta E_N(\epsilon,b,f)\} .\label{eq:class}
+\end{align}
+These definitions use only scalar functions on finite sets and counts of pairs and rectangles. The second binary variable indexes the ensemble of colorings of the first cube.
+
+For comparison, put $\Sop=\boldsymbol\sigma/2$, one half the Pauli triple. For independent standard Gaussian bonds $g_{ij}$ define the quantum Hamiltonian and positive pressure by
+\[
+ H_N(g)=\frac1{\sqrt N}\sum_{i<j}g_{ij}\Sop_i\cdot\Sop_j,
+ \qquad p_N(\beta)=\frac1N\E_g\log\Tr e^{\beta H_N(g)} .
+\]
+All logarithms are natural and the trace is ordinary.
+
+\begin{theorem}\label{thm:main}
+There is a numerical $C$ such that for $N\ge 2$, $L\ge 1$ and $\beta\ge0$,
+\begin{equation}\label{eq:main}
+ -\frac{C\beta^4}{N}
+ \le p_N(\beta)-P_{N,L}(\beta)
+ \le \frac{C\beta}{L^2}
+ + C\frac{\log(2N)+\beta+\beta^4}{N}.
+\end{equation}
+With standard Gaussian coefficients in place of the signs in \eqref{eq:en}, both terms $C\beta^4/N$ can be omitted. Neither bound assumes a thermodynamic limit.
+\end{theorem}
+
+\subsection{A temperature-independent profile}
+For $h\in[0,\log 2]$ put
+\[
+ w_{N,L}(h)=\E_\epsilon\max_{b,f:\ h(f)\ge h} E_N(\epsilon,b,f),
+ \qquad w_L(h)=\limsup_{N\to\infty}w_{N,L}(h),\qquad
+ w(h)=\sup_{L\ge1}w_L(h).
+\]
+The feasible set includes $f(x,y)=\mathbf1_{x=y}$, even for $h=\log 2$. The functions are nonnegative and nonincreasing in $h$. The extrema are bounded in expectation uniformly in $N,L$, as follows from the operator norm estimate in Section~\ref{sec:application}.
+
+\begin{corollary}\label{cor:profile}
+Let $p^+(\beta)=\limsup_N p_N(\beta)$. Then
+\begin{align}
+ 0&\le p^+(\beta)-\sup_{0\le h\le\log 2}\{h+\beta w_L(h)\}\le C\beta/L^2,\label{eq:profileL}\\
+ p^+(\beta)&=\sup_{0\le h\le\log 2}\{h+\beta w(h)\}.\label{eq:profile}
+\end{align}
+In particular, assuming the convergence result of \textup{[\BookPlace{Ch04}{Chapter~4}]}, this is a variational formula for the limiting quantum pressure at every inverse temperature with a common classical profile. Its limiting ground energy is $w(0)$. The profile still requires a large-size extremal problem. The estimates control the alphabet error and give no rate in size for $w_{N,L}$.
+\end{corollary}
+\begin{proof}
+For each $h$, the lower bound $P_{N,L}(\beta)\ge h+\beta w_{N,L}(h)$ is immediate. Conversely round the entropy of an optimizer down to a fixed grid of mesh at most $\delta$ containing zero, losing at most $\delta$. At each grid point the maximum energy changes by at most $3/(2N\sqrt N)$ on replacing a sign. The variance is thus $O(1/N)$ by the variance bound for independent variables. The expected maximum fluctuation over this fixed grid tends to zero. Take the upper limit over $N$ and then send $\delta$ to zero. This shows
+\[
+ \limsup_N P_{N,L}(\beta)=\sup_{0\le h\le\log2}(h+\beta w_L(h)).
+\]
+Apply \eqref{eq:main} and take the supremum in $L$. Finally $\beta w(0)\le p^+(\beta)\le\log2+\beta w(0)$, while at every size the pressure is within $\log 2$ of $\beta$ times the expected top energy per site. This proves the last assertion.
+\end{proof}
+
+\section{A finite-alphabet approximation to a spectral subspace}
+We give the main linear algebra argument separately. Norms on vectors are Euclidean. Put
+\[
+ W_{xy}=D^{-1/2}(-1)^{x\cdot y},\qquad
+ U_b=W\,\operatorname{diag}\big((-1)^{q_b(x)}\big)_{x\in V}.
+\]
+Each $U_b$ is real orthogonal.
+
+\begin{lemma}\label{lem:fourth}
+For each real vector $v\in\R^D$,
+\[
+ \E_b\sum_{x\in V}|(U_bv)_x|^4\le \frac{3}{D}\|v\|^4 .
+\]
+\end{lemma}
+\begin{proof}
+Expanding and summing over the Walsh variable leaves tuples $(x_1,x_2,x_3,x_4)$ with $\sum_i x_i=0$, with coefficient $1/D$. Averaging over $b$ leaves only tuples with $\sum_i x_i^3=0$ by nondegeneracy of the field trace pairing. For completeness the trace polynomial $\sum_{j=0}^{N-1}X^{2^j}$ is nonzero of degree below $D$, so the trace takes the value one, and multiplication by a nonzero field element permutes the field. Substitute $x_4=x_1+x_2+x_3$ to factor the cube sum as
+\[
+ (x_1+x_2)(x_1+x_3)(x_2+x_3).
+\]
+Thus each surviving tuple is paired. Summing over the three pairings, allowing overcounting of the equal tuple, proves the claim.
+\end{proof}
+
+For a nonzero real $D$-by-$D$ matrix $F$, write
+\[
+ \rho(F)=FF^{\mathsf T}/\Tr(FF^{\mathsf T}).
+\]
+The ratio inside \eqref{eq:entropy} is $\Tr\rho(F)^2$ when $F_{xy}=f(x,y)$, by expanding the square. It lies between $D^{-1}$ and one by the nonnegative eigenvalues and unit trace.
+
+\begin{lemma}\label{lem:round}
+Let $P$ be any real orthogonal projection of rank $m\ge1$ in $\R^D$. There exist $b$ and a coloring matrix $F$ such that, writing $P'=U_b P U_b^{\mathsf T}$,
+\begin{equation}\label{eq:both}
+ \Tr((I-P')\rho(F))\le C/L^2,\qquad
+ \Tr\rho(F)^2\le C/m .
+\end{equation}
+The constant is numerical.
+\end{lemma}
+\begin{proof}
+Take a standard real Gaussian vector $g$ of length $D$ and set $v=U_b P g/\sqrt m$. Its squared norm has mean one and second moment $1+2/m$. By Lemma~\ref{lem:fourth}, fix $b$ for which
+\[
+ \E_g\sum_i v_i^4\le9/D.
+\]
+Clip each component of $v$ to the interval $[-L/\sqrt D,L/\sqrt D]$ to obtain $v^c$. Round each clipped component independently, conditionally on $v$, to its two adjacent grid points of spacing $1/(L\sqrt D)$ with conditional mean that component. Call the result $u$. Its entries times $L\sqrt D$ are in the required alphabet. We have
+\begin{equation}\label{eq:l2}
+ \E\|u-v\|^2\le (D/L^2)\E\sum_i v_i^4+1/L^2\le10/L^2,\qquad
+ \E\|u\|^4\le C.
+\end{equation}
+The conditional rounding error has norm at most $1/L$ and clipping decreases the norm. In particular $\E\|(I-P')u\|^2\le10/L^2$.
+
+An essential point is to control the covariance after clipping. For any unit vector $a$, the centered random variable $a\cdot v^c$ is a $1/\sqrt m$-Lipschitz function of $g$, with mean zero by symmetry. Gaussian Poincar\'e and the conditional independence of rounding give
+\[
+ \E(a\cdot u)^2\le 1/m+1/(L^2D)\le2/m .
+\]
+Thus $Q=\E uu^{\mathsf T}$ has operator norm at most $2/m$ and trace bounded by a numerical constant. For independent copies $u_1,\ldots,u_D$ set $M=D^{-1}\sum_j u_j u_j^{\mathsf T}$. Independence gives
+\[
+ \E\Tr M^2
+ =D^{-1}\E\|u\|^4+(1-D^{-1})\Tr Q^2\le C/m .
+\]
+Also $\E\Tr((I-P')M)\le10/L^2$. When $L$ is larger than a numerical constant, \eqref{eq:l2} implies $\E\Tr M\ge1/2$, and $\E(\Tr M)^2\le C$. Hence $\Tr M\ge 1/4$ with probability bounded below by a numerical constant by Cauchy--Schwarz. By Markov's inequality there is a realization with this lower bound and both preceding nonnegative observables no larger than a common numerical multiple of their bounds. Use the rounded columns times $L\sqrt D$ as $F$, so $\rho(F)=M/\Tr M$. This proves \eqref{eq:both}. For the finitely many smaller values of $L$ take $F=I_D$ and enlarge the constant.
+\end{proof}
+
+\section{The spin Hamiltonian and the pressure}\label{sec:application}
+For a binary vector $r$ let $X_r$ act on functions by translation by $r$, and let $Z_r$ act by multiplication by $(-1)^{r\cdot x}$. In the usual tensor product basis, when $r=e_i+e_j$,
+\[
+ 4\Sop_i\cdot\Sop_j=X_r+Z_r-X_r Z_r.
+\]
+Indeed the Pauli matrix in the second direction is $\mathrm i XZ$. In particular the Hamiltonian is real symmetric. Conjugation by the diagonal signs multiplies $X_r$ by $(-1)^{q_b(r)}Z_{B_b r}$ on the left and leaves $Z_r$ unchanged. The Walsh transform interchanges $X$ and $Z$. Since $r\cdot B_b r=r\cdot r=0$ for these $r$, the resulting operator is
+\[
+ 4U_b(\Sop_i\cdot\Sop_j)U_b^{\mathsf T}
+ =X_r+(-1)^{q_b(r)}Z_r(X_{B_b r}-X_{B_b r+r}).
+\]
+Testing this operator against $\rho(F)$ gives precisely $A_{ij}(b,f)$. For any deterministic coefficients $J$, use $E_N(J,b,f)$ and $H_N(J)$ with the same normalization as for signs and Gaussians. We have
+\begin{equation}\label{eq:test}
+ E_N(J,b,f)=N^{-1}\Tr\big(U_b H_N(J)U_b^{\mathsf T}\rho(F)\big).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix the coefficients $J$ temporarily. Write $H=H_N(J)$, $R=\|H\|_{\op}/N$. The entropy of a density matrix $\rho$ is at least $-\log\Tr\rho^2$ by scalar Jensen on its eigenvalues. The Gibbs variational principle and \eqref{eq:test} give
+\begin{equation}\label{eq:sample}
+ \max_{b,f}\{h(f)+\beta E_N(J,b,f)\}\le N^{-1}\log\Tr e^{\beta H}.
+\end{equation}
+Partition the spectrum of $H$ into at most $2+2NR$ intervals of length one. Take an interval with left endpoint $a$ contributing at least a fraction $(2+2NR)^{-1}$ of the trace. Its real spectral projection $P$ has rank $m\ge1$, and
+\[
+ \log\Tr e^{\beta H}\le\log(2+2NR)+\log m+\beta(a+1).
+\]
+Apply Lemma~\ref{lem:round} to this projection. The matrix $P'$ commutes with $U_b H U_b^{\mathsf T}$. The latter is at least $a$ on the range of $P'$ and at least $-NR$ everywhere. Thus
+\[
+ \Tr(U_b H U_b^{\mathsf T}\rho(F))\ge a-CNR/L^2,
+ \qquad Nh(f)\ge\log m-\log C .
+\]
+These inequalities bound the gap in \eqref{eq:sample} from above by
+\begin{equation}\label{eq:gap}
+ \frac{\log(2+2NR)+\log C+\beta}{N}+\frac{C\beta R}{L^2}.
+\end{equation}
+
+For either standard normal or independent uniform sign coefficients, $\E R\le C$. Indeed, let $G$ be symmetric with entries $J_{ij}/\sqrt N$ off the diagonal and zero on the diagonal. In one spin direction the site matrices commute, with eigenvalues $\pm1/2$, so the operator norm of the corresponding bond sum is at most $N\|G\|_{\op}/8$. Summing the three bounds suffices. For each unit vector $u$, $u^{\mathsf T}Gu$ is sub-Gaussian of variance proxy at most $2/N$ by the elementary moment generating function bound. A $1/4$-net of size at most $9^N$ bounds the operator norm by twice the maximum absolute quadratic form on the net. Integration of the union bound proves the claim. Taking expectations in \eqref{eq:gap} proves the estimates for matching disorder.
+
+To change the quantum pressure from signs to Gaussians, replace the bonds one by one. For Hermitian $K,B$, the derivative of order $k$ in $z$ of $\Tr e^{K+zB}$ has absolute value at most $\|B\|_{\op}^k\Tr e^{K+zB}$ for real $z$. This follows from the ordered exponential expansion and Schatten H\"older applied to every ordered insertion. Hence the fourth derivative of $\log\Tr e^{K+zB}$ is bounded by $C\|B\|_{\op}^4$. Taking $B=\beta\Sop_i\cdot\Sop_j/\sqrt N$, the normalized log trace has fourth derivative at most $C\beta^4/N^3$. Taylor expansion through degree three and matching the first three moments give a total replacement cost bounded by $C\beta^4/N$. This proves \eqref{eq:main}.
+\end{proof}
+
+\subsection{A binary optimization without an alphabet limit}
+The number of colors can be fixed at two while retaining the same domain $V\times V$. Put $k=\lceil\log_2(2N)\rceil$ and $K=2^k$, so $2N\le K<4N$ and $K\le D$ for $N\ge2$. Write $y=(y_0,z)$ with $z\in\F_2^k$. For a sign function $\xi:V\times V\to\{-1,1\}$ use
+\[
+ f_\xi(x,y)=\E_{z'\in\F_2^k}\xi(x,(y_0,z')) .
+\]
+Retain only functions with $f_\xi\ne0$. In \eqref{eq:entropy}--\eqref{eq:en} all expressions are invariant under nonzero scalar multiplication of $f$. Define
+\[
+ P_N^{\rm bin}(\beta)
+ =\E_\epsilon\max_{b,\xi}\{h(f_\xi)+\beta E_N(\epsilon,b,f_\xi)\}.
+\]
+This uses signs only, one local column average, the pair statistics and the rectangle count.
+
+\begin{corollary}\label{cor:binary}
+For $N\ge2$,
+\[
+ |p_N(\beta)-P_N^{\rm bin}(\beta)|
+ \le C\frac{\log(2N)+\beta+\beta^4}{N}.
+\]
+Consequently the two sequences have the same upper and lower limits. If the physical pressure converges, its limit is given by this single sequence of binary extremal problems.
+\end{corollary}
+\begin{proof}
+The upper bound on the binary maximum for matching coefficients still follows from \eqref{eq:sample}. Take $L=\lfloor\sqrt N\rfloor$. Modify Lemma~\ref{lem:round} by using only $D/K$ independent rounded columns, each repeated $K$ times. Now the expectation of the quantity $\E\Tr M^2$ is at most $C(K/D+1/m)\le CK/m$, by the same second moment computation. All other estimates on the trace and escaped mass are unchanged. Thus one obtains the two bounds in \eqref{eq:both} with the second bound replaced by $CK/m$. Each rounded integer entry $j$ has $|j|\le L^2\le K/2$. It is represented up to the common factor $2/K$ by the mean of $K/2+j$ positive signs and $K/2-j$ negative signs. Use this choice separately at each $(x,y_0)$. The repeated columns are therefore exactly realized up to scale by $f_\xi$. The proof of \eqref{eq:gap} gains only the additional term $\log K/N$ in the error, and $L^{-2}\le4/N$. The disorder replacement is unchanged.
+\end{proof}
+
+\subsection{Scope}
+All quantities in \eqref{eq:profile} can be defined by signed shifts, one quadratic binary phase and colorings with rectangular statistics. No critical thermal kernel or imaginary-time positivity assumption enters this characterization. Its main limitation is that an unrestricted coloring has $4^N$ entries. The uniform control in \eqref{eq:main} permits restricting the alphabet before taking the size limit, but it does not reduce the number of entries. A characterization of the extremal profile by a smaller family of classical data would be a further step.
+
+
+\end{document}

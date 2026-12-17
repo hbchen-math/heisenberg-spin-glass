@@ -1,0 +1,506 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ipm}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\TV}{\operatorname{TV}}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\ipL}[2]{\langle #1,#2\rangle_{L^{-1}}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\DeclareMathOperator{\supp}{supp}
+\title[Minimizing over matrix covariance paths]{A minimax theorem for matrix covariance paths\\ in Gaussian log recursions}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A099}\par\smallskip
+{\raggedright\Large\bfseries A minimax theorem for matrix covariance paths in Gaussian log recursions\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove a minimax identity for a family of Gaussian log recursions with convex terminal functions and a quadratic cost on increasing matrix covariance paths. The dual variable is a probability on the family. A common minimizing path satisfies a global lower supporting inequality for every subpopulation of a suitable dual optimizer, even against paths that cross its effective exterior covariance. The argument adds a quadratic cost on the derivative of the entire path. The derivative of a critical path gives a strict positive supersolution for the operator controlling the negative second variation. This yields uniqueness for the regularized problem and permits passage to general bounded paths. We allow several species with an entrywise nonnegative positive definite interaction.
+\par\endgroup\smallskip
+
+
+\section{Paths, recursions and the minimax identity}\label{sec:mc-setup}
+
+Let $d,M\in\N$. On $M$ copies of the real symmetric $d$ by $d$ matrices use the scalar product
+\begin{equation*}
+ \ip xy:=\sum_{i=1}^M\pi_i x_i:y_i,\qquad x_i:y_i:=\Tr(x_i y_i),\qquad \pi_i>0,\qquad\sum_i\pi_i=1 .
+\end{equation*}
+The order $\preceq$ is the positive semidefinite order in each species. Let $L$ be a real $M$ by $M$ matrix, self-adjoint and positive definite for these weights, with nonnegative entries. It acts on the species variable. Write $\ipL xy:=\ip{x}{L^{-1}y}$ and use the same notation for the integrated pairings of paths on $[0,1]$. Norms without an index are for $\ip\cdot\cdot$ and $\|\cdot\|_{L^{-1}}$ is for $\ipL\cdot\cdot$. Put $\mathbf I:=(I_d,\ldots,I_d)$.
+
+Fix $k>0$, a bounded nondecreasing positive semidefinite path $\eta$, and endpoint matrices $T=(T_i)$ such that
+\begin{equation}\label{eq:mc-slack}
+                    T\succ \eta(1-)+ k L\mathbf I .
+\end{equation}
+Let $\cQ_T$ consist of all nondecreasing positive semidefinite paths $q$ on $[0,1)$ with $q(1-)\preceq T$. We use the right-continuous versions, set $q(0-)=0$, $q(1)=T$, and give $\cQ_T$ its $L^2$ metric. It is compact by Helly selection on a finite spanning list of quadratic forms, the order bound and bounded convergence. More explicitly the selected limits at common continuity points preserve all the matrix inequalities by closure. Their right limits then give a path in $\cQ_T$ with the same almost everywhere values.
+
+We specify a class of functions on $\cQ_T$. For a finite system let $\cI_i$ be the sites of species $i$, with $N_i:=|\cI_i|\ge1$, and let $N:=\sum_i N_i$. The sites carry fields $h_a\in\R^d$. A covariance increment $B=(B_i)$ means independent centered Gaussian increments of covariance $B_i$ at all sites $a\in\cI_i$, so the full covariance is
+\begin{equation*}
+                 \widehat B:=\operatorname{diag}_{i,a\in\cI_i} B_i .
+\end{equation*}
+For a step path $q$ with jumps at masses $r\in[0,1]$ apply, in decreasing order of $r$, the update
+\begin{equation}\label{eq:mc-rec}
+ f_-(h):=r^{-1}\log\E\exp\big(r f_+(h+G)\big),\qquad G\sim\mathcal N(0,\widehat{\Delta q(r)}).
+\end{equation}
+At $r=0$ take expectation. The value $F(q)$ is $1/N$ times the result at the zero field. Include the jump to $T$ at one. Assume for now $N_i/N=\pi_i$, and take convex terminal functions $f$ with Lipschitz constant at most one in each site separately. Random terminal functions with integrable $f(0)$ are allowed, with the expectation taken outside the recursion. An additive constant is unrestricted.
+
+Use the continuous extension to $\cQ_T$ proved in Section~\ref{sec:mc-calc}. We also allow a sequence of site fractions tending to $\pi_i$. More precisely, let $\cF$ be a compact nonempty collection of functions in $C(\cQ_T)$, with its uniform norm. Assume each member is the uniform limit of finite convex combinations of the preceding normalized functions with $\max_i|N_i/(N\pi_i)-1|$ tending to zero uniformly over the functions in each combination. This permits arbitrary additive constants and pointwise limits along sequences of increasing sizes by the equicontinuity proved below. It also permits the same finite recursion at every stage when the fractions agree.
+
+Write $\cP(\cF)$ for the Borel probabilities with the weak topology and set
+\begin{equation}\label{eq:mc-obj}
+ G(F,q):=F(q)+\frac1{4k}\|q-\eta\|_{L^{-1}}^2,\qquad
+ G(\lambda,q):=\int_{\cF}G(F,q)\lambda(\mathrm d F).
+\end{equation}
+
+\begin{theorem}\label{th:mc-minimax}
+Under \eqref{eq:mc-slack} we have
+\begin{equation}\label{eq:mc-minimax}
+       \min_{q\in\cQ_T}\max_{F\in\cF} G(F,q)
+       =\max_{\lambda\in\cP(\cF)}\min_{q\in\cQ_T} G(\lambda,q).
+\end{equation}
+Any minimizing path on the left and any maximizing probability on the right form a saddle pair. In particular the probability is supported on the functions active at that path.
+\end{theorem}
+
+We will also obtain a path and a probability for which one can pass to arbitrary parts of the probability. Let
+\begin{equation*}
+ \cR:=\{R\in\cQ_{\mathbf I}:\ \tr R_i(1-)\le1\text{ for all }i\}.
+\end{equation*}
+Here the convention on the value at one only fixes a representative, since all pairings of paths are in Lebesgue measure. This is a compact set in $L^2$.
+
+\begin{theorem}\label{th:mc-group}
+There exist a minimizing path $q$ in \eqref{eq:mc-minimax} and a probability $\nu$ on $\cF\times\cR$ whose first marginal is a dual maximizer such that
+\begin{equation}\label{eq:mc-fixed}
+ q=\eta+k L\int R\,\nu(\mathrm d F,\mathrm d R)\qquad\text{in }L^2 .
+\end{equation}
+For every measurable $0\le b(F,R)\le1$ with $w:=\int b\dd\nu>0$ put $\nu_b:=b\nu/w$, $R_b:=\int R\dd\nu_b$. Then for all $p\in\cQ_T$,
+\begin{equation}\label{eq:mc-support}
+     \int\big(F(p)-F(q)\big)\dd\nu_b
+     \ge -\tfrac12\ip{R_b}{p-q}-\frac1{4kw}\|p-q\|_{L^{-1}}^2 .
+\end{equation}
+In particular the comparison does not require that $p-\eta$ or $p-q+kwL R_b$ be nondecreasing or positive.
+\end{theorem}
+
+The matrices $R$ in this theorem will be limits of the cut second moments in the finite systems. The theorem asserts existence of a selection. Identification of those limits with other prescribed one-spin data would require a matching argument for the same sequence. No exchange of the maximum and minimum with a single function $F$ on the right of \eqref{eq:mc-minimax} is asserted.
+
+
+\section{Two differential estimates}\label{sec:mc-calc}
+
+We first use smooth convex terminal functions with bounded derivatives of each positive order. The estimates needed at a fixed finite size may depend on that size. The uniform estimate used to pass to limits will be stated explicitly. It suffices to treat deterministic terminal functions. Indeed, at a fixed size, mollification by a compactly supported approximate identity changes the terminal function uniformly by at most its Lipschitz constant times the radius. It preserves convexity and all the site Lipschitz bounds. A uniform change in terminal data is propagated by \eqref{eq:mc-rec} with the same bound before division by $N$. To approximate a random terminal function in expected value, take averages of independent copies and use the law of large numbers on a countable dense set of paths and the common Lipschitz bound \eqref{eq:mc-lip} below. The required integrability follows from the integrability at zero and comparison with the positive and negative multiples of the Euclidean norm furnished by the Lipschitz bound.
+
+At a positive increment the tilted transition has density $\exp(r(f_+(h+G)-f_-(h)))$ relative to the Gaussian law. At zero mass the density is one. Under the successive forward transitions, let $m_a(r)$ be the conditional mean of the terminal gradient at site $a$ given the increments up to and including mass $r$. It is the gradient of the remaining function evaluated at the current field by differentiation of \eqref{eq:mc-rec}. Put
+\begin{equation}\label{eq:mc-R}
+ R_i(r):=\frac1{N\pi_i}\sum_{a\in\cI_i}\E\big[m_a(r)m_a(r)^\top\big],\qquad
+ c_*:=\max_i \frac{N_i}{N\pi_i}.
+\end{equation}
+Each $R_i$ is increasing by martingale orthogonality with $\tr R_i\le c_*$. A finite convex combination uses the corresponding combination of the $R_i$ and an upper bound $c_*$ common to its members.
+
+\begin{lemma}\label{le:mc-derivative}
+The value and the response extend continuously in the $L^2$ path metric, with the response also in $L^2$. Writing $q_\ell=q+\ell(p-q)$ for $0\le\ell\le1$, we have
+\begin{align}
+ F(p)-F(q)&=-\tfrac12\int_0^1\ip{R(q_\ell)}{p-q}\dd\ell,\label{eq:mc-first}\\
+ |F(p)-F(q)|&\le \tfrac{c_*}2\sum_i\pi_i\int_0^1|p_i(r)-q_i(r)|\dd r .\label{eq:mc-lip}
+\end{align}
+The second assertion also holds for a nonsmooth convex terminal function under the site Lipschitz condition.
+\end{lemma}
+
+\begin{proof}
+On a common finite grid, a variation $B$ of one increment contributes
+\begin{equation*}
+             \frac1{2N}\widehat B:\E\big[H_++r m_+m_+^\top\big],
+\end{equation*}
+where $H_+$ and $m_+$ are the Hessian and gradient after that increment. This follows from the heat equation for the Gaussian integral in \eqref{eq:mc-rec}, followed by differentiation of the earlier updates. At this same step,
+\begin{equation*}
+ H_-+r m_-m_-^\top=\E[H_++r m_+m_+^\top\mid\text{earlier increments}] .
+\end{equation*}
+Subtracting adjacent coefficients at masses $r<r'$ thus leaves $-(r'-r)\E[m_+m_+^\top]/(2N)$. The variation of the final cumulative covariance is zero. Summation over the grid and integration in $\ell$ give \eqref{eq:mc-first} and then \eqref{eq:mc-lip}. For singular increments add the same small positive definite increment to the two paths at each grid point and pass to the limit using convergence of the Gaussian integrals. All gradients are bounded and all Hessians are bounded by the terminal Hessian bound plus the squared gradient bound by the conditional identity and orthogonality.
+
+Here are details of the response extension. For a $C$-Lipschitz remaining function, changing the mass by $\alpha$ on one increment with full covariance $B$ changes the value before normalization by at most $C^2|\alpha|\tr B/2$. Indeed the mass derivative is the relative entropy of the tilted Gaussian law divided by the mass squared. The Gaussian logarithmic Sobolev inequality $\operatorname{Ent}(e^g)\le\E[e^g\nabla g^\top B\nabla g]/2$ gives the bound, including zero by continuity. The gradient bound propagates through \eqref{eq:mc-rec}. The earlier steps contract the uniform distance, so rounding all masses by at most $\alpha$ costs at most $C^2\alpha\tr\widehat T/2$. The same proof works with a bounded smooth test inserted at a fixed cut, using a Lipschitz constant enlarged by that of the test. Preserve this cut when rounding.
+
+For paths converging in $L^2$, the cumulative covariances converge at each continuity point of the limit by monotonicity. Fix such a cut. In the rounding just described use a common partition with interior boundaries at continuity points and the same convention of including the jump at each right endpoint. On the rounded grid all increments converge. Changing any increment by coupling the two Gaussian variables with the same standard Gaussian and their positive square roots gives convergence of the updated values uniformly in the entering field. In fact the exponential ratio differs from one by at most $e^{C|\Delta G|}-1$ at masses at most one, with the tilted law dominated by $e^{C(|G|+\E|G|)}$ relative to the original Gaussian. The logarithmic step at a fixed positive mass therefore converges, and ordinary expectation works at zero.
+
+For a bounded smooth test $g$ added with coefficient $t$ at the cut, the derivative in $t$ at zero gives its forward expectation before normalization. The second derivative is bounded by $\|g\|_\infty^2$, since the updates contribute the conditional variances of the successive conditional means of $g$ times masses at most one. Thus the rounding and convergence of the differentiated values follow by first taking difference quotients at fixed nonzero $t$ and then letting $t$ tend to zero. The same argument for translation of the suffix field uses the uniform Hessian bound just proved and gives convergence of the suffix gradients uniformly in the entering field. To test their products under the prefix, first fix such a product from one smooth approximant as the test $g$, then use uniform convergence. This yields convergence of \eqref{eq:mc-R} at every continuity cut and in $L^2$ by bounded convergence. In particular the limit is independent of the step approximation. These arguments apply also to any converging sequence by step approximation. Pass to the limit in \eqref{eq:mc-first} by bounded convergence in $\ell$. The extension of \eqref{eq:mc-lip} to nonsmooth terminal data follows by mollification.
+\end{proof}
+
+The second differential estimate uses the positivity of the terminal Hessian. Take a $C^1$ path $q$ with $q(0)=0$, $q(1)=T$ and $q'(r)\succ0$ for every $r\in[0,1]$. Put $A(r):=\widehat{q'(r)}$ and let $u$ solve
+\begin{equation}\label{eq:mc-pde}
+ -\partial_r u=\tfrac12 A:(\nabla^2u+r\,\nabla u\nabla u^\top),\qquad u(1,h)=f(h).
+\end{equation}
+Write $H:=\nabla^2 u$, $m:=\nabla u$ in this calculation, and define
+\begin{equation*}
+ \cL:=\partial_r+\tfrac12 A:\nabla^2+r(Am)\cdot\nabla .
+\end{equation*}
+Let $X$ be its diffusion from zero, with diffusion coefficient $A^{1/2}$. We use the following linear operator on the space of species matrices at mass $r$,
+\begin{equation}\label{eq:mc-T}
+ (\cT_r B)_i:=\frac1{N\pi_i}\sum_{a\in\cI_i}\E\big[(H\widehat B H)_{aa}(r,X_r)\big],
+\end{equation}
+where $aa$ denotes the site block. It preserves the positive semidefinite order. It is self-adjoint for the species scalar product because $\ip{D}{\cT_r B}=N^{-1}\E\Tr(\widehat D H\widehat B H)$. With a convex combination of recursions, take the same combination of the operators.
+
+\begin{lemma}\label{le:mc-hessian}
+On the open set of the preceding strictly increasing paths in the affine $C^1$ space with fixed endpoints, the map $q\mapsto R(q)$ is continuously differentiable into $C^0$. There one has
+\begin{equation}\label{eq:mc-pos}
+           R'(r)=\cT_r q'(r),\qquad
+           2\D^2 F(q)[D,D]\ge-\int_0^1\ip{D(r)}{\cT_r D(r)}\dd r ,
+\end{equation}
+where the prime on $R$ denotes the derivative in mass and $D$ is any $C^1$ direction vanishing at the two endpoints. Moreover, in the second inequality we may replace $\D^2 F(q)[D,D]$ by the second derivative at zero of $F_t(q+tD)$ when the terminal function $f(t,h)$ is jointly convex and smooth, with all positive-order derivatives bounded locally in $t$ uniformly in $h$. Use the operator at $t=0$ on the right.
+\end{lemma}
+
+
+\begin{proof}
+\emph{Step 1. Regularity and representation.}
+We give the details needed for differentiating \eqref{eq:mc-pde}. Locally in the $C^1$ path norm, $A$ is uniformly elliptic and bounded. For $r<v$ let $P_{r,v}$ be convolution with covariance $\int_r^v A(t)\dd t$. On bounded functions one has
+\begin{equation*}
+        \|\nabla P_{r,v}g\|_\infty\le C(v-r)^{-1/2}\|g\|_\infty ,
+\end{equation*}
+by differentiation of the Gaussian density. Replace the quadratic nonlinearity in the gradient by a smooth cutoff equal to it on a ball of radius greater than $\|\nabla f\|_\infty$. The integral equation for the gradient, obtained by integrating \eqref{eq:mc-pde} with these convolutions, is a contraction on short intervals by this estimate and the bounded Lipschitz constant of the cutoff nonlinearity. The scalar value is then given by the same heat integral without the gradient on the convolution. Its linear growth is harmless since $f$ is Lipschitz. Repeating over finitely many intervals gives the solution. Differentiation of the gradient equation in space gives a linear integral equation in the highest derivative with the same integrable kernel and bounded terms from the lower derivatives. Iterating this argument, or applying the contraction first to difference quotients, gives uniform bounds on every fixed positive spatial derivative in the neighborhood. The first directional derivatives satisfy homogeneous linear backward equations with bounded drift. Their diffusion representation bounds them by the suprema of the terminal directional derivatives, so the cutoff is inactive.
+
+For clarity, in a linear equation $\cL v=g$ with bounded drift and bounded spatial derivatives of the drift, the same integral estimate bounds $\sup_r\|v(r)\|_{C_b^j}$ for each fixed $j\ge1$ by a constant times the terminal $C_b^j$ norm plus $\sup_r\|g(r)\|_{C_b^j}$. Indeed differentiate the convolution once and the drift term $j-1$ times to bound the highest derivative, absorb the factor $C\sqrt{v-r}$ on a short interval and iterate. The constants are uniform over the terminal cut in $[0,1]$. The equation for the difference of two solutions at $A$ and $A+B$ has drift $r(A+B)(m_{A+B}+m_A)/2$, where the subscripts index the two gradients, and source $-B:(H+rmm^\top)/2$, using $H,m$ for the unperturbed solution and diffusion coefficient $(A+B)^{1/2}$. These bounds thus give $O(\|B\|_\infty)$ for the difference in each fixed $C_b^j$ norm. Subtracting the linearized equation leaves a source bounded by a constant times $\|B\|_\infty$ times that difference in $C_b^{j+2}$ plus the square of the difference in $C_b^{j+1}$. This is $O(\|B\|_\infty^2)$. Applying the same argument to the first variation gives the continuous second variation, also with smooth bounded variations in the terminal data. For expectations of $mm^\top$ at a cut use the linear backward equation of $\cL$ to that cut with the indicated terminal data. The estimates just given are uniform in the cut and give continuous Fr\'echet differentiability into $C^0$.
+
+Replacing the coefficient $r$ of the gradient square by step masses converging uniformly to $r$ gives convergence of the preceding spatial derivatives by the same linear estimates. On intervals of constant mass the exponential transform gives \eqref{eq:mc-rec}, and the diffusion transition is the indicated tilted Gaussian transition by the heat equation for the transformed function. Thus $F(q)=u(0,0)/N$ and the response is obtained from $m(r,X_r)$ in \eqref{eq:mc-R}. The latter assertion follows first at cuts included in the partition, then by Lemma~\ref{le:mc-derivative}. Differentiation of \eqref{eq:mc-pde} gives $\cL m=0$ and $\cL H=-r H A H$. The second identity and the nonnegative terminal Hessian give $H\succeq0$ by the diffusion representation. The first one and the product formula for $\cL$ give the mass derivative in \eqref{eq:mc-pos}.
+
+\emph{Step 2. The second variation.}
+Consider the line $q+tD$ at $t=0$, with terminal function $f(t,\cdot)$ as in the statement, put $B:=\widehat D$ and write $p:=\partial_t u$, $g:=\partial_t^2u$. For a matrix path $J$ on the full space set
+\begin{equation*}
+ U_J:=\tfrac12 J:(H+rmm^\top),\qquad
+ L_J v:=\tfrac12 J:\nabla^2v+r(Jm)\cdot\nabla v .
+\end{equation*}
+Differentiation gives
+\begin{equation*}
+ \cL p=-U_{B'},\qquad
+ \cL g=-2L_{B'}p-r\,\nabla p^\top A\nabla p,\qquad
+ \cL U_B=U_{B'}+\tfrac12 B:mm^\top .
+\end{equation*}
+We also use
+\begin{align*}
+ \cL(L_B v)&=L_B(\cL v)+L_{B'}v+(Bm)\cdot\nabla v-r\,(\nabla U_B)^\top A\nabla v,\\
+ L_B U_J&=L_J U_B,\qquad
+ L_B(\tfrac12 B:mm^\top)=(Bm)\cdot\nabla U_B+\tfrac12\Tr(BHBH).
+\end{align*}
+In the first line the derivatives of the drift in $L_B(\cL v)$ contribute $rA\nabla U_B$ against $\nabla v$, and the terms against $\nabla^2 v$ cancel with the diffusion product in $\cL((Bm)\cdot\nabla v)$. For the symmetry in the second line, at $r>0$ both expressions equal
+\begin{equation*}
+ \frac{e^{-ru}}{4r}(B:\nabla^2)(J:\nabla^2)e^{ru}-r U_B U_J .
+\end{equation*}
+At zero use continuity. The last identity is a product differentiation.
+
+Put $b:=\nabla(p+U_B)$ and $v:=g+2L_B p+L_B U_B$. Substitution cancels the terms in $L_{B'}p$ and the two in $L_B U_{B'}=L_{B'}U_B$. It gives
+\begin{equation}\label{eq:mc-v}
+ \cL v=-r b^\top A b+2(Bm)\cdot b+\tfrac12\Tr(BHBH)
+ \qquad\text{and}\qquad \cL b=H Bm-r H A b .
+\end{equation}
+Since $B$ vanishes at the endpoints, $v(0,0)=g(0,0)$, $v(1,\cdot)=\partial_t^2 f$ and $b(1,\cdot)=\nabla\partial_t f$.
+
+\emph{Step 3. The sign of the remainder in \eqref{eq:mc-v}.}
+Suppose first the terminal spatial Hessian is everywhere positive definite. The diffusion representation from Step 1 gives the same property for $H$. The map $(b,J)\mapsto b^\top J^{-1}b$ on $J\succ0$ is convex, since it is the supremum of $2b^\top y-y^\top J y$ over $y$. Apply the diffusion formula to $w_\rho:=b^\top(H+\rho I)^{-1}b$ with $\rho>0$ and discard the nonnegative second differential. With $b_\rho:=H(H+\rho I)^{-1}b$, \eqref{eq:mc-v} gives
+\begin{equation*}
+ \cL w_\rho\ge 2(Bm)\cdot b_\rho-2r b_\rho^\top A b+r b_\rho^\top A b_\rho .
+\end{equation*}
+Joint convexity gives $w_\rho(1,\cdot)\le\partial_t^2 f$ by the Schur complement inequality on the terminal Hessian. Thus the integral of the expected left side along the diffusion is bounded by $\E v(1,X_1)$. Let $\rho$ tend to zero by bounded convergence on the right, using $|b_\rho|\le|b|$. Integrating the first identity of \eqref{eq:mc-v} now gives
+\begin{equation*}
+ \frac{2g(0,0)}N\ge-\frac1N\int_0^1\E\Tr(BHBH)(r,X_r)\dd r
+       =-\int_0^1\ip{D(r)}{\cT_r D(r)}\dd r .
+\end{equation*}
+For a merely nonnegative Hessian add $\epsilon(1+|h|^2)^{1/2}$ to $f$. All positive-order spatial derivatives of the addition are $O(\epsilon)$ for each fixed order, and the gradient equation and the two variation equations in Step 1 give convergence of the derivatives and of $g(0,0)$ as $\epsilon$ tends to zero. The diffusion expectations converge by the linear equations from Step 1. This proves \eqref{eq:mc-pos} and its joint version.
+\end{proof}
+
+\section{The regularized minimum}\label{sec:mc-reg}
+
+For this section take $\eta\in C^1$ and let $F$ be a finite convex combination of smooth finite recursions. Use the common constant $c_*$ in \eqref{eq:mc-R}, and strengthen \eqref{eq:mc-slack} to $T\succ\eta(1)+k c_* L\mathbf I$ if $c_*>1$. Let $\cA_T$ consist of the $H^1$ representatives of increasing paths with $q(0)=0$ and $q(1)=T$. For $\delta>0$, let $S_\delta g$ denote the solution of
+\begin{equation}\label{eq:mc-res}
+           q-\delta q''=g,\qquad q(0)=0,\quad q(1)=T .
+\end{equation}
+For zero boundary conditions write $S_\delta^0$. These operators act entrywise. For $0\le\theta\le1$ define
+\begin{equation}\label{eq:mc-reg}
+ G_{\delta,\theta}(F,q):=\theta F(q)+
+             \frac1{4k}\big(\|q-\eta\|_{L^{-1}}^2+\delta\|q'\|_{L^{-1}}^2\big),
+          \qquad q\in\cA_T .
+\end{equation}
+
+\begin{lemma}\label{le:mc-res}
+If $g$ is nondecreasing and $0\preceq g\preceq T-\tau\mathbf I$ with $\tau>0$, then $q=S_\delta g$ is $C^1$ and
+\begin{equation}\label{eq:mc-strict}
+ q'(r)\succeq \frac{\tau}{\sqrt\delta\sinh(1/\sqrt\delta)}\mathbf I
+ \qquad(0\le r\le1).
+\end{equation}
+The operator $S_\delta^0$ is positive for the matrix order and self-adjoint on $L^2$.
+\end{lemma}
+\begin{proof}
+Write $l:=1/\sqrt\delta$. The Dirichlet Green kernel is
+\begin{equation*}
+       G_0(r,v)=\frac{l\sinh(l\min(r,v))\sinh(l(1-\max(r,v)))}{\sinh l} .
+\end{equation*}
+It is positive inside the square and symmetric. The formula for $q$ adds to $S_\delta^0g$ the term $T\sinh(lr)/\sinh l$. Extending $g$ by the values $0$ before zero and $T$ at one, its derivative measure has atoms $g(0+)$ and $T-g(1-)$ at the endpoints. Differentiating the formula for $q$ and integrating by parts gives
+\begin{equation*}
+ q'(r)=\int_{[0,1]}
+  \frac{l\cosh(l\min(r,v))\cosh(l(1-\max(r,v)))}{\sinh l}\,\mathrm d g(v).
+\end{equation*}
+Indeed the derivative in $v$ of this kernel equals $-\partial_r G_0(r,v)$ off $v=r$, and the kernel is continuous. The endpoint atom at one proves \eqref{eq:mc-strict}.
+\end{proof}
+
+A stationary equation for \eqref{eq:mc-reg} is
+\begin{equation}\label{eq:mc-crit}
+       q=S_\delta\big(\eta+\theta k L R(q)\big).
+\end{equation}
+Every solution in $\cA_T$ has the lower bound \eqref{eq:mc-strict} by our strict endpoint allowance. Its response is continuously differentiable in mass by Lemma~\ref{le:mc-hessian}, so that $q$ is $C^3$ by \eqref{eq:mc-res}.
+
+\begin{lemma}\label{le:mc-sign}
+At every solution of \eqref{eq:mc-crit}, the quadratic form
+\begin{equation}\label{eq:mc-form}
+       \|D\|_{L^{-1}}^2+\delta\|D'\|_{L^{-1}}^2
+         -\theta k\int_0^1\ip{D(r)}{\cT_r D(r)}\dd r
+\end{equation}
+is strictly positive for all nonzero $D\in H^1_0$. In particular \eqref{eq:mc-reg} has strictly positive second derivative in every nonzero $C^1$ direction with zero endpoints. For an additional jointly convex terminal variation as in Lemma~\ref{le:mc-hessian}, the joint second derivative is nonnegative.
+\end{lemma}
+
+\begin{proof}
+Let $a:=q'$ and let $\cK$ act on continuous matrix paths by
+\begin{equation*}
+                 \cK D:=S_\delta^0\big(\theta k L\cT D\big),\qquad
+                  (\cT D)(r):=\cT_r D(r).
+\end{equation*}
+This operator preserves the matrix order by Lemma~\ref{le:mc-res}, the nonnegative entries of $L$ and \eqref{eq:mc-T}. Differentiating \eqref{eq:mc-crit} in mass and using \eqref{eq:mc-pos} gives
+\begin{equation*}
+          a-\delta a''=\eta'+\theta k L\cT a .
+\end{equation*}
+The difference $a-\cK a$ is therefore the sum of $S_\delta^0\eta'$ and the homogeneous solution with endpoint values $a(0),a(1)$. The latter equals
+\begin{equation*}
+        \frac{\sinh(l(1-r))}{\sinh l}a(0)+\frac{\sinh(lr)}{\sinh l}a(1),
+             \qquad l:=1/\sqrt\delta.
+\end{equation*}
+It is uniformly positive definite by \eqref{eq:mc-strict}, and $\eta'\succeq0$. As $a$ is bounded, $\cK a\preceq(1-\gamma)a$ for some $\gamma\in(0,1)$. Positivity gives
+\begin{equation}\label{eq:mc-K}
+ \|\cK D\|_a\le(1-\gamma)\|D\|_a,
+ \qquad \|D\|_a:=\inf\{t\ge0:-ta(r)\preceq D(r)\preceq ta(r),\ 0\le r\le1\}.
+\end{equation}
+
+Equip $H^1_0$ with the scalar product
+$\ip{D}{E}_\delta:=\ipL D E+\delta\ipL{D'}{E'}$.
+For $D,E$ in this space integration by parts gives
+\begin{equation*}
+               \ip{D}{\cK E}_\delta
+                    =\theta k\int_0^1\ip{D(r)}{\cT_r E(r)}\dd r .
+\end{equation*}
+Thus $\cK$ is self-adjoint. It is compact there, because the embedding of $H^1_0$ into $C^0$ on an interval is compact and $S_\delta^0$ maps bounded sets of continuous functions to bounded sets in $H^2$. Every corresponding eigenfunction is continuous, so \eqref{eq:mc-K} bounds every eigenvalue in absolute value by $1-\gamma$. The compact self-adjoint spectral theorem therefore bounds \eqref{eq:mc-form} below by $\gamma\ip DD_\delta$. By Lemma~\ref{le:mc-hessian}, the second derivative of \eqref{eq:mc-reg}, multiplied by $2k$, is bounded below by \eqref{eq:mc-form}, also for the joint variation. The same lower bound is zero when $D=0$.
+\end{proof}
+
+\begin{proposition}\label{pr:mc-reg}
+For each $\delta>0$ and $0\le\theta\le1$, the equation \eqref{eq:mc-crit} has exactly one solution in $\cA_T$. This solution is the unique minimizer of \eqref{eq:mc-reg}. If the terminal functions depend jointly convexly on a parameter as in Lemma~\ref{le:mc-hessian}, the minimum is convex in the parameter.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Every minimizer solves \eqref{eq:mc-crit}.}
+The direct method gives a minimizer. Indeed the path term in \eqref{eq:mc-reg} bounds the $H^1$ norm along a minimizing sequence by boundedness of $F$ on $\cQ_T$. The weak limit of a subsequence is in $\cA_T$ by uniform convergence along a further subsequence. Use Lemma~\ref{le:mc-derivative} for $F$ and weak lower semicontinuity of the derivative penalty.
+
+Let $q$ be a minimizer and put $p:=S_\delta(\eta+\theta k L R(q))$. By Lemma~\ref{le:mc-res}, $p\in\cA_T$. The right derivative along the segment to $p$, multiplied by $2k$, is by \eqref{eq:mc-first}
+\begin{align*}
+ 0 &\le \ipL{q-\eta-\theta k L R(q)}{p-q}
+                    +\delta\ipL{q'}{p'-q'}\\
+   &\stackrel{\eqref{eq:mc-res}}{=}
+           -\|p-q\|_{L^{-1}}^2-\delta\|p'-q'\|_{L^{-1}}^2 .
+\end{align*}
+Here integration by parts has no boundary term since $p-q$ vanishes at both ends. This proves $q=p$.
+
+\emph{Step 2. Uniqueness by continuation in $\theta$.}
+Use the open set of $C^1$ paths with positive definite derivative at every mass and with the fixed endpoints. By Lemma~\ref{le:mc-hessian} the right side of \eqref{eq:mc-crit} is a continuously differentiable map there. Its derivative in $q$ is compact in $C^1$ because $S_\delta^0$ maps bounded sets of $C^0$ to bounded sets of $C^2$. If a direction $D$ equals its image by this derivative, then
+\begin{equation*}
+          D-\delta D''=\theta k L\D R(q)[D],\qquad D(0)=D(1)=0 .
+\end{equation*}
+Pair this identity with $L^{-1}D$ and use \eqref{eq:mc-first}. It says that the second derivative of \eqref{eq:mc-reg} in direction $D$ is zero. Lemma~\ref{le:mc-sign} implies $D=0$. By the Fredholm alternative the derivative of the left minus the right side of \eqref{eq:mc-crit} is invertible. The implicit function theorem gives a unique local branch in $\theta$ at each solution.
+
+The solution graph over $[0,1]$ is compact in $[0,1]\times C^1$. Indeed the right side of \eqref{eq:mc-res} is bounded uniformly in $\theta,q$ by the trace bounds, so the second derivatives of solutions are uniformly bounded. Every $C^1$ limit is strictly increasing by \eqref{eq:mc-strict} and solves the equation by continuity. Each fiber is thus finite by the local uniqueness. Its cardinality is locally constant, since the local branches persist near any fixed parameter and compactness excludes a sequence of additional solutions outside these neighborhoods. At $\theta=0$ the only solution is $S_\delta\eta$. This proves uniqueness everywhere.
+
+\emph{Step 3. Convexity after minimization.}
+For a smooth jointly convex terminal family, the same implicit function theorem gives a $C^1$ minimizing path $q(t)$ along every parameter line in the interior of its domain. Write $J(t,q)$ for \eqref{eq:mc-reg} on this line. Stationarity gives
+\begin{equation*}
+   \frac{\mathrm d}{\mathrm d t}J(t,q(t))=J_t(t,q(t)),
+   \qquad
+   \D_q J_t[\dot q]+\D_q^2J[\dot q,\dot q]=0 .
+\end{equation*}
+Consequently the second derivative of the minimum equals $J_{tt}+2\D_q J_t[\dot q]+\D_q^2 J[\dot q,\dot q]$, nonnegative by Lemma~\ref{le:mc-sign}. This proves the assertion, with endpoints by continuity where the family extends continuously.
+\end{proof}
+
+\section{Saddle points and subpopulations}\label{sec:mc-dual}
+
+First take a finite list $F_1,\ldots,F_e$ of the finite combinations in Section~\ref{sec:mc-reg}. Use $\theta=1$ and abbreviate $G_{\delta,1}(F,q)$ by $G_\delta(F,q)$. For weights $\lambda_j\ge0$ with $\sum_j\lambda_j=1$, write $F_\lambda:=\sum_j\lambda_j F_j$ and use $R_j$ for the response of $F_j$.
+
+\begin{lemma}\label{le:mc-finite}
+For every $\delta>0$ there is a vector of weights $\lambda$ and a path $q\in\cA_T$ such that
+\begin{equation}\label{eq:mc-saddle}
+     \max_jG_\delta(F_j,q)=G_\delta(F_\lambda,q)=\min_{p\in\cA_T}G_\delta(F_\lambda,p).
+\end{equation}
+Given any $0\le b_j\le1$ with $w:=\sum_j\lambda_j b_j>0$, let
+\begin{equation*}
+ F_b:=w^{-1}\sum_j\lambda_j b_j F_j,\qquad
+ \eta_b:=\eta+kL\sum_j\lambda_j(1-b_j)R_j(q).
+\end{equation*}
+Then for every $p\in\cA_T$,
+\begin{equation}\label{eq:mc-subpop}
+ 4kw\big(F_b(p)-F_b(q)\big)\ge
+ \|q-\eta_b\|_{L^{-1}}^2-\|p-\eta_b\|_{L^{-1}}^2+
+                  \delta\big(\|q'\|_{L^{-1}}^2-\|p'\|_{L^{-1}}^2\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The minimum of $G_\delta(F_\lambda,\cdot)$ is continuous in $\lambda$ by boundedness of the $F_j$. Its minimizing path $q_\lambda$ is continuous in $C^1$ by the same compactness argument as for the solution graph in Proposition~\ref{pr:mc-reg} and uniqueness there. Choose a maximizing $\lambda$ on the simplex and set $q=q_\lambda$. Along $\lambda_t:=(1-t)\lambda+t e_j$ the change in the minimum lies between
+\begin{equation*}
+        t(F_j-F_\lambda)(q_{\lambda_t})
+              \qquad\text{and}\qquad t(F_j-F_\lambda)(q_\lambda)
+\end{equation*}
+by evaluating the two objectives at their respective minimizers. The lower bound and maximality imply $F_j(q)\le F_\lambda(q)$ after division by $t$ and passage to zero. Averaging gives \eqref{eq:mc-saddle} and equality for every $j$ with positive weight.
+
+Now $\eta_b$ is $C^1$ by Lemma~\ref{le:mc-hessian} and is increasing. It satisfies the endpoint allowance since
+\begin{equation*}
+      \eta_b(1)+kw c_* L\mathbf I\preceq \eta(1)+k c_* L\mathbf I\prec T .
+\end{equation*}
+The equation \eqref{eq:mc-crit} remains unchanged at $q$ after replacing $(F_\lambda,\eta,k)$ with $(F_b,\eta_b,kw)$. Proposition~\ref{pr:mc-reg} now shows that $q$ minimizes the modified functional over the entire $\cA_T$. Subtracting its value from the value at $p$ gives \eqref{eq:mc-subpop}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:mc-minimax} and~\ref{th:mc-group}]
+\emph{Step 1. Approximation and a saddle pair.}
+For $n\in\N$ take a finite $1/n$-net of $\cF$ and for each member choose a finite smooth combination $F_{nj}$ within $1/n$ in the uniform norm, with a common $c_*\le1+1/n$. Such combinations are available by the definition of $\cF$ and the approximations in Section~\ref{sec:mc-calc}. Let $\eta_n$ be smooth nondecreasing positive semidefinite approximations in $L^2$, bounded above by $\eta(1-)$. These can be obtained by constant extension and convolution with nonnegative kernels. For large $n$ the strict endpoint allowance persists. Use any sequence $\delta_n\downarrow0$ and apply Lemma~\ref{le:mc-finite} to obtain $q_n$ and $\lambda_{nj}$. Let
+\begin{equation*}
+       \nu_n:=\sum_j\lambda_{nj}\delta_{(F_{nj},R_{nj}(q_n))}
+\end{equation*}
+where $\delta_{(F,R)}$ denotes point mass at the pair. The union of the functions used is relatively compact in $C(\cQ_T)$ by the net approximation. The responses are relatively compact in $L^2$ by monotonicity and the common trace bound. Passing to a subsequence, we can suppose $q_n$ converges to a path $q$ in $L^2$ and $\nu_n$ converges weakly on the compact product of the closures to a probability $\nu$. The bounds and approximation imply that $\nu$ is supported on $\cF\times\cR$. The averages $\int R\dd\nu_n$ converge in $L^2$ to $\int R\dd\nu$. Indeed on the compact response set the identity can be uniformly approximated by projection onto a finite-dimensional span of an arbitrarily fine net.
+
+The common term depending only on the path cancels in the first equality of \eqref{eq:mc-saddle}, so $\max_j F_{nj}(q_n)=\int F(q_n)\dd\nu_n$. Passing to the limit gives
+\begin{equation*}
+           \max_{F\in\cF}F(q)=\int F(q)\dd\nu
+\end{equation*}
+by uniform equicontinuity and the net approximation. For each fixed $p\in\cA_T$ the second equality of \eqref{eq:mc-saddle} gives, after dropping the nonnegative derivative penalty at $q_n$ and letting $n$ tend to infinity,
+\begin{equation*}
+          \int G(F,q)\dd\nu\le\int G(F,p)\dd\nu .
+\end{equation*}
+The paths in $\cA_T$ are dense in $\cQ_T$ in $L^2$, since linear interpolation on a partition with the prescribed initial and final values converges at all interior continuity points. The inequality holds throughout $\cQ_T$. This proves a saddle pair, hence \eqref{eq:mc-minimax}. The extrema also follow by continuity and compactness. For any pair of optimizers the value of the averaged objective lies between the two equal extremal values, hence the pair is a saddle pair and its probability is supported on the active set.
+
+\emph{Step 2. The fixed point and the subpopulation inequalities.}
+Test $q_n-\delta_n q_n''=\eta_n+kL\int R\dd\nu_n$ against a smooth compactly supported matrix path and move both derivatives to the test. The differentiated term tends to zero by boundedness of $q_n$. This proves \eqref{eq:mc-fixed}.
+
+Take first $b$ continuous on the compact ambient product with values in $[0,1]$ and $\int b\dd\nu>0$. Set $b_j=b(F_{nj},R_{nj}(q_n))$ for each $n$. Its mean tends to $w>0$. The exterior paths in \eqref{eq:mc-subpop} converge in $L^2$ to
+\begin{equation*}
+      \eta+kL\int (1-b)R\dd\nu\stackrel{\eqref{eq:mc-fixed}}{=}q-kw L R_b .
+\end{equation*}
+For a fixed $p\in\cA_T$, drop $\delta_n\|q_n'\|_{L^{-1}}^2$ on the right of \eqref{eq:mc-subpop} and pass to the limit. The two squared terms give
+\begin{equation*}
+ \|kw L R_b\|_{L^{-1}}^2-\|p-q+kw L R_b\|_{L^{-1}}^2
+       =-\|p-q\|_{L^{-1}}^2-2kw\ip{R_b}{p-q}.
+\end{equation*}
+Division by $4kw$ yields \eqref{eq:mc-support}. Use path density as in Step 1. For any measurable $0\le b\le1$, approximate it in $L^1(\nu)$ by continuous functions with the same range, using regularity of probabilities on compact metric spaces and truncation to $[0,1]$. The functions and responses are bounded in their respective norms and $w>0$, so all terms pass to the limit. This proves \eqref{eq:mc-support} with the same $\nu$ for all the stated tests.
+\end{proof}
+
+\begin{corollary}\label{co:mc-equality}
+Theorems~\ref{th:mc-minimax} and~\ref{th:mc-group} also hold when $T\succeq\eta(1-)+kL\mathbf I$.
+\end{corollary}
+\begin{proof}
+Replace $k$ by positive $k_n<k$ tending to $k$ in the approximation of Step 1. Since every row sum of $L$ is positive, the strict endpoint allowance holds by choosing the site fraction errors so small that $k_n c_*<k$. All limits in Steps 1 and 2 persist since the costs converge uniformly on $\cQ_T$ and the factor $k_n$ in \eqref{eq:mc-subpop} tends to $k$.
+\end{proof}
+
+\section{Consequences for amplitude parameters and Pauli spins}\label{sec:mc-use}
+
+\begin{corollary}\label{co:mc-amp}
+Suppose that one finite recursion, or a finite convex combination, has smooth terminal functions jointly convex in a Euclidean parameter $y$ and in the fields, with positive-order derivatives bounded locally in $y$ uniformly in the fields. Use the endpoint assumption of Section~\ref{sec:mc-reg} and the site Lipschitz bound throughout the parameter domain, which is convex. Then
+\begin{equation}\label{eq:mc-amp}
+                 y\longmapsto \min_{q\in\cQ_T}
+                   \left(F_y(q)+\frac1{4k}\|q-\eta\|_{L^{-1}}^2\right)
+\end{equation}
+is convex. The same assertion holds for pointwise limits on the parameter domain of these families with uniform convergence on $\cQ_T$ at each fixed parameter. It holds after taking an outside expectation in the terminal data, provided each random terminal family meets the stated hypotheses and its value at field zero is integrable at each parameter.
+\end{corollary}
+\begin{proof}
+For smooth $\eta$, Proposition~\ref{pr:mc-reg} proves convexity of the regularized minimum for every $\delta>0$. The unregularized minimum is its pointwise limit as $\delta\downarrow0$. Indeed the regularized values dominate it, and any fixed competitor in $\cA_T$ has derivative cost tending to zero. Use density of this set as in Step 1 of the preceding proof. A general $\eta$ follows by the same smooth approximation, since the quadratic costs converge uniformly on the bounded set of paths. Uniform convergence on $\cQ_T$ at each parameter gives convergence of the minima and preserves the convexity inequality. For random families use empirical averages as in Section~\ref{sec:mc-calc} simultaneously at the three parameter values of any given convexity inequality.
+\end{proof}
+
+\begin{corollary}\label{co:mc-joint}
+For the smooth finite list in Lemma~\ref{le:mc-finite}, allow terminal amplitude parameters as in Corollary~\ref{co:mc-amp} separately in each member, using a fixed choice $y_j$ to obtain the saddle point and the weights. Then the left side of \eqref{eq:mc-subpop} can be replaced by
+\begin{equation*}
+    4k\sum_j\lambda_j b_j\big(F_j(y_j',p)-F_j(y_j,q)
+                         -\D_y F_j(y_j,q)[y_j'-y_j]\big).
+\end{equation*}
+Here the parameters can vary independently. The first-order correction uses exactly the derivatives before minimizing in the path.
+\end{corollary}
+\begin{proof}
+Keep $\eta_b$ and $w$ of Lemma~\ref{le:mc-finite} fixed. For the amplitude-dependent mixture $F_b$, minimize \eqref{eq:mc-reg} with $(\eta,k,\theta)$ replaced by $(\eta_b,kw,1)$. This minimum is convex by Proposition~\ref{pr:mc-reg}. At the base amplitudes the minimizer is $q$ by \eqref{eq:mc-crit} and the proof of Lemma~\ref{le:mc-finite}. The derivative equals the weighted average of the original derivatives by Step 3 of Proposition~\ref{pr:mc-reg}. The lower tangent to the minimum is a lower bound at every competitor $p$, giving the claimed inequality.
+\end{proof}
+
+To specialize the theorem to a finite system of Pauli spins, take $d=3$, let $\sigma_a$ denote the triple of Pauli operators at site $a$ and take a finite-dimensional Hermitian exponent $Z$ with additional Hermitian coefficients $B_l$. One can include auxiliary tensor factors. Then
+\begin{equation*}
+          f(y,h):=\log\Tr\exp\bigg(Z+\sum_l y_l B_l+\sum_a h_a\cdot\sigma_a\bigg)
+\end{equation*}
+satisfies the hypotheses. Indeed the first derivative in an exponent direction $D$ is $\Tr(\rho D)$ for the normalized state $\rho$, hence the site gradient norm is at most one. The second derivative equals
+\begin{equation*}
+             \int_0^1\Tr\big(\rho^u \widetilde D\rho^{1-u}\widetilde D\big)\dd u
+             \ge0,\qquad
+             \widetilde D:=D-\Tr(\rho D)I .
+\end{equation*}
+This follows by differentiating the exponential under its ordered integral and using the trace cyclicity. Higher derivatives are sums of products of normalized ordered traces, each bounded by the product of the operator norms of the inserted coefficients by Schatten H\"older. At any fixed realization the required bounds therefore hold. For Gaussian coefficients depending linearly on amplitudes all these operator norms are finite almost surely and the integrability at zero follows by their finite expectations.
+
+The fixed terminal covariance $T$ can also be included in an ordered thermal source. In the convention with total kernel $H_i$, take the raw terminal pair coefficient $(H_i-T_i)/2$ in species $i$. When $H_i-T_i$ is physical and the resulting log trace is a uniform limit, after normalization, of the preceding recursions on the fixed path domain, the theorem applies. A mass-one Gaussian of covariance $T_i-q_i(1-)$ is integrated inside the trace. Expanding the field exponential in the ordered series and pairing the Gaussian variables adds the constant pair coefficient $(T_i-q_i(1-))/2$, so the net raw coefficient is $(H_i-q_i(1-))/2$. Interchange of summation and integration for a fixed finite system follows from the exponential moment bound for the norm of a Gaussian vector and the absolutely convergent ordered series for integrable pair kernels. Thus \eqref{eq:mc-slack} is a sufficient common static allowance in this application. If the available allowance depends on the member $F$ or on the path itself, one still needs to verify a common feasible comparison domain before using \eqref{eq:mc-minimax}.
+
+\end{document}
+

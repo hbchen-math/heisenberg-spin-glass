@@ -1,0 +1,161 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Uniform spectral tails of the scalar Heisenberg candidates}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A200}\par\smallskip
+{\raggedright\Large\bfseries Uniform spectral tails of the scalar Heisenberg candidates\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+The folded spectrum of a Pauli spin at a scalar candidate has an exponential moment uniform in the inverse temperature after frequencies are divided by $g=\beta/4$. A short extra interval at a marked spin gives a recursive bound. Each bath contraction uses either two extra vertices or one extra vertex and an integral of a thermal kernel. Both cases save two orders of differentiation. Normalizing the remaining marked trace before estimating it avoids constants growing with the circle length.
+\par\endgroup\smallskip
+
+\section{A bound independent of the circle length}
+
+Use Pauli matrices $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ and the scalar candidates of \textup{[\BookPlace{P158-t1.1}{P158}, Definition 1.1]} at zero pair source. Write $d$ for the endpoint, $u$ for the cumulative distribution on $[0,d]$, and $c$ for the total physical kernel of mass one. Rescale time to a circle of length $g=\beta/4>0$. In these variables put
+\[
+ K_x(\tau)=\frac{\cosh((g/2-\tau)x)}{\cosh(gx/2)},\qquad
+ c(\tau/g)=\int_{[0,\infty)}K_x(\tau)\,\nu(\dd x),\qquad 0\le\tau\le g .
+\]
+Here $\nu$ is a probability and $\eta=\nu-d\delta_0$ is nonnegative. Write $b(\tau)=c(\tau/g)-d$ for the centered kernel.
+
+\begin{theorem}\label{th:exp}
+Every such candidate satisfies
+\[
+ \int e^{x/20}\,\nu(\dd x)\le 5 .
+\]
+In particular $c(\tau/g)$ has a holomorphic extension to $-1/20<\Re\tau<g+1/20$, bounded there by five. Its derivatives of order $j\ge1$ on the closed real interval, interpreted from inside at the endpoints, have absolute values at most $5\cdot20^j j!$.
+\end{theorem}
+
+We recall precisely the inputs to the proof. In the dimensionless field variable the Parisi recursion and tilted field satisfy
+\[
+ -\partial_t F_t=\tfrac{g^2}{2}(\Delta F_t+u(t)|\nabla F_t|^2),\qquad
+ \dd H_t=g\dd W_t+g^2u(t)m_t\dd t,\qquad H_0=0 ,
+\]
+where $W$ is standard Brownian motion in $\R^3$, $m_t=\nabla F_t(H_t)$ and $L_t=\nabla^2 F_t(H_t)$. The terminal payoff is the log ordered trace on the rescaled circle with field $h\cdot\sigma$, $h=H_d/g$, and pair weight $b(\tau-\tau')/2$ for two marks of the same axis, summed over axes. Time differences are taken modulo $g$. Thus each time gap of length $v$ contributes $e^{v h\cdot\sigma}$, and the term with $j$ pairs carries a factor $1/j!$ in addition to the integrated pair weights. The normalized two-mark trace at times $0,\tau$ with equal Pauli axes, averaged over the three axes and then over $h$, is $c(\tau/g)$. This is the thermal stationarity equation in \textup{[\BookPlace{P158-s2}{P158}, Section 2]}.
+
+\begin{lemma}\label{le:budget}
+For $Z$ standard normal in $\R^3$ we have
+\[
+ \chi+g\int_0^d u(t)\dd t\le1,\qquad
+ \chi=\int_0^g b(\tau)\dd\tau,\qquad
+ |h|\ \text{stochastically dominated by } 1+|Z|/\sqrt3.
+\]
+\end{lemma}
+\begin{proof}
+By the scalar cut conditions, $p(t)=\E|m_t|^2/3$ satisfies $p(t)=t$ on the support of $\dd u$ and at $t=d$. In particular $d\le1/3$ as $|m_t|\le1$. At the initial point, $g\Tr L_0/3\le1$ by initial stability \textup{[\BookPlace{P158-s2}{P158}, Section 2]}. The gradient martingale has differential $gL_t\dd W_t$, and the mean Hessian obeys
+\[
+ \frac{\dd}{\dd t}\E\Tr L_t/3=-u(t)p'(t)
+\]
+by differentiating the recursion twice and applying It\^o's formula. These identities extend from step functions by the bounded derivative estimates for the recursion, as in \textup{[\BookPlace{P128-s2}{P128}, Section 2]}. The averaged terminal Hessian has normalized trace $\chi/g$ by thermal stationarity and the terminal cut moment. Integrating and using Tonelli gives
+\[
+ g\Tr L_0/3=\chi+g\int_0^d u(t)p'(t)\dd t
+ =\chi+g\int_{[0,d]}(d-p(t))\,\dd u(t)=\chi+g\int_0^d u(t)\dd t .
+\]
+Finally $|h|\le |W_d|+g\int_0^d u(t)\dd t$ and $W_d$ has law $\sqrt d Z$.
+\end{proof}
+
+\section{A short extra interval}
+
+For integers $j\ge0$ put $a_j=\int x^j\nu(\dd x)$, in particular $a_0=1$. Define
+\[
+ A_k(z)=\sum_{j=0}^k a_{2j}\frac{z^{2j}}{(2j)!},\qquad
+ M_k(z)=\sum_{j=0}^k a_j\frac{z^j}{j!}.
+\]
+Initially only $a_0$ is needed.
+\begin{lemma}\label{le:iterate}
+If $a_{2k-2}<\infty$ for some $k\ge1$, then for every real $z\ge0$,
+\[
+ A_k(z)\le \E e^{2z|h|}\exp\left(6z\chi+18z^2 M_{2k-2}(z)\right).
+\]
+\end{lemma}
+
+\begin{proof}
+We spell out the approximation so that finiteness of the left side need not be assumed. First approximate $\eta$ by a finite positive sum $\eta_N=\sum_\lambda m_\lambda\delta_{x_\lambda}$ by mapping $x$ to $\min(N,\lfloor Nx\rfloor/N)$. Its kernel $b_N$ tends uniformly to $b$ by bounded convergence applied to the uniform difference of the modes at each fixed $x$. Put $\chi_N=\int_0^g b_N$. All moments through order $2k-2$ of $\eta_N$ are bounded by the corresponding $a_j$. Keep the law of $h$ fixed throughout.
+
+For each axis $i$ and mode $\lambda$ use $l$ independent auxiliary qubits. Denote their Pauli matrices by $\sigma^a_{i\lambda r}$ and use the finite Hamiltonians
+\[
+ D=\sum_{i,\lambda,1\le r\le l}\tfrac{x_\lambda}2\sigma^3_{i\lambda r},\qquad
+ Y_i=\sum_{\lambda,r}\sqrt{m_\lambda/l}\,\sigma^1_{i\lambda r},\qquad
+ H=D+h\cdot\sigma+\sum_i \sigma_i Y_i .
+\]
+Here the matrices without a qubit subscript act on the principal spin. Use $\rho=e^{gH}/\Tr e^{gH}$. For a principal Pauli mark $A$ set
+\[
+ U_A(z)=\Tr\big(\rho\,e^{zH}A e^{-zH}A\big).
+\]
+In an eigenbasis of $H$ this is the transform of the positive weights $\rho_{aa}|A_{ab}|^2$ at the signed gaps $H_a-H_b$. Their folded measure on $[0,\infty)$, averaged over the field and the axes, is a probability $\nu_{N,l}$. Its $2j$-th moment divided by $(2j)!$ is the coefficient of $z^{2j}$ in the averaged $U_A$. Its $K_x(\tau)$ transform is the averaged $U_A(-\tau)$ by pairing the two orders of each gap.
+
+As $l\to\infty$ at fixed $N$, the physical auxiliary construction of \textup{[\BookPlace{P128-s3}{P128}, Section 3]} gives the normalized two-mark trace with kernel $b_N$ on $[0,g]$. The following details also justify its use with derivative insertions. Expand the Gibbs exponential around $D+h\cdot\sigma$ with the usual ordered integrals, dividing the trace by $2\Tr_{\rm aux} e^{gD}$. The denominator after this division is at least one by convexity of the trace exponential and vanishing of the first variation at $D$ along $H-D$. For each free qubit the product of flips gives zero unless their number is even. Each ordered free trace of flips is bounded by one after normalization by its free partition function, by trace H\"older. Assignments of qubit labels occurring exactly twice converge to the sum over pairings, since distinct labels can be chosen in $l(l-1)\cdots(l-s+1)$ ways for $s$ pairs in one group. A label occurring four or more times loses at least a factor $l^{-1}$ at any fixed order. A pair of equal-axis bath factors at ordered times contributes $b_N$ of the time difference, directly by the two-dimensional trace. For dominance one may count all pairings compatible with each assignment, which overcounts the even assignments. Each contracted pair of freely summed axes costs at most three. At order $q$ the remaining time integration contributes $g^q/q!$ and the main spin trace costs at most $e^{g|h|}$ in the chosen normalization. These bounds are summable since the number of pairings at even order $q$ is $(q-1)!!$. A fixed number $n$ of additional flips and a fixed derivative order at these extra flips change the count to at most $(q+n-1)!!$ when $q+n$ is even and introduce only a constant depending on $N,n$ and the derivative order, along with a polynomial in $|h|$. Indeed an extra flip differentiated $p$ times under conjugation by $D$ has norm $x_\lambda^p$. This proves dominated passage at fixed $N$, also under the field law by Lemma~\ref{le:budget}. The same reasoning covers arbitrary additional fixed principal-spin marks of norm at most one. For these marks the limiting normalized trace is bounded by one, by trace H\"older in the full interacting finite system followed by the limit.
+
+Sending $N\to\infty$ now gives the candidate two-mark kernel through its absolutely convergent ordered series and the same denominator bound. Thus in the iterated limit $\nu_{N,l}$ tends weakly to $\nu$. In detail, compactify $[0,\infty)$ with one point at infinity and first extract subsequential weak limits at each stage. The functions $K_x(\tau)$ for $0<\tau<g$ extend by zero there and determine the finite part of a measure. To see this, analytically continue the transform to $\tau=g/2+\mathrm i s$ and use uniqueness of the cosine transform of the measure divided by $\cosh(gx/2)$. The remaining mass at infinity is then determined by normalization. At the last stage the candidate measure has mass one. In particular nonnegative even moments in the limit are bounded above by the corresponding iterated lower limits, by truncating the monomials.
+
+It remains to majorize the derivatives at zero while keeping the denominator. Write $P(z)=e^{zH}e^{-zD}$, so $P'=P V(z)$ and
+\[
+ V(s)=h\cdot\sigma+\sum_i\sigma_i e^{sD}Y_i e^{-sD}.
+\]
+As $A$ commutes with $D$, the first mark in $U_A(z)$ is $P(z)AP(z)^{-1}$. Its expansion has term of order $n$ in the interaction
+\[
+ z^n\int_{0<v_1<\cdots<v_n<1}
+ \ad_{V(zv_1)}\cdots\ad_{V(zv_n)}A\,\dd v_1\cdots\dd v_n ,
+ \qquad \ad_V B=VB-BV .
+\]
+Only $n\le2k$ can enter. Expand the commutators into $2^n$ signed products. Consider a product with $p$ external field factors $h\cdot\sigma$, $q$ external bath factors paired to vertices of the Gibbs expansion and $r$ pairs among the external bath factors. Thus $p+q+2r=n$. In the pairing limit there are three choices of axis per external pair and three per external bath factor paired into the Gibbs expansion.
+
+An external pair of a fixed axis has free contraction given by integrating
+\[
+ \frac{\cosh((g/2\pm z(v_i-v_j))x)}{\cosh(gx/2)}
+\]
+against $\eta_N$, where the sign depends on product order. Its absolute coefficient of degree $j$ is bounded by $a_j/j!$ for $0\le j\le2k-2$. An external factor paired to a Gibbs vertex at time $\tau$ has contraction $b_N(\tau\pm z v_i)$ with the formula for $K_x$ analytically extended from the open interval. Its absolute constant coefficient integrates to $\chi_N$. Its coefficient of degree $a\ge1$ has absolute integral at most
+\[
+ \frac1{a!}\int x^a\left(\int_0^g K_x(\tau)\dd\tau\right)\eta_N(\dd x)
+ \le \frac{2a_{a-1}}{a!} .
+\]
+Indeed $|\sinh t|\le\cosh t$ on the real line and $\int_0^g K_x=2\tanh(gx/2)/x$ with value $g$ at zero. For the required coefficients $a\le 2k-1$ in this case.
+
+For clarity, each chosen external partner in the Gibbs expansion leaves one principal-spin mark at its integrated time. In the symmetrized ordered series of order $m$ the $q$ labeled partners can be chosen in $m!/(m-q)!$ ways, leaving the factor $1/(m-q)!$. Summing the remaining pairings and orders therefore restores the original interacting trace with these additional marks and the principal-spin word at the boundary. Its denominator is exactly the unmarked trace for the same $h,b_N$. After extracting $|h|^p$ the absolute ratio is at most one, by the normalized marked bound above. This step uses the pairing limit at fixed $N$ before taking absolute values of the remaining series.
+
+There are $n!/(p!\,q!\,2^r r!)$ choices of external slots and their pairings. The ordered simplex has volume $1/n!$. Taking the absolute values of coefficients through degree $2k$, evaluating at $z\ge0$ and extending the final nonnegative sum gives the majorant
+\[
+ \begin{aligned}
+ &\E\sum_{p,q,r\ge0}
+ \frac{(2z|h|)^p}{p!}
+ \frac{\big(6z(\chi_N+2z M_{2k-2}(z))\big)^q}{q!}
+ \frac{\big(6z^2 M_{2k-2}(z)\big)^r}{r!} \\
+ &\qquad =\E e^{2z|h|}
+ \exp\left(6z\chi_N+18z^2 M_{2k-2}(z)\right).
+ \end{aligned}
+\]
+It bounds the sum of even coefficients of the averaged $U_A$ through degree $2k$ in the limit $l\to\infty$. The preceding lower semicontinuity argument and $\chi_N\to\chi$ prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exp}]
+For $t\ge0$ the term $t^{2j+1}/(2j+1)!$ is at most $\sqrt2/2$ times the sum of its two neighboring even terms, by the arithmetic-geometric mean inequality. Thus $M_{2k-2}(z)\le (1+\sqrt2)A_{k-1}(z)$. At $z=1/20$ we have
+\[
+ \E e^{2z|h|}\le e^{1/10+1/30}(1-1/20)^{-3/2}<1.24
+\]
+by $|Z|/(10\sqrt3)\le |Z|^2/40+1/30$. Starting from $A_0=1$ the lemma yields $A_k\le5/2$ inductively since $1.24\exp(6z+45z^2\cdot5/2)<5/2$. Now apply monotone convergence and $e^{zx}\le2\cosh(zx)$. The strip bound follows from $|K_x(\tau)|\le e^{x/20}$ there and the derivative bounds from $x^j\le20^j j!e^{x/20}$.
+\end{proof}
+
+
+\end{document}

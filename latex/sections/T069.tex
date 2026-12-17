@@ -1,0 +1,429 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\op}{\rm op}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\rank}{\operatorname{rank}}
+\raggedbottom
+\date{}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Fid}{F}
+\newcommand{\vnorm}[1]{\left\|#1\right\|}
+\title[Preparation and signed product expansions]{Gibbs preparation and the cost of signed product\\ expansions for the Heisenberg glass}
+\author{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T069}\par\smallskip
+{\raggedright\Large\bfseries Gibbs preparation and the cost of signed product expansions for the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the fully connected Heisenberg glass with one Gaussian per pair,
+we show that the pressure exceeds the best product-state Gibbs objective
+by a positive constant per spin at every fixed positive inverse
+temperature. On the same disorder event, circuits on product inputs
+with forward and backward light cone sizes $f,b$ have root fidelity
+at most $C\exp(-c n/(fb))$ with the Gibbs state. In particular a
+two-qubit circuit with nonvanishing fidelity needs depth at least
+$\tfrac12\log_2 n-O(1)$. Every expansion of the normalized square root
+of the Gibbs density into unit Hilbert--Schmidt norm products over
+blocks of size at most $k$ costs at least $C^{-1}\exp(c n/k)$ in
+absolute coefficients. The partition may vary with the summand.
+The proof uses a correlated classical perturbation of a product maximizer
+and a bound on the exchange energy at low excitation number.
+\par\endgroup\smallskip
+
+
+\section{Setup and results}
+Let $G_{ij}$ be independent standard real Gaussians for $i<j$,
+$J_{ij}=J_{ji}=G_{ij}/\sqrt n$, and $J_{ii}=0$. Use ordinary traces and
+Pauli matrices $\bs_i=(\sigma_i^1,\sigma_i^2,\sigma_i^3)$. Put
+\[
+ H=\sum_{i<j}J_{ij}\bs_i\cdot\bs_j,\qquad
+ Z_g=\Tr e^{gH},\qquad \rho_g=e^{gH}/Z_g,\qquad g=\beta/4.
+\]
+The physical Hamiltonian for $S=\sigma/2$ is $-H/4$.
+For Bloch vectors $r_i\in\R^3$ with $|r_i|\le1$ define
+\[
+ V(r)=\sum_{i<j}J_{ij}r_i\cdot r_j,\qquad
+ h(v)=-\sum_{\pm}\frac{1\pm v}{2}\log\frac{1\pm v}{2},\qquad
+ M_g=\max_r \left\{gV(r)+\sum_i h(|r_i|)\right\},
+\]
+where $0\log0=0$. Thus $M_g$ is the maximum Gibbs objective over
+products of one-site states. The root fidelity convention is
+$\Fid(\rho,\omega)=\|\sqrt\rho\sqrt\omega\|_1$.
+
+Consider arbitrary finite input factors in a product state, followed
+by a unitary and a partial trace retaining $n$ qubits. Purify each mixed
+input within its factor. Denote the resulting product vector by $\Omega$
+and the unitary by $U$, extended by identities on purifying spaces.
+Assume that every output observable at site $i$, pulled back by $U$,
+is supported on a set $S_i$ of input factors. We call
+\[
+ b=\max_i|S_i|,\qquad f=\max_j|\{i:j\in S_i\}|
+\]
+the backward and forward cone bounds. The output density is $\omega$.
+For a depth-$d$ circuit of disjoint two-qubit gates per layer on product
+qubits, $f,b\le2^d$. Pure ancillas and discarded outputs are allowed.
+For a product over blocks of size at most $k$, take one input factor per
+block and the identity unitary, giving $f\le k$, $b=1$.
+
+\begin{theorem}\label{thm:main}
+Fix $g_0>0$. There exist constants $c,C,d_0>0$ depending on $g_0$
+such that with probability at least $1-Ce^{-cn}$ for all sufficiently
+large $n$, simultaneously for all $g\ge g_0$,
+\begin{align}
+ \log Z_g-M_g&\ge 2d_0(1+g)n,\label{eq:gap}\\
+ \Fid(\rho_g,\omega)&\le C\exp\{-c n/(fb)\}.\label{eq:fidelity}
+\end{align}
+The second inequality is uniform over the above preparations, including
+choices made after seeing $J$. Moreover for some $\delta>0$ the same
+event gives
+\begin{equation}\label{eq:obj}
+ \log Z_g-g\Tr\omega H-S(\omega)\ \ge\ d_0(1+g)n
+ \quad\text{if } f\le\delta n,
+\end{equation}
+where $S$ is von Neumann entropy. On a prescribed compact positive
+interval the proof uses no prior thermodynamic theorem.
+\end{theorem}
+
+Thus nonvanishing root fidelity requires $fb=\Omega(n)$ and, in the
+two-qubit model, $d\ge\frac12\log_2 n-O(1)$. Even a vanishing error
+in the Gibbs objective per spin requires $f>\delta n$, hence
+$d\ge\log_2 n-O(1)$. We allow arbitrary unitary gates within the
+stated support constraint. Unrestricted correlated classical inputs,
+postselection and nonlocal communication are outside this model.
+
+\section{A uniform improvement over product states}
+
+\begin{lemma}\label{lem:product}
+For each $0<g_0<g_1<\infty$, \eqref{eq:gap} holds uniformly on
+$[g_0,g_1]$, with a positive constant depending on these endpoints,
+except on an event of probability at most $Ce^{-cn}$.
+\end{lemma}
+
+\begin{proof}
+Work on the event $\|J\|_{\op}\le L$, with $L=10$, and
+\begin{equation}\label{eq:dense}
+ \sum_{\substack{i<j\\ i,j\in I}}J_{ij}^2\ge n/32
+ \quad\text{for all }I\subset[n]\text{ with }|I|\ge n/2 .
+\end{equation}
+A $1/4$-net of size $9^n$ and the variance bound
+$\E(x^\top Jx)^2\le 2/n$ for unit $x$ give the first condition
+except with exponentially small probability. The second follows from
+a lower tail bound for a chi-square variable with at least
+$\binom{\lceil n/2\rceil}2$ degrees of freedom and a union bound over
+at most $2^n$ subsets.
+
+Fix a maximizer $r$ in $M_g$. Holding all other coordinates fixed shows
+\[
+ |r_i|=\tanh(g|w_i|),\qquad w_i=\sum_j J_{ij}r_j.
+\]
+This follows by maximizing $g w_i\cdot r_i+h(|r_i|)$ on the unit ball.
+Since $\sum_i |w_i|^2\le L^2 n$, the set $I$ of sites with $|w_i|\le2L$
+has at least $3n/4$ elements. Put $a=1-\tanh(2Lg_1)>0$.
+Choose a fixed unit vector $e$ and perturb $r_i$ to $r_i+a u_i e$ on $I$,
+with $u_i\in\{\pm1\}$. Every perturbed vector stays in the Bloch ball.
+
+We use the Gaussian sign construction from \textup{[\BookPlace{N012}{N012}]} at these
+nonzero means. Let $p$ be the law of the signs of a centered real Gaussian
+on $I$ with covariance $I_{\!I}+\epsilon J_{II}$, where $I_{\!I}$ is the
+identity on this coordinate set and $0<\epsilon\le1/(2L)$.
+Mix the corresponding products of qubit states with law $p$, obtaining
+a state $\sigma$. The fair product sign law $p_0$ would give precisely
+the product $\sigma_0$ at $r$. The one-site marginals agree. Therefore
+\begin{align*}
+ \sum_i h(|r_i|)-S(\sigma)
+ &= D(\sigma\Vert\sigma_0)\le D(p\Vert p_0)\\
+ &\le -\tfrac12\log\det(I_{\!I}+\epsilon J_{II})
+ \le \epsilon^2\Tr J_{II}^2\le \epsilon^2 L^2 n .
+\end{align*}
+The first inequality is data processing under state preparation and
+the next uses the Gaussian sign map and $\Tr J_{II}=0$. The final
+estimate follows by expanding $-\log(1+x)+x$ on $|x|\le1/2$.
+For two standard Gaussians with correlation $s$, their sign product has
+mean $2\arcsin(s)/\pi$ by the uniform angle in their representing plane.
+Consequently
+\[
+ \Tr\sigma H-V(r)=\frac{2a^2}{\pi}
+       \sum_{\substack{i<j\\i,j\in I}}J_{ij}\arcsin(\epsilon J_{ij})
+ \ \ge\ a^2\epsilon n/(16\pi).
+\]
+Choose $\epsilon>0$ small enough that $\epsilon L^2\le g_0a^2/(32\pi)$.
+The Gibbs variational principle gives a gain of at least
+$g_0 a^2\epsilon n/(32\pi)$ over $M_g$. Dividing by $2(1+g_1)$ gives a
+permitted $d_0$.
+\end{proof}
+
+\paragraph{Uniformity at large $g$.}
+For this additional assertion we use the ground energy comparison of
+\textup{[\BookPlace{O113}{O113}, main theorem and section on the classical problem]}.
+In the present units it gives
+\[
+ \liminf_n\frac1n\E\left(\lambda_{\max}(H)-\max_{|z_i|=1}V(z)\right)
+       \ge\frac1{75}.
+\]
+The factor four converts the physical lower bound $1/300$.
+Both maxima are $O(\sqrt n)$-Lipschitz functions of the independent
+standard Gaussians, by $\|\bs_i\cdot\bs_j\|_{\op}=3$ and
+$|z_i\cdot z_j|\le1$. Hence with probability at least $1-Ce^{-cn}$
+their gap exceeds $n/150$ for all sufficiently large $n$.
+The maximum of $V$ on the product of balls equals its maximum on
+the product of spheres by successive linear maximization. Thus
+\[
+ \log Z_g-M_g\ge g n/150-n\log2\ge g n/300
+ \qquad(g\ge300\log 2).
+\]
+Combining with Lemma~\ref{lem:product} proves \eqref{eq:gap}.
+
+
+\section{An estimate on low excitation subspaces}
+
+For an integer $s\ge1$ let
+\[
+ \gamma_s=\max_{|A|\le s}\|J_{AA}\|_{\op}.
+\]
+Given any $\eta>0$ there exists $\delta>0$ such that
+\begin{equation}\label{eq:small}
+  \Pr\{\gamma_{\lfloor\delta n\rfloor}>\eta\}\le C_\eta e^{-c_\eta n}
+\end{equation}
+for all large $n$. Indeed use a $1/4$-net in each coordinate subspace
+of dimension $m=\lfloor\delta n\rfloor$, extending smaller supports
+to that size. The union bound is at most
+$2\binom nm 9^m e^{-\eta^2 n/16}$ by the same variance estimate.
+The event is independent of the choice of preparation in the sense that
+it holds simultaneously for all coordinate sets.
+
+For the input product vector $\Omega=\bigotimes_j\Omega_j$, split each
+factor as $\C\Omega_j\oplus\Omega_j^\perp$. The resulting orthogonal
+decomposition is indexed by the set $T$ of excited factors. Write $E_\ell$
+for the projection onto $|T|\le\ell$. Define
+\[
+ A_i^a=U^*(\sigma_i^a\otimes I)U,\quad
+ r_i^a=\langle\Omega,A_i^a\Omega\rangle,\quad
+ \widehat H=U^*(H\otimes I)U .
+\]
+Let $P_i$ be the projection requiring all factors in $S_i$ unexcited, and
+$Q_i=I-P_i$. Then $P_i A_i^a P_i=r_i^a P_i$ by the support assumption.
+For a unit vector $x$ in the range of $E_\ell$,
+\begin{equation}\label{eq:count}
+ \sum_i\|Q_i x\|^2\le f\ell,
+\end{equation}
+because at most $f|T|$ of the sets $S_i$ meet a fixed $T$.
+
+\begin{lemma}\label{lem:compression}
+On $\|J\|_{\op}\le L$, uniformly over choices of inputs and unitaries,
+\begin{equation}\label{eq:compress}
+ \|E_\ell(\widehat H-V(r)I)E_\ell\|_{\op}
+ \le C L\sqrt{nf\ell}+6n\gamma_{f(\ell+1)},
+\end{equation}
+for an absolute constant $C$.
+For any one-site Hermitian matrices $D_i$ with
+$\|D_i\|_{\op}\le B$, write $D=\sum_i D_i$ on the output and
+$\widehat D=U^*(D\otimes I)U$. Then
+\begin{equation}\label{eq:local}
+ \|E_\ell(\widehat D-\Tr(\omega D)I)E_\ell\|_{\op}
+       \le 4 B\sqrt{nf\ell}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a one-site pullback $A$ at site $i$ with $m=\langle\Omega,A\Omega\rangle$,
+expand its expectation using $I=P_i+Q_i$.
+Since $P_i(A-mI)P_i=0$,
+$|\langle x,(A-mI)x\rangle|\le 4\|A\|_{\op}\|Q_i x\|$.
+Summation and \eqref{eq:count} give \eqref{eq:local}.
+
+Fix an axis and suppress $a$. Write $B_i=A_i-r_i I$. In the expansion of
+$\frac12\sum_{ij}J_{ij}A_i A_j$, the linear part in $B_i$ has coefficients
+$(Jr)_i$ of Euclidean norm at most $L\sqrt n$. Its expectation is at most
+$4 L\sqrt{nf\ell}$ in modulus by the same argument.
+For the quadratic part put $v_i=B_i x$, $w_i=Q_i v_i$. In the direct sum
+over sites,
+\[
+ \|v\|,\|w\|\le2\sqrt n,\qquad
+ \|v-w\|^2=\sum_i\|P_i B_i Q_i x\|^2\le4 f\ell .
+\]
+Thus replacing $v$ by $w$ in
+$\langle v,(J\otimes I)v\rangle/2$ costs at most $4L\sqrt{nf\ell}$.
+On each excitation sector $T$, the component of $w_i$ vanishes unless
+\[
+ S_i\cap T\ne\varnothing,\qquad |T\setminus S_i|\le\ell .
+\]
+The first condition is the projection $Q_i$. The second holds because the
+operator on $S_i$ leaves the excitation labels outside $S_i$ unchanged.
+When $|T|\le\ell$ at most $f\ell$ sites meet the first condition.
+For $|T|>\ell$, fix any $\ell+1$ members of $T$. Every qualifying $S_i$
+must meet that fixed set. Hence even in this case at most $f(\ell+1)$ sites
+contribute on sector $T$. Since $J\otimes I$ preserves the sectors,
+\[
+ |\langle w,(J\otimes I)w\rangle|\le\gamma_{f(\ell+1)}\|w\|^2.
+\]
+Sum the three axis bounds and take the supremum over $x$.
+\end{proof}
+
+Already at $\ell=0$, Lemma~\ref{lem:compression} gives
+$|\Tr\omega H-V(r)|\le6n\gamma_f$. Entropy subadditivity gives
+$S(\omega)\le\sum_i h(|r_i|)$. Apply \eqref{eq:small} with
+$6\eta\le d_0$ and use \eqref{eq:gap} to obtain \eqref{eq:obj}.
+In fact, for every sublinear bound on $f$ the optimal objective over
+the corresponding preparations differs from $M_g$ by $o(n)$ in
+probability for each fixed $g$. The lower comparison is realized by
+the product maximizer itself.
+
+\section{Spectral concentration and fidelity}
+
+\begin{lemma}\label{lem:tails}
+Fix $u>0$ and $B<\infty$. With probability at least $1-Ce^{-cn}$,
+the following two estimates hold for every preparation and every
+$D$ from Lemma~\ref{lem:compression} with the stated bound $B$,
+\begin{align*}
+ \Tr\omega\,\mathbf1_{\{|H-V(r)I|>un\}}&\le C e^{-cn/(fb)},\\
+ \Tr\omega\,\mathbf1_{\{|D-\Tr(\omega D)I|>un\}}&\le C e^{-cn/(fb)}.
+\end{align*}
+The constants can depend on $u,B$.
+\end{lemma}
+\begin{proof}
+Use the event in \eqref{eq:small} with $\eta$ small relative to $u$
+and shrink $\delta$ so that \eqref{eq:compress} and \eqref{eq:local}
+have right sides at most $un/2$ whenever $f(\ell+1)\le\delta n$.
+Set $m=\lfloor\delta n/(3fb)\rfloor$ and first suppose $m\ge1$.
+Either centered pullback $Y$ in the two estimates maps the range of
+$E_j$ into the range of $E_{j+2b}$, by its expansion into operators
+on at most $2b$ input factors.
+For $\ell=2bm$ one has $f(\ell+1)\le\delta n$, so
+\[
+ \|Y^m\Omega\|=\|(E_\ell Y E_\ell)^m\Omega\|\le(un/2)^m .
+\]
+The spectral theorem and Markov's inequality bound each tail by $4^{-m}$.
+The same inequality is trivial for $m=0$, and absorbing the integer
+rounding proves the result.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:fidelity}]
+Fix $0<u<\min(1,d_0/2)$. Let $\omega_i$ denote the marginal at $i$.
+Choose a small fixed $v>0$ with $-\log(1-v)\le u$, and define
+\[
+ \widetilde\omega_i=(1-v)\omega_i+v I/2,\qquad
+ D_i=-\log\widetilde\omega_i,\qquad D=\sum_i D_i,\qquad
+ S_*=\sum_i h(|r_i|).
+\]
+Then $0\preceq D_i\preceq\log(2/v) I$ and
+$\Tr\omega D\le S_*+un$ by diagonalizing each marginal.
+Consider the output projections
+\[
+ P=\mathbf1_{\{D\le S_*+2un\}},\qquad
+ Q=\mathbf1_{\{H\le V(r)+un\}} .
+\]
+Here $P$ has rank at most $e^{S_*+2un}$ since
+$\Tr e^{-D}=\prod_i\Tr\widetilde\omega_i=1$.
+By Lemma~\ref{lem:tails}, both $\Tr\omega(I-P)$ and
+$\Tr\omega(I-Q)$ are at most $Ce^{-cn/(fb)}$.
+
+The order of the two projections matters. For any purifications
+$\phi,\psi$ of $\omega,\rho_g$ on the same space, extend the projections
+by identities. Using $I=(I-Q)+Q(I-P)+QP$ on $\phi$ gives
+\begin{align*}
+ |\langle\psi,\phi\rangle|&
+ \le \|(I-Q)\phi\|+\|(I-P)\phi\|+\|PQ\psi\|,\\
+ \|PQ\psi\|^2&=\Tr P Q\rho_g Q
+ \le\frac{\exp(S_*+2un+gV(r)+gun)}{Z_g}
+ \le e^{-d_0(1+g)n}.
+\end{align*}
+The last inequality is \eqref{eq:gap} and $2u+gu\le d_0(1+g)$.
+Maximizing over purifications proves \eqref{eq:fidelity} by the
+purification characterization of root fidelity. This completes the
+proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+
+\section{Signed product expansions}
+
+Identify a matrix $A$ on the spin space with its vectorization $|A\rangle$
+on two copies, in a product basis and with the output copy first. Its
+norm is $\|A\|_2=(\Tr A^*A)^{1/2}$ and its unnormalized output density is
+$AA^*$. Put $T_g=\sqrt{\rho_g}$. Call $A$ an admissible product if
+$\|A\|_2=1$ and it factors over a partition of the sites into blocks of
+size at most $k$. The partition can depend on $A$. Then
+$|\langle A,T_g\rangle_{\rm HS}|\le\Fid(AA^*,\rho_g)$ and
+$AA^*$ is a product over the same blocks.
+
+\begin{corollary}\label{cor:cost}
+On the event of Theorem~\ref{thm:main}, for each $g\ge g_0$,
+each $k\ge1$ and each $\epsilon\in[0,1)$ the following conclusions hold.
+\begin{enumerate}
+ \item If $\|T_g-\sum_j z_j A_j\|_2\le\epsilon$ for admissible products
+ and complex scalars, then
+ \[
+    \sum_j |z_j|\ge (1-\epsilon)C^{-1}\exp(c n/k).
+ \]
+ \item If an integrable random matrix $X$ factors over such a partition
+ on each draw and $\|\E X-T_g\|_2\le\epsilon$, then
+ \[
+    \E\|X\|_2^2\ge (1-\epsilon)^2 C^{-2}\exp(2c n/k).
+ \]
+ \item Suppose the map $Y\mapsto T_g Y T_g$ is written as a signed sum
+ $\sum_j z_j A_j Y A_j^*$ of product Kraus terms with admissible products.
+ Then $\sum_j |z_j|\ge C^{-2}\exp(2c n/k)$.
+ The same lower bound multiplied by $1-\epsilon$ holds if the error
+ between the Choi matrices has operator norm at most $\epsilon$, using
+ the unnormalized maximally entangled vector to define the Choi matrix.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} bounds the inner product of each product vector
+with $T_g$ by $C\exp(-c n/k)$ in modulus. Take the inner product with
+$T_g$ in the first estimate. In the second, divide each nonzero
+draw by its norm and apply the same argument and Cauchy--Schwarz.
+For the third, take the matrix element in the unit vector $|T_g\rangle$.
+The exact Choi matrix is $|T_g\rangle\langle T_g|$, while a product term
+has matrix element $|\langle A_j,T_g\rangle_{\rm HS}|^2$.
+\end{proof}
+
+In unnormalized imaginary time the first cost concerns the sum of the
+Hilbert--Schmidt norms of the terms divided by $\sqrt{Z_g}$ and the third
+the sum of their squared Kraus norms with absolute weights divided by
+$Z_g$. For a real signed exact decomposition in the third assertion,
+$\sum_j z_j=1$ by the Choi trace, so the ratio of signed mass to absolute
+mass is exponentially small for fixed $k$. The first two arguments
+also apply to mixtures of vectors whose output marginals have the
+cone bounds in Theorem~\ref{thm:main}, with $k$ replaced by $fb$.
+
+These obstructions concern matrix reconstruction, preparation and the
+Gibbs variational objective. A scalar identity for $Z_g$, or a computation
+that contracts signed terms before the indicated decomposition, need not
+supply any of them. In particular the proof makes no claim about the
+cost of scalar pressure evaluation in general.
+
+
+\end{document}

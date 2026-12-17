@@ -1,0 +1,1554 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.9in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Transferring bond variance in the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\avg}[1]{\overline{#1}}
+
+\newcommand{\Rs}{R^{\rm c}}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O112}\par\smallskip
+{\raggedright\Large\bfseries Transferring bond variance in the quantum Heisenberg spin glass\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We obtain a limit and an iterated variational formula at every inverse temperature when a Gaussian field averaged inside the logarithm has covariance at least $(t-4/\beta^2)_+ I_3/8$, where $t$ denotes the bond variance parameter. The proof transfers bond variance from the quenched interaction to an independent annealed interaction. The imaginary-time terms cancel exactly. Optimization over refinements of the magnetization law controls one inequality. For the other, a transfer of field variance in the opposite direction controls the static overlap. The terminal annealed problem is treated by a critical-point representation and a convexity argument in the size variable. An entropy inequality under independent refinement gives an explicit sufficient condition at zero field in terms of the law of the spin means. The proof uses results from the preceding sections cited below.
+\par\endgroup\smallskip
+
+\section{Results and the comparison principle}
+Let $S^a=\sigma^a/2$ for the three Pauli matrices and take $J_{ij}=J_{ji}=g_{ij}/\sqrt N$ for $i<j$, with independent standard Gaussian $g_{ij}$ and $J_{ii}=0$. Fix $\beta>0$ and set $a=\beta^2/2$, $c=1/4$. For $t\ge0$ and $P\succeq0$ consider
+\begin{equation}\label{eq:intro-model}
+ p_N(t,P)=\frac1N\E_g\log\E_z\Tr\exp\left(
+ \beta\sqrt t\sum_{i<j}J_{ij}\boldsymbol S_i\cdot\boldsymbol S_j
+ +\beta\sum_i(P^{1/2}z_i)\cdot\boldsymbol S_i\right)
+\end{equation}
+with independent standard Gaussian three-vectors $z_i$ independent of the bonds. We use the ordinary trace. The inner expectation is annealed. The original pressure is $p_N(1,0)$.
+
+\begin{theorem}\label{thm:main}
+For $P\succeq (t/8) I_3$ the limit of \eqref{eq:intro-model} exists. For fixed $t,P$ in this range the random normalized log partition function also converges almost surely and in $L^1$. With the notation below the expected limit is
+\begin{equation}\label{eq:intro-form}
+ \sup_{\nu\ {\rm finite}}\left\{\beta\sqrt t\, e(\nu)
+           + aP:D_\nu+\mathcal W(t,0,P,\nu)\right\}.
+\end{equation}
+The same result holds with any fixed finite auxiliary space at each site and a common bounded Hermitian local term, using that term throughout the definition of $\mathcal W$.
+\end{theorem}
+
+Theorem~\ref{thm:smaller} below reduces the required covariance to $(t-4/\beta^2)_+ I_3/8$ by stopping the transfer early. Theorem~\ref{thm:enttest} gives a test on a single law that applies even at zero field.
+
+Here $\nu$ is a law on $K=\{x\in\R^3:|x|\le 1/2\}$, $D_\nu=\int xx^{\mathsf T}\dd\nu$, and $d(\nu)=\Tr D_\nu$. We use the Frobenius inner product $A:B$. The classical ground energy $e(\nu)$ is the limiting expected maximum of $N^{-1}\sum_{i<j}J_{ij}x_i\cdot x_j$ at a prescribed empirical law tending to $\nu$. Its existence and constrained formula are discussed in \textup{[\BookPlace{O046-s17}{O046}, Section 17]} and \textup{[\BookPlace{O040-s2}{O040}, Section 2]}.
+
+\paragraph{The operation on a law.}
+The state is $(t,s,P,\nu)$. The two bond variances $t,s$ are quenched and annealed, respectively. All terms are centered at the prescribed means in the constrained pressure. Begin with any finite law $\nu$. Choose $0\le h\le t$, a scalar $k\ge0$ with $P_0=P-kh I_3\succeq0$, and a finite joint law $\pi$ of $(x,y)$ in $K^2$ with first marginal $\nu$ and $\E[y\mid x]=x$. Write $\mu$ for its second marginal and put
+\[
+ \Delta=D_\mu-D_\nu=\E_\pi (y-x)(y-x)^{\mathsf T}\succeq0 .
+\]
+Take the step
+\begin{equation}\label{eq:transition}
+ (t,s,P,\nu)\longmapsto
+ (t-h,s+h,P_0+(s+h)\Delta,\mu)
+\end{equation}
+with gain
+\begin{equation}\label{eq:gain}
+ G= E_{t-h,kh I_3}(\pi)+\frac a2(s+h)|\Delta|^2+a P_0:\Delta .
+\end{equation}
+The classical term $E$ is defined by \eqref{eq:att-class} with classes given by the old values $x$. The bonds act on the differences $y-x$. A step with $h=0$ is allowed. This is a refinement at unchanged bond variances.
+
+For the main formula take
+\begin{equation}\label{eq:speed}
+ k=k_\nu=\tfrac12(c-d(\nu)).
+\end{equation}
+If $P\succeq k_\nu t I_3$, the condition for the next state follows from $\Delta\succeq0$ and $k_\mu\le k_\nu$. Let $\mathcal W(t,s,P,\nu)$ be the supremum over finite chains ending at $t=0$ of the sum of the gains plus the terminal centered annealed pressure
+\[
+ \mathcal A(s',P',\nu')=\lim_{\kappa\to\infty}\lim_{N\to\infty}
+ S_{N,\kappa,0}(x,x)
+\]
+at the final parameters. Here \eqref{eq:att-soft} is used with all centers equal to the targets, quenched variance zero, and annealed bond and static variances $s',P'$. The existence and critical-value characterization of the terminal datum are part of the argument. This is an iterated variational formula. It still requires evaluating the annealed datum, for which we do not give a rule selecting the branch by a single extremum.
+
+\begin{theorem}\label{thm:res}
+The centered residual defined in Section~\ref{sec:att-cq} has a unique subsequential limit at every $(t,s,P,\nu)$ with $\nu$ finite and $P\succeq k_\nu t I_3$. This limit is $\mathcal W(t,s,P,\nu)$. Restricting the positive transfer lengths to equal subdivisions of $t$ of mesh $h$ and allowing arbitrary finite chains of zero-length refinements changes this formula by at most $C h^{1/3}$ for $h\le1$. The constant is uniform in the number of classes at bounded parameters. This is a rate for the variational discretization.
+\end{theorem}
+
+\paragraph{Relation to the Hamilton--Jacobi argument.}
+In the classical method of \cite{CM,CIM}, the cavity computation produces a critical value, and convexity identifies the relevant side of a Hamilton--Jacobi comparison. Our previous comparison \textup{[\BookPlace{O001}{O001}]} yielded an upper bound by a Hamilton--Jacobi solution but showed that a single supporting plane cannot be sharp at low temperature for the unconditioned initial datum. Here we use convexity in the external coupling amplitudes and the critical-value equations to obtain convexity of a limiting profile in the size variable for the terminal problem. For the transfer we compare at a prescribed magnetization law, allowing the law to refine again after each step. The derivative of the pressure in transfer time is, up to a diagonal error,
+\[
+ \frac a2\mathcal O-ak M ,
+\]
+where $\mathcal O$ is a squared static overlap and $M$ a squared spin mean. Both contractions of the thermal two-time kernel have canceled before any estimate. The choice \eqref{eq:speed} controls the first term. Near a maximizing refinement the second term is small for short transfers. Section~\ref{sec:zero} explains what survives at $P=0$.
+
+The proof uses the earlier centered-pressure and spin insertion estimates of \textup{[\BookPlace{O046}{O046}, \BookPlace{O040}{O040}, \BookPlace{O052}{O052}]}. We specify the modifications for averages inside the logarithm. In particular the argument for the transfer speed \eqref{eq:speed} uses the vector synchronization theorem of \cite{Pan}.
+
+\section{Recentering with Gaussian variables inside the trace average}\label{sec:att-cq}
+
+\subsection{Joint states and passive labels}
+Let $K=\{x\in\R^3:|x|\le1/2\}$. A site consists of a physical qubit with $\boldsymbol S=\boldsymbol\sigma/2$ and a fixed finite-dimensional auxiliary space. Write $A$ for a Hermitian one-site exponent and $c_A$ for its normalization. Fix $d\ge0$. Site $i$ carries passive labels $b_i=(b_i^0,\ldots,b_i^d)\in K^{d+1}$ and a target $x_i\in K$. The labels stay fixed when the target is varied. Denote by $L_{b,x}$ the empirical law of the pairs. Write $Y_i=\boldsymbol S_i-x_i I$. The quenched matrix $J$ has $J_{ij}=J_{ji}=g_{ij}/\sqrt N$ for $i<j$, $J_{ii}=0$, and independent standard Gaussian $g_{ij}$. Independent of this matrix, the variables $\omega$ of joint law $\gamma$ consist of independent copies $J^1,\ldots,J^d$ of $J$ and independent standard Gaussian vectors $z_i\in\R^3$. With $t,s_1,\ldots,s_d\ge0$ and $P\succeq0$, put
+\begin{align*}
+ D_b(\omega)&=\beta\sum_{l=1}^d\sqrt{s_l}\sum_{i<j}J^l_{ij}
+ (\boldsymbol S_i-b_i^l I)\cdot(\boldsymbol S_j-b_j^l I)
+ +\beta\sum_i(P^{1/2}z_i)\cdot(\boldsymbol S_i-b_i^0 I),\\
+ K_{x,g}(\omega)&=\sum_i A_i+\beta\sqrt t\sum_{i<j}J_{ij}Y_i\cdot Y_j+D_b(\omega).
+\end{align*}
+The Gaussian variables in $D_b$ are averaged inside the logarithm.
+
+A joint state $\rho$ is a measurable positive matrix density $\rho(\omega)$ with $\int\Tr\rho\,\dd\gamma=1$. Put $\mu_\rho=(\Tr\rho)\gamma$, $\tau_\omega=\rho(\omega)/\Tr\rho(\omega)$ where defined, and
+\[
+ \langle O\rangle_\rho=\int\Tr(\tau_\omega O(\omega))\,\dd\mu_\rho,
+ \qquad \mathcal S(\rho)=\int S(\tau_\omega)\,\dd\mu_\rho
+   -D_{\rm KL}(\mu_\rho\Vert\gamma),\qquad S(\tau)=-\Tr\tau\log\tau .
+\]
+We consider states with finite relative entropy. The joint entropy equals $-\int\Tr(\rho\log\rho)\,\dd\gamma$ and is concave. The Gibbs variational principle, first for the matrices and then for the classical density, gives
+\[
+ \log\int\Tr e^{L(\omega)}\,\dd\gamma=\max_\rho\{\mathcal S(\rho)+\langle L\rangle_\rho\},
+ \qquad \rho(\omega)=e^{L(\omega)}\Big/\int\Tr e^L\,\dd\gamma
+\]
+for the exponents used here. Define
+\[
+ V_{x,g}(\rho)=N^{-1}(\mathcal S(\rho)+\langle K_{x,g}\rangle_\rho)-c_A,
+ \quad m_i=\langle\boldsymbol S_i\rangle_\rho,
+ \quad c_{ij}^{ab}=\langle S_i^aS_j^b\rangle_\rho-m_i^a m_j^b\quad(i\ne j),
+ \qquad c_{ii}^{ab}=0.
+\]
+Both $m$ and $c$ use the averaged state $\int\rho\,\dd\gamma$. The norm $|c|$ counts both orders and all axes. Set
+\begin{equation*}
+ T_{N,\delta}(g,b,x)=\max_{\rho:\ m=x,\ |c|\le\delta N}V_{x,g}(\rho),
+ \qquad R_{N,\delta}(L_{b,x})=\E T_{N,\delta}(g,b,x),
+ \qquad \delta_N=1/\log N\quad (N\ge3).
+\end{equation*}
+The notation for $R$ uses invariance under joint permutations.
+
+For a finite law $\nu$ choose classes $I_j$ on which $(b_i,x_i)=(b^{(j)},a_j)$, with sizes $n_j=Np_j+O(1)$ for its positive atom masses $p_j$. Independent of $g$, allow additional quenched fields $h_i\sim\mathcal N(0,H)$, independent across sites. Define
+\begin{align}
+ B_x&=\sum_j\left|\sum_{i\in I_j}Y_i\right|^2,\nonumber\\
+ S_{N,\kappa,H}(b,x)
+ &=\E\max_\rho\left\{V_{x,g}(\rho)+\frac\beta N\sum_i h_i\cdot(m_i-x_i)
+     -\frac\kappa{N^2}\langle B_x\rangle_\rho\right\}.
+ \label{eq:att-soft}
+\end{align}
+Write $\rho_{g,h}$ for the maximizing joint Gibbs state.
+
+\begin{lemma}\label{lem:att-bath}
+There are simultaneous subsequential limits $R$ of the residuals, continuous in the law and the parameters. On such a subsequence,
+\begin{align}
+ \E\sup_{b,x}|T_{N,\delta_N}(g,b,x)-R(L_{b,x})|&\longrightarrow0,
+ \label{eq:att-conc}\\
+ \lim_{\kappa\to\infty}\limsup_N|S_{N,\kappa,0}(b,x)-R(\nu)|&=0.
+ \label{eq:att-id}
+\end{align}
+The second assertion holds for each fixed finite law. The convergence in \eqref{eq:att-conc} is uniform on compact parameter sets in fixed dimension. The limit is locally $1/2$-H\"older in the law for $W_1$, and Lipschitz in $t,(s_l),P,A,c_A$ for fixed $\beta$, with bounds on the parameter Lipschitz constants independent of the law and local auxiliary dimension.
+\end{lemma}
+
+\begin{proof}
+\noindent\emph{Step 1. Bounds under a change of Gaussian law.}
+Write
+\[
+ W=1+\sum_l\|J^l\|_{\rm op}+|z|/\sqrt N,\qquad
+ D_g=1+\|J\|_{\rm op}+|h|/\sqrt N .
+\]
+A sphere net for the Gaussian matrices and the Gaussian norm tail bound give
+$\log\int e^{cNW^2}\dd\gamma\le CN$ for some $c>0$. Thus
+\begin{equation}\label{eq:att-cq-norm}
+ \int W^2\,\dd\mu_\rho\le C+\frac{D_{\rm KL}(\mu_\rho\Vert\gamma)}{cN}.
+\end{equation}
+This bound allows a fixed number of additional independent Gaussian matrices or vector arrays with corresponding norms. By the Gram estimate of \textup{[\BookPlace{O046-s17}{O046}, Section~17]}, the norm of the exponent excluding the penalty, divided by $N$, is at most $C(D_g+W)$. The portion touching any $r$ sites has norm divided by $N$ at most $C(D_g+W)\sqrt{r/N}$. Constants here may depend on fixed local data and compact parameter bounds. The per-site objective without the penalty is bounded above by
+\begin{equation}\label{eq:att-cq-upper}
+ C D_g-\frac1{2N}D_{\rm KL}(\mu_\rho\Vert\gamma)
+\end{equation}
+by absorbing the square root from \eqref{eq:att-cq-norm}. The product state with means $x_i$, fixed auxiliary states and unchanged Gaussian law is feasible for $T$ and has $\langle B_x\rangle\le CN$. Hence for the optimizing states of either problem, with $\kappa\le N$ in the soft problem,
+\begin{equation}\label{eq:att-cq-bounds}
+ \int W^2\,\dd\mu_\rho+N^{-1}D_{\rm KL}(\mu_\rho\Vert\gamma)\le C D_g,
+ \qquad
+ N^{-2}\E\langle B_x\rangle_{\rho_{g,h}}\le C(\kappa^{-1}+N^{-1}).
+\end{equation}
+For existence in the constrained problem, a maximizing sequence has bounded relative entropy by \eqref{eq:att-cq-upper}. Its matrix entries are uniformly integrable since their absolute values are dominated by the scalar trace density. Take a weak $L^1$ subsequential limit at fixed $N$. The constraints pass to this limit, as do the linear Gaussian payoffs by truncation and \eqref{eq:att-cq-norm}. The joint entropy is weakly upper semicontinuous by convexity and norm lower semicontinuity of its negative. The latter follows by the pointwise lower bound on $\Tr\rho\log\rho$ in fixed dimension and Fatou's lemma.
+
+\smallskip
+\noindent\emph{Step 2. Moving the prescribed means.}
+Apply the independent replacement channels of \textup{[\BookPlace{O046-s17.2}{O046}, Section~17.2]} pointwise in $\omega$, preserving $\mu_\rho$. If $d_i=1/2-|m_i|$, use probability $r_i=\min(1,|m_i'-m_i|/d_i)$ for replacement of the physical spin by a state of mean $m_i+(m_i'-m_i)/r_i$. Take $r_i=0$ for no change, and $r_i=1$ for a changed pure mean. The new means are $m_i'$ and the off-diagonal covariances are multiplied by $(1-r_i)(1-r_j)$, since the channels commute with averaging. The entropy loss is bounded by $\sum_i r_i h_2(d_i)$, where $h_2$ is binary entropy. Indeed apply subadditivity conditionally on $\omega$, average and use concavity for the physical marginals.
+
+Here is an energy estimate allowing correlations with $\omega$. Choose a top eigenvector of the averaged physical marginal at $i$ and denote its spin mean by $\ell_i$. The conditional probability $e_i(\omega)$ of its orthogonal complement satisfies $\int e_i\,\dd\mu_\rho=d_i$. In this basis
+\[
+ S_i^a-\ell_i^a I=\tfrac12(L_i^a+(L_i^a)^*),\qquad
+ L_i^a=\begin{pmatrix}0&2v\\0&w\end{pmatrix},
+ \qquad \Tr\tau_\omega(L_i^a)^*L_i^a\le C e_i(\omega).
+\]
+For a bond with a distinct site, the first endpoint after the channel changes by the sum of $-r_i(S_i^a-\ell_i^a I)$ and a scalar of size at most $|m_i'-m_i|+r_i d_i$. The other endpoint is bounded before and after its channel. Change one endpoint at a time in the bilinear expression. Since different sites commute, the conditional real part is bounded by the Gram estimate with $L_i^a$ on the changed side. For site fields use Cauchy--Schwarz. The total normalized cost from the bonds and fields is bounded by
+\[
+ C\int(D_g+W)\left(\frac1N\sum_i
+   \big(r_i^2 e_i(\omega)+|m_i'-m_i|^2+r_i^2d_i^2\big)\right)^{1/2}\dd\mu_\rho
+ \le C D_g\left(\frac1N\sum_i|m_i'-m_i|\right)^{1/2}
+\]
+by \eqref{eq:att-cq-bounds}. For the deterministic local interaction, compression onto the top physical eigenvector changes the averaged one-site state into that pure state tensored with the auxiliary marginal at trace distance at most $C\sqrt{d_i}$. Indeed the discarded diagonal block has trace $d_i$ and positivity bounds the trace norm of each off-diagonal block by $\sqrt{d_i(1-d_i)}$. The channel therefore costs at most $C\|A\|_{\rm op}(r_i\sqrt{d_i}+|m_i'-m_i|)$ at this site. Changes of the deterministic centers $b,x$ in the exponent cost at most $C D_g$ times their root mean square distance, again by the Gram estimate. The same bounds hold in the reverse direction.
+
+Optimal matching of the pairs of lists gives the uniform modulus for the expectations in $W_1$. For each fixed list the Gaussian Lipschitz constant of $T$ in $g$ is at most $C\beta\sqrt t\,\delta_N/\sqrt N$, since the means equal $x$ and the covariance cap applies to the averaged state. On a finite site net of size $M$, Gaussian concentration gives an expected maximum centered error at most $C\beta\sqrt t\,\delta_N\sqrt{\log(2M)}$. Pass from the net to all lists by the preceding modulus. For changes of parameters at finite size one has a uniform modulus in $\sqrt t,\sqrt{s_l},P^{1/2},A,c_A$ directly from \eqref{eq:att-cq-bounds}. Compactness and diagonal extraction give \eqref{eq:att-conc}. One may first extend the expectations from empirical laws with the same H\"older modulus by the infimum extension, then apply compactness on each compact parameter set.
+
+\smallskip
+\noindent\emph{Step 3. Replacing the soft penalty by a growing penalty.}
+We give the changes needed in the proof of the centered pressure theorem of \textup{[\BookPlace{O040}{O040}]}. Write $b_* =N^{-2}\E\langle B_x\rangle_{\rho_{g,0}}$ for the optimizing state at penalty $\kappa$, and take $\kappa_N=\sqrt N$. The reservoir construction there gives a joint state with $\E\langle B_x\rangle\le CN$ and loss in expected unpenalized payoff at most
+\[
+ C\left(b_*^{1/4}+\sqrt\eta+\sqrt{b_*+1/N}/\eta+(\log N)/N\right),
+ \qquad 0<\eta<1/2.
+\]
+Indeed perform the construction conditionally on $\omega$ in the normalized state $\tau_\omega$, and retain the same classical marginal throughout. For pure target classes replace all physical spins there by their target pure states, preserving all other marginals. Use Step~2 with the target eigenvector, so the expected sum of the orthogonal probabilities is bounded by $C N\sqrt{b_*}$. In the bond estimate the passive centers leave scalar terms unchanged when the same $S_i^a-\ell_i^a I$ is subtracted. This gives the first error by \eqref{eq:att-cq-bounds} and Cauchy--Schwarz.
+
+In each interior class set aside $\lfloor\eta n_j\rfloor$ sites uniformly. Measuring the three retained collective coordinates successively at resolution $\sqrt N$ as in \textup{[\BookPlace{O040}{O040}]} gives estimates $y_j$ with total expected squared error $O(N)$, and expected squared deviation from the retained targets $O(N+b_*N^2)$. The nonselective measurement there changes any operator of charges $0,\pm1,\pm2$ under the collective rotation by at most $C/N$ times its norm. This applies to the exponent including each local auxiliary term, since rotations act only on physical spins. Thus the expected normalized energy error for all the measurements is $O(1/N)$ by \eqref{eq:att-cq-bounds}. Their conditional entropy cost is $O(\log N)$ by the count of outcomes. Removing and restoring the reserved sites costs $O(\sqrt\eta)$ per site by Step~1, with local entropy cost $O(\eta)$ for fixed auxiliary dimension. Fill them by product states realizing the difference between the target totals and $y_j$. When a target is infeasible replace the entire conditional state by a product state with means $x_i$. This event has probability $O((b_*+1/N)/\eta^2)$ by the positive distance to the boundary for each interior class. Its cost follows by Cauchy--Schwarz and \eqref{eq:att-cq-bounds}, since the classical entropy term is unchanged. Average the constructed states conditionally on $g,\omega$ and use concavity. This proves the claimed estimates. Applying the result at $\kappa_N$, then using \eqref{eq:att-cq-bounds}, monotonicity and the successive limits $N\to\infty,\ \kappa\to\infty,\ \eta\downarrow0$ proves
+\[
+ \lim_{\kappa\to\infty}\limsup_N|S_{N,\kappa,0}(b,x)-S_{N,\sqrt N,0}(b,x)|=0 .
+\]
+
+\smallskip
+\noindent\emph{Step 4. Smoothing only the quenched bonds.}
+Use the optimizing state $\rho_g$ at zero field and penalty $\sqrt N$ and set $f_{ij}(g)=\langle Y_i\cdot Y_j\rangle_{\rho_g}$. The matrix $f$ is positive semidefinite with trace at most $CN$ and $\sum_j\E\one_{I_j}^{\mathsf T}f\one_{I_j}=O(N^{3/2})$. At $t>0$ the derivative of the joint log partition function divided by $\beta\sqrt t$ in $g_{ij}$ is $f_{ij}/\sqrt N$ off the diagonal. This function of $g$ is invariant under the class permutations, since the label arrays are constant on each class and $\gamma$ is invariant. These are precisely the hypotheses used in the colored Hermite graph estimate in \textup{[\BookPlace{O040}{O040}]}. With $D=\lfloor c_0\log N/\log\log N\rfloor$ for a sufficiently small constant $c_0>0$, $r=1-8\log D/D$, and $g^r=rg+\sqrt{1-r^2}\,g'$ for an independent copy $g'$, it gives
+\begin{equation*}
+ \widetilde\rho_g=\E_{g'}\rho_{g^r},\qquad \widetilde f=\E_{g'}f(g^r),\qquad
+ N^{-2}\E\|\widetilde f\|_{\rm F}^2\le C D^{-16}.
+\end{equation*}
+At $t=0$ take $\widetilde\rho=\rho$, $\widetilde f=f$. Here $f$ has constant off-diagonal entries on each class block by permutation symmetry. The class-total estimate and Cauchy--Schwarz give an $O(N^{-1/2})$ bound on those entries, sufficient for the same inequality.
+
+In this smoothing the annealed matrices are left as arguments of the joint density. Consequently the expected contribution of $D_b$ is preserved exactly, as is the local energy. Joint entropy is concave and regression of $g$ on $g^r$ costs at most $C(1-r)$ per site. The joint second-moment bound on $W$ holds after smoothing in expectation by stationarity. Write $u_i=\langle\boldsymbol S_i\rangle_{\widetilde\rho_g}-x_i$. The Gram matrix of $u_i$ has rank at most three and is dominated by $\widetilde f$, so $\sum_i|u_i|^2\le\sqrt3\|\widetilde f\|_{\rm F}$. The connected off-site array of the averaged state has norm at most $3\|\widetilde f\|_{\rm F}$. Indeed the sum of the three same-axis covariance blocks is dominated by $\widetilde f$, and a cross block has squared Frobenius norm bounded by the product of the two diagonal block norms by Gram factorization.
+
+Apply the channels in Step~2 to correct the means to $x_i$ at expected cost $o(1)$, preserving the covariance bound. If $3\|\widetilde f\|_{\rm F}>\delta_N N$, replace by a product state with Gaussian law $\gamma$. This costs $o(1)$ by \eqref{eq:att-cq-upper} and Cauchy--Schwarz since $D^{-16}\delta_N^{-2}\to0$. Thus
+$S_{N,\sqrt N,0}(b,x)\le R_{N,\delta_N}(L_{b,x})+o(1)$.
+In the opposite direction every feasible state for $T$ satisfies $\langle B_x\rangle/N^2\le C(\delta_N+1/N)$ by the covariance cap. Testing it at fixed $\kappa$ and using Step~3 proves \eqref{eq:att-id}.
+
+Finally, for the soft pressures Gaussian differentiation in each variance gives a uniform Lipschitz bound. For an annealed coordinate of coefficient operator $O$, the variance derivative before normalization is half the joint average of the Duhamel square of $O$ in each conditional thermal state. A quenched coordinate subtracts also half the expected square of the joint mean. These follow by two differentiations of the trace with the other variables fixed. Each Duhamel square is bounded by $\|O\|_{\rm op}^2$ by Schatten H\"older. Summing these bounds and dividing by $N$ costs $C\beta^2$ in each scalar variance, including each unit rank-one direction of $P$. Compare two matrices through a common upper bound by adding the positive and negative parts of their difference. The local term costs at most $\|A-A'\|_{\rm op}+|c_A-c_{A'}|$. Passing through \eqref{eq:att-id} and approximating arbitrary laws proves the asserted parameter bounds.
+\end{proof}
+
+\subsection{Eliminating the passive labels}
+Write $R_{t,\boldsymbol s,P}(\nu)$ for the residual with indicated parameters. Write $R^{\rm c}_{t,s,P}(\lambda)$ for the residual with a single annealed bond variance $s$, all annealed centers equal to the target $x$, and target law $\lambda$. Use simultaneous subsequences and the same local data throughout. Put
+\[
+ \lambda=\mathcal L_\nu(x),\qquad D_l=\int(x-b^l)(x-b^l)^{\mathsf T}\,\dd\nu(b,x),\qquad s=\sum_{l=1}^d s_l .
+\]
+
+\begin{proposition}\label{prop:att-project}
+For every law of the labels and targets,
+\begin{equation}\label{eq:att-project}
+ R_{t,\boldsymbol s,P}(\nu)=
+ R^{\rm c}_{t,s,P+\sum_{l=1}^d s_l D_l}(\lambda)
+  +\frac{\beta^2}4\sum_{l=1}^d s_l|D_l|^2+\frac{\beta^2}2 P:D_0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work first with a fixed finite law and the same approximating lists on both sides. We work directly with the covariance cap. For the class projection
+$\Pi=I-\sum_j n_j^{-1}\one_{I_j}\one_{I_j}^{\mathsf T}$
+and every feasible joint state,
+\[
+ \frac1N\sum_{i,a}\langle |((I-\Pi)Y^a)_i|^2\rangle_\rho
+ =\frac1N\sum_j n_j^{-1}\left\langle\left|\sum_{i\in I_j}Y_i\right|^2\right\rangle_\rho
+ \le C(\delta_N+1/N).
+\]
+Adjoin independent Gaussian diagonals of variance $2/N$ in the annealed matrices, writing each bond sum as half a full matrix sum. This costs $O(N^{-1/2})$ per site in expectation, since the normalized absolute sum of the diagonal coefficients is at most $C N^{-1/2}|g_{\rm diag}|/\sqrt N$ with standard diagonal variables. The extra variables can be retained in both variational problems, since unused independent coordinates integrate out without changing the optimum by concavity. In the annealed terms write $\boldsymbol S-b^l=Y+u^l$ with $u_i^l=x_i-b_i^l$. Replace $Y$ there by $\Pi Y$ without changing the constraints. Pointwise in $\omega$ the resulting normalized energy difference in a state is bounded by
+\[
+ C W\left(\frac1N\sum_{i,a}\Tr\tau_\omega |((I-\Pi)Y^a)_i|^2\right)^{1/2}.
+\]
+This follows by differencing the quadratic forms and using the real Gram estimate, with the products symmetrized in the full symmetric matrix sum. The field bound uses Cauchy--Schwarz. The moment bound \eqref{eq:att-cq-bounds} applies also to the modified exponents, since their normalized norms have the same bound and the product trial is unchanged in expectation. Testing each optimizer in the other problem now bounds the expected cost by $C(\delta_N+1/N)^{1/2}$. This argument uses no independence between the state and the annealed disorder.
+
+Let $D_{l,N}=N^{-1}(u^l)^{\mathsf T}u^l$, interpreting $u^l$ as an $N$-by-$3$ matrix. Since $\Pi u^l=0$, the three independent blocks of each Gaussian symmetric matrix give independent terms. Omitting $\beta\sqrt{s_l}$, they are
+\[
+ \tfrac12\sum_{i,j}(\Pi J^l\Pi)_{ij}Y_i\cdot Y_j,\qquad
+ \sum_i(\Pi J^l u^l)_i\cdot Y_i,\qquad
+ \tfrac12\sum_{i,j}J^l_{ij}u_i^l\cdot u_j^l .
+\]
+The middle field has covariance $\Pi_{ij}D_{l,N}$ between sites $i,j$. The scalar at the end has variance $N|D_{l,N}|^2/2$. These statements follow immediately from
+$\E J^l_{ij}J^l_{kh}=N^{-1}(\delta_{ik}\delta_{jh}+\delta_{ih}\delta_{jk})$.
+The projected original field has covariance $\Pi_{ij}P$ and is independent of its scalar term of variance $NP:D_{0,N}$ before the factor $\beta$. Thus all quadratic terms combine into one projected centered term of variance parameter $s$, and all site fields into one projected centered field of covariance parameter $P+\sum_l s_l D_{l,N}$.
+
+These equalities in law also identify the constrained variational values. Indeed conditional expectation of the joint matrix density given the Gaussian coefficients actually used preserves the averaged state and energy, and increases entropy by concavity. Conversely any density on their joint law pulls back to a feasible density. Each independent scalar Gaussian term can be removed at the cost of adding half its variance to the unnormalized value. To see this, exponentially tilt its base law by that scalar, adding the log normalizer to the entropy plus energy, and then integrate out the unused coordinate. The averaged-state constraints are preserved. Reverse the projection and remove the Gaussian diagonal on the centered side by the same estimates. Sending $N\to\infty$ proves \eqref{eq:att-project} for finite laws. The residual on the right depends only on the centered target list even when distinct original classes have equal targets, since the hard constraints involve each site individually. The continuity in Lemma~\ref{lem:att-bath} gives the result for arbitrary laws.
+\end{proof}
+\subsection{The classical gain of a refinement}
+
+Write $s$ for a class index. For a joint law $\pi$ on $(b,x,y)$
+with $(b,x)$-marginal $\pi_1=\nu$ write
+$\pi=\sum_s p_s\delta_{(b^{(s)},a_s)}\otimes\mu_s$ and call its
+$(b,y)$-marginal $\mu=\sum_s p_s\delta_{b^{(s)}}\otimes\mu_s$.
+Let $E_{t,H}(\pi)$ be the limiting expectation of the maximum of
+\begin{equation}\label{eq:att-class}
+ W_{x,g,h}(y)=\frac{\beta\sqrt t}N\sum_{i<j}J_{ij}
+ (y_i-x_i)\cdot(y_j-x_j)+\frac\beta N\sum_i h_i\cdot(y_i-x_i)
+\end{equation}
+over $y$ with a prescribed empirical law in $I_s$ converging to $\mu_s$
+for every $s$. This limit does not depend on the approximations. Moreover
+if $\pi_{x,y}=N^{-1}\sum_i\delta_{(b_i,x_i,y_i)}$, let $\bar\pi_{x,y}$ use
+the same conditional empirical laws and weights $p_s$ in place of
+$n_s/N$. Then
+\begin{equation}\label{eq:att-unifclass}
+ \E\sup_{\text{conditional empirical laws}}
+ \left|\max_{y\text{ with those laws}}W_{x,g,h}(y)
+            -E_{t,H}(\bar\pi_{x,y})\right|\longrightarrow0 .
+\end{equation}
+The function $E_{t,H}$ is continuous in the conditional laws and
+\begin{equation}\label{eq:att-params}
+ |E_{t,H}(\pi)-E_{t',0}(\pi)|
+ \le C\beta\big(|\sqrt t-\sqrt{t'}|+\sqrt{\Tr H}\big)
+\end{equation}
+with an absolute $C$.
+
+To verify these facts start with finite rational joint tables on common
+multiples of their denominators. Use the superadditive Gaussian
+comparison in \textup{[\BookPlace{O040}{O040}]} with centered vectors $z_i=y_i-x_i$. The added
+field covariance is additive across blocks for each pair of profiles,
+so it cancels in the interpolation. Retain the independent Gaussian
+diagonal for this comparison and remove it at normalized cost $O(N^{-1/2})$.
+The comparison needs no restriction on the conditional means. Changing
+$\alpha N$ rows of a table costs at most
+$C\beta(\sqrt t\|J\|_{\rm op}+|h|/\sqrt N)\sqrt\alpha$ by Cauchy--Schwarz,
+where $|h|$ is the Euclidean norm of the whole array. This gives the
+same rational approximation argument as in \textup{[\BookPlace{O040}{O040}]}, by aligning class
+labels and then common table entries, and padding with $z=0$ on the
+remaining bounded number of rows. For arbitrary conditional laws, match
+the atoms within each class and use the same bound with $\alpha$
+replaced by the weighted sum of the $W_1$ distances. This proves the
+continuity and convergence of the expectations, uniformly by compactness.
+On a fixed finite site net the number of conditional tables is polynomial
+in $N$ and each normalized maximum has Gaussian Lipschitz constant
+$O(N^{-1/2})$. Gaussian concentration and the matching bound now give
+\eqref{eq:att-unifclass}. The direct bound on the two terms in
+\eqref{eq:att-class} yields \eqref{eq:att-params}.
+
+\begin{theorem}\label{thm:att-id}
+Along the subsequence of Lemma~\ref{lem:att-bath}, for each finite $\nu$
+and fixed $\kappa,H$,
+\begin{equation}\label{eq:att-id2}
+ \lim_N S_{N,\kappa,H}(b,x)
+ =\max_{\pi_1=\nu}
+ \left\{R(\mu)+E_{t,H}(\pi)
+   -\kappa\sum_s p_s^2\left|\int(y-a_s)\,\dd\mu_s(y)\right|^2\right\}.
+\end{equation}
+Sending $\kappa$ to infinity gives
+\begin{equation}\label{eq:att-id3}
+ S_H(\nu)=
+ \max_{\pi_1=\nu,\,\E_\pi[y\mid b,x]=x}
+       \{R(\mu)+E_{t,H}(\pi)\},\qquad S_0(\nu)=R(\nu).
+\end{equation}
+Define the overlap observable of the soft Gibbs state by
+\[
+ {\cal O}_{N,\kappa,H}
+ =\frac1{N^2}\E\sum_{i,j}\langle Y_i\cdot Y_j\rangle_{\rho_{g,h}}^2 .
+\]
+Writing $\mathcal M_H(\nu)$ for the maximizers in \eqref{eq:att-id3},
+one has
+\begin{equation}\label{eq:att-ol}
+ \limsup_{\kappa\to\infty}\limsup_N {\cal O}_{N,\kappa,H}
+ \le\max_{\pi\in\mathcal M_H(\nu)}
+       \int |y-x|^2\,\dd\pi .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a lower bound, fix conditional empirical laws tending to the specified
+ones and maximize \eqref{eq:att-class} over the corresponding profiles.
+In a maximizing state for $T_{N,\delta_N}(g,b,y)$, the unpenalized objective
+in \eqref{eq:att-soft} is $T_{N,\delta_N}(g,b,y)+W_{x,g,h}(y)$.
+For any state with means $y$ and $|c|\le\delta_N N$ we have
+\begin{equation}\label{eq:att-pen}
+ \left|\frac{\langle B_x\rangle}{N^2}
+       -\sum_s\left|\frac1N\sum_{i\in I_s}(y_i-a_s)\right|^2\right|
+ \le C(\delta_N+1/N)
+\end{equation}
+by Cauchy--Schwarz. Equations \eqref{eq:att-conc} and
+\eqref{eq:att-unifclass} give the lower bound.
+
+For the upper bound start with the optimizing Gibbs state in
+\eqref{eq:att-soft}. Use the product measurement of
+\textup{[\BookPlace{O046-s17.1}{O046}, Section~17.1]} with the six effects $(I\pm\sigma^a)/6$ on the
+physical spins. Order the sites by a uniform independent permutation,
+measure the first $k$ for $k$ uniform in $\{0,\ldots,r-1\}$, and take
+$r=\lceil\sqrt N/\delta_N\rceil$. Retain the conditional state on the
+remaining sites and the classical variable $\omega$. The updated
+density at $\omega$ is the quantum instrument applied at that $\omega$
+divided by the unconditional outcome probability at fixed $g,h$. Replace
+the measured sites by product states with
+physical means $x_i$. Conditional mutual information and Pinsker's
+inequality as in that proof give $\E|c|^2\le CN^2/r$ for the new state,
+since the measurement reproduces spin first moments and cross moments
+at distinct sites. If the cap fails replace the whole state by a product
+state of means $x_i$, at probability cost at most $C/(r\delta_N^2)=o(1)$.
+Write $\rho'$ for the resulting state and $y$ for its means. Expectations
+now include the choices and the measurement outcomes.
+
+The entropy loss before the exceptional replacement is at most
+$r(\log\dim\mathcal H_{\rm site}+\log6)$ on average, by subadditivity and
+the entropy bound for a mixture. The local energy loss is $O_A(r)$.
+For the joint entropy estimate one keeps the classical marginal when
+tracing out sites. Conditioning on the outcomes costs at most their
+Shannon entropy, since for a mixture $\bar\rho=\sum_j p_j\rho_j$ of joint
+states the inequality $\bar\rho(\omega)\succeq p_j\rho_j(\omega)$ gives
+$\mathcal S(\bar\rho)-\sum_j p_j\mathcal S(\rho_j)\le-\sum_j p_j\log p_j$
+by operator monotonicity of the logarithm and integration. In particular
+the measurement costs no term proportional to the number of annealed
+variables. On pairs disjoint from the measured set, the unconditioned expectations
+are unchanged. The terms touching the set cost per spin in expectation
+at most
+\[
+ C\left(\E D_g+\E\int W\,\dd\mu_{\rho_{g,h}}\right)
+ \sqrt{r/N}+C\kappa r/N .
+\]
+This uses \eqref{eq:att-cq-bounds}, the Gram estimate for all bonds
+and the elementary count of affected pairs for the penalty. The exceptional
+replacement costs at most $o(1)$ in lost payoff. Indeed the normalized
+objective before replacement is bounded above by $C D_g$ by
+\eqref{eq:att-cq-upper}. The replacing product state with its Gaussian
+marginal reset to $\gamma$ gives a lower bound $-C-C\kappa/N$ and
+$\E D_g^2$ is bounded.
+Thus the expected penalized payoff at $\rho'$ is within $o(1)$ of the
+original expected optimum. Apply \eqref{eq:att-pen},
+\eqref{eq:att-conc} and \eqref{eq:att-unifclass} to the random conditional
+table of $y$. The replacement of $n_s/N$ by $p_s$ costs $o(1)$ by continuity
+and fixed classes and $\kappa$. The expected objective in braces in
+\eqref{eq:att-id2} at this random table is therefore at least
+$S_{N,\kappa,H}(b,x)-o(1)$. This proves \eqref{eq:att-id2}, and shows that
+every weak limit of the random tables is supported on its maximizing set.
+Compactness and the nonnegative continuous penalty give \eqref{eq:att-id3}
+as well as support on $\mathcal M_H(\nu)$ for all successive weak limits
+as $N\to\infty$ and then $\kappa\to\infty$. Here \eqref{eq:att-id} is used
+at $H=0$.
+
+It remains to track the old overlap. Let $\E'$ denote expectation over
+the measurement procedure conditional on $g,h$. The matrix
+$f_{ij}=\langle Y_i\cdot Y_j\rangle_{\rho_{g,h}}$ agrees, up to an error
+of $o(1)$ in expected normalized Frobenius norm $\|\cdot\|_{\rm F}/N$,
+with $\E'\langle Y_i\cdot Y_j\rangle_{\rho'}$. Indeed for a given pair
+the chance of touching a measured site is at most $2r/N$, all entries
+are bounded, and the exceptional replacement probability tends to zero.
+By the cap, the latter matrix differs from
+$\E'((y_i-x_i)\cdot(y_j-x_j))_{ij}$ by at most
+$C(\delta_N+N^{-1/2})$ in normalized Frobenius norm. A Gram matrix has
+Frobenius norm at most its trace. Jensen's inequality and $|y_i-x_i|\le1$
+give
+\[
+ {\cal O}_{N,\kappa,H}\le
+ \E\left(\frac1N\sum_i|y_i-x_i|^2\right)^2+o(1)
+ \le \E\frac1N\sum_i |y_i-x_i|^2+o(1).
+\]
+The same bound applies to
+\[
+ M_N(H)=N^{-1}\E\sum_i|\langle Y_i\rangle_{\rho_{g,h}}|^2 .
+\]
+Indeed the identical argument for one site gives its mean as
+$\E'(y_i-x_i)$ up to a uniformly negligible error in the averaged norm.
+Jensen's inequality gives the result. Pass to the successive weak limits
+of the tables. This proves \eqref{eq:att-ol} for both observables.
+\end{proof}
+
+\subsection{A quantitative comparison over laws}
+
+Let $R^1,R^2$ be any two limiting residuals as above, with parameters
+$t_1,A^1$ and $t_2,A^2$, possibly different annealed coefficients
+and possibly different subsequences. The passive label space is common. Put
+$d(\nu)=\int |x|^2\,\dd\nu$ and, for $\theta>0$,
+\[
+ M_\theta=\max_{\lambda\in\mathcal P(K^{d+1}\times K)}
+ \{R^1(\lambda)-R^2(\lambda)+\theta d(\lambda)\},\qquad
+ \gamma_\nu=M_\theta-R^1(\nu)+R^2(\nu)-\theta d(\nu).
+\]
+
+\begin{proposition}\label{prop:att-noref}
+For each finite law $\nu$, using the first subsequence in the overlap,
+\begin{equation}\label{eq:att-bound}
+ \limsup_{\kappa\to\infty}\limsup_N {\cal O}^{\,1}_{N,\kappa,H}
+ \le
+ \frac{\gamma_\nu+C\beta(|\sqrt{t_1}-\sqrt{t_2}|+\sqrt{\Tr H})}{\theta}.
+\end{equation}
+In particular let $\lambda$ be any maximizer defining $M_\theta$, and take
+any finitely supported $\nu_j\to\lambda$. At $t_1=t_2$ and $H_j\to0$,
+\[
+ \lim_{j\to\infty}\limsup_{\kappa\to\infty}\limsup_N
+ {\cal O}^{\,1}_{N,\kappa,H_j}=0
+\]
+with the classes for $\nu_j$ held fixed through the inner two limits.
+The estimate also applies to a comparison in which parameters other than
+the law are optimized and penalized, provided that the other penalty
+is independent of the law. In that case one can replace $\gamma_\nu$
+by the deficit from the joint maximum at the specified parameters.
+\end{proposition}
+
+\begin{proof}
+For $\pi\in\mathcal M_H^1(\nu)$, the trivial refinement $y=x$ and
+\eqref{eq:att-id3} on the two sides imply
+\[
+ R^1(\nu)\le R^1(\mu)+E_{t_1,H}(\pi),\qquad
+ R^2(\nu)\ge R^2(\mu)+E_{t_2,0}(\pi).
+\]
+Subtract and use the definition of $M_\theta$ at $\mu$. Since
+$\int |y-x|^2\,\dd\pi=d(\mu)-d(\nu)$ by the conditional mean property,
+we obtain
+\[
+ \theta\int |y-x|^2\,\dd\pi
+ \le \gamma_\nu+E_{t_1,H}(\pi)-E_{t_2,0}(\pi).
+\]
+Apply \eqref{eq:att-params} and \eqref{eq:att-ol}. The estimate also holds for $M_N(H)$ in
+place of $\mathcal O$ by the last part of the proof of
+Theorem~\ref{thm:att-id}. The constant in
+\eqref{eq:att-params} is independent of the classes and both local
+systems. The remaining assertions follow by continuity and by holding
+the other parameters fixed in the comparison.
+\end{proof}
+
+\paragraph{Passing to a bath.}
+Suppose $A=A_L$ realizes a fixed finite list of bath modes by $L$
+auxiliary qubits per mode, with their free log traces subtracted. Fixed
+additional local terms may be included. Use a common subsequence for
+the countably many values of $L$. The normalized pressure approximation
+in \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]} holds for the exponent in \eqref{eq:att-soft},
+since the entire centered interaction, field and penalty are part of
+the background in that estimate at fixed $\omega$. The uniform
+two-sided multiplicative bounds survive integration over $\omega$
+before taking logarithms. Its error is at most $C/L$ for a
+fixed bounded list of mode masses, uniformly in $N,\kappa$ and the class
+profile. Hence \eqref{eq:att-id} implies
+$\sup_\nu |R^{A_L}(\nu)-R^{A_{L'}}(\nu)|\le C(1/L+1/L')$, first for
+finite laws and then by continuity. This gives a continuous limiting
+residual. A finite approximation to a general bath can likewise be
+used. Indeed the derivative of the normalized pressure along a segment
+of kernel mixtures is a pairing with the normalized two-time correlation,
+whose entries are bounded by $1/4$, by \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. Integrating
+and using \eqref{eq:att-id} yields a uniform Lipschitz bound in the
+$L^1$ norm of the bath after taking $L\to\infty$. This argument works
+for complex physical modes as well. For two residuals approximated
+uniformly to accuracy $\epsilon$, using the deficit for the limiting
+pair in \eqref{eq:att-bound} costs at most $4\epsilon/\theta$.
+No uniformity of the pinning argument in the local Hilbert space dimension
+is required. The overlap estimate is for the successive limits, with
+each finite auxiliary system fixed until after $N$ and $\kappa$.
+
+\paragraph{Comparing the two field increments.}
+For later use, with \emph{the same} $H$ on both sides one has the
+stronger estimate
+\begin{equation}\label{eq:att-both}
+ S_H^1(\nu)-S_H^2(\nu)\le
+ M_\theta-\theta d(\nu)+C\beta|\sqrt{t_1}-\sqrt{t_2}|.
+\end{equation}
+Use a maximizing table for the first side in \eqref{eq:att-id3} and
+test with it on the second side. Apply the definition of $M_\theta$
+at $\mu$, use $d(\mu)\ge d(\nu)$ and compare
+$E_{t_1,H}(\pi)-E_{t_2,H}(\pi)$ by the Gram bound in
+\eqref{eq:att-class}. There is no error depending on $H$ in this
+comparison. Moreover the bound on the first-side overlap in
+\eqref{eq:att-bound} holds with the numerator replaced by
+$M_\theta-\theta d(\nu)+C\beta|\sqrt{t_1}-\sqrt{t_2}|
+-(S_H^1(\nu)-S_H^2(\nu))$, by retaining the gain
+$\theta(d(\mu)-d(\nu))$ in the very same calculation.
+
+\paragraph{Direction of the comparison.}
+The equality for a maximizing refinement was used for $R^1$ and the
+trial inequality for $R^2$. Interchanging those two roles reverses the
+relevant inequality. Thus \eqref{eq:att-bound} controls the overlap
+on the first side of a maximized difference. It gives no such bound
+on the second side.
+
+\section{Convergence when the bond variables are all annealed}\label{sec:an-limit}
+
+\begin{theorem}\label{thm:an-limit}
+Fix the finite one-site system $(A,c_A)$, the passive labels and targets of a finite law $\nu$, the nonnegative coefficients $s_l$, $P\succeq0$ and $\kappa\ge0$. At $t=0$ the sequence $S_{N,\kappa,0}(b,x)$ of \eqref{eq:att-soft} has a limit. It depends only on the limiting proportions of the classes.
+\end{theorem}
+
+We give a proof that allows the self-correlations to be complex. The method of taking a large even power of a real Wick expansion in \textup{[\BookPlace{O046-s3}{O046}, Section~3]} uses a symmetry that need not hold with the passive labels. Instead we use the ordered expansion for a bounded number of new sites. Small local perturbations give finitely many possible limiting increments with distinct derivatives. Convexity in the local coupling amplitudes then implies a convexity property in the system size.
+
+\subsection{A lemma about the size variable}
+
+\begin{lemma}\label{lem:an-size}
+Let $O\subset\R^m$ be open, $u_n:O\to\R$ convex, with $u_n/n$ locally uniformly bounded and locally uniformly Lipschitz. Assume the increments $u_{n+1}-u_n$ are locally uniformly bounded. Let $F_1,\ldots,F_J$ be smooth functions on $O$ with pairwise distinct gradients at each point. Suppose that for every locally uniform subsequential limit
+\[
+ V(r,\xi)=\lim_{n\to\infty}\frac{u_{\lfloor nr\rfloor}(\xi)}n,\qquad r>0,
+\]
+one has almost everywhere, for some $j=j(r,\xi)$,
+\begin{equation}\label{eq:an-slopes}
+ (\partial_r V,\nabla_\xi V)=(F_j(\xi),r\nabla F_j(\xi)).
+\end{equation}
+Then $u_n(\xi)/n$ converges at each $\xi\in O$.
+\end{lemma}
+
+\begin{proof}
+The growth and increment bounds give subsequential compactness by linear interpolation in $r$. The limits are locally Lipschitz, convex in the spatial variable locally on balls, and extend by $V(0,\xi)=0$.
+
+At an interior smooth upper contact with $V$, the spatial derivative exists by convexity. All spatial gradients at nearby differentiability points tend to this derivative. Indeed take spatial secants and use continuity in both arguments. By \eqref{eq:an-slopes} and separation of gradients, a single index must therefore apply almost everywhere in a neighborhood. Integrating the first component in $r$ for almost every spatial argument, and then using continuity, shows that $V$ is affine in $r$ locally there.
+
+For each fixed $\xi$, $V(\cdot,\xi)$ is convex. Otherwise on a closed subinterval of $(0,\infty)$ it exceeds its chord somewhere. Add to the chord a sufficiently small positive multiple of the concave quadratic vanishing at the two ends. Subtract this test function and $M|\xi'-\xi|^2$ from $V(r,\xi')$ and maximize on the interval times a small closed ball about $\xi$ in $O$. For large $M$ a maximum is interior since its spatial argument approaches $\xi$ and there is a strictly positive excess. This contradicts the local affinity just proved.
+
+If the sequence at $\xi$ has two different limiting values, choose $y$ strictly between its lower and upper limits, avoiding the finitely many $F_j(\xi)$. Take successive first downward crossings of $y$ by $u_n(\xi)/n$ after visits above $y+\eta$, for a fixed small $\eta>0$. The bounded increments imply that at these crossing indices $n$ the values tend to $y$, and for some $c>0$ all indices between $(1-c)n$ and $n-1$ have values above $y$. Indeed a single step near $n$ changes the normalized value by $O(1/n)$. Extract a profile along these indices. Then $V(1,\xi)=y$ and $V(r,\xi)\ge ry$ for $1-c<r<1$. Convexity and $V(0,\xi)=0$ force equality there. At almost every nearby spatial point the size derivative belongs almost everywhere to the displayed finite list. Take such points tending to $\xi$ and differentiate at any good size in the middle third of the interval for each of them. Convex secants and uniform convergence to the affine function show that these derivatives tend to $y$, a contradiction.
+\end{proof}
+
+\subsection{The one-site equation and the local perturbations}
+
+First take rational proportions $p_j>0$ with a common denominator $D$. Work at sizes $N=nD$, with $Np_j$ sites in each class. Write
+\[
+ Y^{jl}=\boldsymbol S-b^{(j),l}I,\qquad Y^j=\boldsymbol S-a_j I,
+ \qquad c_l=\beta^2 s_l .
+\]
+Here $b^{(j),l}$ denotes coordinate $l$ of the passive label at class $j$. Let $\mathcal H$ be the real Hilbert space of square integrable Hermitian matrix kernels with $C(1-u)=C(u)^{\mathsf T}$, with inner product $\operatorname{Re}\int_0^1\sum_{a,b}\overline{C^{ab}}E^{ab}$. The bar denotes entrywise conjugation in this section. Use the product space
+\[
+ \mathcal X=\mathcal H^d\times\prod_j\R^3,\qquad
+ z=((C_l)_l,(m_j)_j),\qquad
+ Qz=\big((c_l\overline{C_l}/2)_l,(-2\kappa p_j^2m_j)_j\big).
+\]
+The operator $Q$ is self-adjoint. It need not be invertible.
+
+The compact set $\mathcal K$ used for $z$ consists of $|m_j|\le1$ and kernels $C_l$ that are positive mixtures of the modes
+\[
+ K_{\omega,v}(u)=
+ \frac{e^{\omega(1/2-u)}vv^*+e^{-\omega(1/2-u)}\bar v v^{\mathsf T}}
+ {2\cosh(\omega/2)},\qquad \omega\ge0,\ v\in\mathbb C^3,\ |v|=1,
+\]
+of total mass at most $3$. As in \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}, compactness follows since the modes extend in $L^2$ by zero at infinite frequency. Their real linear span is dense in $\mathcal H$. Indeed polarization separates the symmetric and skew parts, and reflection gives the even and odd combinations of exponentials. Already the nonnegative integer frequencies suffice by polynomial approximation in $e^u$. Ordered two-point functions of the three operators $Y^{jl}$, including their averages over sites and disorder, belong to this compact set of kernels. This follows by pairing eigenvalues in the thermal spectral representation, using $\|Y^{jl,a}\|_{\rm op}\le1$.
+
+For $w=((w_l)_l,(h_j)_j)\in\mathcal X$ define the single-site function $\Phi(w)$ as the sum over $j$ with weights $p_j$ of the logarithms of the following traces, minus $c_A$. In class $j$ use the exponent
+\[
+ A+\beta(P^{1/2}g)\cdot Y^{j0}+p_j^{-1}h_j\cdot Y^j ,
+\]
+and average the trace over a standard Gaussian $g$ before taking its logarithm. In the trace include ordered pairs for each $l=1,\ldots,d$, with kernel $\overline{w_l}$ and operators $Y^{jl}$. More precisely, each pair of times $s,t$ gives insertions of components $a,b$ with coefficient $\overline{w_l^{ab}((s-t)\bmod1)}$, summed over $a,b$ and integrated over $s,t$. Sum over all lists of pairs with the factor $1/k!$ for a list of length $k$, ordering all insertions together as in \textup{[\BookPlace{O052-s2}{O052}, Section~2]}. In the bath convention with prefactor $1/2$ the kernel is $2\overline{w_l}$.
+
+This function is real analytic on a neighborhood of $Q\mathcal K$. Indeed the series before taking logs and all its marked versions converge uniformly on bounded sets by Schatten H\"older and the exponential moments of $|g|$. Taking adjoints and reversing the time order proves reality. For physical kernels the free-qubit approximation gives strictly positive traces bounded below by the traces without the pairs. The approximation of \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]} applies with any of the indicated bounded Hermitian triples, changing the norm constants. Compactness now permits taking the logarithms. A kernel derivative inserts a pair and the mean derivative inserts a single mark. The kernel--kernel second derivatives are integral operators with bounded kernels, obtained by integrating the starting times of the two marked pairs. Hence the Hessian is compact. With our inner product the components of $\nabla\Phi$ are precisely the class-weighted two-point functions of $Y^{jl}$ and the means of $Y^j$ within the respective classes. This uses translation of all marks around the time circle and the normalization $p_j^{-1}$.
+
+For external $v\in\mathcal X$ near zero consider
+\begin{equation}\label{eq:an-ideal}
+ R(z,v)=z-\nabla\Phi(v+Qz),\qquad
+ \mathcal F(z,v)=\Phi(v+Qz)-\tfrac12\langle z,Qz\rangle .
+\end{equation}
+At zeros of $R$, the $z$ derivative of $\mathcal F$ is zero and its $v$ derivative is $z$.
+
+\begin{lemma}\label{lem:an-generic}
+One can add arbitrarily small external fields and a finite list of positive bath weights to make the zeros of $R$ in $\mathcal K$ finite in number and regular in $z$, with distinct gradients of their values $\mathcal F$ in the chosen external coordinates. The same assertion holds when these external baths are replaced by sufficiently many, but finitely many, auxiliary qubits per mode. The gradients can be taken in the coupling amplitudes, and the assertions hold on an open ball of those parameters, in the sense that every physical zero is on one of finitely many smooth branches with separated value gradients.
+\end{lemma}
+
+\begin{proof}
+At any zero with $v=0$, put $H=\nabla^2\Phi(Qz)$. Then $D_zR=I-HQ$ is Fredholm of index zero since $H$ is compact. The full derivative is onto since
+$(I-HQ)u+HQu=u$ and $D_v R=-H$. By finite codimension and density, finitely many directions in the mean fields and the separate bath coordinates $\overline K_{\omega,v'}/2$ suffice for surjectivity. This persists in a neighborhood of each zero since a surjective bounded operator between Hilbert spaces has a bounded right inverse. Compactness of the physical zero set gives a common finite list. For small parameters on this list every physical zero lies in the indicated neighborhoods, again by compactness.
+
+Write $m$ for the number of parameters. In these neighborhoods the zero set with the parameters allowed to vary is a smooth manifold of dimension $m$, by the implicit function theorem and the Fredholm index. Apply the ordinary finite-dimensional Sard theorem to its projection onto the parameters. At a regular value $D_zR$ is onto, hence invertible. Indeed the derivative of the projection on the tangent space being onto implies that the range of $D_vR$ on the list is contained in the range of $D_zR$. We can choose such a value arbitrarily close to zero with strictly positive bath coefficients. All physical zeros are then isolated and finite in number. For each pair of different zeros add, if needed, a test direction separating them. This separates value gradients by \eqref{eq:an-ideal}. Give the new bath directions small positive weights and shrink the parameter neighborhood. The implicit function theorem and compactness ensure that every physical zero is represented by a continued branch and that separation persists. We may now use the square roots of positive bath weights as coordinates.
+
+For precision about the finite approximation, denote the external amplitudes and mean fields by $\xi$. Write $\Phi_{\xi,L}(w)$ for the same one-site expression with the external local terms added, retaining the pairs of $w$ exactly. For a mode of weight $b$ in kernel $l$, with $v'=u-\mathrm i v''$, add $L$ free auxiliary qubits with exponent $\omega Z/2$ each and coupling
+\[
+ \sqrt{b/L}\big((u\cdot Y^{jl})X+(v''\cdot Y^{jl})Y\big)
+\]
+on each copy, and subtract their free log traces. The function $\Phi_{\xi,L}(w)$ converges to $\Phi(w+v(\xi))$ locally in $C^2$ near the compact sets just used. To check this, expand the external couplings in ordered insertions in the marked series. Only even multiplicities on each free auxiliary spin contribute. For $2k$ marks of one mode the terms in which the $k$ pairs use distinct copies have relative factor $(L)_k/L^k$ compared with Gaussian pairings. All other terms are bounded by the same absolute pairing majorant times $1-(L)_k/L^k$, as in \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. The bounds are exponential series on bounded sets of amplitudes and $\|w\|_2$, including after any fixed two additional pair or field derivatives, or polynomial factors in $k$ from amplitude derivatives. The resulting convergence of gradients and Hessians is in norm, since pair directions enter with their $L^1$ norms. The same bounds hold on a neighborhood where the limiting traces are bounded away from zero. This proves the asserted convergence.
+
+Consequently the equation and values
+\begin{equation}\label{eq:an-finite}
+ z=\nabla_w\Phi_{\xi,L}(Qz),\qquad
+ F(z,\xi)=\Phi_{\xi,L}(Qz)-\tfrac12\langle z,Qz\rangle
+\end{equation}
+have the claimed properties for large finite $L$. Indeed in small disjoint balls around the regular zeros the equations composed with the inverse linearizations give contraction iterations for the zeros, uniformly for nearby parameters. No physical zero can remain outside the balls by compactness. The value gradients converge by the $C^2$ bounds and stationarity in $z$.
+\end{proof}
+
+\subsection{Selection of the one- and two-point functions}
+
+Fix a perturbation from Lemma~\ref{lem:an-generic} with $L$ finite. Denote by $u_n(\xi)$ the log of the annealed trace for $N=nD$ divided by $D$, with all free contributions and $Nc_A$ subtracted before division. Work on a ball $O$ of the external coordinates $\xi$ in that lemma. Then $u_n$ is convex in $\xi$ since the exponent is affine in the amplitudes and fields. The functions $u_n/n$ are locally uniformly Lipschitz by the norm bounds on the fixed local perturbations.
+
+We compare three systems. The minus system has $N$ sites and the plus system has $N+D$ sites with the same proportions. The bulk has $N$ sites and uses the denominator $N+D$ in both the bond variances and the penalty. The log traces of all three systems differ by $O(1)$ locally uniformly in $\xi$. Indeed, adding a centered independent Gaussian coefficient of variance $v$ multiplying a Hermitian operator $B$ changes a log annealed trace by a number in $[0,v\|B\|^2/2]$, by differentiation in the variance and Schatten H\"older. The total of the added bond variances is bounded in either comparison to the bulk. The deterministic penalties differ by bounded operators, and the additional free sites with their local terms cost $O(1)$. This proves the increment and growth bounds of Lemma~\ref{lem:an-size}.
+
+In all three systems add temporary test spins as in \textup{[\BookPlace{O052-s3}{O052}, Section~3]}. Use the first $R$ tests of an enumeration in every class and give each class and test its own parameter $y\in[1,2]$. The corresponding local term, with its own auxiliary Pauli matrices $X,Y,Z$, is
+\[
+ \omega Z/2+\eps S^b X+\eps^2 y S^a T,
+ \qquad a,b\in\{1,2,3\},\quad T=X,Y,\quad \omega=0,1,\ldots .
+\]
+Also use weak fields $\eps y S^a$ with separate parameters per class and axis. Subtract the free log traces. The cost per site is $O((R+1)\eps)$, and the preceding increment bound is uniform for $(R+1)\eps\le1$ when the same list and parameters are used in all three systems.
+
+Use $M$ for the site count in the system in question, $G$ for its exponent and $f$ for its normalized log annealed trace per site. Brackets are taken in the joint Gibbs state, with ordered insertions interpreted in the same convention as in $\Phi$. Write $U=M^{-1}\sum_{i\in I_j} S_i^a T_i$ for a test in class $j$, or use $T_i=I$ for a weak field. If $\lambda$ is $\eps^2$ or $\eps$, respectively, then
+\[
+ \partial_y f=\lambda\langle U\rangle,\qquad
+ \partial_y^2 f=M\lambda^2
+ \left(\int_0^1\langle U(u)U(0)\rangle\,\dd u-\langle U\rangle^2\right).
+\]
+The difference between the ordinary variance of $U$ and the expression in parentheses lies between zero and $\langle[U,[U,G]]\rangle/12$. This follows by the spectral representation and $\coth v\le1/v+v/3$ for $v>0$, applied at each fixed disorder and then averaged under the tilted disorder law.
+
+For fixed $R,\eps$ the latter commutator bound is $O(1/M)$. Indeed each deterministic term of support at most two contributes its norm times $O(M^{-2})$, and these norms sum to $O(M)$ including the penalty. Write the Gaussian terms as $\sum_e a_e g_e B_e$ with $\|B_e\|\le1$, support at most two and $\sup_i\sum_{e\ni i} a_e^2=O(1)$. For every bounded deterministic operator $W$,
+\[
+ \left|\frac{\E g_e\Tr e^G W}{\E\Tr e^G}\right|\le |a_e|\|W\|.
+\]
+Indeed integrate by parts and insert $a_e B_e$ at one time in the numerator. Thus the Gaussian terms cost $O(M^{-2}\sum_e a_e^2)$. Integrating the second derivative in $y$ proves that the integral of the ordinary variance tends to zero. All bounds are uniform on compact parameter balls.
+
+The normalized functions $f$ of bulk and plus differ by $O(1/N)$ even on the enlarged box $0\le y\le3$. Their first derivatives in each test or weak field parameter are close in $L^1$ on the unit box. In fact the integrated difference in absolute value is $O(h+1/(Nh))$, by bounding convex derivatives by secants of length $h$ on either side and integrating the difference of the two secants for the same function. Consequently along size scales $n\to\infty$ we can take $R\to\infty$ and $\eps\downarrow0$ so slowly that $R\eps\to0$, $n\eps\to\infty$, and outside a subset of the unit box of volume $o(1)$ we have
+\begin{equation}\label{eq:an-good}
+ \langle(U-\langle U\rangle)^2\rangle=o(\eps^k)
+ \quad\text{for every fixed }k,\qquad
+ |\partial_y f_{\rm bulk}-\partial_y f_+|=o(\eps^3).
+\end{equation}
+The variance assertion holds for both systems. Here and below these choices of $R,\eps$ are common to all packet counts in $[n/B,Bn]$ for each fixed $B>1$ and all $\xi$ in compact subsets of $O$. The exceptional sets may depend on the packet count and $\xi$, with uniform volume estimates. This follows by taking fixed lists of increasing lengths, for instance $\eps=R^{-2}$, imposing errors at most $\eps^{R}$ on each list by Markov's inequality for all sufficiently large sizes, and exhausting the ranges of $B$ and $\xi$.
+
+Consider any sequence of good choices with packet counts comparable to $n$ and $\xi$ tending to a point of $O$. In each class the physical two-point functions
+\[
+ C_{j,M}^{ab}(u)=\langle S_i^a(u) S_i^b(0)\rangle,\qquad i\in I_j,
+\]
+are equicontinuous on $[0,1]$. We give the estimates that will also be needed for ordered words. For $W$ a product of a fixed number of physical spin operators, the joint expectations of $[G,W]^*[G,W]$ and its adjoint-order analogue are bounded uniformly. The deterministic terms meeting the support of $W$ have bounded total interaction norm, since the free test terms commute with $W$ and $R\eps$ is bounded. For the random terms integrate twice by parts in the unnormalized trace with the deterministic insertion $[B_e,W]^*[B_f,W]$. The diagonal term costs $O(\sum_e a_e^2)$, the two derivatives cost $O((\sum_e a_e^2)^2)$, and these sums run only over terms meeting the fixed support. Therefore the Schatten interpolation estimate of \textup{[\BookPlace{O052-s3}{O052}, Section~3]} applies. Moving an insertion by $h$ into an adjacent empty interval of length $2a$, with $0<a\le1/2$ and $0<h<a$, costs $O_a(h^{2a})$ in averaged ordered words. The estimate holds up to a tie on the chosen side. The disorder averaging here uses the tilted probability measure with density $\Tr e^G/\E\Tr e^G$.
+
+Extract a subsequence with uniform limits for the kernels and limits for all class means in both systems. The means agree by the weak field derivatives in \eqref{eq:an-good}. For a test spin, expansion in its two local couplings gives
+\[
+ \eps^{-3}\partial_y f
+ =p_j\int_0^1 k_{T,\omega}(u)C_{j,M}^{ab}(u)\,\dd u+O(\eps),
+\]
+\[
+ k_{X,\omega}(u)=\frac{\cosh(\omega(1/2-u))}{\cosh(\omega/2)},\quad
+ k_{Y,\omega}(u)=-\mathrm i\frac{\sinh(\omega(1/2-u))}{\cosh(\omega/2)} .
+\]
+Indeed the uncoupled test has zero transverse mean. Its first order contribution comes from $\eps S^b X$ and uses the free ordered two-point function displayed here. The other terms cost $O(\eps^2)$ before division by $\eps$, by the ordered exponential series and Schatten H\"older. Removing this individual coupling changes the partition function by a relative $O(\eps^2)$, and restoring it in the first order term costs $O(\eps^2)$. All these estimates apply to the annealed numerator and denominator. The tests span a dense complex subspace of $L^1[0,1]$ by polynomial approximation in $e^u$. Thus the two kernel limits agree as well. Write $z=((C_l),(m_j))\in\mathcal K$ for the resulting common limits of
+\begin{equation}\label{eq:an-data}
+ \left(\sum_j p_j\langle Y^{jl}(u)Y^{jl}(0)^{\mathsf T}\rangle_j\right)_{l=1}^d,
+ \qquad \left(\langle Y^j\rangle_j\right)_j ,
+\end{equation}
+where the subscript $j$ selects one site of that class.
+
+We will use the following consequence of \eqref{eq:an-good} in the bulk. In a fixed ordered word, average over assignments of distinct sites of prescribed classes, each site carrying one mark or a pair of physical marks. Its limit is the product of the limiting means and two-point functions. This is the same-trace argument of \textup{[\BookPlace{O052-t3.2}{O052}, Lemma~3.2]}. To specify the adaptation, the centered insertion $U-\langle U\rangle$ costs $o(\eps)$ next to any positive gap by Schatten H\"older and, for a fixed-disorder normalized Gibbs matrix $\tau$ and $0<a\le1/2$,
+\[
+ \|\tau^a W\|_{1/a}\le \|W\|^{1-2a}(\Tr\tau WW^*)^a .
+\]
+Average by Jensen's inequality under the tilted law. Excluding already used sites or commuting past tied marks at other sites costs at most $O(1/M)$ from collisions. Weak fields therefore remove single marks. For pairs, insert the test average at time $s$ with the remaining word $W$, and expand its individual qubit exactly as in the derivative computation. After dividing by $\eps p_j$ this gives
+\[
+ \int_0^1 k_{T,\omega}((s-t)\bmod1)
+ \left(\langle S_i^a(s) S_i^b(t)W\rangle-
+ C_{j,M}^{ab}((s-t)\bmod1)\langle W\rangle\right)\,\dd t=o(1),
+\]
+with the indicated distinct-site averaging. Density gives the same conclusion for all integrable tests. The time continuity estimate upgrades this to pointwise convergence of the difference on every gap and at each specified one-sided endpoint. At a tie of distinct sites the marks commute. Iteration gives the assertion, also for centered spins by linearity.
+
+\subsection{The cavity increments and passage to the limit}
+
+Write $Z^-,Z^+,Z^{\rm b}$ for the three annealed traces with all free normalizations included. On the good subsequence just extracted, and writing $\xi$ for the limiting external parameter, we claim
+\begin{align}
+ D^{-1}\log(Z^-/Z^{\rm b})&\longrightarrow\tfrac12\langle z,Qz\rangle,
+ &D^{-1}\log(Z^+/Z^{\rm b})&\longrightarrow\Phi_{\xi,L}(Qz),\label{eq:an-ratios}\\
+ z&=\nabla_w\Phi_{\xi,L}(Qz),
+ &\nabla_\xi f_+&\longrightarrow\partial_\xi\Phi_{\xi,L}(Qz).\label{eq:an-ident}
+\end{align}
+
+For the minus ratio, restore the original bond variances by independent Gaussian coefficients with variances $Dc_l/(N(N+D))$ on all old bonds. Restore also the deterministic term $-\kappa D B_x/(N(N+D))$. Expand the ordered trace and average the fresh Gaussians by pairing. A Gaussian pair has two independent uniform times and carries half its variance, a sum over its edge, and one axis sum at each time. A deterministic term carries one uniform time. For $k$ pairs and $h$ deterministic terms, use the factors $1/(k!h!)$. The sum of the absolute values at this order is bounded by $C^{k+h}/(k!h!)$ by Schatten H\"older, since the sum of the variances and the sum of the deterministic interaction norms are bounded. This follows first by expanding for fixed Gaussians, where the absolute exponential majorant is integrable at each finite size. After pairing it gives the asserted uniform majorant. For fixed $k,h$ the total weight of collisions among old site indices is $O_{k,h}(1/N)$, including diagonal terms in the deterministic sum. Distinct sites carry either two marks at the times of a pair or one at a deterministic time. By the preceding factorization each pair contributes in the limit
+\[
+ \frac{D c_l}{4}\int_0^1\sum_{a,b}(C_l^{ab}(u))^2\,\dd u ,
+\]
+with the factor $1/4$ from the Gaussian pair and unordered edge. Each deterministic term gives $-\kappa D\sum_j p_j^2|m_j|^2$. Summation of the exponential series proves the first limit. In particular the square above is the ordinary complex square. This is the reason for conjugation in $Q$.
+
+For the plus ratio use the $D$ new sites with their local exponents, including the independent local Gaussian fields. Interactions among new sites have total bond variance and deterministic norm $O(1/N)$ and may be dropped. The same ordered expansion proves this even in the presence of bounded tagged insertions by restricting to terms containing such an interaction. The temporary weak test couplings on the new sites may be dropped at cost $O(D(R+1)\eps)$ by the series bound. After the free trace normalization their free spins then disappear. The old-to-new interactions have bounded total variances and deterministic norms, so the same uniform series bound applies, with the finite factor for the local traces of the new sites bounded by Gaussian exponential moments. Each Gaussian pair at a new site of class $j$ leaves, after summing its old endpoint, the coefficient $c_l C_l^{ab}((s-t)\bmod1)/2$ for the two new marks of $Y^{jl}$. The cross penalty gives $-2\kappa p_j m_j\cdot Y^j$ at each such site. Indeed distinct old sites factor as above and all other assignments have vanishing weight. The series now factors over the new sites, with $Dp_j$ sites in class $j$. The resulting log divided by $D$ is exactly $\Phi_{\xi,L}(Qz)$.
+
+All these expansions allow a fixed bounded insertion or two ordered marks on a specified new site. Dividing the marked plus ratio by the unmarked one identifies their expectations with the corresponding one-site values. The denominator is bounded away from zero by the increment estimates. By permutation invariance within each class the new sites have the full plus data \eqref{eq:an-data}, whose limits agree with the bulk data. Inserting the defining marks of those data proves the first assertion of \eqref{eq:an-ident}. Inserting the bounded local derivatives of the external terms proves the second, since the derivative of the normalized pressure is the class-weighted mean of these insertions.
+
+We finish the proof of Theorem~\ref{thm:an-limit}. Let $z_i(\xi)$ be the finitely many local branches from Lemma~\ref{lem:an-generic} and $F_i(\xi)=F(z_i(\xi),\xi)$. By \eqref{eq:an-ident} at least one branch exists. Stationarity in $z$ gives $\nabla_\xi F_i=\partial_\xi\Phi_{\xi,L}(Qz_i)$. Extract any size profile $V$ of the untested sequence $u_n$ as in Lemma~\ref{lem:an-size}. At scale $n$, let $u_{m,n}(\xi,y)$ denote the corresponding log trace divided by $D$ at $m$ packets with the temporary tests of that scale. Uniformly in $y$,
+\[
+ n^{-1}u_{\lfloor nr\rfloor,n}(\xi,y)\longrightarrow V(r,\xi)
+\]
+locally uniformly in $r,\xi$ along this subsequence. The functions remain convex in $\xi$. Fix a point $(r,\xi)$ of spatial differentiability of $V$ and let $m=\lfloor nr\rfloor$. Spatial secants imply that the spatial gradients of $u_{m+1,n}(\xi,y)/n$ tend to $\nabla_\xi V(r,\xi)$ for any sequence of $y$.
+
+For good choices of $y$, every sequence has a further subsequence to which \eqref{eq:an-ratios}--\eqref{eq:an-ident} apply. Thus $\nabla_\xi V(r,\xi)=r\nabla_\xi F_i(\xi)$ for one index $i$, uniquely determined by the separation of the gradients. The two ratios then imply
+\[
+ \int\big(u_{m+1,n}(\xi,y)-u_{m,n}(\xi,y)\big)\,\dd y
+ \longrightarrow F_i(\xi).
+\]
+Indeed the exceptional volumes tend to zero and the increments are uniformly bounded. Use the same box for all $m$ at this scale. The integral on the left is the size derivative of the piecewise linear interpolation in $r$ of the averaged profiles, off the grid. These profiles converge locally uniformly to $V$. The bounds and almost everywhere spatial differentiability give \eqref{eq:an-slopes} by dominated convergence against smooth test functions. Lemma~\ref{lem:an-size} now proves convergence with the fixed external perturbation.
+
+Removing the external fields and bath modes costs arbitrarily little uniformly in size. The field bound is the sum of the field norms in the chosen $h_j$ coordinates. For the baths the bound is a constant times the sum of the mode weights, independently of $L$. Indeed for one auxiliary copy expand its coupling to the bounded physical triple. The odd orders vanish in the free qubit trace, and the absolute series is bounded by $\cosh(C\sqrt{b/L})$ times the uncoupled trace. Convexity and zero first derivative give the reverse bound by the uncoupled trace. Repeat for all copies and sites. The perturbations in Lemma~\ref{lem:an-generic} can be chosen with arbitrarily small total weight and field norms. This proves convergence for the unperturbed system at rational proportions and packet sizes.
+
+Finally, changing the classes of $q$ sites at fixed size costs $O(q)$ in the log trace. Delete and restore independent Gaussian terms touching these sites at total variance cost $O(q)$, and use the operator norm bound for the changed penalty. Adding a bounded number of sites with arbitrary labels also has bounded cost, by the same denominator comparison as for the packet increments. Thus rounding rational proportions at arbitrary sizes gives the same limit. Approximation of any proportions by rational ones on the given finite class list, and a permutation matching the unchanged labels, proves the theorem.
+
+\section{Transferring variance at a fixed center}\label{sec:transfer}
+Fix a simultaneous subsequence of Lemma~\ref{lem:att-bath}. Use one annealed matrix, both annealed centers equal to the current target, and one finite law $\nu$. For $0\le u\le h\le t$, let $F_{N,\kappa}(u)$ denote \eqref{eq:att-soft} with parameters
+\[
+ t-u,\qquad s+u,\qquad P-kuI_3,\qquad H=kuI_3
+\]
+in the order of quenched bonds, annealed bonds, annealed fields and quenched fields. Assume $k\ge0$ and $P\succeq kh I_3$. The targets stay fixed. Write $F(u)$ for the limit, first in size and then in the penalty, supplied by Theorem~\ref{thm:att-id}. Thus $F(0)=\Rs_{t,s,P}(\nu)$. Proposition~\ref{prop:att-project} gives
+\begin{equation}\label{eq:step-end}
+ F(h)=\sup_{\pi}\big\{\Rs_{t-h,s+h,P_0+(s+h)\Delta}(\mu)+G\big\},
+\end{equation}
+where $\pi$ and $G$ are as in \eqref{eq:transition}--\eqref{eq:gain}. Indeed the passive label is the original target $x$ in both annealed terms. Finite laws suffice by replacing each conditional law by its cell barycenters on a fine partition, preserving its mean.
+
+\paragraph{Exact cancellation.}
+Put
+\[
+ \mathcal O=\frac{1}{N^2}\sum_{i,j}\E\langle Y_i\cdot Y_j\rangle^2,
+ \qquad M=\frac1N\sum_i\E|\langle Y_i\rangle|^2 .
+\]
+The bracket uses the joint state of the spins and the annealed variables. At interior times
+\begin{equation}\label{eq:cancel}
+ F'_{N,\kappa}(u)=\frac a2\mathcal O-akM+O_\beta(N^{-1}).
+\end{equation}
+Indeed for each bond the joint Duhamel square in the two derivatives is identical. Only the square of its mean remains, with positive sign. Summing over $i<j$ gives the factor $1/2$ and omits a diagonal of normalized size $O(1/N)$. The fields give the reverse sign. The argument remains valid with any independent perturbations held fixed during the transfer.
+
+\begin{proposition}\label{prop:one-step}
+Write $b_\nu=c-d(\nu)$. Then
+\begin{equation}\label{eq:fee}
+ F(h)\le F(0)+\frac{ah}{2}\,b_\nu(b_\nu-2k)_+ .
+\end{equation}
+In particular $F(h)\le F(0)$ at the speed \eqref{eq:speed}.
+\end{proposition}
+
+\begin{proof}
+We verify the adaptations of \textup{[\BookPlace{O052-s3}{O052}, Sections 3, 5 and 8]} to the joint state.
+
+\smallskip
+\noindent\emph{Step 1. The overlap array.}
+Use the six outcomes of the measurement with effects $(I\pm\sigma^a)/6$ and vectors $X=\pm3e_a/2$. Take independent joint states at the same quenched data, thus sampling the annealed variables anew with their Gibbs weights. Set
+\[
+ R_{\ell r}=\frac1N\sum_i(X_i^\ell-x_i)(X_i^r-x_i)^{\mathsf T}.
+\]
+This is a bounded weakly exchangeable Gram array. The expectations of $\Tr R_{12}$ and $|R_{12}|^2$ equal $M$ and $\mathcal O+O(1/N)$ by the measurement identity at distinct sites. The class penalty forces
+\begin{equation}\label{eq:classmean}
+ \frac1N\sum_{i\in I_j}(X_i^\ell-x_i)\longrightarrow0
+\end{equation}
+in mean square in the successive limits $N\to\infty$, $\kappa\to\infty$ by \eqref{eq:att-cq-bounds} and the $O(1/N)$ collision error. This persists under perturbations of vanishing expected norm per site. Since the measured axes are independent uniform choices, the diagonal tends to $3I_3/4-D_\nu$.
+
+In every distributional limit satisfying \eqref{eq:classmean},
+\begin{equation}\label{eq:nuclear}
+ \|R_{12}\|_*\le b_\nu\qquad\text{almost surely},
+\end{equation}
+where the star is the nuclear norm. Reveal a random number of measured sites as in \textup{[\BookPlace{O052-t8.1}{O052}, Lemma 8.1]}, independently in each copy. For a number uniform in $\{0,\ldots,L-1\}$, the expected average absolute conditional covariance of two fresh outcomes is $O(L^{-1/2})$ by the entropy chain rule and Pinsker's inequality. The conditional means $v_i$ of $X_i$ at unrevealed sites lie in $K$. Set them to zero on revealed sites, costing $O(L/N)$ in site averages. Conditional independence of replicas then approximates $R_{12}$ in mean square by $N^{-1}\sum_i(v_i^1-x_i)(v_i^2-x_i)^{\mathsf T}$ with error tending to zero as $L$ increases after the size limit. By conditional Jensen, \eqref{eq:classmean} holds also with $v_i$ in place of $X_i$. Hence $N^{-1}\sum_i|v_i-x_i|^2\le c-d(\nu)+o(1)$ in probability. Apply the Hilbert--Schmidt product bound and send $L\to\infty$.
+
+
+\smallskip
+\noindent\emph{Step 2. Positivity at perturbed parameters.}
+Add the independent quenched perturbations
+\begin{align*}
+ h_\theta&=N^{-pm/2}\sum_{\boldsymbol i}g_{\boldsymbol i,\theta}
+ \prod_{j=1}^m\left(\frac13\sum_{\alpha=1}^3
+ \lambda_{j\alpha}\prod_{l=1}^p Y_{i_{jl}}^\alpha\right),\\
+ K_{\rm pert}&=\delta\sqrt N\sum_{\theta\le r}c_\theta y_\theta h_\theta,\qquad
+ c_\theta=2^{-\theta-(pm)^2}.
+\end{align*}
+The tuples use distinct sites, $\theta$ enumerates $p,m\ge1$ and rational vectors $\lambda_j\in[-1,1]^3$, and $1\le y_\theta\le2$. The operator products have norm at most one. The pressure cost is $O(\delta^2)$ by Gaussian differentiation. The expected operator norm of the sum is $O(\delta N)$ by expanding the trace moment of order $2N$ on the physical space and bounding each Gaussian pairing by the product of norms. Add also the temporary tests and weak fields per class of the annealed proof. The class penalty estimate persists by the norm bound and the product trial.
+
+At fixed penalty, finite lists and positive amplitudes, the quenched log partition function has variance $O(N)$ by Gaussian Poincar\'e. The derivative in a quenched Gaussian is bounded by the norm of its coefficient. The expected absolute fluctuation of a derivative of the random normalized pressure, integrated over its test parameter, costs $O(1/(b\sqrt N)+b)$ by convex secants of length $b$, with constants depending on the fixed parameters. The integrated Duhamel variance of a test average is $O(1/N)$ by two differentiations. For $h_\theta$ the same argument gives
+\[
+ \frac{\E V_{\rm D}(h_\theta)+\operatorname{Var}(\langle h_\theta\rangle)}
+      {N\delta^2 c_\theta^2}\longrightarrow0
+\]
+in that average for fixed $\theta$, where $V_{\rm D}$ subtracts the squared joint mean from the joint Duhamel square.
+
+For the word estimates, a derivative in a quenched Gaussian inserts its coefficient and subtracts a joint normalization term. For an annealed Gaussian integrate by parts in the unnormalized numerator with the integrated normalization fixed. In both cases Schatten H\"older gives the same estimates as in \textup{[\BookPlace{O052-s3}{O052}, Section 3]}. Explicitly, if $a_e$ are the scalar coefficients of norm-one Gaussian terms of supports $e$, then $\sup_i\sum_{e\ni i} a_e^2=O(1)$ and $\sum_e |e|^2 a_e^2=O(N)$. For a word on a fixed set of sites two integrations bound the commutator second moment by a constant times the sum of the incident squared coefficients plus its square. For the double commutator matrix indexed by $i,j$ the squared entries from the Gaussian terms are bounded in expectation by $C(b_{ij}+b_{ij}^2)$ with $b_{ij}=\sum_{e\ni i,j}a_e^2$. Summing gives $O(N)$. The penalty has bounded incident norm and off-diagonal coefficients $O(\kappa/N)$ at fixed $\kappa$. Thus the double commutator matrix has expected operator norm $O(\sqrt N)$, and the test averages have ordinary variance tending to zero by the spectral bound used in the annealed proof, integrated over the test parameters.
+
+These are the hypotheses for \textup{[\BookPlace{O052-t3.2}{O052}, Lemma 3.2]}. The same-replica removals follow from the test expansion above, adding the convex secant estimate for the quenched randomness. For distinct replicas the static word estimate of \textup{[\BookPlace{O052-s3}{O052}, Section 3]} is applied with the disorder law including the Gibbs-weighted annealed coordinates and with fixed-disorder normalized traces inside that law. It bounds the squared change of a real-time spin average in a state tensored with its conjugate by the double commutator norm divided by $N$, times a bounded time factor, then passes to imaginary times by the three-lines inequality. The estimate allows arbitrary distributions of the exponent with the indicated moment bounds. Cauchy--Schwarz transfers the single-trace errors to products with other replicas by the uniform ordered trace bound. One may expand subtracted constants and apply the estimates to each subword. Restricting indices to particular classes costs only fixed reciprocal proportions.
+
+Consequently for any polynomial $f$ of off-diagonal overlaps among $n$ replicas one obtains in the limit
+\begin{equation}\label{eq:ggnew}
+ \E f P_\theta(R_{1,n+1})
+ =\frac1n\E f\,\E P_\theta(R_{12})
+   +\frac1n\sum_{j=2}^n\E f P_\theta(R_{1j}),\qquad
+ P_\theta(B)=9^{-m}\prod_{j=1}^m\lambda_j^{\mathsf T} B^{\circ p}\lambda_j .
+\end{equation}
+Indeed Gaussian integration by parts in $h_\theta$ with a Duhamel insertion on replica one gives one same-replica term and $n-1$ cross terms in the numerator, and the coefficient $-n$ from the denominator. The first term factorizes into the thermal pair contraction times $\E f$ by the word estimate. It cancels by the concentration estimate for $h_\theta$ and the same computation for $f=1$. Coincident sites cost $O_{f,\theta}(1/N)$. This repeats the proof of \textup{[\BookPlace{O052-s8}{O052}, Section 8]} with the centered measurement above.
+
+At fixed $\kappa$ let the lists increase and amplitudes go to zero sufficiently slowly with size, with the size limit first for each finite list. By Markov's inequality the exceptional volumes of perturbation parameters vanish, with test errors smaller than any prescribed fixed power of the test amplitude. The bounds are uniform over transfer times. First take limits of the arrays at good parameters for fixed $\kappa$, then let $\kappa\to\infty$. The identities pass by boundedness. Equivalently, increase the size thresholds at each fixed penalty to enforce an increasing list of identities to prescribed accuracy. No uniform commutator bound in $\kappa$ is required. The limiting diagonal is now deterministic. Polynomial approximation, repetition of the $\lambda_j$ and a monotone class argument give the hypotheses of \cite[Theorem 4]{Pan} from \eqref{eq:ggnew}. Hence $R_{12}$ is positive semidefinite.
+
+\smallskip
+\noindent\emph{Step 3. Integration.}
+Positivity and \eqref{eq:nuclear} give $|R_{12}|^2\le b_\nu\Tr R_{12}$ and $0\le\Tr R_{12}\le b_\nu$. The upper limit of the derivative at good parameters is at most $a b_\nu(b_\nu-2k)_+/2$. An excess bounded away from zero along any sequence of good times and parameters would give a contradicting subsequential array by compactness and the successive choices just described. Average \eqref{eq:cancel} over the perturbation box and integrate in $u$ with the same perturbations at both ends. Exceptional sets cost $o(1)$ by bounded derivatives and Fubini. The endpoint pressure errors tend to zero. This proves \eqref{eq:fee}.
+\end{proof}
+
+
+\section{The reverse comparison by refining the law}\label{sec:chain}
+
+Use a simultaneous subsequence and write $R(X)=\Rs_{t,s,P}(\nu)$ at $X=(t,s,P,\nu)$. At each state we may prescribe any bounded speed $k(X)$ provided the step is feasible. The reverse inequality will also apply at speed zero.
+
+\begin{lemma}\label{lem:near}
+Fix $0<\theta\le1$ and $\epsilon>0$. Starting at any finite state $X$, a finite chain of steps with $h=0$ reaches a finite state $\widehat X$ with accumulated gain $B$ such that
+\begin{align}
+ B+R(\widehat X)+\theta d(\widehat\nu)&\ge R(X)+\theta d(\nu)-\epsilon,\label{eq:near1}\\
+ R(\widehat X)&\ge R(X')+G_0+\theta(d(\mu)-d(\widehat\nu))-\epsilon
+ \label{eq:near2}
+\end{align}
+for every further one-step refinement of $\widehat X$ at $h=0$, with gain $G_0$, next state $X'$ and next law $\mu$.
+\end{lemma}
+\begin{proof}
+Take a chain within $\epsilon$ of the supremum of its gain plus the terminal $R+\theta d$, allowing the empty chain. This supremum is finite by \eqref{eq:step-end} at zero time, which bounds the gain plus terminal $R$ by initial $R$. Append any single zero-time refinement to get \eqref{eq:near2}. The inequality extends to arbitrary conditional laws with the same means by barycentric approximation.
+\end{proof}
+
+Suppose now the current state satisfies \eqref{eq:near2}, omitting hats. For $u\in[0,h]$ take any optimizer of \eqref{eq:step-end} at time $u$, allowing arbitrary conditional laws. Write $v=d(\mu)-d(\nu)$. Comparing this optimizer to the same refinement at time zero gives
+\begin{equation}\label{eq:near3}
+ \theta v \le \epsilon+C u+C\sqrt{u v}.
+\end{equation}
+Indeed $|F(u)-F(0)|\le C u$ by \eqref{eq:cancel}. The change of the centered residual for this same trial is at most $Cu$ by Lemma~\ref{lem:att-bath}, since $\Delta$ is bounded and the static covariance changes by $u(\Delta-kI_3)$. The two scalar terms of \eqref{eq:gain} also change by $O(u)$. The classical bond gain at zero field can only decrease when its variance decreases, by homogeneity and nonnegativity of the expected maximum. The additional field costs at most $\beta\sqrt{3kuv}$ by Cauchy--Schwarz. Thus
+\begin{equation}\label{eq:step-M}
+ \limsup_{\kappa\to\infty}\limsup_N M(u)
+ \le 2\epsilon/\theta+Cu/\theta^2 .
+\end{equation}
+Here we used the bound for $M$ proved with \eqref{eq:att-ol}. The constants are independent of the number of classes. Dropping the positive term in \eqref{eq:cancel}, integrating and using boundedness to apply reverse Fatou twice proves
+\begin{equation}\label{eq:step-lower}
+ F(h)\ge R(X)-C h(\epsilon/\theta+h/\theta^2).
+\end{equation}
+This estimate is for the unperturbed trajectory. Its use does not require the initial law to remain an optimizer at positive transfer times.
+
+\begin{proof}[Proof of Theorem~\ref{thm:res}]
+The terminal datum exists by Theorem~\ref{thm:an-limit} and Lemma~\ref{lem:att-bath}. For each finite chain the inequality \eqref{eq:fee} at speed \eqref{eq:speed} and \eqref{eq:step-end} telescope to give $R(X)\ge\mathcal W(X)$.
+
+For the other direction take $n$ positive steps of length $h=t/n\le1$. Before each step apply Lemma~\ref{lem:near}, then use a finite trial within $\epsilon$ of \eqref{eq:step-end}. This is allowed by the conditional approximation after that equation. The steps are feasible by \eqref{eq:transition} and monotonicity of $d$. All static covariances stay bounded since the sum of the traces of the increments $\Delta$ is at most $c$, and $t+s$ is conserved. The accumulated loss, by \eqref{eq:near1} and \eqref{eq:step-lower}, is at most
+\[
+ \theta c+2n\epsilon+Ct(\epsilon/\theta+h/\theta^2).
+\]
+The increments of $d$ on the zero-time steps alone sum to at most $c$ since the positive steps also increase $d$. Take $\epsilon=h^2$ and $\theta=h^{1/3}$. This proves the mesh bound and, on sending $h\downarrow0$, equality with $\mathcal W$ on every subsequence. The case $t=0$ follows from the empty chain and the zero-time inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Theorem~\ref{thm:att-id} with one class of target zero, $s=0$, $H=0$ and $\kappa=0$. There is no mean constraint on the new law in \eqref{eq:att-id2}. The classical term is $\beta\sqrt t\,e(\nu)$. The old static field has center zero, so Proposition~\ref{prop:att-project} adds $aP:D_\nu$ to the residual with center $y$. By continuity we may restrict to finite laws. For every such law $P\succeq k_\nu t I_3$ by hypothesis. Theorem~\ref{thm:res} proves \eqref{eq:intro-form}. Finally the log partition function divided by $N$ is $O_\beta(\sqrt{t/N})$-Lipschitz in the standard Gaussian bonds by the operator norm bound on the derivative. Gaussian concentration gives the remaining assertions.
+\end{proof}
+
+
+\section{The boundary of the static covariance domain}\label{sec:zero}
+
+We give comparisons that apply even when \eqref{eq:speed} is infeasible. For a finite chain of \eqref{eq:transition} with any feasible nonnegative speeds denote its total gain plus terminal $\mathcal A$ by $J$. Define its correction
+\[
+ L=\frac a2\sum_{\rm steps} h\, b_\nu(b_\nu-2k)_+ .
+\]
+The sum uses the current law before each step. Chains end at $t=0$.
+
+\begin{theorem}\label{thm:boundary}
+For every simultaneous subsequential residual, including $P=0$,
+\begin{equation}\label{eq:boundary}
+ \sup_{\rm feasible\ chains}(J-L)\ \le\ R(X)\
+ \le\ \inf_{\mathfrak k}\ \liminf_{n\to\infty}
+       \sup_{\rm chains\ using\ \mathfrak k} J .
+\end{equation}
+On the right the positive steps have length $h=t/n$ and arbitrary finite zero-time refinements are allowed. A rule $\mathfrak k$ may choose a feasible $0\le k\le1$ after each zero-time chain, depending on the current state, history and mesh. On the left there is no restriction on the mesh.
+\end{theorem}
+\begin{proof}
+Sum \eqref{eq:fee} for the first assertion. The construction in the reverse comparison applies for every feasible bounded choice of speed and has the same uniform error. The rule acts after the zero-time refinements, so it imposes no constraint on the choice in Lemma~\ref{lem:near}.
+\end{proof}
+
+In particular at $X=(t,0,0,\nu)$, use just one step with the identity refinement and $k=0$. The direct monotonicity $F(t)\ge F(0)$ at $k=0$ follows from \eqref{eq:cancel}. Consequently
+\begin{equation}\label{eq:zerobd}
+ \mathcal A(t,0,\nu)-\frac{\beta^2t}{4}(1/4-d(\nu))^2
+ \le R(X)\le \mathcal A(t,0,\nu).
+\end{equation}
+In the pressure comparison one adds $\beta\sqrt t\,e(\nu)$ and takes the supremum on both sides, as in Theorem~\ref{thm:main}. If finite laws $\nu_j$ approach the variational supremum for the upper subsequence at $P=0$, then
+\[
+ \limsup_N p_N(t,0)-\liminf_N p_N(t,0)
+ \le\frac{\beta^2t}{4}\liminf_j(1/4-d(\nu_j))^2 .
+\]
+
+
+Taking the upper selection of \textup{[\BookPlace{O040-t5.3}{O040}, Theorem 5.3]}, which is optimal for the same residual at $P=0$ and $t=1$, permits the choice $\nu_j\to\nu_{Q_+}$ by continuity. Here $Q_+=q_+(1-)$ and $D_{\nu_{Q_+}}=Q_+$. In particular, using that additional result,
+\begin{equation}\label{eq:cavity-width}
+ \limsup_N p_N(1,0)-\liminf_N p_N(1,0)
+ \le\frac{\beta^2}{4}(1/4-\Tr Q_+)^2 .
+\end{equation}
+
+\subsection{How much of the correction can refinements remove?}
+
+At the initial state $s=P=0$, a zero-time refinement creates no static covariance. Later a refinement adds $(s+h)\Delta$ and can allow positive speeds. There is a quantitative restriction on this mechanism. Write $u$ for elapsed transfer time, so $s=u$, and let $b(u)=c-d(\nu)$ on each open interval of positive transfer, before its final refinement. Then every feasible chain starting at $s=P=0$ satisfies
+\begin{equation}\label{eq:budget}
+ L\ \ge\ \frac a6\int_0^t b(u)^2\,\dd u .
+\end{equation}
+Indeed at an event $i$ at time $u_i$ the trace of the static covariance increases by $u_i(b_i^--b_i^+)$ after the expenditure $3k_i h_i$. Here $b_i^-,b_i^+$ are the values before and after the refinement. By nonnegativity of the covariance at every stage, cumulative expenditures are bounded by cumulative increases. Multiplying this inequality by the successive drops in the nonincreasing weights $b_i^-$ and summing gives
+\[
+ 3\int_0^t k(u)b(u)\,\dd u
+ \le\sum_i u_i b_i^-(b_i^--b_i^+)
+ \le\sum_i u_i\big((b_i^-)^2-(b_i^+)^2\big)
+ \le\int_0^t b(u)^2\,\dd u .
+\]
+Dropping the positive part in $L$ proves \eqref{eq:budget}. Thus making the displayed correction vanish would force the laws to approach pure spin means at almost every positive transfer time. This suggests estimating the actual overlap more precisely.
+
+\subsection{A sufficient condition using only annealed values and classical gains}
+
+Fix a finite law $\nu$ and $t>0$. For each mean-preserving refinement $\pi$ with second law $\mu$, put $v=\Tr\Delta$ and
+\[
+ B_r(\pi)=\mathcal A(t,(t-r)\Delta,\mu)
+  +\frac a2(t-r)|\Delta|^2+E_{r,0}(\pi),\qquad 0\le r\le t.
+\]
+For nonfinite second laws, $\mathcal A$ denotes the continuous extension given by Lemma~\ref{lem:att-bath} and Theorem~\ref{thm:an-limit}.
+
+\begin{theorem}\label{thm:stability}
+Suppose for some $\eta>0$ and $\epsilon\ge0$, all finite mean-preserving refinements of $\nu$ satisfy
+\begin{equation}\label{eq:stability}
+ B_r(\pi)\le\mathcal A(t,0,\nu)-\eta v^2+\epsilon,\qquad 0\le r\le t.
+\end{equation}
+Then every simultaneous subsequence satisfies
+\[
+ 0\le\mathcal A(t,0,\nu)-\Rs_{t,0,0}(\nu)
+ \le\epsilon\big(e^{at/(2\eta)}-1\big).
+\]
+In particular the centered quenched and annealed pressures agree if $\epsilon=0$. For the original pressure, it suffices that \eqref{eq:stability} hold along finite laws approaching the upper variational value with $\epsilon_j(e^{at/(2\eta_j)}-1)\to0$.
+\end{theorem}
+\begin{proof}
+Use $D(r)=\mathcal A(t,0,\nu)-\Rs_{r,t-r,0}(\nu)$. The unperturbed identity \eqref{eq:cancel} at speed zero gives $D(0)=0$, $D\ge0$, and absolute continuity. At a given $r$ use \eqref{eq:step-end} with zero step length at the current state. For each maximizing $\pi$, its objective is bounded above by $B_r(\pi)$ because replacing the remaining quenched bonds at the refined state by annealed ones can only increase the pressure. This last assertion is \eqref{eq:cancel} at speed zero with the static field retained. Extend \eqref{eq:stability} by barycentric approximation. It follows that $\eta v^2\le D(r)+\epsilon$ for every maximizing table.
+
+The proof of \eqref{eq:att-ol} before the final use of $v^2\le v$ bounds the successive upper limit of $\mathcal O$ by the maximum of $v^2$ over exactly these tables. Integrate the unperturbed derivative in $r$ on any interval and apply reverse Fatou twice. Thus $D'(r)\le a(D(r)+\epsilon)/(2\eta)$ almost everywhere. Gronwall's inequality proves the estimate. The last assertion follows by comparing two subsequences using the same near-maximizing laws.
+\end{proof}
+
+This criterion also applies to approximations of the upper selected law in \eqref{eq:cavity-width}. We have not proved the criterion for those laws. The all-temperature zero-field comparison remains open.
+
+\paragraph{An alternative without synchronization.}
+In Appendices~\ref{sec:att-cross}--\ref{sec:att-heat} we use Gaussian differentiation and the spin variance bound directly. Proposition~\ref{prop:att-transfer} replaces Proposition~\ref{prop:one-step} for constant $k=(2+3/\sqrt5)/8$ with zero correction. The reverse proof is unchanged. This gives the same convergence and chain formula with that speed and $P\succeq kt I_3$, independently of the synchronization argument. The stability criterion above itself only uses the speed-zero identity and pinning.
+
+
+\section{Entropy under refinement and a smaller field threshold}\label{sec:entropy}
+
+Write $s_{\rm q}(x)=h_2(1/2+|x|)$ for the entropy of a qubit of mean $x$, in natural units. For any law $\lambda$ put $S_{\rm q}(\lambda)=\int s_{\rm q}\,\dd\lambda$. Here is an inequality for which one can work directly at the original covariance cap.
+
+\begin{proposition}\label{prop:entrefine}
+For every simultaneous subsequential residual and every mean-preserving refinement $\pi$ of $\nu$ with second law $\mu$ and increment $\Delta$,
+\begin{equation}\label{eq:entrefine}
+ \Rs_{t,s,P}(\nu)\ \ge\
+ \Rs_{t,s,P+s\Delta}(\mu)+\frac a2 s|\Delta|^2+aP:\Delta
+ +S_{\rm q}(\nu)-S_{\rm q}(\mu).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take finite laws first. For a deterministic list $x$ tending to $\nu$ by rounding, sample $y_i$ independently according to the conditional laws in $\pi$ at $x_i$. For each $y$, at fixed quenched bonds choose an optimizer of $T_{N,\delta_N}(g,b,y)$ with both passive labels at $i$ equal to $x_i$. Mix these joint states using the product probabilities of the labels $y$. The mixture has means $x$. Its off-diagonal covariance is the average of the individual off-diagonal covariances, since for distinct sites the labels are independent. Convexity of the norm therefore preserves the cap exactly. When the quenched centers are changed from $y_i$ to $x_i$ the change in the expectation of each bond is proportional to $(y_i-x_i)\cdot(y_j-x_j)$, which averages to zero. All other terms in the exponent are unchanged.
+
+The gain in joint entropy on mixing is the mutual information of the classical labels $Y=(y_i)$ and the output consisting of the spins, auxiliaries and annealed variables. It is at least the information with the physical spins $B=(B_i)$ alone. Indeed the entropy gain is the average relative entropy to the mixture, and one may discard the annealed coordinate by joint convexity of relative entropy under integration and trace out the auxiliaries by data processing. The chain rule and independence give
+\[
+ I(Y:B)=\sum_i I(y_i:B,y_1,\ldots,y_{i-1})\ge\sum_i I(y_i:B_i)
+ =\sum_i\left(s_{\rm q}(x_i)-\E_y s_{\rm q}(y_i)\right).
+\]
+The last equality uses the fact that a physical qubit is determined by its three means, even when the joint optimizer depends on the whole list. These are the usual finite-dimensional information inequalities, see \cite{KW}.
+
+Test the mixture in the parent problem, divide by $N$ and average over $g$. The empirical joint law of the passive and new labels converges in probability to the prescribed table. Lemma~\ref{lem:att-bath} and Proposition~\ref{prop:att-project} now give \eqref{eq:entrefine}. For general laws first partition $x$ into small cells and replace it by its cell mean. Next replace $y$ by its mean conditional on both cells. This preserves the martingale constraint and proves the result by continuity.
+\end{proof}
+
+For $x\in K$ put
+\[
+ \ell(x)=\frac{\operatorname{arctanh}(2|x|)}{|x|},\qquad
+ \ell(0)=2,\qquad \ell(x)=+\infty\quad (|x|=1/2).
+\]
+With $v_x=\E_\pi[|y-x|^2\mid x]$ and $v=\int v_x\,\dd\nu=\Tr\Delta$, one has
+\begin{equation}\label{eq:entstrict}
+ S_{\rm q}(\nu)-S_{\rm q}(\mu)
+ \ge\int\ell(x)v_x\,\dd\nu+\frac43 v^2 .
+\end{equation}
+Indeed the function $z\mapsto-h_2(1/2+\sqrt z)$ has derivative $\operatorname{arctanh}(2\sqrt z)/\sqrt z$ and second derivative at least $8/3$ by the power series. Condition on $x$ and use $\E[|y|^2-|x|^2\mid x]=v_x$. Pure means cannot split and contribute zero.
+
+Conditioning on the old classes gives the following bound on the classical gain.
+\begin{equation}\label{eq:entclass}
+ E_{r,0}(\pi)\le\beta\sqrt{r v}\int \sqrt{v_x}\,\dd\nu(x)
+ \qquad(\nu\text{ finite}).
+\end{equation}
+To see this, set $z_i=y_i-x_i$ in a fixed empirical table, and $D=N^{-1}\sum_i z_i z_i^{\mathsf T}$. Compare the unnormalized classical bond energy with the linear Gaussian process $\sum_i h_i\cdot z_i$ for independent $h_i$ of covariance $D$, omitting the common factor $\beta\sqrt r$. Add the Gaussian diagonal as in Proposition~\ref{prop:att-project}. For two assignments with cross matrix $Q=N^{-1}\sum_i z_i (z_i')^{\mathsf T}$, the increment variance of the linear process minus that of the bond process is
+\[
+ 2N(|D|^2-D:Q)-N(|D|^2-|Q|^2)=N|D-Q|^2\ge0 .
+\]
+Sudakov--Fernique comparison bounds the expected maximum by that of the linear process. Apply Cauchy--Schwarz in each class using the prescribed sum of squared norms and $\E|h_i|^2=\Tr D$. Removing the diagonal at vanishing normalized cost gives \eqref{eq:entclass}.
+
+\begin{theorem}\label{thm:enttest}
+Suppose that there exists $0<\lambda<\inf_{\operatorname{supp}\nu}\ell$ such that
+\begin{equation}\label{eq:enttest}
+ \frac{\beta^2t}{4}\int_K\frac{\dd\nu(x)}{\ell(x)-\lambda}\ \le\ \lambda .
+\end{equation}
+At all $s\ge0$ and $P\succeq0$, every subsequential residual then satisfies
+\begin{equation}\label{eq:entequal}
+ \Rs_{t,s,P}(\nu)=\mathcal A(t+s,P,\nu).
+\end{equation}
+In particular this holds for every law if $\beta\sqrt t\le2$. At arbitrary $\beta\sqrt t$ it holds whenever $\ell(x)\ge\beta\sqrt t$ almost surely.
+\end{theorem}
+\begin{proof}
+For finite $\nu$ repeat Theorem~\ref{thm:stability} with total bond variance $T=t+s$, fixed $P$, and $0\le r\le t$. The comparison of the active table with the annealed value now uses
+\[
+ B_r^P(\pi)=\mathcal A(T,P+(T-r)\Delta,\mu)
+ +\frac a2(T-r)|\Delta|^2+aP:\Delta+E_{r,0}(\pi).
+\]
+By monotonicity in the annealed field covariance (the derivative is a Duhamel square), \eqref{eq:entrefine} at quenched variance zero gives
+\[
+ B_r^P(\pi)\le\mathcal A(T,P,\nu)-S_{\rm q}(\nu)+S_{\rm q}(\mu)
+ +E_{r,0}(\pi)-\frac{ar}{2}|\Delta|^2.
+\]
+On the other hand, \eqref{eq:entclass} and the scalar Young inequality give
+\[
+ E_{r,0}(\pi)\le
+ \int(\ell(x)-\lambda)v_x\,\dd\nu
+ +\frac{\beta^2r v}{4}\int\frac{\dd\nu}{\ell(x)-\lambda}
+ \le \int\ell(x)v_x\,\dd\nu.
+\]
+Thus \eqref{eq:entstrict} gives the required margin with $\eta=4/3$. Explicitly the difference
+$D(r)=\mathcal A(T,P,\nu)-\Rs_{r,T-r,P}(\nu)$ starts at zero, and $0\le D'(r)\le (3a/8)D(r)$ almost everywhere by the same pinning and differentiation. This proves \eqref{eq:entequal}.
+
+Approximate any law by finite laws on its support, choosing in each cell a point where $1/(\ell-\lambda)$ is at most its conditional average. This preserves the inequality and gives the result by continuity. For the last two assertions take $\lambda=1$ and $\lambda=\beta\sqrt t/2$, respectively, with the case $t=0$ immediate.
+\end{proof}
+
+\begin{theorem}\label{thm:smaller}
+Put $t_0=\min(t,4/\beta^2)$. Theorem~\ref{thm:res} holds for
+\[
+ P\succeq k_\nu(t-t_0) I_3
+\]
+if the chains stop at remaining quenched variance $t_0$ and use terminal value $\mathcal A(s'+t_0,P',\nu')$. In particular the limit and formula of Theorem~\ref{thm:main}, with this stopping rule, hold whenever
+\begin{equation}\label{eq:smaller}
+ \boxed{\displaystyle P\succeq\frac18(t-4/\beta^2)_+ I_3 .}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The transfer length is $t-t_0$. At each step the next covariance dominates $k_\mu(t-h-t_0)I_3$ by monotonicity of $k$ under refinement. Apply Section~\ref{sec:chain} over this length, with Theorem~\ref{thm:enttest} at the terminal state. The discretization bound holds with mesh $(t-t_0)/n$ if the transfer length is positive. For zero length the empty chain already gives equality. The full pressure follows by the same first unconstrained optimization as in Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{The original model.}
+Let $\mathcal D_\beta$ be the laws satisfying \eqref{eq:enttest} at $t=1$. Without any condition on the upper selection, one obtains
+\[
+ \sup_{\nu\in\mathcal D_\beta}\{\beta e(\nu)+\mathcal A(1,0,\nu)\}
+ \le\liminf_N p_N(1,0)
+ \le\limsup_N p_N(1,0)
+ \le\sup_{\nu}\{\beta e(\nu)+\mathcal A(1,0,\nu)\}.
+\]
+If an upper optimal law, in particular $\nu_{Q_+}$ from \eqref{eq:cavity-width}, belongs to the weak closure of $\mathcal D_\beta$, the left side equals the limit. This uses continuity of both the upper subsequential residual and the annealed value. We do not know that the upper cavity law satisfies this sufficient condition at low temperature. The universal zero-field range $\beta\le2$ from this entropy comparison is weaker than the result for the uncentered model in \textup{[\BookPlace{O046}{O046}]}. The point here is uniformity over prescribed means, local terms and remaining annealed variances.
+
+
+\paragraph{A quantitative consequence for the upper cavity law.}
+In fact define
+\[
+ \Gamma(\nu)=\sup_{0<\lambda<\inf_{\operatorname{supp}\nu}\ell}
+ \frac{4\lambda}{\displaystyle\int_K (\ell(x)-\lambda)^{-1}\,\dd\nu(x)}
+ \quad\text{with a zero denominator giving }+\infty .
+\]
+Then $\Gamma(\nu)\ge4$ by taking $\lambda=1$. For every law and every subsequential residual,
+\begin{equation}\label{eq:sharp-width}
+ 0\le \mathcal A(t,0,\nu)-\Rs_{t,0,0}(\nu)
+ \le \frac14(\beta^2 t-\Gamma(\nu))_+ (1/4-d(\nu))^2 .
+\end{equation}
+Indeed for $0\le r\le t$ with $\beta^2 r<\Gamma(\nu)$, Theorem~\ref{thm:enttest} gives $\Rs_{r,t-r,0}(\nu)=\mathcal A(t,0,\nu)$. Transfer only $t-r$ units at speed zero in \eqref{eq:fee}. For general laws this last inequality extends by continuity from finite laws because the transfer at speed zero keeps all centers fixed. Let $r$ increase to $\min(t,\Gamma(\nu)/\beta^2)$. The claim at $t=0$ is immediate. Consequently the estimate \eqref{eq:cavity-width} improves to
+\[
+ \boxed{\displaystyle
+ \limsup_N p_N(1,0)-\liminf_N p_N(1,0)
+ \le \frac14(\beta^2-\Gamma(\nu_{Q_+}))_+
+        (1/4-\Tr Q_+)^2 .}
+\]
+For instance a law supported on a sphere of radius $\rho<1/2$ has
+$\Gamma=(\operatorname{arctanh}(2\rho)/\rho)^2$, with value $4$ at zero. This follows by maximizing $4\lambda(\ell-\lambda)$. In particular for every finite inverse temperature a whole interval of radii below $1/2$ satisfies the zero-field equality. This example concerns prescribed means. It does not identify the radial distribution selected by the original model.
+
+\appendix
+\section{From mean magnetizations to the cross-replica term}\label{sec:att-cross}
+
+Here is an averaged bound in the presence of the Gaussian variables
+inside the trace. The constant of the leading term is independent
+of the field amplitude, so the field can eventually be removed.
+
+Use the Gibbs state of \eqref{eq:att-soft} with extra quenched field
+$h=\lambda z$, $z$ a vector of $3N$ independent standard normals,
+independent of all the other randomness. Write $F(h)$ for the
+unnormalized log partition function after integrating the annealed
+variables, at fixed quenched bonds. A single index $i$ or $j$ in the
+proof denotes a spin component together with its site, and $Y_i$ is
+the corresponding component of the centered spin. Define
+\[
+ m_i=\langle Y_i\rangle,\quad
+ K_{ij}=\beta^{-1}\partial_{h_j}m_i=\beta^{-2}\partial_{h_i}\partial_{h_j}F,
+ \quad M_N(\lambda)=\frac1N\E |m|^2 .
+\]
+The Gibbs bracket includes the annealed average with its Gibbs weight.
+In the definition of $\mathcal O$ the two brackets use independent
+annealed variables at the same quenched data.
+
+\begin{lemma}\label{lem:att-cross}
+Fix an interval $0<l<u$ and hold all other parameters fixed in that
+interval. For any measurable $E\subset[l,u]$,
+\begin{equation}\label{eq:att-cross}
+ \int_E \mathcal O_{N,\kappa,\lambda^2 I}\,\dd\lambda
+ \le C\int_E\sqrt{M_N(\lambda)}\,\dd\lambda
+       + C_{\rm par} N^{-1/2}.
+\end{equation}
+Here $C$ is absolute. The second constant may depend on $l,u$, the
+local system, $\beta>0$, the penalty and bounds on the other parameters,
+and is uniform in the choice of $E$.
+\end{lemma}
+
+\begin{proof}
+The annealed normalization is important in differentiating the state.
+Let $\rho(\omega)$ be its operator density relative to the reference
+Gaussian measure $\gamma$ of the annealed variables. For bounded
+Hermitian observables $U,V$ set
+\[
+ (U,V)_{\rm D}=\int\!\int_0^1
+ \Tr(\rho(\omega)^{1-r} U\rho(\omega)^r V)\,\dd r\,\dd\gamma(\omega).
+\]
+Then $K_{ij}=(Y_i,Y_j)_{\rm D}-m_i m_j$. In particular $K\succeq0$,
+$\Tr K\le CN$, and
+\begin{equation}\label{eq:att-cum}
+ |\partial_{h_j}K_{ij}|\le C\beta
+\end{equation}
+by the differentiated trace formula. Indeed each ordered product of
+at most three insertions in a normalized trace has modulus at most
+the product of their operator norms by Schatten H\"older, also after
+averaging over $\omega$. The cumulant is a bounded sum of such terms
+and products of them. Gaussian tails justify differentiation at finite
+size.
+
+\smallskip
+\noindent\emph{Step 1. The Duhamel covariance.}
+Integrating by parts in $z_j$ with the test $m_iK_{ij}$ gives
+\begin{equation}\label{eq:att-ibp}
+ \E\|K\|_{\rm F}^2=
+ \frac1{\beta\lambda}\E m^{\mathsf T}K z
+ -\frac1\beta\sum_{i,j}\E m_i\partial_{h_j}K_{ij}.
+\end{equation}
+Divided by $N^2$, the second term is bounded in absolute value by
+$C\sqrt{M_N(\lambda)}$ by \eqref{eq:att-cum} and Cauchy--Schwarz.
+For the first use $|m|\le C\sqrt N$ and
+$|Kz|^2\le CN z^{\mathsf T}Kz$. Holding the other parameters fixed
+gives
+\[
+ \int_l^u\E z^{\mathsf T} K z\,\dd\lambda
+ =\frac1\beta \E z\cdot\big(m(uz)-m(lz)\big)\le CN/\beta .
+\]
+Thus the integral of the absolute value of the normalized first term
+over any $E\subset[l,u]$ is at most $C_{\beta,l,u}/\sqrt N$.
+The integration is only used on this error term.
+
+\smallskip
+\noindent\emph{Step 2. Passing to equal time.}
+Set $G_{ij}=\operatorname{Re}\langle Y_iY_j\rangle$ and
+$D=G-mm^{\mathsf T}-K$. Write $A_{\rm tot}(\omega)$ for the full
+exponent, including the constraint. For every real unit vector $v$ and
+$U=\sum_i v_iY_i$, the spectral inequality
+$0\le x\coth x-1\le x^2/3$ gives
+\[
+ 0\le v^{\mathsf T}D v
+ =\langle U^2\rangle-(U,U)_{\rm D}
+ \le\tfrac1{12}\langle[U,[U,A_{\rm tot}]]\rangle .
+\]
+This holds before integrating over $\omega$ with the appropriate
+normalization, and then also after integration. We claim
+$\E\|D\|_{\rm op}\le C_{\rm par}\sqrt N$. To check the bound
+simultaneously for all $v$, put $r_i^2=\sum_a(v_i^a)^2$ now indexing
+$i$ by sites, so $\sum_i r_i^2=1$. A single commutator with any
+component at $i$ has norm at most $C r_i$ and a double commutator
+has norm at most $C r_i^2$. In a bond family with real symmetric
+coefficient matrix $J'$ and bounded site shifts, two commutators on
+different factors therefore contribute at most $C\|J'\|_{\rm op}$,
+and two on the same factor contribute at most
+$C\|J'\|_{\rm op}\sqrt{N\sum_i r_i^4}$. These are the two applications
+of the Gram estimate to the factors of the differentiated product.
+The penalty is also such a family, with coefficient matrix of norm
+at most $C\kappa$ including its diagonal. The local terms cost
+$C\|A\|_{\rm op}$, and each field array costs at most a constant
+times its Euclidean norm. Taking expectations proves the claim
+using the bounded expected annealed matrix norms and bounded expected
+normalized field lengths under the tilt. For the annealed terms this
+also follows by the entropy inequality with relative entropy $O(N)$
+and the uniform Gaussian exponential moments of a small constant
+times $N\|J'\|_{\rm op}^2$ and of a small constant times the squared
+field length, whose logarithms are $O(N)$.
+
+Since $\Tr D\le CN$, it follows that
+$N^{-2}\E\|D\|_{\rm F}^2\le C_{\rm par}/\sqrt N$. Also
+$N^{-2}\E\|mm^{\mathsf T}\|_{\rm F}^2\le C M_N(\lambda)$.
+Finally
+$\mathcal O_{N,\kappa,\lambda^2 I}\le 3 N^{-2}\E\|G\|_{\rm F}^2$
+by summing the three matching components. These estimates and Step~1
+prove \eqref{eq:att-cross}.
+\end{proof}
+
+\paragraph{Varying a static covariance.}
+If an annealed covariance varies simultaneously as
+$P=P_0+(\eta-\lambda^2)I$ with $0\le\eta\le w$, assume that the
+covariances stay positive semidefinite on the rectangle
+$[l,u]\times[0,w]$. Then for every measurable subset $E$ of the
+rectangle,
+\[
+ \iint_E\mathcal O_{N,\kappa,\lambda^2 I}(P)\,\dd\lambda\,\dd\eta
+ \le C\iint_E\sqrt{M_N(\lambda,P)}\,\dd\lambda\,\dd\eta
+          +C_{\rm par}(w+u^2-l^2) N^{-1/2}.
+\]
+Indeed use the change of variables $(\lambda,\eta)\mapsto
+(\lambda,\eta-\lambda^2)$ of Jacobian one and apply
+Lemma~\ref{lem:att-cross} on the sections of fixed second coordinate.
+One may first divide by the area of the rectangle and take $N$ to
+infinity at fixed $w>0$ and $l>0$. The leading constant is unchanged
+as $w$ and the field amplitudes are then sent to zero. The same proof
+works for the covariance of a Gaussian field centered on any passive
+mark because the term involving the mark is scalar in the spin
+variables and independent of $z$ at fixed $P$.
+\section{A linear bound for the transfer of variance}\label{sec:att-heat}
+
+We now use annealed and quenched fields together. The annealed field
+in this section is centered at the same target as the quenched field,
+so $b_i^0=x_i$. Write $M_N=N^{-1}\E\sum_i|\langle Y_i\rangle|^2$,
+with $i$ indexing sites, and use $\mathcal O_N$ for the squared
+overlap in Theorem~\ref{thm:att-id}. Other parameters are suppressed.
+Set
+\[
+ c_*=\frac{2+\sqrt3}{4},\quad k_*=\frac{c_*}2,\qquad
+ c_{\rm dir}=\frac{2+3/\sqrt5}{4},\quad k_{\rm dir}=\frac{c_{\rm dir}}2 .
+\]
+
+\begin{lemma}\label{lem:att-heat}
+Hold all other parameters fixed and transfer field covariance from
+the annealed to the quenched field, using $(P-hI,H+hI)$ over any fixed
+interval $[h_0,h_1]$ on which both covariances are positive semidefinite.
+Then
+\begin{equation}\label{eq:att-heat}
+ \limsup_{\kappa\to\infty}\limsup_N
+ \int_{h_0}^{h_1}\big(\mathcal O_N(h)-c_* M_N(h)\big)\,\dd h\le0.
+\end{equation}
+This estimate is uniform on bounded parameter sets in a fixed local
+system with a fixed number of classes. The field interval may be
+arbitrarily short, with the limits taken first.
+\end{lemma}
+
+\begin{proof}
+Use component indices and the unnormalized log partition function
+$F$, mean vector $m$ and covariance $K$ from Section~\ref{sec:att-cross}.
+Take the extra deterministic field variable to be $u\in\R^{3N}$, so
+that $m=\beta^{-1}\nabla_u F$, $K=\beta^{-2}\nabla_u^2 F$.
+At fixed quenched bonds the dependence of $\exp F$ on the annealed
+covariance is Gaussian convolution in $u$. Consequently
+\[
+ \partial_h F=-\tfrac12(\Delta F+|\nabla F|^2),\qquad
+ (\partial_h+\tfrac12\Delta)m=-\beta^2 K m .
+\]
+Averaging over the quenched field of covariance $H+hI$ per site
+adds $\Delta/2$ to the derivative. Therefore
+\begin{equation}\label{eq:att-heat-id}
+ \frac{\dd}{\dd h} M_N(h)=\frac{\beta^2}N
+       \E\big(\|K\|_{\rm F}^2-2m^{\mathsf T}Km\big).
+\end{equation}
+Derivatives are justified by the finite-size trace bounds, with
+one-sided limits at singular covariances.
+
+For the following calculation use normalized matrices
+\[
+ G_{ij}=N^{-1}\operatorname{Re}\langle Y_iY_j\rangle,\qquad
+ v=m/\sqrt N,\quad z=|v|^2,\quad
+ F_0=\operatorname{Tr}_{\rm ax}G,\quad W=\operatorname{Tr}_{\rm ax}(vv^{\mathsf T}).
+\]
+Here $\operatorname{Tr}_{\rm ax}$ sums the three diagonal axis blocks,
+leaving matrices of site indices. In particular
+$\mathcal O_N=\E\|F_0\|_{\rm F}^2$ and $M_N=\E z$.
+By Step~2 of Lemma~\ref{lem:att-cross},
+$G-vv^{\mathsf T}-K/N$ tends to zero in expected squared Frobenius
+norm at fixed penalty, uniformly on the indicated sets. That step
+needs only bounded field covariances. All normalized norms are bounded.
+Thus, after integrating \eqref{eq:att-heat-id}, we obtain
+\begin{equation}\label{eq:att-heat-zero}
+ \int_{h_0}^{h_1}\E
+ \left(4v^{\mathsf T}Gv-3z^2-\|G\|_{\rm F}^2\right)\dd h=o(1).
+\end{equation}
+Indeed the boundary term in this normalization is bounded by
+$2/(\beta^2 N)$.
+
+We next have
+\begin{equation}\label{eq:att-heat-tr}
+ \E\left(\max(\|F_0\|_{\rm F},\|G\|_{\rm op})-1/4\right)_+
+ \longrightarrow0
+\end{equation}
+in the successive limits. To see this, use the pinning procedure
+in Theorem~\ref{thm:att-id}. Up to an error negligible in expected
+Frobenius norm, $F_0$ is the conditional average of the Gram matrices of
+$(y_i-x_i)/\sqrt N$. Likewise $G$ is approximated by the conditional
+average of the outer products of the full $3N$-vectors
+$(y_i-x_i)_{i\le N}/\sqrt N$. Indeed the same proof applies to each
+axis block using the covariance cap and the negligible diagonal.
+Both types of positive matrices have traces bounded by
+\[
+ \frac1N\sum_i |y_i-x_i|^2\le \frac14-\frac1N\sum_i|x_i|^2
+ -\frac2N\sum_s a_s\cdot\sum_{i\in I_s}(y_i-a_s).
+\]
+The last term tends to zero in expected absolute value by
+\eqref{eq:att-cq-bounds}, \eqref{eq:att-pen}, Cauchy--Schwarz and
+preservation of the averaged expectation of $B_x/N^2$ up to $o(1)$ by
+the same pinning argument. The bounds are uniform for a fixed number
+of classes. This proves \eqref{eq:att-heat-tr}.
+
+Here is an algebraic estimate retaining all three spin components.
+Put $\alpha=1/2+1/\sqrt3$. For any $q>0$ such that
+$\max(\|F_0\|_{\rm F},\|G\|_{\rm op})\le q$, one has
+\begin{equation}\label{eq:att-heat-alg}
+ \|F_0\|_{\rm F}^2+3\alpha
+ (4v^{\mathsf T}Gv-3z^2-\|G\|_{\rm F}^2)
+ \le (2+\sqrt3)qz .
+\end{equation}
+Indeed decompose $G=I_3\otimes F_0/3+G^\perp$ orthogonally,
+and likewise $vv^{\mathsf T}=I_3\otimes W/3+V^\perp$.
+Use $4G^\perp:V^\perp-\|G^\perp\|_{\rm F}^2
+\le4\|V^\perp\|_{\rm F}^2$ to bound the left side by
+\[
+ -(\alpha-1)\|F_0\|_{\rm F}^2+4\alpha F_0:W
+ +3\alpha z^2-4\alpha\|W\|_{\rm F}^2 .
+\]
+For $z=0$ this proves the assertion. Otherwise set $r=z/q$,
+$y=\|F_0\|_{\rm F}/q\le1$, $w=\|W\|_{\rm F}/z\le1$.
+Dividing by $qz$ gives an upper bound
+\[
+ -(\alpha-1)y^2/r+4\alpha yw+\alpha r(3-4w^2).
+\]
+If $r\le y/2$, maximize at $w=1$ and use the arithmetic-geometric
+mean inequality to obtain
+$y(4\alpha-2\sqrt{\alpha(\alpha-1)})\le 2+\sqrt3$.
+If $y/2\le r\le1/2$, maximize over all real $w$ to get
+$y^2/r+3\alpha r\le(4+3\alpha)/2<2+\sqrt3$.
+
+For $r\ge1/2$ use instead $\|G\|_{\rm F}^2\ge(v^{\mathsf T}Gv/z)^2$
+in the original left side of \eqref{eq:att-heat-alg} and put
+$b=v^{\mathsf T}Gv/(qz)$. Since $b\le1$, maximizing
+$4rb-b^2$ at $b=1$ and using $\|F_0\|_{\rm F}^2\le q^2$ gives
+after division by $qz$
+\[
+ 12\alpha-(3\alpha-1)/r-9\alpha r
+ \le12\alpha-6\sqrt{\alpha(3\alpha-1)}<2+\sqrt3 .
+\]
+This finishes the algebraic proof. Apply it with
+$q=\max(1/4,\|G\|_{\rm op},\|F_0\|_{\rm F})$ and use $z\le1$.
+Integration and \eqref{eq:att-heat-zero}--\eqref{eq:att-heat-tr}
+give \eqref{eq:att-heat}.
+\end{proof}
+
+The coefficient in \eqref{eq:att-heat-alg} is sharp for this matrix
+argument using the scalar identity. Take $r=2-\sqrt3$, a unit vector $w$
+on the sites, $v=\sqrt{qr}\,e_1\otimes w$ and
+\[
+ G=\frac q3\operatorname{diag}(1+4r,1-2r,1-2r)\otimes ww^{\mathsf T}.
+\]
+Then $G\succeq vv^{\mathsf T}$, $\|F_0\|_{\rm F}=q$ and
+$4v^{\mathsf T}Gv-3z^2-\|G\|_{\rm F}^2=q^2(4r-r^2-1)/3=0$,
+while $\|F_0\|_{\rm F}^2/(qz)=2+\sqrt3$.
+This is a matrix example and makes no assertion of Gibbs realizability.
+
+\paragraph{A stronger estimate by varying the covariance in several directions.}
+Consider the nine vectors $d$ given by the three coordinate vectors
+and $(e_a\pm e_b)/\sqrt2$ for $a<b$. Set $D_d=dd^{\mathsf T}$ and
+$\Xi=\sum_d\xi_d D_d$, where $\xi_d$ range independently and uniformly
+over $[0,\epsilon]$. Use $(P-\Xi,H+\Xi)$ for the field covariances,
+assuming $P\succeq3\epsilon I$ so that all are allowed. Write
+$\mathbb E_\xi$ for the uniform average over the box. Then
+\begin{equation}\label{eq:att-heat-dir}
+ \limsup_{\kappa\to\infty}\limsup_N
+ \mathbb E_\xi\big(\mathcal O_N-c_{\rm dir} M_N\big)\le0 .
+\end{equation}
+Again the errors are uniform in bounded parameters for fixed $\epsilon>0$.
+
+To verify this, let $L_d=d^{\mathsf T}\otimes I_N$,
+$G_d=L_dGL_d^{\mathsf T}$ and $v_d=L_d v$.
+Differentiating $\E|v_d|^2$ in $\xi_d$ gives
+\eqref{eq:att-heat-id} with $m,K$ compressed by $L_d$, since the
+Laplacian and the gradient square in the heat equation now act only
+on the field components parallel to $d$. Integrating in $\xi_d$ first
+gives \eqref{eq:att-heat-zero} for $G_d,v_d$ with box averaging.
+Put $V=vv^{\mathsf T}$ and weight the three coordinate directions
+by $1/15$ each, the six others by $2/15$ each. Denote this weighted
+average by $\mathbb E_d$ and define
+\[
+ \mathcal T(X)=3\mathbb E_d\big[(D_d\otimes I_N)X(D_d\otimes I_N)\big].
+\]
+The preceding identities imply
+\[
+ \mathbb E_\xi\E\big(4G:\mathcal T(V)-3V:\mathcal T(V)-G:\mathcal T(G)\big)=o(1).
+\]
+Decompose matrices orthogonally according to their axis blocks
+into scalar, symmetric traceless and skew parts, indexed by $0,1,2$.
+Here transposition of the axis indices alone exchanges the blocks
+$X_{ab},X_{ba}$. Direct summation gives
+$5\mathcal T(X)_{ab}=\delta_{ab}\operatorname{Tr}_{\rm ax}X+X_{ab}+X_{ba}$,
+so the three eigenvalues are $1,2/5,0$. Also
+$\|V_1\|_{\rm F}^2=z^2/2+\|W\|_{\rm F}^2/6$,
+by symmetrizing the axis blocks and subtracting the scalar part.
+
+Use $\alpha=1/2+\sqrt5/3$. As in \eqref{eq:att-heat-alg}, bound
+\[
+ \|F_0\|_{\rm F}^2+3\alpha
+ \big(4G:\mathcal T(V)-3V:\mathcal T(V)-G:\mathcal T(G)\big)
+\]
+by completing the square, now only on the symmetric traceless part.
+The result is at most
+\[
+ -(\alpha-1)\|F_0\|_{\rm F}^2+4\alpha F_0:W
+ +\tfrac35\alpha z^2-\tfrac{14}5\alpha\|W\|_{\rm F}^2 .
+\]
+For $z>0$, divide by $qz$ as before. We have $r\le1$
+because $G\succeq vv^{\mathsf T}$. If $r\le5y/7$ the upper bound is
+maximized in $w$ at $1$, giving at most
+$y(4\alpha-2\sqrt{(11/5)\alpha(\alpha-1)})\le2+3/\sqrt5$.
+Otherwise, maximizing over all real $w$ gives
+\[
+ (1+3\alpha/7)y^2/r+(3/5)\alpha r
+ \le7/5+6\alpha/5<2+3/\sqrt5 .
+\]
+The case $z=0$ is immediate. Use \eqref{eq:att-heat-tr} and the
+box-averaged identity to obtain \eqref{eq:att-heat-dir}.
+
+\begin{proposition}\label{prop:att-transfer}
+Suppose also that an annealed bond family, of variance parameter $s$,
+is centered at $x$. Let $k\ge k_{\rm dir}$ and let $0\le u\le T$ parametrize
+the transfer
+\begin{equation}\label{eq:att-path}
+ (t,s,P,H)\longmapsto(t-u,s+u,P-kuI,H+kuI),
+ \qquad T\le t,\quad P\succeq kT I .
+\end{equation}
+All remaining parameters are fixed. For the soft pressure along this
+segment, denoted by $S_{N,\kappa}(u)$, one has
+\begin{equation}\label{eq:att-monotone}
+ \limsup_{\kappa\to\infty}\limsup_N
+ \big(S_{N,\kappa}(T)-S_{N,\kappa}(0)\big)\le0 .
+\end{equation}
+In particular the limiting soft value in \eqref{eq:att-id3} is
+nonincreasing along \eqref{eq:att-path} for every finite law.
+\end{proposition}
+
+\begin{proof}
+First restrict $u$ to $[a,b]\subset(0,T)$ and transfer an extra
+covariance $\Xi$ from the annealed to the quenched field as above,
+where $0<3\epsilon<k(T-b)$. At fixed $\xi$ let $S_{N,\kappa}(u,\xi)$
+denote this modified pressure, with $\mathcal O_N,M_N$ evaluated at
+the same parameters. Gaussian differentiation gives
+\begin{align}\label{eq:att-transfer-der}
+ \partial_u S_{N,\kappa}(u,\xi)
+ &=\frac{\beta^2}4
+ \left(\mathcal O_N-\frac1{N^2}\sum_i\E\langle |Y_i|^2\rangle^2
+                    -2k M_N\right).
+\end{align}
+Indeed each bond family produces the same Duhamel square, while the
+quenched family alone subtracts the square of the joint mean. The
+field variance derivatives cancel their common Duhamel term in exactly
+the same way. The subtracted diagonal accounts for the absence of
+self-bonds.
+
+At each $u$ apply \eqref{eq:att-heat-dir}. Its errors are uniform in $u$.
+Average \eqref{eq:att-transfer-der} over the box, integrate in $u$
+and use $2k\ge c_{\rm dir}$. This gives
+\[
+ \limsup_{\kappa\to\infty}\limsup_N
+ \mathbb E_\xi
+ \big(S_{N,\kappa}(b,\xi)-S_{N,\kappa}(a,\xi)\big)\le0 .
+\]
+The two endpoint pressures differ from their values at $\xi=0$ by
+at most $3\beta^2\epsilon/2$ each, since the derivative in $\xi_d$ is
+$-\beta^2\E|v_d|^2/2$ and $\sum_d D_d=3I$.
+For $k\ge k_*$ one can alternatively use just $\Xi=\xi I$ with
+$\xi$ uniform on $[0,\epsilon]$ and apply \eqref{eq:att-heat}. Send $\epsilon\downarrow0$ and then $a\downarrow0$,
+$b\uparrow T$. The derivative in \eqref{eq:att-transfer-der} is
+bounded independently of $N,\kappa$ by the spin norm bound.
+This proves \eqref{eq:att-monotone}, including when the final
+annealed covariance is singular.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CM} H.-B. Chen and J.-C. Mourrat.
+\emph{On the free energy of vector spin glasses with non-convex interactions}.
+\href{https://arxiv.org/abs/2311.08980}{arXiv:2311.08980}.
+\bibitem{CIM} H.-B. Chen, V. Issa and J.-C. Mourrat.
+\emph{Free energy of non-convex multi-species spin glasses with centered Ising spins}.
+\href{https://arxiv.org/abs/2606.16636}{arXiv:2606.16636}.
+\bibitem{Pan} D. Panchenko.
+\emph{Free energy in the mixed $p$-spin models with vector spins}.
+\href{https://arxiv.org/abs/1512.04441}{arXiv:1512.04441}.
+\bibitem{KW} S. Khatri, L. Lami and M. M. Wilde.
+\emph{Principles of Quantum Communication Theory: A Modern Approach}.
+\href{https://arxiv.org/abs/2011.04672}{arXiv:2011.04672}.
+
+
+
+
+\end{thebibliography}
+\end{document}

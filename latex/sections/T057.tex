@@ -1,0 +1,169 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\D}{\mathsf D}
+\allowdisplaybreaks
+\raggedbottom
+\title[Sharing spectra]{Which rare pressures survive reuse of the exchange spectrum?}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T057}\par\smallskip
+{\raggedright\Large\bfseries Which rare pressures survive reuse of the exchange spectrum?\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At a fixed exponential sample budget, we compute the least exponential rate of independent Gaussian spectra needed to preserve the extreme pressure when the remaining draws reuse spectra with fresh Haar eigenvectors. The threshold is precisely the spectral relative entropy of the Gaussian tilt. The angular rate is evaluated on a deterministic three-outlier orbit. Near the transition the spectral share rises from one half to one, with an explicit crossover as the moment power passes the Gaussian support change. We also compute the first positive angular coefficient for fixed power.
+\par\endgroup\smallskip
+
+\section{The sampling threshold}
+Use the notation and assumptions of \textup{[\BookPlace{T043}{T043}, \BookPlace{T055}{T055}]}. The law is GOE with off-diagonal variance $1/N$, $g=\beta/4$ on a sufficiently small right neighborhood of $g_c$, with Pauli triples and one real Gaussian per bond. Let
+\[
+ X_N=N^{-1}\log Z_g,\qquad L(p)=\lim_N N^{-1}\log\E Z_g^p .
+\]
+At a fixed $p\in(0,1)$ where $L$ is differentiable set
+\[
+ m=L'(p),\quad b=p m-L(p),\quad
+ \xi=X(t_p),\quad s_p=3I(\xi),\quad a_p=b-s_p .
+\]
+Here $t_p=g(\bar K_p-\int_p^1q_p)$ uses the scalar Gaussian saddle of \textup{[\BookPlace{P092}{P092}]} with a single diagonal entry, $\xi=t_p+1/t_p>2$, and
+$I(x)=\tfrac12\int_2^x\sqrt{z^2-4}\,\rd z$. Let $d_N(\xi)$ be the midpoint semicircle quantiles with the first three entries replaced by $\xi$. Denote by $\pi_N$ the Haar orbit with that spectrum.
+
+\begin{theorem}\label{t:sample}
+Under the hypotheses above,
+\begin{equation}\label{eq:orbitrate}
+ \lim_{\delta\downarrow0}\lim_N^* N^{-1}
+       \log\pi_N(|X_N-m|<\delta)=-a_p ,
+\end{equation}
+where the notation means both iterated upper and lower limits. In particular $a_p\ge0$.
+
+Fix $0\le s\le b$. Draw $\lfloor e^{Ns}\rfloor$ independent GOE spectra. At each spectrum draw $\lfloor e^{N(b-s)}\rfloor$ independent Haar rotations, with all angles conditionally independent. Let $M_N$ be the largest pressure per site obtained. Then
+\begin{itemize}
+ \item If $s\ge s_p$, $M_N\to m$ in probability.
+ \item If $s<s_p$, there is $\delta>0$ such that
+      $\Prob(M_N\ge m-\delta)\to0$ exponentially.
+\end{itemize}
+Thus the threshold for attaining the full independent-sample maximum is $s_p$. Equality is allowed.
+\end{theorem}
+
+\begin{proof}
+For the angular log moment per spin $B_N(q;d_N(\xi))$,
+\[
+ \limsup_N B_N(q;d_N(\xi))\le L(q)+3I(\xi)\quad (0<q<1)
+\]
+by restriction of the Gaussian integral to an arbitrarily small spectral tube about the list and the angular Lipschitz estimate, as in \textup{[\BookPlace{T043}{T043}]}. At $q=p$ equality and convergence hold by \textup{[\BookPlace{T043-t1.2}{T043}, Theorem 1.2]}. Consequently under $\pi_N$ tilted by $Z^p$, $X_N$ concentrates exponentially at $m$. Indeed apply Markov at $p\pm h$ and use the two secants of $L$. Removing the tilt on $|X_N-m|<\delta$ gives \eqref{eq:orbitrate} since the likelihood cost there is $a_p+O(p\delta)+o_N(1)$ per spin. This does not require identifying the full curve of angular moments at this fixed list.
+
+Each of the sampled matrices has Gaussian marginal law. The union bound and Markov at $p$ give
+$\limsup_N N^{-1}\log\Prob(M_N\ge m+\delta)\le-p\delta$ irrespective of dependence. For $s<s_p$, choose a fixed small tube $\mathcal U_N$ at $d_N(\xi)$ such that the GOE probability has upper exponent strictly below $-s$, using the finite extreme-eigenvalue bound \textup{[\BookPlace{T051}{T051}]}. With exponentially high probability none of the spectra lie there. Under the Gaussian tilt by $Z^p$ its complement has upper exponent $-c<0$ or smaller by \textup{[\BookPlace{T043}{T043}]}. Therefore the original probability of $X_N\ge m-\delta$ outside the tube has upper exponent at most $-b+p\delta-c$. A union bound over the entire sample set proves the second assertion for sufficiently small $\delta$.
+
+For the reverse direction take $s\ge s_p$ and fix any desired pressure tolerance $\delta>0$. Choose $\xi'<\xi$ with $\xi'>2$ sufficiently close to $\xi$, and choose a fixed tube around $d_N(\xi')$ so small that every list there changes $X_N$ by less than $\delta/2$ compared to $d_N(\xi)$, using the same rotation. This is the uniform operator Lipschitz estimate of \textup{[\BookPlace{T051}{T051}]}. The probability of that tube has lower exponent at least $-s'$ for $s'=3I(\xi')<s_p$. With probability tending to one, for every sufficiently small fixed $\eta>0$ there are at least $e^{N(s-s'-\eta)}$ sampled spectra inside it, by the variance bound for a binomial count. For each such list the conditional probability of reaching $m-\delta$ is at least $e^{-N(a_p+\eta)}$ for all large $N$, by \eqref{eq:orbitrate} at a smaller fixed window and the common-rotation estimate. Conditional independence across the rotations gives at least $e^{N(b-s'-2\eta)}$ trials with this lower bound. Since $b-s'-a_p=s_p-s'>0$, take $\eta$ small enough that the probability of no success tends to zero. The slight inward shift of the three outliers is what covers equality $s=s_p$.
+\end{proof}
+
+\section{Crossover of the spectral share}
+Let $\eps=gm(g)-1>0$ be defined using the integrated annealed response $m(g)$, separate from the exposed pressure $m$ above. Set
+\[
+ c=\sqrt{5/18}|\kappa|/m_c^2,\qquad a=3c^2,\qquad
+ r_{\rm G}=2a/3,\qquad A_4=3c^2/8 .
+\]
+The notation agrees with \textup{[\BookPlace{T037}{T037}]}. Throughout, take $N$ to infinity before either the power or temperature limit.
+
+\begin{theorem}\label{t:cross}
+Under the pressure and edge inputs of \textup{[\BookPlace{T037}{T037}, \BookPlace{T043}{T043}]}, for fixed $g$ and $p\downarrow0$,
+\[
+ \frac{s_p}b\longrightarrow\tfrac12.
+\]
+At $p=r\eps$ for fixed $r>0$ and $\eps\downarrow0$,
+\begin{equation}\label{eq:ratio}
+ \frac{s_p}b\ \longrightarrow\
+ \begin{cases}
+ \tfrac12,&0<r\le 2a/3,\\
+ \displaystyle\frac{2(1-a/(3r))^3}{2-a/r},&r\ge2a/3 .
+ \end{cases}
+\end{equation}
+The second expression increases strictly from $1/2$ to $1$. More precisely on that scale
+\begin{align*}
+ t_p-1&=\eps^2 T(r)+O_r(\eps^3),&
+ \xi-2&=\eps^4 T(r)^2+O_r(\eps^5),\\
+ s_p&=2T(r)^3\eps^6+O_r(\eps^7),&
+ b&=r^2H_{\rm G}'(r)\eps^6+O_r(\eps^7),\\
+ T(r)&=\begin{cases}3r^2/(8a),&r\le 2a/3,\\ r/2-a/6,&r\ge 2a/3,\end{cases}
+ &H_{\rm G}(r)&=\begin{cases}27r^5/(640a^3),&r\le 2a/3,\\
+ a^2/30+(r^2-ar)/8,&r\ge 2a/3.\end{cases}
+\end{align*}
+\end{theorem}
+\begin{proof}
+The first assertion follows from \textup{[\BookPlace{T043-t1.2}{T043}, Theorem 1.2]}. For the second, write $x$ for the lower endpoint of the Gaussian inverse mass and use the initial equations of \textup{[\BookPlace{T037}{T037}]}. Their notation gives
+\[
+ t_p^2-1=\int_0^x (1-v/x)B_p(v)(p-A_p(v))\,\rd v ,
+\]
+by integrating the moment curvature against the linear weight and using the two endpoint contacts. There is no need to impose that the right endpoint derivative vanish on a constant path. By \textup{[\BookPlace{T037-s3}{T037}, Section 3]}, on this interval $B_p=2g_c+O(\eps)$, $A_p(v)=a g_c v+O(\eps v)$, and $x=(\eps/g_c)z+O_r(\eps^2)$, $z=\min(1,3r/(2a))$. Consequently
+\[
+ t_p-1=\tfrac12\eps^2 z(r-az/3)+O_r(\eps^3).
+\]
+Use $\xi-2=(t_p-1)^2/t_p$ and $3I(2+y)=2y^{3/2}(1+O(y))$. The total cost is $p^2(L(p)/p)'$, giving its expression by the power derivative in \textup{[\BookPlace{T037}{T037}]}. Substitution proves \eqref{eq:ratio}. In the second case the logarithmic derivative with respect to $w=a/r$ equals $1/(2-w)-1/(1-w/3)<0$ on $0<w<3/2$, proving strict increase with $r$.
+\end{proof}
+
+
+\section{Angular cost on the moving orbit at fixed power}
+\begin{theorem}\label{th:four}
+For each $p_+<1$ and sufficiently large $\Lambda$, in the range $\Lambda\eps\le p\le p_+$ write $v=p/(2-p)$. Under the same hypotheses as in \textup{[\BookPlace{T052}{T052}, \BookPlace{T043}{T043}]},
+\begin{equation}\label{eq:four}
+ a_p=4 A_4 v^2(1+v)^2\eps^4+O(v\eps^5+\eps^6).
+\end{equation}
+In particular at fixed power the coefficient is $(1+v)^4$ times that of the forward entropy on the ordinary semicircle, assuming its fractional expansion of \textup{[\BookPlace{T021}{T021}, \BookPlace{T033}{T033}]}. For $p/\eps\to\infty$, $p\le p_+$, the share $s_p/b$ tends to one.
+\end{theorem}
+\begin{proof}
+Use the uniform static expansion of \textup{[\BookPlace{T052-t2.1}{T052}, Lemma 2.1]}. The Gaussian saddle of \textup{[\BookPlace{P092}{P092}]} is static in this range after increasing $\Lambda$, since $u=A$ on any interval of nonconstant support would violate $u\ge p$ by $A(t)=O(\eps)$ there. Its thermal and static equations agree with the nonzero branch in \textup{[\BookPlace{T052}{T052}]}, which is locally unique by the divided static implicit equation. In the notation there let $k=\kappa/m_c^2$, $\lambda=1-v^2$, $J_\ell=J_0-3-5k/4$ and
+\[
+ B=3-3p+p^2-\tfrac53(1-p)k+\tfrac5{18}k^2.
+\]
+Here $J_0=\langle\ell_0,\mathcal H^{-1}\ell_0\rangle$ is the thermal quadratic form. Put $d=q_p(p)$, $\mu=\mu_g(K_p)$, $w=\mu g^2d$. Then $t_p=g\bar K_p-(1-p)g d$. From \textup{[\BookPlace{T052}{T052}]},
+\begin{align*}
+ g\bar K_p&=1+\eps-\tfrac23\lambda\langle\ell_0,\mathcal H^{-1}\ell\rangle\eps^2
+                +O(\eps^3),\\
+ 0&=2\eps-(3+\tfrac43\lambda J_\ell)\eps^2-(2-p)w+B w^2+O(\eps^3).
+\end{align*}
+The first line follows by applying $g$ times the integrated diagonal to the thermal displacement. For the second use the expansion of $1-(g\mu)^{-2}$. Since $g d=w/(g\mu)$ and $g\mu=1+\eps+O(\eps^2)$, solving gives
+\[
+ g d=\frac{2\eps}{2-p}+
+ \left[-\frac{5+4\lambda J_\ell/3}{2-p}+\frac{4B}{(2-p)^3}\right]\eps^2
+   +O(\eps^3).
+\]
+Using $\langle\ell_0,\mathcal H^{-1}\ell\rangle=J_\ell+3/2+5k/4$ as in \textup{[\BookPlace{T055}{T055}]} yields $t_p=1+v\eps+T_2(v)\eps^2+O(\eps^3)$ with
+\[
+ T_2(v)=\frac{v-1}{36}
+ \big(24J_0v(v+1)+5k^2(v+1)^2-54v^2-36v\big).
+\]
+
+To avoid a loss of uniformity near $v=0$, retain the cubic term from the shift in $t_p$ when expanding the spectral entropy. In fact,
+\begin{align*}
+ s_p&=3I(X(t_p))
+  =2v^3\eps^3+(6v^2 T_2(v)-3v^4)\eps^4
+                 +O(v\eps^5+\eps^6),\\
+ b&=2v^3\eps^3+2v^2(-C'(v)-G'(v))\eps^4+O(v^2\eps^5),
+\end{align*}
+where $C(v)=3(1-4v^2+3v^4)/8-J_0(1-v^2)^2/2$ and $G(v)=A_4(1-v)(1+v)^3$. The first expression uses the Taylor expansion $3I(X(1+y))=2y^3-3y^4+O(y^5)$, and the second uses $p^2\partial_p=2v^2\partial_v$ and the differentiated expansion in \textup{[\BookPlace{T052}{T052}]}. The fourth-order difference simplifies to
+\[
+ 2v^2(-C'(v)-G'(v))-6v^2T_2(v)+3v^4
+     =5k^2 v^2(1+v)^2/12=4A_4v^2(1+v)^2 .
+\]
+This proves the formula with remainder $O(v\eps^5+\eps^6)$, which is $o(v^2\eps^4)$ along $p/\eps\to\infty$. For the ordinary semicircle the fixed-power cumulant of \textup{[\BookPlace{T021}{T021}, \BookPlace{T033}{T033}]} and convex secants give coefficient $A_4p^2$ in the forward entropy. Dividing gives the stated factor. Finally $b\sim 2v^3\eps^3$ along $p/\eps\to\infty$, so the angular share tends to zero.
+\end{proof}
+
+\paragraph{Interpretation.}
+At fixed power the Haar cost of the exposed pressure on the three-outlier spectrum exceeds the leading angular entropy of the same power on the semicircle. These quantities use different observed pressures and different underlying spectra. The sampling theorem uses the former. The latter alone cannot give the cost of reusing spectra for extreme samples.
+
+
+\end{document}

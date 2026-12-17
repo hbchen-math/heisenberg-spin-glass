@@ -1,0 +1,310 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ve}{\mathcal E}
+\newcommand{\bi}{\boldsymbol\sigma}
+\newcommand{\as}{\operatorname{arcosh}}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\vp}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\title[Entropy costs for the Heisenberg glass]{Entropy costs for exchange fluctuations in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N002}\par\smallskip
+{\raggedright\Large\bfseries Entropy costs for exchange fluctuations in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound the half-time exchange correlation of a qubit state by the asymptotic rank of its density matrix. A small number of local measurements on a purification reduces the problem to the maximal overlap of a two-qubit marginal with a Bell vector. A nonlinear logarithmic Sobolev inequality controls this overlap. The resulting pressure bound holds on every convergent subsequence. The thermal factorization in \BookPlace{P137}{P137} and \BookPlace{P133-s5}{P133, Section~5} gives a stronger estimate by applying the spectral comparison before squaring the one-site correlations. We give asymptotically extremal states for the half-time estimate and distinguish its sharpness from saturation of the pressure bound.
+\par\endgroup\smallskip
+
+
+\section{Results}\label{sec:main}
+For $n$ qubits write $A_{ij}:=\bi_i\cdot\bi_j=2U_{ij}-I$, where $\bi$ denotes the Pauli matrices and $U_{ij}$ exchanges two factors. Let
+\begin{equation*}
+ H_n:=\frac1{\sqrt n}\sum_{i<j}G_{ij}A_{ij},\qquad
+ P_n(g):=\frac1n\E\log\Tr e^{gH_n},\qquad g=\beta/4 ,
+\end{equation*}
+with independent standard real Gaussians $G_{ij}$, one per unordered pair. All traces are ordinary. Put $b:=\log 2$ and use natural logarithms. A density matrix $\rho$ has entropy $S(\rho):=-\Tr\rho\log\rho$ and deficit $R(\rho):=b-S(\rho)/n$.
+
+For $r\in[0,b]$, let $m=m(r)\in[0,1]$ and $t=t(r)$ be specified by
+\begin{equation*}
+ r=b-h_2((1-m)/2),\qquad t=\sqrt{1-m^2},
+ \qquad h_2(x):=-x\log x-(1-x)\log(1-x) .
+\end{equation*}
+For $x\in(0,1)$ put $L(x):=\sqrt{1-x^2}/\as(1/x)$, with $L(0)=0$ and $L(1)=1$. Define
+\begin{align}
+ v_0(r)&:=\tfrac32 L\big((1+2t^2)/3\big),\label{eq:v0}\\
+ v_1(r)&:=\tfrac14\left(1+2t^2+3 L\big((1+2t)/3\big)\right).\label{eq:v1}
+\end{align}
+Both are nonincreasing, and $v_1\le v_0$. Write $P$ for any subsequential limit of $P_n$ on $[0,\infty)$ and define the constrained energy
+\begin{equation*}
+ \ve(r):=\inf_{g>0}\frac{P(g)-b+r}{g}.
+\end{equation*}
+Its martingale interpretation is in \textup{[\BookPlace{N014}{N014}]}. We only use ordinary convex duality.
+
+\begin{theorem}\label{thm:main}
+With $v=v_0$ one has
+\begin{align}
+ P'(g)/g &\le v\big(b-P(g)+gP'(g)\big) \quad
+   \text{at each differentiability point } g>0,\label{eq:diff}\\
+ \ve(r)^2&\le 2\int_0^r v(s)\dd s,\label{eq:integral}\\
+ P(g)&\le b+\max_{0\le r\le b}
+ \left\{g\sqrt{2\int_0^r v(s)\dd s}-r\right\}.\label{eq:pressure}
+\end{align}
+Using in addition the thermal word theorem of \textup{[\BookPlace{P137}{P137}, \BookPlace{P133-s5}{P133}, Section 5]}, these estimates hold with $v=v_1$. In particular, with this input the ground energy in spin-$\bi/2$ units satisfies
+\begin{equation}\label{eq:ground}
+ \limsup_n\frac{\E\lambda_{\max}(H_n)}{4n}
+ \le \frac14\sqrt{2\int_0^b v_1(s)\dd s}
+ \le \frac14\sqrt{2\log 2+\frac23\,\mathsf G-\frac12}<0.306 ,
+\end{equation}
+where $\mathsf G:=\sum_{j\ge0}(-1)^j/(2j+1)^2$ is Catalan's constant.
+\end{theorem}
+
+The first proof uses a rank cutoff and no dynamical pinning theorem. The second uses the preservation of thermal words and the entropy estimate for the \emph{same} conditional states. Neither argument assumes an individual response with simultaneous stationary and minimizing properties. No equality in \eqref{eq:pressure} is asserted. Section~\ref{sec:sharp} discusses the scope of the bounds.
+
+\section{A two-qubit estimate}\label{sec:bell}
+Identify a unit vector on two copies of $k$ qubits with a matrix $X$ by $\sum_{a,c} X_{ac}|a\rangle|c\rangle$, so $\Tr XX^*=1$. Let $\tau$ be the mean of its $k$ two-qubit marginals, each pairing the same position in both copies. Set
+\begin{equation*}
+ r_X:=b-S(XX^*)/k,\qquad
+ T_{ab}:=\Tr\tau(\sigma^a\otimes\sigma^b),\qquad 1\le a,b\le3 .
+\end{equation*}
+We use $|T|$ for the Frobenius norm.
+
+\begin{lemma}\label{lem:bell}
+The overlap of $\tau$ with every maximally entangled unit vector is at most $(1+t(r_X))/2$. Consequently,
+\begin{equation}\label{eq:bell}
+ |T|^2\le 1+2t(r_X)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D_i X:=(I_i/2)\otimes\Tr_i X$. In the above vectorization this orthogonal projection projects pair $i$ onto $\Phi=(|00\rangle+|11\rangle)/\sqrt2$. For $X\ge0$, Beigi's nonlinear logarithmic Sobolev inequality \cite[Theorem 2, (6)--(7)]{B} gives
+\begin{equation}\label{eq:lsi}
+ \frac1k\sum_i \left(1-\|\mathcal D_i X\|_2^2\right)
+ \ \ge\ \frac{1-t(r_X)}2 .
+\end{equation}
+Here $\|\cdot\|_2$ is the ordinary Hilbert--Schmidt norm. Indeed the generator is $\sum_i(I-\mathcal D_i)$ on matrices. Dividing Beigi's normalized trace entropy of $X^2$ by $k$ times the normalized trace of $X^2$ gives $r_X$.
+
+For arbitrary $X$, write $X=U|X|$ with $U$ unitary. For each unitary $Y$,
+\begin{equation*}
+ \Re\Tr X^*YXY^*
+ \le \tfrac12\left(\Tr |X|Y|X|Y^*+\Tr |X^*|Y|X^*|Y^*\right).
+\end{equation*}
+This follows by Hilbert--Schmidt Cauchy--Schwarz on $|X|^{1/2}U^*YU|X|^{1/2}$ and $|X|^{1/2}Y|X|^{1/2}$. Average over the identity and the three Pauli matrices at $i$, which realize $\mathcal D_i$ by conjugation. Since $|X|^2$ and $|X^*|^2$ have the same spectrum, \eqref{eq:lsi} follows in general, also as in \cite[Lemma 7]{B}. Its left side equals $1-\langle\Phi,\tau\Phi\rangle$. Replacing $X$ by $W^{\otimes k}X$ for a one-qubit unitary $W$ preserves $r_X$ and ranges over all maximally entangled vectors in this overlap.
+
+Average $\tau$ with $(\sigma^2\otimes\sigma^2)\overline{\tau}(\sigma^2\otimes\sigma^2)$. The result $\tau_0$ has zero one-qubit Bloch vectors and the same $T$, since conjugation by the antiunitary spin flip changes the sign of each Pauli matrix. Its overlaps with maximally entangled vectors are unchanged since their projectors also have zero one-qubit Bloch vectors. Proper rotations on the two qubits bring $T$ to signed diagonal form by singular value decomposition. They are implemented by local unitaries. In these coordinates $\tau_0$ is a linear combination of $I$ and the three commuting $\sigma^a\otimes\sigma^a$, with a common Bell eigenbasis. Thus its eigenvalues are bounded by $p:=(1+t(r_X))/2$. Since $p\ge1/2$, the largest sum of squares under this cap and unit sum is $p^2+(1-p)^2$, by filling the largest coordinate first. The Pauli expansion gives $(1+|T|^2)/4=\Tr\tau_0^2$, proving \eqref{eq:bell}.
+\end{proof}
+
+\section{Half-time exchange fluctuations}\label{sec:midpoint}
+For $0<s<1$ define
+\begin{align*}
+ C_s(\rho)&:=\frac1{n^2}\sum_{i<j}\Tr\rho^{1-s}A_{ij}\rho^s A_{ij},\\
+ V(\rho)&:=\int_0^1 C_s(\rho)\dd s-\frac1{n^2}\sum_{i<j}(\Tr\rho A_{ij})^2 .
+\end{align*}
+The values at endpoints of the integral are immaterial. The spectral definition allows singular states.
+
+\begin{proposition}\label{prop:rank}
+Suppose $\rho_n$ has rank at most $\exp(n(b-r+o(1)))$ for some $r\in[0,b]$. Then
+\begin{equation}\label{eq:half}
+ \limsup_n C_{1/2}(\rho_n)\le \tfrac12(1+2t(r)^2).
+\end{equation}
+For arbitrary states,
+\begin{equation}\label{eq:arbitrary}
+ C_{1/2}(\rho)\le \tfrac32-R(\rho)/b+O(n^{-1/3})
+\end{equation}
+with an absolute constant.
+\end{proposition}
+
+\begin{proof}
+Start from $X=\sqrt\rho$ on the doubled space. Write $B_i^{ab}=\sigma_i^a\otimes\sigma_i^b$. The exchange $A_{ij}$ is real symmetric, so vectorization gives
+\begin{equation*}
+ C_{1/2}(\rho)=\frac1{n^2}\sum_{i<j}\sum_{a,b=1}^3\langle X,B_i^{ab}B_j^{ab}X\rangle .
+\end{equation*}
+On each physical qubit consider the six outcomes $(a,\delta)$ with effects $(I+\delta\sigma^a)/6$ for $a=1,2,3$ and $\delta=\pm1$. On a doubled site use the product measurement. This defines a joint classical law of outcomes $Y_i$ over all positions. The bounded reporter $9\delta\delta'$ times the indicator of axes $(a,b)$ has mean equal to the expectation of $B_i^{ab}$. Products of these reporters give the corresponding expectations at distinct positions.
+
+Set $\ell=\lceil n^{2/3}\rceil$ for large $n$. Sample $j$ uniformly from $\{0,\ldots,\ell-1\}$, reveal outcomes at the first $j$ positions of a uniform ordering, and denote the record including those positions by $o$. For two fresh distinct uniform positions $i,l$ the mean conditional mutual information of $Y_i,Y_l$ given this record is at most $\log(36)/\ell$. Indeed take a uniform distinguished $i$ and a random ordered list of $\ell$ other positions. At each fixed list, the sum of the $\ell$ successive information gains about $Y_i$ is at most its entropy $\log(36)$. Average over the list and the stopping index. This is exactly the sampling above. Pinsker's inequality and Cauchy--Schwarz now bound the mean absolute conditional covariance of each reporter pair by $81\sqrt{2\log(36)/\ell}$.
+
+The unmeasured doubled sites have a conditional unit vector $X_o$, since each effect used was rank one. It is obtained by contractions separately on the two copies and normalization. Write $T_o,r_o$ as in Section~\ref{sec:bell} for this vector on $n-j$ pairs. Conditional means are exactly expectations in this vector. For fixed $o$, replacing the average over distinct unmeasured sites of the product of their conditional means by the square of their average costs $O((n-j)^{-1})$, since each mean is in $[-1,1]$. The unrevealed outcomes have their original law on averaging out the record at fixed positions. It follows that
+\begin{equation}\label{eq:decouple}
+ C_{1/2}(\rho)
+ =\frac{n-1}{2n}\E|T_o|^2+O(n^{-1/3})
+ \le \tfrac32-\E m(r_o)^2+O(n^{-1/3}) .
+\end{equation}
+The expectation here is over the auxiliary measurements and locations only. The conditional vector need not be the canonical purification of its left marginal.
+
+Under the rank assumption, each $X_o$ has rank no larger than $\sqrt{\rho_n}$, since the contractions are separate. Hence $r_o\ge b-\log(\operatorname{rank}\rho_n)/(n-j)\ge r-o(1)$, uniformly over all records of positive probability. Continuity and monotonicity prove \eqref{eq:half}. In general, at fixed positions and $j$, the average of $X_oX_o^*$ over the outcomes is the reduction of $\rho$ to the unmeasured positions. By entropy concavity and the triangle inequality for entropy its entropy is at most $S(\rho)+jb$ and bounds the mean conditional entropy from above. Thus $\E r_o\ge R(\rho)-O(n^{-1/3})$. Since
+\begin{equation*}
+ r=\sum_{d\ge1}\frac{m(r)^{2d}}{2d(2d-1)}\le b\,m(r)^2,
+\end{equation*}
+equation \eqref{eq:decouple} proves \eqref{eq:arbitrary}.
+\end{proof}
+
+\section{Spectral comparison}\label{sec:spectral}
+For $0\le s\le1$ and $0<x\le1$ define
+\begin{equation*}
+ f_s(x):=x\cosh\left((1-2s)\as(1/x)\right).
+\end{equation*}
+Extend by continuity in $x$ to zero. Each $f_s$ is increasing in the weak sense and concave. For $a=|1-2s|\le1$ the function $u\mapsto\cosh(a\as u)$ on $[1,\infty)$ is concave by differentiation, using $\tanh(az)\ge a\tanh z$ for $z\ge0$. Taking its perspective gives concavity of $f_s$. Monotonicity follows since $\cosh(az)/\cosh z$ decreases in $z$. Direct integration gives
+\begin{equation}\label{eq:f}
+ \int_0^1 f_s(x)\dd s=L(x),\qquad
+ \int_0^1 f_s(x)^2\dd s=\tfrac12(x^2+L(x)).
+\end{equation}
+In particular $L$ is increasing and concave. Also $f_s(x)^2\le f_s(x^2)$ by applying the preceding concavity on $[1,\infty)$ to $1$ and $\cosh(2z)$ with equal weights, where $x=1/\cosh z$. Taking $x=\sqrt{(1+2t^2)/3}\ge(1+2t)/3$ proves $v_1\le v_0$ by \eqref{eq:f}.
+
+In an eigenbasis of a density $\rho$, the symmetrized spectral coefficient at eigenvalues $p,q$ with $p+q>0$ is
+\begin{equation*}
+ \frac{p^{1-s}q^s+q^{1-s}p^s}{2}
+ =\frac{p+q}2 f_s\left(\frac{2\sqrt{pq}}{p+q}\right),\qquad 0<s<1 .
+\end{equation*}
+For $M(\rho):=n^{-2}\sum_{i<j}\Tr\rho A_{ij}^2$, Jensen's inequality with weights $(p+q)|(A_{ij})_{pq}|^2/2$ over all pairs and eigenvectors gives
+\begin{equation}\label{eq:coarse}
+ V(\rho)\le M(\rho)L\left(C_{1/2}(\rho)/M(\rho)\right),\qquad
+ M(\rho)\le \tfrac32(1+1/n).
+\end{equation}
+The last bound uses $\sum_{i<j}A_{ij}^2=\tfrac32 n(n+1)I-(\sum_i\bi_i)^2$, by $A_{ij}^2=3I-2A_{ij}$. The perspective on the right is increasing in both arguments $M$ and $C_{1/2}$, by concavity and $L(0)=0$.
+
+For the stronger comparison take any faithful $n$-qubit density $\gamma$. Form the Hermitian matrix
+\begin{equation*}
+ K^{ab}(s):=\frac1n\sum_i\Tr\gamma^{1-s}\sigma_i^a\gamma^s\sigma_i^b,\qquad
+ D(s):=\Re K(s).
+\end{equation*}
+The real part is entrywise. Let $k_1\ge k_2\ge k_3$ be the eigenvalues of $D(1/2)$. For any real unit vector $w$, the Pauli matrix $w\cdot\bi_i$ is a Hermitian unitary. The spectral representation above has total weight one for this test after averaging over sites. Consequently,
+\begin{equation*}
+ 0\le w^{\mathsf T}D(s)w\le f_s\big(w^{\mathsf T}D(1/2)w\big)\le1 .
+\end{equation*}
+In particular $k_j\in[0,1]$. By the min--max principle the $j$-th largest eigenvalue of $D(s)$ is at most $f_s(k_j)$, using the span of the last $4-j$ eigenvectors of $D(1/2)$. No matrix concavity assertion is needed.
+
+For $X=\sqrt\gamma$, $K(1/2)$ is real by cyclicity, and equals the matrix $T$ in Section~\ref{sec:bell} up to the sign of its second column, due to transposition. The overlap with $\Phi$ is $(1+\tr K(1/2))/4$. Lemma~\ref{lem:bell} therefore gives, with $t=t(R(\gamma))$,
+\begin{equation*}
+ \sum_j k_j\le1+2t,\qquad \sum_j k_j^2\le1+2t^2 .
+\end{equation*}
+It follows from \eqref{eq:f} and concavity of $L$ that
+\begin{align}
+ \frac12\int_0^1\sum_{a,b=1}^3 K^{ab}(s)^2\dd s
+ &\le \frac12\int_0^1\tr D(s)^2\dd s
+ \le \frac14\sum_j\left(k_j^2+L(k_j)\right)
+ \le v_1(R(\gamma)).\label{eq:fine}
+\end{align}
+The first expression involves ordinary squares. Opposite off-diagonal entries are conjugates, and their imaginary parts contribute a nonpositive term. This estimate allows complex thermal matrices.
+
+\section{The Gibbs state and the slope}\label{sec:gibbs}
+Write $\rho_g=e^{gH_n}/\Tr e^{gH_n}$ and $p_n(g):=n^{-1}\log\Tr e^{gH_n}$. Differentiation and Gaussian integration by parts give
+\begin{equation}\label{eq:ibp}
+ P_n'(g)=\E\Tr\rho_g H_n/n=g\,\E V(\rho_g) .
+\end{equation}
+Indeed the derivative of $\Tr\rho_g A_{ij}$ in $G_{ij}$ is $g/\sqrt n$ times its logarithmic-mean variance. At fixed $n$ all needed integrals are finite by boundedness of the exchange observables and finite moments of $\|H_n\|$. By \eqref{eq:coarse}, $0\le P_n'(g)\le\tfrac32(1+1/n)g$. Thus there are subsequential limits locally uniformly on $[0,\infty)$. Fix one such sequence and write $P$ for its limit. At a differentiability point $g>0$ of $P$, convexity gives $P_n'(g)\to P'(g)$. Set $e:=P'(g)$ and $r:=b-P(g)+ge\in[0,b]$, the latter by the mean Gibbs entropy identity. At each fixed $u\ge0$, $p_n(u)\to P(u)$ in probability by Gaussian concentration, since the squared Lipschitz constant is bounded by $9u^2\binom n2/n^3$.
+
+\smallskip
+\noindent\emph{The bound with $v_0$.}
+Sample an eigenvalue $h$ of $H_n$ under $\rho_g$. Then $h/n\to e$ in joint probability. Indeed for $a>0$ the conditional probability of $h/n\ge e+\vp$ is bounded by
+\begin{equation*}
+ \exp\{n(p_n(g+a)-p_n(g)-a(e+\vp))\}.
+\end{equation*}
+Take $a$ small enough to make the limiting exponent per site negative and use also the bound with $g-a$ for the other tail. The sampled Gibbs eigenvalue $\lambda$ therefore satisfies $-n^{-1}\log\lambda\to b-r$ in probability. For fixed $\vp>0$, project $\rho_g$ onto eigenvalues $\lambda\ge e^{-n(b-r+\vp)}$ and normalize, using a pure state if the retained mass is zero. The omitted mass tends to zero in mean, so the square roots before and after truncation differ by $o(1)$ in mean Hilbert--Schmidt norm. For positive retained mass $w$ their squared distance is $2-2\sqrt w$. The change in $\E C_{1/2}$ is $o(1)$ by the uniform operator bound on the doubled exchange average. Proposition~\ref{prop:rank} applies to the truncated states with deficit $(r-\vp)_+$, uniformly by its proof. Sending $\vp\downarrow0$ gives
+\begin{equation*}
+ \limsup_n\E C_{1/2}(\rho_g)\le\tfrac12(1+2t(r)^2).
+\end{equation*}
+Use \eqref{eq:coarse} with $M$ increased to its deterministic bound, Jensen for $L$ and \eqref{eq:ibp}. This proves \eqref{eq:diff} with $v_0$.
+
+\smallskip
+\noindent\emph{The bound with $v_1$.}
+Use the conditional states $\gamma$ from \textup{[\BookPlace{P137}{P137}, \BookPlace{P133-s1}{P133}, Sections 1 and 5]}, under the joint law of the disorder, the random settings and the weighted records. Its bounded-support hypothesis holds with the contractions $A_{ij}/3$ and coefficients $3g/\sqrt n$, whose squared sums at a site and at a pair are bounded by $9g^2$ and $9g^2/n$. The first input is
+\begin{equation*}
+ d_n:=n^{-1}\Tr\gamma(\log\gamma-\log\rho_g)\ge0,\qquad \E d_n\longrightarrow0.
+\end{equation*}
+The Gibbs inequality gives
+\begin{equation*}
+ p_n(g\pm a)\ge p_n(g)-d_n\pm a\Tr\gamma H_n/n,\qquad 0<a<g .
+\end{equation*}
+Using both signs for fixed $a$ and then sending $a\downarrow0$ gives $\Tr\gamma H_n/n\to e$ in probability. Hence $R(\gamma)=b-p_n(g)+g\Tr\gamma H_n/n+d_n\to r$ in probability.
+
+The second input for these same states is the preservation and factorization of each ordered two-site word. Apply it at sites $i\ne j$ to the marks $\sigma_i^a,\sigma_j^a$ at height zero and $\sigma_i^b,\sigma_j^b$ at height $s$. With the convention $\alpha_{-\mathrm i s}^\gamma(B)=\gamma^s B\gamma^{-s}$ these are precisely the terms in $C_s$. Their averages are preserved up to $o(1)$ in expectation, and the conditional expectation of the word factors into the two one-site expectations up to $o(1)$ in mean absolute value over the sampled sites and records. Each factor has absolute value at most one by trace H\"older. Replacing distinct sites by sampling with replacement costs $O(1/n)$, whence
+\begin{equation*}
+ \E C_s(\rho_g)=\tfrac12\E\sum_{a,b=1}^3 K^{ab}(s)^2+o(1).
+\end{equation*}
+Here $K$ is formed from $\gamma$. Integrate by bounded convergence, discard the nonnegative static subtraction when upper bounding $V$, and apply \eqref{eq:fine}. Since $v_1$ is bounded continuous, $\E v_1(R(\gamma))\to v_1(r)$. Equation~\eqref{eq:ibp} proves \eqref{eq:diff} with $v_1$.
+
+\section{Integration across corners}\label{sec:corners}
+By definition $\ve$ is nonnegative, nondecreasing and concave. The bound on $P_n'$ gives $\ve(r)\le\sqrt{3r}$, hence continuity at zero. Concavity and monotonicity give continuity up to $b$. At any $g>0$ put
+\begin{equation*}
+ e_+:=P'_+(g),\qquad r_+:=b-P(g)+g e_+ .
+\end{equation*}
+Approximate $g$ from the right by differentiability points. By convexity their derivatives converge to $e_+$, so \eqref{eq:diff} yields $e_+/g\le v(r_+)$, with $r_+\in[0,b]$. The supporting line of $P$ with slope $e_+$ gives $\ve(r_+)=e_+$. Thus
+\begin{equation}\label{eq:dual}
+ P(g)=b+\max_{0\le r\le b}\{g\ve(r)-r\}.
+\end{equation}
+Every maximizing $r$ has $\ve(r)\le e_+$ since its affine function of $g$ is a lower support of $P$. Therefore $r\le r_+$ as well.
+
+At an interior differentiability point of $\ve$ with $\ve'(r)>0$, take $g=1/\ve'(r)$. Concavity makes $r$ a maximizer in \eqref{eq:dual}. Monotonicity of $v$ now gives
+\begin{equation*}
+ \ve(r)\ve'(r)=\ve(r)/g\le e_+/g\le v(r_+)\le v(r).
+\end{equation*}
+This holds trivially when the derivative vanishes. Integrate on compact interior intervals using local absolute continuity and then use continuity at the endpoints. This proves \eqref{eq:integral} and \eqref{eq:pressure} even if $P$ has corners.
+
+For \eqref{eq:ground}, take a subsequence realizing the upper limit of the energies and a further subsequence with pressure limit $P$. Use $\E\lambda_{\max}(H_n)/n\le P_n(g)/g$ and let $g\to\infty$. The tangent bound $L(x)\le 1-\tfrac23(1-x)$ follows from concavity and the expansion at $x=1$. Thus
+\begin{equation*}
+ v_1(r)\le\tfrac23+\tfrac13t(r)+\tfrac12t(r)^2 .
+\end{equation*}
+With $\mathrm dr=\at(m)\dd m$, integration gives
+\begin{equation*}
+ \int_0^b t(r)^2\dd r=\frac{2b-1/2}{3},\qquad
+ \int_0^b t(r)\dd r=\mathsf G-\tfrac12 .
+\end{equation*}
+For the first equality integrate by parts using the primitive $m-m^3/3-2/3$ vanishing at $1$. For the second substitute $m=\sin\theta$ and integrate by parts using a primitive of $\cos^2\theta$ vanishing at $\pi/2$. The result is $\tfrac12\int_0^{\pi/2}x/\sin x\dd x-\tfrac12$. Integrating once more gives $-\int_0^{\pi/4}\log\tan y\dd y-\tfrac12=\mathsf G-\tfrac12$ by the substitution $u=\tan y$ and the geometric series for $1/(1+u^2)$. This proves \eqref{eq:ground}, using for example $\mathsf G<0.9161$ by the alternating series and $\log2<0.6932$.
+
+\section{Sharpness of the half-time comparison}\label{sec:sharp}
+The cap \eqref{eq:half} can be attained even with negligible static subtraction in $V$. This construction is independent of the couplings.
+
+\begin{proposition}
+For each $r\in[0,b]$ along the sizes $n=2^d$ there are density matrices with $R(\rho_n)\to r$, rank at most $\exp(n(b-r+o(1)))$, and
+\begin{equation*}
+ C_{1/2}(\rho_n)\longrightarrow \tfrac12(1+2t^2),\qquad
+ V(\rho_n)\longrightarrow\tfrac12(1+t^2+L(t)),\qquad t=t(r).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Use the subsequence $n=2^d$ and the $n$ sign rows $\eta$ of the Walsh matrix with entries $(-1)^{u\cdot v}$ for $u,v\in\{0,1\}^d$, dot product modulo two. Distinct rows differ in $n/2$ entries and distinct columns are orthogonal. Put
+\begin{equation*}
+ \rho_\eta:=\bigotimes_{i=1}^n\frac{I+m\eta_i\sigma^3}2,\qquad
+ \rho_*:=\frac1n\sum_\eta \rho_\eta,\qquad m=m(r).
+\end{equation*}
+The mixture has entropy between $n(b-r)$ and $n(b-r)+\log n$ by concavity and the entropy of mixing. For $i\ne j$, $\Tr\rho_*A_{ij}=0$ by column orthogonality.
+
+For each fixed $0<s<1$, write $q_\eta$ for the diagonal probabilities of $\rho_\eta$. In the matrix-entry formula for $C_s$, the coefficient of $|(A_{ij})_{xy}|^2$ for $\rho_*$ is at least $n^{-1}\sum_\eta q_\eta(x)^{1-s}q_\eta(y)^s$ by H\"older. It is at most the same sum with all ordered row pairs $\eta,\eta'$ in the two factors by subadditivity of fractional powers. If $\eta\ne\eta'$ and $m>0$, summing over $x,y$ gives at most $9 f_s(t)^{n/2-2}$ for each such cross term, before the factor $1/n$. Indeed outside $\{i,j\}$ the operator is the identity and every disagreeing position gives the factor $f_s(t)<1$. On the two remaining positions trace H\"older gives the bound $9$. Thus
+\begin{equation*}
+ C_s(\rho_*)=\frac1n\sum_\eta C_s(\rho_\eta)+o(1).
+\end{equation*}
+For $m=0$ equality holds directly.
+
+By product factorization each $C_s(\rho_\eta)$ equals $\tfrac12\sum_{a,b}K^{ab}(s)^2+O(1/n)$ computed in that product state. Its one-site diagonal entries are $f_s(t),f_s(t),1$, by the two eigenvalues $(1\pm m)/2$ and the transverse Pauli flips. The only possible off-diagonal entries are the transverse cross terms, each proportional to $n^{-1}\sum_i\eta_i$, hence zero except for the constant row. It follows that $C_s(\rho_*)\to(1+2 f_s(t)^2)/2$. Bounded convergence and \eqref{eq:f} give the asserted limits for $\rho_*$.
+
+Finally truncate each $q_\eta$ to its atoms of probability at least $\exp(-n(b-r+n^{-1/4}))$ and normalize before mixing. The discarded mass tends to zero uniformly by Chebyshev's inequality for the sum of the independent negative log probabilities, of variance $O_m(n)$. At $m=1$ there is no loss. The new mixture has the stated rank, and its diagonal probabilities $p$ differ from those $q$ of $\rho_*$ by $o(1)$ in $\ell^1$. This suffices for convergence of the entropy per spin, by coupling the two laws with mismatch probability $\|p-q\|_1/2$ and bounding the conditional entropies by $b+nb\|p-q\|_1/2$. It preserves the vanishing static subtraction. For each $0<s<1$ the change of $C_s$ is bounded by $9(\|p-q\|_1^s+\|p-q\|_1^{1-s})$ by trace H\"older and $\|p^s-q^s\|_{1/s}\le\|p-q\|_1^s$. This proves the result along the stated subsequence.
+\end{proof}
+
+The example only tests an entropy-to-fluctuation estimate. Its expected normalized exchange energy in the independent Gaussian disorder is zero. To turn an upper bound on $P'(g)/g$ into an identification one still needs the joint relation between the energy, the imaginary and real thermal correlations, and the static subtraction on disorder-dependent states. The comparison in \eqref{eq:fine} loses information already at the one-site spectral Jensen step.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{B} S.~Beigi, \emph{Improved quantum hypercontractivity inequality for the qubit depolarizing channel}, J.~Math.~Phys. \textbf{62} (2021), 122201, \href{https://arxiv.org/abs/2105.00462}{arXiv:2105.00462}.
+
+
+\end{thebibliography}
+\end{document}

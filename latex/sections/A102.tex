@@ -1,0 +1,475 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title[Curvature under a Gaussian mixture]{A variance comparison for the Gaussian mixture\\
+of a radial Parisi recursion}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A102}\par\smallskip
+{\raggedright\Large\bfseries A variance comparison for the Gaussian mixture of a radial Parisi recursion\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A first thermal derivative under the tilted field law may be represented
+as an average over static Gaussian bath additions. For second derivatives
+the mixing introduces a positive variance, while the powers of the
+Parisi recursion supply negative variances. We prove that the latter
+dominate at every level, provided the inverse powers at the cuts are
+Laplace transforms in the squared radius. A quantitative deficit
+persists under step approximation whenever the limiting mass charges
+positive times and the first thermal derivative depends on the field.
+The proof reveals successive Gaussian precisions and applies a
+one-dimensional variance inequality after each revelation.
+\par\endgroup\smallskip
+
+
+\section{Covariance time and the mixture}
+
+Use covariance time $t$, which multiplies the scalar overlap clock by $g^2=(\beta/4)^2$. Write the terminal scalar payoff as
+$F_T(h)=\log Z(z,h)$ where $h\in\R^3$ and $z$ denotes the pair kernel
+before its factor $1/2$ in the time-ordered Pauli trace. Use the
+notation of \textup{[\BookPlace{A145}{A145}]}. For $0=t_0<t_1<\cdots<t_n=T$,
+put $p(t)=p_j$ on $(t_{j-1},t_j)$, with
+$0\le p_1\le\cdots\le p_n\le p_{n+1}=1$. Then
+\[
+ -\partial_t F_t=\tfrac12(\Delta F_t+p(t)|\nabla F_t|^2),\qquad
+ \dd H_t=\dd W_t+p(t)\nabla F_t(H_t)\dd t,\qquad H_0=0 .
+\]
+Here $W$ is standard three-dimensional Brownian motion. We use the
+usual regularity of the one-site payoff and its recursion, with
+bounded derivatives of positive orders. Write $F_t(h)=f_t(r)$,
+$r=|h|$, and $\psi_t(x)=f_t(\sqrt{2x})$.
+
+Let $d_j=p_{j+1}-p_j$. Assume that at each cut the function
+$\exp(-d_j F_{t_j}(h))$ is a Laplace transform in $x=|h|^2/2$.
+This is the hypothesis on the individual factors used to obtain the
+Gaussian mixture in \textup{[\BookPlace{A145-s4}{A145}, Section 4]}. Let $\nu_j$ be the
+finite positive measure giving this representation. Given the whole
+path, draw independent random variables $U_j$ with laws
+\begin{equation}\label{eq:posterior}
+ \exp\{d_j F_{t_j}(H_{t_j})-U_j|H_{t_j}|^2/2\}\nu_j(\dd U_j).
+\end{equation}
+We may take $U_j=0$ for $d_j=0$. Write $U=(U_1,\ldots,U_n)$.
+Multiplying by the tilted path density telescopes the cut factors,
+giving the joint law proportional to
+\begin{equation}\label{eq:joint}
+ e^{F_T(H_T)}\,\mathrm{Brownian}(\dd H)
+       \prod_j e^{-U_j|H_{t_j}|^2/2}\nu_j(\dd U_j).
+\end{equation}
+Conditionally on $U$, the terminal field law is a centered Gaussian
+of scalar variance $b(U)\in(0,T]$, tilted by $e^{F_T}$. Here the
+Gaussian part is found by adding nonnegative precisions at the cuts.
+
+For a square integrable variable $A=A(H_T)$ set
+$A_j=\E[A\mid H_{t_j}]$, with $A_0=\E A$. We prove the bound
+\begin{equation}\label{eq:goal}
+ \Var(\E[A\mid U])\le
+       \sum_{j=1}^n(1-p_j)\E(A_j-A_{j-1})^2
+       =\sum_{j=1}^n d_j\Var(A_j).
+\end{equation}
+
+\begin{proposition}\label{prop:application}
+If \eqref{eq:goal} holds for $A=D_l\log Z(z,H_T)$ where $l$ is a
+real even thermal direction, then at fixed path
+\begin{equation}\label{eq:thermal}
+ D_l^2 F_0(0)\le \E D_l^2\log Z(z+b(U),0).
+\end{equation}
+The right side averages second derivatives at fixed values of $b$.
+\end{proposition}
+\begin{proof}
+Put $B=D_l^2\log Z(z,H_T)$. Twice differentiating the Gaussian
+recursion yields $\E B+\sum_j p_j\E(A_j-A_{j-1})^2$ on the left.
+At fixed $U$, the static Gaussian pairing identity and two
+differentiations give
+\[
+ D_l^2\log Z(z+b(U),0)=\E[B\mid U]+\Var(A\mid U).
+\]
+Averaging and using \eqref{eq:goal} proves the result.
+\end{proof}
+
+\section{A single precision}
+
+\begin{lemma}\label{lem:step}
+Let $d>0$, $p\ge0$ and $p+d\le1$. Suppose $H\in\R^3$ has squared
+radius $X=|H|^2/2$ with law $\mu$ of density proportional to
+\begin{equation}\label{eq:prior}
+ x^{1/2}\exp(-x/b+p\psi(x)),\qquad b>0,
+\end{equation}
+where $\psi$ is smooth on $(0,\infty)$, continuous at zero and
+$O(1+\sqrt{x})$. Suppose $J$ given $H$ has probability law
+$e^{d\psi(X)-JX}\nu(\dd J)$, for a finite positive measure $\nu$ on
+$[0,\infty)$. Then for all $D=D(H)\in L^2$,
+\begin{equation}\label{eq:one}
+ (p+d)\Var(\E[D\mid J])\le d\Var D .
+\end{equation}
+Put $W=-\psi''\ge0$ and $D_0(x)=\E[D\mid X=x]$. On any compact
+interval $I=[\alpha,\beta]\subset(0,\infty)$ of positive length put
+$m_I=\inf_I \dd\mu/\dd x$ and $M_I=\sup_I W$. The deficit has the bound
+\begin{align}
+ &d\Var D-(p+d)\Var(\E[D\mid J]) \notag\\
+ &\ \ge d\E\Var(D\mid X)+
+ \frac{d\,m_I}{1+|I|^2 M_I(1+2\beta^2 M_I)}
+            \inf_c\int_I (D_0-c)^2\dd x. \label{eq:strict}
+\end{align}
+In particular equality in \eqref{eq:one} requires $D$ constant.
+\end{lemma}
+
+\begin{proof}
+Write $V$ for the negative logarithm of the density of $X$. For a
+bounded centered $G=G(J)$ put $a(x)=\E[G\mid X=x]$. Differentiating
+the Laplace integral gives
+\begin{equation}\label{eq:score}
+ a'(x)=-\Cov(G,J\mid X=x),\qquad
+ \Var(J\mid X=x)=dW(x),\qquad V''(x)=1/(2x^2)+pW(x).
+\end{equation}
+If $\nu$ is a point mass then $J$ is constant and
+\eqref{eq:strict} follows from total variance. Otherwise $W$ is
+strictly positive. The one-dimensional Brascamp--Lieb inequality gives
+\[
+ \E a^2\le \E\frac{(a')^2}{V''}.
+\]
+For completeness, on a compact subinterval solve
+$u''-V'u'=a-\E a$ with Neumann conditions for the restricted law,
+using the integrating factor $e^{-V}$. Integration by parts gives
+$\Var a=-\E a'u'$ and
+$\Var a=\E[(u'')^2+V''(u')^2]$. Apply Cauchy--Schwarz and exhaust
+the half-line, using boundedness of $a$.
+
+By \eqref{eq:score} and total variance,
+\begin{align*}
+ \E G^2&\ge \E a^2+\frac1d\E\frac{(a')^2}{W}\\
+ &\ge \frac{p+d}{d}\E a^2+
+         \frac1d\E\frac{(a')^2}{W(1+2pX^2W)}.
+\end{align*}
+Indeed $1/W-p/V''=1/(W(1+2px^2W))$. This proves \eqref{eq:one}
+by testing $\Cov(D,G)=\Cov(D,a)$ and using duality. For
+\eqref{eq:strict}, subtract the mean from $D$. It suffices to
+consider $D=D_0(X)$ since $\E[D\mid J]=\E[D_0\mid J]$.
+Set $u=(p+d)a/d$. Completing the square gives
+\begin{align*}
+ d\E D^2-(p+d)(2\E DG-\E G^2)
+ \ge d\E\left((D-u)^2+\frac{(u')^2}{(p+d)W(1+2pX^2W)}\right).
+\end{align*}
+Restrict to $I$. The distance from $D$ to constants in $L^2(I,\dd x)$
+is at most $\|D-u\|_2+|I|\|u'\|_2$. Weighted Cauchy--Schwarz and
+$p\le p+d\le1$ give the claimed lower bound. Take the supremum of
+$2\E DG-\E G^2$ over bounded centered functions of $J$.
+\end{proof}
+
+If $\nu$ is nondegenerate, $\Cov(X,e^{-J})>0$ since
+\[
+ \partial_x\E[e^{-J}\mid X=x]=-\Cov(e^{-J},J\mid X=x)>0.
+\]
+In a subsequent section we give a strictly improved uniform upper
+bound on squared maximal correlation under the Pauli hypotheses.
+
+\section{Successive revelations}
+
+\begin{theorem}\label{thm:several}
+Under the hypotheses of Section 1 the comparison \eqref{eq:goal}
+holds. Its deficit is a sum of the deficits of
+Lemma~\ref{lem:step}, averaged over the earlier draws. In particular
+it is positive whenever $d_j>0$ and $A_j$ is nonconstant for some $j$.
+\end{theorem}
+\begin{proof}
+Set $\mathcal U_j=\sigma(U_1,\ldots,U_j)$,
+$Q_j=\Var(\E[A\mid\mathcal U_j])$, $V_j=\Var A_j$ and $Q_0=0$.
+Before revealing $U_j$, the conditional law of $H_{t_j}$ given
+$\mathcal U_{j-1}$ has density proportional to
+\begin{equation}\label{eq:precut}
+ \exp\left(-|h|^2/(2b_j)+p_j F_{t_j}(h)\right),
+       \qquad 0<b_j\le t_j.
+\end{equation}
+Indeed, on each interval the transition law is the heat kernel
+multiplied by
+$\exp\{p_j(F_{t_j}(h_j)-F_{t_{j-1}}(h_{j-1}))\}$.
+Telescope only up to $t_j$ and use \eqref{eq:posterior} at the
+preceding cuts. All factors except the last tilt are centered
+Gaussian factors. More explicitly, $b_1=t_1$ and
+\[
+ b_{j+1}=(b_j^{-1}+U_j)^{-1}+t_{j+1}-t_j .
+\]
+The last conditional variance parameter of \eqref{eq:joint} is
+$b(U)=(b_n^{-1}+U_n)^{-1}$.
+
+The future of the field given $H_{t_j}$ is independent of
+$\mathcal U_j$. In particular
+$\E[A\mid\mathcal U_i]=\E[A_j\mid\mathcal U_i]$ for $i=j-1,j$.
+Apply Lemma~\ref{lem:step} to $D=A_j$, $J=U_j$, $\psi=\psi_{t_j}$
+conditionally on $\mathcal U_{j-1}$. By total variance,
+\begin{align*}
+ p_{j+1}(Q_j-Q_{j-1})
+ &=p_{j+1}\E\Var(\E[A_j\mid\mathcal U_j]\mid\mathcal U_{j-1})\\
+ &\le d_j\E\Var(A_j\mid\mathcal U_{j-1})
+   = d_j(V_j-Q_{j-1}) .
+\end{align*}
+This also holds with equality for $d_j=0$. Rearrange and sum
+$p_{j+1}Q_j-p_jQ_{j-1}\le d_j V_j$ to obtain \eqref{eq:goal}.
+The conditional density \eqref{eq:precut} is everywhere positive,
+which proves the strictness claim.
+\end{proof}
+
+For a terminal atom $\rho=d_n=1-p_n>0$, the last inequality is
+$Q_n\le (1-\rho)Q_{n-1}+\rho V_n$. Its right side minus the left
+side is at least the conditional average of \eqref{eq:strict} with
+$d=\rho$ and $D=A$. Thus the lower bound is linear in $\rho$, with
+no division by the incoming mass $p_n$.
+
+The variance theorem also holds starting at a deterministic field
+$H_0\ne 0$. The Gaussian part of \eqref{eq:precut} then has a mean $m$
+depending on the earlier draws. The density in \eqref{eq:prior}
+acquires the factor $\sinh(c\sqrt{x})/(c\sqrt{x})$ with
+$c=\sqrt{2}|m|/b$. Its logarithm is concave by the Euler product
+for $\sinh$, so the lower bound on $V''$ still holds. In
+\eqref{eq:thermal} the conditional Gaussian mean must then be
+included as a static external field.
+
+\section{A uniform improvement for Pauli payoffs}
+
+The preceding local proof admits a bound on maximal correlation that
+is uniform even over the choice of observable. We use a weighted
+inequality for the squared radius.
+
+\begin{lemma}\label{lem:weighted}
+For a positive smooth log concave probability density $f$ on
+$(0,\infty)$ with median $m$, let $X$ have density $f$. Then
+\begin{equation}\label{eq:weighted}
+ \Var a(X)\le 16m\,\E[X a'(X)^2]
+\end{equation}
+for all bounded smooth $a$.
+\end{lemma}
+\begin{proof}
+Write $P(x)=\int_0^x f$ and $S=1-P$. If $y<m$ and
+$L=\log(f(y)/f(m))>0$, a chord of $\log f$ and its extrapolation give
+\[
+ \tfrac12\ge\int_y^m f\ge (m-y)f(m)(e^L-1)/L,\qquad
+ \tfrac12=\int_m^\infty f\le (m-y)f(m)/L.
+\]
+Consequently $f(y)\le2 f(m)$ for all $y<m$, which also gives
+$m f(m)\ge1/4$. For $y\le x\le m$, log concavity gives
+$f(x)\ge\min(f(y),f(m))\ge f(y)/2$. Thus $P(x)\le2x f(x)$ for
+$x\le m$. The ratio $S/f$ is decreasing since each
+$f(x+t)/f(x)$ for $t\ge0$ is decreasing in $x$. Hence for $x\ge m$,
+$S(x)\le f(x)/(2f(m))\le2m f(x)$. Together
+\[
+ \min(P(x),S(x))\le2\sqrt{mx}\, f(x).
+\]
+Apply the fundamental theorem of calculus on either side of $m$ to
+$(a(x)-a(m))^2$ and integrate. The result is
+$\E(a(X)-a(m))^2\le 4\sqrt m\,\E[|a(X)-a(m)|\sqrt X|a'(X)|]$,
+which gives \eqref{eq:weighted}.
+\end{proof}
+
+\begin{theorem}\label{thm:uniform-corr}
+In addition to the mixture hypotheses suppose that
+\begin{equation}\label{eq:pauli}
+ |\nabla F_T|\le1,\qquad
+ 0\preceq\nabla^2 F_T\preceq I-\nabla F_T\nabla F_T^{\mathsf T}.
+\end{equation}
+At a cut with $d_j>0$ the conditional squared maximal correlation
+between $H_{t_j}$ and $U_j$, given the earlier draws, is at most
+\[
+ \frac{d_j}{p_{j+1}+1/(12 b_j(6+b_j))}.
+\]
+If $\nu_j$ is nondegenerate, the conditional maximal correlation
+is strictly positive. For any square integrable terminal observable,
+\begin{equation}\label{eq:uniform-corr}
+ \left(1+\frac{1}{12T(6+T)}\right) Q_n
+ \ \le\ Q_n+\sum_j\frac{Q_j-Q_{j-1}}{12t_j(6+t_j)}
+ \ \le\ \sum_j d_j V_j.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Condition \eqref{eq:pauli} is preserved by the Gaussian recursion.
+In fact, for a step of power $p$, the new gradient is the tilted
+expectation of the old gradient $m$, and the new Hessian is the
+tilted expectation of the old Hessian plus $p\Cov(m)$. Use $p\le1$.
+
+Fix previous draws and use the notation of Lemma~\ref{lem:step} at
+the current cut. Its density is log concave by \eqref{eq:score}.
+Gaussian integration by parts at $b=b_j$ gives
+$\E r^2=3b+p b \E[r f_{t_j}'(r)]\le 3b+(\E r^2+b^2)/2$.
+Hence the median of $X=r^2/2$ is at most $2\E X\le b(6+b)$.
+Writing $r=\sqrt{2x}$, we also have
+\[
+ 0\le 2x W=f_{t_j}'(r)/r-f_{t_j}''(r)\le \min(1,1/r),
+ \qquad xW(1+2p x^2 W)\le \tfrac34 .
+\]
+The first bound uses \eqref{eq:pauli}, and the second follows from
+$xW\le1/2$ and $2x^3W^2\le1/4$. Combine the proof of
+Lemma~\ref{lem:step} with \eqref{eq:weighted} to obtain
+\begin{align*}
+ d\E G^2
+ &\ge (p+d)\E a^2+\E\frac{(a')^2}{W(1+2pX^2W)}\\
+ &\ge \left(p+d+\frac1{12 b(6+b)}\right)\E a^2 .
+\end{align*}
+When the posterior is constant the assertion is immediate. Otherwise
+duality gives the claimed maximal correlation bound, and
+$\Cov(X,e^{-J})>0$ gives strict positivity. The same telescoping
+argument as before, using $b_j\le t_j$ and $Q_j\ge Q_{j-1}$, gives
+\eqref{eq:uniform-corr}.
+\end{proof}
+
+For the one-site scalar Pauli payoff with nonnegative pair kernel,
+\eqref{eq:pauli} follows from the interchange representation. Indeed
+$\sum_a\sigma^a\otimes\sigma^a=2\,\mathrm{Swap}-I$.
+After extracting the scalar exponential for the identity term,
+the ordered expansion in the remaining transpositions has positive
+weights. For a uniform field of magnitude $r$ in the third direction,
+color each resulting loop by one sign and sum the field contributions.
+Thus $e^{f_T(r)-f_T(0)}=\E e^{rS}$ for a symmetric $S\in[-1,1]$.
+The radial derivative is a tilted mean and the radial second
+derivative a tilted variance at most $1-f_T'(r)^2$. The transverse
+eigenvalue $f_T'(r)/r$ lies in $[0,1]$ by integration, giving
+\eqref{eq:pauli}.
+
+In particular the deficit in \eqref{eq:goal} is at least
+$(1+12T(6+T))^{-1}\sum_j d_j V_j$. For a terminal atom of size
+$\rho$ this includes $\rho\Var(A)/(1+12T(6+T))$.
+
+\section{A strict comparison under step approximation}
+
+\begin{theorem}\label{thm:uniform}
+Fix $T>0$ and a smooth radial convex $1$-Lipschitz terminal payoff
+with bounded derivatives of positive orders. Let $A$ be a bounded
+smooth nonconstant radial function on $\R^3$ with bounded derivatives.
+For each $\delta\in(0,T]$ there is $c_\delta>0$, independent of the
+step path satisfying the hypotheses of Section 1, such that
+\begin{equation}\label{eq:uniform}
+ \sum_j d_j V_j-Q_n\ge c_\delta\sum_{t_j\ge\delta}d_j .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The Gaussian recursion preserves convexity and the Lipschitz bound,
+by H\"older's inequality and translation. For the first derivative
+in a direction of the terminal payoff let
+$a_t(h)=\E[A(H_T)\mid H_t=h]$, using the Markov transition even at
+$t=0$. This is a radial function bounded by $K=\|A\|_\infty$. We first
+prove that some compact interval $I=[\alpha,\beta]\subset(0,\infty)$
+and $\kappa>0$ independent of the path satisfy
+\begin{equation}\label{eq:oscillation}
+ \inf_{c\in\R}\int_I
+  |a_t(\sqrt{2x}\,e_3)-c|^2\dd x\ge\kappa
+       \qquad(0\le t\le T).
+\end{equation}
+
+We include a backward uniqueness estimate giving this uniformity.
+Write $s=T-t$, $u_s(h)=a_{T-s}(h)-c$ and
+$B_s(h)=p(T-s)\nabla F_{T-s}(h)$. Then
+$\partial_s u_s=\Delta u_s/2+B_s\cdot\nabla u_s$ with $|B_s|\le1$.
+Let $g(h)=\sqrt{1+|h|^2}$, $w=e^{-g}u$, and $L=-\Delta/2$.
+Conjugation gives $\partial_s w=-Lw+R$ with
+\[
+ R=(B_s+\nabla g)\cdot\nabla w+
+    \left((\Delta g+|\nabla g|^2)/2+B_s\cdot\nabla g\right)w,
+ \qquad
+ \|R\|_2^2\le C(\|w\|_2^2+\langle w,Lw\rangle).
+\]
+The norms are in Lebesgue measure on $\R^3$. Differentiations below
+are valid inside each step. The functions and their spatial
+derivatives are continuous across steps and multiplication by
+$e^{-g}$ gives integrable tails.
+
+Set $N=\|w\|_2^2$ and $q=\langle w,Lw\rangle/N$ while $N>0$. Then
+\[
+ q'=\frac{-2\|Lw-qw\|_2^2+2\langle Lw-qw,R\rangle}{N}
+      \le C(1+q),\qquad
+ (\log N)'=-2q+2\langle w,R\rangle/N\ge-C'(1+q).
+\]
+For $|c|\le K$ the initial $N(0)$ is bounded away from zero since
+$A$ is nonconstant, and $q(0)$ is uniformly bounded. Integration
+first controls $q$ and then bounds $N$ away from zero up to $T$.
+The tails of the weighted integral $N$ outside a compact annulus
+are uniformly small because $|u|\le2K$. Convert the integral on the
+annulus to $x=|h|^2/2$ to obtain \eqref{eq:oscillation}. Constants
+outside $[-K,K]$ cannot improve the infimum there.
+
+We next give a lower bound on the probability of a moderate
+pre-draw variance $b_j$ from \eqref{eq:precut}. Since
+$h\cdot\nabla F_t(h)\ge0$, It\^o's formula gives
+$\E|H_{t_j}|^2\ge3t_j$. Gaussian integration by parts in
+\eqref{eq:precut}, with $r=|H_{t_j}|$, gives
+\begin{align*}
+ \E[r^2\mid\mathcal U_{j-1}]
+ &=3b_j+p_j b_j\E[r f_{t_j}'(r)\mid\mathcal U_{j-1}]\\
+ &\le 3b_j+\tfrac12\left(\E[r^2\mid\mathcal U_{j-1}]+b_j^2\right).
+\end{align*}
+As $b_j\le T$, this yields $\E b_j\ge3t_j/(6+T)$. Thus for
+$t_j\ge\delta$ and $\eta=3\delta/(2(6+T))$,
+$\mathbb P(b_j\ge\eta)\ge\eta/T$.
+
+On $b_j\ge\eta$, the density in \eqref{eq:prior} has a uniform
+positive lower bound $m$ on $I$. Indeed
+$0\le\psi_{t_j}(x)-\psi_{t_j}(0)\le\sqrt{2x}$ and $b_j\le T$.
+At cuts with $d_j>0$, the Laplace representation and convexity give
+\[
+ 0\le-\psi_{t_j}''(x)
+   =\frac{f_{t_j}'(r)-r f_{t_j}''(r)}{r^3}
+   \le (2\alpha)^{-3/2}=:M \qquad (x\in I).
+\]
+The conditional average of \eqref{eq:strict} and
+\eqref{eq:oscillation} therefore give the deficit at this cut at
+least $d_j\kappa m\eta/(T(1+|I|^2 M(1+2\beta^2 M)))$. Sum over
+$t_j\ge\delta$ in Theorem~\ref{thm:several}.
+\end{proof}
+
+\begin{corollary}
+Suppose the Gaussian recursions along step approximations with the
+same terminal payoff satisfy the hypotheses of Section 1, and the
+corresponding fixed-path thermal second derivatives converge.
+Along any subsequence on which the mixing laws of $b(U)$ converge
+weakly, \eqref{eq:thermal} holds with the limiting derivatives and the
+limiting mixing law. Under the hypotheses of Theorem~\ref{thm:uniform}
+with $A=D_l\log Z(z,\cdot)$, the comparison is strict if the weak
+limit of the mass measures $\sum_j d_j\delta_{t_j}$ charges $(0,T]$.
+\end{corollary}
+\begin{proof}
+The laws of $b(U)$ are supported on $[0,T]$. The ordered expansion
+and positivity give continuity of the second derivative in the
+constant addition on this interval. Pass to the limit in
+Proposition~\ref{prop:application} and use \eqref{eq:uniform} for a
+positive continuity point $\delta$ below some positive mass.
+\end{proof}
+
+For $z=0$ the nonconstancy hypothesis on $A$ holds for every
+nonzero real even $l\in L^2(\mathbb T)$. Indeed the derivative is
+\[
+ A(h)=\tfrac12\int_0^1 l(t)\left(1+
+                  2\frac{\cosh((1-2t)|h|)}{\cosh |h|}\right)\dd t .
+\]
+The ratio term tends to zero almost everywhere as $|h|\to\infty$.
+If $A$ is constant, the even moments of $1-2t$ against $l$ all
+vanish. The odd moments vanish by symmetry, so density of the
+polynomials implies $l=0$.
+
+The variance comparison still calls for the stated Laplace
+representations. The right side of \eqref{eq:thermal} is a scalar
+zero-field thermal response at the augmented baths. Its comparison
+with the quadratic penalty in the scalar problem is a separate
+issue. The crucial use of the previous draws only in the proof of
+Theorem~\ref{thm:several} was also obtained independently in the
+parallel investigation of the endpoint variation.
+
+
+\end{document}

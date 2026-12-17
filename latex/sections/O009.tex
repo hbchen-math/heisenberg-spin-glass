@@ -1,0 +1,331 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm i}
+\title[An inverse moment for optimizing laws]{An exponential inverse moment for optimizing spin means in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O009}\par\smallskip
+{\raggedright\Large\bfseries An exponential inverse moment for optimizing spin means in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A near-optimal decomposition of the pressure into a classical assignment and a centered quantum state forces an exponential moment of the reciprocal distance to the pure-state sphere in any limiting law of spin means. The bound is uniform in temperature, including the ground energy. The argument replaces a small set of almost pure spins by their marginals and couples them back to the rest using a unitary diffusion driven by the cross bonds. We center each generator along its evolving one-site density. The bound is an implication for near-optimal lists and requires no formula for the thermodynamic limit.
+\par\endgroup\smallskip
+
+\section{Statement}
+Write $J_{ij}=J_{ji}=g_{ij}/\sqrt N$, $J_{ii}=0$ for independent standard normals $g_{ij}$, $i<j$. Use $\Sop=\boldsymbol\sigma/2$ and $H=\sum_{i<j}J_{ij}\Sop_i\cdot\Sop_j$. Work in energy units with entropy multiplier $T\ge0$. Put
+\begin{equation*}
+ f_N(T)=\frac1N\E\max_\rho\{\Tr\rho H+T\cS(\rho)\},
+ \qquad \cS(\rho)=-\Tr\rho\log\rho .
+\end{equation*}
+This is $T p_N(1/T)$ for $T>0$ and the expected largest eigenvalue per site at $T=0$.
+
+For a deterministic list $x_i$ in the closed ball of radius $1/2$, set $d_i=1/2-|x_i|$, $Y_i=\Sop_i-x_i I$ and
+\begin{align*}
+ e_N(x)&=\frac1N\E\max_{\pi}\sum_{i<j}J_{\pi(i)\pi(j)}x_i\cdot x_j,\\
+ r_N(T,x)&=\frac1N\E\max_{\rho}\left\{\sum_{i<j}J_{ij}\Tr\rho\, Y_i\cdot Y_j+T\cS(\rho)\right\}.
+\end{align*}
+Here $\pi$ ranges over permutations, while the second maximum requires $\Tr\rho\,\Sop_i=x_i$ and $\|c(\rho)\|_{\rm F}\le N/\log N$. The tensor $c_{ij}^{ab}$ is the connected correlation of $S_i^a$ and $S_j^b$ for $i\ne j$, with diagonal set to zero. We use $N\ge3$.
+
+\begin{theorem}\label{th:boundary}
+Fix $T\ge0$. Suppose along a subsequence the empirical laws of lists $x$ converge to $\nu$ and
+\begin{equation}\label{eq:contact}
+ f_N(T)\le e_N(x)+r_N(T,x)+o(1) .
+\end{equation}
+Then for numerical constants $c,C>0$ independent of $T$ and of the lists,
+\begin{equation}\label{eq:bound}
+ \boxed{\displaystyle \int\exp\left(\frac{c}{1/2-|x|}\right)\,\nu(\dd x)\le C .}
+\end{equation}
+In particular $\nu\{1/2-|x|\le\delta\}\le C\exp(-c/\delta)$ for every $\delta>0$.
+\end{theorem}
+Under the decomposition and convergence in \textup{[\BookPlace{Ch04}{Chapter~4}]} this applies to every maximizing law, with $r(T,\nu)=T R_{1/T}(\nu)$ for $T>0$. The ground version follows by the uniform entropy error $T\log 2$ and passage to $T=0$ in the decomposition. The result concerns the prescribed means in that optimization. A rotation-invariant Gibbs state, for example, has zero site means whether or not its connected correlations satisfy the constraint.
+
+\section{Two preliminary estimates}
+All constants denoted by $C$ below are numerical unless otherwise specified. The symmetric Gaussian matrix satisfies $\sup_N \E\|J\|_{\op}^2<\infty$ by a sphere net. We repeatedly use the matrix norm bound on vectors $U_i\Omega,V_j\Omega$ with $\Omega$ a purification,
+\begin{equation}\label{eq:gram}
+ \left|\sum_{i,j} J_{ij}\av{U_i^* V_j}\right|
+ \le\|J\|_{\op}\left(\sum_i\av{U_i^*U_i}\right)^{1/2}
+                  \left(\sum_j\av{V_j^*V_j}\right)^{1/2}.
+\end{equation}
+The estimate applies also to restrictions to rectangular blocks.
+
+\subsection{A gap in the barycenter}
+There is a numerical $\kappa>0$ such that for all sufficiently large $N$ satisfying \eqref{eq:contact},
+\begin{equation}\label{eq:mean}
+ |\bar x|\le1/2-\kappa,\qquad \bar x=N^{-1}\sum_i x_i .
+\end{equation}
+Indeed for $q=1/2-|\bar x|$ the sum of squared distances to a common pole of length $1/2$ is at most $Nq$. The all-pole assignment has zero expected energy. Thus $e_N(x)\le C\sqrt q$ by \eqref{eq:gram}. Also $N^{-1}\sum_i d_i\le q$. For a site with mean $x_i$, use a frame with third axis in the direction of $x_i$, arbitrary if zero, and put $a_i=|\uparrow\rangle\langle\downarrow|$, $n_i=a_i^*a_i$. In this frame the centered components are bounded linear combinations of $a_i,a_i^*,n_i-d_i I$. The vectors $a_i\Omega$ and $(n_i-d_i I)\Omega$ have norm at most $\sqrt{d_i}$. Place the small vector at one end of each scalar product, commuting distinct sites as needed. Equation \eqref{eq:gram} gives a centered energy at most $C\sqrt q$ in expectation per site. Entropy costs at most $T h(q)$ by subadditivity and concavity of binary entropy $h$.
+
+On the other hand $f_N(T)\ge\max(T\log2,c_0)$ for a numerical $c_0>0$ and large $N$. Use the tracial state and, separately, product spins along a fixed axis with signs chosen sequentially to align with the field of the preceding sites. The latter expected gain per spin is $(4N)^{-1}\sum_{i=1}^N\sqrt{2(i-1)/(\pi N)}$. Taking $q$ small enough that $C\sqrt q<c_0/4$ and $h(q)<(\log 2)/4$ contradicts \eqref{eq:contact}.
+
+\subsection{Local costs}
+Fix a maximizing classical permutation $\pi$ with measurable tie breaking. Define deterministic numbers
+\begin{equation*}
+ H_i^2=\E\left|\sum_j J_{\pi(i)\pi(j)}x_j\right|^2,\qquad L_i=1+H_i .
+\end{equation*}
+The matrix norm bound gives $N^{-1}\sum_i L_i^2\le C$. Let $A$ be any deterministic subset with $a=|A|/N$, $0<a\le\kappa/4$, $d_i\le\delta$ and $L_i\le L$ on $A$, where $L\ge1$ and $0<\delta\le\kappa^2/16$. Write $B=A^c$.
+
+Replace the sites in $A$ by their prescribed product and optimize on $B$ alone, keeping the same means there, the cap $N/\log N$ and the original coupling normalization. Denote this new product with a maximizing density on $B$ by $\rho_0$. It depends only on $J_{BB}$. We use measurable maximizers, or equivalently measurable near maximizers with errors tending to zero.
+
+\begin{lemma}\label{le:remove}
+The expected centered objective of $\rho_0$ per spin is at least
+\begin{equation}\label{eq:loss}
+ r_N(T,x)-C a\sqrt\delta-o(1).
+\end{equation}
+The bound does not require $L_i\le L$ and is uniform over deterministic choices of the set.
+\end{lemma}
+\begin{proof}
+Write $X=J_{AB}$ and introduce an independent diagonal on $J_{BB}$ with entries of variance $2/N$, Gaussian and centered, giving a GOE matrix $M_0$ on $B$. Define
+\begin{equation*}
+ V(M)=\frac1N\max_{\omega}\left\{\frac12\sum_{j,k\in B}M_{jk}\Tr\omega\, Y_j\cdot Y_k+T\cS(\omega)\right\}
+\end{equation*}
+with the indicated constraints on $B$. The diagonal contributes a common scalar since $\Tr\omega\,Y_j\cdot Y_j=3/4-|x_j|^2$ is fixed. At $M_0$ this scalar has zero expectation. For small numerical $\lambda_0>0$ we claim
+\begin{equation}\label{eq:abs}
+ \E V(M_0+\lambda X^{\mathsf T}X)\le \E V(M_0)+C a\lambda+o(1),
+ \qquad 0\le\lambda\le\lambda_0 .
+\end{equation}
+
+To prove it condition on $M=M_0+u X^{\mathsf T}X$, $0\le u\le\lambda_0$. The conditional density of $X$ is proportional to
+\begin{equation*}
+ \exp\left(-\frac N2\Tr X^{\mathsf T}X+\frac{Nu}2\Tr M X^{\mathsf T}X
+                  -\frac{Nu^2}4\Tr (X^{\mathsf T}X)^2\right).
+\end{equation*}
+On $\|M\|_{\op}\le K$, take $\lambda_0 K\le1/2$. Conditional also on every row but one, the remaining row $v$ as a column has density proportional to
+\begin{equation*}
+ \exp\left(-\frac N2 v^{\mathsf T}(I-uM+u^2 Q)v-\frac{Nu^2}4|v|^4\right),
+\end{equation*}
+where $Q$ is the sum of outer products of the other rows. Diagonalize the quadratic form. Sign symmetry makes the covariance diagonal and one-dimensional integration by parts in coordinate $l$ gives
+$1=N\E[(\lambda_l+u^2|v|^2)v_l^2]$, with $\lambda_l\ge1/2$. Hence
+\begin{equation}\label{eq:cond}
+ \E[X^{\mathsf T}X\mid M]\preceq 2a I
+ \quad\text{on }\{\|M\|_{\op}\le K\}.
+\end{equation}
+A sufficiently large fixed $K$ works uniformly since $\|M\|_{\op}\le\|M_0\|_{\op}+\|X\|_{\op}^2$ for $u\le1$ and both norms have Gaussian net tails.
+
+Along the line in \eqref{eq:abs} the convex function $V$ is absolutely continuous. Where the derivative exists it equals $(2N)^{-1}\Tr X^{\mathsf T}X\,C(M)$, where $C_{jk}(M)=\Tr\omega_M Y_j\cdot Y_k$ for a maximizing state chosen as a function of $M$ alone. This real Gram matrix is positive semidefinite with trace at most $N$. The derivative is bounded by $\|X\|_{\op}^2/2$. Fubini, \eqref{eq:cond} and the exponentially small tail give \eqref{eq:abs} by integration. In particular the choice of the optimizing state after conditioning causes no independence assumption.
+
+For any original feasible state, the entropy after replacing $A$ by product marginals cannot decrease. Its original internal centered energy on $A$ is bounded in absolute value by $C\|J\|_{\op}|A|\sqrt\delta$, by the small-vector estimate from \eqref{eq:mean}. Put $F_i^b=\sum_{j\in B} X_{ij}Y_j^b$. The cross energy is at most
+\begin{equation*}
+ C\sum_{i\in A}\sqrt{d_i}\left(\sum_b\av{(F_i^b)^2}\right)^{1/2}
+ \le C|A|\delta/\lambda+\frac\lambda2\sum_{i\in A,b}\av{(F_i^b)^2}.
+\end{equation*}
+Indeed $F_i^b$ commutes with site $i$, allowing the small vector on either side. The last term is precisely the increment obtained by replacing $M_0$ with $M_0+\lambda X^{\mathsf T}X$ in the objective on $B$ before normalization. The old marginal on $B$ is feasible. Take expectations, use \eqref{eq:abs} and choose $\lambda=\lambda_0\sqrt\delta$. This proves \eqref{eq:loss}.
+\end{proof}
+
+\section{Coupling the deleted spins back to the rest}
+Fix a small numerical $t>0$ and let $s\in[0,1]$ be the time variable. For every $i\in A$ choose a frame with third axis $z_i=x_i/|x_i|$. Write $a_i$ for the raising operator at $i$, and $b_{ij}$ for the raising operator at $j\in B$ in the same frame. We use a deterministic family of one-site density matrices $\gamma_k(s)$ initially of means $x_k$. Set
+\begin{align*}
+ U_{ij}(s)&=a_i-\Tr(\gamma_i(s)a_i)I,\qquad
+ V_{ij}(s)=b_{ij}-\Tr(\gamma_j(s)b_{ij})I,\\
+ K_{ij}(s)&=U_{ij}(s)^* V_{ij}(s)-U_{ij}(s)V_{ij}(s)^*,\qquad
+ \cD_{ij}(\omega)=\tfrac12[K_{ij},[K_{ij},\omega]] .
+\end{align*}
+The order $i\in A$, $j\in B$ is fixed on every edge. The matrices solve the deterministic equations
+\begin{equation}\label{eq:ode}
+ \gamma_k'=\frac{t^2}N\sum_{l\sim k}\Tr_l\cD_{\{k,l\}}(\gamma_k\otimes\gamma_l)
+\end{equation}
+over the complete bipartite graph. These polynomial equations have a unique solution in densities. For example freeze the coefficients and partner density at each time step. Each resulting one-site generator is the derivative at zero of the channel obtained by evolving the two sites with the frozen double commutator and tracing the partner. Its exponential is a channel by taking powers of that channel at times divided by the number of factors. The frozen updates converge by local Lipschitz continuity and compactness. All generators are uniformly bounded. The final means $y_k=\Tr\gamma_k(1)\Sop_k$ satisfy
+\begin{equation}\label{eq:change}
+ |y_i-x_i|\le Ct^2\ (i\in A),\qquad
+ |y_j-x_j|\le Cat^2\ (j\in B).
+\end{equation}
+Evaluating the classical energy at the old permutation and expanding to first order gives
+\begin{equation}\label{eq:class}
+ e_N(y)\ge e_N(x)-C a L t^2.
+\end{equation}
+Indeed the linear cost on $A$ is at most $Ct^2\sum_{i\in A}H_i/N$, on $B$ at most $Cat^2\sum_j H_j/N$, and the quadratic cost is at most $Cat^4$.
+
+Use independent Brownian motions $W_{ij}$ on the cross edges, independent of the other bonds, and set $J_{ij}=W_{ij}(1)/\sqrt N$ there. Starting from the state of Lemma~\ref{le:remove}, evolve by
+\begin{equation*}
+ \rho_s=U_s\rho_0 U_s^*,\qquad
+ \dd U_s=\frac{t}{\sqrt N}\sum_{i\in A,j\in B} K_{ij}(s)U_s\circ\dd W_{ij}(s),\qquad U_0=I .
+\end{equation*}
+This is unitary, so the entropy is constant. The generator of the averaged density is $\mathcal L_s=t^2 N^{-1}\sum_{i\in A,j\in B}\cD_{ij}$.
+
+\subsection{Expected energy}
+First consider $O_{ij}=\Sop_i\cdot\Sop_j$ on a cross edge. Let $P_{s,1}$ be the backward evolution of observables under the averaged channel. Its norm as a map on observables is at most one. Use $\partial_u P_{s,u}O=P_{s,u}\mathcal L_u^*O$. For any fixed bounded two-site observable $O$,
+\begin{equation*}
+ \|P_{s,1}O-O\|_{\op}\le\int_s^1\|\mathcal L_u^* O\|_{\op}\,\dd u\le Ct^2\|O\|_{\op}
+\end{equation*}
+since only edges incident to the support contribute. Apply It\^o's product rule to $W_{ij}(s)\Tr\rho_s P_{s,1}O_{ij}$. Conditional on $J_{BB}$ this gives
+\begin{align}
+ \sqrt N\,\E_W W_{ij}(1)\Tr\rho_1 O_{ij}
+ &=t\int_0^1\E_W\Tr\rho_s[P_{s,1}O_{ij},K_{ij}(s)]\,\dd s \notag\\
+ &=t\Tr\rho_0[O_{ij},K_{ij}(0)]+O(t^3).\label{eq:response}
+\end{align}
+Indeed $\|K_{ij}(s)-K_{ij}(0)\|_{\op}\le Ct^2$ by \eqref{eq:ode}, and the same two-site evolution bound applies to the time-zero commutator.
+
+At time zero the two sites are independent in the marginal and $i$ is diagonal in its local frame. Write $p_{ij}=1/2-z_i\cdot x_j$, $w_{ij}=\Tr\gamma_j(0)b_{ij}$. Direct multiplication using
+$O_{ij}=Z_i Z_j/4+(a_i^* b_{ij}+a_i b_{ij}^*)/2$
+in this frame gives
+\begin{align*}
+ \Tr\rho_0[O_{ij},K_{ij}(0)]
+ &=(1-d_i)(p_{ij}-|w_{ij}|^2)-d_i(1-p_{ij}-|w_{ij}|^2)\\
+ &\ge p_{ij}^2-d_i,
+\end{align*}
+since $|w_{ij}|^2\le p_{ij}(1-p_{ij})$. By \eqref{eq:mean}, $N^{-1}\sum_{j\in B}p_{ij}\ge\kappa-a$. Thus $N^{-1}\sum_{j\in B}p_{ij}^2\ge(\kappa-a)^2$. Summing \eqref{eq:response} with factor $N^{-2}$ yields a gain at least $c a t-C a t^3$ in expected energy per spin.
+
+The bonds inside $A$ have zero expected contribution by independence. For $H_B=\sum_{j<k\in B}J_{jk}\Sop_j\cdot \Sop_k$, one has
+\begin{equation*}
+ \|\mathcal L_s^* H_B\|_{\op}\le C t^2 |A|\|J_{BB}\|_{\op}.
+\end{equation*}
+Indeed for fixed $i\in A$ the sum over $j\in B$ of $\cD_{ij}^* H_B$ is the sum over $j,k\in B$ and spin coordinates $b$ of $J_{jk}(\cD_{ij}^*S_j^b)S_k^b$. Each first factor is a bounded operator on $i,j$. Apply \eqref{eq:gram} in an arbitrary unit vector to obtain $CN\|J_{BB}\|_{\op}$, then multiply by $t^2/N$ and sum over $i$. Therefore the expected energy per spin on $B$ changes by at most $Cat^2$. Combining with the entropy identity, \eqref{eq:loss}, and the zero expectation of the deterministic mean terms, we have
+\begin{equation}\label{eq:raw}
+ \frac1N\E\{\Tr\rho_1 H+T\cS(\rho_1)\}
+ \ge r_N(T,x)+c a t-Ca(t^2+\sqrt\delta)-o(1)
+\end{equation}
+for $0<t\le1$, after increasing $C$.
+
+\section{Concentration and the classical assignment}
+The estimate \eqref{eq:raw} still needs to be combined with $e_N(y)$. We give the argument for arbitrary lists, including lists with no repeated points.
+
+\subsection{Averaged factorization}
+Let $\omega_s=\E\rho_s^{\otimes2}$, pairing both copies at each site, and let $\tau_k(s)=\gamma_k(s)^{\otimes2}$. For an ordered list $I$ of $k$ distinct sites denote the marginal by $\omega_{s,I}$. We claim for every fixed $k$ that
+\begin{equation}\label{eq:avg}
+ D_k(s)=\mathop{\rm ave}_{I}\left\|\omega_{s,I}-\bigotimes_{l\in I}\tau_l(s)\right\|_1
+ \longrightarrow 0
+\end{equation}
+uniformly over $s$. Here the average is uniform over all such lists.
+
+At time zero the one-site means are exact and the off-site correlation tensor has Frobenius norm $o(N)$ for each initial state. To see the consequence for higher moments, fix one coordinate $b$ and the vectors $Y_i^b\Omega$ in a purification. Their Gram matrix has operator norm at most $C+N/\log N$ by the cap and bounded diagonal. For any fixed product $O$ of bounded unit-norm operators on $k-1$ other sites, this gives
+\begin{equation*}
+ \frac1N\sum_i|\av{Y_i^b O}|^2\le \frac{C+N/\log N}{N}.
+\end{equation*}
+Average first over $i$ distinct from those sites, then over the other sites. Expand the first spin into its mean and its centered part and repeat for the remaining product. This proves factorization in average absolute error for every fixed-length Pauli word. The Pauli basis then gives average trace norm convergence of the one-copy marginals to the prescribed products. Tensoring two copies at most doubles this distance, and averaging over the disorder proves \eqref{eq:avg} at zero.
+
+For the two-copy evolution the generator on each edge uses the double commutator with $K_{ij}^{(1)}+K_{ij}^{(2)}$. Against $\tau_i\otimes\tau_j$ all mixed-copy commutators disappear upon tracing either endpoint. Each factor at the traced endpoint is centered in its corresponding copy by construction. Thus the comparison products satisfy the one-site equation obtained from the two-copy generator, by \eqref{eq:ode}. For any $s\ge s_0$, partial trace and subtraction of product derivatives give
+\begin{equation*}
+ D_k(s)\le D_k(s_0)+\int_{s_0}^s\big(Ck D_{k+1}(u)+C k^2/N\big)\,\dd u .
+\end{equation*}
+In detail, internal pairs and their product corrections cost $Ck^2/N$, terms disjoint from the list vanish, and a crossing edge adds one site to the list. After taking trace norms one can sum the nonnegative errors over every outside site. Averaging the resulting extended lists gives $D_{k+1}$. The constants use only the uniform bound on the generators. Iterating $m$ times on an interval of length $h$ with $Ch<1/2$ leaves a remainder at most $2\binom{k+m-1}{m}(Ch)^m$. For fixed $m$ all initial and source terms vanish as $N\to\infty$ if \eqref{eq:avg} holds at $s_0$. Let $m\to\infty$ and use finitely many intervals. This proves \eqref{eq:avg}. In particular, applying it to first and second moments on one and two sites yields
+\begin{equation}\label{eq:small}
+ \E\frac1N\sum_i|\Tr\rho_1\Sop_i-y_i|^2+
+ \E\frac1{N^2}\|c(\rho_1)\|_{\rm F}^2=o(1).
+\end{equation}
+
+\subsection{Insertion with a vanishing cap}
+Choose deterministic $\eta_N\downarrow0$ sufficiently slowly that both terms inside expectations in \eqref{eq:small} are at most $\eta_N^2$ with probability tending to one. For a deterministic list $y$, let $Q(J,y)$ be the maximum divided by $N$ of
+\begin{equation*}
+ T\cS(\omega)+\sum_{i<j}J_{ij}\sum_b c_{ij}^{bb}(\omega)
+\end{equation*}
+subject to these two inequalities for $\omega$. On failure replace the trial by the prescribed product at $y$. The normalized losses vanish in expectation by the norm bound and bounded entropy per spin at fixed $T$. On success the energy of the actual means differs from that of $y$ by at most $CN\eta_N\|J\|_{\op}$ by \eqref{eq:gram}. Since the expected energy of the deterministic list $y$ is zero, \eqref{eq:raw} implies
+\begin{equation*}
+ \E Q(J,y)\ge r_N(T,x)+c a t-Ca(t^2+\sqrt\delta)-o(1).
+\end{equation*}
+As a function of the independent standard Gaussians, $Q$ is $C\eta_N/\sqrt N$-Lipschitz. Its expected value is the same for all permutations of $y$. Round each letter to an $\eta_N$-net of size at most $(C/\eta_N)^3$ and choose one actual permutation per distinct rounded list. The expected maximum absolute fluctuation over these representatives is at most $C\eta_N\sqrt{\log(C/\eta_N)}$ by Gaussian concentration and a union bound. In the physical variational principle take the representative of the permutation maximizing the classical energy at $y$ and use its maximizing state for $Q$. Its means differ from the classically optimal list by at most $3\eta_N$ in root mean square. Thus
+\begin{equation}\label{eq:insert}
+ f_N(T)\ge e_N(y)+\E Q(J,y)-o(1).
+\end{equation}
+No rate of factorization in \eqref{eq:avg} and no comparison of two hard caps are needed.
+
+\subsection{Consequence for local fields}
+Combining \eqref{eq:contact}, \eqref{eq:class} and \eqref{eq:insert} yields
+\begin{equation}\label{eq:key}
+ c a t\le C a(Lt^2+\sqrt\delta)+o(1).
+\end{equation}
+Pass to a further subsequence on which the joint empirical law of $(x_i,L_i)$ converges to $\mu$ with first marginal $\nu$. Tightness follows from the second moment bound. If the open set $\{d(x)<\delta,\ l<L\}$, with $d(x)=1/2-|x|$, has positive $\mu$-mass for fixed $\delta,L$ in the stated range, choose a deterministic subset of its labels with asymptotically positive fraction at most $\kappa/4$. Take $t=c_1/L$ for sufficiently small $c_1>0$ in \eqref{eq:key} to obtain $\delta\ge c_2/L^2$. Applying this to rational rectangles, and decreasing the constant for larger $\delta$, gives
+\begin{equation}\label{eq:local}
+ d(x)\ge c_3/l^2\qquad\text{for }\mu\text{-almost every }(x,l).
+\end{equation}
+This already proves a uniform bound for the first inverse moment by the second moment estimate. We finish with a stronger classical estimate.
+
+\section{The classical fields have Gaussian tails}
+\begin{lemma}\label{le:class}
+For every list in the spin ball and every deterministic subset $A$ of $m=aN$ labels, $1\le m\le N/2$,
+\begin{equation}\label{eq:tail}
+ \frac1N\sum_{i\in A} H_i^2\le C a\log(e/a).
+\end{equation}
+In particular $N^{-1}\sum_i\exp(c_4 L_i^2)\le C$ for a numerical $c_4>0$.
+\end{lemma}
+
+\begin{proof}
+Write $E_*$ for the random normalized optimal classical energy on the full list. For every set $I$ of $m$ sites let $D=I^c$, $X=J_{ID}$ and let $W$ be $J_{DD}$ with independent GOE diagonals added, using the same extra diagonal variables for all sets. Write $F_I(M)$ for the normalized optimal energy of assigning the labels outside $A$ to $D$, with matrix $M$ and \emph{ignoring its diagonal}. Normalization is by $N$ throughout. Even though the actual sites $I=\pi(A)$ are chosen after seeing the matrix, the list of labels on the complement is fixed.
+
+First, extend the optimizer for $F_I(W)$ by a fixed assignment of $A$ to $I$. The internal $I$ energy has absolute value bounded by $Ca\|J\|_{\op}$. The cross term, conditionally on $W$ for each fixed $I$, is centered Gaussian of variance at most $Ca/N$. Taking the maximum absolute value over the $\binom Nm\le (e/a)^m$ choices gives
+\begin{equation}\label{eq:extend}
+ \E\max_I(F_I(W)-E_*)\le C a\sqrt{\log(e/a)} .
+\end{equation}
+
+For a fixed sufficiently small numerical $\lambda>0$ we next show
+\begin{equation}\label{eq:shift}
+ \E\max_I\big(F_I(W+\lambda X^{\mathsf T}X)-F_I(W)\big)
+ \le C a\log(e/a).
+\end{equation}
+At $M=W+u X^{\mathsf T}X$, choose a maximizing assignment $z_j$ on $D$ using only $M$ and let $G_{jk}=z_j\cdot z_k$. As a function of $u$, the derivative at differentiability points is
+\begin{equation*}
+ \frac1{2N}\Tr X(G-\diag G)X^{\mathsf T}\le\frac1{2N}\Tr X G X^{\mathsf T},
+\end{equation*}
+where $\diag G$ retains just the diagonal. Use the conditional row calculation of Lemma~\ref{le:remove}. On $\|M\|_{\op}\le K$ with $uK\le1/2$, in the eigenbasis used there, each coordinate given all the other coordinates is a centered Gaussian of variance at most $2/N$ tilted by a decreasing function of the absolute value. For an even Gaussian law this decreases the expectation of $\cosh(sv_l)$ by the reverse covariance inequality for monotone functions of $|v_l|$. Iterating coordinate conditional expectations thus gives
+\begin{equation*}
+ \E[\exp(w\cdot v)\mid M,\text{ other rows}]\le e^{|w|^2/N}.
+\end{equation*}
+Here $w$ can be any vector fixed by $M$ and the other rows. In particular for $G$ determined by $M$, Gaussian linearization with a fresh standard vector $g$ gives
+\begin{equation*}
+ \E[\exp(c_5 v^{\mathsf T}Gv)\mid M,\text{ other rows}]
+ \le \E_g\exp(2c_5 g^{\mathsf T}Gg/N)\le C ,
+\end{equation*}
+since $G\succeq0$, $\Tr G\le N/4$ and $c_5>0$ is small. Iterating over the rows bounds the conditional exponential moment of $c_5\Tr X G X^{\mathsf T}$ by $C^m$.
+
+A single good event that the full GOE norm is at most $K_1$ ensures $\|M\|_{\op}\le K_1+\lambda K_1^2$ for all $I,u$ with $0\le u\le\lambda$. Take $K_1$ large and then $\lambda$ small. At each fixed $u$ use the exponential bound for each $I$ on its own event $\|M\|_{\op}\le K=K_1+\lambda K_1^2$. Summing over $I$ bounds the expected maximum of $\Tr X G X^{\mathsf T}$ on the common good event by $C m\log(e/a)$, by the logarithmic moment bound. Outside that event the normalized derivative is bounded above by $C\|J\|_{\op}^2$, with exponentially small tail contribution. The maximum of the integrals is at most the integral of the maximum. This proves \eqref{eq:shift}, using absolute continuity and Fubini. The conditional calculation is performed for fixed sets before taking the maximum.
+
+Finally take the actual $I=\pi(A)$ and write $z$ for the full optimal list in site order. Set $R=N^{-1}\|X z_D\|_{\rm F}^2$ where $z_D$ is the matrix of rows $z_j$ on $D$. Evaluating the shifted objective at its actual complement gives
+\begin{equation*}
+ F_I(W+\lambda X^{\mathsf T}X)
+ \ge E_* - C\sqrt{aR}-Ca\|J\|_{\op}
+       +\frac\lambda2 R-C\lambda a\|J\|_{\op}^2 .
+\end{equation*}
+The square-root term bounds the cross energy. The last error accounts for omitting the diagonal of $X^{\mathsf T}X$, since $\|X\|_{\rm F}^2\le m\|J\|_{\op}^2$. Absorb the square-root term into $\lambda R/4+C a/\lambda$, and use \eqref{eq:extend} and \eqref{eq:shift} to obtain $\E R\le C a\log(e/a)$. The contribution of $J_{II}z_I$ to the mean square field is at most $C a\E\|J\|_{\op}^2$. This proves \eqref{eq:tail}. Taking $A$ to consist of the largest $m$ deterministic $H_i$ bounds the decreasing rearrangement by $H_{(m)}^2\le C\log(eN/m)$. For $m>N/2$ use the second moment bound. Summing the resulting powers of $N/m$ with exponent smaller than one gives the exponential assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:boundary}]
+By lower semicontinuity $\int\exp(c_4 l^2)\,\mu(\dd x,\dd l)\le C$. Apply \eqref{eq:local} and take $c=c_3 c_4$. This proves \eqref{eq:bound}.
+\end{proof}
+
+\begin{corollary}[Restriction to an interior ball]
+Assume the decomposition and convergence in \textup{[\BookPlace{Ch04}{Chapter~4}]}. For all $T\ge0$ and $0<\delta<1/2$,
+\begin{equation*}
+ 0\le f(T)-\max_{\nu:\ \nu\{|x|\le1/2-\delta\}=1}
+ \{e(\nu)+r(T,\nu)\}\le C\exp(-c/\delta).
+\end{equation*}
+The constants are independent of $T$ in energy units.
+\end{corollary}
+\begin{proof}
+For an optimizing law replace the mass with $d(x)<\delta$ by zero means. Approximate using deterministic lists with the selected fraction tending to this mass $a$ by approximating the two submeasures separately. The change in classical energy is at most $C\sqrt a$ by testing the old assignment and using \eqref{eq:gram}. In the residual, trace out the selected sites and tensor with the tracial product on those sites. This preserves the cap and increases entropy weakly. The lost centered energy is at most $C\sqrt a$ by the rectangular matrix bound. Theorem~\ref{th:boundary} finishes the proof after adjusting the exponent.
+\end{proof}
+
+The argument gives a necessary condition for a list to attain the pressure in the limit. It leaves the values of the centered problem in the interior undetermined. In particular it does not show that any one prescribed law is optimal.
+
+
+\end{document}

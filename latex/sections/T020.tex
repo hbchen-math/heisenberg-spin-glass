@@ -1,0 +1,619 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\op}{\rm op}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\rank}{\operatorname{rank}}
+\raggedbottom
+\date{}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\title[Pressure from binary tests]{The Heisenberg pressure from binary tests\\on a graph of degree four}
+\author{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T020}\par\smallskip
+{\raggedright\Large\bfseries The Heisenberg pressure from binary tests on a graph of degree four\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We express the pressure of the Heisenberg glass at every fixed inverse
+temperature as the difference of two integrals of tilted mean counts.
+The underlying random variables are binary. Before the tilt, sets
+at distance greater than one are independent and the variables on
+every induced forest are independent Bernoulli with parameter $1/16$.
+The law is specified by independent Bell pairs on the wires of a
+four-regular multigraph and a single four-qubit projection per vertex.
+At each accuracy the number of binary variables is linear in volume.
+The error is uniform in the volume, with a tilt cutoff logarithmic in
+the inverse accuracy. A rooted forest estimate in a Gaussian moment
+expansion gives a uniform product formula of order $1/L$ for arbitrary
+ordered exchange gates. The reduction leaves a thermodynamic problem
+for a positive classical law with a collective tilt.
+\par\endgroup\smallskip
+
+
+\section{A positive counting formula}
+On $n$ qubits let $B_{ij}=\sum_{a=1}^3\sigma_i^a\sigma_j^a$ for Pauli
+matrices $\sigma^a$, and write
+\begin{equation}\label{eq:target}
+ p_n(g)=\frac1n\E\log\Tr\exp\left(\frac{g}{\sqrt n}
+             \sum_{i<j}G_{ij}B_{ij}\right),\qquad g=\beta/4,
+\end{equation}
+where the $G_{ij}$ are independent standard real Gaussians and $\Tr$ is
+the ordinary trace. There is one Gaussian for the whole bond.
+All logarithms are natural. The following experiment uses no Gaussian. The sparse signed exchanges of \textup{[\BookPlace{O114}{O114}]} motivate the graph choice. Here the signs and sampled edges remain quenched through the conditional count.
+
+\smallskip\noindent
+\textbf{Graph.}
+Take integers $1\le d\le n$ and $L\ge1$. Sample each unordered pair
+independently with probability $d/n$. Remove the edges incident to any
+vertex of original degree greater than $4d$. Give the remaining edges
+independent fair signs $x_e$. Denote the resulting graph by $\Gamma$,
+write $m=|E(\Gamma)|$, and use any edge ordering fixed before drawing
+the signs. Form a list of all edges in this order followed by the
+reverse order. Repeat the list $L$ times. Each occurrence is now a
+vertex $v$ of a new graph $\mathcal G$ with $N=2Lm\le4Ldn$ vertices.
+
+At an occurrence of $\{i,j\}$ there is one incoming and one outgoing
+leg for each of $i,j$. Join the outgoing leg of $i$ to its incoming leg
+at the next occurrence of $i$, cyclically in the list. Do this for
+every active site. The resulting multigraph is four-regular. It has
+$2N$ wires and no loop at a single vertex, since each active site occurs
+at least twice. Parallel wires are allowed.
+
+\smallskip\noindent
+\textbf{Binary tests.}
+At the ends of each wire place the normalized Bell pair
+$(|00\rangle+|11\rangle)/\sqrt2$, independently over wires. At each
+vertex $v$ belonging to edge $e$, use the real two-qubit matrix
+\begin{equation}\label{eq:gate}
+ M_v=\exp\left(\frac{g x_e}{2L\sqrt d}\,B\right),\qquad
+ B=2\,\mathrm{Swap}-I .
+\end{equation}
+On the four legs test the projection $P_v$ onto the unit vector
+$\mathrm{vec}(M_v)/\sqrt{\Tr M_v^2}$, with the two output indices first
+and the two input indices second in the same site order.
+Call the resulting bit $Y_v$, equal to one on success.
+Equivalently if $\Phi$ denotes the product of the Bell pairs, define
+the classical probability on $\{0,1\}^N$ by
+\[
+ \Prob_g(y\mid\Gamma,x)
+   =\left\langle\Phi,\bigotimes_{v=1}^N
+       \big(y_vP_v+(1-y_v)(I-P_v)\big)\Phi\right\rangle .
+\]
+The matrices have fixed size and the projections at distinct vertices
+commute. This specifies the law by nonnegative probabilities. For an
+empty graph take the lone empty outcome.
+
+\smallskip\noindent
+\textbf{Count.}
+Let $F=\sum_v(1-Y_v)$ count failures and for $t\ge0$ set
+\begin{equation}\label{eq:counts}
+ q_g(t)=\E_g(e^{-tF}\mid\Gamma,x),\qquad
+ u_g(t)=\frac{\E_g(F e^{-tF}\mid\Gamma,x)}{q_g(t)} .
+\end{equation}
+Use the \emph{same} graph and signs for $g$ and zero. Take the graph
+and sign average \emph{after} each conditional ratio. Define
+\begin{equation}\label{eq:program}
+ A_{n,d,L,\lambda}(g)=\log2+
+     \frac1{2n}\E_{\Gamma,x}\int_0^\lambda
+        (u_0(t)-u_g(t))\dd t .
+\end{equation}
+This quantity is the mean log ratio of the two $q$'s divided by $2n$,
+plus $\log2$.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C,c>0$. For all $g\ge0$, $n\ge2$,
+$1\le d\le n$, $L\ge C(1+g^2)$ and $\lambda\ge0$,
+\begin{equation}\label{eq:error}
+ |p_n(g)-A_{n,d,L,\lambda}(g)|
+ \le C\left(\frac{g^4}{d}+g\sqrt d\, e^{-cd}
+      +\frac{g^2}{L}+Ld\,e^{Cg^2-\lambda}\right).
+\end{equation}
+One can replace the integrals by endpoint sums of mesh at most $h$ at
+additional cost at most $4Ldh$. For fixed $\Gamma,x$, before the tilt
+the bits at distance greater than one are independent as families
+on separated vertex sets. On every set inducing a forest in the
+multigraph the bits are jointly independent with success probability
+$1/16$.
+\end{theorem}
+
+In particular choose $d=L=k$ and $\lambda=4\log k$. Then for each
+fixed $g$ the error is $O_g(1/k)$ uniformly over $n\ge k$ for large $k$.
+A mesh of size $k^{-3}$ preserves this order. Thus
+\begin{equation}\label{eq:limit}
+ \limsup_n p_n(g)=
+ \lim_{k\to\infty}\limsup_{n\to\infty} A_{n,k,k,4\log k}(g)
+\end{equation}
+and the identical statement holds with both upper limits replaced by
+lower limits. If the thermodynamic limit exists, either prescription
+gives it. The simultaneous choice $k=k(n)\to\infty$, $k(n)\le n$, also
+works. No existence theorem for fixed $k$ is required.
+The pressure excess is zero at $g=0$ by construction.
+
+Here the small parameter controls reduction to a counting problem at
+the same volume. It gives no bound on the remaining size error.
+The tilted law in \eqref{eq:counts} can have long correlations. Even
+the unweighted law is specified by local quantum measurements and
+need not admit a representation by independent classical sources on
+the wires. The formula does not assume efficient sampling of a rare event.
+
+\section{A uniform ordered product estimate}
+We prove a version that allows an unbounded number of factors and
+bounds their total size separately on each edge. The starting
+coefficient argument is from \textup{[\BookPlace{A201}{A201}]}. A different counting
+estimate removes the square root loss in the number of colors.
+
+\begin{lemma}\label{lem:colors}
+Let $k\ge1$ and sample $k$ independent edges of a graph with any common
+distribution satisfying $\Pr(i\in e)\le p$ at every site. Duplicate
+each sampled edge and color the resulting $2k$ occurrences independently
+and uniformly with $r$ colors. The probability that every occurrence
+has another occurrence of its color sharing an endpoint is at most
+\[
+          \left(\frac{C(1+kp)}r\right)^k .
+\]
+\end{lemma}
+\begin{proof}
+Condition first on the list of edges. Form the graph on the $2k$
+occurrences by adjacency when they share an endpoint. Write $b_v$ for
+its degrees, which are at least one. Suppose the required event
+occurs. Every monochromatic connected component has at least two
+vertices. In a component containing vertices with $b_v\ge r$, designate
+all such vertices as roots. In every other component select a vertex
+of largest degree as its single root. Direct a spanning forest
+towards these roots, so that each nonroot chooses one adjacent parent.
+For example each nonroot can choose a neighbor closer to the root set
+in the monochromatic graph.
+
+For each possible root set there are at most $\prod_{v\ {\rm nonroot}} b_v$
+parent choices. Keep only directed forests. A prescribed forest requires
+one independent color equality per nonroot. For every root set obtainable
+by the above rule,
+\begin{equation}\label{eq:root}
+  \prod_{v\ {\rm nonroot}} (b_v/r)
+      \le\prod_v\min(1,b_v/r)^{1/2}.
+\end{equation}
+Indeed in a component with high-degree roots every other factor is at
+most one. In a component with a single largest-degree root all factors
+are below one, and the product of the nonroot factors is at most the
+root factor. This proves \eqref{eq:root} component by component.
+The bound holds for the root set itself independent of the parent
+choices. There are at most $2^{2k}$ root sets.
+
+Let $D_i$ count site $i$ in the original list of length $k$, with
+multiplicity. The two occurrences of $\{i,j\}$ have the same degree
+at most $2(D_i+D_j)$. The conditional probability is consequently at
+most $(8/r)^k\prod_{\{i,j\}}(D_i+D_j)$ with the product over the list.
+Expand by choosing one endpoint at each entry, using a fixed ordering
+of the two ends. In any one choice let $L_i$ be the count of chosen
+ends at $i$. Then
+\[
+ \prod_i D_i^{L_i}\le e^{2k}\prod_i L_i!,
+\]
+using the corresponding term in each exponential series. Revealing
+the chosen ends in list order, at step $j$ the product of factorials
+is multiplied by one plus the previous multiplicity of the newly
+selected site. Its conditional expected multiplier is at most
+$1+(j-1)p$ by independence of edges. Hence $\E\prod_i L_i!\le(1+kp)^k$.
+Summing over the $2^k$ choices proves the lemma.
+\end{proof}
+
+Work on $n$ qubits with independent variables $x_e$, each a standard
+Gaussian or a uniform sign. Let
+\[
+ H_j=\sum_e x_e A_{j,e},\quad H=\sum_{j=1}^a H_j,\quad
+ T(u)=\prod_{j=1}^a e^{uH_j},\quad R=e^{-uH}T(u),
+\]
+where the $A_{j,e}$ are deterministic Hermitian two-site operators on
+the indicated edges. Define
+\[
+ w_e=\sum_j\|A_{j,e}\|_{\op},\qquad
+ V=\max_i\sum_{e\ni i} w_e^2,\qquad W=\sum_e w_e^2\le nV/2 .
+\]
+A sign repeated many times within the same product is a single $x_e$.
+
+\begin{proposition}\label{prop:moment}
+For $r\ge2$ even with $r u^2 V\le c$,
+\begin{equation}\label{eq:mom}
+ \E\max\big(\|R\|_{\op},\|R^{-1}\|_{\op}\big)^r\le e^{Cn}.
+\end{equation}
+Consequently for all $u>0$,
+\begin{equation}\label{eq:logop}
+ \E\log\max\big(\|R\|_{\op},\|R^{-1}\|_{\op}\big)
+    \le C n u^2 V .
+\end{equation}
+If $T(1/L)$ is Hermitian positive definite then
+\begin{equation}\label{eq:trotter}
+ \frac1n\E\big\|L\log T(1/L)-H\big\|_{\op}
+       \le C V/L .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Assume $W>0$, the other case being trivial. Write $B$ for $R$ or
+$R^{-1}$. In the power series in $x_e$ of either $B$ or $B^*$ the
+linear term vanishes. A monomial with an isolated edge occurrence
+also vanishes. Indeed set all unused variables to zero. The two sites
+of that isolated occurrence separate as a tensor factor in every
+exponential, and its linear coefficient is zero.
+Taking norms coefficient by coefficient gives the scalar majorant
+$\exp(2u\sum_e w_e x_e)$ with all such monomials removed. Integrability
+of the unrestricted majorant at $|x_e|$ justifies termwise expectation.
+
+Expand $\E\Tr (B^*B)^{r/2}$ using this majorant and the trace factor
+$2^n$. Odd powers of any variable vanish. For even powers sign moments
+are at most Gaussian moments, so Gaussian pairing is an upper bound.
+At degree $2k$, assign colors recording the $r$ factors to the ordered
+positions in the exponential expansion. Summing the assignments with
+the denominator $(2k)!$ reproduces the individual factorials in the
+$r$ exponential factors. For each pairing of positions, the common
+edge of each pair has distribution $w_e^2/W$, independently between
+pairs. The paired weight is $W^k$. The surviving color assignments
+satisfy Lemma~\ref{lem:colors} with $p=V/W$. It follows that
+\begin{align*}
+ 2^{-n}\E\Tr (B^*B)^{r/2}
+ &\le 1+\sum_{k\ge1}\frac{(2k-1)!!}{(2k)!}
+     (2ur)^{2k}W^k\left(\frac{C(1+kV/W)}{r}\right)^k\\
+ &\le 1+\sum_{k\ge1}\frac{(C u^2 r V(n+k))^k}{k!}.
+\end{align*}
+For $k\le n$ the sum is bounded by $\exp(C' u^2rVn)$.
+For $k>n$, taking $c$ small makes each term at most $2^{-k}$.
+This proves \eqref{eq:mom} by summing over the two choices of $B$.
+
+If $u^2V$ is small, take the largest allowed even $r$, so
+$r\ge c'/(u^2 V)$, and apply Jensen to obtain \eqref{eq:logop}.
+Otherwise use $r=2$ and keep every monomial in the previous bound.
+The unrestricted pairing sum before the factor $2^n$ equals
+$\exp(8u^2W)$, which gives \eqref{eq:logop} also in this range.
+
+Let $D$ denote the maximum of the two norms in \eqref{eq:logop}.
+For positive definite $T(u)$, the matrix
+$e^{-uH/2}T(u)e^{-uH/2}$ is similar to $R$, so
+$D^{-1}e^{uH}\preceq T(u)\preceq D e^{uH}$. Operator monotonicity of
+the logarithm gives
+$\|\log T(u)-uH\|_{\op}\le\log D$.
+Take $u=1/L$ and apply \eqref{eq:logop}.
+\end{proof}
+
+\begin{corollary}\label{cor:state}
+For the complete Gaussian model \eqref{eq:target}, take any fixed
+ordered list of exchange gates with total coefficient $g/\sqrt n$
+per edge, split evenly between a forward and a reverse traversal.
+Use nonnegative coefficients multiplying each $G_{ij} B_{ij}$.
+If $T$ denotes one such palindromic product at step $1/L$, then
+$\omega=T^L/\Tr T^L$ and $\rho=e^H/\Tr e^H$ satisfy
+\[
+ \frac1n\E\big(D(\omega\Vert\rho)+D(\rho\Vert\omega)\big)\le Cg^2/L.
+\]
+Here $H$ includes $g$ and $D$ is quantum relative entropy.
+\end{corollary}
+\begin{proof}
+We have $V\le9g^2$. The sum of the two relative entropies equals
+$\Tr(\omega-\rho)(L\log T-H)$ and is bounded by twice the operator
+norm of the difference by trace duality. Apply \eqref{eq:trotter}.
+\end{proof}
+This controls the loss in the Gibbs variational objective of $\omega$
+per spin. It gives no dimension-independent trace distance conclusion.
+
+\section{Sparse replacement and the hard event}
+For the trimmed graph and signs set
+\[
+ H_\Gamma=\frac{g}{\sqrt d}\sum_{e\in E(\Gamma)}x_e B_e,\qquad
+ Z_\Gamma=\Tr e^{H_\Gamma}.
+\]
+Then
+\begin{equation}\label{eq:sparse}
+ \left|p_n(g)-\frac1n\E\log Z_\Gamma\right|
+ \le C(g^4/d+g\sqrt d\,e^{-cd}).
+\end{equation}
+To see this, before trimming replace $G_e/\sqrt n$ with
+$\mathbf1_{\{e\ {\rm sampled}\}}x_e/\sqrt d$ one edge at a time.
+The first three moments match and the fourth moments are $3/n^2$
+and $1/(nd)$. For fixed Hermitian $A,B$, the $j$th derivative in $s$
+of $\Tr e^{A+sB}$ is bounded in modulus by
+$\|B\|_{\op}^j\Tr e^{A+sB}$ by the ordered Duhamel integral and
+Schatten H\"older. The fourth derivative of its log is thus bounded
+by $C\|B\|_{\op}^4$. Taylor's formula, $\|B_e\|_{\op}=3$ and summation
+give the first error. Before trimming a given site has binomial degree
+$D_i$ of mean at most $d$, and
+$\E D_i\mathbf1_{\{D_i>4d\}}\le C d e^{-cd}$ by the size-biased
+binomial formula and a Chernoff bound. Each removed edge costs at most
+$3g/\sqrt d$ in log trace by the Gibbs inequality. This proves
+\eqref{eq:sparse}.
+
+Let $T$ be the palindromic product of the first $2m$ matrices $M_v$
+extended to the $n$ spins in list order. Conditional on $\Gamma$, we
+have $V\le36g^2$ in Proposition~\ref{prop:moment}, with $u=1/L$
+and $H=H_\Gamma$. The conditional sign expectation satisfies
+\begin{equation}\label{eq:slicegap}
+ \E_x\big|\log\Tr T^L-\log Z_\Gamma\big|\le C n g^2/L
+\end{equation}
+by \eqref{eq:trotter} and the Lipschitz bound for the log trace.
+
+Write $s$ for the number of active sites and $a_v=\sqrt{\Tr M_v^2}/2$.
+With $q_g(\infty)=\Pr_g(F=0\mid\Gamma,x)$, direct contraction of the
+wires gives
+\begin{equation}\label{eq:wire}
+ q_g(\infty)=
+      \frac{2^{-2N}\big(2^{s-n}\Tr T^L\big)^2}{\prod_v (2a_v)^2},
+ \qquad q_0(\infty)=4^s\,16^{-N}.
+\end{equation}
+Indeed the amplitude has a factor $2^{-1/2}$ per wire and a factor
+$(2a_v)^{-1}$ per vertex. Summation over the common binary index on
+each wire is precisely the closed trace over active spins. A reversal of
+the product leaves the palindromic power unchanged. Inactive spins
+account for $2^{s-n}$. The amplitude is real and its square is the
+event probability. The hard event has strictly positive probability.
+
+Under normalized two-qubit trace $B$ is centered with eigenvalues
+$1,-3$. Thus Jensen and Hoeffding's bound for an interval of length four
+give
+\begin{equation}\label{eq:norm}
+ 0\le\log a_v\le g^2/(L^2 d),\qquad
+ \sum_v\log a_v\le4n g^2/L.
+\end{equation}
+In particular \eqref{eq:wire} implies
+\begin{equation}\label{eq:hard}
+ \frac1{2n}\log\frac{q_g(\infty)}{q_0(\infty)}
+   =\frac1n\log\big(2^{-n}\Tr T^L\big)
+     -\frac1n\sum_v\log a_v .
+\end{equation}
+
+Finally, unmeasured vertices amount to identities, so separated
+vertex sets without a common wire have independent outcomes.
+Every one-leg marginal of $\mathrm{vec}(M_v)/(2a_v)$ is maximally
+mixed. Indeed the vector is invariant under $U\otimes U$ on the
+outputs and $\overline U\otimes\overline U$ on the inputs for every
+two-dimensional unitary $U$, since $M_v$ commutes with $U\otimes U$.
+In a set inducing a forest, take a leaf. The three wires going outside
+the set give three independent maximally mixed qubits. Averaging the
+success projection over them gives $I/16$ on the remaining leg.
+Thus the leaf factors out with success probability $1/16$ for either
+value of every other outcome. An isolated vertex has the same success
+probability. Induction proves the assertion about forests.
+
+
+\section{A finite positive tilt}
+The remaining estimate is uniform through the exponentially small
+probability in \eqref{eq:wire}. Conditional on every trimmed graph we show
+\begin{equation}\label{eq:soft}
+ 0\le \E_x\log\frac{q_g(\lambda)}{q_g(\infty)}
+       \le Cn\left(g^2/L+Ld\,e^{Cg^2-\lambda}\right)
+\end{equation}
+for $L\ge C(1+g^2)$.
+
+For $S\subseteq [N]$ let $q_{g,S}$ be the probability of success at
+all vertices outside $S$, with no condition on $S$. Set $z=e^{-\lambda}$.
+Then
+\begin{equation}\label{eq:erase}
+ q_g(\lambda)=\sum_{S\subseteq[N]} z^{|S|}(1-z)^{N-|S|}q_{g,S}.
+\end{equation}
+At each vertex in $S$, expand the identity as the sum of projectors onto
+the $16$ unit vectors $\mathrm{vec}(P)/2$ for two-qubit tensor products
+of Pauli matrices and identities. Each summand is now a squared
+amplitude. In \eqref{eq:wire} the corresponding gate has been replaced
+by a tensor product of two one-spin unitaries, with denominator $2$
+instead of $2a_v$. Complex conjugation of Pauli matrices in the
+amplitude may be absorbed into signs of these unitaries.
+Put
+\[
+ C_* = 2^{-2N+2(s-n)}\prod_v(2a_v)^{-2}.
+\]
+Thus $q_g(\infty)=C_*(\Tr T^L)^2$, and for every fixed replacement
+list the contribution to $q_{g,S}$ is
+\[
+ C_*\,\prod_{v\in S}a_v^2
+      \left|\Tr\big(T_1\cdots T_L U_*\big)\right|^2 .
+\]
+To see this form, move the inserted on-site unitaries to the end,
+conjugating subsequent gates on the affected sites. Their product is
+$U_*$. Each $T_j$ consists of the surviving gates of one palindromic
+list in their resulting order, and need not be Hermitian.
+The conjugations depend on the replacement list and graph, independently
+of the edge signs. The common trace is on all $n$ spins.
+
+Let $H_j$ be $L$ times the sum of the exponents in $T_j$, put
+$Z_j=\Tr e^{H_j}$ and $D_j=\max(1,\|e^{-H_j/L}T_j\|_{\op})$.
+Schatten H\"older gives
+\begin{equation}\label{eq:holder}
+ \frac{|\Tr(T_1\cdots T_L U_*)|^2}{Z_\Gamma^2}
+ \le\left(\prod_j D_j^2\right)
+       \exp\left(\frac2L\sum_{j=1}^L(\log Z_j-\log Z_\Gamma)\right).
+\end{equation}
+For a given $j$ the edge coefficients in $H_j$ have total norm per
+edge at most $3g/\sqrt d$. Thus $V\le36g^2$ for every slice.
+For $g>0$ take an even $r\ge c' L^2/g^2$ meeting the hypothesis of
+\eqref{eq:mom} with $u=1/L$. By taking $L\ge C(1+g^2)$ we ensure
+$r\ge4L$. H\"older across the $L$ slices and \eqref{eq:mom} give
+\begin{equation}\label{eq:m1}
+ \E_x\prod_j D_j^4
+ \le\prod_j(\E_x D_j^r)^{4/r}\le e^{Cng^2/L}.
+\end{equation}
+At $g=0$ this is immediate. No independence across slices is used.
+
+We next show for every fixed replacement list and $j$ that
+\begin{equation}\label{eq:m2}
+ \E_x\exp\{4(\log Z_j-\log Z_\Gamma)\}
+       \le e^{Cg^2 |S|}.
+\end{equation}
+The changed coefficients are confined to edges meeting one of the at
+most $2|S|$ sites touched by the replacements. There are at most
+$8d|S|$ such edges. Condition on all other signs. The two exponents
+then have a common deterministic part $A$ and each adds a sum of
+independent centered signs times fixed Hermitian matrices of norm
+at most $3g/\sqrt d$. By the second-derivative bound for log trace
+from the Duhamel argument and convexity, either conditional mean
+of the log trace is between $\log\Tr e^A$ and
+$\log\Tr e^A+Cg^2|S|$. This follows by adding the signs one at a time.
+Flipping one of the remaining signs changes the log trace difference
+by at most $12g/\sqrt d$. The bounded differences exponential
+inequality proves \eqref{eq:m2} conditionally and then unconditionally.
+
+By Cauchy--Schwarz in \eqref{eq:holder}, followed by
+\eqref{eq:m1}, convexity of the exponential across slices and
+\eqref{eq:m2}, the expected squared trace ratio is at most
+$\exp(Cng^2/L+Cg^2|S|)$. Using \eqref{eq:norm}, summing the
+$16^{|S|}$ choices and then \eqref{eq:erase} yields
+\[
+ \E_x\frac{q_g(\lambda)}{C_* Z_\Gamma^2}
+ \le e^{Cng^2/L}\big(1+16 e^{Cg^2} z\big)^N .
+\]
+Take logs and use Jensen for the expectation of the log on the left.
+Subtracting $\E_x\log(q_g(\infty)/(C_*Z_\Gamma^2))$ costs at most
+$C n g^2/L$ by \eqref{eq:slicegap}. Since $N\le4Ldn$ this proves
+\eqref{eq:soft}. Positivity of its left side follows directly from
+$e^{-\lambda F}\ge\mathbf1_{\{F=0\}}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:counts}, $\partial_t\log q_g(t)=-u_g(t)$ and
+$q_g(0)=1$. Thus the integral in \eqref{eq:program} is
+$\log(q_g(\lambda)/q_0(\lambda))$ before averaging.
+Apply \eqref{eq:soft} twice, \eqref{eq:hard}, \eqref{eq:norm},
+\eqref{eq:slicegap} and \eqref{eq:sparse} to get \eqref{eq:error}.
+Both $u_g$ and $u_0$ are nonincreasing, since their derivatives
+are negatives of tilted variances, and both lie in $[0,N]$.
+Their separate endpoint-sum errors are at most $Nh$ each.
+The remaining independence assertions were proved after \eqref{eq:hard}.
+\end{proof}
+
+\section{Consequences for the counting problem}
+
+There is a first obstruction to using only tree data.
+Take fixed $g>0$. The conditional laws at $0$ and $g$ have the
+same distribution on every induced forest, for every graph and every
+choice of signs. Nevertheless their averaged log generating functions
+in \eqref{eq:program} differ by order $n$ for large enough fixed $d,L$
+and $\lambda$, uniformly at large $n$. Indeed, by taking spin states
+diagonal in one axis in the Gibbs variational principle,
+\begin{equation}\label{eq:lower}
+ \liminf_n (p_n(g)-\log 2)\ge
+     \frac12\E\log\cosh(gZ/\sqrt2)>0,\qquad Z\sim N(0,1).
+\end{equation}
+To verify this bound split the sites into two almost equal sets.
+Use independent fair signs in the first set and conditionally independent
+signs in the second with means $\tanh(g h_i)$, where $h_i$ is the sum of
+the Gaussian couplings from the first set times its signs, normalized
+by $\sqrt n$. Their entropy deficit and the crossing energy give
+$\sum_i\log\cosh(g h_i)$ on averaging the conditional signs. The
+within-set energy terms have zero mean in the remaining Gaussians.
+The limit is \eqref{eq:lower}. Apply Theorem~\ref{thm:main} with the
+error smaller than half this bound.
+
+A precise further question concerns closed neighborhoods in the
+\emph{tilted} law. For a flag $v$ and ball $B_R(v)$ in the multigraph,
+write $m_{g,R}(v,t)$ for the mean of $1-Y_v$ under the law tilted by
+$\exp(-t\sum_{w\in B_R(v)}(1-Y_w))$ only. It depends on the ball
+with the outgoing half-wires closed by maximally mixed qubits.
+Write $m_{g,\mathrm{all}}(v,t)$ for its mean under the full tilt.
+For $d=L=k,\lambda_k=4\log k$, a sufficient localization estimate is
+\begin{equation}\label{eq:next}
+ \lim_{k\to\infty}\limsup_{R\to\infty}\limsup_{n\to\infty}
+ \frac1n\E_{\Gamma,x}\int_0^{\lambda_k}
+ \sum_v\left|
+ \big(m_{0,\mathrm{all}}-m_{g,\mathrm{all}}\big)(v,t)-
+ \big(m_{0,R}-m_{g,R}\big)(v,t)
+ \right|\dd t=0.
+\end{equation}
+Under this estimate one could use bounded neighborhoods before
+taking the remaining limits in \eqref{eq:limit}. We make no claim
+of \eqref{eq:next}. The finite-range independence proved here holds
+before tilting. The count in the exponent conditions the entire graph.
+
+
+
+\begin{proposition}\label{prop:counter}
+There are four-regular multigraphs with the same independent Bell-pair
+sources and the same gate family $M=\exp(\alpha B)$, for which every
+fixed-radius ball around a typical vertex has asymptotically identical
+unweighted bit law at $\alpha=0$ and at any fixed $\alpha>0$, while
+the two global tilted log probabilities differ by order of the volume
+at a sufficiently large fixed tilt. Thus the wiring and sign ensemble
+matter in \eqref{eq:next}.
+\end{proposition}
+\begin{proof}
+Take the union of two directed Hamiltonian cycles, called red and blue,
+on the same $N$ vertices. Each vertex has an incoming and an outgoing
+wire of each color. Use red then blue as the two leg indices, and use
+$\mathrm{vec}(\exp(\alpha B))$ normalized at every vertex.
+There exist choices of cycles for which the proportion of non-tree
+balls of every fixed radius tends to zero. Indeed take the cycles
+independently uniformly. Explore from a uniform vertex in both directions.
+For fixed radius only a bounded number of directed edges are exposed.
+In a uniformly random Hamiltonian cycle, conditional on a collection of
+disjoint directed paths, the remaining paths and isolated vertices occur
+in uniformly random cyclic order by contraction. Each fresh partner
+is therefore uniform among at least $N-O_R(1)$ possibilities, of which
+$O_R(1)$ have already been seen. This gives probability $O_R(1/N)$ of
+a collision. A diagonal choice yields the asserted sequence.
+The forest property applies on each tree ball, independently of
+$\alpha$. Thus the mean difference of the two ball-tilted means
+vanishes for each fixed radius, uniformly in the tilt.
+
+Write $q^{(\alpha)}(t)$ for the full generating function.
+At $\alpha=0$ the projection factors into Bell projections joining
+the two red legs and the two blue legs separately. For any proper
+subset $A$ of vertices, success on $A$ has probability $16^{-|A|}$.
+In fact the selected vertices form paths in each color separately.
+A leaf projection with one external maximally mixed leg contributes
+$I/4$ on the other leg. Multiplying the two colors proves the formula.
+For $A$ all vertices the two closed color cycles give success probability
+$16^{1-N}$ by direct wire contraction, since each color contributes
+$4^{1-N}$. Expanding as in \eqref{eq:erase} gives
+\[
+ q^{(0)}(t)\le16\left(\frac{1+15e^{-t}}{16}\right)^N.
+\]
+
+For $\alpha>0$ the matrix $\exp(\alpha B)$ equals $aI+b\,\mathrm{Swap}$
+with $a,b>0$ and $a+b=e^\alpha$. In the all-success amplitude expand each
+gate into the two routings. For any routing, summing the wire indices
+gives two choices per closed loop and hence a factor at least one.
+With wire normalization $2^{-N}$ and squared gate norm
+$3e^{2\alpha}+e^{-6\alpha}$, the all-success probability is at least
+$[4(3+e^{-8\alpha})]^{-N}$. Consequently
+\[
+ \liminf_N\frac1N\log\frac{q^{(\alpha)}(t)}{q^{(0)}(t)}
+ \ \ge\ \log\frac{4}{3+e^{-8\alpha}}-\log(1+15e^{-t}),
+\]
+strictly positive for sufficiently large fixed $t$.
+Integrating the local tilted means over this same interval gives
+zero difference in the limit of fixed neighborhoods followed by
+arbitrarily large radius.
+\end{proof}
+
+The two cycles need not follow a common time order and all gates have
+the same sign. This counterexample uses the physical gate tensors and
+Bell sources but does not refute \eqref{eq:next} for the prescribed
+quenched ensemble.
+
+\end{document}

@@ -1,0 +1,562 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title[A square-root bound on the bath]{A square-root bound on low frequencies of the quantum scalar bath}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A135}\par\smallskip
+{\raggedright\Large\bfseries A square-root bound on low frequencies of the quantum scalar bath\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For every zero-source scalar candidate we bound the static susceptibility carried below physical frequency $x$ by $C\sqrt x$ for $2\pi/g\le x\le1$, where $g=\beta/4$. For the proof we remove successive frequency intervals along a moving field. The response obeys a Riccati equation up to a fourth cumulant. To estimate the change in that cumulant between zero and a nonzero Fourier frequency, we show that reconnecting two strands costs a bounded amount in the logarithm of the ordered trace even in complex fields near a nonzero constant. The resulting cut estimate and the terminal stability inequality close a uniform bound. We also give a stronger conditional Schur inequality. The square-root estimate improves on the exponent $1/3$ in the alternative argument of Section~7.
+\par\endgroup\smallskip
+
+
+\section{The estimate}
+Use the conventions of \textup{[\BookPlace{A089-s1}{A089}, Section 1]}. The temperature parameter is $g=\beta/4\ge17/8$ and time runs on $\mathbb T_g=\R/(g\Z)$ with Lebesgue measure. The zero-source scalar candidate has centered thermal kernel $B(s)=c(s/g)-e$ where $e$ is the endpoint. Write
+\begin{equation*}
+ B(s)=\int_{[0,\infty)} j_x(s)\nu(\dd x),\qquad
+ j_x(s)=\frac{x(e^{-xs}+e^{-x(g-s)})}{2(1-e^{-gx})}
+ \quad(0\le s\le g),\qquad j_0=1/g.
+\end{equation*}
+Thus $\nu$ is the susceptibility measure, of total mass $\chi\le1$. For all $w>0$ set
+\begin{equation}\label{eq:defq}
+ q(w)=\int\frac{w^2}{x^2+w^2}\nu(\dd x).
+\end{equation}
+At $w\in(2\pi/g)\N$, $q(w)$ is the difference between the zero and frequency $w$ Fourier integrals of $B$.
+
+\begin{theorem}\label{thm:power}
+There is a numerical $C$ such that, at every scalar candidate as above,
+\begin{equation}\label{eq:power}
+ \tfrac12\nu([0,w])\le q(w)\le C\sqrt w
+ \qquad(w\ge 2\pi/g).
+\end{equation}
+In particular for $1\le s\le g/2$,
+\begin{equation*}
+ B(s)\le C s^{-3/2} .
+\end{equation*}
+\end{theorem}
+
+The proof includes a stronger conditional transfer inequality that holds even without self-consistency. We will use $C$ for constants that may increase from line to line. We recall the inputs to specify the scope of the estimate.
+
+For a physical kernel $J$ of the displayed form with a nonnegative measure and $J(0)<\infty$, let
+\begin{equation*}
+ G_J(h)=g^{-1}\log Z_{g,J}(h)
+\end{equation*}
+be the ordered Pauli pressure as in \textup{[\BookPlace{A089-s1}{A089}, Section 1]}, for a field $h$ which may depend on time. For constant $h=y=r e_3$, denote its radial derivative by $m$ and its Hessian eigenvalues by $u=m/r$ twice and $v=\partial_r m$. We use $r>0$. These obey $0\le v\le u$ and $0<m\le1$ by \textup{[\BookPlace{A089-s2}{A089}, Section 2]}, with strict positivity from the positive no-interchange term. Let $T_{J,y}(w)$ be the Fourier integral against $e^{-\ii ws}$ of the centered two-mark matrix at the same field. Equivalently it is the matrix of second derivatives of $G_J$ in opposite exponential modes at frequency $w$. Rotation about $e_3$ and the spectral representation of \textup{[\BookPlace{P037-s2}{P037}, Sections 2,5]} give the form
+\begin{equation*}
+ T_{J,y}(0)=\diag(u,u,v),\qquad
+ T_{J,y}(w)=
+ \begin{pmatrix}p&b&0\\-b&p&0\\0&0&l\end{pmatrix},\quad
+ p,b,l\in\R,\quad 0\le p\le u,\quad0\le l\le v .
+\end{equation*}
+Use the eigenvalue pairs $(A,T)=(u,p+\ii b),(u,p-\ii b),(v,l)$. Write $P=\Rea T$ in each case. For $J=B$ and $r=|Y|$ the terminal field radius, the thermal equation, the terminal stability inequality and the small-ball bound of \textup{[\BookPlace{A089-s1}{A089}, Section 1]} give
+\begin{equation}\label{eq:thermal}
+ q(w)=\frac13\E\sum(A-P),\qquad
+ \frac13\E\sum A^2\le1,\qquad
+ \Pp(r\le z)\le C z^3 .
+\end{equation}
+The sums are over the three eigenvalue pairs and $w$ is a positive Fourier frequency. Further, $\E u^2\ge\chi^2\ge c>0$. The first inequality follows by averaging $2u+v$ and using $v\le u$. For the second, $\nu(\dd x)=2x^{-1}\tanh(gx/2)\eta(\dd x)$, continuously at zero, with $\eta$ the measure of mass $1-e\ge2/3$ in \textup{[\BookPlace{A089}{A089}]}. The estimate $\int x\tanh(gx/2)\eta(\dd x)\le4(1+e)$ in the proof of \textup{[\BookPlace{A089-t6.1}{A089}, Corollary 6.1]} gives a uniform positive amount of $\eta$ on a fixed bounded interval. On this interval the multiplier of $\eta$ is bounded below by a positive constant.
+
+\section{A stronger conditional transfer inequality}
+\begin{lemma}\label{lem:schur}
+For every physical $J$ as above let $q_J$ be its Fourier difference at the positive mode $w$. In each eigenvalue pair,
+\begin{equation}\label{eq:strong}
+ |T|^2\le P\,\frac{A}{1+q_J A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the joint spin and bath representation of \textup{[\BookPlace{P037-s2}{P037}, Sections 2,4,5]} in exactly the units of \textup{[\BookPlace{A034-s2}{A034}, Section 2]}. Namely on the unit circle the spin is $\s/2$, the field is $2g y$, the bath is $J(g\,\cdot)I_3/4$ and the parameter is $4g$. Let $j$ and $j_A$ denote the bath and spin static atoms respectively in susceptibility units, the latter on the chosen eigenspace. Then $0\le j\le q_J$, $0\le j_A\le A$ and
+\begin{equation*}
+ j_A\ge\frac{j A^2}{1+j A}.
+\end{equation*}
+This is the first positive block in \textup{[\BookPlace{P037-t4.1}{P037}, Proposition 4.1]}. Its scalar entries in these units are $j_A,jA,j+j^2A$. The zero atom is real symmetric, hence scalar on the two transverse directions.
+
+In the positive kernel obtained by the triangular congruence in the proof of \textup{[\BookPlace{P037-t2.1}{P037}, Lemma 2.1]}, take spin at argument $0$, spin at $z=\ii g w$ and the difference of bath at $0$ and bath at $z$. On the chosen complex eigenspace the resulting Gram matrix is
+\begin{equation*}
+ \begin{pmatrix}
+ A-j_A&T&0\\
+ \overline T&P&-(q_J-j)\overline T\\
+ 0&-(q_J-j)T&q_J-j
+ \end{pmatrix}\succeq0 .
+\end{equation*}
+Indeed the two diagonal kernels there have values $A-j_A,P$ for spin and $\hat J(0)-j,\hat J(w)$ for bath, using $\hat J(w)=\int_{\mathbb T_g}J(s)e^{-\ii ws}\dd s$. Their $0,z$ entries are $T$ and $\hat J(w)$. The transformed spin to bath entry vanishes at $0,0$, $0,z$ and $z,z$, and is $\overline T(\hat J(w)-\hat J(0)+j)$ at $z,0$. A possible reversal of Fourier orientation conjugates the matrix. If $A-j_A=0$ then $T=0$. Otherwise the Schur inequality gives
+\begin{equation*}
+ P\ge |T|^2\big((A-j_A)^{-1}+q_J-j\big)
+   \ge |T|^2(A^{-1}+q_J).
+\end{equation*}
+For $q_J=j$ omit the last row and column. This proves the claim.
+\end{proof}
+
+\section{A bounded cost for cuts in a complex field}
+We work on the same time circle. A deterministic change in wiring reconnects the strands at a finite number of specified times before the random interchanges in \textup{[\BookPlace{A089-s2}{A089}, Section 2]} are inserted. In particular one can split the initial circle into separate circles by successive reconnections. The pair kernel in this section can be any bounded nonnegative symmetric piecewise continuous kernel on the time square. Denote the ordered trace at a given wiring by $Z_J$. Let $R>0$ and allow time-dependent complex fields
+\begin{equation}\label{eq:disk}
+ H(s)=R e_3+ z V(s),\qquad |z|<c R,\qquad
+ V:\mathbb T_g\longrightarrow\mathbb C^3,\qquad \|V\|_\infty\le1,
+\end{equation}
+with $V$ piecewise continuous. The numerical $c>0$ will be chosen small. Take analytic logarithms by continuation from the positive value at $z=0$.
+
+\begin{lemma}\label{lem:rewire}
+For all such wirings the ordered trace has no zeros in \eqref{eq:disk}. If $Z_J'$ differs from $Z_J$ by a single deterministic reconnection of two strands, then
+\begin{equation}\label{eq:seam}
+ |\log Z_J'(H)-\log Z_J(H)|\le C \qquad(|z|<c R/2).
+\end{equation}
+For two nonnegative kernels at the same wiring we have
+\begin{equation}\label{eq:change}
+ |\log Z_J(H)-\log Z_{J'}(H)|\le C\int_{\mathbb T_g^2}|J-J'|
+ \qquad(|z|<c R/2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use a mesh of slots as in \textup{[\BookPlace{A089-t2.2}{A089}, Lemma 2.2]}, including all the finitely many deterministic reconnection times. On each gap the generator $A(s)=H(s)\cdot\s$ satisfies
+$A(s)^*D+D A(s)\succ0$ for $D=\diag(1,-1)$, because the constant-field contribution is $2R I$ and the perturbation has norm at most $2\sqrt3 |z|$. Thus the gap propagator takes the closed disk cone of nonzero vectors with $|w_1|\ge|w_2|$ strictly into its interior. Its two-end polynomial has no zero on the closed unit bidisk. Multiplying the gap polynomials and applying the nonnegative partial symmetrizations that implement the random interchanges preserves nonvanishing on the closed polydisk. The proof in \textup{[\BookPlace{A089-t2.2}{A089}, Lemma 2.2]} uses only the disk-cone property. It also shows that closing any pair of half-edges by summing equal spin indices preserves nonvanishing. Permuting the pairs to be closed is allowed.
+
+For clarity, the approximation may use unequal cells of lengths $\Delta_i$ and relative swap weight $2\Delta_i\Delta_j J(s_i,s_j)$ per unordered pair, in addition to the common scalar factor $e^{-\int J/2}$. At any fixed number of swaps the terms with repeated or specified slots have total weight tending to zero with the mesh, and the other terms are Riemann sums. At order $n$, starting with $m$ circles, the number of resulting circles is at most $m+n$. Thus the trace is bounded absolutely by summing
+\begin{equation*}
+ 2^{m+n}\exp\left(\int\|H(s)\cdot\s\|_{\mathrm{op}}\dd s\right)
+ \frac{(g^2\|J\|_\infty)^n}{n!}.
+\end{equation*}
+This gives locally uniform convergence, including for fixed additional reconnections. Nonvanishing follows by Hurwitz since the limit at zero is positive.
+
+At finite mesh leave open the four half-edges involved in the reconnection and close the others. Write $P$ for the resulting multiaffine polynomial and $P_0$ for its constant coefficient. For each fixed $z$ in \eqref{eq:disk}, $P_0\ne0$ and every coefficient has modulus at most $|P_0|$. Indeed set the variables in the chosen monomial equal to one common indeterminate and all others equal to zero. The resulting univariate polynomial has no zero in the closed unit disk, which bounds its highest possible coefficient by its constant coefficient.
+
+Each of the two pairings closes $P$ by summing four coefficients including $P_0$. For either pairing the ratio of this sum to $P_0$ is analytic, nonzero and bounded in modulus by four. At $z=0$ it lies in $[1,4]$, since at the constant field the gap polynomials have nonnegative coefficients, as do all subsequent contractions. The analytic logarithm of the ratio has real part at most $\log4$ and value in $[0,\log4]$ at zero. The Borel--Carath\'eodory inequality bounds this logarithm by a numerical constant on the half disk. Subtract the two logarithms and take the mesh limit to obtain \eqref{eq:seam}. Local uniform convergence of logarithms follows from nonvanishing and their normalization at zero.
+
+Finally interpolate linearly between the kernels. Differentiating one ordered pair gives
+\begin{equation*}
+ \frac12\int_{\mathbb T_g^2}(J'-J)(s,u)
+       \left(2\frac{Z^{s,u}}{Z}-1\right)\dd s\dd u
+\end{equation*}
+for the derivative of $\log Z$, where $Z^{s,u}$ has one additional deterministic reconnection. This uses $\sum_i\sigma^i\otimes\sigma^i=2\mathsf P-I$ with $\mathsf P$ the interchange. The expansion converges absolutely with one prescribed pair. The ratio is uniformly bounded by \eqref{eq:seam} for almost every $(s,u)$. Integration proves \eqref{eq:change}.
+\end{proof}
+
+\section{Fourier differences of marked derivatives}
+Return to a physical kernel $J$ with susceptibility measure $\mu$ of mass at most one. For now suppose
+\begin{equation*}
+ I_J=1+\int_{(0,\infty)}x^{-1}\mu(\dd x)<\infty,
+ \qquad \mu(\{0\})=0 .
+\end{equation*}
+Denote the $n$th field derivative of $G_J$ at $R e_3$ by $C_n$. Evaluate it as a symmetric complex multilinear form on piecewise continuous vector fields. For constant vectors $a,b$ of norm at most one and a list $\mathbf V$ of $n-2$ fields of supremum norm at most one, consider
+\begin{equation*}
+ \Delta_w C_n=C_n[a,b,\mathbf V]
+ - C_n[e^{\ii w\,\cdot}a,e^{-\ii w\,\cdot}b,\mathbf V].
+\end{equation*}
+
+\begin{lemma}\label{lem:diff}
+At every positive Fourier frequency $w$ and for every integer $n\ge2$,
+\begin{equation}\label{eq:gapCn}
+ |\Delta_w C_n|\le C_n' R^{-n} w I_J .
+\end{equation}
+For any physical kernel, even with a zero atom, the derivatives themselves satisfy $|C_n[a,b,\mathbf V]|\le C_n' R^{1-n}$ for arbitrary unit-bounded arguments.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows from the disk estimate in \textup{[\BookPlace{A089-t2.2}{A089}, Lemma 2.2]} with \eqref{eq:disk}. In fact the real part of the logarithmic change for $G_J$ is bounded above by $\sqrt3|z|$ by expanding the perturbation on each interchange circle and applying trace H\"older to the constant-field gaps. Use Borel--Carath\'eodory, Cauchy's estimate and polarization.
+
+For a scalar indicator $b_0$ that on each period $2\pi/w$ equals one on an identical subinterval and zero elsewhere, cut the time circle at its changes of value. Restrict $J$ to pairs in the same resulting interval and close the chronological contour separately on each interval. At most $C g w$ reconnections are needed. For any lag $s$ the fraction of removed pairs is at most $C w\min(s,g-s)$. Thus Lemma~\ref{lem:rewire} bounds the change in normalized log trace on the half disk by
+\begin{equation*}
+ C w\left(1+\int_0^g\min(s,g-s)J(s)\dd s\right)\le C w I_J ,
+\end{equation*}
+using $\int\min(s,g-s)j_x(s)\dd s\le1/x$ for $x>0$. By Cauchy's estimate and polarization, $C_n$ changes by at most $C_n'R^{-n} w I_J$ on any list of unit-bounded arguments.
+
+Let $f$ be any scalar field of supremum norm at most one. After cutting, the normalized log trace is a sum of log traces from individual intervals, and $b_0$ is constant on each. Consequently the difference
+\begin{equation*}
+ C_n[fb_0 a,b,\mathbf V]- C_n[fa,b_0 b,\mathbf V]
+\end{equation*}
+vanishes for that modified trace. The preceding bound controls it for the original trace. Now use $f(s)=e^{\ii ws}$ and
+\begin{equation*}
+ e^{-\ii ws}=1-\ii\int_0^{2\pi} e^{-\ii t}
+            \one_{\{ws\bmod 2\pi>t\}}\dd t .
+\end{equation*}
+Linearity gives \eqref{eq:gapCn}. For the integral one can use uniform step approximations to the exponential in the last identity and continuity of the derivatives in the supremum norm.
+\end{proof}
+
+\section{Removing the bath in increasing frequency order}
+Fix a positive Fourier frequency $w\le1$ and a cutoff $w\le\Omega\le1$. Put $h=\nu([0,\Omega])$. For $\lambda\in(0,h)$ let $x_\lambda$ be the nondecreasing quantile map sending Lebesgue measure on $(0,h)$ to $\nu$ restricted to $[0,\Omega]$. From the bath $B$ remove this part in increasing order by setting
+\begin{equation*}
+ J_\lambda=B-\int_0^\lambda j_{x_s}\dd s,\qquad
+ q_\lambda=\hat J_\lambda(0)-\hat J_\lambda(w),\qquad
+ k_\lambda=\frac{x_\lambda^2}{x_\lambda^2+w^2}.
+\end{equation*}
+A hat denotes the Fourier integral on $\mathbb T_g$. Every $J_\lambda$ is a nonnegative physical kernel and $q_\lambda'=-(1-k_\lambda)$ almost everywhere. The kernel change is Lipschitz in the uniform norm since $j_x(0)\le x/2+1/g$. Starting from the original field radius $R_0=r>0$, move according to
+\begin{equation}\label{eq:field}
+ R'_\lambda=m_\lambda ,
+\end{equation}
+where $m_\lambda$ is the magnetization at $J_\lambda,R_\lambda e_3$. The equation has a unique solution with $r\le R_\lambda\le r+\lambda$ by the derivative bound $0\le\partial_R m_\lambda\le1/R$. Write $u_\lambda=m_\lambda/R_\lambda$ and $A_\lambda,T_\lambda$ for an eigenvalue pair in this bath and field. Define
+\begin{equation*}
+ I(x)=1+\int_{[x,\infty)} z^{-1}\nu(\dd z)\qquad (x>0).
+\end{equation*}
+
+\begin{lemma}\label{lem:ric}
+Along this path, almost everywhere,
+\begin{equation}\label{eq:ric}
+ A_\lambda'=-A_\lambda^2+E^0_\lambda,\qquad
+ T_\lambda'=-k_\lambda T_\lambda^2+E^w_\lambda,
+\end{equation}
+where, writing $x=x_\lambda$ and $R=R_\lambda$,
+\begin{align}
+ |E^0_\lambda|+|E^w_\lambda|&\le C(x+w)R^{-3},\label{eq:E}\\
+ |E^0_\lambda-E^w_\lambda|&\le C x w I(x) R^{-4}\qquad(x>w).
+ \label{eq:Ediff}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $H=\log Z_{g,J_\lambda}$ as a function of the external field, and denote its first and second functional derivatives by $H_1,H_2$. Differentiating one pair insertion at fixed field gives
+\begin{equation*}
+ \partial_\lambda H=-\tfrac12 \Tr(j_x H_2)-\tfrac12\ip{H_1}{j_x H_1}.
+\end{equation*}
+Here $j_x$ acts by convolution on each axis. The trace contracts its two time arguments with the corresponding two-mark kernel. The pairing integrates over the circle without normalization or complex conjugation. The identity follows by expanding the ordered trace as in \textup{[\BookPlace{A089-s1}{A089}, Section 1]}. At fixed $g$ the trace and a fixed number of its field derivatives are smooth functions of the kernel in the supremum norm by the same expansion. Therefore the differentiated identities hold almost everywhere in $\lambda$ and all response curves are absolutely continuous.
+
+Differentiate twice in the external field. The terms with a factor $j_x H_1=m_\lambda e_3$ cancel against \eqref{eq:field}. The other term from the second summand is $-H_2 j_x H_2$, with Fourier eigenvalues $-A_\lambda^2,-k_\lambda T_\lambda^2$. In particular the dynamic product is an ordinary matrix product because the full second derivative kernel is symmetric under transposition combined with time reversal of its lag. The remaining terms are contractions of the fourth derivative of $H/g$ with $j_x$ in two slots. The other two slots are opposite exponential modes times the fixed circular basis vectors, or their static versions. The absolutely convergent Fourier series of $j_x$ has nonnegative coefficients with sum $j_x(0)\le x/2+1/g\le C(x+w)$. Each coefficient inserts two further unit-bounded exponential fields. The derivative estimate of Lemma~\ref{lem:diff} thus gives \eqref{eq:E}. When $x>w$, $J_\lambda$ is supported on frequencies at least $x$, so $I_{J_\lambda}\le I(x)$. Apply \eqref{eq:gapCn} to the two distinguished slots and sum the coefficients again to obtain \eqref{eq:Ediff}.
+\end{proof}
+
+To compare the two Riccati equations put
+\begin{equation*}
+ a_\lambda=\frac{A_\lambda}{1+q_\lambda A_\lambda},
+ \qquad Z_\lambda=a_\lambda-T_\lambda .
+\end{equation*}
+By Lemma~\ref{lem:schur}, $0\le\Rea T_\lambda\le a_\lambda\le u_\lambda$. The derivative of the displayed quotient and \eqref{eq:ric} give
+\begin{equation*}
+ Z_\lambda'=-k_\lambda(a_\lambda+T_\lambda)Z_\lambda+
+  \frac{E^0_\lambda}{(1+q_\lambda A_\lambda)^2}-E^w_\lambda .
+\end{equation*}
+The real part of $k_\lambda(a_\lambda+T_\lambda)$ is at most $2u_\lambda=2(\log R_\lambda)'$. It is important to propagate the complex difference here. Taking real parts first would create an extra square from the skew matrix. Integrating backwards gives
+\begin{equation}\label{eq:prop}
+ |Z_0|\le\frac{R_h^2}{r^2}|Z_h|
+ +\int_0^h\frac{R_\lambda^2}{r^2}
+ \left|\frac{E^0_\lambda}{(1+q_\lambda A_\lambda)^2}-E^w_\lambda\right|\dd\lambda .
+\end{equation}
+
+\begin{proposition}\label{prop:point}
+At every $r>0$ and $w\le\Omega\le1$,
+\begin{equation}\label{eq:point}
+ \left|\frac{A}{1+q(w) A}-T\right|
+ \le C w\left(\frac{I(\Omega)}{r^2}
+ +\frac{\nu([0,w])}{r^3}
+ +\frac{1}{r^4}\int_{(w,\Omega]}x I(x)\nu(\dd x)\right)
+\end{equation}
+for the original bath and field.
+\end{proposition}
+\begin{proof}
+At the final bath $J_h$, supported on frequencies above $\Omega$, Lemma~\ref{lem:diff} at order two gives $|A_h-T_h|\le C w I(\Omega)R_h^{-2}$. Also $q_h\le w I(\Omega)$ by \eqref{eq:defq} and $A_h\le1/R_h$, yielding the first term in \eqref{eq:point} from \eqref{eq:prop}. On $x_\lambda\le w$ use \eqref{eq:E} directly, giving the second term since $R_\lambda\ge r$. For $x=x_\lambda>w$ we have $q_\lambda\le w I(x)$, and the integrand inside the absolute value in \eqref{eq:prop} has modulus at most
+\begin{equation*}
+ |E^0_\lambda-E^w_\lambda|+
+       2q_\lambda A_\lambda |E^0_\lambda|
+ \le C x w I(x)R_\lambda^{-4}.
+\end{equation*}
+Use $R_\lambda\ge r$ and the pushforward by $x_\lambda$ to conclude.
+\end{proof}
+
+\section{The square-root estimate}
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Fix a candidate. Define the finite quantity
+\begin{equation*}
+ N=\max\left(1,\sup_{w\ge 2\pi/g}\frac{q(w)}{\sqrt w}\right).
+\end{equation*}
+By definition, $\nu([0,x])\le 2 q(x)\le2N\sqrt x$ for $x\ge2\pi/g$. Summing the integral in $I(x)$ over $[2^j x,2^{j+1}x)$ therefore gives
+\begin{equation}\label{eq:envelope}
+ I(x)\le C N/\sqrt x\quad(2\pi/g\le x\le1),\qquad
+ \int_{(w,\Omega]}x I(x)\nu(\dd x)\le C N^2\Omega
+\end{equation}
+when $2\pi/g\le w\le\Omega\le1$. For the latter use $x I(x)\le C N\sqrt\Omega$ on this interval.
+
+On the other hand, for a positive Fourier frequency $w$ write $q=q(w)$. By \eqref{eq:thermal},
+\begin{equation}\label{eq:lower}
+ \frac13\E\sum\left(\frac{A}{1+q A}-P\right)
+ = q\left(1-\frac13\E\sum A^2\right)+
+       \frac{q^2}3\E\sum\frac{A^3}{1+q A}\ge c q^2 .
+\end{equation}
+Indeed $\E u^2\ge c>0$, so restricting the transverse terms to $u$ greater than a small fixed constant gives the lower bound since $q\le1$.
+
+Fix a numerical $0<\delta\le1$ to be chosen and assume $w\le\delta^4$. On $r<\sqrt w$ bound the difference on the left of \eqref{eq:lower} by $1/r$, with expectation at most $Cw$ by \eqref{eq:thermal}. For $r\ge\sqrt w$ apply \eqref{eq:point} with the field-dependent cutoff
+\begin{equation*}
+ \Omega=\delta\min(1,r^{3/2}).
+\end{equation*}
+This is at least $w$ by our restriction on $w$. By \eqref{eq:envelope}, the first and third terms on the right of \eqref{eq:point} are bounded respectively by
+\begin{equation*}
+ C w N\delta^{-1/2}(r^{-2}+r^{-11/4}),\qquad
+ C w N^2\delta\, r^{-5/2}.
+\end{equation*}
+Both powers at the origin are integrable uniformly by \eqref{eq:thermal}. For the second term, the same small-ball bound and dyadic summation give an expectation at most
+\begin{equation*}
+ C w N\sqrt w(1+|\log w|)\le C w N .
+\end{equation*}
+Combining these inequalities with \eqref{eq:lower} yields
+\begin{equation}\label{eq:close}
+ \frac{q(w)^2}{w}\le C\big(N\delta^{-1/2}+N^2\delta\big)
+\end{equation}
+with $C$ independent of the candidate and $\delta$.
+
+For any $w\in[2\pi/g,\delta^4/2]$ the next Fourier frequency lies in $[w,2w]$. Since $q$ is nondecreasing, \eqref{eq:close} holds on this whole interval with twice the constant. For larger $w$ use $q(w)^2/w\le 2\delta^{-4}$. Thus
+\begin{equation*}
+ N^2\le 2\delta^{-4}+C_1 N\delta^{-1/2}+C_1 N^2\delta .
+\end{equation*}
+Choose $\delta$ once with $C_1\delta\le1/2$. This bounds $N$ uniformly, proving \eqref{eq:power}.
+
+Finally for $1\le s\le g/2$ we have $j_x(s)\le C(x+1/g)e^{-xs}$, including $x=0$. The contribution of $[0,1/s]$ to $B(s)$ is at most $C s^{-1}q(\pi/s)$ since $\pi/s\ge2\pi/g$. For $(2^n/s,2^{n+1}/s]$ use $C 2^n e^{-2^n}s^{-1}q(2^{n+1}\pi/s)$. The sum gives the second assertion.
+\end{proof}
+
+\begin{corollary}
+For $0\le\gamma<1/2$ the centered kernels on $[-g/2,g/2]$, extended by zero outside, are relatively compact along cold scalar candidates in $L^1(\R,(1+|s|^\gamma)\dd s)$. Every limiting kernel $K$ of \textup{[\BookPlace{A089-t6.1}{A089}, Corollary 6.1]} satisfies $K(s)\le C s^{-3/2}$ on $s\ge1$.
+\end{corollary}
+\begin{proof}
+Use the pointwise convergence on subsequences in that corollary, $B\le1$ and the integrable majorant supplied by Theorem~\ref{thm:power}.
+\end{proof}
+
+
+
+\section{A spectral split at a fixed frequency}
+The proof of Theorem~\ref{thm:power} uses a cutoff depending on the field radius. There is another estimate in which the cutoff depends only on the mode being tested. This gives a bound directly in terms of the low-frequency mass and the inverse first moment of the remaining spectrum. Its proof uses no mixed-frequency derivative estimate. Write $\mathcal L(w)=1+\max\{\log(1/w),0\}$.
+Fix a positive Fourier frequency $w\le1/4$ and put $\Omega=\sqrt w$. Split $B=J+S$ by restricting the susceptibility measure to $(\Omega,\infty)$ and $[0,\Omega]$, respectively. Define
+\begin{equation*}
+ h=\hat S(0),\qquad k=\hat S(w),\qquad \theta=h-k,\qquad
+ \epsilon=w\left(1+\int_{(\Omega,\infty)}\frac{\nu(\dd x)}x\right),\qquad
+ D=\Omega h+\epsilon.
+\end{equation*}
+We have $0\le k\le h\le1$, $0\le q(w)-\theta\le w$, $w\le D\le 3\Omega$. In particular
+\begin{equation}\label{separate:eq:slow}
+ S(0)\le C\Omega h ,
+\end{equation}
+since $j_x(0)\le x/2+1/g$ and $2\pi/g\le w$. The Fourier series of $S$ has nonnegative coefficients with sum $S(0)$, by direct integration of $j_x$ followed by monotone convergence.
+
+Use $J_t=J+tS$ for $0\le t\le1$. Starting at $R_1=r>0$, follow the field $y_t=R_t e_3$ backwards by
+\begin{equation}\label{separate:eq:field}
+ R'_t=-h m_t ,
+\end{equation}
+where $m_t$ is the magnetization at $J_t,y_t$. This ordinary equation has a unique solution since $r\le R_t\le r+h$ and the trace is smooth there. Write $A_t,T_t$ for the same pair evaluated at $J_t,y_t$, and omit the subscript at $t=1$.
+
+\begin{lemma}\label{separate:lem:ric}
+The moving-field derivative satisfies
+\begin{equation}\label{separate:eq:ric}
+ |m_t'|\le C\Omega h\, m_t/R_t^2,\qquad
+ |A_t'-h A_t^2|+|T_t'-k T_t^2|\le C\Omega h\,m_t/R_t^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Repeat the differentiation in Lemma~\ref{lem:ric} with the kernel derivative $+S$ in place of $-j_x$. Convolution against $H_1$ now gives $h m_t e_3$, so the moving field cancels every term containing this factor. The residual quadratic term is $H_2 S H_2$ with eigenvalues $h A_t^2$ and $k T_t^2$.
+The remaining contractions are third and fourth derivatives of $H/g$ in bounded fields, contracted in two slots against $S$. For any physical kernel the estimate of \BookPlace{A091-t2.1}{A091, Lemma~2.1} bounds the order $a$ derivative by $C_a m_t R_t^{1-a}$ for fields of supremum norm at most one. Its proof uses only the physical representation, the disk estimate and monotonicity of $m_t/R_t$ in the field radius, so it applies to $J_t$ as well. Split the complex exponentials into their real and imaginary parts. Each Fourier coefficient of $S$ contracts two more bounded exponential fields. Summation costs at most $C S(0)$ by absolute convergence, so \eqref{separate:eq:slow} proves \eqref{separate:eq:ric}.
+\end{proof}
+\subsection{The fast bath}
+The following estimate uses the seam argument of \textup{[\BookPlace{A089-s3}{A089}, Section 3]}. We include the interpolation of analytic functions since losing a fixed power here would decrease the exponent in the theorem.
+
+\begin{lemma}\label{separate:lem:fast}
+For the fast bath $J$ at any constant field of radius $R>0$, the static and dynamic eigenvalues satisfy
+\begin{equation*}
+ 0\le A-\Rea T\le C\,\epsilon R^{-2}(1+\log_+(R/\epsilon))^2 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let $a(s)$ alternate between $1$ and $-1$ on successive half periods of length $\pi/w$. Use $v=e_1$ or $e_3$ and consider
+\begin{equation*}
+ H(z)=\tfrac12 G_J(R e_3+z v)+\tfrac12 G_J(R e_3-z v)
+           -G_J(R e_3+z a v).
+\end{equation*}
+For real $|z|\le R/8$, all the field values lie in a common rotated nonnegative quadrant. Cut the interaction between different half periods and close each of these periods separately. By \textup{[\BookPlace{A089-t2.1}{A089}, Lemma 2.1]} each of the three normalized log traces changes by at most
+\begin{equation*}
+ C w\left(1+\int_{\mathbb T_g}\min(s,g-s)J(s)\dd s\right)\le C\epsilon.
+\end{equation*}
+Indeed the fraction of pairs at a given lag separated by a cut is at most $C w\min(s,g-s)$, and the integral against $j_x$ is at most $1/x$ for $x>0$. The modified terms in $H$ cancel because there are equally many halves of each type. Therefore $|H(z)|\le C\epsilon$ on the indicated real interval.
+
+On the complex disk $|z|\le R/4$ we have $|H(z)|\le C R$ by the disk estimate, including the Borel--Carath\'eodory bound in the proof of \textup{[\BookPlace{A089-t2.2}{A089}, Lemma 2.2]}, with each log taken by continuation from $0$. Its Taylor polynomial $Q$ at zero of degree $n\ge2$ has uniform error at most $C R 2^{-n}$ on $[-R/8,R/8]$. Take $n\le C(1+\log_+(R/\epsilon))$ large enough that the error is at most $C\epsilon$. Bernstein's inequality applied twice to the trigonometric polynomial $Q((R/8)\sin t)$ gives $|H''(0)|=|Q''(0)|\le C n^2\epsilon/R^2$.
+
+Lastly $H''(0)$ is the sum, weighted by the squared Fourier series coefficients of $a$, of the static minus real dynamic response in direction $v$ at the corresponding frequencies. All differences are nonnegative by the physical representation. The weight at the two frequencies $\pm w$ is $8/\pi^2$. The choice $v=e_1$ tests the real part of either transverse eigenvalue and $v=e_3$ tests the longitudinal one. This proves the estimate.
+\end{proof}
+
+\subsection{Comparison after the Riccati change of variables}
+Set
+\begin{equation*}
+ a=\frac{A}{1+\theta A},\qquad
+ K=1+h u,\qquad L=1+k a,\qquad M=1+k|T| .
+\end{equation*}
+Since $\theta\le q(w)$, Lemma~\ref{lem:schur} gives $|T|^2\le aP$, hence $1\le M\le L\le K$. Put $\Delta=A_0-\Rea T_0$ at the fast bath and moving initial field. In what follows $w$ is sufficiently small, with a fixed numerical threshold.
+
+\begin{proposition}\label{separate:prop:point}
+For a sufficiently large numerical $C_0$ and every
+$r\ge r_*:= C_0\sqrt{D\mathcal L(w)}$,
+\begin{equation}\label{separate:eq:point}
+ 0\le a-P\le C K^3\Delta+C\frac{\Omega h\,m\mathcal L(w)}{r^3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $R_t\ge r$ and $r^2\ge C_0^2\Omega h$, Lemma~\ref{separate:lem:ric} first gives $m_t\asymp m$ by integration of the logarithmic derivative. By \eqref{separate:eq:field},
+\begin{equation}\label{separate:eq:R}
+ R_t\asymp r+(1-t)h m=r(1+(1-t)h u).
+\end{equation}
+All comparisons are uniform. In particular
+\begin{equation}\label{separate:eq:lowerr}
+ h\int_0^1 C\Omega h\,m_t R_t^{-3}\dd t
+ \le C\frac{\Omega h^2 m}{r^3 K}\le C\frac{\Omega h}{r^2}.
+\end{equation}
+
+Treat $X_t=A_t$ or $T_t$ with $c=h$ or $k$ respectively. Write $E_t=X'_t-cX_t^2$, $X=X_1$, $M_X=1+c|X|$. The reference solution $Z_t=X/(1+(1-t)c X)$ has nonnegative real part, as does $X_t$. The difference solves
+\begin{equation*}
+ (X_t-Z_t)'=c(X_t+Z_t)(X_t-Z_t)+E_t .
+\end{equation*}
+Integration backwards from $1$ bounds $|X_t-Z_t|$ by $\int_t^1|E_s|\dd s$. By \eqref{separate:eq:lowerr}, $c|X_t-Z_t|\le1/2$ for $C_0$ sufficiently large. Since $|1+tcZ_t|\ge1$, we have
+\begin{equation*}
+ |1+tcX_t|\ge \tfrac12|1+tcZ_t|
+  =\frac{|1+cX|}{2|1+(1-t)c X|}
+  \ge \frac{M_X}{2\sqrt2(1+(1-t)c|X|)} .
+\end{equation*}
+The derivative of $X_t/(1+tcX_t)$ equals $E_t/(1+tcX_t)^2$. In particular, using $c|X|\le h u$, \eqref{separate:eq:R} and $\log(2+K)\le C\mathcal L(w)$ because $r\ge\sqrt w$, we find
+\begin{align}
+ \left|\frac{X}{1+c X}-X_0\right|
+ &\le C\frac{\Omega h\, m}{r^3M_X^2}
+           \int_0^1\frac{\dd z}{1+z h u}\nonumber\\
+ &\le \frac{B_*}{M_X^2},\qquad
+ B_*:=C\frac{\Omega h\,m\mathcal L(w)}{r^3 K} .\label{separate:eq:res}
+\end{align}
+In particular $k B_*\le C\Omega h\mathcal L(w)/r^2$ can be made at most $1/8$ by the choice of $C_0$.
+
+Write $F(z)=z/(1+k z)$, so $F(a)=A/(1+h A)$. For $X=A$ we have $M_X\ge L$, and for $X=T$ we have $M_X=M$. Consequently
+\begin{equation}\label{separate:eq:fastcomp}
+ |F(a)-F(T)-(A_0-T_0)|\le 2B_*/M^2 .
+\end{equation}
+The inequality $|T|^2\le aP$ implies
+\begin{equation}\label{separate:eq:real}
+ F(a)-\Rea F(T)
+ =\frac{a-P+k(aP-|T|^2)}{L|1+kT|^2}
+ \ge\frac{a-P}{L^3}.
+\end{equation}
+If $M\ge L/2$, \eqref{separate:eq:fastcomp} and \eqref{separate:eq:real} give $a-P\le L^3\Delta+8 LB_*$, as required.
+
+Suppose $M<L/2$, so $k>0$. Using $1-kF(z)=(1+kz)^{-1}$ and the reverse triangle inequality gives
+\begin{equation*}
+ \frac1{2M}\le\frac1M-\frac1L
+ \le k|F(a)-F(T)|
+ \le k|A_0-T_0|+\frac{2 k B_*}{M^2}.
+\end{equation*}
+By Lemma~\ref{lem:schur} for $J$, $|A_0-T_0|^2\le A_0\Delta$. Further $k A_0\le h m_0/R_0\le C$ by \eqref{separate:eq:R}. Absorb the last term above to conclude $1\le C M^2 k\Delta$. Thus $L^3\Delta\ge c L/k\ge c a$, which also proves \eqref{separate:eq:point}.
+\end{proof}
+
+\subsection{The integrated bound}
+\begin{proposition}\label{separate:prop:split}
+With $\Omega,h,D$ as above, for every sufficiently small positive Fourier frequency,
+\[
+ q(w)^2\le C D\mathcal L(w)^2(1+h\mathcal L(w)).
+\]
+This estimate alone gives $q(w)\le Cw^{1/3}\mathcal L(w)^2$ for all $w\ge2\pi/g$.
+\end{proposition}
+\begin{proof}
+For $r<r_*$ use $0\le a-P\le1/r$ and the small-ball estimate of \eqref{eq:thermal}. This gives an integrated error at most $C r_*^2$. On $r\ge r_*$ the second term in \eqref{separate:eq:point} contributes at most $C\Omega h\mathcal L(w)^2$ by dyadic summation up to radius one and $m\le1$. For the first term, apply Lemma~\ref{separate:lem:fast} with $R=R_0\asymp r K\le C(r+1)$. Since $\epsilon\ge w$ and $K\le1+h/r$, we obtain
+\begin{equation*}
+ K^3\Delta\le C\epsilon\left(\frac1{r^2}+\frac{h}{r^3}\right)
+      \big(\mathcal L(w)+\log_+ r\big)^2.
+\end{equation*}
+Summing again yields
+\begin{equation}\label{separate:eq:integrated}
+ \E(a-P)\le C D\mathcal L(w)^2(1+h\mathcal L(w)).
+\end{equation}
+
+By \eqref{eq:thermal} and $a=A/(1+\theta A)$,
+\begin{equation*}
+ \frac13\E\sum(a-P)
+ =q(w)-\frac{\theta}3\E\sum A^2
+       +\frac{\theta^2}3\E\sum\frac{A^3}{1+\theta A}
+ \ge q(w)-\theta+c\theta^2\ge c' q(w)^2 .
+\end{equation*}
+Indeed $\E u^2\ge c>0$, so restricting the transverse terms to $u$ greater than a small fixed constant gives the claimed lower bound since $\theta\le1$. The last inequality uses $0\le\theta\le q(w)\le1$.
+
+Fix the candidate and for $j=2,3$ define
+\begin{equation*}
+ N_j=\max\left(1,\ \sup_{w\ge 2\pi/g}
+       \frac{q(w)}{w^{1/3}\mathcal L(w)^j}\right)<\infty.
+\end{equation*}
+For $2\pi/g\le w\le1$, the inequalities $\nu([0,x])\le2q(x)$, $\Omega=\sqrt w$ and the definition of $N_j$ give
+\begin{equation}\label{separate:eq:boot}
+ h\le C N_j\Omega^{1/3}\mathcal L(w)^j,\qquad
+ D\le C N_j w^{2/3}\mathcal L(w)^j .
+\end{equation}
+To check the integral in $\epsilon$, decompose $x>\Omega$ into intervals $(2^n\Omega,2^{n+1}\Omega]$. Each contribution to $\int x^{-1}\nu(\dd x)$ is at most $C N_j (2^n\Omega)^{-2/3}\mathcal L(w)^j$. Summing proves the second estimate.
+
+First use $h\le1$ in \eqref{separate:eq:integrated} and $j=3$ in \eqref{separate:eq:boot}. We obtain
+\begin{equation*}
+ q(w)^2\le C N_3 w^{2/3}\mathcal L(w)^6
+\end{equation*}
+for sufficiently small positive Fourier frequencies, hence also for all positive Fourier frequencies by increasing $C$. For arbitrary $w\ge2\pi/g$, the next Fourier frequency lies in $[w,2w]$, $q$ is nondecreasing and $\mathcal L$ is nonincreasing. The estimate follows there as well. Taking the supremum gives $N_3^2\le C N_3$, uniformly in the candidate. In particular $h\mathcal L(w)$ is uniformly bounded by the first part of \eqref{separate:eq:boot}. Return to \eqref{separate:eq:integrated} and use $j=2$ in \eqref{separate:eq:boot}. The same argument gives $N_2^2\le C N_2$, proving the stated bound.
+The decomposition of $B(s)$ into frequency intervals at the end of the proof of Theorem~\ref{thm:power} now gives $B(s)\le C s^{-4/3}(1+\log s)^2$ on $1\le s\le g/2$. The same dominated convergence argument gives compactness with weights $1+|s|^\gamma$ for $0\le\gamma<1/3$.
+\end{proof}
+
+
+
+\end{document}

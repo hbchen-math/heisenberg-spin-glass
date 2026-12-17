@@ -1,0 +1,581 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bS}{\boldsymbol S}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\suppc}{\operatorname{supp}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\title[A path for a prescribed refinement]{The conditional displacement path at an arbitrary pressure optimizer}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P051}\par\smallskip
+{\raggedright\Large\bfseries The conditional displacement path at an arbitrary pressure optimizer\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Given an optimizer of the zero-source Heisenberg pressure, choose an equality refinement to an optimizer with strict loss under all further nontrivial refinements. We obtain a conditional covariance path with masses at most one realizing that specific refinement. Its terminal function is the physical single-spin function of the child. Its remaining recursion gives the effective single-spin function of the parent on the active span, with an explicit susceptibility correction. The proof uses Gaussian sorting to obtain the classical formula with class constraints, a common field realization of the two assignments, and randomization of the conditional orbit with an annealed field. A comparison at the child bounds the conditional masses. The result gives the parent and displacement pieces separately, without assuming they can be put in increasing order of mass.
+\par\endgroup\smallskip
+
+
+\section{The assertion}
+Use $\beta>0$, $a=\beta^2/2$, spins $\boldsymbol\sigma/2$, the ball $K=\{x\in\R^3:|x|\le1/2\}$ and the symmetric matrix $W$ with zero diagonal and independent centered Gaussian entries of variance $1/N$ above it. Write
+\begin{equation*}
+ \av{x}{y}=N^{-1}\sum_i x_i\cdot y_i,\qquad
+ \nrm{x}^2=\av{x}{x},\qquad h_W(x)=\av{x}{Wx}/2.
+\end{equation*}
+For a law $\mu$ on $K$ put $D_\mu=\int xx\topT\mu(\mathrm dx)$. Denote by $e(\mu)$ the limiting maximum of $h_W$ at prescribed empirical law. The centered quantum residual $R_\beta$ gives the pressure $\max_\mu\{\beta e(\mu)+R_\beta(\mu)\}$ by \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2]}.
+
+Fix an optimizing parent law $\mu$. Let $X\sim\mu$ and let a child $Z$ have conditional law $T_X$ with conditional mean $X$. Put
+\begin{equation*}
+ \sigma=\cL(Z),\qquad \alpha=\cL(T_X),\qquad d=Z-X,\qquad
+ D=D_\mu,\quad B=D_\sigma,\quad \Delta=B-D=\E dd\topT.
+\end{equation*}
+Use the conditional classical value $E_\beta(\alpha)$ of \textup{[\BookPlace{P001-s1}{P001}, Section 1]}, the limit of the maximum of $\beta h_W$ over displacements with prescribed empirical distributions in fixed classes, extended by continuity from a finite number of classes. Assume
+\begin{equation}
+ R_\beta(\mu)=E_\beta(\alpha)+R_\beta(\sigma)
+ \label{eq:active}
+\end{equation}
+and assume $\sigma$ is strict, meaning every equality of this kind starting at $\sigma$ has zero displacement almost surely. By \textup{[\BookPlace{P001-t1.1}{P001}, Theorem 1.1]} such a choice exists, $\sigma$ is optimizing, and
+\begin{equation}
+ \beta e(\sigma)=\beta e(\mu)+E_\beta(\alpha).
+ \label{eq:add}
+\end{equation}
+If the original class label contains extra information, condition on the parent spin only. This merging preserves \eqref{eq:active} by \textup{[\BookPlace{P001-s1}{P001}, Section 1]}. Throughout we consider this merged conditional law, so $T_X$ is determined by $X$.
+
+Set $E=\ran D$ and $F=\ran B$. Assume $\Delta\ne0$ and $D\ne0$ initially. Identify subspaces by orthonormal coordinates and use subscripts for compressions. Use $K_F=K\cap F$ and $K_E=K\cap E$. Write $y_\lambda(x)$ for the unique limiting classical field at an optimizing law $\lambda$ of positive second-moment trace, and $k_\lambda,M_\lambda,I_\lambda,f_\lambda$ for the functions and matrix of \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]}. In the active space they satisfy
+\begin{align}
+ \beta y_\lambda(x)&=-\nabla k_\lambda(x)=\nabla I_\lambda(x)+\beta^2 M_\lambda x,
+ & k_\lambda(x)&=-I_\lambda(x)-a x\topT M_\lambda x,\label{eq:graph}\\
+ f_\lambda(z)&=\max_x\{\beta z\cdot x-I_\lambda(x)\},
+ & M_\lambda&=\lambda\big((\nabla^2 I_\lambda)^{-1}\big).
+ \label{eq:terminal}
+\end{align}
+At $\sigma$ use its physical kernel from \textup{[\BookPlace{P001-t1.1}{P001}, Theorem 1.1]}. Its single-spin function restricted to $F$ equals $f_\sigma$, as in the uniqueness argument at the end of \textup{[\BookPlace{P089-s4}{P089}, Section 4]}, since the field graph and pure-spin boundary condition are the same. In particular $k_\sigma$ is real analytic on the open ball there. The derivatives of $f_\sigma$ of positive order are bounded by the normalized trace estimates of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]} and \textup{[\BookPlace{P106-s7}{P106}, Section 7]}. Here real analyticity of a function refers to its field variables and allows a complex thermal kernel.
+
+For a covariance path $r$, increasing, positive semidefinite and right-continuous with $r(0-)=0$, use the Gaussian recursion $\cR_r$ with field increments of covariance $\dd r(u)$, acting backwards by $u^{-1}\log\E e^{u\,\cdot}$ at mass $u>0$ and by averaging at zero. Use the continuous extension from steps in \textup{[\BookPlace{P089-t4.1}{P089}, Lemma 4.1]}. Write
+\begin{equation*}
+ \cC_\Delta(r)=\frac a2\int_0^\infty(|\Delta|^2-|r(u)|^2)\dd u,\qquad
+ J_r=\int_0^\infty u\dd r(u),\qquad
+ F_r(g)=\cR_r\big(f_\sigma(g+\cdot)\big)
+\end{equation*}
+on the class $\cA_\Delta$ of paths on $F$ ending at $\Delta$ at infinity with finite integral of the trace deficit. Matrix products in scalar pairings are Frobenius products, written $A:L=\tr(A\topT L)$.
+
+\begin{theorem}\label{thm:main}
+Under the hypotheses of \textup{[\BookPlace{P001-t1.1}{P001}, Theorem 1.1]} and \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]}, with the constrained classical convergence result used in \textup{[\BookPlace{P030-s3}{P030}, Section 3]}, we have $\ran\Delta=F$. There exists $r\in\cA_\Delta$ with $r(0)=0$ and $r(1)=\Delta$ such that
+\begin{equation}
+ M_\mu=(M_\sigma+J_r)_E,\qquad f_\mu=F_r|_E .
+ \label{eq:parent}
+\end{equation}
+The matrix $M_\sigma+J_r$ preserves $E$. Put $g(x)=y_\mu(x)-\beta M_\mu x$. Given $X=x$, draw the Gaussian increments of $r$ with the successive tilts for $f_\sigma$ started at $g(x)$, and write $H$ for their sum. Then
+\begin{equation}
+ T_x=\cL\big(\beta^{-1}\nabla f_\sigma(g(x)+H)\mid X=x\big)
+ \quad\text{for $\mu$-almost every $x$.}
+ \label{eq:law}
+\end{equation}
+With $Z$ given by this response, the conditional mean $m_u$ of $Z$ given $X$ and the field through $u$ satisfies
+\begin{equation}
+ r(u)=\E(m_u-X)(m_u-X)\topT .
+ \label{eq:cuts}
+\end{equation}
+Finally
+\begin{equation}
+ E_\beta(\alpha)-\sigma(I_\sigma)+\beta\E X\cdot g(X)
+ =\min_{b\in\cA_\Delta}
+ \left\{\E F_b(g(X))-\cC_\Delta(b)-aD:J_b\right\},
+ \label{eq:value}
+\end{equation}
+and the minimum is attained at the same $r$.
+\end{theorem}
+
+If $D=0$, use the physical path at $\sigma$ with $g(0)=0$. Then $X=0$, $E_\beta(\alpha)=\beta e(\sigma)$, and \eqref{eq:law}--\eqref{eq:value} follow directly from the terminal law, the mean-zero condition and the classical minimum at $\sigma$. The absence of an increment at zero also follows from the conditional Poincar\'e argument below. No effective function on a positive-dimensional parent ball is needed. For $\Delta=0$ the laws agree and the displacement path is zero.
+
+The path here describes the change from the parent to the child. It does not give the order of the masses between this path and the separate minimizing path ending at $D$ in \textup{[\BookPlace{P089}{P089}]}. Under the matrix compatibility hypothesis in \textup{[\BookPlace{P149-t1.2}{P149}, Theorem 1.2]}, both pieces can be obtained from a single physical path at the child.
+
+\section{Classical limits with prescribed classes}
+We give the class version needed here directly from \textup{[\BookPlace{P030}{P030}]} and its external convergence input. It is enough to have an error bound at fixed finite alphabet which tends to zero as the soft parameter grows. The method below also permits varying numbers of labels by choosing the parameters in succession.
+
+For finitely many classes $j$ of positive weights $w_j$ with prescribed laws $\nu_j$ of vectors $\xi$ in a fixed bounded ball, write $A=\sum_j w_j\nu_j(\xi\xi\topT)$. On empirical lists let $\mathcal O$ denote all permutations within the classes. Define $\mathcal G(t)$ by the limit of
+\begin{equation}
+ \E_W\frac1N\log\E_g
+  \exp\left(N\max_{\xi\in\mathcal O}
+       \{\beta h_W(\xi)+\sqrt{2t}\av{g}{\xi}\}\right),
+ \label{eq:class}
+\end{equation}
+where $g$ has independent standard Gaussian rows. At zero this is the ordinary expected maximum of $\beta h_W$. The spins in this section need not be centered. For a finite alphabet and $\lambda>1$ put
+\begin{equation*}
+ \mathcal L_{\nu,\lambda}(s)=
+ \inf_h\left\{\cR_s\left(z\mapsto
+  \lambda^{-1}\log\int\exp(\lambda(\beta z\cdot\xi+h(\xi)))\nu(\mathrm d\xi)\right)
+              -\nu(h)\right\}.
+\end{equation*}
+The covariance of the added field is the path $b_t=(t/a)\id\,\one_{[1,\infty)}$. Use step paths $b$ with $b(\lambda)=A$ and define
+\begin{equation}
+ G_\lambda(t)=\inf_b
+     \left\{\sum_j w_j\mathcal L_{\nu_j,\lambda}(b+b_t)-\cC_A(b)\right\}.
+ \label{eq:grid}
+\end{equation}
+We take the dimension of the vectors to be that of their working space.
+
+\begin{lemma}\label{lem:class}
+The limit \eqref{eq:class} exists. For finite alphabets of at most $m$ distinct pairs of class and spin,
+\begin{equation}
+ |\mathcal G(t)-G_\lambda(t)|\le 2\lambda^{-1}\log m .
+ \label{eq:classerr}
+\end{equation}
+The infimum in \eqref{eq:grid} is approached on arbitrarily fine grids including $0,1,\lambda$. For $t$ in bounded intervals the limiting values are continuous in the classes in the weak topology of $\sum_jw_j\delta_{\nu_j}$, and extend continuously to general laws of conditional laws.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. The unrestricted tagged orbit.}
+Take distinct real numbers $c_1<\dots<c_l$ for the classes. Allow all permutations of pairs $(\xi,c_j)$ with prescribed joint law $\eta$. Add an independent field $L N^{-1}\sum_i b_i c_{j(i)}$ to the energy inside the maximum, for independent standard normals $b_i$ with the expectation \emph{outside} the logarithm. Only $\xi$ participates in the bond and the mass-one field. Denote the limiting value by $\mathcal G^L(t)$.
+
+The argument of \textup{[\BookPlace{P030-s3}{P030}, Section 3]} gives existence at a fixed finite alphabet, and identifies its soft version with \eqref{eq:grid} using the single law $\eta$ and an additional increment of variance $L^2/\beta^2$ in the tag coordinate at zero. The trial path $b$ still acts only in the original coordinates. Here are details of this specialization. Rescale the tagged vectors by a common constant if necessary for the unit ball hypothesis, rescaling the field coefficients inversely and the bond coefficient by the inverse square. With $\Pi$ the coordinate projection to the original space the covariance function before that rescaling is $\xi_0(R)=|\Pi R\Pi|^2/2$, using the independent diagonal augmentation of \textup{[\BookPlace{P030-s3}{P030}, Section 3]}. This is analytic, vanishes at zero and is a covariance by construction. Thus \cite[Theorem 5.7 and (5.15)]{CHI} applies to the uniform tagged orbit. The concavity of the uncorrected single-site value in \textup{[\BookPlace{P030-s2}{P030}, Section 2]} is finite-dimensional with no dependence on the upper dimension three in its statement. Indeed its finite-alphabet Gaussian utility vector is obtained by applying the matrix of spin rows to a Gaussian vector, and the covariance enters linearly in that proof. The tagged rows give the same argument in dimension one larger.
+
+For the Hamiltonian $|\Pi R\Pi|^2/2$ the supported planes of \textup{[\BookPlace{P030-s3}{P030}, Section~3]} have time slope $\|\Pi R\Pi\|_2^2/2$, with $R$ the increasing conditional moment path of the tagged variable. The same viscosity verification uses convexity of this squared norm. In completing the square for the evolution over time $T$, the initial value is tested at the external covariance plus $T b$ in the original coordinates, paying $T\|b\|_2^2/2$. In fact for any supported slope $R$ its optimal $b=\Pi R\Pi$ is increasing and lies between zero and $A$, and so one may maximize over that path class. Consequently only the original block has a last increment to $A$. The tag compensation cancels the term for the added field exactly as the compensation of $b_t$ does in \textup{[\BookPlace{P030-s3}{P030}, Section~3]}. This proves the claimed specialization. The error between the limit for the maximum and its softened version using the uniform orbit average is at most $\lambda^{-1}\log m$ by the orbit cardinality. Existence for the maximum follows by increasing $\lambda$.
+
+\smallskip
+\noindent\emph{Step 2. Sorting the tags.}
+Write $b$ temporarily for a scalar standard normal. Let $J(b)$ be the increasing quantile assignment of the labels with probabilities $w_j$, and $M=\E b c_{J(b)}$. We claim
+\begin{equation}
+ \lim_{L\to\infty}\big(\mathcal G^L(t)-LM\big)=\mathcal G(t).
+ \label{eq:sorting}
+\end{equation}
+To see this first compare at finite size to the assignment sorting the labels in increasing order of $b_i$, matching the prescribed counts. Its normalized linear reward without the coefficient $L$ tends in mean to $M$ by the law of large numbers and truncation of the Gaussian tails. With these labels fixed the conditional expectation in $W$ of the remaining log integral is exactly \eqref{eq:class} by permutation invariance. This gives the lower bound.
+
+For the upper bound fix a small fraction $\epsilon>0$. With probability tending to one in the $b_i$, every assignment differing from the sorted labels on at least $\epsilon N$ sites loses a fixed positive amount in the normalized linear reward. Indeed for some cut between adjacent labels at least $\epsilon N/(l-1)$ sites cross that cut, half in each direction. The best assignment of the set above this cut uses the largest observations. An error of this size reduces the corresponding sum per site by a positive amount by the convergence of quantiles and the positive separation of two fixed quantiles on either side. More explicitly take the smaller groups of size $\lfloor\epsilon N/(4(l-1))\rfloor$ at least this many ranks from the cut on either side. The difference of their mean observations is bounded below by the difference of the respective limiting quantiles up to $o(1)$. The linear reward is a constant plus these upper-set sums times the positive adjacent tag gaps, so the other cuts cannot offset this loss. The single-label case needs no comparison.
+
+An assignment with fewer errors can be corrected by permuting only the mismatched pairs. This costs at most $C(\|W\|_{\op}+\sqrt t\nrm{g})\sqrt\epsilon$ in the remaining normalized reward. For $\nrm g$ and $\|W\|_{\op}$ bounded, the larger-error assignments cannot win for large $L$. One may impose these cutoffs with arbitrarily small error uniformly in $L$ after subtracting the sorted reward. In fact the remaining maximum lies between $\pm C(\|W\|_{\op}+\sqrt t\nrm g)$ by testing the sorted orbit and by dropping the nonpositive sorting loss. The matrix norms have uniformly bounded second moments. For bounded matrix norm the Gaussian tail beyond a sufficiently large norm cutoff contributes exponentially little to the integral by $\E e^{N\nrm g^2/4}$ and the linear growth bound, while the full integral is bounded below by $e^{-CN}$. The exceptional $b_i$ event is handled by the same two-sided bounds after taking the log. Sending $N\to\infty$, $L\to\infty$ and then $\epsilon\downarrow0$ proves \eqref{eq:sorting}, including equality of the upper and lower limits in \eqref{eq:class}.
+
+\smallskip
+\noindent\emph{Step 3. Lower bound on the tagged trial.}
+For a trial $b$ in \eqref{eq:grid}, the tagged single-site value on that trial is at least
+\begin{equation*}
+ LM+\sum_j w_j\mathcal L_{\nu_j,\lambda}(b+b_t)
+                       -\lambda^{-1}\Big(-\sum_j w_j\log w_j\Big).
+\end{equation*}
+Indeed use the entropy dual of \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. Draw the tag by its quantile from the independent Gaussian of mass zero. Then use the optimizing conditional list and spin law for this tag. The mass-zero base law of the other coordinates is unchanged. All positive-mass entropy costs are the corresponding conditional ones averaged over the labels. The final sampling entropy relative to $\eta$ adds exactly the entropy of the tag divided by $\lambda$. The conditional rewards give the displayed inequality. Taking infima, then using \eqref{eq:sorting} gives $\mathcal G(t)\ge G_\lambda(t)-\lambda^{-1}\log m$.
+
+The other direction follows by the Gaussian interpolation of \textup{[\BookPlace{P149-t2.1}{P149}, Lemma 2.1, Step 1]} on a common grid including the mass-one probe. Use the \emph{same} external field at both ends and take the uniform orbit average at the terminal step with inverse softness $\lambda$. To detail the changes, Gaussian differentiation in $t$ there, the interpolation variable distinct from the present probe parameter, differentiates only the bond and trial covariances. The shared external increment affects only the distribution of the overlaps. At the trial end the logarithm of the sum restricted to the orbit is bounded above by the unrestricted product sum with priors $\nu_j$ minus the log probability of the prescribed counts. The latter divided by $N$ tends to zero by the multinomial formula, since the empirical frequencies tend to the priors. The trial tilts are subtracted at their prescribed means. At the bond end the soft maximum differs from the maximum by at most $\lambda^{-1}\log m$ per spin. This gives $\mathcal G(t)\le G_\lambda(t)+\lambda^{-1}\log m$. Moving the jumps of any fixed trial onto successively finer grids proves the assertion about grids by continuity of the Gaussian recursion.
+
+\smallskip
+\noindent\emph{Step 4. Continuity.}
+For clarity, splitting a class into finitely many identical conditional laws leaves the limiting value unchanged by \eqref{eq:classerr} and \eqref{eq:grid}. To compare two finite systems of classes split both according to a coupling of their weights and align the resulting classes. Take deterministic approximations with the same counts within each matched class. Matching entries there in quadratic Wasserstein distance gives a bound $C(\|W\|_{\op}+\sqrt t\nrm g)$ times the root mean square matching error for the difference of the two maxima, by using the same permutations. The Gaussian truncation above, or translation under the tilt as in \textup{[\BookPlace{P030-s3}{P030}, Section~3]}, gives the corresponding uniform continuity after the logarithmic average. This proves the assertion for finite laws, uniformly over the number of classes. Approximation of spin lists on finite nets gives the same result for general spins in fixed classes. On the compact space of conditional laws the Wasserstein metric again metrizes the weak topology, so the result extends to general laws of classes.
+\end{proof}
+
+\section{Two orbit comparisons}
+Let $\mathcal G_\alpha(t)$ denote \eqref{eq:class} for the displacements with law of classes $\alpha$. In the definition of $\mathcal G_\sigma(t)$ use a single class with prescribed law $\sigma$. The covariance of the independent standard field will be on $F$. At zero, $\mathcal G_\alpha(0)=E_\beta(\alpha)$, $\mathcal G_\sigma(0)=\beta e(\sigma)$.
+
+\begin{proposition}\label{prop:enrichment}
+For every $t\ge0$,
+\begin{equation}
+ \mathcal G_\sigma(t)\ge\beta e(\mu)+t\tr D+\mathcal G_\alpha(t).
+ \label{eq:enrichment}
+\end{equation}
+Under \eqref{eq:active} with strict $\sigma$ this implies
+\begin{equation}
+ \limsup_{t\downarrow0}\frac{\mathcal G_\alpha(t)-E_\beta(\alpha)}t
+ \le \tr(\Delta+M_\sigma).
+ \label{eq:upper}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1. A uniform conditional comparison.}
+First fix finitely many classes, their positive proportions and finite conditional laws. Use repeated rational approximations of the table, setting the parent in each class to the exact barycenter. The displacement arrays $d$ have class sums zero. For a fixed ordered class list $c$ let $A_c(W)$ be the expression inside $\E_W$ in \eqref{eq:class} for these displacements. It is the supremum, over laws $\pi$ of $(g,d)$ with $d$ in the prescribed orbit, of
+\begin{equation}
+ \E_\pi\left(\beta h_W(d)+\sqrt{2t}\av{g}{d}\right)
+       -N^{-1}\KL(\pi_g\mid\gamma),
+ \label{eq:dual}
+\end{equation}
+where $\gamma$ is the Gaussian law of $g$. This follows by the log moment formula and a maximizing choice of $d$ given $g$. Define $\widehat A_c$ by restricting the supremum to
+\begin{equation}
+ \left|\E_\pi d d^{\mathsf T}\right|\le N\delta_N,\qquad \delta_N=1/\log N .
+ \label{eq:cap}
+\end{equation}
+Here $d$ is the array as an $N$ by $\dim F$ matrix, so this product is the site Gram matrix. Independent uniform permutations within classes and independent $g$ are admissible for large $N$, as their averaged Gram matrix has norm $O(\sqrt N)$ by the zero class sums. We show
+\begin{equation}
+ \E_W\sup_c|\widehat A_c(W)-\mathcal G_\alpha(t)|\longrightarrow0
+ \label{eq:unif}
+\end{equation}
+along the prescribed counts. Measurability of the restricted supremum follows also directly from its Lipschitz bound below.
+
+Write $W_{ij}=\omega_{ij}/\sqrt N$ above the diagonal. The function $N A_c/\beta$ is invariant under class permutations. Its derivative in $\omega_{ij}$ almost everywhere is $f_{ij}/\sqrt N$ for $f=\E_\pi d d^{\mathsf T}$ at the unrestricted optimum. Indeed a maximizing law is obtained by exponential tilt and uniform selection on ties. Evaluating that law at other matrices gives a lower affine support, so differentiability gives the formula. We have $f\succeq0$, $\tr f\le N$ and $f\one_{I_j}=0$ in each class $I_j$. These are precisely the inputs of the smoothing proof of \textup{[\BookPlace{Ch04-s4.3}{Chapter~4}, Section~4.3]}. More explicitly the degree expansion there uses the derivative identity and permutation invariance. In each graph with a leaf the constant-row contribution vanishes exactly by $f\one_{I_j}=0$. In the graphs with cycles the bound uses only positivity, $\tr f\le N$ and the count of identifications. Thus with
+\begin{equation*}
+ l=\lfloor c_0\log N/\log\log N\rfloor,\qquad
+ s=1-8\log(l)/l,\qquad W'=sW+\sqrt{1-s^2}\,\widetilde W
+\end{equation*}
+for the independent copy $\widetilde W$, and $c_0$ sufficiently small at these fixed classes, we have
+\begin{equation*}
+ N^{-2}\E_W\left|\E_{\widetilde W} f(W')\right|^2\le C l^{-16}.
+\end{equation*}
+Average an optimizing law at $W'$ over $\widetilde W$ given $W$. Entropy convexity and Gaussian regression show that its expected payoff at $W$ is at least $\E_W A_c(W)-C(1-s)$. The error is just the change in the bond term, bounded by the expected operator norm. This averaged law satisfies \eqref{eq:cap} with probability tending to one. On failure switch to the independent uniform law. The loss in a lower bound for the expectation tends to zero, since the averaged law has payoff bounded above by $A_c(W)\le C(1+\|W\|_{\op})$ at fixed $t$ and the fallback payoff is bounded below by $-C\|W\|_{\op}$. Hence $\E_W\widehat A_c\to\mathcal G_\alpha(t)$.
+
+The bound \eqref{eq:cap} makes $\widehat A_c$ Lipschitz in $\omega$ with constant at most $\beta\delta_N/\sqrt N$ by \eqref{eq:dual}. Its expectation depends only on the counts. Gaussian concentration and the union bound over at most $l_0^N$ orderings for $l_0$ fixed classes prove \eqref{eq:unif}.
+
+\smallskip
+\noindent\emph{Step 2. The parent term.}
+Choose an ordering of the parents maximizing their unit classical energy. Use \eqref{eq:unif} at the resulting class list. In the child expression test the assignments $x+d$. Translation of the Gaussian field by $\sqrt{2t}\,x$ gives $t\tr D_{\rm emp}$ from the parent, where $D_{\rm emp}$ is its empirical second moment. The extra term from pairing the translation with $d$ is zero by the class sums. The remaining cross term in the reward is $\beta\av{Wx}{d}$. Its average in any law satisfying \eqref{eq:cap} is $o(1)$ in expectation uniformly in the ordering. Indeed for $\bar d=\E_\pi d$, we have $\bar d\bar d\topT\preceq \E_\pi d d\topT$ and hence $\nrm{\bar d}^2\le\sqrt{3}\delta_N$ by the rank bound. Now \eqref{eq:dual} and \eqref{eq:unif} give \eqref{eq:enrichment} in the limit. Approximate general $\alpha$ by finite tables and apply Lemma~\ref{lem:class} and continuity of the classical value.
+
+\smallskip
+\noindent\emph{Step 3. The derivative at the child.}
+By \textup{[\BookPlace{P106-t6.1}{P106}, Corollary 6.1]} with the strict-law argument of \textup{[\BookPlace{P001-s5}{P001}, Section 5]}, the upper derivative at zero of $\mathcal G_\sigma(t)$ is at most $\tr(B+M_\sigma)$. More precisely the targeted envelope there has this right derivative and dominates $\mathcal G_\sigma(t)+R_\beta(\sigma)$ with equality at zero. By \eqref{eq:add} the comparison \eqref{eq:enrichment} is an equality there. This gives \eqref{eq:upper}.
+\end{proof}
+
+\section{The two field laws and the displacement derivative}
+\begin{lemma}\label{lem:joint}
+Under the hypotheses of Theorem~\ref{thm:main}, for $V=\ran\Delta$ the joint law of $(X,d)$ has a density on $E\times V$. Moreover
+\begin{equation}
+ Y=y_\sigma(Z)-y_\mu(X)\in V,\qquad \E[Y\mid X]=0 .
+ \label{eq:field}
+\end{equation}
+In fact $V=F$.
+\end{lemma}
+\begin{proof}
+Use the comparison of Proposition~\ref{prop:enrichment} at $t=0$. For fixed class approximations on the matrix events of \eqref{eq:unif}, choose a maximizing parent array and nearly maximizing probability measures in \eqref{eq:dual} with the Gram constraint. Pass diagonally through class approximations, imposing the uniform classical comparison, $\limsup\|W\|_{\op}\le2$, and the volume events specified below. Choose the approximation by finitely many classes with finite child lists tending in the iterated weak topology to $\alpha$. In particular the empirical joint laws of $x,z=x+d$ tend deterministically to the given coupling for every assignment in its table.
+
+The parent energy tends to $e(\mu)$. The average normalized child energy tends to $e(\sigma)$ by \eqref{eq:add}, since the mean cross term tends to zero and the uniform orbit comparison gives the upper bound $e(\sigma)+o(1)$ for every such assignment. Thus the child energy tends to $e(\sigma)$ in probability. For a fixed bounded continuous $b$ on $K$,
+\begin{equation*}
+ \E_\pi|\av{b(x)}{Wd}|^2\le C_b\|W\|_{\op}^2\delta_N
+\end{equation*}
+for vector-valued tests, by moving $W$ to the test and applying \eqref{eq:cap} coordinate by coordinate. Therefore a deterministic realization can be selected with both optimal energies and all these pairings tending to zero for a countable dense family. Take a joint subsequential limit of the two assignments and fields in $W_1$, possible by the uniform second moment bound. Theorem 1.1 of \textup{[\BookPlace{P089}{P089}]} identifies each field as a function of its own spin. Thus \eqref{eq:field} holds, the inclusion following by projecting the displacement arrays and then their fields onto $V$ with vanishing error in normalized norm.
+
+For the density work on the linear subspace
+\begin{equation*}
+ \mathcal U=\{(x,x+d):x\in E,\ d\in V\}\subset E\oplus F.
+\end{equation*}
+The second moment of $(X,Z)$ is positive definite there by $\E[d\mid X]=0$ and the definition of the ranges. The limiting pair of fields belongs to $\mathcal U$ by \eqref{eq:field}. The map sending the two fields separately to their spins is bounded Lipschitz by \textup{[\BookPlace{P089-t2.3}{P089}, Lemma 2.3]}. Compose it with orthogonal projection to $\mathcal U$. Apply \textup{[\BookPlace{P134-t3.1}{P134}, Lemma 3.1]} to the projected joint arrays on this subspace. That volume proof works for any fixed dimension and radius, since the small-ball exponent is $l(N-l)$ for dimension $l$ and the comparison volume has exponent $lN$, with the radius affecting only constants. Here $l\le6$, and one may also scale the arrays to radius $1/2$. This justifies the volume events used above and gives a density of the field pair on $\mathcal U$. The map from $(X,Z)$ to the projected fields is smooth on compact subballs. Thus a null set of spin pairs maps there to a null set of fields, and the spin law gives no mass to the sphere. This proves the first assertion.
+
+Suppose $V\ne F$. For almost every $x$, the conditional displacement has a density on $V$ and \eqref{eq:field} implies that the projection of $y_\sigma(x+d)$ perpendicular to $V$ is constant in $d$ on a set of positive Lebesgue measure. Analyticity then gives this constancy throughout the open slice. Indeed each scalar component has the identity property by applying the one-variable identity theorem on a product box using Fubini and then continuing on the connected slice. Since $F=E+V$, there is such an $x$ with $w$ its nonzero projection perpendicular to $V$. Approach the sphere along the slice. The quantity $w\cdot y_\sigma(x+d)$ then tends to infinity. To see this, by \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]} the function $-k_\sigma+S$ is bounded convex, where $S$ is the qubit entropy. Its derivative in the $w$ direction is bounded below by the secant to $x+d-w/2$, which stays in the ball. The derivative of $-S$ in the same direction is
+\begin{equation*}
+ \frac{|w|^2}{|x+d|}\log\frac{1/2+|x+d|}{1/2-|x+d|},
+\end{equation*}
+which diverges. This contradiction proves $V=F$.
+\end{proof}
+
+For a smooth vector field $b(x,d)$ with compact support where $x\in K_E^\circ$ and $x+d\in K_F^\circ$, write $\mathcal E(s)$ for the conditional classical value, including $\beta$, at the same labels and the displaced vectors $d+s b(X,d)$, without imposing centering.
+
+\begin{lemma}\label{lem:derivative}
+We have
+\begin{equation}
+ \mathcal E(s)\ge E_\beta(\alpha)+s\beta\E Y\cdot b(X,d)
+                                    -\beta s^2\E|b(X,d)|^2
+ \label{eq:displace}
+\end{equation}
+with $Y$ as in \eqref{eq:field}.
+\end{lemma}
+\begin{proof}
+We first realize a classical field of the displacement with fixed, deterministic classes. Use the finite approximations above and center each empirical list exactly. Add the diagonal of variance $2/N$ to make $W$ a Gaussian orthogonal ensemble. This changes normalized energies and normalized field norms by $o(1)$ with high probability. All displacement arrays are orthogonal to the class indicators. Choose a maximizing assignment measurably using only the restriction of $W$ to the orthogonal complement of their span, since the energy uses only this restriction. The rectangular block from this complement to the span has independent Gaussian entries of variance $1/N$ and is independent of that choice. Thus the pairing of $Wd$ with each bounded deterministic test of the classes has second moment $O(1/N)$ by the conditional Gaussian formula. Passing diagonally gives a limiting displacement field $\widetilde Y$ with conditional mean zero given $X$. We may impose convergence of the conditional orbit maxima for any countable list of fixed continuous tests and small rational changes, by Gaussian concentration, \eqref{eq:class} at zero and a diagonal choice. The operator norm estimate therefore gives the inequality \eqref{eq:displace} with $\widetilde Y$ in place of $Y$. We may and do take a countable dense family of compactly supported smooth $b$, use their conditionally centered versions as well, and extend the corresponding inequalities by uniform approximation. For the centered versions the mean correction is evaluated in each approximating class, which passes by convergence in the law of conditional laws.
+
+To preserve both centering and the spin-ball constraint, fix a smooth cutoff $\eta(x,z)$ with compact interior support, between zero and one, equal to one where $b(x,z-x)\ne0$. Write $h=\E[\eta(X,Z)\mid X]$. With a continuous $\theta_\delta$ between zero and one, zero for $h\le\delta$ and one for $h\ge2\delta$, use
+\begin{equation*}
+ b_0=\theta_\delta(h)\left(b(X,d)-\eta(X,Z)\frac{\E[b(X,d)\mid X]}{h}\right)
+\end{equation*}
+where the test is zero for $h=0$. These tests are continuous functions of the class law and the spin of compact interior support. By letting the cutoffs exhaust the interior and taking $\delta$ to zero they approximate $b-\E[b\mid X]$ in $L^2$ by dominated convergence. Indeed when $0\le\eta\le1$ equals one on the support of $b$, the absolute value of the ratio is bounded by $\|b\|_\infty$.
+
+For any such exactly centered test, \eqref{eq:add} at the original law and the general classical inequality of \textup{[\BookPlace{P001-s1}{P001}, Section 1]} imply
+\begin{equation*}
+ \mathcal E_0(s)-E_\beta(\alpha)
+ \le \beta e(\cL(Z+s b_0))-\beta e(\sigma),
+\end{equation*}
+where $\mathcal E_0$ is the displaced value for this test. The right side is bounded above by $s\beta\E y_\sigma(Z)\cdot b_0+o(|s|)$. Indeed apply the trial inequality with $I_\sigma$ and the minimizing child path transported by $D_{\cL(Z+s b_0)}^{1/2} B^{-1/2}$. The derivative in \textup{[\BookPlace{P149}{P149}, equation (7.2)]} is $aM_\sigma$ paired with the change in second moment. The mean of $I_\sigma$ changes by its ordinary first derivative on the compact support. Their sum gives the claimed derivative by \eqref{eq:graph}. This uses only the child cut equations and its terminal law for the transported trial. The test may also depend on $X$.
+
+Both signs and the realization lower bound imply $\E\widetilde Y\cdot b_0=\E y_\sigma(Z)\cdot b_0$. Use the stated approximation in $L^2$ and the two zero conditional means to conclude $\E\widetilde Y\cdot b=\E Y\cdot b$. This proves \eqref{eq:displace}. Compactness arguments here may be made with just a countable dense collection also of the cutoffs and $\delta$, followed by the indicated sequential limits.
+\end{proof}
+
+\section{The common displacement path}
+Put $M=M_\sigma$, $\chi(z)=(\nabla^2 I_\sigma(z))^{-1}$ on $K_F^\circ$ and define
+\begin{align}
+ l(x)&=y_\mu(x)-\beta M x,\qquad
+ Y_x(d)=y_\sigma(x+d)-y_\mu(x),\notag\\
+ f^x(h)&=f_\sigma(l(x)+h)-\beta(l(x)+h)\cdot x.
+ \label{eq:classpay}
+\end{align}
+In particular
+\begin{equation}
+ \beta\nabla_d Y_x(d)=\chi(x+d)^{-1}+\beta^2 M,\quad
+ M=\E\chi(Z),\quad
+ \beta^2\E\tr(L\chi(Z)L\chi(Z))\le |L|^2
+ \label{eq:stable}
+\end{equation}
+for symmetric $L$ on $F$. These are \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]} at the child. We prove the conditional path conclusion allowing general distributions of the parent label. In addition to the field variation \eqref{eq:displace}, the key point is to retain the conditional marginal through weak limits when the number of classes grows.
+
+\begin{proposition}\label{prop:path}
+There is an $r\in\cA_\Delta$ such that $r(1)=\Delta$ and
+\begin{equation}
+ E_\beta(\alpha)-\sigma(I_\sigma)
+   =\E_X\cR_r f^X-\cC_\Delta(r)
+   =\min_{b\in\cA_\Delta}\{\E_X\cR_b f^X-\cC_\Delta(b)\}.
+ \label{eq:min}
+\end{equation}
+Given $X=x$, the tilted terminal response $\nabla f^x/\beta$ at the sum of the increments has the prescribed law of $d$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1. The grid limits.}
+Use a sequence of positive $t_n\downarrow0$ and finite approximations of the class laws such that the errors in $\mathcal G_\alpha(0)$ and $\mathcal G_\alpha(t_n)$ are $o(t_n)$, possible by Lemma~\ref{lem:class}. Take the approximations converging in the law of conditional laws, with class label $T_n$ and prescribed class vector $\xi$ distributed as child minus its class barycenter $X_n$. Thus $\E[\xi\mid T_n]=0$. Choose $\lambda_n\to\infty$ so that the log total alphabet size divided by $\lambda_n$ is $o(t_n)$. Use sufficiently fine grids containing zero, one and $\lambda_n$ in \eqref{eq:grid} at both probes. Add common positive definite increments in every coordinate with $(1+u)$-weighted sum of traces $o(t_n)$ and changes of the two values $o(t_n)$ by finite-grid continuity. Take any minimizing path $r_n$ at the larger probe and write $p_n=r_n+b_n$ where $b_n$ includes both the mass-one field and the small probes. Put $\Delta_n=\E\xi\xi\topT$.
+
+We give the verification of the conditional version of the estimates of \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. The fixed-label version is also in \textup{[\BookPlace{O078-s4}{O078}, Section 4]}. Use indices $0\le i\le m$, $u_m=\lambda_n$, suppressing $n$ on the individual masses. Sample a class, then the Gaussian increments with the tilt for its own minimizing $h$ in \eqref{eq:grid}, then the final Gibbs spin $\xi$ in that class. By the tilt equation its conditional law given the class is exactly the prescribed one. Let $z_i$ be the field sum through step $i$ and $v_i$ the conditional spin mean through that step, always including the class in the history. Let $\chi_i$ be $\beta^{-2}$ times the corresponding class Hessian at $z_i$. Write $r_i=r_n(u_i)$ and $\delta p_i,\delta r_i$ for covariance increments. Then
+\begin{align}
+ r_i&=\E v_i v_i\topT\quad(i<m),\qquad r_m=\Delta_n,
+ &\E\chi_i&=\sum_{j>i}u_j\delta r_j\quad(i<m),\label{eq:gridcuts}\\
+ \E\xi z_m\topT&=\beta\int_0^\lambda(\Delta_n^2-r_n(u)^2)\dd u+o(1),
+ &\sup_n\int_0^\lambda\tr(\Delta_n-r_n(u))\dd u&<\infty .
+ \label{eq:gridbound}
+\end{align}
+For \eqref{eq:gridcuts} each class has its own tilt but the covariance increments are shared. The supporting derivative in a covariance increment is
+\begin{equation*}
+ a\left(u_i\Delta_n+\int_{u_i}^\lambda(\Delta_n-R(u))\dd u\right)
+\end{equation*}
+where $R$ is the path of averaged conditional second moments, with endpoint $\Delta_n$. This is the sum of the supports in \textup{[\BookPlace{P030-s4}{P030}, Section 4]}. Substitution of $R$ for the trial decreases the costed value by at least $(a/2)\int|R-r_n|^2$, proving the first assertion. The Hessian recursion gives the second. Gaussian integration by parts multiplies these averaged derivative matrices by the same $\delta p_i$ for all classes. Thus the calculation of \textup{[\BookPlace{O014-s3}{O014}, Section~3]} gives the formula for $\E\xi z_m\topT$ with error initially $o(1)(1+\int\tr(\Delta_n-r_n))$.
+
+The constrained dual is the class average of the dual in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}, with final sampling cost at most the log alphabet size divided by $\lambda_n$. The log-Sobolev bound on its other entropy costs gives at most $a\int\Delta_n:(\Delta_n-r_n)+o(1)$, since the averaged gradient second moment divided by $\beta^2$ is bounded by $\Delta_n$. Thus with $I_n=\int(|\Delta_n|^2-|r_n|^2)$ the grid value is at least $a I_n/2-o(1)(1+I_n)$ as in that proof, using $\Delta_n\to\Delta\succ0$ on $F$. Its boundedness proves \eqref{eq:gridbound}.
+
+Along a subsequence, $r_n\to r$ at positive continuity points, where $r\in\cA_\Delta$, and
+\begin{equation}
+ \int_0^\lambda(\Delta_n-r_n)\to J_r+S,\qquad S\succeq0.
+ \label{eq:escape}
+\end{equation}
+This is monotone compactness and Fatou's lemma. Use the larger-probe trial and supporting derivative against the smaller probe. Remembering $b_{t_n}(1)=(t_n/a)\id$, we get
+\begin{equation}
+ \liminf_n\frac{\mathcal G_\alpha(t_n)-\mathcal G_\alpha(0)}{t_n}
+ \ge\tr\left(\Delta+S+\int_1^\infty(\Delta-r)\right).
+ \label{eq:lower}
+\end{equation}
+In this comparison the grid errors at the two fixed parameters for each $n$ were chosen $o(t_n)$.
+
+\smallskip
+\noindent\emph{Step 2. Stopping before the escaping covariance.}
+Choose grid indices $k=k_n<m-1$ increasing in mass sufficiently slowly, so that
+\begin{equation*}
+ u_k\to\infty,\qquad u_{k+1}\tr(\Delta_n-r_k)\to0,\qquad
+ S_k=\sum_{i>k}u_i\delta p_i\longrightarrow S .
+\end{equation*}
+One first takes a fixed continuity mass $U$ and the last index up to $U$, then sends $U\to\infty$, using $U\tr(\Delta-r(U))\to0$ and \eqref{eq:escape}. The drift decomposition \textup{[\BookPlace{O014-s3}{O014}, Section~3]} holds with each class in the initial information. The innovation covariance in a step is $\delta p_i$ and its added drift has norm at most $\beta u_i\tr(\delta p_i)$ by the spin bound. Thus the fields have conditional moments of each order bounded uniformly in the classes. The mean-square errors satisfy
+\begin{equation}
+ \E|\xi-v_k|^2=o(1/u_k),\qquad
+ \E|z_m-z_k-\beta S_k v_k|^2=o(1/u_k).
+ \label{eq:stop}
+\end{equation}
+Indeed all subsequent conditional means differ from $v_k$ with squared error at most $\tr(\Delta_n-r_k)$, and the remaining innovation variance is at most this quantity plus the probe tail, which can be chosen $o(1/u_k)$. The mass-one probe is before the cut. The same estimates between a fixed large $U$ and $k$ show that $z_k$ differs in mean square from the field at $U$ by a quantity small in the successive limits, since both the covariance and its first moment on this portion are small. This last conclusion uses only bounded spins for the drift.
+
+For the passage with varying labels, retain as additional label data the conditional law of $(\xi,z_k,z_m,v_k)$ in each class and the function of the field at level $k$ normalized to vanish at zero. These data are compact after closure, using the uniform conditional field moments, bounded spins and common gradient bound, with local uniform convergence for the functions. Take a weak limit of the laws of these data together with $T_n$. Call the resulting enlarged label $A_0$ and its original component $T$. The joint limit of all variables given $A_0$ is read from the retained conditional law, by testing the integrals of bounded continuous functions. In particular the marginal of the limiting spin $d$ given $A_0$ is exactly the translate of $T$ by its negative barycenter. This is because the same equality holds at every approximation and translation is continuous on the compact spin ball. Since $T=T_X$ in distribution with $X$ its barycenter, this spin law has a density by Lemma~\ref{lem:joint}. The argument works with any further compact conditional data retained from the same classes.
+
+Write $H_0$ for the limit of $z_k$. Its conditional law at almost every enlarged label has full support on $F$. Indeed choose $U$ so large that the covariance through it is positive definite and the drift from there through $k$ is uniformly small. At $U$ the Gaussian base has mass bounded below in any fixed ball for all large $n$. The relative entropy from the base to the tilt through $U$ is bounded uniformly in the classes by $C_\beta U^2\tr p_n(U)$ by the bounded drift. The two-set entropy inequality therefore gives a uniform positive lower bound on the tilted probability of that ball. Innovations from $U$ through $k$ have small variance and are independent of the past, and their accompanying drift is bounded as stated. Using an inner closed ball and then passing the conditional laws to the limit proves the assertion for a countable base of balls. By \eqref{eq:stop} the conditional law of $(d,H_0)$ is cyclically monotone, since $v_k$ is the gradient divided by $\beta$ of the convex remaining recursion at $z_k$. One may test cyclic monotonicity with finitely many independent draws from each retained law. Thus $H_0$ is determined almost surely by $(A_0,d)$, by uniqueness of quadratic optimal transport from a law with a density.
+
+\smallskip
+\noindent\emph{Step 3. Identification of the full field.}
+We claim
+\begin{equation}
+ H_0+\beta S d=Y_X(d)\quad\text{almost surely.}
+ \label{eq:full}
+\end{equation}
+The displacement comparison of \textup{[\BookPlace{O014-s3}{O014}, Section~3]} is used with a field $b(X_n,\xi)$ as in Lemma~\ref{lem:derivative}. For precision transport $\xi$ to $\xi+\eta b(X_n,\xi)$ and all increments by $L_n=(\Delta'_n)^{1/2}\Delta_n^{-1/2}$ where $\Delta'_n$ is the changed second moment. Pull back the perturbed optimal law in the dual at this trial. The conditional spin marginals are unchanged, as are the entropy costs in the new coordinates. The altered interaction uses the bounded spin $L_n\topT(\xi+\eta b)$ in place of $\xi$. Thus field moments stay uniformly bounded and the deficit of the pulled-back law in the original dual is $O(|\eta|)$. At each fixed prefix mass $U$ its relative entropy against the original optimal law, including the class, is at most $C U|\eta|$ by telescoping the conditional log densities in the dual. By Pinsker and the drift bound up to $k$, the average over classes of the bounded Lipschitz distance between their two $z_k$ laws tends to zero, first using $n\to\infty$ and then $U\to\infty$.
+
+The perturbed trial has vanishing deficit from its grid minimum. Indeed its value at the given positive probes is within $O(|\eta|)$ of the original one by the same dual comparison and the integral bound, while its grid minimum is at least the zero-probe conditional value less the error of \eqref{eq:classerr}. Here the size of the alphabet does not increase and the lower bound holds on every grid. Thus for the perturbed conditional moments $R'$ and the transported path $r'_n$ one has $\int |R'-r'_n|^2\to0$ by the substitution inequality. Averaging the decreasing trace deficit on $[U,U+1]$ for $u_k>U+1$ and then sending $U\to\infty$ gives $\tr(\Delta'_n-R'_k)\to0$. Hence the perturbed spin also differs in mean square by $o(1)$ from its conditional expectation through $k$. Retain its conditional laws along with the original ones as in Step 2. The two laws at $k$ have the same conditional marginals almost surely by the averaged bounded Lipschitz bound, and the same cyclically monotone coupling by the density of the spin marginal. The terminal drift comparison now identifies the same limit at $m$ for both laws.
+
+Take $\eta\to0$ through sufficiently slowly decreasing values of either sign so that the approximation errors in the original and displaced zero-field conditional values as well as $\log m_{\rm alph}/\lambda_n$ are $o(|\eta|)$, using continuity at each fixed displacement in Lemma~\ref{lem:class}. Here $m_{\rm alph}$ is the total alphabet size. Write $L_n=\id+\eta A_n+O(\eta^2)$. In the upper difference estimate from the pulled-back law, the term $\eta\beta\E \xi\cdot A_n z_m$ cancels the cost variation
+$\eta\beta^2\int\tr(A_n(\Delta_n^2-r_n^2))$ up to $o(|\eta|)$ by \eqref{eq:gridbound}. The remaining upper variation is $\eta\beta\E b(X,d)\cdot(H_0+\beta S d)+o(|\eta|)$. The lower bound \eqref{eq:displace} for both signs proves equality against these tests.
+
+There is no dependence on hidden parts of $A_0$ in \eqref{eq:full}. Indeed, conditional on $X$ the spin $d$ has the same law given any of the additional data. The stopped field could a priori depend on such data. To identify it, one can split the approximating classes according to this extra information and use the next observation. The upper difference bound also holds for tests depending continuously on the compact data in Step 2. The matching lower bound \eqref{eq:displace} for these tests follows by the argument of Lemma~\ref{lem:derivative} with this enlarged label. The original joint law of $(X,Z)$ is unchanged, and the conditional law of the child given the enlarged label is still $T_X$. Thus the classical value is unchanged by splitting, the two conditional means in that argument still vanish and the centered test still gives the classical child comparison. Continuity for each fixed test follows by convergence of the label data and their conditional spin marginals. The data retained here are fixed from the unperturbed grids, before choosing a test. Testing products of continuous functions of this label with the smooth interior fields and exhausting the interior proves \eqref{eq:full}.
+
+\smallskip
+\noindent\emph{Step 4. The escaping matrix.}
+For completeness we detail the conditioning in the Fisher argument. Let $K_i$ be the conditional expectation of $\chi_i$ given the class and the preceding increments, $i>0$. With $J_i=\delta p_i$, conditional Gaussian integration by parts gives
+\begin{equation*}
+ \beta^2\E K_i J_i K_i\preceq\delta r_i\preceq J_i\qquad (i<m).
+\end{equation*}
+Indeed the conditional covariance of the centered score $\zeta_i-\beta u_i J_i v_i$, where $\zeta_i$ denotes the increment, is $J_i-\beta^2 u_i J_i K_i J_i$, and its cross covariance with $v_i$ is $\beta K_i J_i$ in the order $v_i$ then score. Take the mean square of the martingale difference of $v_i$ minus $\beta K_i$ times this score, then average over classes. The positive map $L\mapsto\beta^2\E K_i L K_i$ sends $J_i$ below itself, hence contracts the norm with unit $J_i\succ0$ on symmetric matrices. Self-adjointness gives $\beta^2\E\tr(LK_iLK_i)\le|L|^2$. The Hessian recursion yields
+\begin{equation}
+ \E|\chi_k-K_{k+1}|\le u_{k+1}\tr\delta r_{k+1}=o(1).
+ \label{eq:replace}
+\end{equation}
+Thus $\chi_k$ is uniformly integrable by the second moment estimate at $L=\id$.
+
+Write $\varrho_{k,T_n}$ for the conditional density of $z_k$ given its class. For a unit $w$ shift the increments through $k$ at velocities $J_i p_k^{-1}w$, putting $w_i=p_i p_k^{-1}w$, where $p_i=p_n(u_i)$. Differentiating the log density along this shift, projecting its score to the sum and using integration by parts gives
+\begin{align*}
+ \E|\partial_w\log\varrho_{k,T_n}(z_k)|^2
+ &\le w\topT p_k^{-1}w
+       +\beta^2\sum_{i<k}(u_{i+1}-u_i) w_i\topT(\E\chi_i)w_i\\
+ &\le C(1+u_k).
+\end{align*}
+Indeed the prefix log tilt equals the class payoff at $k$ times $u_k$ minus the sum of the earlier payoffs with the indicated weights. In the negative second derivative its terminal term is nonpositive. The remaining bound follows from \eqref{eq:gridcuts}, \eqref{eq:gridbound} and $p_k\to\Delta\succ0$. As in \textup{[\BookPlace{O014-s4}{O014}, Section~4]}, the integration by parts is performed at a fixed grid with smooth functions of at most exponential growth. Here both the information and the Hessian bounds are \emph{averages} over the labels.
+
+We may take a slower diagonal of cuts in Step 2 to ensure, for smooth cutoffs $\eta$ on increasing compact subsets of $x\in K_E^\circ$, $x+d\in K_F^\circ$,
+\begin{equation*}
+ u_k\E|\eta(X_n,\xi)(Y_{X_n}(\xi)-z_m)|^2\to0 .
+\end{equation*}
+This uses \eqref{eq:full} for the terminal law, which does not involve $k$, and the uniform fourth moment bound. After changing cuts the limit of $z_k$ is still $Y_X(d)-\beta S d$ by \eqref{eq:stop}. Take a joint weak limit of $(X_n,\xi,K_{k+1})$ and denote the conditional mean of the last matrix given $(X,d)$ by $H_*$. By \eqref{eq:gridcuts}, \eqref{eq:escape}, \eqref{eq:replace} and stability of the regression matrices we have
+\begin{equation*}
+ H_*\succeq0,\qquad \E H_*=S,\qquad
+ \beta^2\E\tr(LH_*LH_*)\le |L|^2\quad(L\succeq0).
+\end{equation*}
+The last inequality uses conditional Jensen on the squared norm of $L^{1/2}H_*L^{1/2}$.
+
+For smooth compactly supported $\rho$ on $F$ use the vector test
+\begin{equation*}
+ \rho(z_k)\eta(X_n,v_k)
+  \big(Y_{X_n}(v_k)-z_k-\beta S_k v_k\big)
+\end{equation*}
+in integration by parts with the conditional density. Its squared mean norm is $o(1/u_k)$ by the tracking estimate and \eqref{eq:stop}, extending cutoff products by zero. Therefore the expectation of its derivative in $z_k$ tends to zero by the information estimate. Derivatives of the two cutoff factors have contributions tending to zero by the joint limit and uniform integrability of $\chi_k$, since $\nabla v_k=\beta\chi_k$. Hence \eqref{eq:stable} and \eqref{eq:replace} give
+\begin{equation*}
+ \big(\chi(Z)^{-1}+\beta^2(M-S)\big)H_*=\id .
+\end{equation*}
+Here one may use arbitrary interior tests $\eta$ by the exhaustion above and choose $\rho$ equal to one on the image of their support in the limiting stopped field.
+
+Thus $H_*$ is positive definite. With $T'=S-M$ the resolvent identity twice gives
+\begin{equation*}
+ T'=\beta^2\E\chi T'\chi+\beta^4\E\chi T'H_*T'\chi .
+\end{equation*}
+Pairing with the negative part of $T'$ excludes a nonzero negative part by \eqref{eq:stable}. Indeed the first term paired with the negative part is at least minus its squared norm and the second is strictly positive if that part is nonzero. The same argument exchanging $H_*$ and $\chi$ gives the reverse order. Thus $S=M$. All expectations exist by the second moment estimate on $H_*$ and boundedness of $\chi$. By \eqref{eq:lower} and \eqref{eq:upper} we obtain $r(1)=\Delta$.
+
+\smallskip
+\noindent\emph{Step 5. The terminal law and the value.}
+Now $H_0=Y_X(d)-\beta M d$. Equations \eqref{eq:graph}--\eqref{eq:classpay} give
+\begin{equation*}
+ \nabla f^X(H_0)=\beta d,\qquad
+ \beta d\cdot H_0-f^X(H_0)=I_\sigma(Z)-\beta l(X)\cdot d .
+\end{equation*}
+Repeat the enlargement of labels in Step 2 for the slower cuts. The normalized remaining class function at $k$ tends conditionally to $f^X-f^X(0)$ in the sense of the retained data. Indeed the supporting inequalities for these convex functions give a subgradient $\beta d$ at almost every conditional $H_0$. As this equals $\nabla f^X(H_0)$, full conditional support and continuity give the same subgradient at every point. The two inequalities on any segment give equality of the normalized functions. The label $X$ is interior almost surely, and only the common Lipschitz bound on the normalized functions is needed to pass these assertions.
+
+The conditional tilted law of $z_k$ is therefore the limit of the prefix tilt with this terminal function. To see this, stop first at any fixed continuity mass greater than one. The remaining covariance and its first moment through $k$ tend to zero by \eqref{eq:escape} and the choice of cut. Thus the field change is small in mean square by the drift estimate and the change in the normalized payoff is small uniformly by the tail estimate of \textup{[\BookPlace{O014-s5}{O014}, Section~5]}. Through the fixed mass use finite-time convergence, as in \textup{[\BookPlace{P089-t4.1}{P089}, Lemma 4.1]}. These convergence assertions apply along each converging sequence of the retained data, so they give the conditional law at almost every limiting label. It follows that the stated terminal law in the proposition holds, including after forgetting the extra label data.
+
+For the value, telescope the entropy costs through $k$ in the grid dual. With $F_k^n$ the remaining class function and $F_{-1}^n$ its full recursion, this cost is $\E[F_k^n(z_k)-F_{-1}^n(0)]$. The costs after $k$ are bounded by $aS:\Delta+o(1)$ by logarithmic Sobolev as in Step 1, including the terminal sampling error. Consequently the limiting lower bound on the initial value before the path cost is
+\begin{equation*}
+ \E_X\cR_r f^X-\E f^X(H_0)+\beta\E d\cdot H_0+a S:\Delta .
+\end{equation*}
+Here the terms involving class functions used only their normalized differences, which pass by the same convergence and field moment bounds. The linear term $\E l(X)\cdot d$ vanishes by conditional centering and square integrability of the parent field. Finally the path cost tends to $\cC_\Delta(r)+a S:\Delta$, since the squared trace deficits have uniformly vanishing tails by monotonicity and \eqref{eq:gridbound}. This gives the lower bound in \eqref{eq:min}. For an arbitrary competing step path use \textup{[\BookPlace{P149-t2.1}{P149}, Lemma 2.1]} and the entropy inequality there with the terminal payoff $f^X$. Indeed
+$f^X(h)\ge\beta h\cdot d+\beta l(X)\cdot d-I_\sigma(Z)$.
+This gives the reverse bound, extended to $\cA_\Delta$ by truncation and the same tail estimate with the uniform Lipschitz constant. This proves Proposition~\ref{prop:path}.
+\end{proof}
+
+\section{The initial response of the displacement problem}
+We complete the proof of Theorem~\ref{thm:main}. For the moment set
+\begin{equation*}
+ M'=M_\sigma+J_r,\qquad g_0(x)=l(x)-\beta J_r x=y_\mu(x)-\beta M'x.
+\end{equation*}
+Gaussian translation in the class function gives
+\begin{equation}
+ \cR_r f^x=F_r(g_0(x))-\beta l(x)\cdot x+a x\topT J_r x .
+ \label{eq:translate}
+\end{equation}
+Indeed a linear term $-\beta x\cdot h$ in a Gaussian step of covariance $V$ and mass $u$ translates that increment by $-\beta u Vx$ and adds $a u x\topT Vx$. The translated tilt for the nonlinear part is its ordinary tilt at the shifted field. Iterate and pass by step approximation. The tilted displacement response becomes $\nabla f_\sigma(g_0(x)+H)/\beta-x$ with $H$ drawn in the translated recursion, also conditionally through each cut by the same step translation. Proposition~\ref{prop:path} gives \eqref{eq:law} with $g_0$ and
+\begin{equation}
+ \nabla F_r(g_0(x))=\beta x .
+ \label{eq:mean}
+\end{equation}
+This holds throughout $K_E^\circ$ by continuity and full support of the parent law. It also gives equality at $r$ in \eqref{eq:value} with $g_0$. For any other step path $b$, use \textup{[\BookPlace{P149-t2.1}{P149}, Lemma 2.1]} for the conditional displacement, translate each increment by $+\beta u V X$ and apply the entropy inequality at $f_\sigma(g_0(X)+\cdot)$. The translation adds $\beta\E X\cdot H_{\rm old}+aD:J_b$ to the weighted entropy and $\beta\E X\cdot H_{\rm old}+2aD:J_b$ to the reward by conditional centering, where $H_{\rm old}$ denotes the sum before translation. This proves the minimizing inequality in \eqref{eq:value} with $g_0$, extending to the half-line as before. The statement must keep the field $g_0$ fixed in this comparison even when $J_b$ changes.
+
+\subsection{Moments and stability}
+Use the trace parametrization of \textup{[\BookPlace{P071-s2}{P071}, Section 2]} in \eqref{eq:min} before translation. Take time $s\in[0,\tr\Delta]$, cumulative covariance $Q(s)$, velocity $A(s)$ of trace one and mass $u(s)$. Write $n_s$ for the tilted conditional displacement mean, $R_s=\E n_s n_s\topT$ and $C_s$ for the remaining Hessian divided by $\beta^2$. In particular $C_{\rm end}=\chi(Z)$ and $C_{\rm start}=\beta^{-2}\nabla^2 F_r(g_0(X))$. All these expectations include the parent. The initial label is retained in the history. The payoff $f^x$ has bounded derivatives of positive orders uniformly in $x$, so the estimates and derivatives of \textup{[\BookPlace{P071-t2.1}{P071}, Lemmas 2.1 and 3.1]} apply conditionally and then in expectation. Its term linear in the field changes the gradient by a bounded vector. Its value at zero is integrable by $\E|l(X)|^2<\infty$.
+
+The interpolation derivative toward another path $b$ ending at $\Delta$ is $a\int(r-R):(b-r)$ with $R$ the path of averaged conditional second moments at the cuts. Since $R$ is increasing and reaches $\Delta$ by one, use $b=R$ in \eqref{eq:min} to obtain $R=r$ at all cuts. This is \eqref{eq:cuts} after translation. The martingale Hessian and gradient equations of \textup{[\BookPlace{P071-t2.1}{P071}, Lemma 2.1]} give
+\begin{equation}
+ R'_s=\Gamma_s(A(s)),\quad \Gamma_s(L)=\beta^2\E C_s L C_s,\qquad
+ \frac{\mathrm d}{\mathrm ds}\E C_s=-u(s)R'_s .
+ \label{eq:mart}
+\end{equation}
+As the discrepancies $R_s-Q(s)$ vanish at the cuts, integrating the last equation gives $\E C_{\rm start}=M'$ by Fubini. This also holds if the path initially has an increment at zero.
+
+We detail the stability test with the conditional label, since compressing to $E$ before it could change an inverse Hessian. At each cut $s$ in the closure of the attained trace values, the displacement mean belongs to $V_s=\ran Q(s)$. Given the parent the field has full support on $V_s$ in the untranslated recursion. This follows from the positive tilted density on a bounded mass interval. Thus the gradient divided by $\beta$ of the remaining class function belongs to $V_s$ throughout that subspace for almost every parent. It has the same property at all earlier times on $V_s$ by taking tilted expectations over increments within $V_s$. In particular the Hessians there preserve $V_s$. For two distinct cuts $s<t$ let $U=\ran(Q(t)-Q(s))$. For every $w\perp U$ the martingale and moment identities give $w\cdot n_s=w\cdot n_t$ almost surely. Conditionally on the parent and earlier history the later projection is constant on the affine translate of $U$. Send its argument to infinity along a ray in $U$. The nonlinear part of the class function has limiting gradient $\beta/2$ times the ray direction by its bounded difference from the radial support function and its gradient bound. The remaining linear part gives $w\cdot n_t=-w\cdot X$ almost surely. Conditional averaging given $X$ gives $w\cdot X=0$. Consequently $U=V_t$ and $E\subset V_t$.
+
+Now the proof of \textup{[\BookPlace{P071-s5}{P071}, Section 5]} gives
+\begin{equation}
+ L:\Gamma_s(L)\le|L|^2
+ \label{eq:cutstab}
+\end{equation}
+for symmetric $L$ at each such cut. We specify the steps. At the start of a positive jump to $t$ a small piece with any prescribed positive semidefinite trace-one velocity $L$ on $V_t$ can be split from its beginning by the span just proved. The mass variation lowering that piece gives $\int_s^{s+\epsilon}(R_l-Q(l)):L\dd l\le0$, hence \eqref{eq:cutstab} there by \eqref{eq:mart}. If earlier masses approach the jump mass use the capped variation of \textup{[\BookPlace{P071-s5}{P071}, Section 5]}, dividing by the infinitesimal cap reduction before sending it to zero. At a cut approached by cuts of the same positive rank take a limit $P$ of the trace-normalized covariance secants. Then $\Gamma_s(P)=P$ by \eqref{eq:mart}. The matrix $P$ is positive definite on $V_s$. Otherwise for $w\in V_s\cap\ker P$, the vanishing of $w\topT\Gamma_s(P)w$ makes the projection of the class gradient in direction $w$ constant on lines parallel to $\ran P$ throughout $V_s$, using conditional full support. The same ray and conditional centering argument gives $w\cdot n_s=0$, a contradiction for nonzero $w$. Contraction in the order norm with unit $P$ gives stability on $V_s$.
+
+For earlier times the Hessian block perpendicular to $V_t$ is a martingale, since its drift is $-\beta^2 u C_s A C_s$ there with $A$ supported on $V_t$ and $C_s$ preserving this subspace. Stability therefore propagates backwards on this complementary block by conditional Jensen on squared norms for positive semidefinite tests. The tests on each invariant block extend to all symmetric matrices by replacing the eigenvalues by their absolute values in the eigenbasis of the test. Stability on both blocks gives full stability since a maximal eigenmatrix of the positive self-adjoint map $\Gamma_s$ can be taken positive semidefinite by the same absolute-value argument, and a nonzero diagonal block would have the same eigenvalue. Starting at terminal stability in \eqref{eq:stable}, descend in rank exactly as in \textup{[\BookPlace{P071-s5}{P071}, Section 5]}. At the last cut of each rank use continuity from higher ranks on its right, or the jump test and complementary propagation. At earlier cuts of that rank use the secant or jump test and the complementary estimate. This proves \eqref{eq:cutstab} through the first cut after any mass-zero increment.
+
+If $J=r(0)\ne0$, this first cut has an ordinary Gaussian input of covariance $J$ conditionally on $X$. Its displacement response has conditional mean zero. The Gaussian Poincar\'e inequality followed by \eqref{eq:cutstab} gives
+\begin{equation*}
+ |J|^2=J:R_s\le J:\Gamma_s(J)\le |J|^2 .
+\end{equation*}
+Thus equality holds conditionally almost surely in every component along $\ran J$, forcing those responses to be affine in the Gaussian coordinates by the Hermite expansion. They are bounded and hence constant, contradicting $R_s=J\ne0$. This proves $r(0)=0$. In particular \eqref{eq:cutstab} now holds at the initial Hessian $C_{\rm start}$.
+
+\subsection{The subspace and the initial function}
+Set $C(x)=\beta^{-2}\nabla^2 F_r(g_0(x))\succ0$ so $\E C(X)=M'$. Differentiate \eqref{eq:mean} along $E$ to obtain
+\begin{equation}
+ \beta\nabla_E y_\mu(x)=\big(C(x)^{-1}+\beta^2 M'\big)|_{E\to F}.
+ \label{eq:blocks}
+\end{equation}
+The left side takes values in $E$. In blocks on $E\oplus (F\ominus E)$ write
+\begin{equation*}
+ C(x)=\begin{pmatrix}P&V\topT\\V&R\end{pmatrix},\qquad
+ U=M'_{F\ominus E,E}.
+\end{equation*}
+The off-diagonal part of \eqref{eq:blocks} gives $V=\beta^2 R U(P-V\topT R^{-1}V)$. Since $\E V=U$ we obtain $|U|^2\le\beta^2\E\tr(U\topT R U P)$. Testing \eqref{eq:cutstab} at the matrix with zero diagonal blocks and off-diagonal blocks $U,U\topT$ gives
+\begin{equation*}
+ \beta^2\E\big(\tr(U\topT R U P)+\tr((U\topT V)^2)\big)\le |U|^2 .
+\end{equation*}
+If $U\ne0$ the second trace is strictly positive everywhere because $U\topT V$ is similar to a nonzero positive semidefinite matrix by the Schur complement. Thus $U=0$ and $V=0$, as in \textup{[\BookPlace{P134-s3}{P134}, Section~3]}. The calculation is vacuous when $E=F$.
+
+On $E$ the matrix $M'_E$ now solves the same stable fixed-point equation of \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]} for $k_\mu$, by \eqref{eq:blocks}, \eqref{eq:graph} and $\E C=M'$. The uniqueness proof there uses only positivity, integrability and stability for this step, so $M'_E=M_\mu$. This proves the first assertion of \eqref{eq:parent} and $g_0=g$.
+
+By \eqref{eq:mean} and conjugacy the two functions $F_r|_E$ and $f_\mu$ have the same gradient on $E$, since $x\mapsto g(x)=\nabla I_\mu(x)/\beta$ maps $K_E^\circ$ onto $E$. Their constants agree by the boundary values. Indeed for a unit $w\in E$ and $y=w/2$, \textup{[\BookPlace{P149}{P149}, equation (4.3)]} gives
+\begin{equation*}
+ \lim_{L\to\infty}\{F_r(Lw)-\beta L/2\}
+ =-I_\sigma(y)+a y\topT J_r y=a y\topT M_\mu y=-I_\mu(y).
+\end{equation*}
+This used $k_\sigma=k_\mu=0$ at the respective sphere points. The right side is the analogous limit for $f_\mu$. This proves the second assertion of \eqref{eq:parent} and completes the theorem.
+
+\section{Consequence for scalar symmetry}
+The conditional path and the direct cut argument have different uses. When a strict child has a scalar covariance path and a radial physical terminal function, \textup{[\BookPlace{P149-t1.2}{P149}, Theorem 1.2]} shows that every such parent already lies at a scalar cut of that path. At a general strict child, \eqref{eq:parent} identifies the effective parent function through a conditional path of mass at most one, including when the matrix compatibility assumption of that theorem is unavailable. It leaves open the order of the conditional masses relative to those of the path realizing the parent classical optimum.
+
+\begin{thebibliography}{99}
+
+
+
+
+
+
+
+
+
+
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa, \emph{A formula for the free energy of non-convex vector spin glasses}, \href{https://arxiv.org/abs/2610.18744v1}{arXiv:2610.18744v1} (2026).
+\end{thebibliography}
+\end{document}

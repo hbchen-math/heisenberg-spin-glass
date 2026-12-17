@@ -1,0 +1,821 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.96in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Cavity bounds and concavity for the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O011}\par\smallskip
+{\raggedright\Large\bfseries Cavity bounds and concavity for the fully connected quantum Heisenberg spin glass\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We combine a cavity bound with the zero-path case of a Guerra upper bound. For $0<\beta\le4.05$ we show that the selected lower cavity value attains the upper bound. The proof uses a Gram matrix estimate for pairs of spin insertions, a martingale along the Gaussian cascade, and two spectral moment estimates. For real kernels it suffices to have concavity along rotations by $\pi$ and along scalar segments. We also give obstructions to a direct extension of the same variational argument to all temperatures.
+\par\endgroup\smallskip
+
+\section{The pressure formula and the cavity inequalities}\label{sec:ext-intro}
+
+Let $S^a=\sigma^a/2$ for the Pauli matrices $\sigma^1,\sigma^2,\sigma^3$. Let $S_i^a$ act on the $i$th factor of $(\mathbb C^2)^{\otimes N}$. For independent standard real Gaussian variables $g_{ij}$ consider
+\begin{equation}
+ H_N=-\frac1{\sqrt N}\sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,\qquad
+ Z_N=\Tr e^{-\beta H_N},\qquad p_N(\beta)=\frac1N\E\log Z_N .
+ \label{eq:ext-model}
+\end{equation}
+Use the ordinary trace. Write $A:B=\sum_{a,b}A_{ab}B_{ab}$, $|A|^2=\sum_{a,b}|A_{ab}|^2$, $\|A\|_2^2=\int_0^1|A(u)|^2\,\dd u$. For real kernels, $\langle A,B\rangle_2=\int_0^1 A(u):B(u)\,\dd u$.
+
+Put $k_\nu(u)=\cosh(\nu(1/2-u))/\cosh(\nu/2)$ for $\nu\ge0$, $0\le u\le1$, and write $\mathcal R_{\rm sp}$ for the mixtures $r=\int k_\nu\,\zeta(\dd\nu)$ with $\zeta$ a probability measure on $[0,\infty)$. For $r\in\mathcal R_{\rm sp}$ let $X_1,X_2,X_3$ be independent centered Gaussian processes with covariance $r(|u-v|)$. The nonnegative Fourier coefficients of $k_\nu$ give positive definiteness on the circle. For example one can construct $X$ in $L^2$ by Gaussian Fourier series. Let $U_r$ solve
+\begin{equation*}
+ U_r(0)=I,\qquad \frac{\dd}{\dd u}U_r(u)=U_r(u)\frac\beta4\sum_{a=1}^3 X_a(u)\sigma^a .
+\end{equation*}
+
+\begin{theorem}\label{thm:ext-main}
+Using the pressure bounds and factorization results of \textup{[\BookPlace{O052}{O052}]} specified below, for $0<\beta\le4.05$ we have
+\begin{equation}
+ \lim_{N\to\infty} p_N(\beta)
+ =\max_{r\in\mathcal R_{\rm sp}}\left\{\log \E\Tr U_r(1)-\frac{3\beta^2}{64}\int_0^1 r(u)^2\,\dd u\right\}.
+ \label{eq:ext-main}
+\end{equation}
+The maximizer is unique. The random pressure $N^{-1}\log Z_N$ converges to this value almost surely and in $L^1$ for each such $\beta$. The formula at $\beta=0$ gives $\log2$.
+\end{theorem}
+
+The value $4.05$ is a sufficient bound. The argument does not locate a phase
+transition. Section~\ref{sec:ext-anneal} treats the annealed pressure separately.
+
+\subsection{The effective single-spin trace}
+
+We recall the definitions of \textup{[\BookPlace{O052-s2}{O052}, Sections~2 and 9]}. A real kernel in $\mathcal K$ is a mixture $\int k_\nu(u)b(\dd\nu)$ with $b$ a real symmetric positive semidefinite matrix-valued measure of trace mass at most $3/4$. The complex family $\mathcal K_{\mathbb C}$ consists of
+\begin{equation*}
+ B(u)=\int_{[0,\infty)}
+ \frac{e^{\nu(1/2-u)}b(\dd\nu)+e^{-\nu(1/2-u)}b(\dd\nu)^{\mathsf T}}{2\cosh(\nu/2)},
+\end{equation*}
+where $b$ is positive semidefinite Hermitian of the same mass bound. These families are compact and convex in $L^2$. We use periodic extension away from integer arguments, retaining one-sided endpoint values.
+
+For a finite list $U$ of spin insertions at prescribed times, $T_A(U)$ is their unnormalized ordered trace in exponent $A$. In decreasing time order $t_1,\ldots,t_l$ it is $\Tr(e^{(1-t_1)A}O_1 e^{(t_1-t_2)A}\cdots O_l e^{t_l A})$, with the prescribed order at ties. We use $S^a(t)$ for an insertion. With $U_j'$ the list of pairs $S^{a_i}(s_i),S^{b_i}(t_i)$, $1\le i\le j$, set
+\begin{equation}
+ \mathcal Z(B,h;U)=\sum_{j\ge0}\frac{(\beta^2/2)^j}{j!}
+ \sum_{\boldsymbol a,\boldsymbol b}\int_{[0,1]^{2j}}
+ T_{\beta h\cdot\boldsymbol S}(U\sqcup U_j')
+ \prod_{i=1}^j B_{a_i b_i}(s_i-t_i)\,\dd\boldsymbol s\,\dd\boldsymbol t .
+ \label{eq:ext-series}
+\end{equation}
+An omitted list denotes the empty list. This absolutely convergent series admits a realization by a limit of ordinary quantum spins coupled to auxiliary qubits for $B\in\mathcal K_{\mathbb C}$. In particular $\mathcal Z(B,h)\ge2$ and $|\mathcal Z(B,h;U)|/\mathcal Z(B,h)\le\prod_i\|O_i\|_{\rm op}$ by \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. The dependence on $B$ can be differentiated by inserting an additional pair. For $B=r I/4$, $h=0$, Wick's formula gives $\mathcal Z(B,0)=\E\Tr U_r(1)$, since the two time order conventions are interchanged by reflection. The exchanges are justified by the norm bound $2\exp((\beta/4)\int |X|)$ and Gaussian exponential integrability.
+
+Let $q$ be a bounded nondecreasing path of symmetric positive semidefinite $3$ by $3$ matrices with $q(1)=q(1-)$, right-continuous on $[0,1)$. Use a continuous Ruelle probability cascade $G$ with uniform overlap $U(\alpha,\alpha')$ and a centered Gaussian field $h(\alpha)$ of conditional covariance $q(U(\alpha,\alpha'))$. Write
+\begin{equation*}
+ \Psi(B,q)=\E\log\int \mathcal Z(B,h(\alpha))\,G(\dd\alpha),\qquad
+ \mathcal P_\beta(C,q)=\Psi(C-q(1),q)-\frac{\beta^2}{4}\int_0^1\big(C:C-|q|^2\big).
+\end{equation*}
+The first integrand in the correction is bilinear even for complex $C$. Its value is real by Hermitian symmetry.
+
+\subsection{The two inequalities to be matched}
+
+Two consequences of \textup{[\BookPlace{O052}{O052}]} enter the argument.
+\begin{enumerate}
+\item From \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1 with $Q=0$]},
+\begin{equation}
+ \limsup_N p_N(\beta)\le\max_{X\in\mathcal K}\Phi(X),\qquad
+ \Phi(X)=\log\mathcal Z(X,0)-\frac{\beta^2}4\|X\|_2^2.
+ \label{eq:ext-upper}
+\end{equation}
+\item From \textup{[\BookPlace{O052-t11.1}{O052}, Theorem~11.1]}, a selected pair $(C,q)$ satisfies
+\begin{equation}
+ \mathcal P_\beta(C,q)\le\liminf_N p_N(\beta).
+ \label{eq:ext-lower}
+\end{equation}
+It has $C-q(1)\in\mathcal K_{\mathbb C}$, $C\in\mathcal K_{\mathbb C}$, $\operatorname{Re}C(0)=I/4$ and $\Tr q(1)\le1/4$. Put $B=C-q(1)$, $\gamma(\dd\alpha)=\mathcal Z(B,h(\alpha))G(\dd\alpha)/\int \mathcal Z(B,h)\,\dd G$. The tagged equations used here are
+\begin{align}
+ C^{ab}(u)&=\E\int
+ \frac{\mathcal Z(B,h(\alpha);S^a(u)S^b(0))}{\mathcal Z(B,h(\alpha))}\,\gamma(\dd\alpha),\label{eq:ext-self}\\
+ \int_0^1\Tr q(u)\,\dd u&=\E\left|\int \frac1\beta\nabla_h\log\mathcal Z(B,h(\alpha))\,\gamma(\dd\alpha)\right|^2 .
+ \label{eq:ext-cross}
+\end{align}
+These are \textup{[\BookPlace{O052}{O052}, (11.2) and the trace of (11.3) with test one]}. The same properties hold for the upper-limit pair there. We need only the lower pair. For the short interval above $4$ we also use its realization by the perturbed finite systems and the pair factorization of \textup{[\BookPlace{O052-t3.2}{O052}, Lemma~3.2 and Section~11]}.
+\end{enumerate}
+
+In the centered Ising argument of \cite{CIM}, convexity of the initial condition turns a critical point into a minimizer in one of the Hopf variables. This yields the missing inequality without requiring uniqueness of every critical value. We use the same logic with the sign convention of positive pressure. We will prove that the lower pair has $q=0$ and that $C$ maximizes $\Phi$. The key is that only particular directions of curvature are required.
+
+\section{A lower Hessian bound in imaginary directions}\label{sec:ext-imag}
+
+We treat the imaginary part of the self-correlation before making any restriction on the overlap path. All norms of matrix entries in this section use the Frobenius norm. The contraction $A:B=\sum_{a,b}A_{ab}B_{ab}$ is bilinear.
+
+\begin{proposition}\label{prop:ext-imag}
+Suppose $(C,q)$ is admissible and satisfies the tagged self-correlation equation of \textup{[\BookPlace{O052-s11}{O052}, Section~11]}. For $0<\beta\le4.05$ we have $\operatorname{Im}C=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. An estimate for one pair of insertions.}
+Write $C=X+\mathrm iY$ with $X,Y$ real. Thus $Y(u)$ is skew-symmetric and $Y(1-u)=-Y(u)$. Assume $\|Y\|_2>0$. For $t\in[0,1]$ put
+\begin{equation*}
+ u=(1-t)/2,\qquad f(t)=\sqrt8\,|Y(u)|,\qquad x=\int_0^1 f(t)\,\dd t,\qquad y^2=\int_0^1 f(t)^2\,\dd t=8\|Y\|_2^2 .
+\end{equation*}
+A pair of insertions contracted with $\mathrm iY$ has time variables integrated uniformly on the unit circle. We may put the first insertion at the end of the shorter positively oriented arc, the second at its beginning. Indeed, interchanging the marks and reversing the separation replaces $Y_{ab}(u)$ by $Y_{ba}(1-u)=Y_{ab}(u)$. The resulting length $u$ has density two on $[0,1/2]$, independently of the uniform starting point. Equivalently $t$ has uniform law on $[0,1]$. We do this independently for each marked pair.
+
+Let $\rho$ be any strictly positive density matrix on a finite system containing the distinguished spin. For each $u$ choose orthogonal real unit vectors $a,b$ measurably so that $Y(u)=|Y(u)|(ab^{\mathsf T}-ba^{\mathsf T})/\sqrt2$. For example use the normalized axial vector of $Y(u)$ and complete it to a frame using the first nonparallel coordinate vector. At a zero of $Y$ choose any orthogonal pair. Denote the Pauli matrices along these directions by $\sigma^a,\sigma^b$. When the interior of the shorter arc contains no other marks, the pair in the normalized trace is
+\begin{equation}
+ \sum_{i,j}\mathrm iY_{ij}(u) S^i\rho^u S^j
+ =\frac{f(t)}8 D_t,\qquad
+ D_t=\frac{\mathrm i}2\left(\sigma^a\rho^u\sigma^b-\sigma^b\rho^u\sigma^a\right).
+ \label{eq:ext-imag-pair}
+\end{equation}
+Here $D_t$ is Hermitian and $\|D_t\|_{1/u}\le1$ in Schatten norm, with the operator norm convention at $u=0$. Write $m_t=\Tr(\rho^{1-u}D_t)$. We have
+\begin{equation}
+ |m_t|\le t .
+ \label{eq:ext-imag-one}
+\end{equation}
+Indeed, in an eigenbasis with eigenvalues $p_i$, the two terms of $D_t$ combine to give a factor $p_i^{1-u}p_j^u-p_j^{1-u}p_i^u$ with absolute value at most $t|p_i-p_j|$, by $\sinh(tz)\le t\sinh z$ for $z\ge0$. Thus $|m_t|$ is bounded by $(t/2)\sum_{ij}(p_i+p_j)|\sigma^a_{ij}\sigma^b_{ji}|\le t$ by Cauchy--Schwarz and unitarity.
+
+\smallskip
+\noindent\emph{Step 2. Two disjoint arcs give a Gram kernel.}
+Use two independent pairs, parametrized by $t,s$ with lengths $u=(1-t)/2$, $v=(1-s)/2$. Let $F(t,s)$ be the normalized ordered four-point trace averaged over the starting points, taking its real part. Here we omit the two scalar factors $f(t)/8,f(s)/8$ and use the signed two-term combinations in \eqref{eq:ext-imag-pair}, with each mark kept at its own time even when the arcs intersect. Every such combination has absolute trace at most one, since it has four terms of coefficient modulus $1/4$ and the Pauli matrices have norm one.
+
+The shorter arcs have disjoint interiors with probability $1-u-v=(t+s)/2$. Conditionally on this event their complementary gaps have lengths $\lambda(1-u-v)$ and $(1-\lambda)(1-u-v)$ for uniform $\lambda\in[0,1]$. Define
+\begin{equation*}
+ A_t(\lambda)=\rho^{\lambda(1/2-u)}D_t\rho^{(1-\lambda)(1/2-u)} .
+\end{equation*}
+These vectors have norm at most one in the real Hilbert space of square-integrable Hilbert--Schmidt matrices on $[0,1]$, by Schatten H\"older. Taking the real part of the trace of $A_t(\lambda)^*A_s(\lambda)$ and integrating gives exactly the conditional average on the disjoint event, by cyclicity and Hermiticity of the two $D$'s. Hence
+\begin{equation}
+ F(t,s)\ge \frac{t+s}2\,\langle A_t,A_s\rangle-\left(1-\frac{t+s}2\right).
+ \label{eq:ext-imag-gram}
+\end{equation}
+
+Let $\mathbb E_f$ denote expectation under $f(t)\dd t/x$, using independent $t,s$, and put $\mu=\mathbb E_f t\in(0,1)$. The integral of the first term in \eqref{eq:ext-imag-gram} is
+\begin{equation*}
+ \langle\mathbb E_f A_t,\mathbb E_f tA_t\rangle
+ \ge\mu|\mathbb E_f A_t|^2-|\mathbb E_f A_t|\sqrt{\operatorname{Var}_f(t)}
+ \ge-\frac{\operatorname{Var}_f(t)}{4\mu}\ge-\frac{1-\mu}4 .
+\end{equation*}
+Combining this with \eqref{eq:ext-imag-one} yields
+\begin{equation*}
+ \mathbb E_f F(t,s)-(\mathbb E_f m_t)^2
+ \ge -1+(1-\mu)(\mu-1/4).
+\end{equation*}
+For $1/3\le\mu\le2/3$ the right side is at least $-17/18$. Outside this interval, Cauchy--Schwarz against $t-1/2$ gives $y^2/x^2\ge1+12(\mu-1/2)^2\ge4/3$. For $\mu<1/3$ the crude estimate $F\ge-1$ gives a lower bound $-1-\mu^2\ge-10/9$, and for $\mu>2/3$ the preceding display already gives $-1$. Therefore in every case
+\begin{equation}
+ x^2\left(\mathbb E_f F(t,s)-(\mathbb E_f m_t)^2\right)\ge-\frac{17}{18}\,y^2 .
+ \label{eq:ext-imag-cov}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. Passing to the single-spin trace and to the cascade.}
+For $-1\le z\le1$ write $B_z=X+\mathrm izY-q(1)$. This is a physical kernel, by convexity between $C-q(1)$ and its complex conjugate. At a fixed field $h\in\R^3$, the first derivative of $\mathcal Z(B_z,h)$ inserts one ordered pair contracted with $\mathrm iY$, integrated over both times with coefficient $\beta^2/2$. The second derivative inserts two such pairs with coefficient $(\beta^2/2)^2$. This follows by termwise differentiation of the absolutely convergent series, including one-sided derivatives at the endpoints. In the second logarithmic derivative, the real part of the resulting normalized difference is precisely the limit of
+\begin{equation*}
+ \left(\frac{\beta^2}2\right)^2\frac{x^2}{64}
+ \left(\mathbb E_f F(t,s)-(\mathbb E_f m_t)^2\right)
+\end{equation*}
+for finite systems approximating $B_z$. Indeed, approximate the kernel in $L^1$ by positive finite mixtures and then use the auxiliary qubits of \textup{[\BookPlace{O052-s2}{O052}, Section~2]} for each mixture at this fixed $z,h$. Their normalized ordered traces converge for every fixed list of physical insertions by the marked expansion. The norm bound on the traces gives dominated convergence for the integrals with one and two pairs. This argument approximates the marked traces and does not require differentiating the auxiliary qubit coefficients. By \eqref{eq:ext-imag-cov},
+\begin{equation}
+ \frac{\dd^2}{\dd z^2}\log\mathcal Z(B_z,h)
+ \ge -\frac{17}{18}\frac{\beta^4}{32}\|Y\|_2^2 .
+ \label{eq:ext-imag-hessian}
+\end{equation}
+
+Put $P(z)=\Psi(B_z,q)=\E\log\int\mathcal Z(B_z,h(\alpha))G(\dd\alpha)$. Differentiating the log integral twice averages \eqref{eq:ext-imag-hessian} under the reweighted cascade and adds the variance of the first logarithmic derivative. This proves the same bound for $P''$. All differentiations are justified by the above trace bounds, which bound the first two logarithmic derivatives independently of $h$, and integrability of the single-spin partition function under the Gaussian fields. The function $P$ is even. In fact, spin time reversal sends $\boldsymbol S$ to $-\boldsymbol S$ and conjugates scalar coefficients in the ordered expansion. Each internal pair contributes two signs, giving $\mathcal Z(B_{-z},-h)=\overline{\mathcal Z(B_z,h)}=\mathcal Z(B_z,h)$ by positivity. The field law is invariant under simultaneous sign reversal.
+
+Finally, the tagged self-correlation equation and cyclicity give
+\begin{equation*}
+ P'(1)=\frac{\beta^2}2\int_0^1\mathrm iY(u):C(u)\,\dd u
+ =-\frac{\beta^2}2\|Y\|_2^2,
+\end{equation*}
+since $X$ is symmetric and $Y$ skew-symmetric. But $P'(0)=0$, and integration of \eqref{eq:ext-imag-hessian} for $P$ gives $P'(1)\ge-(17/18)(\beta^4/32)\|Y\|_2^2$. Since $17(4.05)^2<18\cdot16$, these are incompatible when $0<\beta\le4.05$ and $\|Y\|_2>0$.
+\end{proof}
+
+\section{Vanishing of the static overlap for a real cavity kernel}\label{sec:ext-rpc}
+
+We use the cascade representation and the tagged overlap equation of \textup{[\BookPlace{O052-s9}{O052}, Sections~9--11]}. The following estimate needs only the trace of that equation with two replicas and test polynomial one.
+
+\begin{proposition}\label{prop:ext-rpc}
+Suppose $(C,q)$ is an admissible pair with $C$ real satisfying the tagged overlap equation. Then
+\begin{equation}
+ \int_0^1\Tr q(u)\,\dd u\le \frac{\beta^2}{16}\int_0^1\Tr q(u)\,\dd u .
+ \label{eq:ext-rpc-bound}
+\end{equation}
+In fact $q=0$ for every $0<\beta\le4$. When $\beta\ge4$,
+\begin{equation}
+ \int_0^1|q(u)|^2\,\dd u
+ \le 2(1-16/\beta^2)\int_0^1\Tr q(u)\,\dd u
+ \le 12(1-16/\beta^2)^2 .
+ \label{eq:ext-rpc-near}
+\end{equation}
+If the tagged self-correlation equation holds as well, writing $\bar C=\int_0^1\operatorname{Re}C(s)\,\dd s$, we have at every $\beta>0$
+\begin{equation}
+ \int_0^1\Tr q(u)\,\dd u\le\frac{\beta^2}4\int_0^1\bar C:q(u)\,\dd u
+ \le\frac{\beta^2}4\|\bar C\|_{\mathrm{op}}\int_0^1\Tr q(u)\,\dd u .
+ \label{eq:ext-rpc-raw}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $B=C-q(1)$, which is a real physical kernel. Let $G$ be the continuous Ruelle probability cascade with overlap $U(\alpha,\alpha')$, uniform on $[0,1]$ after sampling two labels and averaging over $G$. For any bounded nondecreasing covariance path $p$ with $p(1)=p(1-)$, write $h$ for a centered Gaussian field of conditional covariance $p(U(\alpha,\alpha'))$. Put $g(x)=\log\mathcal Z(B,x)$ and $v(x)=\beta^{-1}\nabla g(x)$. Define
+\begin{equation*}
+ \gamma(\dd\alpha)=\frac{e^{g(h(\alpha))}G(\dd\alpha)}{\int e^{g(h(\alpha'))}G(\dd\alpha')},\quad
+ L(p)=\E\left|\int v(h(\alpha))\,\gamma(\dd\alpha)\right|^2 .
+\end{equation*}
+We keep $B$ fixed as $p$ varies. By time translation in the ordered traces, $v(x)$ is the vector of single-spin means. The tagged equation therefore gives
+\begin{equation}
+ L(q)=\int_0^1\Tr q(u)\,\dd u .
+ \label{eq:ext-tag}
+\end{equation}
+Time reversal gives $g(x)=g(-x)$ for real $B$. This follows for the real auxiliary baths by simultaneous spin reversal on the physical spin and conjugation by the Pauli $Z$ matrices on the auxiliary spins, with complex conjugation in the standard basis. It passes to the limit. The one-spin Duhamel covariance satisfies
+\begin{equation}
+ 0\preceq\nabla^2g(x),\qquad
+ \nabla^2g(x)+\nabla g(x)\nabla g(x)^{\mathsf T}\preceq\tfrac{\beta^2}4 I .
+ \label{eq:ext-rpc-hessian}
+\end{equation}
+Indeed, the quadratic form on the left of the second inequality in a unit direction $e$ is $\beta^2$ times the raw Duhamel second moment of $e\cdot\boldsymbol S$, bounded by $\beta^2/4$. This follows at finite bath size by Schatten H\"older, and the marked trace convergence passes it to the limit. The same argument for higher derivatives gives bounded derivatives of $g$ of each positive order.
+
+\smallskip
+\noindent\emph{Step 1. A two-replica identity at finite depth.}
+Suppose $p$ takes value $Q_j$ on $[m_j,m_{j+1})$, with $0=m_0<\cdots<m_{k+1}=1$, and set $w_j=m_{j+1}-m_j$, $Q_{-1}=0$. Use the logarithmic Gaussian recursion of \textup{[\BookPlace{O052-s4}{O052}, Section~4]} with terminal function $g$, independent increments $z_j$ of covariance $Q_j-Q_{j-1}$ and the corresponding tilted expectation $\widehat\E$. In detail, $f_k(x)=g(x)$ and
+\begin{equation*}
+ f_{j-1}(x)=m_j^{-1}\log\E_{z_j}\exp(m_j f_j(x+z_j)),\qquad j=k,\ldots,0,
+\end{equation*}
+where $m_0=0$ denotes ordinary Gaussian expectation of $f_0$. The conditional tilt at step $j$ is $\exp(m_j(f_j(x+z_j)-f_{j-1}(x)))$, with $x$ the sum of the preceding increments. Put $v_j=\beta^{-1}\nabla f_j(\sum_{i=0}^j z_i)$. We claim
+\begin{equation}
+ L(p)=\sum_{j=0}^k w_j\widehat\E |v_j|^2 .
+ \label{eq:ext-rpc-identity}
+\end{equation}
+
+To prove this, translate the terminal function by $x$ and use the finite-step cascade formula
+\begin{equation*}
+ f_{-1}(x)=\E\log\int e^{g(h(\alpha)+x)}G(\dd\alpha).
+\end{equation*}
+Write $M=(\nabla^2 g+\nabla g\nabla g^{\mathsf T})/\beta^2$ and $A=\Tr M$. Applying $\beta^{-2}\Delta_x$ at zero to the integral formula gives $\E\int A(h)\,\dd\gamma-L(p)$. Applying it to the recursion gives $\widehat\E A(\sum_i z_i)-\sum_j w_j\widehat\E |v_j|^2$. Indeed, each step adds the conditional variance of $\nabla f_j$ multiplied by $m_j$, and the gradients form a martingale. The two expectations of $A$ agree by differentiating the same finite-step cascade formula in the terminal function $g+\lambda A$ at $\lambda=0$. This is allowed since $A$ is bounded and Lipschitz, and the translated first and second log derivatives are bounded. This proves \eqref{eq:ext-rpc-identity}. The same differentiation for the entries of $M$ gives
+\begin{equation}
+ \overline M(p):=\E\int M(h(\alpha))\,\gamma(\dd\alpha)
+ =\widehat\E M\Big(\sum_{i=0}^k z_i\Big).
+ \label{eq:ext-rpc-raw-step}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. A martingale estimate along each increment.}
+Join the points $Q_{-1},Q_0,\ldots,Q_k$ linearly at times $0,1,\ldots,k+1$ to obtain $Q(s)$. On $j\le s\le j+1$, put $D_j=Q_j-Q_{j-1}$ and let
+\begin{equation*}
+ u(s,x)=m_j^{-1}\log\E\exp\left(m_j f_j(x+\sqrt{j+1-s}\,D_j^{1/2}z)\right)
+\end{equation*}
+with $z$ standard Gaussian, using again the expectation convention when $m_j=0$. The endpoint values are $f_{j-1}$ and $f_j$. Both inequalities in \eqref{eq:ext-rpc-hessian} hold with $u$ in place of $g$. Indeed, each Hessian is the tilted average of the next Hessian plus $m_j$ times the covariance of the next gradient. Adding the outer product of the new gradient gives the average of the preceding upper-bound expression minus $1-m_j$ times that covariance.
+
+Starting from $X_0=0$, solve on each interval
+\begin{equation*}
+ \dd X_s=D_j^{1/2}\dd W_s+m_jD_j\nabla u(s,X_s)\,\dd s
+\end{equation*}
+for a standard three-dimensional Brownian motion $W$. The endpoint chain has precisely the tilted transition probabilities. For $m_j>0$ the heat solution $e^{m_j u}$ multiplies each Gaussian transition density relative to its Gaussian law by the ratio of its final and initial values, which gives this drift by the heat equation. For $m_j=0$ the transition is Gaussian. This also applies on the range of singular $D_j$.
+
+Set $V_s=\beta^{-1}\nabla u(s,X_s)$ and $K_s=\beta^{-1}\nabla^2 u(s,X_s)$. Evenness gives $V_0=0$. Differentiating the backward equation $\partial_s u+\tfrac12 D_j:\nabla^2 u+\tfrac{m_j}2\nabla u^{\mathsf T}D_j\nabla u=0$ and applying It\^o's formula yields
+\begin{equation}
+ \dd V_s=K_s D_j^{1/2}\dd W_s,\qquad
+ 0\preceq K_s\preceq \tfrac\beta4 I-\beta V_sV_s^{\mathsf T}.
+ \label{eq:ext-rpc-mart}
+\end{equation}
+Consequently $\widehat\E |v_j|^2=\E |V_{j+1}|^2\le(\beta^2/16)\Tr Q_j$ by the isometry. Together with \eqref{eq:ext-rpc-identity} this proves $L(p)\le(\beta^2/16)\int_0^1\Tr p$.
+
+\smallskip
+A sharper bound follows by retaining the raw second moment in the Hessian recursion. The same conditional averaging argument as for \eqref{eq:ext-rpc-hessian} gives $K_s+\beta V_sV_s^{\mathsf T}\preceq\beta\E[M(X_{k+1})\mid\mathcal F_s]$, with $\mathcal F_s$ the Brownian filtration. Thus $\E K_s^2\preceq (\beta/4)\E K_s\preceq(\beta^2/4)\overline M(p)$, by \eqref{eq:ext-rpc-raw-step}. The isometry now gives $\widehat\E |v_j|^2\le(\beta^2/4)\overline M(p):Q_j$.
+
+\smallskip
+\noindent\emph{Step 3. Strictness and a bound near the endpoint.}
+Suppose $\beta\ge4$ and put $\widetilde V_s=4V_s/\beta$, $\widetilde K_s=4K_s/\beta$. Then $0\preceq\widetilde K_s\preceq I-4\widetilde V_s\widetilde V_s^{\mathsf T}$ by \eqref{eq:ext-rpc-mart}. Fix an endpoint $T=j+1$, write $a=\Tr Q(T)$ and $d=a-\E|\widetilde V_T|^2$. Let $Y_s=\int_0^s\dot Q(r)^{1/2}\dd W_r$. Since $(I-\widetilde K_s)^2\preceq I-\widetilde K_s^2$, for $s\le T$,
+\begin{equation*}
+ \E|\widetilde V_s-Y_s|^2\le\int_0^T\E(I-\widetilde K_r^2):\dd Q(r)=d .
+\end{equation*}
+By $I-\widetilde K_s^2\succeq I-\widetilde K_s\succeq4\widetilde V_s\widetilde V_s^{\mathsf T}$ we also have
+\begin{equation*}
+ d\ge 4\int_0^T\E|\dot Q(s)^{1/2}\widetilde V_s|^2\,\dd s .
+\end{equation*}
+Use the $L^2$ norm over probability and $s\in[0,T]$. The first estimate above gives $\|\dot Q^{1/2}(Y-\widetilde V)\|_{L^2}^2\le ad$, since $\|\dot Q\|_{\mathrm{op}}\le\Tr\dot Q$. By the covariance of $Y$ and the triangle inequality, when $a\le1/4$,
+\begin{equation*}
+ \frac{|Q(T)|}{\sqrt2}
+ =\left(\int_0^T Q(s):\dd Q(s)\right)^{1/2}
+ =\|\dot Q^{1/2}Y\|_{L^2}
+ \le\sqrt{ad}+\frac{\sqrt d}2\le\sqrt d .
+\end{equation*}
+Thus $d\ge|Q(T)|^2/2$. For $\Tr p(1)\le1/4$, \eqref{eq:ext-rpc-identity} yields
+\begin{equation}
+ \frac{16}{\beta^2}L(p)\le\int_0^1\left(\Tr p(u)-\frac12|p(u)|^2\right)\,\dd u .
+ \label{eq:ext-rpc-gap}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 4. Passage to an arbitrary path.}
+Choose bounded step paths $p_n\to q$ almost everywhere and at $1$, with $\Tr p_n(1)\le1/4$. Then $L(p_n)\to L(q)$ and $\overline M(p_n)\to\overline M(q)$. Indeed, replace the numerator and denominator in the tilted mean by averages over $M$ independent samples from $G$, conditionally on $G,h$. Both mean square errors are $O(1/M)$ uniformly, by $|v|\le1/2$ and the Gaussian exponential bound on $e^g$. The denominator is at least two and the ratio is bounded by $1/2$, so the error in the expected squared norm tends to zero uniformly. At fixed $M$ the conditional covariance matrices of the sampled fields converge almost surely since the off-diagonal arguments are uniform and the diagonal argument is $1$. Gaussian convergence and bounded continuity of the sampled squared ratio give the claim. The same argument applies entrywise to the tilted average of the bounded continuous function $M$.
+
+Passing to the limit and using \eqref{eq:ext-tag} proves \eqref{eq:ext-rpc-bound}. For $\beta\ge4$, \eqref{eq:ext-rpc-gap} gives the first inequality of \eqref{eq:ext-rpc-near}. Cauchy--Schwarz gives $\int_0^1\Tr q\le\sqrt3\,\|q\|_2$, yielding the second inequality and also $\int_0^1\Tr q\le6(1-16/\beta^2)$. In particular, $\Tr q=0$ almost everywhere when $0<\beta\le4$. Positivity, monotonicity, right continuity and the left limit convention at $1$ give $q=0$ everywhere.
+
+Finally, the sharper isometry estimate of Step 2 gives $L(q)\le(\beta^2/4)\int_0^1\overline M(q):q(u)\,\dd u$. The matrix $M$ is the raw two-insertion trace integrated over both time variables. Indeed the two field derivatives of $e^g$ insert the corresponding spin operators, with coefficient $\beta^2$. Time translation and the reflection identity reduce this to the integral over the separation of the real part of the two-point function. The tagged self-correlation equation then gives $\overline M(q)=\bar C$. This proves \eqref{eq:ext-rpc-raw}.
+\end{proof}
+
+\section{The time-averaged correlation near \texorpdfstring{$\beta=4$}{beta = 4}}\label{sec:ext-bulk}
+
+For this step we use that the two pairs in the pressure bounds come from actual finite systems. A bound on the second spectral moment of a local spin follows from the spectral norm of the coupling matrix. Together with the first moment identity, this rules out an almost fully static spin direction.
+
+\begin{proposition}\label{prop:ext-bulk}
+For $4\le\beta\le 4.05$, each of the two pairs selected in \textup{[\BookPlace{O052-t11.1}{O052}, Theorem~11.1]} satisfies
+\begin{equation}
+ \frac{\beta^2}4\|\bar C\|_{\mathrm{op}}<1 .
+ \label{eq:ext-margin}
+\end{equation}
+In particular $q=0$ for both pairs.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:ext-imag}, $C$ is real. Use the Pauli normalization $R=4C$ and $Q=4q$ in this section only. Then $0\preceq R(u)\preceq I$ by its spectral representation and $R(0)=I$. Use an orthonormal basis diagonalizing $\int R$ and set
+\begin{equation*}
+ m_i=\int_0^1R_{ii}(u)\,\dd u,\qquad d_i=-R'_{ii}(0+),\qquad
+ P_i=I-e_i e_i^{\mathsf T},\qquad P=\int_0^1|Q(u)|^2\,\dd u.
+\end{equation*}
+We use $i,j,k$ for axes and $x,y$ for sites. Let $\zeta_i$ be the probability measure on $[0,\infty)$ in the representation $R_{ii}(u)=\int k_\nu(u)\,\zeta_i(\dd\nu)$. We first prove
+\begin{align}
+ M_{2,i}:=\int\nu^2\,\zeta_i(\dd\nu)&\le 2\beta^2,\label{eq:ext-second}\\
+ d_i&=\frac{\beta^2}8\int_0^1\Tr\big(P_i(R(u)^2-Q(u)^2)\big)\,\dd u .
+ \label{eq:ext-first}
+\end{align}
+
+\smallskip
+\noindent\emph{Step 1. The second spectral moment.}
+Use the subsequence of full perturbed systems in the selection argument, with $n$ sites and exponent $K$. We can take the full systems since they have the same limiting data as the cavity bulk. The finite second moment is
+\begin{equation*}
+ \frac1n\sum_x\E\langle [K,\sigma_x^i]^*[K,\sigma_x^i]\rangle ,
+\end{equation*}
+by the spectral expansion of the normalized trace. Here $\langle\cdot\rangle$ denotes the Gibbs expectation for the full $K$. The free test terms commute with $\sigma_x^i$. The other test interactions at site $x$ have total norm $o(1)$. The Gaussian perturbations contribute $o(1)$ in the displayed mean square norm. Indeed the sum of squared coefficients of their terms meeting $x$ is at most $4\delta^2\sum_\theta d_\theta c_\theta^2=o(1)$ in the notation of \textup{[\BookPlace{O052-s8}{O052}, Section~8]}. Applying the two integrations by parts of \textup{[\BookPlace{O052}{O052}, (3.7)]} to just this family of Gaussian terms bounds the mean square of its commutator by a constant times this sum plus its square. Equivalently, if the terms are $a_e g_e A_e$, then in the expansion of the square, two derivatives of a normalized trace of bounded operators cost at most $c|a_ea_f|$ by the Duhamel formula. Cauchy--Schwarz handles the cross terms.
+
+Set $G_{xy}=g_{xy}/\sqrt n$ for $x<y$ and make $G$ symmetric with zero diagonal. Write $F_x^a=\sum_y G_{xy}S_y^a$. Up to an overall sign the remaining commutator is $\mathrm i\beta(\sigma_x^j F_x^k-\sigma_x^k F_x^j)$ in cyclic order. The square of the Hermitian factor is
+\begin{equation}
+ (\sigma_x^j F_x^k-\sigma_x^k F_x^j)^2
+ =(F_x^j)^2+(F_x^k)^2-\frac12\sum_y G_{xy}^2\sigma_x^i\sigma_y^i .
+ \label{eq:ext-pauli-square}
+\end{equation}
+Indeed $[\smash{F_x^j},F_x^k]=\mathrm i\sum_y G_{xy}^2 S_y^i$ and the fields commute with the spin at $x$. For each axis $a$, simultaneous diagonalization gives $n^{-1}\sum_x(F_x^a)^2\preceq\|G\|_{\mathrm{op}}^2 I/4$. For the last term of \eqref{eq:ext-pauli-square}, replace $G_{xy}^2$ by $1/n$ in the averaged expectation at cost $O_\beta(1/n)$. Indeed, for $x\ne y$, two Gaussian integrations by parts give
+\begin{equation*}
+ \left|\E (g_{xy}^2-1)\langle\sigma_x^i\sigma_y^i\rangle\right|
+ =\left|\E\partial_{g_{xy}}^2\langle\sigma_x^i\sigma_y^i\rangle\right|\le c_\beta/n.
+\end{equation*}
+The omitted diagonal terms cost $O(1/n)$. The result is nonpositive by positivity of the square of the total spin in direction $i$.
+
+The Bai--Yin theorem gives $\|G\|_{\mathrm{op}}\to2$ in probability, and the Gaussian net bound gives bounded moments of every fixed order. See also \textup{[\BookPlace{O113-s2}{O113}, Section~2]}. This proves the limsup bound on the finite second moments. By lower semicontinuity it gives \eqref{eq:ext-second}, and it gives uniform integrability for the first moments.
+
+\smallskip
+\noindent\emph{Step 2. The first moment.}
+The finite negative right derivative at zero equals
+\begin{equation*}
+ \frac1n\sum_x\E\langle K-\sigma_x^i K\sigma_x^i\rangle.
+\end{equation*}
+It passes to $d_i$ by Step 1 since $-k_\nu'(0+)=\nu\tanh(\nu/2)$. The perturbative contributions vanish by Step 1. Conjugation reverses the two perpendicular axes, so the original interaction contributes
+\begin{equation*}
+ \frac{2\beta}{n\sqrt n}\sum_{x\ne y}\sum_{a\ne i}\E g_{xy}\langle S_x^a S_y^a\rangle .
+\end{equation*}
+Use Gaussian integration by parts. With $\rho=e^K/\Tr e^K$, the result is
+\begin{equation*}
+ \frac{2\beta^2}{n^2}\sum_{x\ne y}\sum_{a\ne i,b}\E\left[
+ \int_0^1\Tr(\rho^{1-u} S_x^a S_y^a\rho^u S_x^b S_y^b)\,\dd u
+ -\langle S_x^a S_y^a\rangle\langle S_x^b S_y^b\rangle\right].
+\end{equation*}
+By the pair factorization of \textup{[\BookPlace{O052-t3.2}{O052}, Lemma~3.2]}, the two averages over sites converge to $\int(C^{ab})^2$ and $\int(q^{ab})^2$, respectively. The second term uses two replicas. The statement in a rotated basis follows by multilinearity. This gives \eqref{eq:ext-first}.
+
+\smallskip
+\noindent\emph{Step 3. Two scalar spectral inequalities.}
+Write $z=\nu/2$, $y=\tanh(z)/z$ with $y=1$ at zero, and $b=\nu\tanh z$. Direct integration gives $m_i=\int y\,\dd\zeta_i$ and $d_i=\int b\,\dd\zeta_i$. We use
+\begin{equation}
+ \frac{d_i^2}{M_{2,i}+6d_i}\le 1-m_i\le\frac{d_i}{6} .
+ \label{eq:ext-moments}
+\end{equation}
+The lower fraction is taken as zero if both moments vanish. The upper estimate follows from $z\coth z-1\le z^2/3$ by comparing power series after multiplication by $\sinh z$. For the other direction, $1-y\ge\tanh^2 z/3$, since $\operatorname{arctanh}(s)\ge s/(1-s^2/3)$ on $[0,1)$ by comparing the coefficients $1/(2j+1)\ge3^{-j}$. Consequently
+\begin{equation*}
+ b^2/(1-y)=b^2+yb^2/(1-y)\le\nu^2+3y\nu^2=\nu^2+6b .
+\end{equation*}
+Integration and Cauchy--Schwarz give the lower bound.
+
+\smallskip
+\noindent\emph{Step 4. The explicit interval.}
+Let $I_a=\int_0^1(R(u)^2)_{aa}\,\dd u\le 1$. The spectral representation makes $R_{aa}$ a mixture of real exponentials with a positive measure of mass one. Thus $R_{aa}(u)\ge e^{-d_a u}$ by Jensen's inequality. By reflection,
+\begin{equation*}
+ I_a\ge\int_0^1 R_{aa}(u)^2\,\dd u\ge 2\int_0^{1/2}e^{-2d_a u}\,\dd u
+ =h(d_a),\qquad h(t)=\int_0^1 e^{-ts}\,\dd s .
+\end{equation*}
+Write $z=(I_j+I_k)/2$. Since $h$ is decreasing and convex and $(d_j+d_k)/2\le(\beta^2/8)(1+z)$ by \eqref{eq:ext-first}, we have
+\begin{equation*}
+ z\ge h((\beta^2/8)(1+z)).
+\end{equation*}
+Consequently $z>1/3$. Indeed $z\le1/3$ would imply $z\ge h(4.05^2/6)>1/3$. Also \eqref{eq:ext-rpc-near} gives $P\le192(1-16/\beta^2)^2<0.116$. Inserting these two bounds in \eqref{eq:ext-first} yields
+\begin{equation*}
+ d_i\ge(\beta^2/8)(2z-P)>1.10 .
+\end{equation*}
+Thus, by \eqref{eq:ext-second} and \eqref{eq:ext-moments},
+\begin{equation*}
+ 1-m_i\ge \frac{1.10^2}{2(4.05)^2+6\cdot1.10}>0.030
+ >1-\frac{16}{4.05^2}.
+\end{equation*}
+This proves \eqref{eq:ext-margin} since $\|\bar C\|_{\mathrm{op}}=\max_i m_i/4$. Equation~\eqref{eq:ext-rpc-raw} now forces $q=0$.
+\end{proof}
+
+\section{Rotational symmetry from concavity along particular lines}\label{sec:ext-rotation}
+
+For a real physical kernel $X$ define
+\begin{equation}
+ \Phi(X)=\log\mathcal Z(X,0)-\frac{\beta^2}4\|X\|_2^2,\qquad
+ T(X)_{ab}(u)=\frac{\mathcal Z(X,0; S^a(u) S^b(0))}{\mathcal Z(X,0)} .
+ \label{eq:ext-T}
+\end{equation}
+Time reversal makes $T(X)$ real, and the spectral representation shows that $T(X)\in\mathcal K$. Its trace mass is $3/4$ and $T(X)(0)=I/4$. Indeed these facts hold for the finite auxiliary realizations by pairing eigenvalues and using the Pauli anticommutation relations. Convergence of the inserted traces is uniform in the two marked times by the absolute expansion. For example, when approximating a kernel in $L^1$, telescope the product of the internal pairs, and in approximating a finite mixture by qubits use the collision estimate for the internal indices of \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. The uniform limit is continuous at zero so that no mass is lost at infinite frequency. Differentiating the pair expansion gives
+\begin{equation}
+ \partial_D\Phi(X)=\frac{\beta^2}2\langle D,T(X)-X\rangle_2
+ \label{eq:ext-gradient}
+\end{equation}
+along every feasible segment. The formula holds with a one-sided derivative at an endpoint.
+
+\begin{proposition}\label{prop:ext-rotation}
+For $0<\beta\le4.05$, every real fixed point $X=T(X)$ is scalar, i.e., $X(u)$ is a multiple of $I_3$ for all $u$.
+\end{proposition}
+
+\begin{proof}
+Let $O$ be rotation by $\pi$ about any unit vector $e$. By spin rotation covariance, $OXO^{\mathsf T}$ is also a fixed point. The difference $D=OXO^{\mathsf T}-X$ has only the two off-diagonal blocks in the orthogonal splitting $\R e\oplus e^\perp$. In particular $D(u)$ is traceless, symmetric, and has rank at most two. We show strict concavity along this segment if $\|D\|_2>0$.
+
+At any point of the segment the second logarithmic derivative is bounded above by the normalized four-point insertion term, since the subtracted square is nonnegative. As in the proof of Proposition~\ref{prop:ext-imag}, work first at a finite auxiliary realization with density $\rho$ and use $t=1-2u\in[0,1]$ for the shorter arc. Choose orthogonal eigenaxes $a,b$ with $D(u)=|D(u)|(aa^{\mathsf T}-bb^{\mathsf T})/\sqrt2$. After factoring out $|D(u)|/\sqrt8$ from the pair, its insertion along an empty shorter arc is
+\begin{equation*}
+ U_t=\tfrac12(\sigma^a\rho^u\sigma^a-\sigma^b\rho^u\sigma^b),\qquad
+ \|U_t\|_{1/u}\le 2^{u-1}\le1/\sqrt2 .
+\end{equation*}
+Indeed for positive matrices $A,B$, the positive eigenvalues of $A-B$ are bounded term by term by those of $A$, and the negative ones in modulus by those of $B$, both sorted in decreasing magnitude in their respective lists. Thus $\Tr|A-B|^p\le\Tr A^p+\Tr B^p$ for $p=1/u$. Apply this to the two conjugates of $\rho^u$. At $u=0$ the difference is zero.
+
+On the event of disjoint arcs, Schatten H\"older therefore gives a bound $1/2$ for the two pairs after the indicated factors have been removed. On the complement the bound is one by expansion into four terms. Averaging over starting points gives the kernel $1-(t+s)/4$ as an upper bound in absolute value. Its Hilbert--Schmidt norm on $[0,1]^2$ is $\sqrt{55/96}<4/5$. Cauchy--Schwarz and passage to the limiting marked traces now give
+\begin{equation*}
+ \partial_D^2\log\mathcal Z(X',0)
+ \le \frac{\beta^4}{32}\frac45\|D\|_2^2
+ \qquad\text{at every interior point }X'\text{ of the segment}.
+\end{equation*}
+Since $(4/5)\beta^2<16$, the quadratic penalty makes the segment strictly concave. This contradicts the vanishing of the first derivative at both ends by \eqref{eq:ext-gradient}. Thus $OXO^{\mathsf T}=X$ for every such rotation. Each unit vector is consequently an eigenvector of $X(u)$, proving the assertion.
+\end{proof}
+
+\section{Strict concavity for isotropic correlations}\label{sec:ext-scalar}
+
+Write $X_r(u)=r(u)I_3/4$ for a scalar kernel in $\mathcal K$. Equivalently $r$ is a positive mixture of the functions $k_\nu$ of total mass at most one. For the normalized marked kernel $T$ obtained by inserting $S^a(u),S^b(0)$ in $\mathcal Z(X_r,0)$, rotational invariance gives $T(X_r)=X_k$. We use the circle of length one, writing $\widehat u=\min(u,1-u)$ on $0\le u\le1$.
+
+\begin{proposition}\label{prop:ext-scalar}
+Let $0<\beta\le4.05$ and $\Phi(X)=\log\mathcal Z(X,0)-\beta^2\|X\|_2^2/4$. On every segment of scalar kernels $X_r\in\mathcal K$, with direction $X_f=fI_3/4$, one has
+\begin{equation}
+ \frac{\dd^2}{\dd s^2}\Phi(X_r+sX_f)\Big|_{s=0}\le -\frac{\beta^2}{80}\|X_f\|_2^2.
+ \label{eq:ext-scalar-result}
+\end{equation}
+Consequently there is at most one scalar solution of $T(X)=X$ in $\mathcal K$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. A bound on the derivative of the thermal correlation.}
+The function $k$ is a probability mixture of the $k_\nu$, since it is the correlation of a Pauli matrix and $k(0)=1$. We show
+\begin{equation}
+ -k'(0+)\le\frac{\beta^2}4\int_0^1r(u)k(u)\,\dd u\le4.12,
+ \qquad \int_0^{1/2}|k'(u)|^2\,\dd u\le2.06 .
+ \label{eq:ext-scalar-gradient}
+\end{equation}
+First take $r$ a finite mixture. In the auxiliary qubit realization let $A$ be the full exponent, $\rho=e^A/\Tr e^A$, and $V_b$ the sum of all couplings involving $S^b$ on the distinguished spin. For any axis $a$ the finite correlation $k_L(u)=\Tr(\rho^{1-u}\sigma^a\rho^u\sigma^a)$ satisfies
+\begin{equation*}
+ -k_L'(0+)=\Tr\rho(A-\sigma^a A\sigma^a)=2\sum_{b\ne a}\Tr\rho V_b.
+\end{equation*}
+Multiplying $V_b$ by a real parameter $s$ multiplies the $bb$ kernel entry by $s^2$ in the limit. Thus $\Tr\rho V_b$ tends to $\beta^2\int_0^1(X_r)_{bb}(u)T(X_r)_{bb}(u)\,\dd u$ by the single-spin derivative formula. Equivalently this follows by differentiating the absolutely convergent pair expansion. By spectral decomposition $k_L$ is convex, so $(1-k_L(u))/u\le -k_L'(0+)$. Passing to the limit in this inequality gives the first estimate, initially for every secant. Finite mixtures approximate general $r$ in $L^1$, and the absolute series bounds give convergence of the marked correlations uniformly in the insertion times. This extends the secant bound and gives the first assertion by sending $u\downarrow0$. These same approximations also justify the probability mixture assertion directly by spectral decomposition, since the limit is continuous at zero and no mass can escape to infinite frequency.
+
+For $z=\nu/2$ one has
+\begin{equation*}
+ \int_0^{1/2}|k_\nu'(u)|^2\,\dd u
+ =z\left(\tanh z-\frac{z}{\cosh^2 z}\right)\le z\tanh z=-\frac12k_\nu'(0+).
+\end{equation*}
+The integral of $-k_\nu'(0+)$ against the mixing law equals $-k'(0+)$ by monotone convergence of the secants. Jensen's inequality gives the second estimate in \eqref{eq:ext-scalar-gradient}.
+
+\smallskip
+\noindent\emph{Step 2. A lower bound for a trace with four Pauli insertions.}
+Set $D=\mathcal Z(X_r,0)/2$ and $\lambda=(3\beta^2/32)\int_0^1 r(u)\,\dd u\le1.54$. We claim
+\begin{equation}
+ D\ge e^{\lambda/3}(1+2\lambda/3).
+ \label{eq:ext-scalar-D}
+\end{equation}
+Indeed interpolate from the constant $\bar r=\int_0^1r(u)\,\dd u$ to $r$ along the segment $r_s=\bar r+s(r-\bar r)$. The derivative of $\log\mathcal Z(X_{r_s},0)$ is $(3\beta^2/32)\int_0^1(r-\bar r)k_s$, where $T(X_{r_s})=X_{k_s}$. This is nonnegative by the integral Chebyshev inequality on $[0,1/2]$ since both $r$ and $k_s$ are decreasing there and symmetric about $1/2$. At $\bar r$ the normalized partition function is $\E\cosh(\beta\sqrt{\bar r}|g|/4)$ for $g$ standard Gaussian in $\R^3$. Radial Gaussian integration gives \eqref{eq:ext-scalar-D}.
+
+Fix four Pauli insertions in two pairs of equal axes, at distinct times. Their bare time-ordered product is $\chi I$, with $\chi=-1$ precisely when the endpoints alternate and the axes differ. Let $G$ denote the normalized marked trace in the interacting spin multiplied by $\chi$. Then
+\begin{equation}
+ -1/10\le G\le1.
+ \label{eq:ext-scalar-G}
+\end{equation}
+For the lower bound use the ordered expansion for $D$. Each internal pair $z=(a,s,t)$ carries positive measure $\dd\gamma(z)=(\beta^2/32)r(s-t)\,\dd s\,\dd t$ summed over $a=1,2,3$, of total mass $\lambda$. The normalized free trace of each internal word is a sign $W$, by anticommutation of distinct Pauli matrices. Commuting the four fixed matrices past the internal matrices and then canceling the bare sign multiplies $W$ by $\prod_z \theta(z)$. Here $\theta(a,s,t)=\eta_a(s)\eta_a(t)$, with $\eta_a(s)$ the product of the commutation signs of $\sigma^a$ with all fixed matrices to one side of $s$ in the ordered word. In particular $\int\theta\,\dd\gamma\ge0$ by positive definiteness of $r(s-t)$, which also follows from the nonnegative Fourier coefficients of every $k_\nu$.
+
+Replacing $W$ by $1$ in the series for $DG$ gives $\exp(\int\theta\,\dd\gamma)\ge1$. The absolute cost of this replacement is at most the series with coefficients $1-W$, equal to $e^\lambda-D$. Hence
+\begin{equation*}
+ G\ge1-\frac{e^\lambda-1}{D}
+ \ge 1-\frac{e^{1.54}-1}{e^{1.54/3}(1+2\cdot1.54/3)}>-\frac1{10}.
+\end{equation*}
+For the second inequality we used \eqref{eq:ext-scalar-D} and monotonicity of $(e^\lambda-1)e^{-\lambda/3}/(1+2\lambda/3)$, obtained by differentiation. The upper bound follows from the norm bound for marked traces.
+
+\smallskip
+\noindent\emph{Step 3. The scalar Hessian.}
+Let $F(u,v)$ be the normalized four-point trace averaged over independent uniform starting times and independent uniform axes of the two Pauli pairs with separations $u,v$. The probability of alternating endpoints is $2\min(\widehat u,\widehat v)$, by taking the symmetric difference of two arcs of the shorter length. The axes differ with probability $2/3$. Write $K(u,v)=\min(\widehat u,\widehat v)$ and $a=6/5$. Using the upper and lower estimates of \eqref{eq:ext-scalar-G} for the two possible bare signs yields
+\begin{equation*}
+ -1/10-aK(u,v)\le F(u,v)\le1-aK(u,v).
+\end{equation*}
+For real symmetric $f(u)=f(1-u)$ the second derivative of $\log\mathcal Z(X_r,0)$ in direction $X_f$ is $(3\beta^2/32)^2$ times
+\begin{equation*}
+ Q(f)=\langle f,Ff\rangle-\langle f,k\rangle^2
+ \le\frac{11}{20}\|f\|_2^2+\frac9{20}\langle f,1\rangle^2
+       -a\langle f,Kf\rangle-\langle f,k\rangle^2 .
+\end{equation*}
+Indeed $F+aK$ differs from $9/20$ by at most $11/20$, and $\|f\|_1\le\|f\|_2$. Set $J(t)=\int_{\widehat u\ge t}f(u)\,\dd u$ for $0\le t\le1/2$. Then
+\begin{equation*}
+ \langle f,Kf\rangle=\int_0^{1/2}J(t)^2\,\dd t,\qquad
+ \langle f,1\rangle=\langle f,k\rangle-\int_0^{1/2}J(t)k'(t)\,\dd t .
+\end{equation*}
+By Cauchy--Schwarz and \eqref{eq:ext-scalar-gradient},
+\begin{equation*}
+ a\langle f,Kf\rangle+\langle f,k\rangle^2
+ \ge\frac a{a+2.06}\langle f,1\rangle^2=\frac{60}{163}\langle f,1\rangle^2 .
+\end{equation*}
+We conclude that $Q(f)\le(103/163)\|f\|_2^2$. Since $\|X_f\|_2^2=3\|f\|_2^2/16$, the full second derivative is bounded above by
+\begin{equation*}
+ \frac{\beta^2}2\left(\frac{3\beta^2}{32}\frac{103}{163}-1\right)\|X_f\|_2^2
+ \le-\frac{\beta^2}{80}\|X_f\|_2^2 .
+\end{equation*}
+This proves \eqref{eq:ext-scalar-result}. At a solution of $T(X)=X$ the first derivative of $\Phi$ along every scalar segment vanishes by the marked-trace formula. Strict concavity gives uniqueness.
+\end{proof}
+
+\section{Matching the upper and lower bounds}\label{sec:ext-complete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext-main}]
+Let $(C,q)$ be the lower pair in \eqref{eq:ext-lower}. Proposition~\ref{prop:ext-imag} gives $C$ real. Propositions~\ref{prop:ext-rpc} and \ref{prop:ext-bulk} imply $q=0$. In particular \eqref{eq:ext-self} reads $C=T(C)$, and $\mathcal P_\beta(C,q)=\Phi(C)$.
+
+Take a maximizer $X$ of $\Phi$ over $\mathcal K$, which exists by compactness and continuity of the series. The direction $T(X)-X$ is feasible since $T(X)\in\mathcal K$. Thus
+\begin{equation}
+ 0\ge\partial_{T(X)-X}\Phi(X)=\frac{\beta^2}2\|T(X)-X\|_2^2 .
+ \label{eq:ext-fixed}
+\end{equation}
+Every maximizer is a fixed point. Proposition~\ref{prop:ext-rotation} makes both $X$ and $C$ scalar, and Proposition~\ref{prop:ext-scalar} gives $C=X$. We have proved
+\begin{equation*}
+ \max_{\mathcal K}\Phi=\Phi(C)
+ \le\liminf_N p_N(\beta)\le\limsup_N p_N(\beta)
+ \le\max_{\mathcal K}\Phi .
+\end{equation*}
+Since $T(X)(0)=I/4$, its scalar profile $r$ belongs to $\mathcal R_{\rm sp}$. Substitution of $X=rI/4$ proves \eqref{eq:ext-main} and uniqueness. The random pressure has Gaussian Lipschitz constant at most $3\beta/\sqrt{32N}$ by the bond norm $3/4$. Gaussian concentration and Borel--Cantelli prove the asserted modes of convergence.
+\end{proof}
+
+One can replace \eqref{eq:ext-upper} in this proof by the upper-limit cavity pair of \textup{[\BookPlace{O052-t11.1}{O052}, Theorem~11.1]} and apply the same argument to both pairs. The formulation above separates the role of the one-sided upper bound from that of the cavity lower bound.
+
+\section{The annealed pressure}\label{sec:ext-anneal}
+
+\begin{proposition}\label{prop:ext-anneal}
+For $0<\beta\le4.05$ the annealed and quenched pressures converge to the same value $\Phi(X)$, where $X$ is the unique real fixed point of $T$ in $\mathcal K$.
+\end{proposition}
+
+\begin{proof}
+We give the annealed cavity argument explicitly. The disorder is now averaged inside the partition function, so only single-replica words are needed.
+
+\smallskip
+\noindent\emph{Step 1. The tilted law and the tests.}
+Add the first $r$ local tests of \textup{[\BookPlace{O052}{O052}, (3.1)]} with parameters $y\in[1,2]^r$ and strength $\eps=\eps_r>0$ such that $r\eps_r\to0$. Write $K$ for the resulting exponent, $Z^y_n$ for its partition function divided by the free test partition functions, and $a_n(y)=\log\E Z^y_n$. Also use an $n$-site bulk exponent $K_n^b$ with the same tests and with the original bond denominator $\sqrt{n+1}$. Its normalized partition function is $Z_n^b$. For either system put
+\begin{equation*}
+ p=\frac1n\log\E Z,\qquad W=Z/\E Z,\qquad \E^\circ F=\E(WF),\qquad \rho=e^K/\Tr e^K.
+\end{equation*}
+For a test coordinate $y_j$ with exponent coefficient $n\eps^2 M_j$, direct differentiation gives
+\begin{equation*}
+ \partial_jp=\eps^2\E^\circ\Tr\rho M_j,\qquad
+ \frac{\partial_j^2p}{n\eps^4}
+ =\int_0^1\E^\circ\Tr(\rho^{1-u}M_j\rho^u M_j)\,\dd u
+ -(\E^\circ\Tr\rho M_j)^2 .
+\end{equation*}
+In particular $p$ is convex in $y_j$ and $|\partial_jp|\le\eps^2/2$. At fixed $r,\eps$ the integral over the parameter box of the right-hand variance is $O_{r,\eps}(1/n)$. The same bound holds for the ordinary variance $\E^\circ\Tr\rho(M_j-\E^\circ\Tr\rho M_j)^2$ by the double commutator estimate \textup{[\BookPlace{O052}{O052}, (5.3)]}. Indeed the local terms cost $O_{r,\eps}(1/n)$, and the double commutator with each bond operator costs $O(n^{-2})$ before multiplying by its Gaussian coefficient. One integration by parts gives an additional $O(1/n)$ from the squared bond coefficient.
+
+For clarity, the integrations by parts used here and in the moment bound \textup{[\BookPlace{O052}{O052}, (3.7)]} remain valid under the tilt. For a fixed bounded insertion $D$, $W\Tr\rho D$ is an unnormalized trace divided by a deterministic constant. Its first and mixed second derivatives in standard Gaussian coordinates have modulus at most $W\|D\|_{\mathrm{op}}$ times the product of the norms of the inserted coefficients, by Duhamel's formula and Schatten H\"older. Two integrations by parts therefore bound the expected squared commutator of the bond part with a fixed local spin product by $c(s+s^2)$, where $s$ is the sum of squared coefficient norms of the incident bonds. This sum is uniformly bounded. The free tests commute with physical spins, and the remaining local interaction norms are $O(r\eps)$. Thus the compactness argument and the same-replica conclusion of \textup{[\BookPlace{O052-t3.2}{O052}, Lemma~3.2]} apply along any diagonal choice satisfying the strengthened test variance bounds there.
+
+\smallskip
+\noindent\emph{Step 2. The increments.}
+Let $W_n^+$ and $V_n$ be the fresh Gaussian interactions of \textup{[\BookPlace{O052}{O052}, (10.1)]}, respectively adding a spin and restoring the old bond variances. Write
+\begin{equation*}
+ H_n^+(U)=\frac{\E T_{K_n^b+W_n^+}(U)}{\E\Tr e^{K_n^b}},
+ \qquad H_n^-=\frac{\E\Tr e^{K_n^b+V_n}}{\E\Tr e^{K_n^b}},
+\end{equation*}
+where $T$ with a subscript denotes the unnormalized ordered trace, $U$ is a word on the new spin, and the numerator of $H_n^+$ includes that spin. The free factors of the old tests cancel. Addition of Gaussian variances is exact, and the missing new-site tests cost $O(r\eps)$ after free normalization. Therefore
+\begin{equation}
+ a_{n+1}-a_n=\log H_n^+(\varnothing)-\log H_n^-+O(r\eps).
+ \label{eq:ext-anneal-increment}
+\end{equation}
+These increments are uniformly bounded. Indeed, the derivative of the log expected partition function with respect to a Gaussian variance is bounded by half the squared norm of its operator by two ordered insertions, and both fresh sums have bounded total squared coefficient norms. In particular the bulk pressure and $a_{n+1}/(n+1)$ differ by $O(1/n)$, also on the extended box $[0,3]^r$, using boundedness of the pressures from the same estimate.
+
+Along a good diagonal sequence let the bulk two-point kernel under $\E^\circ$ converge to $C$. The same-replica factorization gives
+\begin{equation}
+ H_n^+(U)\longrightarrow\mathcal Z(C,0;U),\qquad
+ H_n^-\longrightarrow\exp\left(\frac{\beta^2}4\int_0^1 C(u):C(u)\,\dd u\right).
+ \label{eq:ext-anneal-ratios}
+\end{equation}
+Indeed, expand in the fresh Gaussian interactions and contract pairs. The remaining normalized bulk words are averaged with weight $Z_n^b/\E Z_n^b$. At fixed order all sampled bulk sites are distinct except for weight $O(1/n)$, counting each contracted site once. Each new-spin contraction gives the two-time kernel $C$ and the coefficient $\beta^2 n/(2(n+1))$. Each variance-restoring contraction gives the two endpoint factors with the same axes, hence $C:C$ and the coefficient $\beta^2(n-1)/(4(n+1))$. The factors of $1/2$ from Wick pairing are included in these coefficients. The bound after summing absolute contracted terms of order $2j$ is $c_U^{j+1}/j!$, by the ordered trace bound and bounded total squared coefficients. This justifies summing the limits.
+
+\smallskip
+\noindent\emph{Step 3. Selection and identification.}
+Take sizes $N$ approaching the upper limit of $n^{-1}\log\E Z_n$ without tests. Average \eqref{eq:ext-anneal-increment} over $\lfloor N/2\rfloor\le n<N$ and over the parameter box. Telescoping gives at least that upper limit minus $O(r\eps)+o_N(1)$, since the tests alter either pressure by $O(r\eps)$. At each fixed $r,\eps$ we can impose the test bounds of Step 1 for both the bulk and full $(n+1)$-site systems outside sets of arbitrarily small measure for large $N$. We may also match their pressure derivatives to arbitrary precision. Indeed, convexity and the $O(1/n)$ pressure comparison bound the integrated difference in absolute value of each coordinate derivative by $O(1/(nh)+h)$, using secants of step $h$ and the bounded variation of the slopes. Take $h=n^{-1/4}$.
+
+Choose a diagonal sequence so that all test variances are at most $\eps_r^r$, the slope differences are $o(\eps_r^3)$, $n\eps_r\to\infty$ and the exceptional measure tends to zero. Boundedness of increments permits selecting a good increment at least as large as the original average up to $o(1)$. Pass to a subsequence of uniform kernel convergence. The bulk and full kernels have the same limit $C$ by the single-test expansion \textup{[\BookPlace{O052}{O052}, (11.8)]}, applied with the tilted expectation. This expansion holds pointwise for each normalized trace before averaging, and the test functions used there separate the kernel entries.
+
+By permutation invariance the full two-point kernel equals the annealed mean at the new spin. Removing its test interactions changes this mean by $O(r\eps)$ by one ordered insertion and free normalization. Thus \eqref{eq:ext-anneal-ratios} identifies $C$ with the normalized two-mark kernel of $\mathcal Z(C,0)$. The spectral compactness of Step 1 gives admissibility with $q=0$. Proposition~\ref{prop:ext-imag} gives reality, and Propositions~\ref{prop:ext-rotation} and \ref{prop:ext-scalar} identify $C=X$. By \eqref{eq:ext-anneal-increment}--\eqref{eq:ext-anneal-ratios} the upper limit is at most $\Phi(X)$. Jensen's inequality and the quenched limit give the reverse lower bound.
+\end{proof}
+
+\section{Obstructions to extending the comparison}\label{sec:ext-limits}
+
+\subsection{A zero-overlap solution with a value above the pressure}
+
+For every $\beta>0$, a maximizer $X$ of $\Phi$ on $\mathcal K$ satisfies \eqref{eq:ext-fixed}, regardless of concavity. The kernel $X=T(X)$ has the spectral representation with the required mass at the endpoint. For completeness the second spectral moment is finite. In the finite real bath realization write the couplings as $\lambda_j S^{v_j}X_j$ for unit $v_j$, with $\sum_j\lambda_j^2\le3\beta^2/4$. In the expansion of the squared commutator with a Pauli matrix, distinct indices $j,k$ have a trace containing $X_j X_k$ and a bounded physical operator. This trace vanishes when either coupling vanishes by conjugating the corresponding qubit by its Pauli $Z$. Its mixed derivative in the two coefficients is bounded by a universal constant by two Duhamel insertions. Thus the second moment is bounded by $c(\sum_j\lambda_j^2+(\sum_j\lambda_j^2)^2)$, uniformly under approximation.
+
+Time reversal gives zero single-spin mean. Hence $(X,0)$ satisfies both tagged equations, including all the polynomial tests of \textup{[\BookPlace{O052}{O052}, (11.3)]}. For a real unit vector $e$, the constant trial kernel $ee^{\mathsf T}/4$ gives
+\begin{equation*}
+ \Phi(X)\ge \Phi(ee^{\mathsf T}/4)=\log2+\frac{\beta^2}{64}.
+\end{equation*}
+Indeed the Gaussian field is confined to one axis and the expected trace is $2e^{\beta^2/32}$. The sum-of-squares bound in \textup{[\BookPlace{O113-t1.1}{O113}, Theorem~1.1]} gives
+\begin{equation*}
+ \limsup_N p_N(\beta)\le\log2+\frac{\beta}{4}U,\qquad
+ U=3-\left(\frac{64}{15\pi}\right)^2 .
+\end{equation*}
+It follows that for $\beta>16U=18.488\ldots$ the value of this cavity solution is strictly above the upper limit. In particular the zero-path Guerra bound is then strictly loose. Combining with the existence of a lower cavity pair in \eqref{eq:ext-lower} disproves equality of all admissible cavity values in that regime. A proof based on supporting inequalities would have to distinguish which solutions can supply the required bound.
+
+\subsection{A fixed average qubit state does not ensure path convexity}
+
+In the classical constrained-initial-condition argument, one optimizes over tilts to prescribe the average Gibbs measure. Here is a test of a quantum analogue using arbitrary one-spin Hermitian tilts. For $0<m<1$, $Q\succeq0$, set
+\begin{equation}
+ L_m(Q)=\inf_{A=A^*}\left\{\frac1m\log\E\left(\Tr e^{A+\beta(Q^{1/2}g)\cdot\boldsymbol S}\right)^m-\frac12\Tr A\right\}
+ \label{eq:ext-tilt}
+\end{equation}
+with $g$ a standard Gaussian vector in $\R^3$. The two-level path is zero up to $m$ and $Q$ thereafter. The optimizing tilt prescribes the average state $I/2$ under the tilted law. The classical analogue would suggest convexity of $-L_m$.
+
+The expression is unchanged by adding a scalar multiple of $I$ to $A$. On traceless Hermitian matrices it is even by field symmetry and spin reversal. Convexity in $A$ follows from convexity of the log trace exponential and H\"older's inequality. Thus $A=0$ is a minimizer, and expansion of $2\cosh(\beta|Q^{1/2}g|/2)$ yields
+\begin{equation}
+ L_m(Q)=\log 2+\frac{\beta^2}8\Tr Q+
+ \frac{\beta^4}{192}\big((3m-2)\Tr Q^2-(\Tr Q)^2\big)+O_{\beta,m}(|Q|^3).
+ \label{eq:ext-tilt-expansion}
+\end{equation}
+Indeed $\E|Q^{1/2}g|^4=(\Tr Q)^2+2\Tr Q^2$, and the Taylor remainder is controlled by a constant times $|Q|^3 |g|^6 e^{c|g|}$ when $|Q|\le1$. For $m>2/3$ and $D=\operatorname{diag}(1,-1,0)/2$, let $Q_\pm=s(I\pm D)$. For small $s>0$,
+\begin{equation*}
+ \tfrac12\big(L_m(Q_+)+L_m(Q_-)\big)-L_m(sI)
+ =\frac{\beta^4}{192}(3m-2)s^2|D|^2+O_{\beta,m}(s^3)>0 .
+\end{equation*}
+Thus $-L_m$ fails convexity even at a fixed average density matrix. An affine compensation in $Q$ does not affect the conclusion. This test leaves open a constraint on a richer collection of imaginary-time observables.
+
+\subsection{Failure of convexity even after optimization of the time correlation}\label{sec:ext-optimized}
+
+In this subsection we allow any $\beta>0$. Consider the entire constant-path bound of \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1]},
+\begin{equation}
+ G_\beta(Q)=\max_{B\in\mathcal K}\left\{
+ \E\log\mathcal Z(B,Q^{1/2}g)
+ -\frac{\beta^2}4\big(\|B+Q\|_2^2-|Q|^2\big)\right\},
+ \qquad Q\succeq0 ,
+ \label{eq:ext-optG}
+\end{equation}
+for a standard Gaussian vector $g$ in $\R^3$. This maximizes over the real time-dependent interaction before testing curvature in the field covariance.
+
+\begin{proposition}\label{prop:ext-optimized}
+For all sufficiently large $\beta$, the function $G_\beta$ is neither convex nor concave on any relative neighborhood of zero in the positive semidefinite cone. In particular, for every real unit vector $e$ and all sufficiently small $t>0$,
+\begin{equation}
+ G_\beta(t I)<G_\beta(3t ee^{\mathsf T}).
+ \label{eq:ext-optimized-fail}
+\end{equation}
+The same two failures hold after adding an affine function and a multiple of $|Q|^2$ whose coefficient is $O(\beta^2)$ as $\beta\to\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. The zero-field maximizers at large $\beta$.}
+For a real kernel $B$ write $A_B=\int_0^1 B(u)\,\dd u$. For any maximizer $B$ at $Q=0$ we have $B=T(B)$ by \eqref{eq:ext-fixed}. We claim that, uniformly over all these maximizers,
+\begin{equation}
+ \big(\lambda_1(A_B),\lambda_2(A_B),\lambda_3(A_B)\big)\longrightarrow(1/4,0,0)
+ \qquad(\beta\to\infty)
+ \label{eq:ext-optimized-spectrum}
+\end{equation}
+in decreasing eigenvalue order.
+
+Indeed let $X$ be a real Gaussian process with covariance $B(s-t)$. By Wick expansion as in Section~\ref{sec:ext-intro}, the ordered exponential representation gives
+\begin{equation*}
+ \mathcal Z(B,0)\le 2\E\exp\left(\frac\beta2\int_0^1|X(s)|\,\dd s\right).
+\end{equation*}
+The covariance operator on $L^2$ has norm $\lambda_1(A_B)$ since each Fourier coefficient of $B$ lies between $0$ and $A_B$ in the positive semidefinite order. Also $X\mapsto\int|X|$ is $1$-Lipschitz on $L^2$ and its expectation is at most $\sqrt{3/4}$. Gaussian concentration in exponential moment form, first on finite Fourier projections and then by Fatou's lemma, gives
+\begin{equation*}
+ \Phi(B)\le \log 2+\frac{\sqrt3}4\beta+
+ \beta^2\left(\frac{\lambda_1(A_B)}8-\frac{|A_B|^2}4\right).
+\end{equation*}
+Comparison with the rank-one trial value $\log2+\beta^2/64$ and completion of the square prove \eqref{eq:ext-optimized-spectrum}.
+
+\smallskip
+\noindent\emph{Step 2. An isotropic field.}
+Put $f_B(h)=\log\mathcal Z(B,h)$. By time reversal $f_B$ is even. Its Hessian at zero is $\beta^2 A_{T(B)}$, by two field insertions. All positive-order derivatives of each fixed order are bounded uniformly in $B,h$ at fixed $\beta$, by the marked trace bound. Addition of a constant covariance gives $\mathcal Z(B+tI,0)=\E\mathcal Z(B,\sqrt t\,g)$ by independent Gaussian addition. Thus, uniformly in $B\in\mathcal K$,
+\begin{equation}
+ \log\mathcal Z(B+tI,0)-\E f_B(\sqrt t\,g)
+ =\frac{\beta^4t^2}4|A_{T(B)}|^2+O_\beta(t^3).
+ \label{eq:ext-optimized-jensen}
+\end{equation}
+Indeed, the leading term is half the variance of $(t/2)g^{\mathsf T}\nabla^2 f_B(0)g$. For the remainder, use Taylor's formula and the bounds $|f_B(\sqrt t\,g)-f_B(0)|\le c_\beta t|g|^2$ and $|f_B(\sqrt t\,g)-f_B(0)|\le c_\beta\sqrt t\,|g|$.
+
+For $0<t\le1/12$, the kernel $B+tI$ has trace mass at most one. Maximizing $\Phi$ over the enlarged real kernel set of mass at most one gives the same value $G_\beta(0)$. Indeed the series, bath approximation and derivative formula extend to this bounded mass by the same absolute bounds, and \eqref{eq:ext-fixed} forces every maximizer in the enlarged set to have mass $3/4$. For fixed $\beta$, every limit point as $t\downarrow0$ of optimizers in \eqref{eq:ext-optG} at $tI$ maximizes $\Phi$ by compactness and continuity. Applying \eqref{eq:ext-optimized-jensen} at those optimizers, using continuity of $A_{T(B)}$ and $T(B)=B$ at their limit points, yields
+\begin{equation}
+ \limsup_{\beta\to\infty}\limsup_{t\downarrow0}
+ \frac{G_\beta(tI)-G_\beta(0)}{\beta^4t^2}
+ \le -\frac1{64}.
+ \label{eq:ext-optimized-decrease}
+\end{equation}
+Here the contribution of $3\beta^2t^2/4$ vanishes after normalization and the outer limit. At any fixed zero-field maximizer the linear term in $t$ vanishes by $T(B)=B$, giving also $G_\beta(tI)\ge G_\beta(0)-O_\beta(t^2)$. For large $\beta$ the right derivative at zero is therefore zero and the function decreases strictly below its tangent, ruling out convexity.
+
+\smallskip
+\noindent\emph{Step 3. A field in one direction.}
+Rotate a zero-field maximizer $B$ so that $e$ is an eigenvector for the smallest eigenvalue of $A_B$. We claim
+\begin{equation}
+ \beta^{-4}\partial_e^4 f_B(0)\longrightarrow0
+ \qquad(\beta\to\infty).
+ \label{eq:ext-opt-four}
+\end{equation}
+Here the derivative is in the field variable. The term from the square of the second derivative divided by $\beta^4$ tends to zero by \eqref{eq:ext-optimized-spectrum}. For the raw fourth derivative of $\mathcal Z$ divided by $\beta^4\mathcal Z$, consider the four ordered insertions of $S^e$ in a finite bath. For gaps $g_1,g_2>0$ adjacent to the first insertion in cyclic order, put $\alpha=\min(2g_1,2g_2,1/2)$. Factor out $\rho^{\alpha/2}\sigma^e\rho^{\alpha/2}$ and apply Schatten H\"older to the remaining factors. The four-Pauli trace in modulus is at most
+\begin{equation*}
+ \|\rho^{\alpha/2}\sigma^e\rho^{\alpha/2}\|_{1/\alpha}
+ \le\big(\Tr\rho^{1/2}\sigma^e\rho^{1/2}\sigma^e\big)^\alpha .
+\end{equation*}
+The second inequality follows by interpolation of $\rho^{z/4}\sigma^e\rho^{z/4}$ between the operator norm on $\operatorname{Re}z=0$ and the Hilbert--Schmidt norm on $\operatorname{Re}z=1$, at $z=2\alpha$. In the bath limit the expression in parentheses is $4e^{\mathsf T}B(1/2)e\le4\lambda_3(A_B)$, by the fixed point equation and the spectral representation. For almost every choice of times $\alpha>0$, so dominated convergence of the ordered integrals proves \eqref{eq:ext-opt-four}.
+
+Use this $B$ as a competitor for $Q=3t ee^{\mathsf T}$. Again the linear term cancels. The quadratic coefficient is $9\partial_e^4 f_B(0)/8$ by the Gaussian fourth moment. Consequently
+\begin{equation*}
+ \liminf_{\beta\to\infty}\liminf_{t\downarrow0}
+ \frac{G_\beta(3t ee^{\mathsf T})-G_\beta(0)}{\beta^4t^2}\ge0 .
+\end{equation*}
+Together with \eqref{eq:ext-optimized-decrease} this proves \eqref{eq:ext-optimized-fail}. The average of $3t ee^{\mathsf T}$ over three orthonormal axes is $tI$, while their values agree by rotational symmetry. This contradicts concavity. Affine functions cancel in both tangent and Jensen comparisons, and coefficients of order $\beta^2$ multiplying $|Q|^2$ make vanishing contributions on the scale $\beta^4t^2$ in the outer limit.
+\end{proof}
+
+Proposition~\ref{prop:ext-optimized} concerns a specific order of optimization. In particular it does not test variations at fixed $C=B+q(1)$ or a supporting inequality only at the selected cavity pair. These distinctions matter if one tries to use a constrained initial condition.
+
+\section{A sufficient comparison for a nonconstant path}\label{sec:ext-comparison}
+
+We record precisely what remains of the argument at a real lower pair $(C,q)$ with $q\ne0$. Put $B=C-q(1)$ and
+\begin{equation*}
+ \mathcal U(p)=\max_{D\in\mathcal K}\mathcal P_\beta(D+p(1),p).
+\end{equation*}
+Here $\mathcal P_\beta$ is evaluated by its formula even away from the cavity equations. For clarity we first take $p$ to be a step path with values $Q_j$, weights $w_j$ as in Section~\ref{sec:ext-rpc}, and endpoint $Q_*=Q_k$.
+
+\begin{proposition}\label{prop:ext-comparison}
+In the interpolation of \textup{[\BookPlace{O052-s4}{O052}, Section~4]} use path $p$ and maximize over the bath and probes as in equation~\eqref{eq:ext-envelope} below. Denote by $X_s$ the real part of the mean thermal correlation and by $M_{j,s}$ the mean second moment of the conditional spin means at level $j$ there. Write $d_2$ for the $L^2$ distance to a set. Then
+\begin{align}
+ \limsup_N p_N(\beta)&\le\mathcal U(p)+\frac{\beta^2}4\mathcal E(p),\label{eq:ext-err-upper}\\
+ \mathcal E(p)&=\limsup_{\rm iter}\int_0^1\left[d_2(X_s-Q_*,\mathcal K)^2
+ -\sum_j w_j|M_{j,s}-Q_j|^2\right]_+\,\dd s .\label{eq:ext-err}
+\end{align}
+The successive upper limits are those in the proof of \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1]}, first in system size and probes, then in the number of bath copies per mode, then in the density of the mode list. One may take the supremum of the integrand over all maximizers at each $s$.
+\end{proposition}
+
+\begin{proof}
+In the notation of that interpolation, use the envelope
+\begin{equation}
+ U_N(s)=\max_{D,x}\left\{P_N(s,D,x)-D_\eps(x)
+ -\frac{s\beta^2}4\left(\|D+Q_*\|_2^2-\sum_j w_j|Q_j|^2\right)\right\}.
+ \label{eq:ext-envelope}
+\end{equation}
+At a maximizer, differentiation in the bath coefficients gives the projection estimate
+$\|X_s-Q_*-D\|_2^2\le d_2(X_s-Q_*,\mathcal K)^2+o(1)$
+by the argument for the constant path. Indeed, take the comparison kernel to approximate a nearest point in the compact convex set $\mathcal K$. This differentiation inserts one pair in the terminal trace and averages under the tilted hierarchy, exactly as for a constant field covariance. The bath derivative error is uniform in the fields by \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. The general interpolation derivative of \textup{[\BookPlace{O052-s4}{O052}, Section~4]} then gives almost everywhere
+\begin{equation*}
+ \frac4{\beta^2}U_N'(s)\ge-\|X_s-Q_*-D\|_2^2+\sum_jw_j|M_{j,s}-Q_j|^2-e_N(s)
+\end{equation*}
+with vanishing integrated error in the specified limits. The supremum version of the error is measurable by compactness and continuity at finite size. Integration and the endpoint computations for the envelope prove \eqref{eq:ext-err-upper}.
+\end{proof}
+
+For constant $p$ one has $X_s-M_{0,s}\in\mathcal K$, so $\mathcal E(p)=0$. For several levels $X_s-M_{k,s}\in\mathcal K$ gives only $d_2^2\le |M_{k,s}-Q_k|^2$. The coefficient of this term on the right of the desired comparison is $w_k$. The order constraints alone do not close this difference. For example, take every $M_j=0$ and $X=k_\nu I/4$. Then $X(0)=I/4$, $X-M_k\in\mathcal K$, and as $\nu\to\infty$ the squared distance tends to $|Q_*|^2$, strictly greater than $\sum w_j|Q_j|^2$ for a nonconstant path. This is an example for the order constraints only. It need not arise along the maximizing interpolation.
+
+\smallskip
+\noindent\emph{The supporting inequality at the lower pair.}
+Suppose there are step paths $p_n\to q$ almost everywhere and at the endpoint, with $\mathcal E(p_n)\to0$. Then \eqref{eq:ext-err-upper} gives $\limsup_N p_N(\beta)\le\mathcal U(q)$. Indeed the cascade approximation argument gives continuity of the objective along these paths, also when $D_n\to D$ in $\mathcal K$, so compactness gives convergence of the maxima. It would now suffice to show for every $D\in\mathcal K$ that
+\begin{equation}
+ \Psi(D,q)-\Psi(B,q)\le
+ \frac{\beta^2}2\langle C,D-B\rangle_2+\frac{\beta^2}4\|D-B\|_2^2 .
+ \label{eq:ext-support}
+\end{equation}
+The linear term is the derivative at $B$ by the tagged equation. Expanding the squared norm shows that \eqref{eq:ext-support} is exactly the assertion $\mathcal U(q)=\mathcal P_\beta(C,q)$, which would finish the comparison by \eqref{eq:ext-lower}. Neither condition is assumed in Theorem~\ref{thm:ext-main}. The supporting condition is a genuine restriction on a selected pair. The tagged equations give its first derivative only.
+
+\begin{thebibliography}{9}
+\bibitem{CIM} H.-B. Chen, V. Issa and J.-C. Mourrat.
+\emph{Free energy of non-convex multi-species spin glasses with centered Ising spins}.
+\href{https://arxiv.org/abs/2606.16636}{arXiv:2606.16636}, 2026.
+
+
+\end{thebibliography}
+\end{document}
+

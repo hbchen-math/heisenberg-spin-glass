@@ -1,0 +1,208 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\allowdisplaybreaks
+\title[Local filters and the Heisenberg pressure]{A local measurement of the Heisenberg pressure\\ on every induced subsystem}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{U005}\par\smallskip
+{\raggedright\Large\bfseries A local measurement of the Heisenberg pressure on every induced subsystem\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a positive counting representation for the quenched pressure using one bit per original spin. The input is a stack of independent copies, at fixed disorder, of a weakly coupled state on circles. At each site a fixed projection of rank four acts in the time direction. The cost of simultaneous success on any specified subset, relative to its cost at zero coupling, gives the partition function of the spins in that subset. The expected worst logarithmic error per original spin is $O(g^2/L)$ for $6L$ layers, uniformly in volume. The proof uses a holomorphic cancellation on the unobserved sites and a bound for a completely positive map on the observed ones. The law at a positive activity represents the model with mobile vacancies. This is a non-spectral representation at every finite temperature. It leaves a thermodynamic problem for a rare-event law.
+\par\endgroup\smallskip
+
+\section{The experiment}
+
+Let $G_{ij}$ be independent standard real Gaussians for $i<j$, $J_{ij}=G_{ij}/\sqrt n$, $g=\beta/4$. For $I\subseteq [n]$ set
+\[
+ H_I=g\sum_{\substack{i,j\in I\\ i<j}}J_{ij}\sum_{a=1}^3\sigma_i^a\sigma_j^a,\qquad
+ Z_I=2^{-|I|}\Tr_I e^{H_I},\qquad Z_\varnothing=1.
+\]
+Here the sum is over both endpoints in $I$ and $\sigma^a$ are Pauli matrices. The ordinary pressure is $p_n(g)=\log 2+n^{-1}\E\log Z_{[n]}$. All induced systems keep the original denominator $\sqrt n$.
+
+Write $z_i=2e^{\mathrm i\theta_i}$ and use normalized uniform measure on each circle. Fix a positive integer $L$. One layer is the unit vector proportional to
+\[
+ f(z)=\exp\left\{\frac{g}{4L}\sum_{i<j}J_{ij}z_i z_j\right\}
+ \quad\text{in } L^2(\T^n).
+\]
+Take $M=6L$ copies of this vector, with exactly the same $J$. Conditional on $J$ this is a tensor product over layers. At each site use the following projection on its $M$ circles. For $s=\pm1$ put
+\[
+ k_s(\theta)=\sum_{d\ge0}(s/2)^d e^{\mathrm i d\theta}
+       +s\sqrt{4/5}\,e^{-\mathrm i\theta},\qquad b=32/15 .
+\]
+The vectors $k_s/\sqrt b$ are orthonormal. Indeed the analytic parts have squared norm $4/3$ and cross inner product $4/5$. The last term cancels that inner product and leaves
+$\langle k_s,h(2e^{\mathrm i\theta})\rangle=h(s)$ for every entire $h$, with the inner product linear in its second slot.
+
+Index the layers by $a_1,\ldots,a_M$ repeating $1,2,3,3,2,1$. Use the eigenprojections $P^a_s=(1+s\sigma^a)/2$. On strings $x\in\{\pm1\}^M$ define
+\[
+ B e_x=\prod_{r=1}^{M} P^{a_r}_{x_r}\ \in M_2(\C),
+ \qquad V e_x=\bigotimes_{r=1}^{M} k_{x_r}/\sqrt b .
+\]
+Give $M_2(\C)$ the ordinary Hilbert--Schmidt inner product. Then $BB^*=\tfrac12 I_4$. In fact the product of the rank-one projections is a multiple of an outer product of endpoint basis vectors. With endpoints fixed, summing the squared moduli of the coefficients over the intermediate signs gives $1/2$. Each axis change contributes the two-state uniform transition and each repetition gives the identity transition. The four outer products are orthonormal. Thus the site test
+\[
+                   \Pi=2VB^*BV^*
+\]
+is an orthogonal projection of rank four. Let $X_i$ be the bit for its success at site $i$. The tests commute because different sites have disjoint circles. At zero coupling the bits are independent with success probability
+\[
+                 q_L=4 b^{-M}.
+\]
+Indeed $V^*1=b^{-M/2}\sum_x e_x$ and $\sum_x B e_x=I_2$. At general coupling write $\Pp_J,\E_J^{\rm bit}$ for the law and expectation of the bits at fixed disorder.
+
+\begin{theorem}\label{t:main}
+With an absolute constant $C$,
+\begin{equation}\label{eq:all}
+ \E\max_{I\subseteq[n]}
+ \left|\log\frac{\Pp_J(X_i=1\ \forall i\in I)}{q_L^{|I|}}
+           -\log Z_I\right|\ \le\ C n\,g^2/L .
+\end{equation}
+The same theorem holds with independent fair signs in place of the Gaussians and with the corresponding signed $Z_I$.
+\end{theorem}
+
+The gain over an all-site history identity such as \textup{[\BookPlace{A201-s4}{A201}, Section 4]} lies in the maximum inside the expectation. In particular an observation set may depend on all the bonds. A tilted generating function may sum over exponentially many such sets. Here and below the positive probabilities specify a mathematical experiment. Efficient simulation is a separate question.
+
+\section{Integrating out the unused circles}
+For a fixed $I$, keep the variables of $I^c$ as independent uniform circles, denoted collectively by $\xi$. Inside $I$, in a layer of axis $a$, replace $z_i$ by $\sigma_i^a$ in $f$. Call the resulting operator $F_a(\xi)$, retaining the outside--outside scalar as well. Put
+\[
+ T_\xi=F_1(\xi_1)F_2(\xi_2)F_3(\xi_3)
+            F_3(\xi_4)F_2(\xi_5)F_1(\xi_6),\qquad
+ D_I=2^{-|I|}\E_\xi\|T_{\xi^{(1)}}\cdots T_{\xi^{(L)}}\|_{\HS}^2 .
+\]
+The six-tuples are independent. Write $T_0$ for the product with all unused variables set to zero. The outcome probability satisfies the exact identity
+\begin{equation}\label{eq:ratio}
+       \Pp_J(X_i=1\ \forall i\in I)=q_L^{|I|}\frac{D_I}{D_\varnothing},
+       \qquad D_\varnothing=\|f\|_2^{2M}.
+\end{equation}
+Indeed each measured site contributes $2b^{-M}$ after squaring its output. Evaluation sets the variables there to signs, and summation against the ordered product of eigenprojections gives exactly the operators $F_a$. Integration of the remaining squared norm gives the displayed expression by Fubini. All integrands are bounded at fixed $J,n,L$.
+
+The lower bound is especially simple. Every exponent is holomorphic in the unused variables. Their uniform averages give the constant term, so $\E_\xi T_\xi=T_0$. Jensen's inequality in Hilbert--Schmidt space gives
+\begin{equation}\label{eq:lower}
+        D_I\ge 2^{-|I|}\Tr T_0^{2L}
+\end{equation}
+since $T_0$ is positive definite by reflection of the six factors. In particular $D_\varnothing\ge1$. Independent real signs on unused sites would leave all even powers. Even one outside bond would already retain a hyperbolic cosine.
+
+\section{A simultaneous moment estimate}
+Write $A=H_I/(2L)$ and $R_\xi=T_\xi e^{-A}$. Define the random number $D\ge1$ as the maximum, over all $I$, of $1$ and the four norms
+\begin{equation}\label{eq:four}
+ \|T_0e^{-A}\|_{\op},\quad
+ \|e^A T_0^{-1}\|_{\op},\quad
+ \|\E_\xi R_\xi^*R_\xi\|_{\op},\quad
+ \|\E_\xi R_\xi R_\xi^*\|_{\op}.
+\end{equation}
+
+\begin{lemma}\label{l:mom}
+We have $\E\log D\le C n(g/L)^2$.
+\end{lemma}
+\begin{proof}
+We use the rooted forest counting argument of \textup{[\BookPlace{T020-s2}{T020}, Section 2]}. The two averaged operators in \eqref{eq:four} need an extra cancellation before taking moments. We include the details since high moments at a fixed outside configuration would not give that cancellation.
+
+Expand each operator $U$ in \eqref{eq:four} and its adjoint in the independent real bond variables $G_e$. They have constant coefficient $1$. Bound the norm of each coefficient by the corresponding coefficient of
+$\exp\{a\sum_e G_e\}$ with $a=C_1|g|/(L\sqrt n)$, since $|z_i|=2$, the Pauli factors have norm one and there is a bounded number of exponentials. One may take $C_1=24$. In all these majorants discard every monomial with a single occurrence of an edge disjoint from all remaining occurrences. In fact an isolated edge factors off on its endpoints when the other bond variables outside the list are set to zero. For an inside edge the first-order terms in $T_\xi$ and $e^{-A}$ cancel, and the same holds for the inverse of $T_0e^{-A}$. For an edge touching the outside, the possible linear terms of $R_\xi$ and its adjoint have zero average by the unused circles, independent of all other factors in that monomial. The two averages in \eqref{eq:four} are taken before multiplying copies of $U$. These arguments also cover the empty set.
+
+For clarity, in the Gaussian pairing of degree $2k$ in $\Tr(U^*U)^{r/2}$, with $r\ge2$ even, place independent uniform edges on the $k$ pairs and independently color each occurrence by one of $r$ factor labels. The required event is that every occurrence shares an endpoint with a different occurrence of its color. Its probability is at most
+\[
+           \left(\frac{C(1+k/n)}r\right)^k.
+\]
+To see this, give the occurrence graph degrees $b_v$ by joining distinct occurrences with a common endpoint. Inside each monochromatic component, make all vertices of degree at least $r$ roots if any exist. Otherwise choose one largest-degree root. Direct a forest to the roots. For each possible root set the sum of the probabilities for all forests is at most $\prod_{v\ {\rm nonroot}}b_v/r$, since each parent relation costs one color equality. This product is at most $\prod_v\min(1,b_v/r)^{1/2}$, by comparing the largest factor with the product of the others in a component having just one low-degree root. There are at most $4^k$ root sets. The two paired occurrences have the same degree, bounded by $2(D_i'+D_j')$ for edge $\{i,j\}$, with $D_i'$ the degrees of the original $k$-edge list. For the average of $\prod_{\{i,j\}}(D_i'+D_j')$, first choose an endpoint in each factor. It costs at most $2^k$ to take the two ends of each edge independent uniform and condition them to be distinct, for $n\ge2$. For chosen counts $l_i$ the product is bounded by $e^{2k}\prod_i l_i!$ using the exponential series. The average of the factorial product under independent choices is $\prod_{j=0}^{k-1}(1+j/n)$. Summation over the $2^k$ choices gives the claim.
+
+The scalar factorials assign the colors uniformly by the multinomial identity. The $k$ pairs contribute at most $\binom n2^k$ choices and $(2k-1)!!$ pairings. Odd monomials vanish and even moments of signs are bounded by Gaussian ones. Thus
+\[
+ 2^{-n}\E\Tr(U^*U)^{r/2}
+ \le 1+\sum_{k\ge1}\frac{[C (g/L)^2 r (n+k)]^k}{k!}.
+\]
+Termwise averaging is justified by the unrestricted exponential majorant in $|G_e|$. When $(g/L)^2r\le c$ for small numerical $c$, the terms up to $n$ sum to at most $e^{Cn}$ and the rest are bounded by $2^{-k}$. Sum over the four norms and $2^n$ sets and take the largest permitted even $r$. Jensen gives the lemma. If $r=2$ is already too large, use the unrestricted moment with $r=2$ to obtain $C n(1+(g/L)^2)$, sufficient in this range. At $n=1$ or $g=0$ the assertion is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The positive matrix $e^{-A/2}T_0e^{-A/2}$ is similar to $T_0e^{-A}$, so
+$D^{-1}e^A\preceq T_0\preceq De^A$. The eigenvalue comparison in \eqref{eq:lower} gives $D_I\ge D^{-2L}Z_I$.
+
+For the other direction define a completely positive map
+$\Phi(X)=\E_\xi R_\xi X R_\xi^*$. Its operator to operator norm is at most $D$ by the block matrix Cauchy--Schwarz inequality, or by applying complete positivity to the positive block matrix with diagonal $I,I$ and off-diagonal blocks $X,X^*$ for a contraction $X$. The same holds for its adjoint, so the trace norm bound is also $D$. Complex interpolation gives $\|\Phi(X)\|_p\le D\|X\|_p$ for every Schatten norm, using ordinary traces. One full cell acts by $\Psi(X)=\Phi(e^A X e^A)$. With $1/p_j=j/L$, H\"older gives
+\[
+ \|\Psi(X)\|_{p_j}
+   \le D\|e^A\|_{2L}^2\|X\|_{p_{j-1}} .
+\]
+Start from the identity. Independence of cells gives
+$D_I=2^{-|I|}\Tr\Psi^L(I)\le D^L Z_I$. Combining with $1\le D_\varnothing\le D^L$, \eqref{eq:ratio} and Lemma~\ref{l:mom} proves \eqref{eq:all}.
+\end{proof}
+
+
+\section{A gas of vacancies and a pressure formula}
+For $w>0$ put
+\[
+ \mathcal{D}_J(w)=\sum_{I\subseteq[n]} w^{|I|} Z_I,\qquad
+ \mathcal{M}_J(w)=\E_J^{\rm bit}\prod_{i=1}^n(1+wX_i/q_L).
+\]
+Both polynomials have nonnegative coefficients. The former is an ordinary quantum partition function on $\C\oplus\C^2$ per site. Extend each Pauli matrix by zero on the vacancy and give the occupied doublet the scalar weight $w/2$. Occupation projectors commute with the Hamiltonian. Theorem~\ref{t:main} gives
+\begin{equation}\label{eq:gas}
+ \frac1n\E\sup_{w>0}\abs{\log\mathcal{M}_J(w)-\log\mathcal{D}_J(w)}
+ \le Cg^2/L.
+\end{equation}
+The comparison also holds for arbitrary positive site activities, or for a restriction of both sums to any common nonempty family of occupation patterns, by expansion before the logarithm. This restricts expansion monomials and imposes no condition on the other bits in each monomial.
+For $I\subset K$ one has $Z_I\le Z_K$ by extending a Gibbs trial by the tracial state on $K\setminus I$. Every added bond then has zero expected energy. Thus
+\[
+ w^n Z_{[n]}\le \mathcal{D}_J(w)\le(1+w)^n Z_{[n]}.
+\]
+With $w=e^\lambda$, define the tilted mean count per original spin
+\[
+ m_{n,L}(t)=\frac1n\E\frac{\E_J^{\rm bit}
+  \left[\left(\sum_i X_i\right)\prod_i(1+e^t X_i/q_L)\right]}
+                  {\mathcal{M}_J(e^t)} .
+\]
+Let $a_L(t)= e^t/(q_L+e^t)$ and $m_{n,L}^0$ be the same mean at $g=0$. Then $a_L(t)m_{n,L}^0(t)=e^t/(1+e^t)$.
+
+\begin{corollary}\label{co:press}
+For $T>0$,
+\[
+ \left|p_n(g)-\log2-
+  \int_{-T}^T a_L(t)(m_{n,L}(t)-m^0_{n,L}(t))\,dt\right|
+ \le Cg^2/L+(1+e^{C|g|})e^{-T}+C|g|e^{-c n}.
+\]
+Consequently any simultaneous limits $n,L,T\to\infty$ in this formula give the same pressure, using the thermodynamic theorem \textup{[\BookPlace{Ch04}{Chapter~4}]}. Each tilted mean is nondecreasing in $t$ and in $[0,1]$. A rectangular rule for the difference of the two products with mesh $\delta$ has error at most $2\delta$.
+\end{corollary}
+\begin{proof}
+The integrated expression is the increment of
+$n^{-1}\E\log \mathcal{M}_J(e^t)-\log(1+e^t)$. Its derivative formula follows by direct differentiation. The count mean is nondecreasing by the variance identity for exponential tilts. Use \eqref{eq:gas} at both ends and the preceding bounds at the upper end. For the lower end, diagonalize each axis separately in its product basis to obtain
+$\|H_I\|_{\op}\le(3/2)|g|\|J\|_{\op}|I|$, with $J$ symmetric of zero diagonal. Hence
+\[
+ 0\le n^{-1}\log\mathcal{D}_J(e^{-T})-\log(1+e^{-T})
+ \le\log(1+e^{-T+(3/2)|g|\|J\|_{\op}}).
+\]
+On $\|J\|_{\op}\le C_0$ use $\log(1+x)\le x$. On the complement bound the difference of the logarithms by $(3/2)|g|\|J\|_{\op}$. The probability of $\|J\|_{\op}>s$ is at most $2\cdot9^n e^{-ns^2/16}$ by a $1/4$-net, since $v^\top Jv$ is sub-Gaussian with variance proxy at most $2/n$ for unit $v$. Integration from a sufficiently large numerical $C_0$ proves the estimate.
+\end{proof}
+
+\section{What the vacancy measurement determines}
+For a deterministic sequence of sets with $|I|/n\to h\in(0,1]$,
+\begin{equation}\label{eq:curve}
+ \lim_{n\to\infty}\frac1n\E\log
+       \frac{\Pp_J(X_i=1\ \forall i\in I)}{q_{L(n)}^{|I|}}
+ = h\big(p(g\sqrt h)-\log2\big),\qquad L(n)\to\infty .
+\end{equation}
+Indeed the effective coupling is $g\sqrt{|I|/n}$ and the norm bound in the last proof gives equicontinuity. The formula holds also at $h=0$. On the other hand, for fixed $n$ and $I$ the leading coefficient of the joint success probability as $L\to\infty$ is exactly $Z_I$ in the normalization of \eqref{eq:all}. Indeed, at fixed sample and volume the linear cancellations in Lemma~\ref{l:mom} give $D=1+O_{J,n,g}(L^{-2})$ by the convergent power series. For two sites with $x=gJ_{ij}$ it is $(3e^x+e^{-3x})/4$, whereas each singleton gives one. Thus even in this limit an independence substitution at the level of rare-event coefficients fails.
+
+The scalar count ratio keeps the full wiring through its joint probabilities. For example \eqref{eq:curve} cannot simply be substituted for individual sample weights inside the vacancy sum. That step would need a bound after reweighting all subsets at the same disorder. Nor does the projection onto the four-dimensional subspace remove signs from the amplitude of an individual path. What is positive is the law of the actual measurement. The $L,T$ errors above are uniform reduction errors. They do not bound $p_n-p$.
+
+
+\end{document}

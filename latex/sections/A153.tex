@@ -1,0 +1,378 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I_3}
+\DeclareMathOperator{\Tr}{tr}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sk}{\mathfrak s}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[Real-time Pauli estimates]{Short real-time estimates for Pauli glasses and signed tests of thermal response}
+\date{}
+\raggedbottom
+\allowdisplaybreaks
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A153}\par\smallskip
+{\raggedright\Large\bfseries Short real-time estimates for Pauli glasses and signed tests of thermal response\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A sum of squared local commutators admits a dimension-independent
+short-time propagation estimate in terms of the operator norm of the
+signed interaction matrix. Arbitrary local fields cost nothing in the
+propagation. As a consequence, the normalized pressure with a linear
+source built out of local spin increments is Gaussian concentrated
+at the usual mean-field scale. Its derivative at zero tests the
+cosine transform of the thermal spectral measure. An average of
+these tests recovers the complementary static susceptibility. The
+construction does not introduce a new species of spins. Its cost
+is that the observable coupled to the source depends itself on the
+interaction, and identifying the active pressure remains open.
+\par\endgroup\smallskip
+
+
+\section{The norm and the estimate}
+Let $U_i^a=\sigma_i^a$ denote Pauli matrices on the $N$ sites of
+$\mathcal H=(\C^2)^{\otimes N}$. Write $J$ for a symmetric real
+$3N\times 3N$ matrix with zero diagonal blocks, and $h\in\R^{3N}$.
+Use the conventions
+\[
+ H=H(J,h)=\frac12\sum_{ia,jb} J_{ia,jb} U_i^a U_j^b+
+             \sum_{ia}h_{ia}U_i^a,\qquad
+ U_i^a(t)=e^{\ii t H} U_i^a e^{-\ii t H}.
+\]
+Define $\D_i^a W=\ii [U_i^a(t),W]$ and fix an operator $V$ and a
+unit vector $\psi$. For an ordered list $\alpha$ of pairs
+$(i_r,a_r)$, $1\le r\le k$, with \emph{distinct sites}, put
+\[
+ X_\alpha=\D_{i_1}^{a_1}\cdots \D_{i_k}^{a_k}V,\qquad
+ S_k(t)=\sum_{\alpha}\|X_\alpha\psi\|^2.
+\]
+Derivations on different sites commute at a common time.
+In sums over $\alpha$ all permutations of the slots are counted.
+By convention $S_0=S_{N+1}=0$.
+Throughout, $\|\cdot\|_{\op}$ refers to the usual Hilbert space
+operator norm. Write $R=\|J\|_{\op}$.
+
+\begin{theorem}\label{th:prop}
+For every $t$ with $180R\abs t\le 1$,
+\begin{equation}\label{eq:estimate}
+ \sum_{k=1}^N \frac{(1-180R\abs t)^k}{k!}S_k(t)
+ \le e^{60R\abs t}\sum_{k=1}^N \frac{S_k(0)}{k!}.
+\end{equation}
+In particular, if $V=H(L,v)$ with the same conventions on $L,v$
+as on $J,h$ and $360R\abs t\le1$, then
+\begin{equation}\label{eq:quad}
+ \sum_{ia}[U_i^a(t),V]^*[U_i^a(t),V]
+ \preceq 100^2 \big(\|v\|^2+N\|L\|_{\op}^2+\|L\|_{\rm F}^2\big) I .
+\end{equation}
+\end{theorem}
+
+The constants are coarse. Replacing the signed matrix by its
+entrywise absolute value before computing $R$ would shrink the
+time interval in the Gaussian mean-field model to order $N^{-1/2}$.
+
+\section{Proof by commutators on distinct sites}
+
+In the proof suppress the common time label. Write $X_{\beta;jd}$
+for the result of adjoining $\D_j^d$ to the derivatives indexed by
+$\beta$. If the site $j$ already occurs, take the arithmetic mean
+of the two orders of differentiation at that site.
+\begin{lemma}\label{le:repeat}
+For $0\le l\le N$, summing over ordered $\beta$ of length $l$,
+\begin{equation}\label{eq:repeat}
+ \sum_{\beta,jd}\|X_{\beta;jd}\psi\|^2
+       \le S_{l+1}+12lS_l .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At one site in the time-dependent tensor product frame write
+$W=W_0+\sum_{a}U^a W_a=W_0+T$ with all $W_a$ commuting with
+the Pauli algebra there. Then
+\[
+ \D_a\D_d W=4(U^d W_a-\delta_{ad} T).
+\]
+The identities $U^a U^b+U^b U^a=2\delta_{ab}I$ give
+\begin{align*}
+ \sum_{a,d}\|\D_a\D_d W\psi\|^2
+   &=16\left(3\sum_a\|W_a\psi\|^2+\|T\psi\|^2\right),\\
+ \sum_a\|\D_a W\psi\|^2
+   &=4\left(\sum_a\|W_a\psi\|^2+\|T\psi\|^2\right).
+\end{align*}
+For example the coefficient in the latter quadratic form before
+the factor four is $3\delta_{ab}I-U^bU^a=\delta_{ab}I+U^aU^b$.
+The ratio is at most twelve, also for the symmetrized second
+derivatives by convexity. Apply this at each repeated site after
+taking the derivatives at all other sites. Distinct additions cost
+exactly $S_{l+1}$.
+\end{proof}
+
+For fixed $\alpha=(\mathbf i,\mathbf a)$ write $\alpha_{r:c}$
+for replacement of $a_r$ by $c$ and $\alpha\setminus r$ for deletion
+of that slot. The equation of motion is
+\[
+ \dot U_i^a=2\sum_{b,c}\epsilon_{abc} s_{ib} U_i^c,
+ \qquad s_{ib}=h_{ib}+\sum_{jd}J_{ib,jd}U_j^d.
+\]
+Use $\ii[AB,W]=A\ii[B,W]+\ii[A,W]B$ to differentiate one
+derivation at a time in $X_\alpha$. A derivative in the prefix
+can hit $s_{i_r b}$ only when its site equals $j$ in the sum for
+that field. It cannot hit $U_{i_r}^c$. Average the resulting
+formula over permutations of the order of differentiation.
+This leaves $X_\alpha$ unchanged. Any slot $\ell\ne r$ precedes
+$r$ in exactly half of all orders, and the derivatives at a repeated
+site in the second term of the commutator become symmetrized.
+Thus
+\begin{align}
+ \dot X_\alpha
+ &=2\sum_{r,b,c}\epsilon_{a_rbc} s_{i_rb}X_{\alpha_{r:c}}
+   +2\sum_{r,b,c,jd}\epsilon_{a_rbc}J_{i_rb,jd}
+                       X_{\alpha\setminus r;jd}\, U_{i_r}^c
+                       +P_\alpha,\label{eq:evolve}\\
+ P_\alpha
+ &=\sum_{\ell\ne r,b,c,d}\epsilon_{a_rbc}
+   J_{i_rb,i_\ell d}(\D_{i_\ell}^{a_\ell} U_{i_\ell}^d)
+                         X_{\alpha_{r:c}\setminus\ell}.
+                         \label{eq:collision}
+\end{align}
+The first term of \eqref{eq:evolve} contributes zero to $S_k'$
+because $s_{i_rb}$ acts on the left, is self-adjoint and is paired
+with a skew-symmetric matrix in the $r$-th component.
+Since $J$ has zero diagonal blocks, in the second term use
+\[
+ X_{\alpha\setminus r;jd} U_{i_r}^c
+   = U_{i_r}^c X_{\alpha\setminus r;jd}
+             +\ii X_{\alpha_{r:c};jd}\qquad (j\ne i_r).
+\]
+Denote the two resulting arrays, including the factor two and
+the full sums, by $L_\alpha$ and $M_\alpha$. For an array $Z$
+let $\|Z\|_\psi=(\sum_\alpha\|Z_\alpha\psi\|^2)^{1/2}$.
+
+We claim the bounds
+\begin{align}
+ \|L\|_\psi&\le 4kR\sqrt{S_k+12(k-1)S_{k-1}},\label{eq:L}\\
+ \|M\|_\psi&\le 2\sqrt{3k}R\sqrt{S_{k+1}+12k S_k},\label{eq:M}\\
+ \|P\|_\psi&\le 4k\sqrt{3(k-1)} R\sqrt{S_{k-1}}.\label{eq:P}
+\end{align}
+For \eqref{eq:L}, fix $r$ and the other slots. Apply $J$ to
+the vector with entries $X_{\alpha\setminus r;jd}\psi$ in
+$\mathcal H$. Restrict the output to the allowed sites $i_r$.
+At each such site the matrix of operators
+$\sum_c\epsilon_{a_r b c}U_{i_r}^c$ has norm at most two, by the
+row and column sums of the entry norms. Use \eqref{eq:repeat} at
+$l=k-1$ and sum the norms over $r$.
+
+For \eqref{eq:M}, keep the ordered site tuple $\mathbf i$ fixed
+and regard the components $\mathbf a$ as tensor indices.
+Let $E_{rb}$ act on the $r$-th factor by
+$(E_{rb})_{ac}=\epsilon_{abc}$ with norm at most one.
+For each $jd$ define the vector $Y_{jd}$ with entries
+$X_{(\mathbf i,\mathbf a);jd}\psi$. The symmetrization is important,
+since $Y_{jd}$ is now common to every $r$. Up to the factor $2\ii$
+the output is
+\[
+       \sum_{r,b} E_{rb}(JY)_{i_rb}.
+\]
+Its squared norm is at most $3kR^2\sum_{jd}\|Y_{jd}\|^2$ by
+Cauchy--Schwarz and distinctness of the $i_r$. Sum over $\mathbf i$
+and use \eqref{eq:repeat} at $l=k$.
+
+For \eqref{eq:P}, fix $\ell$ and the ordered tuple of the other
+sites. Write $Z$ for the array of $X_{\alpha\setminus\ell}\psi$
+over the remaining component indices. Form an array indexed by
+$ib$ with entries $E_{rb}Z$ at $i=i_r$ for $r\ne\ell$ and zero
+elsewhere. Its squared norm is bounded by $3(k-1)\|Z\|^2$.
+Apply $J^\top$ to this array, then for each allowed site
+$j=i_\ell$ apply the matrix with entries
+$\D_j^{a_\ell}U_j^d=-2\sum_f\epsilon_{a_\ell d f}U_j^f$.
+Its norm is at most four. The resulting array is precisely the
+contribution from this $\ell$ in \eqref{eq:collision}. Sum squares
+over the remaining site tuples, then sum norms over $\ell$.
+
+Combining these estimates gives
+\[
+ \tfrac12\abs{S_k'}\le R \sqrt{S_k}
+ \left(16 k\sqrt{S_k}+21 k^{3/2}\sqrt{S_{k-1}}
+                           +2\sqrt{3kS_{k+1}}\right).
+\]
+For $\sk_k=S_k/k!$, using $2\sqrt{3k(k+1)}\le5k$ yields
+\[
+ \abs{\sk_k'}\le60 k R(\sk_{k-1}+\sk_k+\sk_{k+1}).
+\]
+Thus $F(t,z)=\sum_{k=1}^N\sk_k(t) z^k$ satisfies, for $0\le z\le1$,
+\[
+ \abs{F_t}\le60R\big[(1+z+z^2)F_z+zF\big].
+\]
+Use $z=1-180Ru$ on $F(\pm u,z)$ to get \eqref{eq:estimate}.
+For $V=H(L,v)$, the first commutators at time zero are bounded
+by the same norm-four matrix used for \eqref{eq:P} applied to
+the fields $v_{ib}+\sum_{jd} L_{ib,jd}U_j^d$. Consequently
+$S_1(0)\le32(\|v\|^2+3N\|L\|_{\op}^2)$. Each component of
+a double commutator at distinct sites $i,j$ has norm at most
+$12\|L_{ij}\|_{\rm F}$ by summing the absolute values of nine
+coefficients times four. Hence $S_2(0)\le1296\|L\|_{\rm F}^2$,
+and higher terms vanish. Since $\psi$ is arbitrary,
+\eqref{eq:quad} follows.
+\hfill$\square$
+
+\section{A real source for complementary thermal tests}
+For each site choose a fixed real unit vector $n_i$,
+$A_i=n_i\cdot U_i$, $A_i(t)=e^{\ii tH}A_i e^{-\ii tH}$. Given a
+finite positive measure $\mu$ on $[0,\infty)$, define
+\begin{align}
+ B_\mu(H)&=\tfrac12\sum_i\int (A_i-A_i(t))^2\mu(\dd t),
+ \label{eq:B}\\
+ P_\lambda&=\tfrac1N\log\Tr\exp\{H+\lambda B_\mu(H)\}.
+ \label{eq:press}
+\end{align}
+Then $0\preceq B_\mu(H)\preceq 2N\mu([0,\infty))I$ and
+$P_\lambda$ is convex for all real $\lambda$. Write
+\[
+ c_i(s)=\frac{\Tr e^{(1-s)H} A_i e^{sH} A_i}{\Tr e^H},\qquad
+                0\le s\le1.
+\]
+If $H$ has eigenvalues $E_a$, in an orthonormal eigenbasis put
+\[
+ \nu_i=\sum_{a,b}
+ \frac{e^{E_a}+e^{E_b}}{2\Tr e^H}\abs{(A_i)_{ab}}^2
+                 \delta_{\abs{E_a-E_b}} .
+\]
+This is a probability measure on $[0,\infty)$ since $A_i^2=I$.
+Direct expansion gives
+\begin{align}
+ c_i(s)&=\int \frac{\cosh((1/2-s)x)}{\cosh(x/2)}\,\nu_i(\dd x),
+ \label{eq:thermal}\\
+ \left.\partial_\lambda P_\lambda\right|_0
+ &=\frac1N\sum_i\iint(1-\cos(tx))\,\nu_i(\dd x)\mu(\dd t).
+ \label{eq:score}
+\end{align}
+
+\begin{proposition}\label{pr:recovery}
+For $\omega_j=\pi(2j+1)$, let
+\[
+ \mu_*(\dd t)=
+    \sum_{j\ge0}\frac8{\omega_j^2}\,\omega_j e^{-\omega_j t}\dd t .
+\]
+This is a probability measure, and with $\mu=\mu_*$ the slope
+\eqref{eq:score} is
+\begin{equation}\label{eq:recovery}
+      1-\frac1N\sum_i\int_0^1 c_i(s)\dd s .
+\end{equation}
+Truncating $\mu_*$ to $[0,T]$ changes the slope by at most
+$2e^{-\pi T}$. If two probability measures $\nu,\nu'$ on $[0,\infty)$
+have an exponential moment and their tests
+$\int(1-\cos(tx))\nu(\dd x)$ agree on a nonempty open interval,
+then $\nu=\nu'$.
+\end{proposition}
+\begin{proof}
+Differentiate the logarithm of the product
+$\cosh(x/2)=\prod_{j\ge0}(1+x^2/\omega_j^2)$ to get
+\[
+ \int\cos(tx)\,\mu_*(\dd t)
+   =\sum_{j\ge0}\frac8{\omega_j^2+x^2}
+   =\frac{\tanh(x/2)}{x/2}
+   =\int_0^1\frac{\cosh((1/2-s)x)}{\cosh(x/2)}\dd s .
+\]
+At zero the common value is one. The tail estimate follows
+from positivity and $\omega_j\ge\pi$. For the last assertion
+the cosine transforms extend holomorphically to a common strip
+around the real axis. Use the identity theorem and uniqueness of
+the Fourier transform of the even extensions.
+\end{proof}
+
+\section{Concentration for short-time sources}
+Write $m_\mu=\mu([0,\infty))$, $a_\mu=\int t\,\mu(\dd t)$.
+\begin{proposition}\label{pr:bound}
+If $\mu$ is supported on $[0,T]$ and $360RT\le1$, then
+\[
+ \big\| D B_\mu(H)[H(L,v)]\big\|_{\op}
+ \le 200\sqrt N \,a_\mu
+       \big(\|v\|^2+N\|L\|_{\op}^2+\|L\|_{\rm F}^2\big)^{1/2}.
+\]
+\end{proposition}
+\begin{proof}
+For $V=H(L,v)$,
+\[
+ D A_i(t)[V]=\ii\int_0^t e^{\ii sH}[V,A_i(t-s)]e^{-\ii sH}\dd s.
+\]
+The square root of $\sum_i\|D A_i(t)[V]\psi\|^2$ is bounded
+by $100t$ times the last parenthesis in the proposition, by
+Minkowski's inequality, the unit vector assumption on the $n_i$,
+and \eqref{eq:quad} applied to $e^{-\ii sH}\psi$.
+Differentiate \eqref{eq:B} in the quadratic form of $\psi$ and
+use Cauchy--Schwarz and $\sum_i\|(A_i-A_i(t))\psi\|^2\le4N$.
+\end{proof}
+
+\begin{corollary}\label{co:var}
+Take $h=0$, $J_{ia,jb}=g G_{ij}\delta_{ab}/\sqrt N$ for
+$g>0$, where $G$ is symmetric with zero diagonal and independent
+standard normal entries above the diagonal. Let $3600gT\le1$
+and $\mu$ be supported on $[0,T]$. For fixed $\lambda$,
+\[
+                \operatorname{Var}(P_\lambda)=O(N^{-1}).
+\]
+\end{corollary}
+\begin{proof}
+The event $\mathcal G=\{\|J\|_{\op}\le10g\}$ is convex in the
+independent variables. In a unit direction for these variables
+$\|L\|_{\op}\le g\sqrt{2/N}$ and $\|L\|_{\rm F}=g\sqrt{6/N}$.
+For a unit vector $\psi$, the quadratic form of $H(L,0)$ equals
+one half that of $L\otimes I$ on the column $(U_i^a\psi)_{ia}$,
+of squared norm $3N$. Hence by Proposition~\ref{pr:bound},
+$P_\lambda$ on $\mathcal G$ is Lipschitz with constant bounded
+by $C g(1+\abs\lambda a_\mu)/\sqrt N$ for an absolute constant $C$.
+Extend by the McShane formula, with the same constant. The
+Gaussian Poincar\'e inequality gives the stated variance order
+for the extension.
+
+For completeness, a $1/4$-net of the sphere in $\R^N$ with at
+most $9^N$ points tests $\|G\|_{\op}$ by absolute quadratic
+forms up to a factor of two. Each quadratic form has variance at
+most two, so
+$\mathbb P(\mathcal G^c)\le2\cdot9^N\exp(-25N/4)$.
+On the entire space,
+\[
+  \abs{P_\lambda}\le\log2+\tfrac32\|J\|_{\op}+2\abs\lambda m_\mu.
+\]
+Both the extension and the original pressure have at most
+polynomial fourth moments, by the Lipschitz estimate for the
+extension and the Frobenius bound for the original pressure.
+Their squared $L^2$ distance is therefore exponentially small.
+\end{proof}
+
+The estimates above distinguish two issues. The exact static test
+\eqref{eq:recovery} uses arbitrarily large times, whereas the
+Gaussian concentration proof treats only the short-time part.
+A neighborhood of zero suffices to identify a measure under the
+additional exponential moment hypothesis in
+Proposition~\ref{pr:recovery}. More importantly, when a bond is
+varied at active $\lambda$, the derivative of the exponent in
+\eqref{eq:press} is $V+\lambda D B_\mu(H)[V]$. The estimates bound
+this extra term. They do not justify discarding it, or identify
+the limiting pressure in the presence of the source.
+\end{document}

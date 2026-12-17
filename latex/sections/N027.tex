@@ -1,0 +1,245 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\numberwithin{equation}{section}
+\newcommand{\vac}{\Omega}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\title[Vacuum pressure of the Heisenberg glass]{A deterministic spin and oscillator formula for the free energy of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N027}\par\smallskip
+{\raggedright\Large\bfseries A deterministic spin and oscillator formula for the free energy of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We replace each random bond by a bosonic coordinate and impose a cutoff on the total occupation before exponentiating. The pressure is the vacuum expectation of the logarithm of a partial trace, divided by the number of spins. The loss of relative entropy in a two-outcome measurement has a limit per spin equal to the annealed gap. The same construction recovers joint fluctuations of the log partition function at different temperatures. The proof controls the boundary where the truncated bond coordinates fail to commute. It uses the Gaussian polynomial estimates of two related sections. A sublinear total occupation gives only the free-spin pressure.
+\par\endgroup\smallskip
+
+
+\section{The deterministic model}\label{sec:model}
+Let $E_n$ be the unordered pairs of $n$ sites, and put $A_{\{i,j\}}=\sum_{\alpha=1}^3\sigma_i^\alpha\sigma_j^\alpha$ for the Pauli triple. Use $g=\beta/4$ for physical spins $\sigma/2$. The bosonic space $\mathcal B_D$ has orthonormal basis $|k\rangle$ for $k\in\mathbb N_0^{E_n}$ with $\sum_e k_e\le D$. Its vacuum is $\vac=|0\rangle$. Define $b_e|k\rangle=\sqrt{k_e}|k-\mathbf e_e\rangle$ with zero output for $k_e=0$. Its adjoint kills states at total occupation $D$. Define
+\begin{equation}\label{eq:det}
+ \cK_D=\frac{g}{\sqrt n}\sum_{e\in E_n}(b_e+b_e^*)\otimes A_e
+ \qquad\text{and}\qquad
+ B_D=(\mathrm{Id}\otimes 2^{-n}\Tr_{\rm spin})e^{\cK_D}.
+\end{equation}
+The notation on the right means the partial trace with the spin trace normalized. In particular $\cK_D$ has no free oscillator energy. All coefficients are deterministic. There is one oscillator per bond, common to the three spin directions.
+
+For comparison take independent standard Gaussian bonds $G_e$ and put $K(G)=g n^{-1/2}\sum_e G_e A_e$, $Z(G)=2^{-n}\Tr e^{K(G)}$ and $p_n(\beta)=\log 2+n^{-1}\E\log Z$. Define $p(\beta)=\lim_n p_n(\beta)$ as in \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}.
+
+\begin{theorem}\label{thm:vac}
+For any fixed finite $\beta\ge0$, if $D_n/(n\log^2(2n))\to\infty$ then
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle p(\beta)=\log2+\lim_{n\to\infty}\frac1n
+             \langle\vac,(\log B_{D_n})\vac\rangle .}
+\end{equation}
+The same conclusion holds if $D_n\ge C_g n\log^2(2n)$ with a sufficiently large constant. The difference from $p_n(\beta)$ in this formula is $O_g((1+\log\log(2n))/\log(2n))$. Without the logarithm inside the vacuum expectation one obtains
+\begin{equation}\label{eq:annealed}
+ \log\langle\vac,B_{D_n}\vac\rangle=\log\E Z+o(1).
+\end{equation}
+In contrast, for $D_n=o(n)$ the expression on the right of \eqref{eq:answer} always gives $\log2$.
+\end{theorem}
+
+The physical free energy per spin at $\beta>0$ is $-p(\beta)/\beta$. Formula \eqref{eq:answer} still involves growing deterministic matrices. Its interest is that both pressures use the same auxiliary system, including the same occupation cutoff. The limit input in \textup{[\BookPlace{Ch04}{Chapter~4}]} is used only after the same-size comparison.
+
+For the specific analytic spin trace the related section \emph{Arbitrary algebraic accuracy for the vacuum pressure and Gaussian field hierarchies} improves the same-size error to $O_{g,A}(n^{-A})$ for any fixed $A>0$, increasing the constant in the cutoff. Its proof uses the buffer estimate below. The argument here suffices on its own for the limit.
+
+\begin{corollary}\label{cor:entropy}
+Let $\tau=|\vac\rangle\langle\vac|$ and $\rho_D=B_D/\Tr B_D$. Let $\mathsf M$ be the measurement with the two projections $\tau$ and $\mathrm{Id}-\tau$. Write $\mathcal H$ for relative entropy. Under the large-cutoff hypothesis of Theorem~\ref{thm:vac},
+\begin{equation}\label{eq:gap}
+ \frac1n\{\mathcal H(\tau\mid\rho_D)-\mathcal H(\mathsf M\tau\mid\mathsf M\rho_D)\}
+ =\log2+\frac1n\log\E Z-p_n(\beta)+o(1).
+\end{equation}
+Thus the limiting loss is zero through $\beta_c$ and strictly positive above it under the transition theorem \textup{[\BookPlace{P221}{P221}]}.
+\end{corollary}
+\begin{proof}
+For a pure state the first entropy is $-\langle\vac,(\log\rho_D)\vac\rangle$. The second is $-\log\langle\vac,\rho_D\vac\rangle$. Subtraction cancels the trace normalization. Theorem~\ref{thm:vac} proves the result. Equivalently the measurement erases the off-diagonal blocks between the vacuum and its orthogonal complement, since the initial state is supported in the one-dimensional first block.
+\end{proof}
+
+\section{A bound away from the occupation boundary}\label{sec:buffer}
+
+Identify $|k\rangle$ with the product of normalized Hermite polynomials of multi-index $k$ in Gaussian $L^2$. Let $\Pi_D$ be the projection onto total degree at most $D$, also acting trivially on spin indices when needed. By the three-term recurrence $\cK_D=\Pi_D K\Pi_D$ on this space. Although the original Gaussian coordinates commute, the compressed coordinates may fail to commute at the last occupation level. We compare only columns with a buffer to that level.
+
+First, $B_D\succeq\mathrm{Id}$ by $e^{\cK_D}\succeq \mathrm{Id}+\cK_D$ and the zero spin trace of the linear term. Similarly $Z\ge1$. Also
+\begin{equation}\label{eq:norm}
+ \|\cK_D\|_{\op}\le 2L_0\sqrt D,\qquad L_0=3g\sqrt{n/2}.
+\end{equation}
+Indeed the column of annihilations has squared norm at most $D$ since $\sum b_e^*b_e$ counts occupation. The spin row with entries $g A_e/\sqrt n$ has squared norm at most $L_0^2$ since $\|A_e\|_{\op}=3$. Compose and add the adjoint. This proves the sublinear assertion.
+
+\begin{lemma}\label{lem:buffer}
+For some constant $C_g$ and all $D\ge C_g n$, every polynomial $P$ of degree at most $\lfloor D/2\rfloor$ satisfies
+\begin{equation}\label{eq:buffer}
+ \|B_D P-ZP\|_2\le e^{-cD}\|P\|_2
+\end{equation}
+with an absolute $c>0$. For every $n$ there is also a polynomial $Z_*$ of degree at most $C_g n$ with $\|Z-Z_*\|_2\le e^{-n}$.
+\end{lemma}
+\begin{proof}
+Use $R=\lfloor D/2\rfloor$. Every power through $R$ acts identically on $P$ with or without the cutoff, because a multiplication raises degree by at most one. This is true before taking the normalized spin trace, for every spin vector. The tail for the cutoff exponential is bounded in norm by $2^{-R}\exp(4L_0\sqrt D)$ using \eqref{eq:norm} and contractivity of normalized partial trace in operator norm.
+
+For the untruncated normalized trace the pointwise tail is bounded by $2^{-R}\exp(2\|K(G)\|_{\op})$. The norm of $K(G)$ is $L_0$-Lipschitz and has expectation at most $3gn$ by summing the three commuting-axis bounds separately as in \textup{[\BookPlace{N004}{N004}]}. The Gaussian polynomial estimate of \textup{[\BookPlace{N004}{N004}]}, applied to $4\|K\|_{\op}$, bounds the squared $L^2$ tail against $P^2$ by
+\begin{equation*}
+ 2^{-2R}\exp(12gn+8L_0^2+4\pi L_0\sqrt D)\|P\|_2^2 .
+\end{equation*}
+The correlation interpolation and concentration proofs in that reference work with every nonnegative Lipschitz bound, so there is no restriction when $4L_0<1$. Choosing $C_g$ large gives \eqref{eq:buffer}. With $P=1$ one can instead truncate the original normalized trace at order $\lceil C_g n\rceil$ for the second claim, enlarging $C_g$ if necessary.
+\end{proof}
+
+\section{Resolvents at the vacuum}\label{sec:resolvents}
+
+We use the polynomial approximation in \textup{[\BookPlace{N003-t2.1}{N003}, Lemma 2.1]}. Its relevant feature is that the same self-adjoint contraction $T$ works for every nonnegative weight exponent $F$ with $\E F\le L^2$ and Lipschitz constant at most $L$, since its construction uses only $d,L,\eta$. It fixes every polynomial of degree at most $d$, has image of degree at most $\cD(d,L,\eta)$, and satisfies
+\begin{equation}\label{eq:filter}
+ \E[e^F(Tf)^2]\le e^{2\eta}\E[e^F f^2].
+\end{equation}
+This is a filter of the Gaussian number operator. Its proof uses the finite propagation of the corresponding wave equation, followed by an exponential tail estimate using the polynomial degree of the output.
+
+Choose $d$ at least the degree of $Z_*$ in Lemma~\ref{lem:buffer}, with $d=O_g(n)$. For $t\ge0$ the functions
+\begin{equation*}
+ F_t=\log\frac{Z+t}{1+t}\qquad\text{and}\qquad 2F_t
+\end{equation*}
+meet these requirements with $L=C'_g\sqrt n$ independent of $t$. Indeed $0\le F_t\le\log Z\le\|K(G)\|_{\op}$, and the Lipschitz constant of $\log Z$ is at most $L_0$ by the log trace bound. 
+For $n\ge2$ choose
+\begin{equation*}
+ \eta=\frac{1+\log\log(2n)}{\log(2n)},\qquad r=\eta/L
+ \quad\text{and}\quad b=\max(1,\log(32/\eta)).
+\end{equation*}
+Then $(b+2)/r=O_g(\sqrt n\log(2n))$. The formula of \textup{[\BookPlace{N003-s1}{N003}, Section 1]} gives the degree bound $\cD(d,L,\eta)=O_g(n\log^2(2n))$. The smallest integer $k$ with $2^k r\ge4096(k+1)(L+\sqrt d+(b+2)/r)$ is $O_g(\log(2n))$. The square in that degree formula is thus of the asserted order. We assume $D$ large enough for this range to lie below $D/2$.
+
+\begin{lemma}\label{lem:res}
+Uniformly in $t\ge0$ one has, for all sufficiently large $n$,
+\begin{equation}\label{eq:res}
+ \left|\langle\vac,(B_D+t\,\mathrm{Id})^{-1}\vac\rangle-\E\frac1{Z+t}\right|
+ \le\frac{C(\eta+e^{-n}+e^{-cD})}{1+t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $w=Z+t$, $f=w^{-1}$, $P=Tf$, and $m=\E f$. Identify the vacuum with the constant one. Then $\E P=m$ and $\|P\|_2\le (1+t)^{-1}$. By \eqref{eq:filter} for the two exponents and by Cauchy--Schwarz,
+\begin{equation*}
+ m\le \E[wP^2]\le e^{2\eta}m
+ \qquad\text{and}\qquad
+ \E[w^2P^2]\le e^{2\eta}.
+\end{equation*}
+The first lower bound uses $(\E P)^2\le m\E[wP^2]$. The role of the low degrees fixed by $T$ is to give
+\begin{equation*}
+ |\E[wP]-1|=|\langle (T-\mathrm{Id})(Z-Z_*),f\rangle|\le 2e^{-n}/(1+t).
+\end{equation*}
+In particular $\|wP-\1\|_2^2\le e^{2\eta}-1+4e^{-n}/(1+t)$. By Lemma~\ref{lem:buffer}, for $B=B_D+t\,\mathrm{Id}$ the vector $BP$ differs from $wP$ by at most $e^{-cD}/(1+t)$ in norm. Hence
+\begin{equation*}
+ \|BP-\1\|_2^2\le C(\eta+e^{-n}+e^{-cD})
+ \quad\text{and}\quad
+ |\langle P,BP\rangle-m|\le C(\eta+e^{-cD})/(1+t).
+\end{equation*}
+Finally, completing the square exactly gives
+\begin{equation*}
+ \langle\1,B^{-1}\1\rangle
+ =2m-\langle P,BP\rangle+\langle\1-BP,B^{-1}(\1-BP)\rangle .
+\end{equation*}
+Use $B\succeq(1+t)\mathrm{Id}$ to conclude. In particular this proof does not apply a low-degree approximation to an unknown vector obtained by inverting the full matrix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vac}]
+Lemma~\ref{lem:buffer} with $P=1$ proves \eqref{eq:annealed} since both numbers before taking logarithms are at least one. Moreover $\E Z\le \exp(3gn+L_0^2/2)$ by Gaussian concentration. Thus both first moments are at most $e^{C_g n}$ for a fixed constant. For $x\ge1$ use
+\begin{equation*}
+ \log x=\int_0^\infty\left(\frac1{1+t}-\frac1{x+t}\right)\dd t .
+\end{equation*}
+For either spectral measure the part above $T_*=e^{(C_g+1)n}$ is at most $e^{-n}$ by the first moment bound. For the difference below $T_*$ apply \eqref{eq:res} and integrate $(1+t)^{-1}$. After division by $n$ this gives the stated error. The convergence input completes the proof.
+\end{proof}
+
+\section{Joint fluctuations in the same vacuum}\label{sec:fluctuations}
+
+There is also a statement before dividing by $n$. Write $Y_{\beta,n}=\log Z(G)$, $M_{\beta,n}=\log B_{D_n}$, using the same bond variables at every temperature. Let $C(\overline{\R})$ denote the continuous functions on the real line with finite, possibly distinct limits at the two ends. The following result concerns products in their displayed order. No simultaneous diagonalization of the compressed matrices is assumed.
+
+\begin{theorem}\label{thm:joint}
+Fix a positive integer $k$ and $\varphi_j\in C(\overline{\R})$ for $1\le j\le k$. Allow arbitrary real centers $c_{j,n}$, scales $a_{j,n}$ bounded below by a positive constant, and temperatures $0\le\beta_{j,n}\le B$ with $B<\infty$. For $D_n\ge C_B n\log^2(2n)$ with a sufficiently large constant,
+\begin{equation}\label{eq:joint}
+ \left\langle\vac,\prod_{j=1}^k
+ \varphi_j\left(\frac{M_{\beta_{j,n},n}-c_{j,n}}{a_{j,n}}\right)\vac\right\rangle
+ -\E\prod_{j=1}^k
+ \varphi_j\left(\frac{Y_{\beta_{j,n},n}-c_{j,n}}{a_{j,n}}\right)
+ \longrightarrow0 .
+\end{equation}
+In particular, any weak limit on the real line of the centered and scaled log partition function transfers to the corresponding vacuum spectral laws and conversely. There is no need for the scale to diverge.
+\end{theorem}
+\begin{proof}
+Use the Hermite identification and extend each finite matrix function by zero outside the cutoff space. Let $d_0=\lceil n\log(2n)\rceil$. Uniformly for $0\le\beta\le B$ and $t>0$, we first show
+\begin{equation}\label{eq:strong}
+ \sup_{\deg H\le d_0,\ \|H\|_2=1}
+ \big\|t(B_D+t\,\mathrm{Id})^{-1}H-t(Z+t)^{-1}H\big\|_2=o(1).
+\end{equation}
+Take a Taylor polynomial $Z_*$ of degree $r_*=\lceil C_B'(n+\sqrt{n d_0})\rceil$. As in Lemma~\ref{lem:buffer}, the squared error against $H^2$ is bounded by
+$2^{-2r_*}\exp(12gn+8L_0^2+4\pi L_0\sqrt{d_0})$. Hence $\|(Z-Z_*)H\|_2\le e^{-n}$ for a sufficiently large $C_B'$. Use \eqref{eq:filter} fixing degrees through $d=d_0+r_*$, still with output below $D/2$ after increasing $C_B$. Indeed $\sqrt d=O_B(\sqrt{n\log(2n)})$, which leaves the preceding order bound for $\cD$ unchanged.
+
+With $w=Z+t$ take $P=T(H/w)$. Then $\|wP\|_2\le e^\eta$, $\|P\|_2\le1/(1+t)$ and
+\begin{equation*}
+ |\langle H,wP\rangle-1|
+ =|\langle (T-\mathrm{Id})((Z-Z_*)H),H/w\rangle|
+ \le 2e^{-n}/(1+t).
+\end{equation*}
+Thus $\|wP-H\|_2=o(1)$. By \eqref{eq:buffer}, $\|(B_D+t\,\mathrm{Id})P-H\|_2=o(1)$ as well. Applying the respective inverses and multiplying by $t$ proves \eqref{eq:strong}. The estimates also hold for complex vectors by linearity and the orthogonal real and imaginary parts.
+
+Put $\lambda_u(x)=(1+e^{x-u})^{-1}$. Taking $t=e^u$ in \eqref{eq:strong} compares these functions of the two logarithms uniformly in $u$. Consider first products of such functions. A product of at most $k$ scalar factors $\lambda_{u_j}(Y_{\beta_{j,n},n})$ has norm at most one and Lipschitz constant $O_{B,k}(\sqrt n)$ in the bonds. Its distance from $\cP_{d_0}$ is $O_{B,k}(\sqrt{n/d_0})$ by the Hermite gradient identity of \textup{[\BookPlace{N004}{N004}]}. This identity for Lipschitz functions follows by Gaussian integration by parts or smooth approximation. Apply \eqref{eq:strong} at each factor to the projection of the scalar suffix of the product. The discarded part has vanishing norm, since both operators are contractions. Telescoping proves \eqref{eq:joint} for products of translated logistic functions with arbitrary translation parameters, also allowing constant factors. The errors are uniform in all translations.
+
+We explain the uniform approximation for variable scales. The functions $1,\lambda_u$ have linear span dense in $C(\overline{\R})$. Indeed $z=\lambda_0(x)$ gives a homeomorphism onto $[0,1]$. The functions $z/(1+h z)$ for $h$ near zero are constant multiples of $\lambda_{\log(1+h)}$, and their derivatives in $h$ at zero give every positive power of $z$ up to nonzero constants. Finite differences converge uniformly, so polynomial approximation applies.
+
+For any fixed accuracy, $\varphi((x-c)/a)$ with $a$ bounded away from zero can be approximated uniformly in $x,c,a$ by a bounded number of translated logistic functions and a constant with uniformly bounded coefficients. To see this, first approximate $\varphi$ by a continuous function constant outside a compact interval. Approximate that function by a staircase of small mesh with a fixed finite number of steps and jumps smaller than the required tolerance. After translation and dilation, the step locations still have a positive minimum separation. Replace each jump by a fixed continuous ramp of width smaller than this separation, translated to its new location. Only one ramp at a time changes the staircase, by at most its jump size. Approximate this one ramp profile by the preceding density result, allocating the error over the finite sum of jump magnitudes. This proves the uniform statement. Applying the spectral theorem and then sending the approximation error to zero proves \eqref{eq:joint}. For a single variable, continuous functions on the compactification determine convergence there, and a limiting probability supported on $\R$ also yields ordinary weak convergence.
+\end{proof}
+
+
+\section{A cutoff obstruction already at two spins}\label{sec:parity}
+
+The monotone upper approximation for the logarithm of the compressed multiplication operator in \textup{[\BookPlace{N004}{N004}]} does not extend to \eqref{eq:det}. In the following statement the size stays fixed at two, and temperature is allowed to depend on the cutoff.
+
+\begin{proposition}\label{prop:parity}
+At $n=2$, for each fixed odd $D$ the vacuum pressure in \eqref{eq:answer} before the limit exceeds $p_2(\beta)$ for all sufficiently large finite $\beta$. For each fixed even $D$ it is strictly smaller in the same sense. At $\beta=16\sqrt2$, cutoff one gives a strict overshoot and cutoff two a strict undershoot.
+\end{proposition}
+\begin{proof}
+Let $X$ be standard normal and let $X_D$ have the vacuum spectral law of the one-mode matrix $b+b^*$ with cutoff $D$. Set $a=g/\sqrt2$. After subtracting $\log2$ and multiplying by two the respective pressures are expectations at $X_D$ and $X$ of
+\begin{equation*}
+ \ell_a(x)=\log\big((3e^{ax}+e^{-3ax})/4\big).
+\end{equation*}
+Indeed the two-spin exchange has eigenvalues $1$ and $-3$ of multiplicities three and one. Both laws are symmetric. For either law the expectation lies between $2a\E|X_\bullet|-\log4$ and $2a\E|X_\bullet|$ by the largest eigenvalue bound.
+
+The Jacobi matrix of $X_D$ is tridiagonal of size $D+1$ with positive off-diagonal entries $\sqrt j$ and zero diagonal. Its real eigenvalues are simple and the vacuum has positive weight at each one, since an eigenvector is determined by its first coordinate via the recursion. The spectrum is symmetric by alternating signs of coordinates. Moments agree with those of $X$ through degree $2D+1$, since a path from zero to the first omitted level and back takes at least $2D+2$ steps. Consequently $X_D^2$ integrates polynomials through degree $D$ exactly against the law of $X^2$.
+
+For $D=2r-1$, interpolate $f_\epsilon(y)=\sqrt{y+\epsilon}$ with $\epsilon>0$ at the $r$ distinct positive squared nodes, matching value and derivative at each. The interpolation polynomial of degree at most $D$ exceeds $f_\epsilon$ away from the nodes, since the error has sign given by $f_\epsilon^{(2r)}<0$ times a product of squares. For $D=2r$, include the value at zero and use the $r$ positive nodes twice. The error has the opposite sign since $f_\epsilon^{(2r+1)}>0$ and the extra factor is $y$. These remainder formulas follow by subtracting a multiple of the monic node polynomial to obtain one additional zero and applying Rolle's theorem repeatedly. The strict sign persists after integration and passage to $\epsilon\downarrow0$. Indeed on a compact interval of positive length disjoint from the nodes the derivative in the remainder is bounded away from zero uniformly over $0<\epsilon\le1$. Thus $\E|X_D|-\E|X|$ is positive for odd cutoffs and negative for even ones.
+
+Finally $\E|X_1|=1$, $\E|X_2|=1/\sqrt3$ and $\E|X|=\sqrt{2/\pi}$. The middle identity follows from the spectrum $0,\pm\sqrt3$ and the second moment. At $a=4$ both absolute differences from $\E|X|$, multiplied by $2a$, exceed $\log4$. This proves the finite-temperature assertions.
+\end{proof}
+
+\section{Interpretation and an open estimate}\label{sec:end}
+
+Taking the partial trace keeps the full spin interaction. The new vacuum coordinate represents the distribution of the original bonds. In the untruncated representation those coordinates are Gaussian multiplication operators. With the finite cutoff, exponentiating the compressed Hamiltonian and compressing its exponential need not agree. Indeed the former at $D=0$ gives $\log 2$, while the latter at $D=0$ gives the annealed pressure. Their agreement at high cutoff is proved only for the required vacuum observables.
+
+The argument uses neither a trial thermal bath nor any rotation or reality assumption on a selected response. The entropy loss \eqref{eq:gap} gives a deterministic characterization of the gap using an enlarged Hilbert space. It does not reduce the number of degrees of freedom to a fixed finite set. It would be useful to decide whether there is any finite $c_g$ for which $D=\lceil c_g n\rceil$ suffices in \eqref{eq:answer}. The sharpness example for compression after exponentiation in \textup{[\BookPlace{N004}{N004}]} has a different order of operations and does not settle this question.
+
+
+\end{document}

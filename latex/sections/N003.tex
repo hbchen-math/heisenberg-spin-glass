@@ -1,0 +1,259 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\title[Fractional powers and polynomial compression]{Matrix powers for a hierarchy of Gaussian fields in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N003}\par\smallskip
+{\raggedright\Large\bfseries Matrix powers for a hierarchy of Gaussian fields in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A polynomial approximation of multiplication by a positive Gaussian weight gives two-sided operator bounds for every fractional power and for its logarithm on a smaller polynomial space. At the constant vector this improves a previous estimate to bounded error in the total log partition function using degree of order $n\log^2 n$. The operator inequalities allow successive Gaussian fields to be integrated in their prescribed order by matrix powers and submatrices. One annealed copy suffices even with a finite hierarchy. We apply this to the simultaneous selection of response data in \BookPlace{N025}{N025}.
+\par\endgroup\smallskip
+
+
+\section{Compression in operator order}\label{sec:operator}
+
+Let $\gamma$ be standard Gaussian measure in any finite dimension, and let $\cP_d$ be the polynomials of degree at most $d$ in $L^2(\gamma)$. For an integrable weight with all absolute polynomial moments define
+\begin{equation*}
+ \langle P,A_d(w)Q\rangle=\int P Q w\dd\gamma,\qquad P,Q\in\cP_d.
+\end{equation*}
+Write $I_{dD}$ for inclusion into $\cP_D$ when $D\ge d$. Assume
+\begin{equation}\label{eq:assume}
+ F\ge0,\qquad \E F\le L^2,\qquad
+ |F(x)-F(y)|\le L|x-y|,\qquad L\ge1 .
+\end{equation}
+The degree needed for an additive accuracy parameter $\eta>0$ is specified as follows. Put $r=\eta/L$, $b=\max\{1,\log(32/\eta)\}$ and $H=L+\sqrt d+(b+2)/r$. Take the smallest integer $K\ge0$ with $2^K r\ge4096(K+1)H$ and set
+\begin{equation}\label{eq:degree}
+ \cD(d,L,\eta)=\left\lceil\big(\sqrt d+16L(K+1)+32(b+2)/r\big)^2\right\rceil .
+\end{equation}
+
+\begin{theorem}\label{thm:op}
+Suppose \eqref{eq:assume} holds, $D\ge\cD(d,L,\eta)$ and $I=I_{dD}$. For $0<s\le1$,
+\begin{equation}\label{eq:power}
+ A_d(e^{sF})\preceq I^* A_D(e^F)^s I\preceq e^{2s\eta} A_d(e^{sF}).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:log}
+ A_d(F)\preceq I^*(\log A_D(e^F))I\preceq A_d(F)+2\eta\,\mathrm{Id}.
+\end{equation}
+All inequalities are in the order of quadratic forms.
+\end{theorem}
+
+For $d=0$ and $F=\log(2^{-n}\Tr e^{gH_n})$ as in \textup{[\BookPlace{N004}{N004}]} one can take $L=C_g\sqrt n$. Then $\eta=1$ costs $O_g(n\log^2(2n))$ degrees for error at most $2/n$ in the pressure at size $n$. Taking $\eta=\epsilon n$ instead costs $O_g(n\log^2(2/\epsilon))$ for $0<\epsilon\le1$ and $n\ge1/\epsilon$. No statement about the convergence speed in $n$ is needed.
+
+\section{A polynomial operator preserving low degrees}\label{sec:filter}
+
+The inputs from \textup{[\BookPlace{N004}{N004}]} are the Gaussian polynomial inequality
+\begin{equation}\label{eq:tilt}
+ \E[e^U P^2]\le \|P\|_2^2\exp\{\E U+M^2/2+\pi M\sqrt k\}
+\end{equation}
+for $M$-Lipschitz $U$, $M\ge1$, and $P\in\cP_k$, and finite propagation of $W(t)=\cos(t\sqrt{\cN})$ for the Gaussian number operator $\cN=-\Delta+x\cdot\nabla$. The first follows by interpolating the correlation between the two arguments and using the polynomial gradient bound. The second follows from the energy inequality on shrinking balls. In particular $W(t)$ maps functions supported on a closed set into functions supported within distance $|t|$ of that set. We use the following consequence. If an operator $S$ has propagation at most $z$ in this sense, then
+\begin{equation}\label{eq:prop}
+ \|e^{F/2}S f\|_2\le e^{L z/2}\|S\|_{\op}\,\|e^{F/2} f\|_2 .
+\end{equation}
+Indeed the part of $f$ supported on $\{F\le u-Lz\}$ has zero image on $\{F>u\}$. Square the resulting ordinary norm inequality for $\1_{\{F>u\}}Sf$ and integrate against $e^u\dd u$ over the real line.
+
+\begin{lemma}\label{lem:plateau}
+There is a self-adjoint contraction $T$ on Gaussian $L^2$ fixing $\cP_d$ pointwise, mapping into $\cP_{\cD(d,L,\eta)}$, and satisfying
+\begin{equation}\label{eq:weighted}
+ \|e^{F/2} T f\|_2\le e^\eta\|e^{F/2} f\|_2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the parameters of \eqref{eq:degree}. For $0\le j\le K$ let $r_j=2^jr$ and $m_j=\lceil Lr_j+b+j\rceil$, and put
+\begin{equation*}
+ \Omega=\sum_{j=0}^K\frac{8m_j}{r_j}\le8L(K+1)+16(b+2)/r
+ \quad\text{and}\quad M=\sqrt d+\Omega .
+\end{equation*}
+Define the strong integral
+\begin{equation}\label{eq:plateau}
+ T=\int_{\R}k(t)W(t)\dd t,\qquad
+ k(t)=\frac{\sin(Mt)}{\pi t}\prod_{j=0}^K\sinc(4t/r_j)^{2m_j},
+ \qquad \sinc x=\frac{\sin x}{x}
+\end{equation}
+with the continuous values at zero. If $U$ is a sum of independent uniforms on $[-4/r_j,4/r_j]$, $2m_j$ for each $j$, the product is its characteristic function. The multiplier at Hermite degree $l$ equals $\PP(|\sqrt l-U|\le M)$ by Fourier inversion, since $\sin(Mt)/(\pi t)=(2\pi)^{-1}\int_{-M}^M e^{i t x}\dd x$. As $|U|\le\Omega$, this multiplier lies in $[0,1]$, equals one on $l\le d$ and vanishes for $\sqrt l>\sqrt d+2\Omega$. This proves the polynomial and contraction claims.
+
+For a time tail the factor with index $j$ gives
+\begin{equation*}
+ \delta_j:=\int_{|t|\ge r_j}|k(t)|\dd t\le \frac{4^{-2m_j}}{\pi m_j}
+ \le e^{-2(Lr_j+b+j)} .
+\end{equation*}
+Put $R=r_K$. On the output set $F\le LR$, split the integral into $|t|\le r$, the shells $r_j<|t|\le 2r_j$ for $j<K$, and $|t|>R$. The first operator has ordinary norm at most $1+\delta_0$ by subtracting the rest from $T$. The shell operators have norm at most $\delta_j$. By \eqref{eq:prop} and $F\ge0$, the weighted norm of this output divided by $\|e^{F/2}f\|_2$ is bounded by
+\begin{equation*}
+ (1+\delta_0)e^{\eta/2}+\sum_{j<K} e^{Lr_j}\delta_j+e^{LR/2}\delta_K .
+\end{equation*}
+For the complementary output set we use the full polynomial $Tf$, of degree with square root at most $B=\sqrt d+2\Omega$. From \eqref{eq:tilt},
+\begin{equation*}
+ \|\1_{\{F>LR\}}e^{F/2}Tf\|_2^2
+ \le e^{-LR}\E[e^{2F}(Tf)^2]\le e^{-LR+4L^2+2\pi L B}\|f\|_2^2
+ \le e^{-LR/2}\|f\|_2^2 .
+\end{equation*}
+Here $B\le32(K+1)H$ and $R\ge4096(K+1)H$. Also $LR/4\ge b$. The two regions together cost at most $e^{\eta/2}(1+5e^{-b})\le e^\eta$. This proves \eqref{eq:weighted}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:op}]
+Fix $P\in\cP_d$ and $t>0$. For the resolvent of $A=A_D(e^F)$ use
+\begin{equation*}
+ \langle P,(A+t\,\mathrm{Id})^{-1}P\rangle
+ =\sup_{Q\in\cP_D}\big\{2\langle P,Q\rangle-\E[(e^F+t)Q^2]\big\}.
+\end{equation*}
+All $Q$ together cannot exceed the pointwise optimum. Conversely we may take $Q=Tf$ for arbitrary $f$ with $\E e^F f^2<\infty$. Then $\langle P,Tf\rangle=\langle P,f\rangle$. By the ordinary and weighted contraction estimates the penalty is bounded by $\E[(e^{F+2\eta}+t)f^2]$. Optimizing over $f$, with maximizer $P/(e^{F+2\eta}+t)$, gives
+\begin{equation}\label{eq:resolvents}
+ \E\frac{P^2}{e^{F+2\eta}+t}\le\langle P,(A+t\,\mathrm{Id})^{-1}P\rangle
+ \le \E\frac{P^2}{e^F+t} .
+\end{equation}
+For $0<s<1$ the function $x^s$ is a positive constant times $\int_0^\infty t^{s-1}(1-t/(x+t))\dd t$, by scaling. The spectral theorem and \eqref{eq:resolvents} give \eqref{eq:power}. At $s=1$ the compression is exact. Subtract the identity in \eqref{eq:power}, divide by $s$ and let $s\downarrow0$. Gaussian exponential moments justify this in every quadratic form and give \eqref{eq:log}.
+\end{proof}
+
+\section{Gaussian hierarchies}\label{sec:hierarchy}
+
+Let $X_0,\ldots,X_l$ be independent standard Gaussian vectors, with arbitrary finite block dimensions. Block $0$ is quenched. Suppose $F_l$ on all blocks is nonnegative, Lipschitz and $\log\E e^{F_l}\le L^2$, with $L\ge1$ also bounding its Lipschitz constant. For $0<m_1<\cdots<m_l<1$, set $m_{l+1}=1$ and $s_i=m_i/m_{i+1}$. Recursively define
+\begin{equation}\label{eq:scalar}
+ F_{i-1}=\log\E_{X_i}e^{s_i F_i}\quad(i=l,\ldots,1)
+ \qquad\text{and}\qquad \mathcal F=\frac1{m_1}\E_{X_0} F_0 .
+\end{equation}
+This is exactly the usual log recursion at masses $m_i$, since its stage $i$ log value before integrating block $i$ is $F_i/m_{i+1}$. With no positive masses take $m_1=1$. Each $F_i$ satisfies \eqref{eq:assume} on the remaining variables. Indeed nonnegativity persists, the log integral multiplies the Lipschitz bound in the remaining variables by at most $s_i$, and $\E e^{F_{i-1}}\le\E e^{F_i}$.
+
+Take $D_{-1}=0$ and $D_i=\cD(D_{i-1},L,\eta_i)$ for $0\le i\le l$, with $\eta_i>0$. Let $J_i$ embed $\cP_{D_{i-1}}$ on the blocks through $i-1$ into $\cP_{D_i}$ through $i$ by making polynomials constant in $X_i$. Put
+\begin{equation}\label{eq:matrix}
+ B_l=A_{D_l}(e^{F_l}),\qquad
+ B_{i-1}=J_i^*B_i^{s_i}J_i\quad(i=l,\ldots,1),\qquad
+ \widehat{\mathcal F}=\frac1{m_1}\langle\1,(\log B_0)\1\rangle .
+\end{equation}
+Thus all Gaussian integrations occur in a single terminal matrix. The remaining operations are matrix powers and compressions. In particular no independent conditioning law is substituted for a shared one.
+
+\begin{theorem}\label{thm:hierarchy}
+The finite matrices in \eqref{eq:matrix} satisfy
+\begin{equation}\label{eq:error}
+ 0\le \widehat{\mathcal F}-\mathcal F
+ \le 2\sum_{i=0}^l\frac{\eta_i}{m_{i+1}} .
+\end{equation}
+If $B_l$ is replaced by a positive approximation between $e^{-\delta}B_l$ and $e^\delta B_l$, the resulting value changes by at most $\delta$.
+\end{theorem}
+\begin{proof}
+Write $A_i=A_{D_i}(e^{F_i})$ on the first $i+1$ blocks. Suppose $A_i\preceq B_i\preceq e^{u_i}A_i$, starting with $u_l=0$. The power $s_i$ preserves order by the integral in the proof of Theorem~\ref{thm:op} and inverse order for positive definite inverses. Apply \eqref{eq:power} in the full space through block $i$ and restrict further to the polynomials independent of $X_i$. The compressed multiplication form of $e^{s_i F_i}$ on those polynomials is exactly $A_{i-1}$. This proves the induction with $u_{i-1}=s_i(u_i+2\eta_i)$. Apply the increasing logarithm at the last step, using \eqref{eq:log} at $d=0$. The upper error is $(u_0+2\eta_0)/m_1$, giving \eqref{eq:error} by telescoping. A terminal multiplicative error propagates with exponent $\prod_i s_i=m_1$, proving the final claim.
+\end{proof}
+
+\section{A finite construction for the enriched spin glass}\label{sec:spin}
+
+Let $H_n=n^{-1/2}\sum_{i<j}G_{ij}\,\sigma_i\cdot\sigma_j$ with one real standard normal on each bond. Take $X_0=G$ and independent standard three-vectors $X_{ij}$ for site $i$ and field level $1\le j\le l$, grouped by level. To distinguish field indices from bonds we write
+\begin{equation*}
+ h_i=\sum_{j=1}^l \Delta_j^{1/2}X_{ij},
+ \quad \Delta_j\succeq0,\qquad
+ V=gH_n+\sum_i h_i\cdot\sigma_i,\qquad g=\beta/4 .
+\end{equation*}
+Put $r(u)=\sum_{m_j\le u}\Delta_j$ and $D_*=\sum_j\Delta_j$.
+
+Allow a finite positive linear combination $S$ of the physical modes
+\begin{equation*}
+ k_{\omega,v}(t)=
+ \frac{e^{\omega(1/2-t)}vv^*+e^{-\omega(1/2-t)}\bar v v^{\mathsf T}}{2\cosh(\omega/2)},
+ \qquad \omega\ge0,\quad v\in\mathbb C^3,\quad |v|=1 .
+\end{equation*}
+The ordinary trace $Z_n(S,h)$ uses exponent $V$ with ordered pairs of Pauli marks at each site. A pair has times $t,u$ on the unit circle, marks $\sigma^\alpha,\sigma^\rho$ and coefficient $S_{\alpha\rho}(t-u)/2$. Integrate the times independently, sum site and axis labels, and divide the term for $k$ pairs by $k!$. Order by decreasing time with gaps filled by the exponential of the gap times $V$. Set
+\begin{equation*}
+ F_l=\log(2^{-n}Z_n(S,h)),\qquad
+ \Lambda=\frac12\int_0^1\sum_{\alpha,\rho}|S_{\alpha\rho}(t)|\dd t.
+\end{equation*}
+The desired sourced pressure with total kernel $T=S+D_*$ and bond variance $a=g^2$ is $F_n(a,T,r)=\log 2+\mathcal F/n$. Here $\mathcal F$ is defined by \eqref{eq:scalar}.
+
+We record the finite estimates required in the preceding argument. By the auxiliary spin realization of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}, adding any physical mode increases the trace ratio from zero coupling. In that realization the coupling to a group of free qubits changes sign under a unitary on the group, and the log trace is convex in the coupling. The limit preserves the resulting inequality. The same representation bounds the difference of log traces at two exponents by the norm of their difference, uniformly in the group size. Thus $F_l\ge\log(2^{-n}\Tr e^V)\ge0$, and by the norm of each bond and the site Cauchy--Schwarz inequality it is Lipschitz with constant at most
+\begin{equation*}
+ M_n=\sqrt{n(9g^2/2+\|D_*\|_{\op})}.
+\end{equation*}
+Indeed the field map has squared norm $\|D_*\|_{\op}$ separately at each site. Bounding the absolute ordered series gives $F_l\le\|V\|_{\op}+n\Lambda$. The norm of $V$ has the same Lipschitz bound, and expectation at most $n E_*$, where $E_*=3g+\sqrt{\Tr D_*}$, by the single-axis estimate of \textup{[\BookPlace{N004}{N004}]}. By Gaussian concentration it suffices to use
+\begin{equation}\label{eq:L}
+ L^2=1+M_n^2+n(E_*+\Lambda).
+\end{equation}
+
+\begin{proposition}\label{prop:finite}
+Construct \eqref{eq:matrix} with $\eta_i=1$ at every stage and $L$ as in \eqref{eq:L}. In the terminal matrix truncate at total order $R$, counting each occurrence from $V$ once and each source pair twice. It suffices to take the smallest integer $R$ satisfying
+\begin{equation}\label{eq:R}
+ R\log 2\ge n+2n E_*+4n\Lambda+2L^2+2\pi L\sqrt{D_l}.
+\end{equation}
+If $\widetilde{\mathcal F}$ is the resulting value, then
+\begin{equation}\label{eq:finite}
+ \left|\log 2+\widetilde{\mathcal F}/n-F_n(a,T,r)\right|
+ \le \frac{2e^{-n}+2\sum_{i=0}^l m_{i+1}^{-1}}{n}.
+\end{equation}
+At fixed sources and fixed masses the maximum polynomial degree is $O(n\log^2(2n))$ and $R=O(n\log(2n))$.
+\end{proposition}
+\begin{proof}
+Expand the gap exponentials in powers of $V$. For the norm majorant their gap lengths add to one. Multiplying all terms of order $k$ by $2^k$ therefore gives the majorant $\exp(2\|V\|_{\op}+4n\Lambda)$ for the normalized trace. The omitted part is bounded in absolute value by $2^{-R}$ times this majorant. The coefficients are real by the auxiliary representation with real scaling of $V$ and scaling of $S$ by its square. Applying \eqref{eq:tilt} to every normalized polynomial in the terminal space proves an operator error at most $e^{-n}$. The exact terminal matrix dominates the identity, so the truncation lies between $e^{-2e^{-n}}B_l$ and $e^{2e^{-n}}B_l$. Apply Theorem~\ref{thm:hierarchy}. Finally, $L=O(\sqrt n)$ and with $\eta_i=1$, if $\sqrt d=O(\sqrt n\log(2n))$, the defining condition for $K$ is met at $O(\log(2n))$. Induction in \eqref{eq:degree} proves the asserted orders.
+\end{proof}
+
+For clarity the entries in Proposition~\ref{prop:finite} can be generated without any many-spin exponential. Take two product Hermite basis elements on the Gaussian coordinates. For each retained term expand every $V$ as a sum of its bond and field summands, with the appropriate matrix entries of $\Delta_j^{1/2}$. For each Gaussian coordinate with Hermite indices $u,v$ and $k$ occurrences take the scalar moment $\E[h_u(X)h_v(X)X^k]$, using normalized Hermite polynomials and a univariate standard Gaussian. Every bond uses the same coordinate on its two endpoints, independent of the axis in that occurrence. Multiply the normalized traces of the ordered Pauli words separately on every site. The remaining deterministic integrals are over finitely many ordered simplices with polynomial factors from the gaps and exponential factors from the modes. This is finite scalar data. Permutations of sites commute with the matrices and the inclusions. One can therefore use only invariant polynomials with the field Hermite indices attached to vertices, keeping vertices with field marks even when no bond is incident. This conclusion also follows by induction from the constant vector in \eqref{eq:matrix}.
+
+\section{Simultaneous response selection}\label{sec:selection}
+
+We give the consequence for the matrix selection in \textup{[\BookPlace{N025}{N025}]}. This section uses the convergence and support theorems cited below, which are independent of Theorems~\ref{thm:op} and \ref{thm:hierarchy}. Fix $\beta>0$. Use the real Hilbert space of Hermitian kernels with $C(1-t)=C(t)^{\mathsf T}$, inner product $[C,\overline U]$ and bilinear pairing $[C,U]=\int_0^1\sum_{\alpha,\rho} C_{\alpha\rho}(t)U_{\alpha\rho}(t)\dd t$. Use ordinary real $L^2$ with the integrated Frobenius inner product for symmetric matrix paths.
+
+The sourced limit $F(a,T,r)$ exists by \textup{[\BookPlace{P185-t1.1}{P185}, Theorem 1.1]} with physical coefficient $S/a$ in that convention. At every choice of strictly positive amplitudes in a finite source family, \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1(3) and Section 2]} supplies one admissible pair $(C,Q)$ such that
+\begin{align}
+ (C,Q)&=(\mathcal T,\mathcal Q)(T+aC,r+aQ),\label{eq:tag}\\
+ F(a,T,r)&=\Psi(T+aC,r+aQ)-\frac a4([C,C]-\|Q\|^2),\label{eq:score}\\
+ \ell&=\frac14([C,C]-\|Q\|^2)\dd a
+       +\frac12[C,\dd T]-\frac12\langle Q,\dd r\rangle .\label{eq:slope}
+\end{align}
+Here $\Psi$ is the one-site log recursion with ordinary trace, residual pair coefficient equal to half the total kernel minus half the path endpoint, and no bonds. The two outputs are the uncentered thermal two-point function and the cut second moment of the conditional magnetization as defined in \textup{[\BookPlace{P183}{P183}]}. The formula for $\ell$ is a lower supporting differential up to quadratic error. The source and temperature directions are all imposed on that same pair. The kernel and its residual $C-Q(1-)$ are physical, $\|C\|_2\le3$, and $Q$ is nondecreasing positive semidefinite with $\Tr Q(1-)\le1$. We use the relative compactness, continuity of the score and closedness of the tagged equations from \textup{[\BookPlace{P183-s2}{P183}, Section 2]}, which allow an endpoint drop in the path. We use no statement of path minimality.
+
+Choose physical modes $U_i$ of norm at most one whose real span is dense, beginning with six constant modes spanning the symmetric matrices. Such a list is obtained by taking dense frequencies and polarizations. Indeed real polarization spans the even symmetric entries times the hyperbolic cosines, and differences with conjugate polarizations span the odd skew entries times the hyperbolic sines. Differentiating at zero frequency in the closed span gives the corresponding even and odd polynomials. Choose $V_i(u)=B_i\1_{\{u\ge t_i\}}$ with $B_i$ rank-one orthogonal projections spanning the symmetric matrices at each of a countable dense set of $t_i\in(0,1)$, so their span is dense as well.
+
+For $m\ge6$ let $E_m$ be the product of the spans of $\overline U_i$ and of $V_i$ through $m$. Use the linear operator
+\begin{equation*}
+ L_m(C,Q)=\big([C,U_i],\ [C,B_i]-\langle Q,V_i\rangle\big)_{i\le m}.
+\end{equation*}
+It is injective on $E_m$, as the constant directions determine $[C,B_i]$. Let $L_m^+$ be its least squares inverse into $E_m$. Put $S=\sum_{i\le m}u_i^2 U_i$, $r=\sum_{i\le m}v_i^2V_i$, $T=S+r(1-)$ and $w=(u_i,v_i)_{i\le m}$. Take the grid in $[1/(2m),1/m]^{2m}$ with $J=\lceil 16m^2(1+\|L_m^+\|_{\op})\rceil$ equally spaced interior points in each coordinate, adding the endpoints.
+
+At fixed $m$ and size $n$, compute $f_n(w)=\log2+\widetilde{\mathcal F}/n$ on this grid by Proposition~\ref{prop:finite}. In each interior point form the forward and backward slopes $s_i^\pm$ of $f_n$ between nearest grid neighbors in coordinate $i$. Minimize $\sum_{i=1}^{2m}(s_i^+-s_i^-)$ over interior points and use any minimizer to output
+\begin{equation}\label{eq:reconstruct}
+ L_m^+\left(\frac{s_i^++s_i^-}{2w_i}\right)_{i=1}^{2m}.
+\end{equation}
+
+\begin{corollary}\label{cor:selection}
+At each $m$ take any accumulation point of \eqref{eq:reconstruct} as $n\to\infty$. The resulting sequence is relatively compact as $m\to\infty$. Each of its limit points is an admissible pair satisfying \eqref{eq:tag} and \eqref{eq:score} at $T=r=0$, with $F(a,0,0)=p(\beta)$. For this same pair $g([C,C]-\|Q\|^2)/8\in\partial_\beta p(\beta)$.
+\end{corollary}
+\begin{proof}
+At fixed $m$ the whole finite grid converges to $f(w)=F(a,T,r)$ by \eqref{eq:finite} and \textup{[\BookPlace{P185}{P185}]}. Passing through a constant subsequence of grid points gives a minimizer of the limiting width. We recall the argument of \textup{[\BookPlace{N025}{N025}]} for this limiting grid. The exact limit is convex in the amplitudes by the auxiliary spin realization, linear entry of each amplitude in a separate group and H\"older's inequality through the recursion. At a common mass one uses independent standard three-vectors $\xi_i$ and sums $v_i B_i\xi_i$ for the corresponding indices. This realizes the required covariance with linear amplitudes even at coinciding masses. The supporting differential \eqref{eq:slope} therefore gives simultaneous subgradient entries $w_i L_m(C,Q)_i$. All are at most $4/m$ in absolute value. By testing both ends, the same bounds hold on every grid slope. The sum of widths on a coordinate line telescopes to at most $8/m$. Hence the minimum total width is at most the average $16/J$. At the minimizing point the simultaneous subgradient lies between both slopes in every coordinate. Dividing the midpoint errors by $w_i$ shows that \eqref{eq:reconstruct} in the limit differs from the orthogonal projection of $(C,Q)$ by at most $16m\|L_m^+\|_{\op}/J\le1/m$.
+
+Those projections converge to the identity uniformly on the relatively compact family of admissible pairs. The sources vanish as $m\to\infty$. Passing to the limit in \eqref{eq:tag} and \eqref{eq:score} gives the two claims by the stated hypotheses. The same support in the $\beta$ direction gives a subgradient there by convexity and $\mathrm d a/\mathrm d\beta=g/2$. Pass to the limit in its inequality at each fixed positive test temperature using continuity in the sources. This proves the last assertion.
+\end{proof}
+
+The order of limits matters in Corollary~\ref{cor:selection}. At fixed grid the matrices use one spin copy, with no small-power extrapolation. The convergence of the sourced pressures on a refining grid has no established effective modulus here. The argument selects pressure-bearing pairs in the sense stated and does not prove uniqueness, reality or the scalar conjecture.
+
+
+\end{document}

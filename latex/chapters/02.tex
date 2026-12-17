@@ -1,0 +1,225 @@
+\chapter{One spin, one bond and two replicas}\label{ch:02}
+
+Pick two sites uniformly at random. How much information about the state can one obtain by testing whether the two spins form a singlet? If we keep only the average of the answers, a small total spin imposes a strong constraint. We shall see that one can get a different answer by making the test twice, on the same two sites in two independent preparations of the state. The order of the averages in this question is central to the study of a spin glass.
+
+We begin with a calculation on two sites, then introduce the measurement used throughout the book. In Section~\ref{02:graphs} we show how to recover the law of all the overlaps from joint singlet tests. The last section explains what this procedure discards if each replica is used only once.
+
+\section{The exchange operator}\label{02:exchange}
+\symdef{02:algebra}The Hilbert space of $N$ spins is $\mathscr H_N=(\C^2)^{\otimes N}$. We write $\mathfrak A_N=\operatorname{End}(\mathscr H_N)$ and use the traces
+\begin{equation*}
+ \Tr X=\sum_{j=1}^{2^N} X_{jj}
+ \qquad\text{and}\qquad \tau_N(X)=2^{-N}\Tr X.
+\end{equation*}
+The sum is in any orthonormal basis. A state is given by a positive semidefinite $\rho\in\mathfrak A_N$ of ordinary trace one. Its expectation of $X$ is $\langle X\rangle_\rho=\Tr(\rho X)$. For a matrix $X$ on one spin, $X_p$ denotes its action on the $p$th factor, with identity on all others. In the ordered basis $\uparrow,\downarrow$ put
+\begin{equation*}
+ \sigma^1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma^2=\begin{pmatrix}0&-\mathrm i\\\mathrm i&0\end{pmatrix}
+ \quad\text{and}\quad
+ \sigma^3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation*}
+The Pauli matrices have square $I$. Distinct matrices anticommute and $\sigma^1\sigma^2=\mathrm i\sigma^3$, with the same formula under cyclic permutation. The physical spins are $S^a=\sigma^a/2$.
+
+\symdef{02:words}It will be convenient to allow a fourth letter $\sigma^0=I$. A string $\mathtt w=(w_1,\ldots,w_N)$ with $w_p\in\{0,1,2,3\}$ determines $\sigma^{\mathtt w}=\prod_p\sigma_p^{w_p}$. The superscript at a site indexes a matrix. Factorization of $\tau_N$ gives
+\begin{equation}\label{02:pauliexp}
+ \tau_N\big((\sigma^{\mathtt v})^*\sigma^{\mathtt w}\big)=\1_{\{\mathtt v=\mathtt w\}},
+ \qquad
+ X=\sum_{\mathtt w}\tau_N(\sigma^{\mathtt w}X)\,\sigma^{\mathtt w}.
+\end{equation}
+Indeed the first assertion reduces to the one-spin traces, and there are $4^N=\dim\mathfrak A_N$ strings. When $X=X^*$ the coefficients are real by cyclicity. This gives a real coordinate system for Hermitian operators of arbitrary rank.
+
+\symdef{02:swap}For distinct $p,q$ set
+\begin{equation}\label{02:D}
+ D_{pq}=\sum_{a=1}^3\sigma_p^a\sigma_q^a
+ \qquad\text{and}\qquad B_{pq}=S_p\cdot S_q=D_{pq}/4.
+\end{equation}
+Write $U_{pq}$ for the unitary that interchanges factors $p,q$, and $\Pi^-_{pq}$ for the projection onto the antisymmetric space of these factors. We have
+\begin{equation}\label{02:flip}
+ D_{pq}=2U_{pq}-I=I-4\Pi^-_{pq},\qquad D_{pq}^2=3I-2D_{pq}.
+\end{equation}
+To check the first identity, on $\uparrow\uparrow$ and $\downarrow\downarrow$ the first two summands of $D_{pq}$ cancel and the third is one. On the remaining two basis vectors the first two each interchange them and the third is minus one. Now $U_{pq}^2=I$ gives the second identity. The exceptional eigenvalue $-3$ of $D_{pq}$ belongs to the singlet $(\uparrow\downarrow-\downarrow\uparrow)/\sqrt 2$. The eigenspace for $1$ is the triplet.
+
+For two spins in the field $xB_{12}$ the exact answer is
+\begin{equation}\label{02:two}
+ \Tr e^{xB_{12}}=3e^{x/4}+e^{-3x/4},
+ \qquad \langle D_{12}\rangle=\frac{3(e^x-1)}{3e^x+1}.
+\end{equation}
+We obtain the second expression by logarithmic differentiation. Notice the asymmetry between a large positive bond and one of the same magnitude with a negative sign. In a product state the answer for $D_{12}$ is the dot product of two unit-ball vectors and belongs to $[-1,1]$. The singlet shows just how far one bond can depart from this interval.
+
+There is a useful constraint on the simultaneous behavior of all bonds. Set $\boldsymbol J=\sum_p\boldsymbol S_p$, where a bold letter denotes the list of three components and the square of a list means the sum of the squares. Expanding $\boldsymbol J^2$ gives
+\begin{equation}\label{02:sum}
+ \sum_{p<q}\langle D_{pq}\rangle_\rho
+     =2\langle\boldsymbol J^2\rangle_\rho-\frac{3N}2 .
+\end{equation}
+Thus if $\langle\boldsymbol J^2\rangle_\rho=o(N^2)$, the average exchange tends to zero. The average \emph{squared} exchange expectation will be our first test of glass order.
+
+\section{Ordered insertions}\label{02:insertions}
+Put $K=K^*\in\mathfrak A_N$ and $\rho=e^K/\Tr e^K$. For a list $X_1,\ldots,X_k$ and times $1\ge t_1\ge\cdots\ge t_k\ge0$, write
+\begin{equation}\label{02:times}
+ \langle X_1(t_1)\cdots X_k(t_k)\rangle_K
+ =\Tr\left(\rho^{1-t_1}X_1\rho^{t_1-t_2}X_2\cdots X_k\rho^{t_k}\right).
+\end{equation}
+Here the subscript $K$ specifies a Gibbs expectation. The order at ties is the order of the list. The distinction matters already at one site. In the tracial state $\tau_1(\sigma^1\sigma^2\sigma^3)=\mathrm i$.
+
+\begin{lemma}[Ordered trace estimate]\label{02:ordered}
+The absolute value of \eqref{02:times} is at most $\prod_j\|X_j\|_{\op}$. With $V=V^*$,
+\begin{equation}\label{02:dyson}
+ \frac{\Tr e^{K+zV}}{\Tr e^K}
+ =1+\sum_{k\ge1} z^k\!
+ \int_{1>t_1>\cdots>t_k>0}
+ \langle V(t_1)\cdots V(t_k)\rangle_K\,\mathrm d t_1\cdots\mathrm d t_k
+\end{equation}
+for every complex $z$, with absolute convergence uniform on compact sets.
+\end{lemma}
+\begin{proof}
+Use the Schatten norms for ordinary trace. The factor $\rho^s$ has norm one at exponent $1/s$, with exponent infinity when $s=0$. The exponents of $\rho$ sum to one. The trace H\"older inequality gives the bound. For the expansion differentiate $e^{(t-s)K}e^{s(K+zV)}$ in $s$ and integrate from zero to $t$. We obtain
+\begin{equation*}
+ e^{t(K+zV)}=e^{tK}+z\int_0^t e^{(t-s)K}V e^{s(K+zV)}\dd s .
+\end{equation*}
+Iterate this identity at $t=1$. At fixed dimension the operator norm of the remainder after $k$ insertions is bounded by $e^{\|K\|_{\op}+|z|\|V\|_{\op}}(|z|\|V\|_{\op})^{k+1}/(k+1)!$. Taking the trace gives \eqref{02:dyson}. The trace bound gives the useful dimension-free bound $\|V\|_{\op}^k/k!$ for its $k$th coefficient.
+\end{proof}
+
+\symdef{02:duhamel}The derivative of $\log\Tr e^{K+xV}$ at zero is $\langle V\rangle_\rho$. For its second derivative define
+\begin{equation*}
+ (X,Y)_\rho=\int_0^1\Tr(\rho^{1-t}X^*\rho^tY)\dd t .
+\end{equation*}
+By cyclicity the two-insertion trace for $V$ depends only on the time difference $s$ and is invariant under $s\mapsto1-s$. The integral over the simplex is therefore the integral on $[0,1]$ with weight $1-s$, or half the unweighted integral. It follows that
+\begin{equation}\label{02:kubo}
+ \left.\frac{\mathrm d^2}{\mathrm d x^2}\log\Tr e^{K+xV}\right|_{x=0}
+   =(V,V)_\rho-\langle V\rangle_\rho^2 .
+\end{equation}
+In an eigenbasis of $\rho$ with eigenvalues $p_i$, we have
+\begin{equation}\label{02:mean}
+ (V,V)_\rho=\sum_{i,j}|V_{ij}|^2\int_0^1 p_i^{1-t}p_j^t\dd t .
+\end{equation}
+The terms with $i=j$ alone dominate $\langle V\rangle_\rho^2$. Bounding the weighted geometric mean by the weighted arithmetic mean and integrating gives
+\begin{equation}\label{02:convex}
+ \langle V\rangle_\rho^2\le (V,V)_\rho\le \langle V^2\rangle_\rho .
+\end{equation}
+Equality in the upper bound requires $V_{ij}=0$ whenever $p_i\ne p_j$. In particular it is equivalent to $[K,V]=0$. Even for a two-point observable one has to decide which of the two quantities in the upper bound enters a derivative. We will encounter the difference again in Chapter~\ref{ch:23}.
+
+\section{A classical record of a quantum state}\label{02:measure}
+
+The measurement below is the local random Pauli measurement used in classical shadow estimation \cite{HKP}. We retain the three linear estimators at each site in order to multiply observations made on independent copies. For a spin-overlap tensor in the classical short-range Heisenberg glass see \cite[Section~II]{HK}.
+\symdef{02:effects}At each site choose an axis uniformly among the three axes and measure the corresponding Pauli matrix. Record $y=\pm 3 e_a\in\R^3$. The six positive operators that specify the probabilities are
+\begin{equation}\label{02:effects}
+ E_{\pm 3e_a}=\frac{I\pm\sigma^a}{6},\qquad
+ \sum_y E_y=I\quad\text{and}\quad \sum_y y^a E_y=\sigma^a.
+\end{equation}
+The record $(y_p)_{p\le N}$ has probability $\Tr(\rho\bigotimes_{p=1}^N E_{y_p})$. This gives an ordinary probability law even for entangled $\rho$. By the last identity, moments using at most one component at each site give all coefficients of $\rho$ in \eqref{02:pauliexp}, up to the factor $2^{-N}$. Consequently the distribution of the record determines the state.
+
+For repeated observations in a single record one must use the same $y_p$ at that site. For instance $\sum_y(y^a)^2 E_y=3I$, whereas $(\sigma^a)^2=I$. More generally, a product of $l\ge1$ components gives zero if two unequal axes occur, and $3^{l-1}$ times $I$ or $\sigma^a$ if all axes are $a$, according as $l$ is even or odd. These elementary rules are useful for calculating the finite-size errors in replica formulas.
+
+\symdef{02:overlap}Take copies of the state, called replicas, sampled independently conditional on $\rho$. In the Gibbs case we use the same bonds in all of them. With the first index of a record denoting a site and the second a replica put, for $i\ne j$,
+\begin{equation}\label{02:replica}
+ R_{ij}=\frac1N\sum_{p=1}^N y_{p,i}y_{p,j}^{\mathsf T},
+ \qquad Z_{ij}=\frac{\|R_{ij}\|_{\mathrm F}^2}3
+ \quad\text{and}\quad M_N=\langle Z_{12}\rangle_\rho .
+\end{equation}
+We also use $\langle\cdot\rangle_\rho$ for expectation of measured replicas. The squared Frobenius norm is the sum of the squares of the nine entries. The notation $Z_{ij}$ has two replica indices, whereas $Z_N$ denotes a partition function.
+
+\begin{proposition}[Two singlet tests]\label{02:singlet}
+For any state,
+\begin{equation}\label{02:M}
+ M_N=\frac{27}{N}+\frac{2}{3N^2}\sum_{p<q}
+        (1-4\langle\Pi^-_{pq}\rangle_\rho)^2 .
+\end{equation}
+For a positive integer $k$ and $N\ge2k$, let $\iota$ be uniform over injections of $\{1,\ldots,2k\}$ into the sites. Then uniformly in $\rho$,
+\begin{equation}\label{02:matching}
+ \langle Z_{12}^k\rangle_\rho
+ =3^{-k}\E_\iota\left(\Tr\rho\prod_{l=1}^k
+       D_{\iota(2l-1),\iota(2l)}\right)^2+O_k(N^{-1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Independence of the two preparations gives the identity
+\begin{equation*}
+ 3^k\langle Z_{12}^k\rangle_\rho
+   =N^{-2k}\sum_{p_1,\ldots,p_{2k}}
+       \left\langle\prod_{l=1}^k y_{p_{2l-1}}\cdot y_{p_{2l}}\right\rangle_\rho^2 ,
+\end{equation*}
+where the expectation inside the square uses a single record. For $k=1$ the terms with equal sites are $9^2$. The others give squared exchange expectations by \eqref{02:effects}. Use \eqref{02:flip} to conclude. In general each summand is at most $9^{2k}$. The fraction with a coincidence is at most $\binom{2k}{2}/N$. Conditioning on the complement gives \eqref{02:matching}, since on that event each occurrence uses a fresh spin in each preparation.
+\end{proof}
+
+\begin{example}\label{02:ex}
+Under the tracial state the records have independent symmetric signs, so distinct-site terms average to zero and $M_N=27/N$. For the two-spin state of \eqref{02:two} we get
+\begin{equation*}
+ M_2=\frac{27}{2}+\frac16\left(\frac{3(e^x-1)}{3e^x+1}\right)^2 .
+\end{equation*}
+If one axis were chosen for all sites in a copy, the operator for $y_p\cdot y_q$ at distinct sites would be $3D_{pq}$, since each of the three common axes has probability $1/3$. The second term would then be multiplied by nine.
+\end{example}
+
+There are two experiments that it is easy to confuse. In \eqref{02:matching} we use one matching of $2k$ sites in each of two replicas. In the second experiment we use $k$ independent pairs of replicas conditional on $\rho$, obtaining
+\begin{equation}\label{02:disjoint}
+ \left\langle\prod_{l=1}^k Z_{2l-1,2l}\right\rangle_\rho=M_N^k .
+\end{equation}
+For $k=2$ the difference between the two moments before disorder averaging is exactly the conditional variance of $Z_{12}$. Chapter~\ref{ch:16} studies the disorder fluctuations that remain in \eqref{02:disjoint}.
+
+\section{Colored cycles}\label{02:graphs}
+The Hamiltonian commutes with simultaneous proper spin rotations. It is also invariant under the antiunitary time reversal $(\mathrm i\sigma^2)^{\otimes N}\mathsf K$, where $\mathsf K$ is complex conjugation in the displayed spin basis. Indeed the latter sends each Pauli matrix to its negative. Both symmetries are preserved by real functions of the Hamiltonian, including the polynomial densities of Chapter~\ref{ch:10}. They have a concrete consequence for measurement.
+
+\symdef{02:graph}Consider a finite loopless multigraph $\mathsf G$ whose edges are colored by replica labels, with incident edges of different colors. Write $E_i(\mathsf G)$ for the edges of color $i$. With $\iota$ a uniform injection of its vertices into the sites, define
+\begin{equation*}
+ C_{\mathsf G}(\rho)=\E_\iota\prod_i
+   \left(\Tr\rho\prod_{ab\in E_i(\mathsf G)}D_{\iota(a)\iota(b)}\right).
+\end{equation*}
+Each factor uses commuting measurements because the edges of one color form a matching.
+
+\begin{theorem}\label{02:cycles}
+Suppose $\rho$ is invariant under rotations and time reversal. Every degree-$d$ overlap moment is a rational linear combination of $C_{\mathsf G}(\rho)$ with at most $d$ vertices, including the empty graph, and every vertex of even degree. The coefficients may depend on $N$. Up to $O_d(1/N)$, only unions of cycles are needed, with coefficients independent of $N$. Conversely, for a union of cycles on $d$ vertices,
+\begin{equation}\label{02:loop}
+ C_{\mathsf G}(\rho)=
+ \left\langle\prod_{\text{cycles}}\tr(R_{i_1i_2}\cdots R_{i_{l-1}i_l}R_{i_li_1})\right\rangle_\rho
+ +O_d(1/N),
+\end{equation}
+where $i_1,\ldots,i_l$ are the consecutive edge colors around a cycle. Convergence of all disorder-averaged cycle tests is equivalent to weak convergence of the measured overlap array after averaging over disorder. The two limits determine each other.
+\end{theorem}
+\begin{proof}
+Take first an expectation of one Pauli matrix on each of $h$ distinct sites in one replica. This is a real tensor, since all these operators commute. It is invariant under proper rotations and vanishes in odd degree by time reversal. Therefore it is invariant under the full orthogonal group. This reasoning applies to the spin tensor. Rotating the six directions in \eqref{02:effects} need not preserve the finite distribution of the records.
+
+For even $h$ average the tensor under a Haar orthogonal matrix. To see the contractions that result, generate the rows successively by sampling uniformly on the unit sphere perpendicular to the preceding rows. For a uniform vector in a $b$-dimensional subspace with orthogonal projection $P$, its $2l$-point tensor is
+\begin{equation*}
+ \frac{1}{b(b+2)\cdots(b+2l-2)}
+ \sum_\pi\prod_{\{a,c\}\in\pi}P_{j_a j_c},
+\end{equation*}
+the sum being over all pairings. This follows by taking a standard Gaussian in the subspace, applying the Gaussian moment formula and dividing by the $2l$th moment of its length, independent of the direction. Integrate the rows in reverse order. At each step expand $P$ as $I$ minus the sum of the preceding row projections. The result pairs the original tensor slots by Kronecker deltas with rational coefficients. Each contracted pair gives an exchange.
+
+Expand a product of $d$ entries of the $R_{ij}$ and partition the $d$ site indices according to equality. At each resulting vertex in each replica the rule following \eqref{02:effects} leaves at most one Pauli matrix. A vertex used $s$ times has $2s$ component requests over all replicas. Hence the number of replicas in which an odd number survives is even. Contracting in each replica as above gives precisely graphs of the stated type. For $h$ vertices the coefficient from site assignments is $N(N-1)\cdots(N-h+1)/N^d$. Impossible assignments contribute zero.
+
+All sites are distinct except on a fraction at most $\binom d2/N$. On distinct sites every vertex has degree two, and the bound $|y|=3$ controls the error uniformly. Expanding the traces around each cycle in \eqref{02:loop} gives, at every vertex, a record from each incident color. Along every edge the two records in its color are contracted. Distinct sites once again give the spin expectations, and the same error estimate applies. Finally the entries of the overlap array belong to $[-9,9]$. Polynomial approximation on every finite product of these intervals gives the last assertion.
+\end{proof}
+
+\subsection{Random counts}
+
+We record an estimate for the random number of spins used by the polynomial variational principle. Let $T>0$ and, given $T$, let $N$ have Poisson law of mean $T$. Given $N,T$ we may use any random rotation and time reversal invariant state. Set $C_{\mathsf G}=0$ if $N<d$ and $R_{ij}=0$ if $N=0$. Write $P_{\mathsf G}(R)$ for the product of traces in \eqref{02:loop}. With $b=\E T^{-1}<\infty$,
+\begin{equation}\label{02:poisson}
+ \left|\E\left\langle P_{\mathsf G}\left(\frac N{1+T}R\right)\right\rangle_\rho
+      -\E C_{\mathsf G}(\rho)\right|\le C_d(\sqrt b+b).
+\end{equation}
+In fact the matching error in \eqref{02:loop} is bounded by $C_d/(1+N)$ at every count, including the small ones. Conditional on $T=t$ its mean is at most $C_d(1-e^{-t})/t$. For $W=N/(1+t)$ we have $\E[(W-1)^2\mid T=t]=1/(1+t)$ and all fixed conditional moments of $W$ are bounded uniformly in $t$, by the Poisson factorial moments. Factor $W^d-1$ and use Cauchy--Schwarz to bound the conditional mean of $|W^d-1|$ by $C_d/\sqrt{1+t}$. Boundedness of $P_{\mathsf G}(R)$ and Jensen's inequality give \eqref{02:poisson}.
+
+For the law weighted by $q^2T^2$ in Chapter~\ref{ch:11}, $b=b_q$. With the conditional Gibbs state at exponent $\beta A_N/w$ and $T=w^2$, the first expectation in \eqref{02:poisson} is exactly $J^*_{q,P_{\mathsf G}}$ in Theorem~\ref{13:readout}, provided $q=Q(T)$ is divisible by $(1+T)^d$. That theorem specifies the moment condition under which an optimizing polynomial trial can stand in for this expectation. In the original model at fixed count, for $k$ disjoint two-edge cycles each colored $1,2$, the test is the average of the squared matching expectations on the right of \eqref{02:matching} before division by $3^k$. Write $q_{\mathrm{sc}}$ for the scalar path of Theorem~\ref{15:physical}. In its regime the disorder average of this test divided by $3^k$ tends to $\int_0^1 q_{\mathrm{sc}}(v)^{2k}\dd v$. Indeed the orthogonal factors cancel in the Frobenius norm. Since $q_{\mathrm{sc}}$ is nonnegative and nondecreasing, these matchings determine it almost everywhere by the moment problem on a compact interval and quantile inversion.
+
+\section{Why a replica must sometimes be used twice}\label{02:four}
+The simple cycle with colors $1,2,\ldots,k$ uses only two-site expectations in each copy. No collection of such tests on disjoint replica labels can recover a general fourth overlap moment. The following example exhibits this loss of information even for polynomial states of a common exchange Hamiltonian.
+
+Partition $4m$ sites into blocks $A,B,C,D$ of equal size $m$. Restrict each block to its symmetric spin $s=m/2$ space. On $AB$ let $\rho_+$ and $\rho_-$ be the normalized projections onto total spin $m$ and zero. Both spaces occur once in the decomposition of two spin-$s$ representations. Indeed, the weight-$m$ space has dimension one and the multiplicity of spin zero is the difference between the dimensions of the weight-zero and weight-one spaces, $(m+1)-m=1$. The reduction of either state to one block is the identity divided by $m+1$, by rotation invariance. Use the same construction on $CD$. For a fair sign $\eta$, compare
+\begin{equation*}
+ \rho_{\mathrm{same}}=\E(\rho_\eta\otimes\rho_\eta)
+ \quad\text{and}\quad
+ \rho_{\mathrm{ind}}=(\E\rho_\eta)\otimes(\E\rho_\eta).
+\end{equation*}
+Tracing out any block erases its sign. All marginals supported on three of the blocks agree. Each simple cycle uses at most two readouts in each copy. Its expectation, including any coincident sites, therefore agrees for the two states, as do products of such cycles with disjoint sets of colors. The two energies agree for every exchange Hamiltonian, and both entropies per site vanish in the limit since the support dimension is at most $(m+1)^4$. The two states can even be obtained as normalized squares of polynomials in a common deterministic exchange Hamiltonian. Indeed the six squared total spins of the four blocks and the two pairs of blocks commute and have rational spectra. A linear combination with rationally independent coefficients separates their joint eigenvalues. Subtract its scalar part. What remains is a sum of exchanges by \eqref{02:sum}. Each density is scalar on its joint eigenspaces, so one may interpolate its positive square root on the finite spectrum.
+
+For $p\in A$ and $q\in B$, permutation symmetry and addition of angular momentum give
+\begin{equation*}
+ c_\pm=\Tr\rho_\pm D_{pq}
+   =\frac{2}{m^2}\big(j_\pm(j_\pm+1)-2s(s+1)\big),
+ \qquad j_+=m\quad\text{and}\quad j_-=0.
+\end{equation*}
+Thus $c_+=1$ and $c_-=-1-2/m$. Put $a=\E c_\eta$ and $b=\E c_\eta^2$. In the fourth Frobenius moment, only assignments using every block can distinguish the two states. There are eight orders pairing $AB$ and $CD$, with one-copy expectations $b$ and $a^2$, respectively. In the other sixteen orders the expectations are divided by three, since the two-site tensor at fixed sign is $(c_\eta/3)I$. Each order has $m^4$ assignments. Squaring gives
+\begin{equation*}
+ \langle\|R_{12}\|_{\mathrm F}^4\rangle_{\mathrm{same}}
+ -\langle\|R_{12}\|_{\mathrm F}^4\rangle_{\mathrm{ind}}
+ =\frac{8+16/9}{4^4}(b^2-a^4)\ \longrightarrow\ \frac{11}{288}.
+\end{equation*}
+This example uses deterministic couplings and unrestricted spectral weights. Whether an equilibrium identity rules out a given contraction in the Gaussian glass is a further mathematical question.

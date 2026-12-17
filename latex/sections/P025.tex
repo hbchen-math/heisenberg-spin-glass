@@ -1,0 +1,384 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{I_3}
+\newcommand{\I}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\hnote}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\wh}{\widehat}
+
+\title[Inverting the spectral chains]{Inverting the bond chains of a thermal mixture in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P025}\par\smallskip
+{\raggedright\Large\bfseries Inverting the bond chains of a thermal mixture in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a rigidity theorem for matrix overlap paths and physical thermal kernels. If all diagonal bond chains agree with those of a nonstatic scalar pair with no initial jump, both the matrix kernel and the path agree with that pair. The proof isolates high imaginary-time frequencies from the signed matrix moments, even for a complex physical kernel. We combine this result with signed polynomial pressure probes and a simultaneous reweighting of the unperturbed array. Under the inputs this identifies the empirical unperturbed two-mark thermal kernel for every size subsequence through $\beta=7.2$. It also gives an exact formula and a conditional identity for the square of the unperturbed overlap in the glass phase. The reweighting needed for path identification can change the overlap law.
+\par\endgroup\smallskip
+
+
+\section{Results}
+Let $W$ be the real symmetric matrix with zero diagonal and independent entries $G_{ij}/\sqrt N$ above it, $G_{ij}$ standard Gaussian. Let $g=\beta/4>0$ and use
+\[
+ K_N=g\sum_{i<j} W_{ij}\s_i\cdot\s_j,\qquad
+ \rho_N=e^{K_N}/\Tr e^{K_N}
+\]
+with the Pauli vector at site $i$. We use two groups of inputs.
+\begin{enumerate}
+ \item For the original system use the thermal mixture theorem of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}, the array representation and the simultaneous reweighting arguments of \textup{[\BookPlace{P225-s2}{P225}, Sections 2, 6--7]}, and the localized static chain inequalities of \textup{[\BookPlace{P123-s2}{P123}, Section 2]}. These include the scalar and vector overlap theorems used in those papers. In the reweighting argument we need only the part deduced from auxiliary tilt invariance, without invariance under cavity addition.
+ \item For the pressure sensitivities use \textup{[\BookPlace{P181-t1.1}{P181}, Theorem 1.1]} and its inputs. For the numerical interval use the reality bound of \textup{[\BookPlace{P136-s7}{P136}, Section 7]}, the scalar selection and strict separation at the pressure in \textup{[\BookPlace{P135}{P135}, \BookPlace{P178}{P178}]} and their inputs. These probabilistic and interval statements are conditional on the cited results. The matrix inverse result below is independent of them.
+\end{enumerate}
+
+A thermal array is any limit in the mixture theorem along any subsequence. Its observations are the same-replica physical two-mark kernels $B_i(t)$ and the distinct-replica two-mark matrices $R_{ij}$ for $i\ne j$. Here $i,j$ as replica labels are independent of the site indices in the finite system. Each observation has a fixed site and products are evaluated with distinct sites. Conditional on a random directing measure $\eta$, the labels $(B_i,X_i)$ are independent with common law $\eta$, $X_i:\R^3\to\ell^2$, and
+\[
+ R_{ij}=X_i^*X_j,\qquad X_i^*X_i\preceq J(B_i).
+\]
+Here $J$ denotes the static spectral atom. The physical kernels have the form
+\begin{equation}\label{kernel}
+ B(t)=\int_{[0,\infty)}
+ \frac{ e^{x(1/2-t)}(R+\I T)(\dd x)+
+        e^{-x(1/2-t)}(R-\I T)(\dd x)}
+      {2\cosh(x/2)}
+\end{equation}
+where $R+\I T$ is a positive Hermitian matrix measure, $R$ real symmetric, $T$ real skew, $T(\{0\})=0$. Here $R$ without subscripts denotes a measure. Write $J(B)=R(\{0\})$, $M=\int_0^1 B(t)\dd t$, $\wh B(k)=\int_0^1 e^{-2\pi\I k t}B(t)\dd t$. We take $\operatorname{Re}B(0+)=\Id$.
+
+For a path $Q:[0,1)\to\R^{3\times3}$ right continuous and nondecreasing in positive semidefinite order with $0\preceq Q\preceq D=Q(1-)\preceq J(B)$, put $A_0=M$, $p_0=Q$. The diagonal chain matrices $\Theta_n(B,Q)$ are those of \textup{[\BookPlace{P181-s1}{P181}, Section 1]}. Explicitly,
+\begin{align}
+ A_{n+1}&=M A_n-\int_0^1 Qp_n,\label{A}\\
+ p_{n+1}(a)&=M p_n(a)+Q(a)A_n-\int_0^a Qp_n-aQ(a)p_n(a)\notag\\
+ &\hspace{20mm}-\int_a^1 \big(Q(u)p_n(a)+Q(a)p_n(u)\big)\dd u,\label{p}\\
+ \Theta_n(B,Q)&=\sym\left(A_n+\sum_{k\ne0}\wh B(k)^{n+1}\right),\quad n\ge1 .
+ \label{chain}
+\end{align}
+All integrals in \eqref{A}--\eqref{p} use Lebesgue measure and $\sym U=(U+U^\top)/2$. The notation $B$ here denotes the \emph{total} same-replica kernel, written $C$ in \textup{[\BookPlace{P181}{P181}]}.
+
+\begin{theorem}[Matrix inverse theorem]\label{inv}
+Suppose $B,Q$ satisfy these conditions and $\int x^2\tr R(\dd x)<\infty$. Let $(c\Id,q\Id)$ be a pair of the same type with finite second spectral moment, $c$ nonconstant and $q(0)=0$. If
+\[
+ \Theta_n(B,Q)=\Theta_n(c\Id,q\Id)\qquad(n\ge1),
+\]
+then $B=c\Id$ and $Q=q\Id$. No reality or commutativity of the unknown pair is required.
+\end{theorem}
+
+For a real symmetric $Y$ and $U_n$ defined by $U_0=1,U_1=x,U_{n+1}=xU_n-U_{n-1}$ let
+\[
+ V_{n,Y}=\sum_{i,j,a,b} U_n(W)_{ij}Y_{ab}\sigma_i^a\sigma_j^b .
+\]
+Consider the following pressure hypothesis for the comparison pair of Theorem~\ref{inv}.
+\begin{equation}\label{hyp}
+ \left.\frac{\dd}{\dd h}\right|_{h=0}
+ \limsup_N N^{-1}\E\log\Tr e^{K_N+hV_{n,Y}}
+      =g^n Y:\Theta_n(c\Id,q\Id)
+       \quad(n\ge1,\ Y=Y^\top).
+\end{equation}
+The derivative is two-sided and $Y:A=\tr(Y^\top A)$. Assume also convergence of the averaged pressure at zero probe.
+
+\begin{theorem}[The unperturbed array]\label{unperturbed}
+Under the first group of inputs and \eqref{hyp}, every thermal array satisfies, almost surely,
+\begin{align}
+ B_i&=c\Id\quad (i\ge1),\label{resultB}\\
+ r\,\E[R_{i,r+1}R_{i,r+1}^\top\mid\cF_r]
+   &=\left(\int_0^1 q(u)^2\dd u\right)\Id
+        +\sum_{\substack{j\le r\\ j\ne i}} R_{ij}R_{ij}^\top,
+        \qquad i\le r,\label{resultQ}
+\end{align}
+where $\cF_r$ is generated by the observations on the first $r$ replicas. In particular, for $(\mathcal R_{12,N})_{ab}=N^{-1}\sum_i\sigma_i^a\otimes\sigma_i^b$,
+\begin{equation}\label{finiteQ}
+ \lim_N \E\sum_{a,b}\Tr\big(\rho_N^{\otimes2}(\mathcal R_{12,N})_{ab}^2\big)
+ =3\int_0^1 q(u)^2\dd u .
+\end{equation}
+The empirical thermal kernel
+\[
+ (C_N(t))_{ab}=\frac1N\sum_i
+       \Tr\big(\rho_N^{1-t}\sigma_i^a\rho_N^t\sigma_i^b\big)
+\]
+converges to $c\Id$ in mean square in $L^2(0,1)$. Every synchronized component obtained by the simultaneous reweighting below has $Q=q\Id$.
+\end{theorem}
+
+\begin{corollary}\label{interval}
+Under both groups of inputs the conclusions of Theorem~\ref{unperturbed} hold for $0<\beta\le7.2$ with $c=c_g$, $q=q_g$ the scalar candidate of \textup{[\BookPlace{P178}{P178}]}.
+\end{corollary}
+The conclusion about the synchronized path is made after a change of measure. Formula \eqref{resultQ} and the thermal kernel conclusion are for the original measure. They do not by themselves imply the full unperturbed overlap distribution.
+
+\section{The static part of the matrix chains}
+For the proof of Theorem~\ref{inv} define
+\[
+ L_a=M-aQ(a)-\int_a^1 Q(u)\dd u,\qquad
+ L_1=M-D,\qquad L_0=M-\int_0^1 Q .
+\]
+Then $L_a$ is nonincreasing in positive semidefinite order with $\dd L_a=-a\dd Q(a)$ on $(0,1)$. Since $M\succeq J(B)$ we have $L_a\succeq0$. In the scalar comparison write $L_a=\ell_a\Id$, $\chi=\ell_0$. Nonconstancy implies $\ell_1>0$ since the nonstatic modes have positive means and $q(1-)\le J(c)$.
+\begin{lemma}\label{static}
+For $m\ge1$,
+\begin{equation}\label{formula}
+ A_{m-1}=L_0^m+\mathrm D(X^m)_{L_0}[Q(0)]
+      +\int_0^1 (L_0^m-L_a^m)\frac{\dd a}{a^2}.
+\end{equation}
+In particular $A_{m-1}$ is symmetric. The derivative is the ordinary matrix polynomial differential, with no commutativity assumption.
+\end{lemma}
+\begin{proof}
+For $J_n(a)=A_n-a p_n(a)-\int_a^1 p_n$ the recurrence gives $J_{n+1}(0)=L_0 J_n(0)$ by Fubini. In fact the integral of the subtracted terms in \eqref{p} is $\int Qp_n+(\int Q)(\int p_n)$. On a step path, at each jump,
+\[
+ \Delta p_{n+1}=L_{a-}\Delta p_n+\Delta Q\,J_n(a),
+ \qquad \Delta J_n=-a\Delta p_n .
+\]
+Substitute into \eqref{p} to check the first equality. Thus $J_{n+1}=L J_n$ by the product rule across jumps, and $J_n(a)=L_a^{n+1}$. At zero the recurrence gives $p_{n+1}(0)=L_0 p_n(0)+Q(0)J_n(0)$, yielding the differential in \eqref{formula}. These facts hold on every such path by uniform approximation by step functions preserving the initial value, since the functions have bounded variation and \eqref{A}--\eqref{p} are continuous for uniform convergence. In particular $p_n$ has bounded variation by induction. Finally
+\[
+ \int_0^1 (J_n(0)-J_n(a))\frac{\dd a}{a^2}
+ =\int_{(0,1)}(1-u)\dd p_n(u)=\int_0^1 p_n-p_n(0),
+\]
+which proves \eqref{formula}. Absolute convergence also follows from
+\begin{equation}\label{total}
+ \int_0^1\|L_0-L_a\|_{\op}\frac{\dd a}{a^2}
+ \le\int_{(0,1)}(1-u)\tr\dd Q(u)\le\tr D .
+\end{equation}
+\end{proof}
+
+
+\section{Identification of the nonzero frequencies}
+For $k\ne0$, $y=2\pi k$, the Fourier integral in \eqref{kernel} gives
+\begin{equation}\label{fourier}
+ B_k:=\wh B(k)=2\int \tanh(x/2)
+       \frac{xR(\dd x)+y T(\dd x)}{x^2+y^2}.
+\end{equation}
+Its symmetric part is positive semidefinite. Write $c_k=\wh c(k)$. The scalar coefficients $c_k$ for $k\ge1$ are strictly decreasing positive numbers tending to zero, by the nonstatic mass.
+
+\begin{lemma}\label{poles}
+Under the equalities of Theorem~\ref{inv}, all eigenvalues of every $B_k$ are real and nonnegative. Moreover, for some $\delta>0$ the multiset of these eigenvalues in $(0,\delta)$, with algebraic multiplicities and summed over $k\ge1$, equals that of the $c_k$ in this interval, each repeated three times.
+\end{lemma}
+\begin{proof}
+Test the powers $m\ge2$ by the generating function
+$\psi_z(X)=X^2(z I-X)^{-1}$. Formula \eqref{formula} and \eqref{chain} imply equality for the two pairs of the functions
+\begin{align}
+ \mathcal G(z)&=\psi_z(L_0)+\mathrm D\psi_z(L_0)[Q(0)]
+ +\int_0^1\big(\psi_z(L_0)-\psi_z(L_a)\big)\frac{\dd a}{a^2}
+ +\sum_{k\ne0}\psi_z(B_k).\label{resol}
+\end{align}
+At large $|z|$ this is the convergent series $\sum_{m\ge2}z^{1-m}\Theta_{m-1}$. The sum over $k,-k$ is symmetric, and so is the static part. Estimate \eqref{total} and the resolvent identity give local analyticity of the static part off its compact real spectral set. The Fourier series converges normally away from zero and the eigenvalues by $\sum_k\|B_k\|_{\op}^2<\infty$. At any nonreal eigenvalue $\lambda$, the trace of the Fourier sum has residue a positive integer times $\lambda^2$. There is no cancellation by other terms, and the scalar comparison function is analytic off the real axis. The identity theorem on each open half-plane with the isolated poles deleted rules out every such pole. Nonnegativity of the eigenvalues follows from the positive symmetric part.
+
+For a matrix $X$ with nonnegative real spectrum let $N_X(t)$ count its eigenvalues strictly above $t$, including multiplicity. Dividing the trace moments for power $m$ by $m$, the equalities imply equality of the $(m-1)$st moments of the following positive measures on a common bounded interval:
+\begin{align}
+ &\left(N_{L_0}(t)+\int_0^1
+ \big(N_{L_0}(t)-N_{L_a}(t)\big)\frac{\dd a}{a^2}
+        +\sum_{k\ne0}N_{B_k}(t)\right)\dd t
+   +\sum_{\lambda>0}\tr(P_\lambda Q(0))\delta_\lambda ,\label{count}
+\end{align}
+where $P_\lambda$ is the spectral projection for $L_0$ at $\lambda$. Indeed $\tr X^m/m=\int_0^\infty t^{m-1}N_X(t)\dd t$, and the derivative contributes $\tr(L_0^{m-1}Q(0))$. The count difference in the integral is nonnegative by monotonicity of the eigenvalues in matrix order. Its total mass is bounded by \eqref{total} up to dimension. The Fourier term has finite mass, since the sum of the traces of the symmetric parts of \eqref{fourier} is bounded by $\tr R([0,\infty))$ using the scalar Fourier series of each mode at zero. Equality of all strictly positive moments gives equality of the measures on $(0,\infty)$ by polynomial approximation.
+
+Choose $\delta>0$ below every strictly positive eigenvalue of $L_0$ and below $\ell_1$ of the scalar comparison. On $(0,\delta)$ the static density in \eqref{count} for the comparison pair is exactly three. For the unknown pair $N_{L_0}$ is constant and its static density is nondecreasing as $t$ increases. It is bounded on a smaller such interval by finite total mass. The difference between this static density and three coincides almost everywhere with the difference of the two integer-valued Fourier counts. All these functions have right-continuous versions on the interval, so a nondecreasing bounded integer-valued function is obtained. It can have only finitely many jumps. Shrinking $\delta$ again makes that difference constant. Thus the Fourier counts have identical jumps at every value in the interval. The multiplicities from $k$ and $-k$ coincide, proving the claim for positive $k$.
+\end{proof}
+
+\begin{lemma}\label{tail}
+Under the hypotheses of Theorem~\ref{inv}, $B_k=c_k\Id$ for all sufficiently large $k$ and $B=c\Id$.
+\end{lemma}
+\begin{proof}
+The second moment assumption gives for $k\to+\infty$
+\begin{align}
+ B_k&=k^{-1}T_1+k^{-2}A+k^{-3}T_3+o(k^{-3}),\qquad A\succeq0,
+       \quad T_j^\top=-T_j,\label{asym}\\
+ A&=\frac1{2\pi^2}\int x\tanh(x/2) R(\dd x).
+\end{align}
+Indeed expand \eqref{fourier}, using dominated convergence for the skew part after subtraction of its leading term. In the symmetric remainder scaled by $k^3$, use $kx/(x^2+(2\pi k)^2)\le C$ against $x^2\tr R(\dd x)$. The entries of the skew measure are dominated in total variation by the trace of the real part by positivity. Because $kB_k$ has real spectrum, $T_1$ is a skew matrix with real spectrum and vanishes.
+
+Let $r$ be the rank of $A$, with positive eigenvalues $a_j$, $1\le j\le r$. Its null space is annihilated by $R$ and $T$ at nonzero frequencies $x>0$ in the measure representation. In fact the quadratic forms of the positive Hermitian measure vanish there in those real directions, and the measure version of Cauchy--Schwarz gives vanishing cross terms. Thus the common null space is removed from $B_k$ exactly. The remaining eigenvalues have expansions
+\begin{equation}\label{ev}
+ \lambda_j(B_k)=a_j/k^2+o(k^{-3}).
+\end{equation}
+For clarity, in a cluster of equal eigenvalues $a$ of $A$ the first rescaled displacements of the eigenvalues of $k^2 B_k$ converge as a multiset to the eigenvalues of the compression of $T_3$ to that eigenspace. This follows by splitting off the complementary spectral subspace in the determinant at $a+z/k$ and using the bounded inverse of the complementary block. The displacements are bounded by the perturbation norm estimate for the symmetric matrix $A$. The compressed skew matrix has real eigenvalues by Lemma~\ref{poles}, hence is zero. This proves \eqref{ev} also in repeated clusters.
+
+For the scalar pair $c_k=a_*/k^2+o(k^{-3})$ with $a_*>0$. By Lemma~\ref{poles} each large-$k$ positive eigenvalue $\lambda_j(B_k)$ equals $c_{m_j(k)}$ for a positive integer $m_j(k)$. Thus
+\begin{equation}\label{arith}
+ m_j(k)=k\sqrt{a_*/a_j}+o(1).
+\end{equation}
+To check the error, the leading terms give $m_j(k)/k\to\sqrt{a_*/a_j}$. Substitute this comparability back into the two errors of order $o(k^{-3})$ and factor the difference of inverse squares. By differencing consecutive integers in \eqref{arith}, the number $\sqrt{a_*/a_j}$ must be a positive integer $d_j$ and $m_j(k)=d_j k$ eventually. For each sufficiently large prime $p$ the value $c_p$ must occur three times among the positive-index matrices. Only a $d_j$ equal to one can contribute if $p$ exceeds all $d_j$, and each such $j$ contributes once. Finitely many initial matrices cannot contribute to arbitrarily small positive values. It follows that $r=3$ and all $d_j=1$.
+
+Full rank of $A$ gives $M-J(B)\succ0$ by the same positive-weight argument on $x>0$. Hence $L_1\succ0$. For large $k$ the value $c_k$ is below all static spectra and isolated from every other Fourier spectrum except that at $-k$. Equality of \eqref{resol} holds near this point off the pole, by continuation from the upper half-plane. Write $B_k=c_k\Id+N$, so $N^3=0$. In the sum with its transpose, the terms involving $N^2$ and $N$ in
+\[
+ \psi_z(B_k)=z^2(z\Id-B_k)^{-1}-z\Id-B_k
+\]
+would give poles of orders three and two. The scalar comparison has only a simple pole. Since $c_k>0$, first $N^2+(N^\top)^2=0$ and then $N+N^\top=0$. A skew nilpotent matrix vanishes. Thus $B_k=c_k\Id$ for all sufficiently large $|k|$.
+
+Finally $B-c\Id$ is a finite trigonometric polynomial on the real open interval. Each physical kernel extends analytically to the strip $0<\operatorname{Re} t<1$ and is bounded on $\operatorname{Re}t=1/2$ by its spectral mass. The same polynomial identity holds throughout that strip. A trigonometric polynomial bounded on this whole vertical line is constant, by taking imaginary parts of the argument to both infinities. The constant is real symmetric by reflection, and is zero by the prescribed real boundary values.
+\end{proof}
+
+\section{Recovery of the matrix path}\label{sec:path}
+\begin{proof}[Completion of Theorem~\ref{inv}]
+By Lemma~\ref{tail} all static matrices $A_{m-1}$ for $m\ge2$ agree with the comparison matrices. In \eqref{count} the atomic term of the comparison vanishes since $q(0)=0$. As $L_0\succ0$, positivity implies $Q(0)=0$.
+
+The comparison scalar $A_{m-1}$ lies between $\chi^m$ and $\chi^m+m\chi^{m-1}q(1-)$ by \eqref{formula}. The trace of the unknown $A_{m-1}$ is at least $\tr L_0^m$ by eigenvalue monotonicity. Thus $L_0\preceq\chi\Id$ by taking $m$th roots as $m\to\infty$. For the other direction, let $v$ be a unit eigenvector of $L_0$ with eigenvalue $\lambda$. Jensen's inequality in the spectral measure of $L_a$ gives
+\[
+ v^\top(L_0^m-L_a^m)v
+ \le \lambda^m-(v^\top L_a v)^m
+ \le m\lambda^{m-1}v^\top(L_0-L_a)v .
+\]
+By \eqref{total} the diagonal observation in this direction is at most $\lambda^m+m\lambda^{m-1}\tr D$. It is at least $\chi^m$, so $\lambda\ge\chi$. Consequently $L_0=\chi\Id$.
+
+Put $F(a)=\chi\Id-L_a$ and $f_*(a)=\chi-\ell_a$. The matrix equalities in \eqref{formula} now imply for each $z>0$
+\begin{equation}\label{projections}
+ \int_0^1 \boldsymbol1_{\{F(a)>z\}}\frac{\dd a}{a^2}
+   =\Id\int_0^1\boldsymbol1_{\{f_*(a)>z\}}\frac{\dd a}{a^2},
+\end{equation}
+using spectral projections on the left. In fact on a common compact spectral interval $[\alpha,\chi]$, $\alpha>0$, a continuous function of the spectral variable $t$ vanishing near $\chi$ can be approximated by $t^2(\chi-t)$ times polynomials with error at most $\eps(\chi-t)$. The moments $m\ge2$ suffice for these tests and \eqref{total} integrates the error. Increasing continuous approximations to the indicated open interval then yield \eqref{projections}.
+
+Although the matrices $F(a)$ need not commute, they increase in the positive semidefinite order. At a continuity point $a_*\in(0,1)$ suppose $T=F(a_*)$ is nonscalar and put $z=\tr T/3>0$. In \eqref{projections} subtract the scalar integral for $\boldsymbol1_{\{a>a_*\}}\Id$ from both sides and take the trace pairing with $T-z\Id$. The result is zero. For $a<a_*$ the left integrand is nonnegative since $T\succeq F(a)$ and one tests on the positive spectral space of $F(a)-z\Id$. For $a>a_*$ it is again nonnegative, since $T\preceq F(a)$ and one takes minus the complementary projection. It is strictly positive on a left interval of positive length by continuity and the eigenvalue of $T$ above its mean. This contradiction proves that $F$ is scalar at every continuity point and hence everywhere on $[0,1)$ by right continuity.
+
+For a scalar nondecreasing function, the weighted measures of its strict upper sets determine it at its continuity points. In fact each set is an upper interval and the measure with weight $a^{-2}$ determines its left boundary. Apply this to \eqref{projections} on a dense set of thresholds and then use right continuity. Thus $L_a=\ell_a\Id$. The identity $\dd L_a=-a\dd Q(a)$ on $(0,1)$ and the initial value $Q(0)=0$ give $Q=q\Id$.
+\end{proof}
+
+
+\section{Localizing the diagonal identities}
+Hereafter assume \eqref{hyp}. For brevity put $\Theta_n^*=\Theta_n(c\Id,q\Id)$.
+\begin{lemma}\label{uniform}
+There exists $K_g<\infty$ such that in every thermal array the spectral measures of all $B_i$ have $\int x^2\tr R(\dd x)\le K_g$ almost surely.
+\end{lemma}
+\begin{proof}
+Let $\alpha_t(O)=e^{\I tK_N}Oe^{-\I tK_N}$ be real-time evolution. For a fixed axis $b$, the commutator bound of \textup{[\BookPlace{P181-s3}{P181}, Section 3]}, here just a sum of squares of the Wigner fields, gives
+\[
+ \sum_i[K_N,\sigma_i^b]^*[K_N,\sigma_i^b]
+      \preceq Cg^2 N\|W\|_{\op}^2 I .
+\]
+Integrating the real-time derivative and applying Cauchy--Schwarz gives the same bound times $t^2$ for
+$\sum_i(\alpha_t(\sigma_i^b)-\sigma_i^b)^*(\alpha_t(\sigma_i^b)-\sigma_i^b)$.
+Take the $m$th power after division by $N$, then the thermal and disorder means. In the expansion coincident site indices cost $O_m(1/N)$ for bounded real-time marks. By the real-time mixture rule of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]}, as recalled in \textup{[\BookPlace{P225-s2}{P225}, Section 2]}, the limit is the $m$th moment of
+\[
+ \int 2(1-\cos(tx))R_{bb}(\dd x)
+\]
+in one replica. The bound in the limit is $(4 Cg^2 t^2)^m$ by the Wigner norm convergence. Taking all positive integer $m$ and a countable sequence $t\to0$ gives the claimed almost sure bound by Fatou, summed over axes. In particular the relevant set of kernels is compact in $L^2$: the moment bound prevents loss of mass at infinity, and positive matrix measures have compactness under this bound, with the usual real part convention at zero.
+\end{proof}
+
+For each observed array set $S_{ii}=\int B_i$, $S_{ij}=R_{ij}$ off diagonal, and introduce the static chains for $l,k\le r$ as in \textup{[\BookPlace{P181-s2}{P181}, Section 2]},
+\begin{align}
+ T_{0,lk}^{(r)}&=S_{lk},\nonumber\\
+ T_{n+1,lk}^{(r)}
+ &=\sum_{j\le r} S_{lj}T_{n,jk}^{(r)}
+    -r\,\E\left[S_{l,r+1}T_{n,r+1,k}^{(r+1)}\mid\cF_r\right].\label{rec}
+\end{align}
+Projecting the localized zero-frequency chain bounds of \textup{[\BookPlace{P123-s2}{P123}, Section 2]} onto the observed arrays yields
+\begin{equation}\label{order}
+ -(n+1)g^{-n} S^{(r)}
+       \preceq T_n^{(r)}\preceq (n+1)g^{-n} S^{(r)} .
+\end{equation}
+Indeed projection commutes with the displayed recursion by the tower property, and the factors of $g$ have been removed here. In particular all fixed-degree blocks are bounded uniformly in $r$. The diagonal blocks are symmetric.
+
+\begin{proposition}\label{identity}
+Every thermal array satisfies simultaneously almost surely
+\begin{equation}\label{constraints}
+ T_{n,ll}^{(r)}+\sum_{k\ne0}\wh B_l(k)^{n+1}=\Theta_n^*,
+ \qquad n\ge1,\quad l\le r .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $A=V_{n,Y}/N$ and $\theta=g^nY:\Theta_n^*$. Let $p_N(h)$ denote the normalized expected pressure in \eqref{hyp}. We first show
+\begin{equation}\label{duhamel}
+ \E\int_0^1\Tr\big(\rho_N^{1-u}(A-\theta I)
+                         \rho_N^u(A-\theta I)\big)\dd u\to0 .
+\end{equation}
+At any deterministic $h_N\to0$ the derivative $p_N'(h_N)$ tends to $\theta$. Indeed the upper and lower secants to fixed displacements follow from convexity, the limsup bounds and $p_N(h_N)\to p(g)$ by the polynomial norm bound. Now send the displacements to zero. The same argument in probability applies to the random slope at zero by the Gaussian Poincar\'e bound $O(1/N)$ on the sample pressure variance at each fixed displacement, using the polynomial differential bound of \textup{[\BookPlace{P181-s3}{P181}, Section 3]}. Uniform fourth moments of $\|A\|_{\op}$ give mean-square convergence of this slope, so $\E(\Tr\rho_N A-\theta)^2\to0$.
+
+The remaining centered Duhamel term is $p_N''(0)/N$. The third derivative of $p_N$ is bounded in absolute value by $C N^2\E\|A\|_{\op}^3$, by ordered differentiation, factoring out $N$ per mark, and Schatten H\"older in each normalized trace. If $p_N''(0)\ge\epsilon N$ along a subsequence, $p_N''$ stays above $\epsilon N/2$ on $[0,c\epsilon/N]$ with fixed $c>0$. Integrating contradicts the preceding convergence of slopes at both ends. This proves \eqref{duhamel}.
+
+To insert $A-\theta I$ at time zero into an ordered empirical word, keep the other marks on that replica at positive distances from zero on the circle. For $0<\delta\le1/4$ no greater than either adjacent gap, interpolation of Schatten norms gives
+\[
+ \|\rho_N^\delta(A-\theta I)\rho_N^\delta\|_{1/(2\delta)}
+ \le\|A-\theta I\|_{\op}^{1-4\delta}
+      \|\rho_N^{1/4}(A-\theta I)\rho_N^{1/4}\|_2^{4\delta}.
+\]
+This is the three-lines inequality on the strip between exponents zero and $1/4$. The square of the last norm is the Duhamel integrand at $1/2$, its minimum by spectral symmetry and convexity. By \eqref{duhamel}, the right side tends to zero in mean, using uniform norm moments. H\"older against the rest of the ordered word thus gives a vanishing expectation. This works with the operator $A$ as one insertion, before expanding its coefficient matrix. Spectator indices can be averaged independently.
+
+Products of kernel and overlap entries can all be tested in this manner. Each pair can be positioned away from zero while prescribing its time difference, since the two-mark functions are translation invariant and distinct-replica entries are constant in both times. The pair tests and their conjugates generate $\cF_r$, by analyticity inside the time strip or by taking integrated tests from a countable dense family. The evaluation of the insertion of $A$ itself is \textup{[\BookPlace{P181-t2.2}{P181}, Proposition 2.2]} with $h=0$, against exactly these spectators. Hence its limiting conditional expectation is $g^n$ times the pairing of $Y$ with the left hand side of \eqref{constraints}. Use a basis of symmetric $Y$, \eqref{order} and the transpose pairing of the Fourier modes. This proves \eqref{constraints}.
+\end{proof}
+
+\section{Reweighting while retaining the diagonal identities}\label{sec:tilt}
+We include the algebra of reweighting because the conclusion concerns an arbitrary original array, while synchronization is obtained only after a change of law. Let $\mathcal K$ be the laws of exchangeable observed arrays of the above form with the bound of Lemma~\ref{uniform}, \eqref{order} and \eqref{constraints}. This is a compact convex set. Indeed the Gram condition with diagonal $J(B_i)$ is closed by upper semicontinuity in matrix order of the zero atom, and the Gram representation of \textup{[\BookPlace{P225-s2}{P225}, Section 2]} applies. Test the matrix inequalities and identities against continuous cylinder functions, nonnegative for the inequalities, and expand \eqref{rec} recursively. This yields affine conditions on the law involving only continuous functions of finite arrays. The Fourier sum in \eqref{constraints} is continuous by Parseval and the telescoping formula for the difference of matrix powers with exponent at least two. Thus the conditions are closed.
+
+Use the positive bounded weights of \textup{[\BookPlace{P225-s6}{P225}, Section 6]}, with each weight also bounded away from zero. These include continuous functions of $B$ and the Gaussian weights obtained by applying a positive bounded continuous function to a Gaussian label field and adding independent noise to equalize the variances before averaging in that noise. The Gaussian covariances are the polynomial covariances of the observed overlap specified there. The noise is drawn afresh for every occurrence of a label in a product. Conditional on the common Gaussian field, write $w$ for the resulting integrated weight, $w_i$ for its value at label $i$, $b=\eta(w)$ and $W_r=\prod_{i\le r}w_i$. These updates multiply the directing measure by $w/b$. The mark-averaged product of finitely many weights is a test of the observed array. The updates are commuting continuous affine maps on laws by the argument in \textup{[\BookPlace{P225-s6}{P225}, Section 6]}, using polynomial approximation to the reciprocal normalization.
+
+\begin{lemma}\label{preserve}
+Each such update maps $\mathcal K$ into itself.
+\end{lemma}
+\begin{proof}
+For each fixed block, \eqref{rec} is a consistent martingale as $r$ increases from $\max(l,k)$. Induct on $n$, projecting the recursion at $r+1$ onto $r$. The extra summand cancels one copy of the fresh term by exchangeability and the tower property. Thus there are bounded equivariant limits $T_{n,lk}^\infty$ by \eqref{order}. They satisfy \eqref{order} on every finite submatrix and \eqref{constraints} on every diagonal.
+
+For a test $f$ on the first $r$ observed replicas, use \eqref{rec} at $r+j$ against $fW_{r+j}$ averaged over any independent fields, and use martingale consistency to replace all chains inside expectations by their infinite versions. For $P(b)=b^j$, then all polynomials by linearity, this gives
+\begin{align}
+ \E[fW_r P(b)T_{n+1,lk}^\infty]
+ &=\E\left[fW_r P(b)\sum_{i\le r}S_{li}T_{n,ik}^\infty\right]\notag\\
+ &\quad+\E\left[fW_rS_{l,r+1}T_{n,r+1,k}^\infty
+       \big(P'(b)w_{r+1}-rP(b)-bP'(b)\big)\right].\label{poly}
+\end{align}
+To justify the powers of $b$ despite the infinite chains, average the unnamed factors over disjoint fresh tuples. Equivariance keeps the expected value unchanged and the conditional strong law gives the powers of $b$. Among the $j$ extra observed replicas there are $j$ choices of the referenced one in the positive term, and $j-1$ unreferenced weights. All $j$ weights are unreferenced in the negative term.
+
+Approximate $P(b)=b^{-r}$ in $C^1$ on the fixed compact positive range of $b$. The final parenthesis in \eqref{poly} becomes $-r w_{r+1}b^{-r-1}$. Therefore the densities of the matrix integrals $\E[fW_r b^{-r}T_{n,lk}^\infty]$ relative to the new finite-array law satisfy \eqref{rec} for that law. At degree zero they are $S$. Uniqueness by recursion identifies the densities as its own chains. The multiplier is positive, so \eqref{order} is preserved. The diagonal identities \eqref{constraints} pass since their other terms depend on $B_l$ alone. No absolute continuity between infinite array laws is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unperturbed}]
+Let $d(B)=\|B-c\Id\|_{L^2}$ and start from any original array law. Tilt first by $w(B)=e^{t d(B)}$, and pass to a subsequential limit as $t\to\infty$. This lies in $\mathcal K$ by Lemma~\ref{preserve}. Within each original directing measure the tilted discrepancy tends in probability to its essential supremum, by elementary exponential weighting of a bounded variable. Thus in the new law
+\begin{equation}\label{constant}
+ d(B_i)=d(B_j)\ \text{almost surely for all }i,j,\qquad
+ \E d(B_1)=a_*\ge \E_{\rm original}d(B_1).
+\end{equation}
+Intersect $\mathcal K$ with these two closed affine conditions. This nonempty compact convex set remains invariant under every update: conditional on the directing measure the common discrepancy is constant and remains unchanged under any equivalent positive reweighting. The commuting affine maps have a simultaneous fixed point by the Markov--Kakutani theorem.
+
+We specify the synchronization input here. In \textup{[\BookPlace{P225-s6}{P225}, Section 6]} invariance under weights depending only on the kernel makes $B_i$ common within almost every directing measure, by differentiating a bounded exponential tilt. The Gaussian weight cocycle and the even powers of the directional overlaps then make $X_i^*X_i$ common as well. These steps use only the simultaneous fixed point and the Gram representation. The Gaussian exponential changes of measure of \textup{[\BookPlace{P225-s7}{P225}, Section 7]} are consequently available by truncation. Conditioning on their invariant speeds and on the common $B,D$ gives the vector Ghirlanda--Guerra identities by the Gaussian concentration and integration by parts in that section. Vector synchronization and the scalar overlap theorem then give a mixture with deterministic $B,D$ and $R_{ij}=Q(U_{ij})$ in each component, with $Q(1-)=D$ and $U$ the uniform scalar cascade. We are using only this part of the reduction. The extra assertions there involving the energy, the cavity update and the pressure need their own equations and are unnecessary here.
+
+The observed infinite array determines these component data in the reduction of \textup{[\BookPlace{P225-s7}{P225}, Section 7]}. More explicitly its conditional state is obtained by empirical averages on disjoint blocks, the common kernel and diagonal are observable, and the speeds used for conditioning are functions of that state. The path is recovered from the conditional overlap law using the quantile of the trace and the synchronized matrix at that trace. For each component compute the chains on the scalar realization by \textup{[\BookPlace{P181-t2.2}{P181}, Proposition 2.2]}. Project these expressions onto the first $r$ observed replicas and mix. By the tower property the projections solve \eqref{rec} and hence coincide with the actual finite chains. Letting $r\to\infty$ on the diagonal gives $A_n$ for the realized component by measurability of its data. This avoids prematurely conditioning a finite recursion on an infinite array. Therefore \eqref{constraints} implies $\Theta_n(B,Q)=\Theta_n^*$ in almost every component for every $n$.
+
+Theorem~\ref{inv} now gives $B=c\Id$, $Q=q\Id$ in these components. Thus $a_*=0$ in \eqref{constant}, proving \eqref{resultB} for the original array. At degree one, \eqref{constraints} in that original law reads
+\[
+ M^2+\sum_{k\ne0}\wh B_i(k)^2+
+ \sum_{\substack{j\le r\\j\ne i}}R_{ij}R_{ij}^\top
+ -r\,\E[R_{i,r+1}R_{i,r+1}^\top\mid\cF_r]=\Theta_1^*,
+\]
+giving \eqref{resultQ}. Take the trace at $r=1$. The two-site mixture rule and the $O(1/N)$ coincident-site error give \eqref{finiteQ}. For $C_N$, the same rule with one and two sites and \eqref{resultB} give mean-square convergence for each interior time. Integrate by the uniform mark bound. The conclusions apply along every further mixture subsequence, giving the full sequence assertions.
+\end{proof}
+
+
+\section{The scalar interval}
+\begin{proof}[Proof of Corollary~\ref{interval}]
+For every direction in \eqref{hyp}, \textup{[\BookPlace{P181-t1.1}{P181}, Theorem 1.1]} computes each one-sided slope at a candidate with the original pressure. The reality proof at the end of \textup{[\BookPlace{P136-s7}{P136}, Section 7]} uses the thermal equation and the fixed-field curvature estimate, hence applies to this selection for $\beta\le7.2$. At the pressure the only real candidate is the scalar pair, by the annealed equality and gap arguments of \textup{[\BookPlace{P135-s3}{P135}, Sections 3--4]} up to seven and \textup{[\BookPlace{P178-t1.1}{P178}, Theorem 1.1]} for the extension. The candidate is taken with the reduced endpoint. Thus both slopes agree, giving \eqref{hyp}. There is no need for a two-sided bond slope at the upper endpoint.
+
+We check the extra scalar assumptions of Theorem~\ref{inv}. There is no initial jump by the mass-zero variation at the end of \textup{[\BookPlace{P136-s7}{P136}, Section 7]}: the terminal function is even, and on a nonzero initial Gaussian jump the Hermite expansion of the conditional gradient gives a strict inequality below the chord for the directional second moment. Increasing the mass from zero then contradicts the minimum. Also $c$ cannot be constant. Otherwise $c=1$ and the centered kernel would be $(1-q(1-))\Id$ with $q(1-)\le1/3$. This is a strictly positive static Gaussian field covariance after multiplication by $s$. In the terminal trace split it off by Gaussian pairing, weighting by the trace in the resulting total field. A qubit in a nonzero field has strictly positive nonstatic spectral mass for a transverse Pauli mark, as seen in the two eigenvectors of the field Hamiltonian. The total field is almost surely nonzero under the positive tilted law. The trace over the three marks therefore has a strictly decreasing contribution on $(0,1/2)$, contradicting the constant thermal equation.
+
+Finally the scalar thermal equation gives finite second spectral moment. Here are details independent of any differentiability in $g$. Use the auxiliary realizations of \textup{[\BookPlace{P183-s2}{P183}, Section 2]} for the centered one-spin bath. In a finite realization write the interaction as $\sum_i a_i V_i$, with $\|V_i\|_{\op}\le C$, each $V_i$ odd under the sign flip of its own auxiliary qubit and even under the others, and $\sum_i a_i^2\le C_g$. The free exponents of the auxiliaries commute with the physical spin. In the square of the commutator with a Pauli mark, the diagonal bath terms are bounded by $C\sum_i a_i^2$. For two distinct auxiliary indices, the trace of their commutator factors before multiplication by the coefficients has absolute normalized expectation at most $C_g |a_i a_j|$. Indeed expand in just these two couplings around their deletion. Parity forces each to occur at least once, Schatten H\"older bounds the ordered words and the denominator ratio is at least one by convexity and the separate sign flips. Hence the off-diagonal sum is bounded by $C_g(\sum_i a_i^2)^2$. Including the terminal field $H$ by Cauchy--Schwarz gives $C_g(1+|H|^2)$ for the total squared commutator expectation. The finite spectral representation identifies this as a second-moment bound. Pass to the bath limit by lower semicontinuity and integrate against the terminal field law, which has bounded second moment by the bounded forward drift of the Gaussian recursion. This proves the required moment bound for $c$, completing the application of Theorem~\ref{unperturbed}.
+\end{proof}
+
+
+\end{document}
+

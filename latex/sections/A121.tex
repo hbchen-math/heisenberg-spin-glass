@@ -1,0 +1,267 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ipL}[2]{\langle #1,#2\rangle_{L^{-1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\ii}{\mathrm i}
+\title[An all-temperature upper game]{A path game for an all-temperature upper bound on the Heisenberg pressure}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A121}\par\smallskip
+{\raggedright\Large\bfseries A path game for an all-temperature upper bound on the Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound every subsequential quenched pressure of the Pauli Heisenberg glass by an explicit game on real thermal kernels and matrix covariance paths. Its terminal value is a single spin. The maximizing player chooses a thermal kernel. The minimizing player can move some spectral mass to frequency zero and choose an arbitrary increasing path within the resulting static atom. The argument first obtains an exact loss identity at each sufficiently short step with an interior thermal source. The selected probability at a minimizing path guarantees a nonnegative conditional drift of the static reserve. A quadratic comparison controls both this reserve and all the accumulated thermal fluctuations. The resulting upper game involves only deterministic transitions and has a limit under uniform refinement. We also give a more restrictive version using one-spin equations at the intermediate states.
+\par\endgroup\smallskip
+
+
+\section{The upper game}
+Let $\s$ be the Pauli matrices, $G_{ij}$ independent standard normals, $t=(\beta/4)^2$, and
+\[
+   p_N(t)=\frac1N\E\log\operatorname{Tr}
+       \exp\left(\sqrt{t/N}\sum_{i<j}G_{ij}\s_i\cdot\s_j\right)
+\]
+with ordinary trace. Use the physical kernels, spectral atom $J$, paths, pairings, and total kernel convention of \textup{[\BookPlace{P183}{P183}, \BookPlace{A188}{A188}]}. A real physical kernel has the form
+\[
+  B(l)=\int_{[0,\infty)} f_\omega(l)\,W_B(\dd\omega),\qquad
+  f_\omega(l)=\frac{\cosh((1/2-l)\omega)}{\cosh(\omega/2)},\qquad
+  W_B\succeq0 ,
+\]
+with a finite real symmetric matrix measure and $J(B)=W_B(\{0\})$. Its mass is $\tr B(0)$. A matrix also denotes a constant kernel. A state $(B,\eta)$ consists of this kernel and an increasing positive semidefinite real symmetric matrix path $\eta$ on $[0,1)$ with $\eta_e=\eta(1-)\preceq J(B)$. Use right-continuous versions and $\eta(0-)=0$. Norms are $L^2$ with the Frobenius matrix norm $|\cdot|$.
+The terminal payoff $\Psi(B,\eta)$ is the one-spin log recursion starting at zero field, with ordered pair coefficient $(B-\eta_e)/2$. At each mass $r$, use an independent Gaussian site field increment with covariance $\Delta\eta(r)$ and update a log trace by $f\mapsto r^{-1}\log\E\exp(rf)$, from last to first, using expectation at zero. The extension to general paths is by $L^1$ approximation. In particular $\Psi(0,0)=\log 2$.
+
+Let $\cX$ be the real physical kernels $X$ with $X(0)\preceq I_3$. For Borel $p:[0,\infty)\to[0,1]$ put
+\[
+ X^p(l)=X(l)+\int_{[0,\infty)}p(\omega)(1-f_\omega(l))W_X(\dd\omega).
+\]
+Thus a fraction $p(\omega)$ of each frequency is moved to zero. Let $\cQ(X^p)$ be all paths $Q$ as above with $Q_e\preceq J(X^p)$. There is no extra trace condition on the competing paths. With step $h>0$ define
+\begin{align}
+ D_0^h(B,\eta)&=\Psi(B,\eta),\nonumber\\
+ D_{m+1}^h(B,\eta)
+ &=\sup_{X\in\cX}\inf_{\substack{0\le p\le1\\Q\in\cQ(X^p)}}
+  \left\{D_m^h(B+hX^p,\eta+hQ)
+     -\frac h4\big(\|X\|^2-\|Q\|^2\big)\right\}. \label{eq:game}
+\end{align}
+Every successor is feasible and has static reserve $J(B)-\eta_e$ at least as large as before. Note that the cost is assessed on $X$ before moving the spectral mass.
+
+\begin{theorem}\label{th:main}
+At every $t>0$,
+\begin{equation}\label{eq:main}
+ \limsup_{N\to\infty}p_N(t)
+ \ \le\ \lim_{n\to\infty} D_n^{t/n}(0,0)
+ \ =\ \sup_{n\ge1} D_n^{t/n}(0,0).
+\end{equation}
+One can restrict the supremum at each step to $X(0)=I_3$. The bound remains valid with a smaller infimum domain, for example if an additional constraint $\tr Q_e\le1$ is imposed.
+\end{theorem}
+
+The proof uses only the simultaneous supports and stationarity in \textup{[\BookPlace{A188-t1.1}{A188}, Theorem 1.1]}. We state the local identity and the approximation error explicitly. There is no assumption of differentiability of the pressure at a prescribed thermal kernel or covariance path.
+
+\section{A balanced step}
+Choose any subsequence along which the normalized pressures with total kernel $B$, path $\eta$ and bond variance $s$ converge to $P(s,B,\eta)$ on all compact sets used. This is possible by the uniform estimates of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. On bounded feasible inputs
+\begin{equation}\label{eq:lip}
+ |P(s,B,\eta)-P(s',B',\eta')|
+ \le C\big(|s-s'|+\|B-B'\|+\|\eta-\eta'\|\big).
+\end{equation}
+We have $P(0,B,\eta)=\Psi(B,\eta)$ by factorization. At fixed $s,\eta$ the pressure is increasing for \emph{pointwise} semidefinite order of real kernels along feasible segments. Indeed the thermal derivative in finite volume is half the pairing with the real part of the tilted thermal response. Its spectral representation is a positive real matrix measure against $f_\omega$, so the derivative in a pointwise nonnegative direction is nonnegative. Integration and passage to the limit prove the assertion. In particular $P(s,B+hX^p,\eta)\ge P(s,B+hX,\eta)$ whenever both inputs are feasible.
+
+Fix a real physical kernel $W$ of bounded mass, with positive coefficients on a countable family of nonzero frequencies and real directions spanning a dense subspace of the real symmetric even kernels in $L^2$. For instance use positive integer frequencies and rank-one matrices spanning the symmetric matrices. Density on the half interval follows from polynomial approximation in $\cosh(1/2-l)$, allowing positive real frequencies tending to zero as well to include the constant function in the closure. We can and do include those additional frequencies. In this section assume
+\begin{equation}\label{eq:reserve}
+   \dd\eta\succeq\alpha I_3\dd r,\qquad
+   B-\alpha W\ \text{physical},\qquad J(B)\succeq\eta_e+2h I_3,
+   \qquad \alpha>0.
+\end{equation}
+With $u\ge h$ the upper endpoint of a step, set $T=\eta_e+2hI_3$. For $u-h\le s<u$ write $k=u-s$ and
+\begin{equation}\label{eq:env}
+ U(s)=\min_{q\in\cQ_T}\max_{x\in h\cX}
+       \left\{P(s,B+x,q)-\frac{\|x\|^2}{4k}
+          +\frac{\|q-\eta\|^2}{4k}\right\}.
+\end{equation}
+Here $\cQ_T$ has endpoint bound $T$, with the jump to $T$ at one absorbed by pairing. The sets in \eqref{eq:env} are compact in $L^2$ by Helly selection and by adjoining the zero kernel at infinite frequency.
+
+\begin{lemma}\label{le:step}
+At every $s$ in \eqref{eq:env} there is a probability on triples $(x,C,R)$ supported on active labels $x$ at the common minimizing path $q$, with $C=X+\ii Y$ a physical thermal response and $R$ a path. It satisfies the one-spin equations of \textup{[\BookPlace{A188}{A188}]} and
+\begin{equation}\label{eq:stat}
+ x=k X,\qquad X(0)=I_3,\qquad
+ q=\eta+kM,\qquad M=\E R,\qquad R_e\preceq J(X).
+\end{equation}
+Use $U(u)=P(u,B,\eta)$. This function is Lipschitz and at almost every $s$ in the step
+\begin{equation}\label{eq:loss}
+       4 U'(s)=-\E\|Y\|^2-\E\|R-M\|^2 .
+\end{equation}
+The equality holds for every selection provided by \textup{[\BookPlace{A188}{A188}]} at differentiability points in the open step.
+\end{lemma}
+\begin{proof}
+Apply \textup{[\BookPlace{A188-t1.1}{A188}, Theorem 1.1]} with one type, $A=s$, $L=1$ and no independent axis channels. The cap has strict allowance since $k\le h$. Use the amplitude of the bonds and the countable dense list of thermal modes reserved in $B$. This gives the path and atom assertions in \eqref{eq:stat}. The one-spin equation restores $X(0)=I_3$ by the Pauli anticommutator in the uncentered thermal response.
+
+For an active triple with the individual supports and $y\in h\cX$, put $D=y-x$. Approximate $D$ in $L^2$ by real finite signed combinations $D_j$ of the reserved modes. For sufficiently small $\theta>0$ the source $B+x+\theta D_j$ is allowed, and the amplitude support gives
+\[
+ P(s,B+x+\theta D_j,q)-P(s,B+x,q)
+                  \ge\tfrac\theta2[X,D_j]-C_j\theta^2 .
+\]
+The difference between $\theta D_j$ and $\theta D$ costs at most $C\theta\|D_j-D\|$ by \eqref{eq:lip}. Use maximality along $x+\theta D$, divide by $\theta$, then send $\theta\downarrow0$ and $j\to\infty$. Thus $[X-x/k,y-x]\le0$. The choice $y=kX\in h\cX$ proves $x=kX$.
+
+On every compact subinterval below $u$, the value is Lipschitz in $s$ directly from \eqref{eq:env}. By \eqref{eq:stat} and \eqref{eq:lip}, $U(s)=P(u,B,\eta)+O(k)$ as $s\uparrow u$.
+Fix an interior $s$ and its selected probability. At a nearby $s'$ use the same probability as a competitor in the dual mixture problem. Its minimizing path $q'$ tends to $q$ by compactness, uniform convergence of the objectives and uniqueness for this mixture from \textup{[\BookPlace{A050-t1.1}{A050}, Theorem 1.1]}. Apply the joint support of \textup{[\BookPlace{A188}{A188}]} to the whole probability with $p=q'$ and bond amplitude change $\sqrt{s'}-\sqrt s$. The linear path term and the negative quadratic cost in that support cancel with the change in $\|q'-\eta\|^2/(4k)$ by \eqref{eq:stat}. Writing $k'=u-s'$ gives
+\begin{align*}
+ U(s')-U(s)
+ &\ge \frac{s'-s}{4}\E\big(\|X\|^2-\|Y\|^2-\|R\|^2\big)
+       -O_s((s'-s)^2)\\
+ &\quad+\frac14\left(\frac1{k'}-\frac1k\right)
+                   \left(\|q'-\eta\|^2-\E\|x\|^2\right).
+\end{align*}
+At a differentiability point take the two signs of the displacement and use \eqref{eq:stat}. This proves \eqref{eq:loss}. The derivative is uniformly bounded by the thermal mass and path trace bounds, so local Lipschitz continuity extends to the closed interval by integration and endpoint continuity.
+\end{proof}
+
+Set $s=u-h$. For the selected law at this endpoint, \eqref{eq:loss} implies for every $Q$ with $Q_e\preceq I_3$,
+\begin{equation}\label{eq:local}
+ P(u,B,\eta)
+  \le \E\left[P(u-h,B+h X,\eta+h Q)
+                       -\frac h4\left(\|X\|^2-\|Q\|^2\right)\right].
+\end{equation}
+Indeed $P(u,B,\eta)\le U(u-h)$, and the dual mixture has value $U(u-h)$ at its minimum. The competitor $\eta+hQ$ is below the cap. The maximizing law in \eqref{eq:local} is fixed before $Q$ is chosen. One can replace $X$ in the pressure by $X^p$ for any common Borel $p$, leaving the cost unchanged, by pointwise monotonicity. The successor remains physical for all these choices by \eqref{eq:reserve}.
+
+\section{Control of the reserve and reduction to deterministic transitions}
+The spectral measure of a real kernel is unique on finite frequencies by uniqueness of the bilateral Laplace transform on the open strip. On $\cX$ the map from kernels to these measures is Borel. To see this, make each measure have total matrix mass $I_3$ by adding the missing matrix at $\infty$, and use compactness of the weak measure space on $[0,\infty]$. The map to $L^2$ kernels is continuous by bounded convergence and is now injective, so its inverse is continuous. Restriction to finite frequencies and integration against bounded Borel functions are measurable. In particular for any law on $\cX$ with mean $\bar X$,
+\[
+      \E X^p=(\bar X)^p,\qquad
+      \E J(X^p)=J((\bar X)^p),
+\]
+by Fubini and uniqueness. When $X(0)=I_3$ almost surely, $\bar X(0)=I_3$.
+
+For $Q\in\cQ((\bar X)^p)$ the conditional expected change of the static reserve in \eqref{eq:local}, with the spectral transfer, is
+\[
+     h\big(\E J(X^p)-Q_e\big)\succeq0 .
+\]
+Individual branches can lose up to $hI_3$. We control this by tracking a second state driven by $(\bar X)^p$. Write
+\[
+  E(B,A)=\|B-A\|^2+|J(B)-J(A)|^2 .
+\]
+If $B'=B+hX^p$ and $A'=A+h(\bar X)^p$, the two centered cross terms vanish, and
+\begin{equation}\label{eq:mart}
+      \E E(B',A')\le E(B,A)+6h^2 .
+\end{equation}
+Indeed $0\preceq X^p(l)\preceq I_3$ and $0\preceq J(X^p)\preceq I_3$. This calculation avoids any continuity assumption on the static atom in $L^2$.
+
+\begin{lemma}\label{le:double}
+Fix a mass bound $R_0$, a time bound $t$ and $\gamma\in(0,1]$. Let both states $(B,\eta),(A,\eta)$ be feasible with thermal masses at most $R_0-3mh$, $mh\le t$. Suppose
+\[
+ B-\alpha W\ \text{physical},\quad
+ \dd\eta\succeq\alpha I_3\dd r,\quad
+ J(A)\succeq\eta_e+\gamma I_3,\qquad h\le\gamma/4.
+\]
+There is $C$ depending only on $R_0,t$ such that for every $\lambda\ge C/\gamma^2$,
+\begin{equation}\label{eq:double}
+ P(mh,B,\eta)\le D_m^h(A,\eta)+
+          \lambda E(B,A)+C/\lambda+6\lambda m h^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both $P$ and the game values are uniformly bounded on the indicated domains, by \eqref{eq:lip}, the terminal bound and the bounded stage costs. If $J(B)\not\succeq\eta_e+2hI_3$, there is a unit vector with quadratic form of $J(A)-J(B)$ at least $\gamma/2$. Thus \eqref{eq:double} follows by increasing $C$. At $m=0$ use \eqref{eq:lip} and $C_1\|B-A\|\le\lambda E(B,A)+C_1^2/(4\lambda)$.
+
+Otherwise take the law in \eqref{eq:local} and fix $p,Q$ with $Q\in\cQ((\bar X)^p)$. Each successor $(B',\eta+hQ)$ is feasible since $Q_e\preceq I_3$. The reference successor $(A',\eta+hQ)$ retains the whole reserve $\gamma I_3$. All the remaining induction hypotheses hold since the new masses increase by at most $3h$, the common path gains a nondecreasing increment and the fixed thermal modes are retained. Apply the bound at $m-1$ to each successor and integrate. The deterministic value at $A'$ is independent of the branch. Use \eqref{eq:mart} and $\E\|X\|^2\ge\|\bar X\|^2$ to obtain
+\[
+ \begin{split}
+ P(mh,B,\eta)\le{}&D_{m-1}^h(A+h(\bar X)^p,\eta+hQ)
+             -\frac h4(\|\bar X\|^2-\|Q\|^2)\\
+             &+\lambda E(B,A)+C/\lambda+6\lambda m h^2 .
+ \end{split}
+\]
+Take the infimum over $p,Q$. The supremum in \eqref{eq:game} allows $\bar X$ even with the restriction $X(0)=I_3$. This proves the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+At fixed $t$ take $m=n$, $h=t/n$, $R_0=3t+7+\tr W(0)$. For $0<\gamma\le1$ use
+\[
+          A=B=2\gamma I_3+\gamma W,\qquad
+          \eta(r)=\gamma r I_3 .
+\]
+Then $E(B,A)=0$. The dependence of $D_n^h$ on the initial state is Lipschitz with the terminal constant in \eqref{eq:lip}, since the action sets are the same for both initial states and each corresponding transition preserves their difference. This follows by induction through the suprema and infima. Thus \eqref{eq:double} with $\lambda=h^{-1/2}$ gives, for all sufficiently small $h$ at fixed $\gamma$,
+\[
+       P(t,0,0)\le D_n^h(0,0)+C_t\big(\gamma+\sqrt h\big).
+\]
+Taking the lower limit and then $\gamma\downarrow0$ gives the asserted upper bound on every subsequence. One may take $\gamma=C_t' h^{1/4}$ with a sufficiently large fixed constant.
+
+For convergence of the game, allow any finite partition of $[0,t]$, using the corresponding step lengths. Splitting one step into several can only increase its value. Indeed the maximizing player can repeat the same $X$ on all pieces. If $p_i,Q_i$ are the replies and $w_i$ the relative lengths, then $p=\sum w_i p_i$ and $Q=\sum w_i Q_i$ are allowed at the unsplit step. This uses affinity of $X^p$ in $p$ and of its atom. The total successor is identical and the total cost to the minimizing player is at least that of the averaged reply by convexity of the squared norm. The proof holds with the additional trace constraint too. It applies inside the game by monotonicity in the continuation value. Finally for a fixed number of steps, varying their lengths costs at most a constant times the sum of the absolute changes by the common Lipschitz bound and bounded stage rewards. Every fixed finite partition can be approximated by a partition using points of a sufficiently fine uniform grid, and the whole grid refines it. The lower limit over uniform grids is therefore at least the supremum over all finite partitions. This proves \eqref{eq:main}.
+\end{proof}
+
+\section{A restriction by the equations of a single spin}
+We give a second bound with more information at each intermediate point. In this version the initial reserve is retained during the recursion. For $u=mh$ and a state $(A,\eta)$ with $J(A)\succeq\eta_e+\gamma I_3$ use $\gamma>4h$ and $\rho\in(0,\gamma/2)$. Let $\cN_{u,h,\rho}(A,\eta)$ consist of laws $\nu$ on pairs $(C,R)$ with the following properties. Write $C=X+\ii Y$ and $M=\E_\nu R$. Require $X\in\cX$, $X(0)=I_3$, $\tr R_e\le1$ and $C-R_e$ physical. There must exist one common real physical $B$ with $J(B)\succeq\eta_e+2hI_3$ and $E(B,A)\le\rho^2$ such that almost surely
+\begin{equation}\label{eq:realizable}
+ (C,R)=\cT_0\big(B+hX+(u-h)C,\ \eta+hM+(u-h)R\big).
+\end{equation}
+Here $\cT_0$ is the pair of one-spin response maps at zero entering field as in \textup{[\BookPlace{A188}{A188}]}. The total inputs in \eqref{eq:realizable} are feasible by the atom condition and $C-R_e$ physical.
+If $u>h$ one may also impose
+\begin{equation}\label{eq:energy}
+ 0\le \|X\|^2-\|Y\|^2-\|R\|^2
+                          \le\frac{6\sqrt2}{\sqrt{u-h}} .
+\end{equation}
+To see this for the selected data, the finite pressure is even convex in the bond amplitude and its derivative is bounded by $\E\|H_N\|_{\rm op}/N$ for the unit-amplitude bond exponent $H_N$. Wick pairing and the bound three on each spin product give
+\[
+ \E\operatorname{Tr}H_N^{2N}
+ \le 2^N(2N-1)!!\,\big(9(N-1)/2\big)^N.
+\]
+Taking $2N$th roots gives $\E\|H_N\|_{\rm op}/N\le3\sqrt2$. These bounds pass to the lower supports in the amplitude from \textup{[\BookPlace{A188}{A188}]}, whose slope is $\sqrt{u-h}$ times half the middle quantity in \eqref{eq:energy}.
+
+Define $\widehat D_0^h=\Psi$ and use
+\begin{align}
+ \widehat D_m^h(A,\eta)
+  =\sup_{\nu\in\cN_{u,h,\rho}(A,\eta)}
+  \inf_{\substack{0\le p\le1\\Q\in\cQ((\bar X)^p)}}
+ \left\{\widehat D_{m-1}^h(A+h(\bar X)^p,\eta+hQ)
+    -\frac h4\big(\E_\nu\|X\|^2-\|Q\|^2\big)\right\},\label{eq:hat}
+\end{align}
+where $\bar X=\E_\nu X$. On an empty action set use the unrestricted rule \eqref{eq:game} with the same continuation. This convention keeps the values uniformly bounded. All quantities use only the single-spin formulas, the stated laws and the numerical parameters $h,\rho$.
+
+\begin{corollary}\label{co:hat}
+Take $h=t/n$, $\gamma=h^{1/8}$, $\rho=h^{1/4}$, omitting the finitely many grids for which $\rho\ge\gamma/2$ or $\gamma\le4h$. Then
+\[
+ \limsup_{N\to\infty}p_N(t)
+ \le \liminf_{n\to\infty}
+   \widehat D_n^h\left(2\gamma I_3+\gamma W,\ r\mapsto\gamma r I_3\right)
+ \le \lim_{n\to\infty}D_n^h(0,0).
+\]
+\end{corollary}
+
+\begin{proof}
+Repeat Lemma~\ref{le:double} with $\widehat D$ and $\lambda\ge C/\rho^2$. If $E(B,A)>\rho^2$ the uniform bound proves the comparison immediately. Otherwise $J(B)\succeq\eta_e+2hI_3$, and the selected law of Lemma~\ref{le:step} at $s=u-h$ satisfies \eqref{eq:realizable} with this very $B$. Use it as a competitor in \eqref{eq:hat} and retain $\E\|X\|^2$ in the cost. Thus \eqref{eq:double} holds with $\widehat D$. Apply it with $B=A=2\gamma I_3+\gamma W$, $\eta(r)=\gamma r I_3$, $\lambda=C h^{-1/2}$. The comparison error and the original pressure perturbation both tend to zero. Finally $\widehat D_m^h\le D_m^h$ by induction and Jensen's inequality in the thermal cost. The Lipschitz bound for $D$ gives the second inequality.
+\end{proof}
+
+\begin{remark}
+The game bounds use only one side of the exact local identity. The local excess of the minimax value \eqref{eq:env} over the pressure at $u$ is the integral from $u-h$ to $u$ of one fourth of the two nonnegative terms in \eqref{eq:loss}, taken at differentiability points. The identity alone gives no estimate showing that the sum of these excesses vanishes along finer partitions. Neither \eqref{eq:main} nor Corollary~\ref{co:hat} asserts a matching lower bound.
+\end{remark}
+
+
+\end{document}

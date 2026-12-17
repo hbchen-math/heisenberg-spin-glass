@@ -1,0 +1,282 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\DeclareMathOperator{\diag}{diag}
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\CS}{\operatorname{CS}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\pa}{\partial}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\bZ}{\boldsymbol Z}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\whp}{\widehat p}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cod}{\mathrm{code}}
+\newcommand{\diagmat}{\operatorname{diag}}
+\allowdisplaybreaks
+\title[Large magnetic variance in the lifted glass]{A classical boundary at large magnetic variance and a uniform operator norm estimate for the lifted Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A125}\par\smallskip
+{\raggedright\Large\bfseries A classical boundary at large magnetic variance and a uniform operator norm estimate for the lifted Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+In the tetrahedral lift of a Pauli glass the hopping term is a sum of one-site matrices with Gaussian phases depending on all other sites. We prove that its expected norm per site has order $r^{-1/2}$ at large phase variance $r$, after the system size tends to infinity. The upper bound follows from a pressure inequality in which the phase slope controls the cube of the hopping energy. A product state gives the matching power. Consequently there is a uniform classical boundary condition for the phase pressures, independent of the bond strength and of any other diagonal terms. We also prove that annealing the phases costs only $O(1/N)$ in pressure at each fixed variance and hopping strength, even for arbitrary diagonal backgrounds.
+\par\endgroup\smallskip
+
+
+\section{The random hopping operator}
+Use the four sign vectors $u_k\in\{\pm1\}^3$ of product one and the diagonal matrices $S^a_{kk}=\sqrt3\,u_k^a$ on $\C^4$. The tetrahedral projection $P$ of \textup{[\BookPlace{A033-s1}{A033}, Section 1]} has rank two, diagonal $1/2$, and all off-diagonal entries of modulus $1/(2\sqrt3)$. Put
+\[
+             R=P-\tfrac12 I,\qquad R^2=\tfrac14 I .
+\]
+For the six matrices
+\[
+ \cO=\{\sqrt2 E_{aa}:1\le a\le3\}\cup
+           \{E_{ab}+E_{ba}:1\le a<b\le3\}
+\]
+use independent standard normal $W_{ij}^O$ for all ordered pairs $i\ne j$ and $O\in\cO$. At parameter $r\ge0$ define a unitary and a Hermitian matrix by
+\begin{align}
+ U_j&=\exp\left(\ii\sqrt{r/N}\sum_{i\ne j,O\in\cO}
+                              W_{ij}^O S_i^\top O S_j\right),\notag\\
+ T_N(r)&=\sum_{j=1}^N U_j R_j U_j^* .\label{eq:T}
+\end{align}
+This is exactly the off-diagonal part of the twisted penalty in \textup{[\BookPlace{A033}{A033}]}, divided by its positive coefficient. Although each summand in \eqref{eq:T} has norm $1/2$, their sum has a substantially smaller norm than the triangle bound when $r$ is large.
+
+\begin{theorem}\label{th:main}
+For all $0<p<1$ and all fixed $r\ge0$,
+\begin{equation}\label{eq:norm}
+ \frac{\sqrt{p(1-p)}}{\sqrt3}\,e^{-576rp}
+  \ \le\ \liminf_N\frac1N\E\|T_N(r)\|
+  \ \le\ \limsup_N\frac1N\E\|T_N(r)\|
+  \ \le\ \frac1{\sqrt{4+128r}} .
+\end{equation}
+In particular $p=(2+1152r)^{-1}$ yields matching upper and lower powers as $r\to\infty$.
+\end{theorem}
+
+For any Hermitian background $D_N$ diagonal in all the site bases, including arbitrary finite auxiliary systems, define
+\[
+   Z_N(D_N,M,r)=\Tr\exp(D_N+M T_N(r)),\qquad Z_N^0(D_N)=\Tr e^{D_N}.
+\]
+The trace uses the identity on any unmentioned factor. The following consequence permits the diagonal background even to depend on the phases.
+\begin{corollary}\label{co:boundary}
+For all real $M$,
+\begin{equation}\label{eq:boundary}
+ 0\ \le\ \limsup_N \frac1N\E
+            \log\frac{Z_N(D_N,M,r)}{Z_N^0(D_N)}
+       \ \le\ \frac{|M|}{\sqrt{4+128r}} .
+\end{equation}
+In the lifted model with positive penalty $M$, adding $M/2$ to the pressure per site leaves an error from the classical diagonal pressure at most $M/\sqrt{4+128r}$ in the upper limit. The bounds are uniform in all other parameters. They include private physical baths on the three $S^a$ after normalization. In the diagonal pressure these baths give an ordinary one-site potential
+$\tfrac12 S_i^\top\wh P_0 S_i$ for kernel $P$, where $\wh P_0=\int_0^1 P(t)\dd t$.
+\end{corollary}
+
+\begin{proof}
+The lower bound holds samplewise because the Gibbs state of $D_N$ has zero expectation on each summand in \eqref{eq:T}. For the upper bound the log trace difference is at most $|M|\,\|T_N(r)\|$ samplewise. The assertion on the penalty uses
+$-M(I-P)=-MI/2+MR$. For the baths pass from finite-dimensional auxiliaries to the physical system at fixed size by \textup{[\BookPlace{A127-s4}{A127}, Section 4]}. At a fixed diagonal configuration the marks are scalars, so the ordered pair insertion reduces exactly to the stated potential.
+\end{proof}
+
+\section{A concentration bound for the phase variables}
+In this section assume $D_N$ is fixed independently of the Gaussians, or condition on such a background. Let $H=D_N+M T_N(r)$, $\rho=e^H/\Tr e^H$, $\ang A=\Tr \rho A$. Use the combined index $\alpha=(i,a)$ and write $S_\alpha=S_i^a$,
+$D_\alpha=[S_\alpha,H]$ for the currents. They obey
+\[
+   \|D_\alpha\|\le\sqrt3 |M|,\qquad
+   [S_i^a,D_{jb}]=0\quad (i\ne j).
+\]
+Here $D_\alpha$ denotes only the commutator, and $D_N$ denotes the background.
+
+\begin{lemma}\label{le:hs}
+There is a numerical $c$ such that uniformly in the background, the phases and the size,
+\begin{equation}\label{eq:hs}
+                 \sum_{\alpha,\gamma}
+                    |\ang{S_\alpha D_\gamma}|^2
+                            \le c N (|M|+M^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the eigenbasis of $H$ with eigenvalues $E_k$ and Gibbs probabilities $p_k$, let $\mu$ be the positive Hermitian matrix measure
+\[
+    \mu_{\alpha\gamma}(\dd x)=\sum_{k,h} p_k
+       (S_\alpha)_{kh}(S_\gamma)_{hk}\,\delta_{E_k-E_h}(\dd x).
+\]
+It satisfies detailed balance $\mu(-\dd x)=e^{-x}\overline{\mu(\dd x)}$ for $x>0$. The first moment $A=\int x\mu(\dd x)$ has entries $\ang{S_\alpha D_\gamma}$. Set
+\[
+ G=\int x\tanh(x/2)\mu(\dd x),\qquad
+ B=\int x\coth(x/2)\mu(\dd x),
+\]
+with $x\coth(x/2)=2$ at zero. These are positive semidefinite and $\Re G=\Re A$ by detailed balance. Now
+\[
+        (\Re A)_{\alpha\gamma}=\tfrac12\ang{[S_\alpha,D_\gamma]} .
+\]
+Thus $\Re G$ is block diagonal in the sites with entries bounded by $3|M|$. Since $G\preceq2\Re G$, its norm is at most $18|M|$. Moreover $x\coth(x/2)\le 2+x\tanh(x/2)$ and $\tr\mu(\R)=9N$, so $\tr B\le C N(1+|M|)$. The block matrix
+\[
+                \begin{pmatrix}G&A\\ A^*&B\end{pmatrix}
+                              \succeq0
+\]
+is positive by integration of the corresponding scalar matrix against the positive measure. Equivalently, use Cauchy--Schwarz with the two factors of $x$ of squared moduli $x\tanh(x/2)$ and $x\coth(x/2)$. Therefore $A^* A\preceq\|G\|B$, giving \eqref{eq:hs}.
+\end{proof}
+
+\begin{proposition}\label{pr:anneal}
+With a numerical $C$, uniformly over all such backgrounds,
+\begin{align}
+   \Var_W(\log Z_N)&\le C r (|M|+M^2),\label{eq:var}\\
+  0\le\log\E_W Z_N-\E_W\log Z_N&\le C r (|M|+M^2).\label{eq:anneal}
+\end{align}
+In particular the annealed and quenched pressures in the phase disorder have the same subsequential limits, even on sequences with $r(|M|+M^2)=o(N)$.
+\end{proposition}
+\begin{proof}
+The derivative of $\log Z_N$ in $W_{ij}^O$ is
+$\ii\sqrt{r/N}\sum_{a,b} O_{ab}\ang{S_i^a D_{jb}}$.
+Its squared gradient is bounded by the right side of \eqref{eq:var} by \eqref{eq:hs}. Apply the Gaussian Poincar\'e inequality and the Gaussian exponential concentration bound for a Lipschitz function, then Jensen's inequality.
+\end{proof}
+
+
+\section{The differential inequality for hopping pressure}
+Let
+\[
+     f_N(M,r)=\frac1N\E\log \Tr e^{M T_N(r)}-\log4.
+\]
+We will use both signs of $M$. For each sign the proof of \textup{[\BookPlace{A033-t2.1}{A033}, Theorem 2.1]} applies with no bonds, fields or sources, and the local matrix $MR$ in place of the penalty up to a scalar. The bound on the currents there only uses $|M|$. For clarity, the slope used here is
+\begin{equation}\label{eq:F}
+        -F(C)=-\frac12\sum_{n\ne0}\nu_n^2
+                \left((\tr\wh C_n)^2+\|\wh C_n\|_{\hs}^2\right),
+                     \qquad \nu_n=2\pi n .
+\end{equation}
+Here $C$ is a selected averaged ordered response of the three diagonal marks $S^a$, and $\wh C_n$ its Fourier coefficient with weight $e^{-\ii\nu_n t}$. In particular for fixed $M$ the functions $f_N(M,\cdot)$ are locally uniformly Lipschitz. At any interior differentiability point of a locally uniform subsequential limit $f(M,\cdot)$, the slope is \eqref{eq:F} for one such response. To use an upper test here, majorize the first-order remainder by $s\mapsto \int_0^{2s}\omega(v)\dd v$ with $\omega$ a continuous increasing modulus tending to zero that dominates the absolute remainder divided by distance. The selected systems at this point have $r_N\to r$, and an additional private qubit perturbation of local norm $o(1)$ commuting with every $S_i^a$. Free qubit log traces are removed. The pressure values converge to the same limit. The following estimate uses only this selection statement.
+
+\begin{lemma}\label{le:cubic}
+For every fixed $M\ne0$ and any such limit,
+\begin{equation}\label{eq:cubic}
+      f(M,r)\ge0,\qquad
+      \pa_r f(M,r)\le -64 f(M,r)^3/M^2
+                  \quad\text{for almost every }r>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The maximally mixed trial state gives $f_N\ge0$. At a selected point let $\rho$ now be the state of the selected finite system with private qubit tests. By the variational principle, using this state as trial state at zero hopping and keeping the same private tests,
+\[
+       f(M,r)\ \le\
+           \liminf_N \frac M N\E\ang{T_N(r_N)}.
+\]
+Indeed the zero hopping pressure after removal of the free qubit terms is $\log4+o(1)$. The inequality holds also for negative $M$ with the sign displayed.
+
+In the joint site basis the difference between two distinct triples of $S$ values has squared length $24$. The matrices $U_i R_i U_i^*$ have zero diagonal on site $i$, so for each selected exponent
+\[
+     \sum_a [S_i^a,[S_i^a,H]]=24 M U_i R_i U_i^* .
+\]
+All other terms are diagonal on this site. With $c(t)=\tr C(t)$ it follows that
+\begin{equation}\label{eq:d}
+    d=-c'(0+)
+        =\lim_N\frac{12 M}N \E\ang{T_N(r_N)}
+        \ge 12 f(M,r).
+\end{equation}
+For the first equality after the definition, the finite-system derivative is the negative of half the thermal mean of the double commutator. Its limit follows from the uniform second spectral moment. More explicitly, for each $S_i^a$ the moment is $\ang{D_{ia}^*D_{ia}}\le3M^2$. The positive scalar spectral representation of the trace therefore gives
+\[
+             0\le c''(t)\le9M^2,\qquad 0<t<1.
+\]
+The upper bound follows by convexity of the second derivative and symmetry about $1/2$ at finite size, or directly from the spectral representation. Since $c'(1/2)=0$, one has $d/(9M^2)\le1/2$. On $[0,d/(9M^2)]$ the magnitude of the derivative is at least $d-9M^2t$. The same estimate holds by reflection at the other endpoint. Parseval and \eqref{eq:F} give
+\[
+      F(C)\ \ge\ \tfrac12\int_0^1 |c'(t)|^2\dd t
+             \ \ge\ \frac{d^3}{27M^2}
+             \ \ge\ \frac{64}{M^2} f(M,r)^3 .
+\]
+This proves \eqref{eq:cubic}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Since $f(M,0)\le |M|/2$, integration of \eqref{eq:cubic} yields
+\[
+       \limsup_N f_N(M,r)\le\frac{|M|}{\sqrt{4+128r}} .
+\]
+Indeed on intervals with positive value apply absolute continuity to the inverse square, and after reaching zero use monotonicity. The estimate holds for every subsequential limit, hence for the upper limit.
+
+Fix $M>0$ and bound $\|T_N(r)\|$ by
+$M^{-1}\max_{\sigma=\pm1}\log\Tr e^{\sigma M T_N(r)}$.
+By \eqref{eq:var} the expected maximum differs from the maximum of the expectations by $O_{M,r}(1)$. Divide by $N$ and take the upper limit to obtain
+\[
+      \limsup_N N^{-1}\E\|T_N(r)\|
+               \le\frac{\log4}{M}+\frac1{\sqrt{4+128r}} .
+\]
+Now send $M$ to infinity.
+
+For the lower bound fix two basis values with difference vector $v$ for the triples of $S$, $|v|^2=24$. On each site take a unit vector with squared moduli $1-p,p$ on these values and zero elsewhere. Its relative phase can be chosen independently at each site to make the product-state expectation of the corresponding summand in \eqref{eq:T} real nonnegative and largest. The choice does not affect the other summands, since they are diagonal on that site. The resulting expectation for site $j$ is
+\[
+   \frac{\sqrt{p(1-p)}}{\sqrt3}
+            \prod_{i\ne j}|1-p+p e^{\ii X_{ij}}|,
+     \qquad X_{ij}=\sqrt{r/N}\sum_{O\in\cO}W_{ij}^O\,v^\top O v.
+\]
+Indeed the two conjugate off-diagonal contributions have modulus
+$|R_{12}|\sqrt{p(1-p)}$ times the product of moduli of the neighboring diagonal expectations. A common unit phase on each neighbor drops out. The $X_{ij}$ have variance
+$(r/N)\sum_{O}(v^\top O v)^2=2(r/N)|v|^4=1152 r/N$
+by \textup{[\BookPlace{A033}{A033}, Equation (3.1)]}. They are independent across the neighbors. Taking the real part in each single-factor expectation bounds the expected product below by
+$(1-p+p e^{-576r/N})^{N-1}$.
+Summing the trial energies and taking the limit proves the lower bound.
+\end{proof}
+
+\section{A finite-size identity after averaging the phases}
+For a deterministic, auxiliary-free diagonal background $D_N$ expand $Z_N(D_N,M,r)$ in powers of the hopping. A term with $k$ jumps at distinct ordered times is indexed by a closed path $\eta(t)$ on the $N$ site labels, with just one site changing at any jump. Its coefficient at zero phases is the product of $M R_{uv}$ over its directed jumps, times
+$\exp\{\int_0^1 D_N(\eta(t))\dd t\}$, using the convention that $R_{uv}$ is for the jump from $v$ to $u$. With the opposite chronological convention reverse all paths. Write $X_i(t)$ for the corresponding triple of $S_i$ values and set
+\[
+       A_{ij}^O=\sum_{\text{jumps at }j}
+                      X_i(t)^\top O\,\Delta X_j(t)
+                         \quad(i\ne j).
+\]
+The expectation over all phases multiplies each zero-phase coefficient by
+\begin{equation}\label{eq:area}
+            \exp\left(-\frac{r}{2N}
+                          \sum_{O\in\cO,\,i\ne j}(A_{ij}^O)^2\right).
+\end{equation}
+This follows immediately from the characteristic function of the independent Gaussian variables in \eqref{eq:T}. The expansion is absolutely summable at fixed size by boundedness of the finite matrices and the simplex volumes. By Proposition~\ref{pr:anneal} its summed log pressure differs from the expected log pressure by $O(r(|M|+M^2)/N)$. This conclusion does not assert positivity of individual path weights, which contain the complex entries of $R$. In particular the classical boundary \eqref{eq:boundary} does not provide a positive probability representation of these paths for finite $r$.
+
+
+\end{document}

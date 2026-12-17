@@ -1,0 +1,236 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+\title[Jacobi spheres]{Rank-one spherical integrals and the number of Lanczos steps for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T002}\par\smallskip
+{\raggedright\Large\bfseries Rank-one spherical integrals and the number of Lanczos steps for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a positive decomposition of the thermal trace into ordinary complex rank-one spherical integrals. A single sample of the bonds supplies all the input through its signed spin moments. The contribution of each level is given to logarithmic accuracy by a scalar minimization, uniformly even when the saddle approaches the largest eigenvalue. Linear depth is sufficient and necessary at each fixed positive temperature. At high temperature the required depth per spin has order $\beta^2$. The lower bound uses a pair creation operator on Pauli words. This is a growing deterministic moment formula after taking a median over signs, with no claim of a rate of convergence in the volume.
+\par\endgroup\smallskip
+
+\section{The formula}
+Write $\sigma^a$, $1\le a\le3$, for the Pauli matrices and let
+\begin{equation*}
+ X=\frac1{n^{3/2}}\sum_{i<j}G_{ij}\sum_{a=1}^3\sigma_i^a\sigma_j^a,
+ \qquad g=\frac{\beta}{4},\qquad t=gn,\qquad \tau=2^{-n}\Tr .
+\end{equation*}
+The $G_{ij}$ are independent standard real Gaussians, one per edge. By \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}, $n^{-1}\log\Tr e^{tX}$ converges to $p(\beta)$ almost surely and in $L^1$. We use the symmetrized trace law $\mu$ of $X$, of moments $m_{2j}=\tau X^{2j}$ and $m_{2j+1}=0$. Thus $\int e^{tx}\mu(\dd x)=\tau\cosh(tX)$. The same limit holds upon this symmetrization by applying the convergence statement to both signs and taking the larger pressure up to $\log(2)/n$.
+
+Run orthonormalization in $L^2(\mu)$ starting at $1,x,x^2,\ldots$ with positive leading coefficients. Write $J_k$ for the compression of multiplication by $x$ to the first $k$ basis elements, up to the dimension $r$ of this space. Its diagonal is zero and its off-diagonal entries are $b_1,\ldots,b_{k-1}>0$. Put
+\begin{equation*}
+ D_k(z)=\det(zI-J_k),\qquad h_k=\prod_{j=1}^k b_j^2,\qquad D_0=h_0=1 .
+\end{equation*}
+Here $D_k$ is monic orthogonal and $h_k=\int D_k^2\dd\mu$ for $k<r$, by the tridiagonal recurrence. Set $d_k=2k-1$, $A_k=J_k\oplus J_{k-1}$ with the empty block allowed, and $\theta_k=\lambda_{\max}(J_k)$. For Hermitian $A$ of size $d$, put
+\begin{equation*}
+ \mathcal I_t(A)=\int_{\|u\|=1,\,u\in\mathbb C^d}
+                         e^{t u^*Au}\,\dd\omega_d(u)
+\end{equation*}
+with uniform probability $\omega_d$. The observable to maximize, for $g>0$, is
+\begin{equation}\label{eq:score}
+ L_k(g)=\frac1n\log h_{k-1}
+  +\inf_{z>\theta_k}\left(gz-\frac1n\log(D_k(z)D_{k-1}(z))\right).
+\end{equation}
+The minimizing $z$ is unique and solves $\Tr(zI-A_k)^{-1}=gn$.
+\begin{theorem}\label{th:main}
+For each probability law of finite support, with the above definitions (and with the true diagonal if the law is asymmetric), one has the exact identity
+\begin{equation}\label{eq:exact}
+ T_K(t):=(e^{tJ_K})_{11}
+   =\sum_{k=1}^{K} h_{k-1}\,\frac{t^{2k-2}}{(2k-2)!}\,\mathcal I_t(A_k),
+ \qquad 1\le K\le r .
+\end{equation}
+For $t>0$, the error satisfies
+\begin{equation}\label{eq:saddle}
+ \left|\frac1n\log T_K(t)-\max_{k\le K} L_k(g)\right|
+ \le\frac{C+\tfrac32\log(2K)+|\log t|}{n}.
+\end{equation}
+For the Heisenberg model take $K=\min(r,\lceil 20g^2 n\rceil)$. Then at each $g>0$,
+\begin{equation}\label{eq:answer}
+ p(4g)=\log2+\lim_{n\to\infty}\max_{1\le k\le K}L_k(g)
+\end{equation}
+almost surely and in $L^1$. One can equivalently take the median over all sign arrays $G_{ij}=\pm1$ in the right hand side before taking the limit.
+\end{theorem}
+All inputs in \eqref{eq:answer} can be formed without thermal weights. For a word of $j$ edges, sum over its $3^j$ axis assignments. At each vertex take half the trace of the Pauli letters in their original order, multiply over vertices, and multiply by the product of the $j$ edge variables divided by $n^{3j/2}$. Sum over ordered words to get $\tau X^j$. This retains all cancellations on each graph. Only moments through degree $2K-1$ are used. The linear dimension concerns the final matrices, and the cost of forming the moments or the median can be much greater.
+
+\section{Positive increments and the saddle}
+\begin{proof}[Proof of \eqref{eq:exact}]
+For $z>\theta_k$ put $R_k(z)=((zI-J_k)^{-1})_{11}$ and $R_0=0$. The Schur complement in the last coordinate and the corner cofactor of the tridiagonal matrix give
+\begin{equation*}
+ R_k(z)-R_{k-1}(z)=\frac{h_{k-1}}{D_k(z)D_{k-1}(z)} .
+\end{equation*}
+Indeed the new diagonal entry of the inverse is $D_{k-1}/D_k$ and the corner of the old inverse is $\prod_{i<k-1} b_i/D_{k-1}$. The case $k=1$ follows directly. The left side is the Laplace transform of $T_k-T_{k-1}$, with $T_0=0$. For eigenvalues $a_i$ of $A_k$ the inverse transform of $\prod_i(z-a_i)^{-1}$ is the convolution of the functions $e^{a_i t}\mathbf 1_{\{t\ge0\}}$. On the simplex of nonnegative times summing to $t$, rescale by $t$. The squared moduli of a uniform complex unit vector are uniform on the unit simplex, as follows by normalizing independent complex standard Gaussians. This gives the claimed spherical integral, including repeated eigenvalues. Summation proves the identity.
+\end{proof}
+\begin{proof}[Proof of \eqref{eq:saddle}]
+Write $z$ for the minimizing argument, which exists by divergence at both ends and strict convexity. For each $i$ take an independent exponential with rate $z-a_i$. Their sum has mean $t$, variance $v=\sum_i(z-a_i)^{-2}\le t^2$, and density $f$. The convolution identity gives exactly
+\begin{equation*}
+ T_k(t)-T_{k-1}(t)= e^{nL_k(g)} f(t).
+\end{equation*}
+This density is log concave. Indeed convolving a positive log concave density on $(0,\infty)$ with an exponential of rate $b$ gives a constant times $e^{-bx}\int_0^x e^{by}f_{\rm old}(y)\dd y$. For log concave $F>0$, the ratio $\int_0^x F(y)\dd y/F(x)$ is increasing since $F(x-s)/F(x)$ increases for $x>s$. This proves the assertion by induction. Jensen's inequality for $\log f$ and nonnegativity of relative entropy against the normal with the same mean and variance imply
+\begin{equation*}
+ f(t)\ge \exp\left(\int f\log f\right)\ge(2\pi e v)^{-1/2}
+ \ge (2\pi e)^{-1/2}/t.
+\end{equation*}
+Write $M=\sup f$, attained at a mode $x_0$ using the one-sided value at zero. At distance $3/M$ to either side $f\le M/2$, since otherwise the intervening interval already has mass greater than one. By log concavity the tails are bounded by $M\,2^{-M|x-x_0|/3}$ beyond this interval. Consequently $v\le\int(x-x_0)^2 f(x)\dd x\le C/M^2$. As $v\ge t^2/d_k$ we get $f(t)\le C\sqrt{d_k}/t$. Summing the positive increments proves \eqref{eq:saddle}.
+\end{proof}
+\section{Sufficiency of linear depth}
+\begin{proof}[Proof of \eqref{eq:answer}]
+For either Gaussian or sign bonds,
+\begin{equation}\label{eq:wick}
+ \E m_{2j}\le (2j-1)!!\left(\frac9{2n}\right)^j .
+\end{equation}
+Indeed each bond operator has norm three. Only words with even multiplicities survive the average. Taking absolute values and counting Gaussian pairings gives an upper bound for both ensembles. In the symmetric trace law all Jacobi paths have nonnegative weights. A return path omitted by cutting at $K$ uses at least $2K$ steps. The full matrix integrates exactly, since it represents multiplication on $L^2(\mu)$ with first vector the constant. The expected loss is thus at most
+\begin{equation*}
+ \E\left[\tau\cosh(tX)-T_K(t)\right]\le
+ \sum_{j\ge\lceil20g^2n\rceil}\frac{(9g^2n/4)^j}{j!}
+ \le\frac{(9e/80)^{\lceil20g^2n\rceil}}{1-9e/80}.
+\end{equation*}
+Both quantities are at least one, so the same bound applies to the expected loss in their logarithms. This proves the Gaussian assertion by summability and \eqref{eq:saddle}.
+
+To pass to signs, replace one independent coordinate at a time in $n^{-1}\log\Tr e^{\pm tX}$. For $Z(s)=\Tr e^{A+sB}$ the ordered simplex formula for derivatives and trace H\"older give $|Z^{(j)}(s)|\le\|B\|^j Z(s)$ for $j\le3$. Hence $|(\log Z)'''|\le6\|B\|^3$. With $\|B\|\le3g/\sqrt n$ and matching first two moments, the total change of the expected normalized log trace is $O(g^3/\sqrt n)$. Bounded differences give concentration for signs since changing a sign costs at most $6g/n^{3/2}$ per spin. Apply this to both signs of the exponent. The convergence in probability of the score implies convergence of every median.
+\end{proof}
+\section{A deterministic bound at small depth}
+Let $W$ be real symmetric with zero diagonal, $W_{ij}=G_{ij}/\sqrt n$, and put $v_n=3\sum_{i<j} W_{ij}^2/n$. Write $D=\|W\|_{\op}$. In both ensembles, $v_n\to v=3/2$ and $D$ stays bounded almost surely. For the first assertion use the law of the sign squares or the chi-square tail. For the second, $u^\top W u$ has a sub-Gaussian tail bounded by $2e^{-ns^2/4}$ at level $s$ for each unit $u$, by multiplication of the scalar moment bounds. Use a $1/4$-net of size at most $9^n$ and bound $D$ by twice the maximum on the net. This also gives uniform integrability of $D$.
+
+\begin{theorem}\label{th:det}
+Uniformly for $D\le D_0$ and $v_n\ge v_0>0$, there are constants $c,C>0$ such that for $1\le k\le c n$ the recursion has at least $k+1$ levels and
+\begin{align}
+ \theta_k &\le 2\sqrt{v_n k/n}+C k/n , \label{eq:edge}\\
+ h_k &\ge k!\,(v_n/n)^k \exp(-C k^2/n). \label{eq:product}
+\end{align}
+In particular every depth $K=o(n)$ returns only $\log2$ in the thermodynamic limit for each fixed $g>0$.
+\end{theorem}
+
+\begin{proof}
+Use the Hilbert space of Pauli words with scalar product $\tau(U^* V)$ and left multiplication by $X$. Locally denote the identity by $|0\rangle$ and the three Pauli matrices by $|a\rangle$. Define
+\begin{equation*}
+ c_{ia}=|0\rangle\langle a|_i,\qquad
+ N_i=\sum_a c_{ia}^*c_{ia},\qquad N=\sum_i N_i .
+\end{equation*}
+Left multiplication by $\sigma^a$ at $i$ is $c_{ia}^*+c_{ia}+L_{ia}$ where $L_{ia}=N_i L_{ia}N_i$ is Hermitian of norm at most one. Write
+\begin{equation*}
+ B^*=\sum_{i<j,a} W_{ij} c_{ia}^*c_{ja}^*,\qquad
+ nX=B^*+B+E
+\end{equation*}
+on this space. On $N\le m$ the compression of $E$ has norm at most $C D m$. Indeed after summing over both orders, each remaining term is of the form $\sum_{ij}W_{ij}U_i^* V_j$ for $U_i,V_i$ chosen among $c_{ia},L_{ia}$. Apply Cauchy--Schwarz to the two vectors indexed by sites and use $\sum_i U_i^*U_i,\sum_i V_i^*V_i\le N$ for each fixed color. The terms $c_{ia} L_{ja}$ can be put in this form because different sites commute.
+
+We claim the quadratic form bound
+\begin{equation}\label{eq:cc}
+ -C D^2 N\le [B,B^*]-n v_n I\le C D^2 N .
+\end{equation}
+Here are details to track hard-core exclusions. Disjoint pairs commute. For the same pair the commutator after summing colors is $3I$ on the empty two-site state, preserves its orthogonal complement and is bounded by a constant. The resulting error summed with $W_{ij}^2$ is bounded by $C D^2 N$ since $\sum_j W_{ij}^2\le D^2$. For exactly one common site $i$ the sum is
+\begin{equation*}
+ \sum_{i,j\ne l,a,b} W_{ij}W_{il}\,
+       c_{lb}^*[c_{ia},c_{ib}^*]c_{ja}.
+\end{equation*}
+First include the terms $j=l$, which cost at most $C D^2 N$ in absolute form. For each vector $\xi$, the full sum is bounded in absolute form by $C\sum_{i,a}\|\sum_j W_{ij} c_{ja}\xi\|^2\le C D^2\langle\xi,N\xi\rangle$, proving \eqref{eq:cc}. The calculation is related to the pair commutations in \textup{[\BookPlace{O067}{O067}]}, now on the operator space with three colors.
+
+Let $d_m$ be the operator norm of $B^*$ from the sector $N=m$ into $N=m+2$, with $d_{-1}=d_{-2}=0$. Then $d_m^2\le d_{m-2}^2+n v_n+C D^2 m$. Restricting to $N\le2k-2$ gives
+\begin{equation*}
+ \|B^*|_{N\le 2k-2}\|^2\le k n v_n+C D^2 k^2.
+\end{equation*}
+Polynomials of degree at most $k-1$ acting on the empty word $\Omega$ belong to these sectors. For the symmetrization, use a direct sum of the two signs with starting vector $(\Omega,\Omega)/\sqrt2$. The estimates for $B^*$, its adjoint after compression, and $E$ give \eqref{eq:edge}.
+
+For the converse put $\xi_j=(B^*)^j\Omega$, $a_j=\|\xi_j\|^2/\|\xi_{j-1}\|^2$ and $a_0=0$. Equation \eqref{eq:cc} and Cauchy--Schwarz using $\langle\xi_{j-1},B\xi_j\rangle=\|\xi_j\|^2$ give
+\begin{equation*}
+ a_{j+1}\ge n v_n-C D^2 j+a_j .
+\end{equation*}
+The first step gives $a_1=n v_n$. Thus $a_j\ge j n v_n-C D^2j^2>0$ up to a small fixed multiple of $n$. For any monic polynomial of degree $k$ applied to $\Omega$ at $\pm X$, the sector $N=2k$ is precisely $(\pm1/n)^k\xi_k$. The squared norm yields \eqref{eq:product} by multiplication and the minimal norm characterization of $h_k$. This proves the dimension assertion as well. Finally $1\le T_K\le e^{t\theta_K}$, which proves the stated consequence.
+\end{proof}
+\section{The high temperature threshold}
+\begin{theorem}\label{th:threshold}
+Fix $0<\eta<3/8$. For all sufficiently small fixed $g>0$, almost surely in either ensemble, depth $\lceil(3/8+\eta)g^2 n\rceil$ gives exactly the same limiting pressure as in \eqref{eq:answer}. Depth $\lfloor(3/8-\eta)g^2n\rfloor$ gives a strictly smaller upper limit. More precisely, for any $u>0$,
+\begin{equation}\label{eq:profile}
+ \lim_{g\downarrow0}\limsup_{n\to\infty}
+ \left|\frac{\log T_{\lceil u g^2 n\rceil}(gn)}{ng^2}
+      -\left(\frac v2-2(\sqrt v/2-\sqrt u)_+^2\right)\right|=0 .
+\end{equation}
+\end{theorem}
+\begin{lemma}\label{lem:small}
+Take any sequence as in Theorem~\ref{th:det} with $k\to\infty$ and $k/n\to0$. With $s=\sqrt{v_n k/n}$, we have
+\begin{align*}
+ \theta_k/s&\longrightarrow2,\qquad
+ k^{-1}\log(h_{k-1}/s^{2k-2})\longrightarrow-1,\\
+ \frac1k\sum_{j=1}^k\delta_{\lambda_j(J_k)/s}
+ &\Longrightarrow \rho(\dd x)=\frac1{2\pi}\sqrt{4-x^2}\,\mathbf1_{|x|\le2}\dd x .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Write $x_i=b_i/s$, $1\le i<k$. These are uniformly bounded by \eqref{eq:edge}. For fixed $0\le a<b\le1$, test $J_{\lfloor kb\rfloor}$ on the unit vector constant on the coordinates from $\lfloor ka\rfloor+1$ to $\lfloor kb\rfloor$, zero elsewhere. This bounds the limiting upper average of $x_i$ on the interval by $\sqrt b$. Partitioning further, against every nonnegative continuous $f$ we get
+\begin{equation}\label{eq:weak}
+ \limsup \frac1k\sum_{i<k} f(i/k)x_i\le\int_0^1 f(u)\sqrt u\,\dd u .
+\end{equation}
+On the other hand \eqref{eq:product} and Stirling give $\liminf k^{-1}\sum_{i<k}\log x_i\ge -1/2$.
+For $y_i=\sqrt{\max(i/k,\delta)}$ and $0<\delta<1$, uniform strict concavity of the logarithm on a bounded positive interval gives
+\begin{equation*}
+ \log x_i\le\log y_i+x_i/y_i-1-c(x_i-y_i)^2 .
+\end{equation*}
+By \eqref{eq:weak}, the limiting upper average of $x_i/y_i-1$ is nonpositive. The integral of $\log\sqrt{\max(u,\delta)}$ tends to $-1/2$ as $\delta\downarrow0$. This proves the logarithmic assertion and $k^{-1}\sum_{i<k}(x_i-\sqrt{i/k})^2\to0$.
+For each fixed power, replacing $x_i$ by $\sqrt{i/k}$ therefore costs $o(1)$ in normalized trace by telescoping and Hilbert--Schmidt Cauchy--Schwarz. In power $2l$ each interior return path contributes $(i/k)^l+o(1)$ uniformly at starting point $i$. There are $\binom{2l}l$ paths. Hence the limiting moments are $\binom{2l}l/(l+1)$, with odd moments zero. These are the moments of $\rho$ by integration. The upper bound \eqref{eq:edge} gives compactness and, together with the support of $\rho$, convergence of the top eigenvalue.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+Work on a sample sequence with $D$ bounded and $v_n\to v$. Take $g\downarrow0$ and $n\to\infty$ along any sequence with $\log(n)/(n g^2)\to0$. Suppose $k/(ng^2)\to a\in(0,\infty)$. Changing variables $z=sr$ in \eqref{eq:score}, Lemma~\ref{lem:small} and interlacing yield
+\begin{equation}\label{eq:rate}
+ \frac{L_k(g)}{g^2}\longrightarrow
+ F(a)=-a+\inf_{r>2}\left\{\sqrt{va}\,r-2a\int\log(r-x)\rho(\dd x)\right\}.
+\end{equation}
+The uncancelled $-\log s$ is negligible on the scale $ng^2$. To justify the infimum, any fixed $r>2$ works for the upper bound. For the lower bound the minimizers stay bounded since the linear term dominates the logarithm. Along a subsequence tending to $r_*\ge2$, bound the logarithms from above by those at $r_*+\delta$, and then let $\delta\downarrow0$. This includes an edge saddle.
+At $r=w+1/w$, $0<w\le1$, the integral in \eqref{eq:rate} is $w^2/2-\log w$. Indeed its derivative with respect to $r$ is the Stieltjes transform $(r-\sqrt{r^2-4})/2=w$ by the moment series, and matching at infinity gives the constant. Minimizing gives
+\begin{equation*}
+ F(a)=\begin{cases}
+ 2\sqrt{v a}-2a,& 0<a\le v/4,\\
+ v/4+a(1+\log(v/(4a))),& a\ge v/4 .
+ \end{cases}
+\end{equation*}
+This has strict maximum $v/2$ at $a=v/4$. If $k/(ng^2)\to0$, then \eqref{eq:saddle} and \eqref{eq:edge} give $\limsup L_k(g)/g^2\le0$. The same reasoning applies to every subsequence of maximizing indices, proving \eqref{eq:profile} by \eqref{eq:saddle} and a diagonal argument.
+
+Finally, on the entire closed interval $v/4+\eta\le k/(ng^2)\le20$ there is a fixed loss compared with the score at $\lceil vng^2/4\rceil$, in units of $g^2$, for all sufficiently small $g$ and all sufficiently large $n$ depending on $g$. Otherwise choose a violating sequence with $\log(n)/(ng^2)\to0$ and use \eqref{eq:rate}. This argument is uniform for $D\le D_0$ and $|v_n-v|\le n^{-1/4}$, conditions holding eventually almost surely by the indicated tail bounds for a numerical $D_0$. Hence the maximum with depth $\lceil20g^2 n\rceil$ is already achieved below the claimed cutoff. The smaller depth assertion follows from \eqref{eq:profile} and its value at $u=20$. The fixed-temperature limits of the full traces can, if desired, be taken simultaneously by convergence on rationals and the bound $\|X\|\le 3D/2$, obtained by diagonalizing each individual axis. The Taylor tail comparison also extends from larger rational values of $g$ by monotonicity of the omitted terms at fixed depth, using the strict slack in $9e/80$.
+\end{proof}
+
+\section{The remaining spectral data at positive depth}
+For each $n$, collect the triples
+\begin{equation*}
+ \left(\theta_k,\ \nu_k=\frac1n\sum_{i=1}^{2k-1}\delta_{\lambda_i(A_k)},\
+                  u_k=h_{k-1}^{1/n}\right),\qquad k\le K .
+\end{equation*}
+On any typical sequence with $D$ bounded these sets lie in a common compact space using weak convergence of finite measures. The total mass is bounded, the supports lie in $[-3D/2,3D/2]$ and $b_i\le 3D/2$. Take any Hausdorff subsequential limit $\mathcal C$ of the sets. Then
+\begin{equation}\label{eq:set}
+ p(4g)-\log2=
+ \max_{(\theta,\nu,u)\in\mathcal C}
+ \left\{\log u+\inf_{z>\theta}\left(gz-\int\log(z-x)\nu(\dd x)\right)\right\}
+\end{equation}
+with $\log0=-\infty$, on the probability-one event of Theorem~\ref{th:main}. Indeed, requiring $z\ge\theta+\delta$ changes the infimum by at most $g\delta$, since shifting $z$ to the right decreases the logarithmic penalty. The restricted minimum is continuous by uniform coercivity. The infimum is therefore continuous, and exponentiating the score handles $u=0$. Passing to maxima proves \eqref{eq:set}.
+
+The strict positivity of the excess over $\log2$ for every $g>0$ follows from Theorem~\ref{th:threshold} at small $g$ and then by monotonicity. Thus sublinear depth cannot recover the answer even at one fixed positive $g$.
+
+The formula uses the signed spin algebra before forming the Jacobi matrix. The spherical integral acts on a single vector of dimension $2k-1$ after this step. Integrating out the eigenvectors of the site disorder before forming the moments changes the input, as in the angular obstruction in \textup{[\BookPlace{S001}{S001}]}. No response identities or minimizers of a spin path functional are used. Identifying the triples that can maximize \eqref{eq:set} at positive depth from a fixed limiting model remains an open problem.
+
+\end{document}

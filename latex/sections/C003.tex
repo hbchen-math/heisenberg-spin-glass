@@ -1,0 +1,91 @@
+\documentclass[10pt]{article}
+\usepackage[textwidth=450pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Conditional concentration of the row normalization}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{C003}\par\smallskip
+{\raggedright\Large\bfseries Conditional concentration of the row normalization\par}\medskip
+
+\setlength{\emergencystretch}{2em}
+
+
+\section{The class value}
+
+Use Pauli units. In one synchronized class fix the thermal kernel $B$, a nondecreasing right-continuous positive semidefinite path $Q$ on $[0,1)$, and $D=Q(1-)$ with $\tr D\le1$. The labels have the overlap law of a uniform probability cascade with path $Q$. Write $\eta$ for the directing probability. Conditional on it, take independent Gaussian row fields $H_j$ with covariance $g^2 Q(u)$ on labels with common depth $u$, and variance matrix $g^2D$ at each label. Let
+\begin{equation*}
+ f(h)=\log Z_g(B-D,h),\qquad
+ Y_m=\log\int \exp\left(\sum_{j=1}^m f(H_j(\alpha))\right)\eta(d\alpha).
+\end{equation*}
+The one-spin trace here is normalized. We use only $f\ge0$, $|f(0)|\le C_g$, convexity and the unit Lipschitz bound. These properties follow for physical residual kernels by representing the ordered trace as a limit of spin traces in centered baths. The uncoupled bath trial gives the free trace $\cosh|h|$ as a lower bound, the absolute pair series bounds the value at zero, and a field perturbation has operator norm equal to its Euclidean length. In particular the proof applies with the same hypotheses on an abstract terminal payoff.
+
+Let $\mathsf R_{g^2Q}f$ be the Gaussian recursion that integrates the increments in reverse mass order. At a mass $a>0$ it replaces a function $F$ by $a^{-1}\log\E\exp(a F(h+z))$, where $z$ has the corresponding covariance increment. At zero use an ordinary expectation. The continuous path case is obtained by step approximation with the endpoint retained. The argument below verifies the needed continuity.
+
+\begin{theorem}
+If $c$ denotes the class, then for $\psi(c)=\mathsf R_{g^2Q}f$,
+\begin{equation*}
+ \E[Y_m\mid c]=m\psi(c),\qquad
+ \frac{Y_m}{m}\longrightarrow\psi(c)\quad\text{in joint }L^2,\qquad
+ \frac{\Var(Y_m)}{m^2}\longrightarrow\Var(\psi(c)).
+\end{equation*}
+In particular the invariant row speed in a stationary chain with this synchronized mixture equals the class value almost surely on its joint realization. The assertion concerns the limiting directing law with arbitrarily many independent row fields.
+\end{theorem}
+
+\begin{proof}
+First fix a class with a step path. Recall the finite cascade construction. At each positive level of mass $a<1$, a vertex has children whose weights are the points of an independent Poisson process of intensity $a x^{-1-a}\,dx$ on $(0,\infty)$. The leaf weights are the products on the branches, normalized by their sum. Independent Gaussian increments are attached at each level and each child, with any zero-mass increment common to all leaves in a row. We shall only need the following consistency rule. A first level of mass $a$ carrying zero increment may be removed. If the next level has mass $b>a$, conditional on the first points $x_i$ the products $x_i y_{ij}$ with the child points $y_{ij}$ form a Poisson process of mass index $b$ with intensity multiplied by $\sum_i x_i^b$. Indeed the scaled independent processes superpose, and this sum is finite almost surely by integration on $(0,1)$ and finiteness of the number of larger points. The common scale cancels in the normalized weights, and all subsequent increments and subtrees are independent of that scale. If there is no further level and the first increment is zero, the integrand is constant across leaves. This proves the needed removal and insertion rule.
+
+Multiplying the points at level $a$ by independent copies of a positive subtree total $L$ changes the intensity by the factor $\E L^a$. This follows by the substitution $y=xL$ in the Poisson Laplace functional. In particular the scaled total has Laplace transform $e^{-t^a}$, since
+\begin{equation*}
+ \int_0^\infty (1-e^{-tx})a x^{-1-a}\,dx=\Gamma(1-a)t^a .
+\end{equation*}
+For a random variable $S_a$ of this scaled law,
+\begin{equation*}
+ \E S_a^z=\frac{\Gamma(1-z/a)}{\Gamma(1-z)}\qquad(z<a).
+\end{equation*}
+Indeed integrate the Laplace transform against $t^{-z-1}/\Gamma(-z)$ for $z<0$. For $0<z<a$ integrate $1-e^{-t^a}$ against $zt^{-1-z}/\Gamma(1-z)$ and use the same identity with exponent $z/a$. Thus each subtree total has the moment needed at the preceding, strictly smaller, positive mass. Terminal marks have moments of all finite orders by Gaussian integrability. More explicitly, condition on the ancestor fields and induct from the last level. The ratio of the deterministic scales of the marked and unmarked totals at mass $a$ is the exponential of the mass-$a$ recursion applied to the log scale ratio below it. At a leaf this logarithm is $\sum_j f(H_j)$. The recursion preserves the sum over rows by independence of their increments, and each resulting function has at most linear growth. This verifies the integrability used in the induction. The expected difference of the two log totals is the log ratio of scales, regardless of their dependence. Averaging the common increments at mass zero proves the mean formula.
+
+
+Fix $0<v<1$. In a second experiment on the same cascade suppress just the increments at masses strictly between zero and $v$, leaving the terminal $f$ unchanged. Denote its log normalization by $Y_m^v$ and set $\Delta=Q(v-)-Q(0)$. Given the cascade and retained fields, the Gaussian variance inequality for the suppressed fields gives
+\begin{equation*}
+ \Var(Y_m\mid\text{retained data})\le m g^2\tr\Delta .
+\end{equation*}
+In fact the gradient is a probability average of single-leaf gradients with squared norms bounded by the right side, since the row coordinates are orthogonal and the payoff is one-Lipschitz. First restrict to a finite number of leaves and normalize their weights. Passage to the limit follows by conditional approximation and uniform integrability, since Jensen's inequality bounds the unconditional moments of the normalized integrals by the corresponding Gaussian single-leaf moments. Nonsmooth Lipschitz payoffs can first be mollified.
+
+The conditional expectation of $Y_m-Y_m^v$ is nonnegative by convexity. For the upper bound use Jensen on the outer logarithm and integrate each leaf over the omitted fields. Uniformly in $h$, for standard three-dimensional Gaussian $\xi$,
+\begin{equation*}
+ \E e^{f(h+g\Delta^{1/2}\xi)-f(h)}
+ \le\E e^{g\sqrt{\tr\Delta}|\xi|}
+ \le 1+C_g\sqrt{\tr\Delta},
+\end{equation*}
+by the chord bound for the exponential and $\tr\Delta\le1$. The independent rows therefore give
+\begin{equation*}
+ \|Y_m-Y_m^v\|_2\le g\sqrt{m\tr\Delta}+C_g m\sqrt{\tr\Delta}
+\end{equation*}
+in the fixed class. This bound suffices even when there is an atom at mass zero.
+
+Compute the law of $Y_m^v$ using a grid with first positive level $v$, inserting a zero increment there if needed. The two totals conditional on the common fields both have the law of $S_v$ up to deterministic scales. Differentiating the logarithm of its displayed Mellin transform twice at zero gives $\Var(\log S_v)=\pi^2(v^{-2}-1)/6$, by the standard gamma identity $(\log\Gamma)''(1)=\sum_{k\ge1}k^{-2}$. The variance of the difference of the log totals is bounded by four times this number. The conditional mean as a function of the common standard Gaussian coordinates has squared Lipschitz constant at most $mg^2\tr Q(0)$ by the same gradient estimate, so
+\begin{equation*}
+ \Var(Y_m^v\mid c)\le mg^2\tr Q(0)+\tfrac{2\pi^2}{3}(v^{-2}-1).
+\end{equation*}
+
+For general paths choose $v$ a continuity point and take step approximations retaining $Q(0)$ and $D$, converging at all continuity points. At fixed $m$, each of the integrals inside the logarithms can be replaced by an empirical average on $b$ conditionally independent labels, with joint $L^2$ error $O_{m,g}(b^{-1/2})$ by conditional variance and the Gaussian moment bound. The same holds after taking the logarithm, since the integrals and averages are at least one. At fixed $b$, all sampled off-diagonal genealogical depths have uniform marginals, so the simultaneous Gaussian covariance matrices of the original and truncated fields converge almost surely, including the diagonals. Uniform integrability follows from higher Gaussian moments. This proves convergence of means and second moments and identifies the limit recursion independently of approximation. It also shows why only the overlap array, with its diagonal, enters this proof.
+
+Divide the last two estimates by $m$ for the norm and $m^2$ for the variance. First let $m\to\infty$ at fixed $v$, then $v\downarrow0$ through continuity points. Right continuity gives $\tr\Delta\to0$. This proves conditional concentration. For domination over the classes use any continuity point in $[1/3,2/3]$ for each class, which gives a uniform variance bound after division by $m^2$. The means are uniformly bounded after division by $m$ by Jensen and Gaussian integrability. Dominated convergence proves joint $L^2$ convergence and the variance assertion. When a stationary row chain is used, telescoping its successive log normalizations yields $Y_m$. The mean ergodic speed and the class value are limits of the same random variables in $L^2$ and must agree.
+\end{proof}
+
+\section{Changing the class probabilities}
+
+For any class mixture, $\Var(Y_m)\ge m^2\Var(\psi(c))$ by conditional expectation. The class price is almost surely constant exactly when every change of the outer class probabilities by a bounded positive density $w(c)$ bounded away from zero, with $\E w=1$, has asymptotically zero effect on the mean of $Y_m/m$. Indeed that change is $\E[(w-1)\psi]$ at every $m$. Take $w=1+t(\psi-\E\psi)$ at small positive $t$ for the converse, using boundedness of $\psi$. Each such change has finite relative entropy $\E w\log w$ independent of $m$. Reweighting labels within each directing measure is a different operation and does not establish this criterion.
+\end{document}

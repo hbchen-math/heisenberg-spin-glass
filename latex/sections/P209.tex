@@ -1,0 +1,112 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\title[Tag interactions on a matching]{A deterministic correction on a random exchange and local binary measurements}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P209}\par\smallskip
+{\raggedright\Large\bfseries A deterministic correction on a random exchange and local binary measurements\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We record a correction to the insertion of a random signed exchange in a product of quantum spin blocks. The average correction subtracts an ordinary variance of the classical tags and a nonnegative square. We also calculate the observable needed to read a thermal mark when previous interactions between the tags are present. Its norm depends on the local conditional odds. The estimates do not control the accumulation of interactions through an arbitrary number of insertions.
+\par\endgroup\smallskip
+
+
+\section{The corrected insertion}
+Let $f(J)$ be a finite spin log trace with added self-adjoint exponent $J$, followed by a finite hierarchy of Gaussian integrations at masses in $[0,1]$ as in \textup{[\BookPlace{P190}{P190}]}. The classical registers are included in the trace. A mass $a$ uses $a^{-1}\log\E\exp(a\,\cdot)$ and mass zero uses expectation. Let $\Gamma_J$ stand for the resulting expectation under all the tilts and the terminal density. We allow the original parameters and $J$ to be functions of earlier random choices, which are held fixed in what follows.
+
+Take bounded classical observables $R_j$ of the tags and real numbers $c_j$, and put $D_j=R_j-c_j$. Assume $\|D_j\|_{\op}\le M$. For a uniform ordered pair $j,l$ of $N$ sites sampled with replacement, and a fair independent sign $\xi$, propose the increment
+\begin{equation}\label{eq:prop}
+ \xi\theta V_{jl}-L\theta^2 D_jD_l,\qquad
+ V_{jl}=\sum_{a=1}^3(S_j^a-x_j^a)(S_l^a-x_l^a),\qquad j\ne l.
+\end{equation}
+Here $\boldsymbol{S}=(S^a)_{a=1}^3$ denotes the Pauli matrices divided by two, $|x_j|\le1/2$, $L\ge0$ and $\theta>0$. Put $V_{jj}=0$. Use zero increment on any rejected pair, with rejection decided before the sign. Denote the resulting increment by $B$. Let $q$ be the probability of rejection, including all pairs with coincident endpoints.
+\begin{proposition}\label{prop:test}
+Write $\bar R=N^{-1}\sum_j R_j$ and $\bar c=N^{-1}\sum_j c_j$. Then
+\begin{align}
+ \E\big(f(J+B)-f(J)\big)
+ &\le\frac{\theta^2}{2N^2}\sum_{j,l} f''(J)[V_{jl},V_{jl}]\nonumber\\
+ &\quad -L\theta^2\left(\Var_{\Gamma_J}(\bar R)
+                   +(\Gamma_J(\bar R)-\bar c)^2\right)
+        +L\theta^2 M^2 q+C\theta^3(1+LM^2)^2\label{eq:bound}
+\end{align}
+for a numerical $C$ and $\theta\le1$. The same upper bound holds for an infimum of $f$ plus a cost in additional fields by using any original minimizing fields on the right. If instead the original system at $J$ is a product over disjoint blocks and $c_j=\Gamma_J(R_j)$, the correction has zero first variation on every pair of distinct blocks provided the two observables belong to their respective blocks.
+\end{proposition}
+\begin{proof}
+The gradient is $\Gamma_J$, and the Hessian is positive semidefinite with quadratic form bounded by a numerical constant times the square of the operator norm. The third directional derivative is bounded by a numerical constant times the cube of the norm. These bounds hold uniformly in the number of levels by the bounded martingale argument of \textup{[\BookPlace{O008-s2}{O008}, Section~2]}. To recall it, the first derivatives form a bounded martingale, and the second derivatives form a bounded nonnegative supermartingale in the order of revelation. The latter bound follows from the terminal Duhamel square and the telescoping conditional variances with weights at most one. The expected sums of squares of their increments are bounded, by expanding the squares and using the bounded total expected drift for the second derivatives. A further differentiation adds three times the mass times the conditional covariance of the next first and second derivatives and the mass squared times the conditional third centered moment of the next first derivative. The sums of these terms are bounded by Cauchy--Schwarz and boundedness of the first derivatives. The terminal bounds follow by trace H\"older.
+
+Expand first in the signed exchange and take the sign average, using $\|V_{jl}\|_{\op}\le3$. Next add the correction and bound the change of its first derivative from the original point by the Hessian bound. The error is at most $C(\theta^3+\theta^3 LM^2+\theta^4L^2M^4)$. Dropping rejections in the exchange square only increases it. Restoring the rejected terms of the correction costs at most $L\theta^2M^2q$. On all pairs its expectation is exactly $-L\theta^2\Gamma_J((\bar R-\bar c)^2)$ by linearity and commutativity of the tags. This gives \eqref{eq:bound}. The final statement follows by independence.
+\end{proof}
+
+\section{The upper trial for many signs}
+For the other direction the correction has an exact cancellation in the tilted trial of \textup{[\BookPlace{P189-s3}{P189}, Section~3]}. We record this because replacing the tilted signs by independent fair signs directly in the trial states would not preserve their mixture.
+
+Fix all proposed edges, retain a matching between distinct blocks and write $R$ for the original product density. Consider exponents
+\begin{equation*}
+ K+\theta\sum_e \xi_e V_e+J_{\rm tag},
+ \qquad
+ J_{\rm tag}=-L\theta^2\sum_{e=(j,l)} D_jD_l ,
+\end{equation*}
+where every $D_j$ is a classical observable in the original block of $j$ and $\Tr(RD_j)=0$. The term $J_{\rm tag}$ is independent of the signs. Write $p(\xi)$ for the gain in log trace relative to $K$ alone, with $R=e^K/\Tr e^K$. Denote the quantum and classical relative entropies by $\mathcal D$.
+
+\begin{proposition}\label{prop:upper}
+Suppose a law $Q$ of the signs and states $\sigma_\xi$ satisfy $\E_Q\sigma_\xi=R$. Let $\omega_\xi=W_\xi\sigma_\xi W_\xi^*$ with unitary $W_\xi$ commuting with all the tags. For the uniform sign law $P$ on $m$ signs and $\|V_e\|_{\op}\le3$,
+\begin{equation}\label{eq:upper}
+ \E_P p(\xi)\ge
+ \E_Q\left(\theta\sum_e\xi_e\Tr(\omega_\xi V_e)-\mathcal D(\omega_\xi\mid R)\right)
+ -6\theta\sqrt{m\mathcal D(Q\mid P)/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By the trace variational principle the right side before the last error is a lower bound on $\E_Q p$ after adding $\E_Q\Tr(\omega_\xi J_{\rm tag})$. This added term equals $\Tr(RJ_{\rm tag})=0$ by commutation, the mixture identity and independence of the two blocks at each edge. A flip of one sign changes $p$ by at most $6\theta$, since $J_{\rm tag}$ does not change. Couple $Q$ to $P$ by successive maximal couplings of the conditional sign laws under $Q$ with fair signs. The expected number of disagreements is at most $\sqrt{m\mathcal D(Q\mid P)/2}$ by the entropy chain rule, Pinsker's inequality and Cauchy--Schwarz. This proves \eqref{eq:upper}.
+\end{proof}
+
+For example, in the notation of the positive operator trial in \textup{[\BookPlace{P189-s3}{P189}, Section~3]}, one uses $X_\xi=\prod_e(\one+\theta\xi_e T_e)$ with positive commuting factors,
+$Q(\xi)=2^{-m}\Tr(RX_\xi)$ and
+$\sigma_\xi=R^{1/2}X_\xi R^{1/2}/\Tr(RX_\xi)$.
+Averaging $X_\xi$ over fair signs gives $\one$, hence the required mixture identity. When the generators of $W_\xi$ are obtained by real-time evolution of spin marks under exponents diagonal in the tags, these generators, and therefore $W_\xi$, commute with every tag. Thus any lower estimate on this trial before insertion of $J_{\rm tag}$ survives with the same sign-transport error. The argument requires the correction to be chosen before sampling the signs.
+
+\section{A correction to the binary observable}
+We calculate at fixed Gaussian fields. Let $T_j$ be a binary tag, taking values zero and one, with joint classical weight $\exp U(T)$. Include the free exponent $\omega Z/2$ of a private qubit and an interaction $e T_j W_j$ in the quantum exponent, where $0<e\le1$. Assume $\|W_j\|_{\op}\le2$, the private qubit occurs nowhere else, and the free partial expectation of $W_j$ over this qubit vanishes as an operator. Condition on all other tags. Assume the remaining quantum exponent does not otherwise involve $T_j$. Let $K_0$ be the exponent at $T_j=0$ including the free qubit, and write
+\begin{equation*}
+ p_j=\frac{\exp U(1,T_{\ne j})}{\exp U(0,T_{\ne j})+\exp U(1,T_{\ne j})}
+ \quad\text{and}\quad
+ R_j=\frac{T_j-p_j}{p_j(1-p_j)} .
+\end{equation*}
+The number $p_j$ uses only the classical weight.
+\begin{proposition}
+With $\rho_0=e^{K_0}/\Tr e^{K_0}$, the conditional expectation in the full terminal system satisfies
+\begin{equation}\label{eq:read}
+ \Gamma(R_j\mid T_{\ne j})
+ =\frac{e^2}{2}\int_0^1\Tr(\rho_0^{1-u}W_j\rho_0^u W_j)\dd u +O(e^3).
+\end{equation}
+The error is independent of the conditional odds. If $|U(1,T_{\ne j})-U(0,T_{\ne j})|\le A$, then $\|R_j\|_{\op}\le1+\exp A$.
+\end{proposition}
+\begin{proof}
+Put $Z_v=\Tr\exp(K_0+vW_j)$. The conditional expectation is exactly
+\begin{equation*}
+ \frac{Z_e-Z_0}{(1-p_j)Z_0+p_jZ_e}.
+\end{equation*}
+By the zero partial expectation, $Z'_0=0$. The ordered expansion of $Z_e/Z_0$ has second coefficient the displayed integral divided by two, and its higher terms are bounded in absolute sum by $\sum_{r\ge3}(2e)^r/r!=O(e^3)$. Convexity and the zero derivative give $Z_e\ge Z_0$, so the denominator divided by $Z_0$ is at least one and is $1+O(e^2)$. This proves \eqref{eq:read}. The two values of $R_j$ are $1/p_j$ and $-1/(1-p_j)$, giving the claimed norm.
+\end{proof}
+
+The two propositions describe a difficulty with iterating this correction. Reading the probe after one insertion is possible, but the new observable involves the previous tag interactions through $p_j$. Even for raw tag interactions of size $L\theta^2$ on a graph of degree $D$, the direct norm bound can grow exponentially in $DL\theta^2$. A further insertion using the corrected observable can involve more than two tags and has a Taylor error depending on this norm. The upper cancellation of Proposition~\ref{prop:upper} does not control these odds in the enlarged block. We do not obtain the required uniform comparison from these estimates.
+
+\end{document}

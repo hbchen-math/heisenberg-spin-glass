@@ -1,0 +1,430 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{I_3}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\wh}{\widehat}
+\newcommand{\hnote}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle#1\rangle}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\law}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\title[Uniform response for weakly coupled pieces]{A size-independent interval of equality in the binary variance test for weakly coupled pieces}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P228}\par\smallskip
+{\raggedright\Large\bfseries A size-independent interval of equality in the binary variance test for weakly coupled pieces\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Consider a block made of pieces of at most $L$ spins, with unrestricted interactions within the pieces. At bounded Gaussian variance we prove that, when the sum of the norms of the interactions leaving each piece is sufficiently small depending on $L$ and the variance bound, the block response to thermal and covariance data is uniformly Lipschitz. There is no dependence on the number of pieces. In particular the binary variance test of the related section leaves the pressure unchanged on an interval independent of block sizes. A connected expansion is used only at the terminal trace. Compensated differentiation through the Gaussian recursion gives a bound in the $L^2$ norm of the cumulative covariance variation, uniform in the number and ranks of the increments.
+\par\endgroup\smallskip
+
+
+\section{The binary comparison}\label{sec:binary}
+
+Use the prescribed means, full class spin penalties and profile and selection inputs of \textup{[\BookPlace{P018}{P018}]}. With $\bS=\s/2$ write $Y_i=\bS_i-x_i I$ for a prescribed spin mean $|x_i|\le1/2$. At time $0\le s\le S$ the Gaussian exponent on $N$ sites is
+\begin{equation*}
+ \sqrt{2s/N}\sum_{i<j}\sqrt{1+t r_{d(i)}r_{d(j)}}\,g_{ij}Y_i\cdot Y_j,
+ \qquad 0\le t<1 .
+\end{equation*}
+Here $r_d$ is a fair sign shared by one occurrence $d$ of a block. The signs are independent across occurrences and independent of the standard normal variables $g_{ij}$. Let $\mu$ be the site-weighted law on blocks and prescribed means, at any fixed finite cutoff. Denote the lower envelope of the unprobed profiles by $G_t(s,\mu)$.
+
+Fix a positive integer $L$. Partition the sites of a block into pieces $P$ of size at most $L$. Within each piece retain the original interactions. Group all interactions between two distinct pieces into a single Hermitian operator $V_{PQ}$. For signed graph exponents $J_{ij}\bS_i\cdot\bS_j$ one may use $\|V_{PQ}\|_{\op}\le (3/4)\sum_{i\in P,j\in Q}|J_{ij}|$. Define
+\begin{equation}\label{eq:coupling}
+ D=\max_P\sum_{Q\ne P}\|V_{PQ}\|_{\op}.
+\end{equation}
+An admissible component at $\delta$ is one admitting a partition as above with $D\le\delta$, restricted to that connected component. Write $\alpha$ for the site fraction in nonadmissible components, with site weights also within each block.
+
+\begin{theorem}\label{th:binary}
+For any $S>0$ and $L\ge1$ there are $\delta>0$ and $t_0\in(0,1)$ depending only on $S,L$ such that
+\begin{equation}\label{eq:conclusion}
+ |G_t(s,\mu)-G_0(s,\mu)|\le 20 S t\,\alpha^2
+ \qquad(0\le t\le t_0).
+\end{equation}
+The bound holds for each translated profile and for its lower envelope. In particular all laws made up of admissible components have an interval of exact invariance independent of their sizes.
+\end{theorem}
+
+For near maximizers as in \textup{[\BookPlace{P018-t1.1}{P018}, Theorem 1.1]}, with gain coefficient $a$ and deficit $r$, one must have $\alpha\ge\sqrt{a/(40S)}$ whenever $2r/a\le\min(t_0,\rho B)$ in the notation there. A block may have arbitrarily many connected components, or a single large component. The condition on $D$ is restrictive. The degree bound in that comparison need not imply it.
+
+\section{Block recursions}\label{sec:setup}
+
+Consider $n$ sites with fields $h\in\R^{3n}$ on $Y_i$. We allow arbitrary fixed Hermitian interactions within each piece, as well as the $V_{PQ}$ above. At each site use the same thermal kernel $T$ and Gaussian covariance path $A$. Write $A_e=A(1-)$, and suppose $A$ is nondecreasing, positive semidefinite and right continuous on $[0,1)$ with $\tr A_e\le 2S$. The ordered series at the terminal trace has pair insertion
+\begin{equation}\label{eq:pair}
+ \tfrac12\sum_i\sum_{b,c=1}^3\int_{\T^2}
+    (T-A_e)^{bc}(v-w)\,Y_i^b(v)Y_i^c(w)\dd v\dd w
+\end{equation}
+on the unit time circle. Assume $T-A_e$ is physical in the sense of \textup{[\BookPlace{P020}{P020}]}. We use the private bath approximation there and the consequent bound of one on normalized ordered words of $Y$ coordinates. Indeed the private qubits may couple directly to $Y$, whose component norms are at most one, by the same pairing argument. Insertions of extra Hermitian operators cost their operator norms by trace H\"older.
+
+Take the terminal log trace followed by backward log integrations of independent Gaussian fields at the sites. Denote the resulting function by $f(h)$. A step of mass $u$ and covariance increment $D'$ acts by $g\mapsto u^{-1}\log P_{D'}e^{ug}$, where $P_{D'}$ is Gaussian convolution with covariance $I_n\otimes D'$, with ordinary averaging at $u=0$. The tilted transition at a field $h$ gives the Gaussian increment $z$ weight proportional to $\exp(ug(h+z))$. Use limits of step paths for general data. Write $X(T,A)=(C,Q)$ for the average over sites of the tilted thermal two-mark function of $Y_i$ and of the second moment of its conditional mean given the increments through the indicated cut. All fields, means and fixed interactions are held fixed in $X$. For kernels use the real bilinear pairing
+\begin{equation*}
+ [C,H]=\int_0^1\sum_{b,c} C^{bc}(v)H^{bc}(v)\dd v
+\end{equation*}
+on Hermitian kernels reflected by transposition. Norms on kernels use $L^2$ with absolute squares. Use the real $L^2$ Frobenius norm and pairing on paths. A pair has the Hilbert product norm. The norm of $[C,\cdot]$ is $\|C\|_2$ since the complex conjugate of $C$ is an allowed test.
+
+\begin{theorem}\label{th:response}
+Under these assumptions, for sufficiently small $D\le\delta(S,L)$ there is a constant $K(S,L)$ such that at unchanged fields
+\begin{equation}\label{eq:response}
+ \|X(T',A')-X(T,A)\|\le K(S,L)\|(T'-T,A'-A)\| .
+\end{equation}
+The constants are uniform in the number of pieces and their internal exponents.
+\end{theorem}
+
+The result concerns the site average under a change common to the sites. We prove it on common grids and then pass to the limit. The main step is a bound on the second derivative of $f/n$.
+
+\section{Terminal estimates}\label{sec:terminal}
+Let $f_{\rm end}$ be the terminal log trace and $\chi_{\rm end}=\nabla_h^2 f_{\rm end}$. For a matrix $U$ let $U_{\rm out}$ set all entries between coordinates in the same piece to zero. Write $\|\cdot\|_{\infty\to\infty}$ for the maximum absolute row sum.
+\begin{lemma}\label{lem:end}
+There are constants $D_0>0$ numerical and $K_L<\infty$ depending only on $L$ such that for $D\le D_0$
+\begin{align}
+ \|(\chi_{\rm end})_{\rm out}\|_{\infty\to\infty}&\le K_L D,
+ \label{eq:endchi}\\
+ \|\nabla_h\partial_H f_{\rm end}\|_\infty
+     +n^{-1}|\partial_H^2 f_{\rm end}|
+   &\le K_L \qquad(\|H\|_2\le1).
+ \label{eq:endth}
+\end{align}
+Here $\partial_H$ differentiates $T$ in direction $H$, including the factor $1/2$ in \eqref{eq:pair}.
+\end{lemma}
+
+\begin{proof}
+At arbitrary real fields take the reference trace on each piece with its actual physical pairs and all internal interactions, omitting all $V_{PQ}$. Expand the ratio of the interacting trace to the product reference trace, including complex field increments $w$ and an additional kernel $\xi H$ with $\|H\|_2\le1$. Take $\|w\|_\infty,|\xi|\le 1/(256L)$, using the maximum over scalar coordinates. The total absolute insertion cost within one piece, excluding interactions between pieces, is at most
+\begin{equation*}
+ \lambda=L(3\|w\|_\infty+3|\xi|/2)\le1/32 .
+\end{equation*}
+This follows from the word bound and the $L^1$ sum of the nine absolute kernel entries being at most three. All estimates hold first for the finite physical approximation and pass to the ordered series by absolute convergence.
+
+For a subset $\Lambda$ of the pieces denote the corresponding ratio by $\Xi(\Lambda)$, keeping only interactions in that set. Its expansion is a sum of products of weights $z(A)$ over families of disjoint nonempty subsets $A\subset\Lambda$, including the empty family. Indeed a term has a graph of interpiece insertions and additional marks within pieces. Its connected components containing an insertion, with marked isolated vertices included, give the sets $A$. Disjoint components have product normalized traces and independent time integrals. The expansion factorials give exactly the product of their factorials after summing over allocations. For a singleton $|z(\{P\})|\le e^\lambda-1$. At $k=|A|\ge2$, with $J_{PQ}=\|V_{PQ}\|_{\op}$,
+\begin{equation*}
+ |z(A)|\le e^{\lambda k}
+ \sum_{G\ {\rm connected\ on}\ A}\prod_{e\in G}(e^{J_e}-1)
+ \le e^{(\lambda+D/2)k}\sum_{\mathcal T\ {\rm tree\ on}\ A}
+                                  \prod_{e\in\mathcal T}J_e .
+\end{equation*}
+The first bound sums multiplicities of each occupied edge. In the second choose a spanning tree, use $e^J-1\le Je^J$ on that tree, and sum freely over the other edges. For fixed $P$, summing the last tree weights over $A\ni P$ of cardinality $k$ gives at most $k^{k-2} D^{k-1}/(k-1)!\le e^k D^{k-1}$. Label the other vertices, sum along each rooted tree allowing repeated choices of pieces in the upper bound, and divide by the number of labelings. Consequently
+\begin{equation}\label{eq:z}
+ \sup_P\sum_{A\ni P,\ |A|\ge2}|z(A)|2^{|A|-1}
+ \le\sum_{k\ge2} e^{(1+\lambda+D/2)k}(2D)^{k-1}
+ \le 40 D
+\end{equation}
+for $D\le D_0=10^{-4}$.
+
+By induction all ratios $\Xi(\Lambda)/\Xi(\Lambda\setminus\{P\})$ are within $1/2$ of one. Indeed, expand according to the unique set containing $P$, if present. The result is $1+z(\{P\})$ plus
+\begin{equation*}
+ \sum_{A\subset\Lambda:\,P\in A,\ |A|\ge2}
+ z(A)\,\frac{\Xi(\Lambda\setminus A)}{\Xi(\Lambda\setminus\{P\})}.
+\end{equation*}
+The quotient in each summand has modulus at most $2^{|A|-1}$ by deleting one piece at a time. This proves the induction, including nonvanishing. The logarithm of the ratio on the branch near one is bounded by one, and its difference from $\log(1+z(\{P\}))$ by $80D$. These are holomorphic bounds on the indicated domain.
+
+A field derivative at a coordinate in $P$ kills the logarithm for $\Lambda\setminus\{P\}$. A second field derivative in a direction supported outside $P$ kills the isolated contribution $\log(1+z(\{P\}))$. Use directions with entries of absolute value at most one, in particular the signs of a row outside $P$. Cauchy's estimate in the two scalar variables at radii $1/(512L)$ proves \eqref{eq:endchi}. For the mixed derivative in \eqref{eq:endth} use the bound on the logarithm of the ratio itself. For the second thermal derivative telescope the logarithms of all these ratios, at most $n$ in number, and use the same radii. This proves the lemma.
+\end{proof}
+
+\section{Backward integration}\label{sec:backward}
+
+Use grid masses $0=u_0<\cdots<u_k<u_{k+1}=1$ with increments $A_l-A_{l-1}\succeq0$ at $u_l$ for $0\le l\le k$, where $A_{-1}=0$ and $A_l$ is the value on $[u_l,u_{l+1})$. Let $f_k=f_{\rm end}$ and $f_{l-1}$ be the result of the step at $u_l$ applied to $f_l$, so $f_{-1}=f$. Write $m_l=\nabla f_l$, $\chi_l=\nabla^2 f_l$, with derivatives in $h$. Denote by $P_l$ the tilted transition, acting on functions at the next field. Put $\tau_l=\tr(A_l-A_{l-1})$, so $\sum_l\tau_l\le 2S$.
+
+All differentiations on a fixed grid and at fixed size below are justified by the ordered word bounds, Gaussian moments and the elementary chain rule. We give some details for directions $H$ of no prescribed sign. Kernels $H$ are Hermitian with reflection by transposition, so the perturbed terminal trace is real for a real parameter, by adjoint and reversal of the time coordinates. The absolute relative change is at most $\exp(3n|\xi|\|H\|_2/2)-1$ by the word bound, hence for sufficiently small $|\xi|$ at fixed size the trace stays positive uniformly in the real fields. The same series with finitely many extra insertions bounds its normalized derivatives. All the intermediate payoffs at such fixed parameters have bounded gradients and at most linear growth. Differentiation through the finitely many integrations thus applies even where the perturbed residual kernel is not physical. Uniform bounds in the proof will be required only at physical inputs.
+
+\begin{lemma}\label{lem:propagate}
+For $\delta(S,L)>0$ sufficiently small, $D\le\delta(S,L)$ implies
+\begin{equation}\label{eq:hess}
+ 0\preceq\chi_l,\qquad
+ \|\chi_l\|_{\op}\le \|\chi_l\|_{\infty\to\infty}\le K_0:=3L+1,\qquad
+ \|m_l\|_\infty\le1 .
+\end{equation}
+These bounds apply also partway through every step. For a scalar function $g$ write $\operatorname{Lip}(g)$ for its Euclidean Lipschitz constant. Then
+\begin{align}
+ \operatorname{Lip}(P_l g)&\le e^{K_0\tau_l}\operatorname{Lip}(g),
+ \label{eq:lip}\\
+ P_l(g^2)-(P_lg)^2
+    &\le \tau_l e^{2K_0\tau_l}\operatorname{Lip}(g)^2 .
+ \label{eq:var}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In a step write $u=u_l$, $D'=A_l-A_{l-1}$, $M=I_n\otimes D'$, and let $p_z$ denote the payoff using $zM$, $0\le z\le1$, with $p_0=f_l$. Denote its gradient and Hessian by $m,\chi$ during this step. In the terminal trace the positive field Hessian and Duhamel inequality give $\chi_{ii}+m_i^2\le1$ for every scalar coordinate $i$. The recursion for $\chi$ is a tilted average of the next Hessian plus $u$ times the tilted covariance of the next gradient. Thus positivity and $\chi_{ii}+m_i^2\le1$ persist, so $|\chi_{ij}|\le1$ throughout.
+
+For $M:\nabla^2=\sum_{ij}M_{ij}\partial_{ij}$ put
+\begin{equation*}
+ \mathcal L_z=\tfrac12 M:\nabla^2+u(Mm)\cdot\nabla .
+\end{equation*}
+The heat equation gives $\partial_z p_z=\tfrac12 M:\nabla^2p_z+u m\tp M m/2$. Consequently
+\begin{equation}\label{eq:ric}
+ (\partial_z-\mathcal L_z)\chi=u\chi M\chi .
+\end{equation}
+The evolution for $\mathcal L_z$ from $y$ to $z\ge y$ is a positive averaging operator, since it sends $g$ to
+$e^{-u p_z}P_{(z-y)D'}(e^{u p_y}g)$ with Gaussian convolution as in Section~\ref{sec:setup}. This holds also at $u=0$. We use its variation of constants formula for inhomogeneous equations. This formula can equally be checked by differentiating the displayed convolution.
+
+Let $R$ denote the supremum in $h$ of $\|\chi_{\rm out}\|_{\infty\to\infty}$ at a stage of the recursion. The block diagonal part of $\chi$ has row sum at most $3L$. Since $M$ is block diagonal and has row sum at most $2\tau_l$ in absolute value, the row norm of $(\chi M\chi)_{\rm out}$ is at most $2\tau_l(6LR+R^2)$. The positive averaging operator is a contraction for the supremum row norm. Thus while $R\le1$, \eqref{eq:ric} gives
+\begin{equation*}
+ R(z)\le R(0)+2\tau_l(6L+1)\int_0^z R(y)\dd y .
+\end{equation*}
+The quantities here are continuous at a fixed grid, by the bounded field derivatives. Choose $\delta\le D_0$ so small that $K_L\delta e^{4S(6L+1)}<1/2$. Starting with \eqref{eq:endchi}, Gronwall's inequality over successive steps rules out any first crossing of one and proves \eqref{eq:hess}.
+
+For $g_z=e^{-u p_z}P_{zD'}(e^{u p_0}g)$ the gradient solves
+$(\partial_z-\mathcal L_z)\nabla g_z=u\chi M\nabla g_z$.
+The same integral estimate using $\|M\|_{\op}\le\tau_l$ proves \eqref{eq:lip}. The variance evolved to $z$ has zero initial value and source $(\nabla g_z)\tp M\nabla g_z$ for the same operator. This proves \eqref{eq:var}, first for smooth functions and then by approximation.
+\end{proof}
+
+\section{Second derivatives in the input data}\label{sec:derivatives}
+
+All constants $K$ below may depend on $S,L$ and can change between lines. Let $B$ be a step path of symmetric matrices with values $B_l$ on the common grid, without a sign condition. Use
+\begin{equation*}
+ d_l=u_{l+1}-u_l,\qquad \mathbb B_l=I_n\otimes B_l,\qquad
+ B_{-1}=0,\qquad \|B\|_2^2=\sum_{l=0}^k d_l |B_l|^2
+\end{equation*}
+with Frobenius absolute value. Write $\partial_B$ for varying $A$ in direction $B$ with $T$ unchanged. At first take all covariance increments positive definite, so arbitrary small variations are permitted. A constant symmetric change of the residual pair has the same infinitesimal effect on the terminal trace as Gaussian convolution in the field. This is insertion of two marks integrated over the time square with coefficient $1/2$. Thus
+\begin{equation}\label{eq:endcancel}
+ \partial_B f_k=-\tfrac12(\mathbb B_k:\chi_k+m_k\tp\mathbb B_k m_k).
+\end{equation}
+
+We use the following functions for $0\le l\le k$, also defining $\psi_{-1}=\partial_B f$,
+\begin{align}
+ \psi_l&=\partial_B f_l+\tfrac12\mathbb B_l:\chi_l+
+               \tfrac12 u_{l+1}m_l\tp\mathbb B_l m_l,\notag\\
+ F_l&=\tfrac12 d_l m_l\tp\mathbb B_l m_l,\qquad
+ G_l=\psi_l-F_l .
+ \label{eq:psi}
+\end{align}
+We have
+\begin{equation}\label{eq:psirec}
+ \psi_k=0,\qquad \psi_{l-1}=P_l G_l .
+\end{equation}
+In fact \eqref{eq:endcancel} gives the boundary. The change of the covariance in step $l$ contributes
+\[
+ \tfrac12(\mathbb B_l-\mathbb B_{l-1}):
+           P_l(\chi_l+u_l m_lm_l\tp)
+\]
+in addition to $P_l\partial_B f_l$. Now
+$\chi_{l-1}+u_l m_{l-1}m_{l-1}\tp=P_l(\chi_l+u_l m_lm_l\tp)$,
+which gives \eqref{eq:psirec}.
+
+The first derivatives of the root payoff are therefore
+\begin{equation}\label{eq:first}
+ \frac1n\partial_B f=-\tfrac12\langle B,Q\rangle,\qquad
+ \frac1n\partial_H f=\tfrac12[C,H].
+\end{equation}
+Indeed $m_l$ is the conditional mean vector through cut $l$, so the sum of the tilted averages of the $F_l$ is exactly the first quadratic expression with the indicated factor and sign. The second identity follows by the ordered pair insertion and translation of the two time origins together. Denote $\phi_l=\partial_H f_l$, also at $l=-1$. It satisfies $\phi_{l-1}=P_l\phi_l$.
+
+\begin{lemma}\label{lem:second}
+For $\|B\|_2,\|H\|_2\le1$,
+\begin{equation}\label{eq:second}
+ n^{-1}\left(|\partial_B^2 f|+
+            |\partial_B\partial_H f|+|\partial_H^2 f|\right)\le K .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, \eqref{eq:endth} and \eqref{eq:lip} give $\operatorname{Lip}(\phi_l)\le K\sqrt n$. Since $\nabla F_l=d_l\chi_l\mathbb B_l m_l$, we have
+\begin{equation*}
+ \operatorname{Lip}(F_l)\le K\sqrt n\, d_l |B_l|,\qquad
+ \operatorname{Lip}(\psi_l)+\operatorname{Lip}(G_l)\le K\sqrt n
+\end{equation*}
+by \eqref{eq:hess}, \eqref{eq:psirec}, $\sum_l d_l |B_l|\le1$, and \eqref{eq:lip}. In particular, writing $\Var_l,\Cov_l$ for the conditional variance and covariance under $P_l$, \eqref{eq:var} gives
+\begin{equation}\label{eq:varsum}
+ \Var_l(\phi_l)+\Var_l(G_l)+|\Cov_l(\phi_l,G_l)|\le K n\tau_l.
+\end{equation}
+Differentiating $\phi_{l-1}=P_l\phi_l$ in $H$ gives
+$\partial_H^2 f_{l-1}=P_l\partial_H^2 f_l+u_l\Var_l(\phi_l)$.
+The last term of \eqref{eq:second} follows from \eqref{eq:endth}.
+
+To handle variation in $A$ define a differential operator on functions of the field and the input path by
+\begin{equation}\label{eq:D}
+ \cD_l g=\partial_B g+\tfrac12\mathbb B_l:\nabla^2g+
+                    u_{l+1}(\mathbb B_l m_l)\cdot\nabla g,\qquad
+ \cD_{-1}=\partial_B .
+\end{equation}
+For all the functions used below
+\begin{equation}\label{eq:key}
+ \cD_{l-1}(P_l g)=
+ P_l\big(\cD_l g-d_l(\mathbb B_l m_l)\cdot\nabla g\big)
+          +u_l\Cov_l(g,G_l).
+\end{equation}
+For clarity, multiply $P_lg$ by $e^{u_l f_{l-1}}$ to obtain the Gaussian convolution of $e^{u_l f_l}g$. Apply $\partial_B+\tfrac12\mathbb B_{l-1}:\nabla^2$ to this identity. On the right the Gaussian derivative adds the missing $\tfrac12(\mathbb B_l-\mathbb B_{l-1}):\nabla^2$ inside the convolution. The product rule gives the drift $u_l\mathbb B_l m_l$ there, and the term from the exponential alone is $u_l G_l$. Subtract the same identity for $g=1$ times $P_l g$. This is \eqref{eq:key}, also when $u_l=0$.
+
+By differentiating \eqref{eq:endcancel} in $H$, $\cD_k\phi_k=0$. Applying \eqref{eq:key} to $\phi_l$ and iterating, the absolute value of $\partial_B\partial_H f$ is bounded by
+\begin{equation*}
+ K n\sum_l (d_l|B_l|+\tau_l)\le K n .
+\end{equation*}
+Here the gradient bound controls the drift term and \eqref{eq:varsum} controls the covariance.
+
+Finally set $v_l=\mathbb B_l m_l$. Direct differentiation gives
+\begin{align*}
+ \cD_l m_l&=\nabla\psi_l,\\
+ \cD_l F_l&=d_l v_l\cdot\nabla\psi_l+
+             \tfrac12d_l\tr(\mathbb B_l\chi_l\mathbb B_l\chi_l).
+\end{align*}
+Use \eqref{eq:key} on $G_l=\psi_l-F_l$ in \eqref{eq:psirec}. This yields
+\begin{align}
+ \cD_{l-1}\psi_{l-1}
+  ={}&P_l\left(\cD_l\psi_l-2d_l v_l\cdot\nabla\psi_l
+        -\tfrac12 d_l\tr(\mathbb B_l\chi_l\mathbb B_l\chi_l)
+        +d_l^2 v_l\tp\chi_l v_l\right)
+       +u_l\Var_l(G_l).
+ \label{eq:secondrec}
+\end{align}
+We have $\cD_k\psi_k=0$ since \eqref{eq:endcancel} is an identity on a neighborhood. The absolute value of the trace is bounded by $n K_0^2 |B_l|^2$ using the Frobenius norm of $\mathbb B_l$ and the operator norm of $\chi_l$. Also $|v_l|\le \sqrt{3n}|B_l|$. The root left side of \eqref{eq:secondrec} is $\partial_B^2 f$. Iterating and using the gradient and variance bounds gives
+\[
+ |\partial_B^2 f|\le K n\sum_l
+       (d_l|B_l|+d_l|B_l|^2+\tau_l)\le K n .
+\]
+This proves \eqref{eq:second}. In particular none of the estimates requires summing the absolute changes of the separate covariance increments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:response}]
+By homogeneity and polarization Lemma~\ref{lem:second} bounds the full Hessian bilinear form of $f/n$ in the Hilbert product norm by a constant depending only on $S,L$. The two input pairs are joined by the straight segment of their total kernels and their cumulative paths. The residual kernel stays physical. At positive definite increments integrate the Hessian bound along the segment and use \eqref{eq:first}. Duality in the kernel space uses the complex conjugate as explained after \eqref{eq:pair}. This gives \eqref{eq:response} on the grid.
+
+For singular increments add identical small positive definite increments on both sides, adding their total to both $T$'s as well. In choosing $\delta$ one can use, for instance,
+\[
+ 0<\delta\le D_0,\qquad K_L\delta e^{(4S+2)(6L+1)}<1/2 .
+\]
+This allows total covariance traces up to $2S+1$ during the approximation, with the same argument throughout. Now let these additions vanish. For general paths approximate on common grids, retaining the endpoints by assigning the remaining increment to the last grid point below one. The physical residual is then unchanged. At each fixed block the marked traces and paths converge in $L^2$ by the block continuity in \textup{[\BookPlace{P020-s2}{P020}, Section 2]}. This applies to the centered marks by the same private bath and Gaussian construction, or by the deterministic translation of the fields in \textup{[\BookPlace{P018-s4}{P018}, Section 4]}. The constants established here do not depend on the grid or the block size. This proves the theorem.
+\end{proof}
+
+\section{Application to the sign contrast}
+\begin{proof}[Proof of Theorem~\ref{th:binary}]
+Take an interior law, $s>0$ and $0<t<1$. Use the unprobed selections of \textup{[\BookPlace{P018-s2}{P018}, Sections 2 and 4]}. Write $X_\pm$ for the conditional site averages of the thermal and path observations on $Y$, $X=(X_++X_-)/2$ and $R=(X_+-X_-)/2$. At fixed sign $r$ the block inputs are
+\[
+                (T_r,A_r)=2s(X+t r R).
+\]
+The bare fields in the centered representation are common to both signs. Indeed the deterministic shift of a centered pair together with the Gaussian scalar tilts is $-(\int T_r-\int A_r)x_i$ at site $i$. The residual part of this shift is already in the block formula of \textup{[\BookPlace{P198}{P198}]} and the rest is independent of the sign. The path trace bound $\tr A_r(1-)\le 2S$ and physicality of the residual follow from the corresponding conditions on the conditional pairs.
+
+At fixed sign, disconnected components factor in the trace and have independent private Gaussian fields at every step. The tilted transitions thus factor as well. Apply Theorem~\ref{th:response} on every admissible component. The difference of its inputs is $4stR$. On the exceptional components the norm of an observation is at most $\sqrt{10}$ by the thermal mass bound three and the path trace bound one. Taking site averages gives
+\[
+             \|R\|\le 2K(S,L) s t \|R\|+\sqrt{10}\,\alpha .
+\]
+Take $0<t_0<1$ so that $2K(S,L)St_0\le 1/2$. Then $\|R\|\le2\sqrt{10}\,\alpha$ throughout this interval. The contrast derivative of the pressure furnished by the selection is
+\[
+             \frac s2\big([R_C,R_C]-\|R_Q\|_2^2\big),
+\]
+whose absolute value is at most $20S\alpha^2$. This also holds for a probability average of such slopes. As in \textup{[\BookPlace{P018-s4}{P018}, Section 4]}, the translated profile is Lipschitz by variance interpolation and one can approach its differentiability points by smooth contacts with slopes converging to the derivative. Integrate the bound from zero to $t$. The constants are uniform over profiles, so taking a lower envelope over the same family preserves the bound.
+
+At fixed cutoff, laws on the signed graphs in \textup{[\BookPlace{P018}{P018}]} may be approximated by finite interior laws keeping the graph frequencies unchanged, since the graph choices are finite. In particular $\alpha$ is unchanged. Continuity of the profiles extends the assertion to those laws. At $s=0$ the exponent is independent of $t$. This completes the proof.
+\end{proof}
+
+The first theorem gives exact invariance under a stricter smallness condition than an estimate based on removing edges at a cost. For example it covers paths of arbitrary length when $2(3/4)\theta\le\delta(S,1)$ for the absolute edge strength $\theta$. It also allows arbitrary strong interactions inside bounded pieces. It does not establish a uniform bound of this kind for the full family of blocks in the pressure comparison. The next statement isolates three possible sources of large response without imposing a graph criterion.
+
+
+\begin{corollary}\label{cor:curvature}
+Fix $M\ge1$. Define $\alpha_M$ to be the site fraction in connected components for which at least one of the following bounds fails, using $n$ for the component size:
+\begin{align*}
+ \|\nabla_h^2 f_l\|_{\op}&\le M,\\
+ n^{-1/2}\|\nabla_h\partial_H f_{\rm end}\|_{\R^{3n}}&\le M,\\
+ n^{-1}|\partial_H^2 f_{\rm end}|&\le M .
+\end{align*}
+Test the bounds at arbitrary fields and prescribed means, unit thermal directions, and homogeneous physical inputs on finite grids with endpoint covariance trace at most $2S+1$, including the partial steps for the first bound. There is $t_M>0$ depending only on $M,S$ such that
+\[
+ |G_t(s,\mu)-G_0(s,\mu)|\le 20 S t\,\alpha_M^2
+ \qquad (0\le t\le t_M).
+\]
+In particular, if a sequence of laws has a gain at least $\eta t$ at contrasts tending to zero for some $\eta>0$, for each fixed $M$ eventually $\alpha_M\ge\sqrt{\eta/(20S)}$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:lip} and \eqref{eq:var} use $M$ in place of $K_0$. Their proofs require only an operator norm bound on the field Hessian. The second and third assumptions now give the starting estimates for $\phi_k$ and the pure thermal second derivative in Lemma~\ref{lem:second}. Its proof otherwise needs just the operator bound, $|m_l|\le\sqrt{3n}$, and the trace budget. Thus the response estimate holds with a constant depending only on $M,S$ wherever all three bounds hold, with no condition on the graph. The extra unit of trace budget again allows positive definite regularization. Repeat the proof of Theorem~\ref{th:binary}, using the bounds defining $\alpha_M$ in place of admissibility. Testing all means makes this property depend only on the graph, so the same finite approximation applies.
+\end{proof}
+
+\section{Data depending on position and several signs}\label{sec:arrays}
+
+The response bound has a version in the mean square over sites. It allows the signs in different positions of one block to be dependent and to differ from one another. We give the hypotheses on the fields explicitly.
+
+Let each position $j$ have its own pair $(T_j,A_j)$ with physical residual. Suppose there is a nondecreasing right-continuous real function $a$ on $[0,1)$ with $a(0-)=0$, $a(1-)\le2S'$, such that
+\begin{equation}\label{eq:clock}
+ \tr\big(A_j(v)-A_j(u)\big)\le a(v)-a(u)
+ \qquad(0-\le u<v<1,\ 1\le j\le n).
+\end{equation}
+Use $A_j(0-)=0$. Allow the second set of data to have a different such function with the same bound. Write $X_j$ for the actual two observations at position $j$, before site averaging.
+
+\begin{proposition}\label{prop:array}
+For $D\le\delta(S',L)$ sufficiently small, a constant $K'(S',L)$ gives
+\begin{equation}\label{eq:array}
+ \left(\frac1n\sum_j\|X'_j-X_j\|^2\right)^{1/2}
+ \le K'(S',L)
+ \left(\frac1n\sum_j\|(T'_j-T_j,A'_j-A_j)\|^2\right)^{1/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Work with the unnormalized sum of squared norms on the direct sum of the site input spaces. We explain the modifications to the proof of Theorem~\ref{th:response}. In the terminal expansion use different thermal tests $H_j$, each of norm at most one, with independent coefficients of modulus at most $1/(256L)$. The cost within each piece is still bounded by $\lambda\le1/32$. For a fixed list of unit directions $H_j$, let $\partial_j$ differentiate the thermal data only at site $j$ in its listed direction. Form the two matrices with entries
+\[
+             \partial_{h_i}\partial_j f_{\rm end},
+             \qquad \partial_i\partial_j f_{\rm end},
+\]
+where the first matrix has $3n$ scalar field rows and the second has $n$ thermal rows. Each has absolute row sums and absolute column sums bounded by a constant depending only on $L$. In fact for any chosen row, differentiate first with respect to the indicated coordinate. This removes the logarithm from which the entire piece containing the coordinate has been deleted. For the second derivative take the simultaneous direction of all the columns with the signs of the entries in that row. Cauchy's estimate on the one logarithmic ratio, using the two radii $1/(512L)$ even if the two directions overlap, gives the row bound. The same argument with row and column exchanged gives the column bound. The entries are real, by the reflection property of the thermal tests.
+
+The operator norm of each matrix is bounded by the geometric mean of these two bounds. For arbitrary thermal data $H=(H_j)_j$ of total squared norm at most one, take the unit directions along the nonzero $H_j$ and arbitrary unit directions elsewhere. Multiplying the matrices by the vector of lengths gives
+\[
+ \|\nabla_h\partial_H f_{\rm end}\|_{\R^{3n}}+
+          |\partial_H^2 f_{\rm end}|\le K_L'
+\]
+for a constant depending only on $L$. The estimate \eqref{eq:endchi} is unchanged.
+
+On a common grid replace $M$ by the block diagonal matrix of the different site increments. Use $\tau_l=\max_j\tr(A_{l,j}-A_{l-1,j})$, whose sum is at most $2S'$ by \eqref{eq:clock}. Convex interpolation of the two bounding functions works for the whole segment. The estimates of Lemma~\ref{lem:propagate} apply verbatim with this bound. In \eqref{eq:D} take $\mathbb B_l$ block diagonal with site blocks $B_{l,j}$. Normalize the test by $\sum_l d_l |\mathbb B_l|^2\le1$ in Frobenius norm. Then $|v_l|\le\sqrt3 |\mathbb B_l|$, since each three-vector of $m_l$ has length at most $\sqrt3$. Also
+\[
+ |\tr(\mathbb B_l\chi_l\mathbb B_l\chi_l)|\le K_0^2|\mathbb B_l|^2.
+\]
+It follows that the Lipschitz estimates for $\phi_l,\psi_l,G_l$ in Lemma~\ref{lem:second} are bounded by $K$ in this normalization, and the variance bound \eqref{eq:varsum} by $K\tau_l$. All three second derivatives in \eqref{eq:second} are bounded by $K$ before division by $n$. None of the identities used to derive them requires identical site blocks. The first derivatives before division by $n$ pair the site-dependent tests with the corresponding site observations summed over sites. Duality thus gives \eqref{eq:array}. Singular increments and general paths are treated as before, retaining \eqref{eq:clock} on the approximations by making the final step of the bounding function its remaining increment as well.
+\end{proof}
+
+Here is a consequence at the level of the selected equations. Take a finite list of signs $a_i\in\{-1,1\}$ attached to each position by an occurrence draw. The joint law over all positions in the occurrence is arbitrary subject to
+$\E(a_i\mid\text{type, position})=0$ for every $i$. Write $\E_\ast$ for averaging over the site law, the position within a block and the occurrence draw. Assume no other dependence of the bare fields or the local interactions on that draw. Suppose a selection has conditional observations $X_j$ with input at position $j$, writing $a_i$ for its signs,
+\begin{equation}\label{eq:many}
+  2s\left(\bar X+\sum_i t_i a_i R_i\right),
+  \qquad
+  \bar X=\E_\ast X_j,\qquad R_i=\E_\ast(a_i X_j),
+  \qquad t_i\ge0,\quad \sum_i t_i=\lambda<1 .
+\end{equation}
+The input in \eqref{eq:many} denotes the pair $(T_j,A_j)$ on the centered spin. Assume the physical residual, path and mass bounds for conditional observations of \textup{[\BookPlace{P018}{P018}]}. In particular the path endpoint traces are at most one.
+
+\begin{corollary}\label{cor:many}
+Using the admissible components at $\delta(2S,L)$, for all sufficiently small $\lambda$ depending only on $S,L$ we have
+\[
+             \max_i\|R_i\|\le 2\sqrt{10}\,\alpha .
+\]
+In particular the contrasts vanish on admissible laws. The estimate is independent of the number of signs.
+\end{corollary}
+\begin{proof}
+For given signs, \eqref{eq:many} is $2s$ times the average of the observations of an independent site with weights $1+\sum_i t_i a_i a_i'$. These weights lie in $[0,2]$. The inputs and the comparison input $2s\bar X$ are thus physical and the paths have a common bound \eqref{eq:clock} with $a(v)=4s\tr\bar X_Q(v)$ and $S'=2S$. Compute $X_j^0$ at the comparison input throughout the block. This is independent of the occurrence draw, so its product with each sign averages to zero even after restriction to admissible components. The difference of the inputs is at most $2s\lambda\max_i\|R_i\|$ at every site. Apply Proposition~\ref{prop:array} on the admissible components and use Cauchy--Schwarz for the average absolute difference. Bounding the remaining observations by $\sqrt{10}$ gives
+\[
+ \max_i\|R_i\|\le 2s\lambda K'(2S,L)\max_i\|R_i\|+\sqrt{10}\,\alpha .
+\]
+Absorb the first term at small $\lambda$.
+\end{proof}
+
+This statement is for the displayed unprobed equations. At a probe depending directly on the signs the comparison observations need not have zero correlation with them.
+
+
+\end{document}

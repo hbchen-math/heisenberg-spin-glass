@@ -1,0 +1,419 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KK}{\mathbb B}
+\newcommand{\diam}{\operatorname{diam}}
+
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ggap}{\mathfrak g}
+\title[Gaussian bonds and concave field equations]{The Gaussian bond derivative for a concave Hamiltonian\\ in the field equation}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A018}\par\smallskip
+{\raggedright\Large\bfseries The Gaussian bond derivative for a concave Hamiltonian in the field equation\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We study a parabolic field equation on all sites with terminal data given by the quantum Heisenberg log trace. The Hamiltonian is the negative of a uniformly convex function of the field gradient, depending on its empirical second moment. We express the Gaussian bond derivative as a four-mark thermal term, a terminal overlap square and a Stieltjes integral of the overlap against the mean field Hessian. The error is bounded by a power of the terminal jump in the expected overlap. An alternative finite-volume bound uses the conditional overlap variance in the terminal Gibbs state. In particular, the terms from the second derivative of the function of the empirical matrix disappear when this jump vanishes. The estimate does not assume a one-site formula. We prove concentration of the interior overlap at differentiability points and give examples showing the role of the terminal condition.
+\par\endgroup\smallskip
+
+
+\section{The field equation and the comparison formula}\label{sec:intro}
+For $N\in\N$, let $\s_i$ be the Pauli triple at site $i$. Put $B_{ij}:=\s_i\cdot\s_j$, including $B_{ii}=3I$. Given independent standard real Gaussians $G_{ij}$ for $i<j$ and a variance $t>0$, write $g_{ij}:=\sqrt{t/N}G_{ij}$. In the spin normalization $\s/2$, $t=(\beta/4)^2$. On $E_N:=(\R^3)^N$ set
+\begin{equation}\label{eq:terminal}
+ K(g,h):=\sum_{i<j}g_{ij}B_{ij}+\sum_i h_i\cdot\s_i,\qquad f(g,h):=\log\Tr e^{K(g,h)} .
+\end{equation}
+For a matrix $M$ on $E_N$ and vectors $p\in E_N$ use
+\begin{equation*}
+ \tau M:=N^{-1}\sum_{i=1}^N M_{ii},\qquad Q(p):=N^{-1}\sum_{i=1}^N p_i p_i^\top .
+\end{equation*}
+The blocks $M_{ij}$ have size three. Use $A:B:=\tr(A^\top B)$ and $|\cdot|$ for Euclidean and Frobenius norms. Identify $p$ with the $N$ by three matrix of rows $p_i^\top$ when writing $pp^\top$.
+
+Fix $T>0$. Let $V_s$ be a continuous symmetric three by three matrix on $[0,T]$ with $v I\preceq V_s\preceq b I$ for constants $0<v\le b$. Write $\mathcal V_s:=I_N\otimes V_s$. Let $\ell_s$ be a real function on a neighborhood in $\operatorname{Sym}_3(\R)$ of the positive semidefinite matrices of trace at most one, with continuous derivatives in the matrix of orders zero through three, jointly continuous in $s$. For convenience assume smoothness in the matrix variable with bounded derivatives of each order on a fixed smaller neighborhood, uniformly in $s$. We use
+\begin{equation}\label{eq:generator}
+ L_s(p):=N\ell_s(Q(p)),\qquad \Gamma_s(p):=\nabla^2 L_s(p),\qquad a I\preceq\Gamma_s(p)\preceq A I
+\end{equation}
+on the product of the closed unit balls, uniformly in $N,s$, with $0<a\le A$. For example $\ell_s(Q)=c(s)\tr Q/2+d(s)|Q|^2/4$ is allowed when $\min c>0$ and $d\ge0$ are continuous.
+
+Let $F(s,g,h)$ solve
+\begin{equation}\label{eq:pde}
+ -\partial_s F=\tfrac12\mathcal V_s:\nabla_h^2 F-L_s(\nabla_h F),\qquad F(T,g,h)=f(g,h),\qquad P_N(t):=\frac1N\E F(0,g,0).
+\end{equation}
+The expectation here is over the bonds. Given the bonds, let $W$ be standard Brownian motion in $E_N$ and define
+\begin{equation}\label{eq:walk}
+ \dd X_s=\mathcal V_s^{1/2}\dd W_s-\nabla L_s(p_s)\dd s,\qquad X_0=0,\qquad p_s:=\nabla_h F(s,g,X_s).
+\end{equation}
+The notation $\E_s$ denotes conditioning on the bonds and the Brownian motion through time $s$. Below $\E$ without a subscript includes both sources of randomness. Define
+\begin{equation}\label{eq:obs}
+ Y_s:=\nabla_h^2 F(s,g,X_s),\quad Q_s:=Q(p_s),\quad q_N(s):=\E Q_s,\quad B_N(s):=\E\,\tau Y_s .
+\end{equation}
+The function $B_N$ is matrix valued, distinct from the bond operators $B_{ij}$. Set $\rho:=\exp(K(g,X_T)-f(g,X_T))$ and keep the thermal term in its exact four-mark form
+\begin{equation}\label{eq:thermal}
+ \mathcal U_N:=\frac1{N^2}\sum_{i,j}\E\int_0^1\Tr(\rho^u B_{ij}\rho^{1-u}B_{ij})\,\dd u.
+\end{equation}
+The quantity controlling the error is
+\begin{equation}\label{eq:jump}
+ d:=\lim_{\delta\downarrow0}\limsup_{N\to\infty}\tr(q_N(T)-q_N(T-\delta)).
+\end{equation}
+All limits can be taken on an arbitrary common subsequence. In particular $d$ is defined using just that subsequence.
+
+\begin{theorem}\label{thm:main}
+Both $q_N$ and $B_N$ are nondecreasing in the positive semidefinite order, with traces bounded by one and three respectively. Put
+\begin{equation}\label{eq:D}
+ D_s:=\tau(Y_s\Gamma_s(p_s)Y_s),\qquad D_s^0:=\tau\big(Y_s(I_N\otimes 2\nabla\ell_s(Q_s))Y_s\big).
+\end{equation}
+Then $B_N'(s)=\E D_s$, and for a constant $C$ depending only on $t,T,v,b,a,A$ and the uniform bounds on the first three derivatives of $\ell$,
+\begin{align}
+ &\limsup_{N\to\infty}\E\int_0^T |D_s-D_s^0|\,\dd s\le C d,\label{eq:rank}\\
+ &\limsup_{N\to\infty}\left|4P_N'(t)-\mathcal U_N+\E|Q_T|^2+2\E\int_0^T Q_s:D_s\,\dd s\right|\le C d^{1/16}.\label{eq:area}
+\end{align}
+The same bounds hold for sequences satisfying the uniform assumptions above.
+\end{theorem}
+
+For the following consequence, vary $\ell_s(Q)$ by adding $\theta\,\chi(s) M:Q$, where $M$ ranges over a basis of symmetric matrices and $\chi$ over a countable dense subset of continuous functions on $[0,T]$. Suppose on each line that $P_N(t,\theta)$ converges near zero to a function differentiable there. This hypothesis concerns differentiability of ordinary one-dimensional limits for the field equation \eqref{eq:pde}.
+
+\begin{theorem}\label{thm:det}
+Under the line hypotheses, $q_N$ converges locally uniformly on $[0,T)$ to a continuous nondecreasing path $q$, and
+\begin{equation}\label{eq:concentration}
+ \lim_{N\to\infty}\sup_{0\le s\le T-\delta}\E|Q_s-q(s)|^2=0\qquad (0<\delta<T).
+\end{equation}
+If $d=0$, extend $q$ to $T$ by continuity. Then \eqref{eq:concentration} holds on the full interval. On any subsequence on which $B_N$ converges pointwise to $B$,
+\begin{equation}\label{eq:limit}
+ \lim_{N\to\infty}\left(4P_N'(t)-\mathcal U_N\right)=-|q(T)|^2-2\int_0^T q(s):\dd B(s).
+\end{equation}
+The path $B$ is continuous on $[0,T]$ under this last condition.
+\end{theorem}
+
+In Section~\ref{sec:criterion} we prove a stronger finite-volume estimate. The error in the area formula is bounded by a constant times the fourth root of the normalized squared terminal connected correlation, which can be tested by two copies of the terminal Gibbs state. These formulas do not identify the thermal term \eqref{eq:thermal}, prove $d=0$ in the Heisenberg model, or assert convergence of derivatives from convergence of pressures. The examples in Section~\ref{sec:example} concern the terminal condition in a related commuting system.
+
+\section{Martingales and second derivatives}\label{sec:mart}
+We give the finite-dimensional regularity argument used below. Temporarily truncate $L_s$ smoothly outside a neighborhood of the product of the closed unit balls. At fixed $N$ its gradient and the higher derivatives of the truncation are bounded. With the heat propagator $T_{sr}$ of covariance $\int_s^r\mathcal V_u\,\dd u$, the equation reads
+\begin{equation*}
+ F_s=T_{sT} f-\int_s^T T_{sr} L_r(\nabla_h F_r)\,\dd r .
+\end{equation*}
+The terminal derivatives of every fixed positive order in $h,g$ are bounded at fixed $N$. Indeed differentiating the trace inserts the derivative matrices among powers of $\rho$, integrated over ordered times. Trace H\"older bounds each normalized product by the product of the operator norms. Derivatives of the logarithm are finite sums of products of these normalized derivatives. In particular each entry of the third field derivative is bounded by a numerical constant.
+
+Differentiation of the Gaussian density bounds $|\nabla_h T_{sr} w|$ by $C_N(r-s)^{-1/2}\|w\|_\infty$. The integral equation for the field gradient is a contraction in the supremum norm on short intervals since $\int_s^{s+\eta}(r-s)^{-1/2}\,\dd r=2\sqrt\eta$. Iteration gives a bounded gradient on $[0,T]$. Each successive derivative of the gradient solves the corresponding linear integral equation with coefficient $\nabla L_r$ multiplying that derivative and forcing made of lower derivatives. Difference quotients converge by the same short-interval contraction, beginning with a bounded first difference quotient from the differentiated terminal function. This proves bounded derivatives of each required order, also for bond directions. Differentiation of the equation in time now follows from the heat equation and bounded spatial derivatives of the integrand. This construction gives the classical solution used here and justifies differentiation in smooth parameters of $L$ by the same argument.
+
+Put $J_{ij,s}:=\partial_{g_{ij}}F(s,g,X_s)$ for $i<j$, extend by symmetry, and set $J_{ii,s}:=3$. Write $J_s$ for this symmetric matrix. Differentiating \eqref{eq:pde} once and applying It\^o's formula along \eqref{eq:walk} gives
+\begin{equation}\label{eq:mart}
+ \dd p_s=Y_s\mathcal V_s^{1/2}\dd W_s,\qquad \dd J_{ij,s}=\nabla_h J_{ij,s}^\top\mathcal V_s^{1/2}\dd W_s .
+\end{equation}
+Here $\nabla_h J_{ij,s}$ acts on the field argument before evaluation at $X_s$. At the terminal point, $(p_T)_i=\Tr(\rho\s_i)$ and $J_{ij,T}=\Tr(\rho B_{ij})$. Since every unit combination of the Pauli matrices has norm one, $|(p_T)_i|\le1$. The martingale identity, also with an arbitrary deterministic starting field and time, shows that the truncation has no effect. Existence of the walk for the truncated equation follows from the bounded field Hessian at fixed $N$ and the resulting globally Lipschitz drift.
+
+For the full Hessian in $(g,h)$, differentiation a second time gives drift
+\begin{equation}\label{eq:hessdrift}
+ \big(\nabla_h\partial_\alpha F\big)^\top \Gamma_s(p_s)\big(\nabla_h\partial_\zeta F\big)
+\end{equation}
+in the entry for coordinates $\alpha,\zeta$. The full Hessian is positive semidefinite. To see this from the equation, write it as $U_s$ and let $D_s'$ be the block matrix zero except for the field block $\Gamma_s(p_s)$. Its drift is $U_s D_s' U_s$. For an arbitrary starting vector evolve $\dot x=-D_s' U_s x/2$ from any time. The drift of $x^\top U_s x$ vanishes, so the initial quadratic form is the conditional expectation of its terminal value. All coefficients are bounded at fixed $N$. The terminal Hessian is positive semidefinite by the log trace formula
+\begin{equation}\label{eq:duh}
+ \partial_A^2\log\Tr e^K=\int_0^1\Tr(\rho^u A\rho^{1-u}A)\,\dd u-(\Tr\rho A)^2 ,
+\end{equation}
+where $\partial_A$ differentiates the Hermitian exponent in direction $A$. Positivity follows by retaining the diagonal in an eigenbasis of $\rho$. The scalar weighted arithmetic-geometric mean inequality bounds the integral by $\Tr\rho A^2$.
+
+In particular $0\preceq Y_s\preceq\E_s Y_T$ by \eqref{eq:hessdrift}, and $\tr Y_s\le3N$ by \eqref{eq:duh}. For each fixed unit vector $e$ and $s<T$, the conditional expectation $z(r):=\E_s(e^\top Y_r e)$ for $r\ge s$ satisfies $z'(r)\ge a z(r)^2$ by \eqref{eq:hessdrift} and Jensen. Integration from $s$ to $T$ gives the uniform estimate
+\begin{equation}\label{eq:riccati}
+                 \|Y_s\|_{\op}\le\frac1{a(T-s)}.
+\end{equation}
+Indeed if $z(s)>0$ then $1/z(s)\ge1/z(T)+a(T-s)$. Take a countable dense set of unit vectors and use continuity. Applying \eqref{eq:mart} to the entries of $Q_s$ and \eqref{eq:hessdrift} to $Y_s$ gives
+\begin{equation}\label{eq:derivatives}
+ q_N'(s)=\E\,\tau(Y_s\mathcal V_sY_s),\qquad B_N'(s)=\E D_s,\qquad 0\preceq B_N'(s)\preceq (A/v)q_N'(s).
+\end{equation}
+This proves the monotonicity and trace bounds of Theorem~\ref{thm:main}.
+
+Differentiating \eqref{eq:generator} gives $(\nabla L_s(p))_i=2\nabla\ell_s(Q(p))p_i$. For $z,w\in E_N$ the remaining Hessian term is
+\begin{equation}\label{eq:rankformula}
+ z^\top\big(\Gamma_s(p)-I_N\otimes2\nabla\ell_s(Q(p))\big)w=N\nabla^2\ell_s(Q(p))[\D Q(p)z,\D Q(p)w].
+\end{equation}
+The difference in parentheses has rank at most six and bounded norm since $|\D Q(p)z|\le2|z|/\sqrt N$ on the product of balls. Thus on $[0,T-\delta]$, $|D_s-D_s^0|\le C/(N\delta^2)$ by \eqref{eq:riccati}, using $|\tau Z|\le\tr|Z|/N$ for a symmetric $Z$ with spectral absolute value $|Z|$ in this bound. On $[T-\delta,T]$ we have $|D_s-D_s^0|\le C\tr Y_s^2/N$. By \eqref{eq:derivatives} the integral of its expectation is at most $C\tr(q_N(T)-q_N(T-\delta))$. This proves \eqref{eq:rank}.
+
+\section{The last covariance interval}\label{sec:last}
+We next estimate the equal-time covariance in terms of $d$ from \eqref{eq:jump}. A bound on $\int_0^T\E\tr Y_s^2\,\dd s$ alone gives no estimate at $T$.
+\begin{lemma}\label{lem:endhess}
+Under the hypotheses of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:endhess}
+ \limsup_{N\to\infty}N^{-2}\E\tr Y_T^2\le C\sqrt d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $U_s:=\nabla_h^3F(s,g,X_s)$ with its tensor Euclidean norm. By the terminal derivative bound, $|U_T|\le CN^{3/2}$. Three differentiations of \eqref{eq:pde} give drift equal to the sum of three terms obtained by applying $Y_s\Gamma_s$ in one index of $U_s$, and the tensor $\nabla^3 L_s(p_s)[Y_s,Y_s,Y_s]$. In detail, the term for the first index has entries $\sum_{k,l}(Y_s)_{ik}(\Gamma_s)_{kl}(U_s)_{ljm}$. The operator norm of $\nabla^3 L_s$ as a trilinear form is at most $C/\sqrt N$ since $\|\D Q\|_{\op}\le2/\sqrt N$, $\|\D^2Q\|_{\op}\le2/N$ and $\D^3 Q=0$. Squaring the trilinear bound for each triple of columns and summing gives a Euclidean norm bound $C|Y_s|^3/\sqrt N$ for the last tensor. Since $|Y_s|\le\tr Y_s\le3N$, the full drift has norm at most $CN|U_s|+CN^{5/2}$. Taking conditional expectations backwards, with a supremum over fields, and using Gronwall on the interval of length $1/N$ gives $|U_s|\le C N^{3/2}$ there. We may take $1/N\le T$.
+
+It\^o's formula and \eqref{eq:hessdrift} therefore give
+\begin{equation*}
+ \frac{\dd}{\dd s}\E\tr Y_s^2\le 2 A\,\E\tr Y_s^3+b\,\E|U_s|^2\le C_0 N^3,\qquad T-1/N\le s\le T .
+\end{equation*}
+Take $C_0\ge9$ and write $x_N:=N^{-2}\E\tr Y_T^2\le9$. For $0\le T-s\le x_N/(2C_0 N)$ the normalized second moment is at least $x_N/2$. By \eqref{eq:derivatives}, for any fixed $\delta>0$ and sufficiently large $N$ we get
+\begin{equation*}
+ \tr(q_N(T)-q_N(T-\delta))\ge \frac{v}{N}\frac{x_N}{2C_0N}\frac{x_NN^2}{2}=\frac{v x_N^2}{4C_0}.
+\end{equation*}
+Taking the two limits in \eqref{eq:jump} proves \eqref{eq:endhess}.
+\end{proof}
+
+Define the real symmetric covariance matrix $S$ on $E_N$ by
+\begin{equation*}
+ z^\top S z:=\Tr\rho A_z^2-(\Tr\rho A_z)^2,\qquad A_z:=\sum_i z_i\cdot\s_i.
+\end{equation*}
+Define $D$ by $z^\top D z:=\Tr\rho[A_z,[A_z,K]]$, where $K=K(g,X_T)$ and the brackets denote commutators.
+
+\begin{lemma}\label{lem:thermal}
+The terminal covariance satisfies $\limsup_{N\to\infty}N^{-2}\E |S|^2\le C d^{1/4}$.
+\end{lemma}
+\begin{proof}
+For any $z$ we have
+\begin{equation}\label{eq:fb}
+ z^\top S z\le z^\top Y_T z+\tfrac12\sqrt{(z^\top D z)(z^\top Y_T z)} .
+\end{equation}
+In an eigenbasis of $\rho$, use the centered $A_z-\Tr(\rho A_z)I$ in all three forms. For two eigenvalues $x,y>0$, their weights in $S,Y_T,D$ are respectively $(x+y)/2$, the logarithmic mean $l:=(x-y)/(\log x-\log y)$ with $l=x$ when $x=y$, and $k:=(x-y)(\log x-\log y)$. In particular $D\succeq0$. Since $l\ge\min(x,y)$ and $|x-y|=\sqrt{kl}$, we have $(x+y)/2\le l+\sqrt{kl}/2$. Multiplication by the squared entries and Cauchy--Schwarz give \eqref{eq:fb}. Squaring in an eigenbasis of $S$ and summing yields
+\begin{equation}\label{eq:fb2}
+ |S|^2\le 2|Y_T|^2+\tfrac12\|Y_T\|_{\op}\tr D .
+\end{equation}
+
+We verify $\E(\tr D)^2\le C N^2$. The Pauli identity $\sum_\alpha[\sigma^\alpha,[\sigma^\alpha,\sigma^\gamma]]=8\sigma^\gamma$ gives
+\begin{equation*}
+ \tr D=16\Tr\left(\rho\sum_{i<j}g_{ij}B_{ij}\right)+8\Tr\left(\rho\sum_i(X_T)_i\cdot\s_i\right).
+\end{equation*}
+For a fixed spin component the operators at distinct sites commute, so the norm of the bond sum is bounded by $3N\|g\|_{\op}/2$, with $g$ extended symmetrically with zero diagonal. To bound $\E\|g\|_{\op}^2$, take a Euclidean $1/4$-net of the unit sphere of cardinality at most $9^N$ by disjoint balls of radius $1/8$. For a unit vector $x$, $x^\top g x$ is Gaussian of variance at most $2t/N$. Since $\|g\|_{\op}$ is at most twice the maximal absolute quadratic form on the net, the probability of exceeding $r$ is at most $2\cdot9^N e^{-Nr^2/(16t)}$. Integration above a sufficiently large constant gives $\E\|g\|_{\op}^2\le C$. Also $\E|X_T|^2\le CN$ by \eqref{eq:walk}, since $|\nabla L_s(p_s)|\le C\sqrt N$. The field sum has norm at most $\sqrt N|X_T|$, which proves the bound for $D$. Now apply Cauchy--Schwarz in expectation in \eqref{eq:fb2} and use Lemma~\ref{lem:endhess}.
+\end{proof}
+
+\section{The conditional bond matrix}\label{sec:resid}
+For a $3N$ by $3N$ matrix $M$ write $\pi M$ for the $N$ by $N$ matrix with entries $(\pi M)_{ij}:=\tr M_{ij}$. Put
+\begin{equation}\label{eq:resid}
+ R_s:=J_s-p_sp_s^\top,\qquad W_s^0:=\pi(Y_s\mathcal V_sY_s).
+\end{equation}
+By \eqref{eq:mart} and the product rule,
+\begin{equation}\label{eq:residmart}
+ R_T=\pi S,\qquad R_s=\E_s R_T+\E_s\int_s^T W_r^0\,\dd r\succeq0,\qquad \tr R_s\le3N .
+\end{equation}
+The identity includes the diagonal, since $(J_T)_{ii}=3$. In particular the covariance at time $s$ includes the covariance of the terminal means given the information through $s$. Write $\nabla R_{ij,s}$ for the field gradient before evaluation at $X_s$.
+
+\begin{proposition}\label{prop:grad}
+The conditional bond matrix satisfies
+\begin{align}
+ &\limsup_{N\to\infty}N^{-2}\E\sup_{s\le T}|R_s|^2\le C d^{1/4},\label{eq:supR}\\
+ &\limsup_{N\to\infty}N^{-2}\E\int_0^T\sum_{i,j}|\nabla R_{ij,s}|^2\,\dd s\le C d^{1/8}.\label{eq:gradR}
+\end{align}
+\end{proposition}
+\begin{proof}
+Put $w_s:=\tr W_s^0/N$. The martingale bracket of $p$ gives $\E_s\int_s^T w_r\,\dd r=\E_s(|p_T|^2-|p_s|^2)/N\le1$. Thus for $c\in[0,T]$,
+\begin{equation}\label{eq:bmo}
+ \E\left(\int_c^T w_s\,\dd s\right)^2=2\E\int_c^T w_s\E_s\int_s^T w_r\,\dd r\,\dd s\le2\tr(q_N(T)-q_N(c)).
+\end{equation}
+On $[0,T-\delta]$, $\|W_s^0\|_{\op}\le3b/(a\delta)^2$ by \eqref{eq:riccati} and positivity. It follows from \eqref{eq:residmart} that for every $s$,
+\begin{equation*}
+ \frac{|R_s|}{N}\le \E_s\frac{|R_T|}{N}+\frac{3bT}{\sqrt N(a\delta)^2}+\E_s\int_{T-\delta}^T w_r\,\dd r .
+\end{equation*}
+The squared expectation of a supremum of a nonnegative conditional mean is bounded by four times the second moment of the terminal variable. Indeed stopping the conditional mean at its first crossing of $r$ gives $r\mathbb P(M^*>r)\le\E[M_T\mathbf1_{\{M^*>r\}}]$ for its supremum $M^*$. Integration and Cauchy--Schwarz give the stated factor. Since $|\pi S|\le\sqrt3 |S|$, applying this inequality, Lemma~\ref{lem:thermal} and \eqref{eq:bmo}, first as $N\to\infty$ and then as $\delta\downarrow0$, proves \eqref{eq:supR}.
+
+The drift of $R_s$ is $-W_s^0$. Consequently
+\begin{equation*}
+ v\,\E\int_0^T\sum_{i,j}|\nabla R_{ij,s}|^2\,\dd s\le \E |R_T|^2-\E |R_0|^2+2\E\int_0^T R_s:W_s^0\,\dd s .
+\end{equation*}
+The last term is at most $2N(\E\sup_s|R_s|^2)^{1/2}(\E(\int_0^T w_s\,\dd s)^2)^{1/2}$ since $W_s^0\succeq0$. Equations \eqref{eq:bmo} and \eqref{eq:supR} prove \eqref{eq:gradR}.
+\end{proof}
+
+\section{Proof of the bond formula}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Only \eqref{eq:area} remains to be proved. Gaussian differentiation in $t$ gives $P_N'(t)=(2N^2)^{-1}\sum_{i<j}\E\partial_{g_{ij}}^2 F(0,g,0)$. Combining \eqref{eq:hessdrift} with \eqref{eq:duh} gives the exact identity
+\begin{equation}\label{eq:exact}
+ 4P_N'(t)=\mathcal U_N-\frac{\E |J_T|^2}{N^2}-\frac1{N^2}\E\int_0^T\sum_{i,j}\nabla J_{ij,s}^\top\Gamma_s(p_s)\nabla J_{ij,s}\,\dd s .
+\end{equation}
+Indeed the ordered sum doubles the off-diagonal sum, and the contributions $9$ on the diagonal cancel. Gaussian integration by parts is permitted since the bond derivatives at fixed $N$ are bounded. Replacing $J_T$ by $p_Tp_T^\top$ in the middle term gives $\E |Q_T|^2$ with absolute error at most $4\E|R_T|/N$ by the norm bounds on $J_T$ and $p_Tp_T^\top$. This error has upper limit at most $C d^{1/8}$.
+
+We may replace $\nabla J_{ij,s}$ by $\nabla(p_i\cdot p_j)$ at a cost with upper limit at most $Cd^{1/16}$ in the last term. Indeed $\E\int_0^T\sum_{ij}|\nabla J_{ij,s}|^2\,\dd s\le9N^2/v$ by the martingale identity \eqref{eq:mart} and $|J_{ij,T}|\le3$. Expand the square of the difference and apply Cauchy--Schwarz with \eqref{eq:gradR} and $\|\Gamma_s\|_{\op}\le A$.
+
+To evaluate the resulting term, fix $s$, suppress this index, and put $M:=Y\Gamma Y$. The field derivative of $p_i\cdot p_j$ is $Y$ applied to the vector with the two contributions $p_j$ at site $i$ and $p_i$ at site $j$, adding them if $i=j$. Hence
+\begin{equation}\label{eq:product}
+ \frac1{N^2}\sum_{i,j}\nabla(p_i\cdot p_j)^\top\Gamma\nabla(p_i\cdot p_j)=2Q:\tau M+\frac2{N^2}\sum_{i,j} p_j^\top M_{ij}p_i.
+\end{equation}
+For the last sum without the factor $2/N^2$, let $x^{\alpha\gamma}$ be the vector with $i$th block equal to $e_\alpha p_i^\gamma$. The sum is $\sum_{\alpha,\gamma}(x^{\alpha\gamma})^\top M x^{\gamma\alpha}$. Its absolute value is at most $3N\|M\|_{\op}$ since $\sum_{\alpha,\gamma}|x^{\alpha\gamma}|^2=3|p|^2$. On $[0,T-\delta]$ the norm of $M$ is at most $A/(a\delta)^2$. On $[T-\delta,T]$ it is at most $A\tr Y^2$. Thus the last term of \eqref{eq:product} has integrated absolute expectation with upper limit at most $C d$ by \eqref{eq:derivatives} and \eqref{eq:jump}. Since $0\le d\le1$, insertion in \eqref{eq:exact} proves \eqref{eq:area}.
+\end{proof}
+
+\section{A criterion using only the terminal Gibbs state}\label{sec:criterion}
+In this section we keep the hypotheses of Theorem~\ref{thm:main} and the notation \eqref{eq:resid}. Put
+\begin{equation}\label{eq:epsilon}
+ \varepsilon_N:=\frac1{N^2}\E |J_T-p_Tp_T^\top|^2 .
+\end{equation}
+Let $\rho$ be the terminal Gibbs state from \eqref{eq:thermal} and let $\Tr_{12}$ be the trace on two copies. For $\alpha,\gamma\in\{1,2,3\}$ define
+\begin{equation*}
+ Z^{\alpha\gamma}:=\frac1N\sum_i\sigma_i^\alpha\otimes\sigma_i^\gamma,\qquad
+ \mathcal A_N:=\E\sum_{\alpha,\gamma}\Tr_{12}\left(\rho^{\otimes2}(Z^{\alpha\gamma}-Q_T^{\alpha\gamma} I)^2\right).
+\end{equation*}
+The centering uses the conditional state before averaging the terminal field and bonds.
+
+\begin{theorem}\label{thm:criterion}
+For all $N$ we have $\varepsilon_N\le\mathcal A_N\le\varepsilon_N+2\sqrt{\varepsilon_N}$ and
+\begin{align}
+ &\E\int_0^T |D_s-D_s^0|\,\dd s\le C\sqrt{\varepsilon_N},\label{eq:erank}\\
+ &\left|4P_N'(t)-\mathcal U_N+\E|Q_T|^2+2\E\int_0^T Q_s:D_s\,\dd s\right|\le C\varepsilon_N^{1/4} .\label{eq:earea}
+\end{align}
+The constants have the dependence in Theorem~\ref{thm:main}. In particular the two errors vanish under $\lim_{N\to\infty}\mathcal A_N=0$ even without \eqref{eq:jump} being zero.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Terminal comparison.}
+The identity $\Tr_{12}(\rho^{\otimes2}Z^{\alpha\gamma})=Q_T^{\alpha\gamma}$ and expansion of the squares give
+\begin{equation*}
+ \mathcal A_N=\frac1{N^2}\E\left(|J_T|^2-|p_Tp_T^\top|^2\right)=\varepsilon_N+\frac2{N^2}\E\tr(p_T^\top R_T p_T).
+\end{equation*}
+For the first equality sum first over the two component indices, obtaining $J_{ij,T}^2$ for the ordered site pair $i,j$, including $9$ when $i=j$. The bounds on $\mathcal A_N$ follow by $R_T\succeq0$, $|p_T|^2\le N$ and Cauchy--Schwarz.
+
+The matrices in Section~\ref{sec:last} satisfy $0\preceq Y_T\preceq S\preceq 3R_T\otimes I_3$. The middle inequality follows from \eqref{eq:duh}. For the last one decompose an arbitrary vector into its three vectors of fixed component. The squared norm of the sum of their images under $S^{1/2}$ is at most three times the sum of the three squared norms. Each diagonal component block of $S$ in this ordering is positive semidefinite and dominated by the sum $R_T$. Consequently
+\begin{equation}\label{eq:partial}
+ \E\|Y_T\|_{\op}^2\le \E |S|^2\le 3\E\tr(S(R_T\otimes I_3))=3N^2\varepsilon_N .
+\end{equation}
+
+\emph{Step 2. Integrating the operator norm.}
+Set $M^*:=\sup_{s\le T}\E_s\|Y_T\|_{\op}$. By \eqref{eq:partial} and the maximal inequality used in Proposition~\ref{prop:grad}, $\E(M^*)^2\le12N^2\varepsilon_N$. Using $Y_s\preceq\E_s Y_T$ together with \eqref{eq:riccati} gives the pathwise estimate
+\begin{equation}\label{eq:opint}
+ \int_0^T\|Y_s\|_{\op}^2\,\dd s\le\int_0^\infty\min\left((M^*)^2,\frac1{a^2 r^2}\right)\,\dd r=\frac{2M^*}a .
+\end{equation}
+This integral is zero when $M^*=0$, and otherwise it is evaluated by splitting at $1/(aM^*)$. Equation \eqref{eq:rankformula} now gives \eqref{eq:erank} because $|D_s-D_s^0|\le C\|Y_s\|_{\op}^2/N$.
+
+By \eqref{eq:residmart} and $\|W_s^0\|_{\op}\le3b\|Y_s\|_{\op}^2$ we get
+\begin{equation*}
+ \|R_s\|_{\op}\le\E_s\left(\|R_T\|_{\op}+\tfrac{6b}a M^*\right),\qquad \E\sup_{s\le T}\|R_s\|_{\op}^2\le C N^2\varepsilon_N .
+\end{equation*}
+As in the proof of \eqref{eq:gradR}, use $R_s:W_s^0\le\|R_s\|_{\op}\tr W_s^0$ and \eqref{eq:bmo} to obtain
+\begin{equation*}
+ \frac1{N^2}\E\int_0^T\sum_{i,j}|\nabla R_{ij,s}|^2\,\dd s\le C(\varepsilon_N+\sqrt{\varepsilon_N}).
+\end{equation*}
+In \eqref{eq:exact} the replacement of $J_T$ by $p_Tp_T^\top$ costs precisely $\mathcal A_N$, while replacing the gradients costs at most $C(\varepsilon_N+\sqrt{\varepsilon_N})^{1/2}$ by Cauchy--Schwarz as in the proof of \eqref{eq:area}. The final term of \eqref{eq:product} costs at most $(6A/N)\E\int_0^T\|Y_s\|_{\op}^2\,\dd s\le C\sqrt{\varepsilon_N}$ by \eqref{eq:opint}. Since $\varepsilon_N\le9$, these estimates prove \eqref{eq:earea}.
+\end{proof}
+
+The proof of \eqref{eq:earea} uses only finite-volume Gibbs algebra, the field equation and the bounds in \eqref{eq:generator}. It does not require the double commutator bound of Lemma~\ref{lem:thermal}. Thus it remains valid after adding to \eqref{eq:terminal} an arbitrary deterministic local exponent, including finite-dimensional auxiliary systems, independent of $g$ and $h$. If the covariance rates in \eqref{eq:generator}--\eqref{eq:pde} are chosen independently of $N$, Theorem~\ref{thm:det} still requires control up to $T$ to identify a deterministic Stieltjes integral in \eqref{eq:limit}. The estimate \eqref{eq:earea} by itself leaves the two factors of the integral in the same finite system.
+
+\section{Deterministic paths}
+\begin{proof}[Proof of Theorem~\ref{thm:det}]
+\emph{Step 1. Dependence on the bonds.}
+Fix $\chi,M$ in the line hypotheses and abbreviate $U_s(p):=N\chi(s) M:Q(p)$. On a small fixed interval of $\theta$ the Hamiltonian in the equation is $-L_s(p)-\theta U_s(p)$ with $\Gamma_s^\theta:=\nabla^2(L_s+\theta U_s)\succeq a I/2$. Use the corresponding walk and write $\dot F,\ddot F$ for derivatives in $\theta$ before evaluating along that walk. A single derivative gives
+\begin{equation}\label{eq:test}
+ \frac1N\dot F(0,g,0)\big|_{\theta=0}=-\int_0^T\chi(s)M:\E_0 Q_s\,\dd s .
+\end{equation}
+The drift of $\ddot F$ along the walk at $\theta$ equals
+\begin{equation*}
+ (\nabla_h\dot F)^\top\Gamma_s^\theta\nabla_h\dot F+2\nabla U_s(p_s)\cdot\nabla_h\dot F\ge -2|\nabla U_s(p_s)|^2/a\ge-C_{\chi,M} N .
+\end{equation*}
+Here $p_s$ denotes the perturbed gradient. Since $\ddot F$ has terminal value zero, the random pressure $N^{-1}F(0,g,0)$ has second derivative bounded above by $C_{\chi,M}T$ uniformly in the bonds.
+
+For each fixed $\theta$, $N^{-1} F(0,g,0)$ has squared Lipschitz constant at most $9t/(2N)$ in the standard Gaussian bonds by \eqref{eq:mart}. We use the variance bound by the squared Lipschitz constant under standard Gaussian measure. Indeed for a smooth Lipschitz function $u$ evaluate $\E[u(W_1)\mid W_r]$ along standard Brownian motion. The spatial gradient of this heat average is bounded by $\Lip(u)$, so integrating its quadratic variation on $[0,1]$ gives the bound.
+
+For $b_0>0$ small, the lower bound for the derivative of the random pressure at zero is its forward difference quotient over $b_0$ minus $C_{\chi,M}Tb_0/2$. Its upper bound is the backward quotient plus the same error. At fixed $b_0$, all three pressure values converge in probability to their deterministic limits by the variance estimate. Sending $b_0\downarrow0$ and using differentiability of that limit gives convergence in probability of \eqref{eq:test} to the deterministic derivative. The expression in \eqref{eq:test} is uniformly bounded. Thus the convergence also holds in $L^2$.
+
+\emph{Step 2. Conditional paths.}
+By \eqref{eq:mart}, the path $s\mapsto\E_0 Q_s$ has derivative $\E_0\tau(Y_s\mathcal V_sY_s)$. The uniform bound \eqref{eq:riccati} makes these paths equi-Lipschitz on $[0,T-\delta]$ for every $\delta>0$. Their traces are at most one. Equations \eqref{eq:test} for the countable family of lines determine at most one continuous path on $[0,T)$ since the tests are dense and the matrices span. More explicitly, along each subsequence pass to a further one where all the scalar integrals converge almost surely, on any joint realization of the bonds. This is possible by countability and convergence in probability. For every such realization take a locally uniformly converging subsubsequence by compactness. The integrals on $[T-\delta,T]$ have absolute values bounded by $\delta \|\chi\|_\infty |M|$. Passing first on the compact subintervals and then letting $\delta\downarrow0$ shows that every limit has the prescribed tests, so all agree with one deterministic $q$. Therefore the full sequence of conditional paths converges locally uniformly in probability to $q$. Boundedness gives
+\begin{equation}\label{eq:cond}
+ \lim_{N\to\infty}\E\sup_{0\le s\le T-\delta}|\E_0 Q_s-q(s)|^2=0.
+\end{equation}
+
+\emph{Step 3. Fluctuations in the walk.}
+For fixed bonds and $s\le T-\delta$, the function $h\mapsto Q(\nabla_h F(s,g,h))$ has Lipschitz constant at most $2/(a\delta\sqrt N)$ by \eqref{eq:riccati}. The drift of \eqref{eq:walk} up to $s$ has spatial Lipschitz constant at most $A/(a\delta)$. Thus for two starting fields at any earlier $r$, using common Brownian noise makes their distance at $s$ at most $e^{AT/(a\delta)}$ times their starting distance. The conditional expectation of each entry of $Q_s$ given $X_r$ and the bonds has spatial Lipschitz constant at most $2e^{AT/(a\delta)}/(a\delta\sqrt N)$. This conditional expectation solves the linear backward equation with drift from \eqref{eq:walk} and terminal data the entry at $s$. For fixed $N$ one may differentiate the stochastic flow in its starting field, since the spatial derivatives of the drift are bounded, and obtain the time derivative from the Markov property. It\^o's formula then bounds the conditional variance of the entry by $4bT e^{2AT/(a\delta)}/(a^2\delta^2 N)$. This and \eqref{eq:cond} give \eqref{eq:concentration}.
+
+\emph{Step 4. Terminal time and the integral.}
+If $d=0$, use for $T-\delta\le s\le T$ the bounds
+\begin{equation*}
+ \E|Q_s-Q_{T-\delta}|^2\le\frac4N\E|p_s-p_{T-\delta}|^2\le 4\tr(q_N(T)-q_N(T-\delta)).
+\end{equation*}
+They follow by the product difference and the martingale identity \eqref{eq:mart}. The bounded nondecreasing $q$ has a left limit at $T$. Defining $q(T)$ by that limit and using \eqref{eq:jump} proves the full interval assertion. By \eqref{eq:derivatives}, the $B_N$ are equi-Lipschitz on compact intervals away from $T$ and their oscillation across the omitted terminal interval has vanishing upper limit as $\delta\downarrow0$. Consequently any pointwise limit $B$ is continuous and the convergence to it is uniform. On $[0,T-\delta]$ the matrices $D_s$ are uniformly bounded by \eqref{eq:riccati}. On the remaining interval the integral of $\E|D_s|$ is at most $(A/v)\tr(q_N(T)-q_N(T-\delta))$. These estimates permit replacement of $Q_s$ by $q(s)$ in \eqref{eq:area}. For the deterministic integrand use $\E D_s=B_N'(s)$ and approximate the continuous $q$ uniformly by step functions. The error is at most three times the uniform approximation error since $\tr B_N(T)\le3$. The step integrals converge by the pointwise convergence of $B_N$. Thus \eqref{eq:area} gives \eqref{eq:limit}.
+\end{proof}
+
+\section{The terminal condition in a commuting example}\label{sec:example}
+Consider instead a system with only two possible spin configurations, all sites equal to $+1$ or all equal to $-1$. Use scalar fields, bond observable equal to one on every pair, and terminal function
+\begin{equation*}
+ f(g,h):=\sum_{i<j}g_{ij}+\log\left(2\cosh\left(\sum_i h_i\right)\right).
+\end{equation*}
+Take $V_s=1$ and $L_s(p)=a|p|^2/2$ for a fixed $a>0$. Then $P_N'(t)=0$, $\mathcal U_N=1$ and $J_{ij,s}=1$ at every time. Nevertheless the expected overlap vanishes in the limit on every compact interval in $[0,T)$ and has a positive limit at $T$.
+
+Indeed $e^{-a F}$ solves the backward heat equation, so the terminal walk has the law of independent Gaussian fields of variance $T$ tilted by $\exp(-a f(g,h))$. The density ratio through time $s$ is $\exp(-a(F(s,g,W_s)-F(0,g,0)))$ under unweighted Brownian motion, as follows by the heat equation and It\^o's formula. Equivalently its transition operator multiplies the heat kernel from $s$ to $r$ by $\exp(-a(F(r,g,y)-F(s,g,x)))$, which gives exactly the drift in \eqref{eq:walk}. Write $x=\sum_i h_i$. Its terminal density is proportional to $(2\cosh x)^{-a}\exp(-x^2/(2NT))$. The gradient components are all $\tanh x$, so dominated convergence gives
+\begin{equation*}
+ \lim_{N\to\infty}\E Q_T=\frac1{a+1},\qquad
+ \lim_{N\to\infty}\E Q_T^2=\frac{3}{(a+1)(a+3)} .
+\end{equation*}
+For the two evaluations integrate the derivatives of $\tanh x\,(\cosh x)^{-a}$ and $\tanh^3x\,(\cosh x)^{-a}$ over the line. At any earlier time the Hessian has rank at most one since $F$ depends on the fields only through their sum. By \eqref{eq:riccati}, $\E Q_s\le N^{-1}\int_0^s(a(T-r))^{-2}\,\dd r$ since the initial mean vanishes by symmetry. Thus $d=1/(a+1)$.
+
+For any model with $V_s=I$ and $\Gamma_s=a I$, the martingale bracket in \eqref{eq:exact} gives the exact simplification
+\begin{equation}\label{eq:exactconstant}
+ 4P_N'(t)=\mathcal U_N-(1+a)N^{-2}\E|J_T|^2+aN^{-2}\E|J_0|^2 .
+\end{equation}
+Replacing both $J$ matrices by $pp^\top$ in this identity would give in the example the positive limit $1-3/(a+3)$ for the right side. Even the constant Hessian case requires information about the terminal covariance.
+
+Finally let $V_s=(T-s)^2$ in the same example. This violates uniform ellipticity. Now $\E Q_T\le 1/(Na^2)\int_0^T (T-s)^2/(T-s)^2\,\dd s=T/(Na^2)$ by the rank-one observation and \eqref{eq:riccati}. The argument up to $s<T$ uses ordinary ellipticity on compact subintervals and the bounded terminal Hessian. The equation at fixed $N$ in this example also follows by first taking $V_s=(T-s)^2+\varepsilon$ and then letting $\varepsilon\downarrow0$. For the bound at fixed $N$ one can use $\|Y_s\|_{\op}\le\min(N,1/(a(T-s)))$ to control the extra integrated term by $\varepsilon N T$. To justify the limit, the difference of two field equations with different diffusion rates solves a linear equation with bounded drift and forcing bounded by $N$ times half the difference of the rates. Integration along the drift gives uniform convergence of the functions. The common Hessian bound gives uniform convergence of field gradients by difference quotients. Coupling the walks with common Brownian motion and using the fixed-$N$ Lipschitz bound passes the estimate to the limit. The terminal jump vanishes, yet the expression in \eqref{eq:area} without its error has an incorrect limit, since $\mathcal U_N=1$, $\E Q_T^2\le\E Q_T$ and $\E D_s=a\E\tr Y_s^2/N$. In fact
+\begin{equation*}
+ \E\int_0^T Q_s D_s\,\dd s\le \sup_{s\le T}\E Q_s\int_0^T\frac{a}{N}\min\left(N^2,\frac1{a^2(T-s)^2}\right)\,\dd s\le\frac{2T}{Na^2}.
+\end{equation*}
+The examples concern a commuting model with a restricted configuration space. They do not show a terminal jump or a failure of the pressure formula for Pauli spins.
+\end{document}

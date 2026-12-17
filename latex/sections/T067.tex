@@ -1,0 +1,299 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\op}{\rm op}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\rank}{\operatorname{rank}}
+\raggedbottom
+\date{}
+\title[Product stochastic decoupling]{Product stochastic decoupling of quantum exchange\\ costs pressure at every positive temperature}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T067}\par\smallskip
+{\raggedright\Large\bfseries Product stochastic decoupling of quantum exchange costs pressure at every positive temperature\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A positive sum of product Kraus operators can implement an imaginary-time Heisenberg step if one adds correlated Pauli diffusion. We characterize the necessary and sufficient covariance completion, with arbitrary deterministic blocks for each step. For Gaussian exchange the sharp minimum noise trace per site is $3g/2$ at Pauli coupling $g$, for blocks of size $o(n)$. More importantly, every such flow loses a strictly positive amount of pressure per spin, even if the noise and partition vary with time and disorder. The estimate uses the Schatten exponent $1/t$, a compression bound uniform over the block projections, and a two-site inverse for the diffusion on most pairs.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+On $n$ qubits let $P_{ia}=\sigma_i^a$ for $1\le a\le3$. A single Roman index such as $u$ may denote $(i,a)$. Let $J$ be real symmetric, zero on the diagonal, with independent $N(0,1/n)$ entries above the diagonal. Set
+\begin{equation*}
+ H=\sum_{i<j}J_{ij}\bs_i\cdot\bs_j,\qquad
+ p_J(g)=\frac1n\log\Tr e^{gH},\qquad g=\beta/4.
+\end{equation*}
+Thus there is one real coupling per bond and physical spin $\bs/2$. For any real $3n$ by $3n$ positive semidefinite $C$ put
+\begin{equation}\label{e:gen}
+ \DD_C(X)=-\tfrac12\sum_{u,v} C_{uv}[P_u,[P_v,X]],\qquad
+ \LL_C(X)=\tfrac g2\{H,X\}+\DD_C(X).
+\end{equation}
+Here and throughout $\Tr$ is ordinary trace. For a partition $\PP$ of the sites into blocks, a product step means a map $X\mapsto\sum_l K_l X K_l^*$ with each $K_l=\bigotimes_{B\in\PP} K_{l,B}$. The weights are included in $K_l$. No trace preservation is required. We call the generator admissible for $\PP$ if there are product steps equal to $I+h\LL_C+o(h)$ as superoperators as $h\downarrow0$, at fixed $n$.
+
+\begin{theorem}\label{t:completion}
+For an arbitrary deterministic $J$ as above without the distributional condition, admissibility is equivalent to existence of a real symmetric matrix $T$ with
+\begin{equation}\label{e:completion}
+ 0\preceq T\preceq 2C,\qquad
+ T_{ia,jb}=\tfrac g2 J_{ij}\delta_{ab}\quad
+                \text{if $i,j$ are in different blocks.}
+\end{equation}
+For the Gaussian model, if $1\le k_n=o(n)$ and $g\ge0$,
+\begin{equation}\label{e:rate}
+ \min_{\PP:\ \max |B|\le k_n}\ 
+ \min_{C:\ \LL_C\text{ admissible for }\PP}
+       \frac{\Tr C}{n}\ \xrightarrow{\mathbb P}\ \frac{3g}2.
+\end{equation}
+\end{theorem}
+
+The trace alone does not determine the pressure cost. For example a collective rotation commuting with $H$ can have arbitrarily large covariance and act trivially on every $e^{tH}$. The following theorem concerns the noise that is actually required.
+
+\begin{theorem}\label{t:gap}
+For each $g>0$ there exist $\delta_g,\eta_g>0$ such that with probability tending to one the following holds simultaneously for all piecewise continuous $C(t)\succeq0$ on $[0,1]$. Suppose that for almost every $t$ the generator $\LL_{C(t)}$ is admissible for some partition into blocks of size at most $\delta_g n$. Let
+\begin{equation}\label{e:flow}
+ \dot A_t=\LL_{C(t)}(A_t),\qquad A_0=I .
+\end{equation}
+Then
+\begin{equation}\label{e:loss}
+ n^{-1}\log\Tr A_1\le p_J(g)-\eta_g .
+\end{equation}
+In particular the loss persists after taking expectations and the thermodynamic limit whenever the original limit exists.
+\end{theorem}
+
+This obstruction concerns a positive representation of an infinitesimal \emph{full} exchange step with a specified class of additional dissipations. It allows arbitrary covariances across sites and axes. An evolution split into different partial Hamiltonians, or one using a family of different partitions within a single positive sum, is outside this statement. The stochastic operators need not be unitary. The problem of adding the least noise for a classical realization has analogues for real-time interactions, for example \cite{TD}. The control problem in \textup{[\BookPlace{O022}{O022}]} optimizes a different class of states, using unitary two-site drives and the entropy of a deterministic input. Here we compare the trace of the whole positive transfer directly, at every $g>0$.
+
+\section{Tangent condition and the optimal trace}
+Use Pauli words as an orthonormal basis for normalized Hilbert--Schmidt inner product on operators. A map $\sum_l K_l X K_l^*$ has coefficient matrix $\sum_l |K_l)(K_l|$ in the basis of superoperators $X\mapsto P_\alpha X P_\gamma^*$ indexed by pairs of words. This basis is linearly independent by vectorization. Write
+\begin{equation*}
+ V=gH/2-\tfrac12\sum C_{uv}P_u P_v .
+\end{equation*}
+Then the coefficient matrix of $I+h\LL_C$ is
+\begin{equation*}
+ |I)(I|+h\left(|V)(I|+|I)(V|+\sum_{u,v}C_{uv}|P_u)(P_v|\right).
+\end{equation*}
+Here $V$ is Hermitian. Take the product steps from admissibility. Multiply each Kraus operator by a phase so its identity coefficient $z_{l,0}$ is real and nonnegative. Denote its coefficients of $P_u$ and $P_uP_v$ by $z_{l,u},z_{l,uv}$, the latter for distinct blocks. The product structure gives
+\begin{equation*}
+ z_{l,u}z_{l,v}=z_{l,uv}z_{l,0}
+\end{equation*}
+even if the identity coefficient vanishes. By coefficient convergence, with $z_l$ the vector of one-mark coefficients,
+\begin{align*}
+ h^{-1}\sum_l z_l z_l^*&\longrightarrow C,\\
+ h^{-1}\sum_l z_{l,u} z_{l,v}&\longrightarrow
+        \tfrac g2 J_{ij}\delta_{ab}- C_{uv}
+        \quad\text{for distinct blocks}.
+\end{align*}
+Consequently $T_h=2h^{-1}\sum_l\Re z_l(\Re z_l)^\top$ is bounded and any accumulation point satisfies \eqref{e:completion}.
+
+Conversely take independent centered real random vectors $x,y$ of finite support with respective covariances $T/2,C-T/2$. Set $z=x+iy$, so $\E zz^*=C$ and $\E zz^\top=T-C$. Let $\sum_B V_B$ denote the scalar and within-block part of $V$ with any fixed allocation of the scalar. Use the Kraus map obtained by averaging conjugation with
+\begin{equation*}
+ K=\bigotimes_B\left(I+\sqrt h\sum_{u\in B} z_uP_u+h V_B\right).
+\end{equation*}
+Its order-$h$ left and right multiplication terms are $V$ by the cross-block condition. The quadratic sandwich term has coefficient $C$. This gives admissibility and, by products and the closedness of the finite-dimensional separable positive cone, product steps for $e^{s\LL_C}$ at every fixed $s\ge0$. For closedness one can normalize the coefficient matrix to unit trace and take the compact convex hull of unit product vector projections.
+
+We prove \eqref{e:rate}. For the upper bound take $T=(g/2)(J-\lambda_{\min}(J)I)\otimes I_3$, $C=T/2$. For the lower bound couple $J$ to a GOE matrix $W$ by adding its independent diagonal. The norm of the added diagonal tends to zero. With probability tending to one,
+\begin{equation}\label{e:sparse}
+ \max_{|B|\le k_n}\|W_{BB}\|_{\op}=o(1).
+\end{equation}
+Indeed the Gaussian quadratic form on a fixed unit vector has variance $2/n$, and the union of quarter-nets on all supports of size $k_n$ has log cardinality at most $k_n\log(9en/k_n)=o(n)$. Use the same nets for the spectral projection $Q$ of $W$ onto its lowest $\lfloor\alpha n\rfloor$ eigenvectors, for fixed $0<\alpha<1/2$. For each fixed unit vector the projected squared length has law $X/(X+Y)$ where $X,Y$ are independent chi-squares of degrees $\lfloor\alpha n\rfloor,n-\lfloor\alpha n\rfloor$ in the usual spherical construction, with exponentially small tails at each fixed tolerance from $\alpha$. Thus the block-diagonal part of $Q$ is bounded above by $(\alpha+o(1))I$ uniformly in the partitions considered. The GOE spectral inputs here are the ordinary semicircle and edge laws and invariance of the eigenbasis, as in \textup{[\BookPlace{S002}{S002}]}.
+
+Write $T=B_0+(g/2)W_{\rm off}\otimes I_3$ with $B_0$ its positive block-diagonal part and $W_{\rm off}$ the part of $W$ between blocks. Then
+\begin{equation*}
+ 0\le\Tr((Q\otimes I_3)T)
+ \le (\alpha+o(1))\Tr T+\tfrac{3g}2\Tr(QW)+o(n)
+\end{equation*}
+by \eqref{e:sparse}. First take the limit in size and then $\alpha\downarrow0$. The mean of the lowest fraction $\alpha$ of the eigenvalues tends in this order to $-2$. Hence $\Tr T/n\ge3g-o(1)$ in the sense of a uniform probabilistic lower bound. The upper bound uses the same edge law. This proves Theorem~\ref{t:completion}.
+
+\section{Diffusion controls the exchange energy}
+For a density matrix $\rho$ define
+\begin{equation}\label{e:form}
+ \EE_C(\rho)=\tfrac12\sum_{u,v} C_{uv}
+ \Tr [P_u,\sqrt\rho]^*[P_v,\sqrt\rho].
+\end{equation}
+This form is nonnegative and increasing in $C$ for the positive semidefinite order. The estimate we need is uniform over the whole density matrix space.
+
+\begin{proposition}\label{p:coercive}
+Fix $g>0$ and $\zeta>0$. There are $\delta>0$ and $K<\infty$ such that, with probability tending to one, for every partition into blocks of size at most $\delta n$, every solution of \eqref{e:completion} and every density matrix,
+\begin{equation}\label{e:energy}
+ |\Tr \rho H|\le \zeta n+K\sqrt{n\EE_C(\rho)} .
+\end{equation}
+\end{proposition}
+
+We first show that the covariance contains a bounded part acting in all three directions at most sites. In this section all matrix norms without a subscript are operator norms. The Frobenius norm is $|\cdot|_F$.
+
+\begin{lemma}\label{l:bounded}
+Given $g>0$ and $a>0$, there exist $\delta,b>0$ such that, with probability tending to one, every $T$ in \eqref{e:completion} for a partition with maximum block size $\delta n$ admits $0\preceq D\preceq I$ with $D\preceq 2C$ and $D_{ii}\succeq b I_3$ except at most $a n$ sites. Here $D_{ij}$ denotes its three by three site block.
+\end{lemma}
+\begin{proof}
+We may assume $a<1$. Put $K_0=(g/2)J_{\rm off}\otimes I_3$, where the subscript denotes entries between blocks. On $\{\|J\|\le3\}$ we have $\|K_0\|\le 3g=:L$ simultaneously. For a fixed $\xi>0$ small we claim, on an event of probability tending to one, that
+\begin{equation}\label{e:net}
+ |P K_0P|_F^2\ge c(g,\xi)n
+ \quad\text{for every block-diagonal orthogonal projection }P
+                     \text{ with }\rank P\ge \xi n .
+\end{equation}
+Take a fixed such projection and write $d=\rank P$, $S_B=\sum_{i\in B}P_{ii}$ and $S=\sum_B S_B$. Independence and the common scalar coefficients give
+\begin{equation*}
+ \E|P K_0P|_F^2
+  =\frac{g^2}{4n}\left(\Tr S^2-\sum_B\Tr S_B^2\right)
+  \ge\frac{g^2}{4n}\left(d^2/3-3\delta n d\right).
+\end{equation*}
+For the equality expand the trace of $P K_0P K_0$. The only paired edges run between distinct blocks, so the projection entries needed at each end are precisely the site-diagonal blocks. Since $\Tr S=d$ and $\Tr S_B\le 3|B|$, the inequality follows. For $\delta\le\xi/18$ this is at least a positive constant times $n$. As a linear image of independent standard normal variables into Frobenius space the operator norm is at most $g\sqrt{6}/(2\sqrt n)$. Thus the squared norm has the law of $\sum_\ell v_\ell G_\ell^2$ with $0\le v_\ell\le 3g^2/(2n)$ and independent standard $G_\ell$. The probability of falling below half its mean is at most $e^{-c'(g,\xi)n^2}$, by taking the negative exponential moment with parameter $1/(8\max v_\ell)$ and using $\log(1+x)\ge x-x^2/2$.
+
+There are at most $n^n$ partitions. In each, the projections in question belong to a ball of Frobenius radius $\sqrt{3n}$ in real dimension at most $9\sum_B|B|^2\le9\delta n^2$. An $\eta\sqrt n$ net inside the projection set has cardinality at most $(1+2\sqrt3/\eta)^{9\delta n^2}$. Choose $\eta$ small depending on $g,\xi$, then $\delta$ still smaller. Since
+$|P K_0P-P'K_0P'|_F\le 2L|P-P'|_F$, a union bound proves \eqref{e:net}.
+
+Now $T=B_0+K_0$ with $B_0$ positive and block diagonal. For $P=\mathbf1_{[0,\lambda]}(B_0)$,
+\begin{equation*}
+ P K_0 P\succeq-\lambda P,\qquad \Tr(P K_0 P)=0.
+\end{equation*}
+The matrix has norm at most $L$. Splitting into positive and negative eigenvalues therefore gives $|P K_0 P|_F^2\le 2L\lambda\,\rank P\le 6L\lambda n$. Taking $\lambda>0$ sufficiently small in \eqref{e:net} gives $\rank P<\xi n$. Put $\xi=a/3$. At all but at most $2\xi n$ sites we have $\|P_{ii}\|\le1/2$, by summing their traces.
+
+Take $R\ge1$ large and set $D=T(T+RI)^{-1}$. Then $0\preceq D\preceq I$ and $D\preceq T\preceq2C$. With $G=(B_0+RI)^{-1}$ we have
+\begin{equation*}
+ D=B_0 G +R G K_0 G-R G K_0(T+RI)^{-1}K_0 G .
+\end{equation*}
+The middle term has zero diagonal blocks. The last term has norm at most $L^2/R^2$, and $B_0G\succeq\lambda(I-P)/(\lambda+R)$. Choose $R$ so large that $L^2/R^2\le\lambda/(4(\lambda+R))$. On the indicated sites this gives the assertion with $b=\lambda/(4(\lambda+R))$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:coercive}]
+For symmetric real coefficients $B$ on the $3n$ indices, with site-diagonal blocks zero, write
+\begin{equation*}
+ H(B)=\sum_{i<j}\sum_{a,c} (B_{ij})_{ac}\,\sigma_i^a\sigma_j^c .
+\end{equation*}
+We use the following bounds, valid for any such $B$,
+\begin{equation}\label{e:field}
+ \|H(B)\|\le\tfrac32 n\|B\|,\qquad
+ \sum_u \|[P_u,H(B)]\sqrt\rho\|_2^2\le C_0 n\|B\|^2 .
+\end{equation}
+Here $\|\cdot\|_2$ on operators denotes the unnormalized Hilbert--Schmidt norm, and $C_0$ is absolute. For the first estimate use the array $P_u v$ at any unit vector $v$ as a vector in the direct sum of Hilbert spaces. For the second let $F_{ia}=\sum_{jc} B_{ia,jc}P_{jc}$. We have $\sum_{ia}\|F_{ia}\sqrt\rho\|_2^2\le3n\|B\|^2$ by the same direct-sum bound. The commutator with $P_{ik}$ is $\sum_a[\sigma_i^k,\sigma_i^a]F_{ia}$. Cauchy--Schwarz gives \eqref{e:field}.
+
+Choose $a>0$ sufficiently small depending on $\zeta$, then use Lemma~\ref{l:bounded}. Discard the exceptional sites, calling the rest good. The part of $H$ incident to a discarded site has norm $O(\sqrt a\,n)$ on $\{\|J\|\le3\}$. Indeed, in the first direct-sum estimate restrict one array to the discarded sites and the other either to the full set or the good sites. Take this error below $\zeta n/3$.
+
+Let $\mathcal L=-\DD_D$. This operator preserves the span of two-site words at each individual pair. On coefficient blocks it acts as
+\begin{equation}\label{e:pair}
+ \mathcal L_{ij}(B_{ij})=L_i B_{ij}+B_{ij} L_j+\mathcal R_{ij}(B_{ij}),
+ \qquad L_i=2(\Tr D_{ii}\,I_3-D_{ii}).
+\end{equation}
+Indeed on a single Pauli vector the diagonal double commutator gives $L_i$ by the Pauli multiplication law. All cross terms use one commutator at each end, hence $\|\mathcal R_{ij}\|_{F\to F}\le C_1 |D_{ij}|_F$ for an absolute $C_1$. On good sites $L_i\succeq4bI_3$. Set $B^0$ to zero outside good pairs and otherwise put
+\begin{equation*}
+ B^0_{ij}=J_{ij}\int_0^\infty e^{-sL_i}e^{-sL_j}\dd s.
+\end{equation*}
+This solves the equation without the cross terms and satisfies $\|B^0\|\le \|J\|/(8b)$, by taking the two block-diagonal matrix factors outside $J\otimes I_3$ under the integral. Also $|B^0_{ij}|_F\le C_b |J_{ij}|$.
+
+On good pairs with $|D_{ij}|_F\le 4b/C_1$ and $|J_{ij}|\le R_0/\sqrt n$ replace $B^0_{ij}$ by the exact inverse $\mathcal L_{ij}^{-1}(J_{ij}I_3)$. Its inverse norm is at most $1/(4b)$ by \eqref{e:pair}. Preserve transposed blocks. The total squared Frobenius norm of these corrections is bounded by
+\begin{equation*}
+ C_b\sum_{i,j:\, |J_{ij}|\le R_0/\sqrt n}|J_{ij}|^2 |D_{ij}|_F^2
+       \le 3C_b R_0^2,
+\end{equation*}
+using $\Tr D^2\le3n$. Thus the resulting $B$ has norm bounded by a constant depending only on $b,R_0$. The uncorrected good pairs have coefficient error at most $C_b |J_{ij}||D_{ij}|_F$. For $|D_{ij}|_F>4b/C_1$ its sum is $o(n)$ since there are $O_b(n)$ such pairs and $\max_{i,j}|J_{ij}|\to0$ in probability. On the remaining pairs with $|J_{ij}|>R_0/\sqrt n$ its sum is at most
+\begin{equation*}
+ C_b\sqrt{3n}\left(\sum_{|J_{ij}|>R_0/\sqrt n}|J_{ij}|^2\right)^{1/2}.
+\end{equation*}
+The sum in parentheses divided by $n$ tends in probability to $\E[G^2\mathbf1_{\{|G|>R_0\}}]$ for $G$ standard normal. A three by three coefficient block gives a two-site operator of norm at most three times its Frobenius norm. Taking $R_0$ large enough proves, with probability tending to one,
+\begin{equation}\label{e:inverse}
+ \|H-\mathcal L H(B)\|\le \zeta n,\qquad \|B\|\le C_{g,\zeta}.
+\end{equation}
+
+Finally integrate by parts in the trace. With $Y=H(B)$, Cauchy--Schwarz in the covariance $D$ gives
+\begin{align*}
+ |\Tr\rho\,\mathcal L Y|
+ &=\left|\tfrac12\sum_{u,v}D_{uv}\Tr[P_u,\rho]^*[P_v,Y]\right|\\
+ &\le \sqrt{2\EE_D(\rho)}
+          \left(\sum_v\|[P_v,Y]\sqrt\rho\|_2^2\right)^{1/2}.
+\end{align*}
+To obtain this inequality split $[P_u,\rho]$ at the two factors of $\sqrt\rho$, move one factor to the other commutator by cyclicity, and use $D\preceq I$ in that factor. Both orderings have the same norm since the commutators are skew-adjoint. Equations \eqref{e:field}, \eqref{e:inverse} and $\EE_D(\rho)\le2\EE_C(\rho)$ give \eqref{e:energy}.
+\end{proof}
+
+\section{The change of Schatten exponent}
+Write $\tau=2^{-n}\Tr$. For $0<t\le1$ define
+\begin{equation*}
+ F(t)=t\log\tau A_t^{1/t},\qquad
+ \rho_t=A_t^{1/t}/\Tr A_t^{1/t}.
+\end{equation*}
+For a fixed finite input $A_t$ is strictly positive by the no-jump term in the expansion with drift $V X+X V$ and completely positive sandwich term. The drift propagators are invertible, also for the time-dependent equation, and all the remaining terms are positive. Also $F(0+)=0$ since $A_t=I+O(t)$ at fixed volume.
+
+\begin{lemma}\label{l:der}
+At almost every $0<t<1$,
+\begin{equation}\label{e:slope}
+ F'(t)=n(p_J(g)-\log2)-D(\rho_t\Vert\rho_*)-\mathcal I_{C(t),t}(\rho_t)
+\end{equation}
+where $\rho_*=e^{gH}/\Tr e^{gH}$, $D$ is relative entropy, and
+\begin{equation}\label{e:dyson}
+ \mathcal I_{C,t}(\rho)
+  =\tfrac12\sum_{u,v} C_{uv}
+      \Tr[P_u,\rho^{1-t}]^*[P_v,\rho^t]
+  \ \ge\ 4t(1-t)\EE_C(\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating the exponent gives $-D(\rho_t\Vert I/2^n)$. Differentiating the matrix $A_t$ gives the additional term
+\begin{equation*}
+ g\Tr\rho_t H+\Tr \rho_t^{1-t}\DD_{C(t)}(\rho_t^t).
+\end{equation*} Integration by parts in trace and the definition of $\rho_*$ yield \eqref{e:slope}. For \eqref{e:dyson} diagonalize the real covariance and use the eigenbasis of $\rho$. Each squared matrix element of a Hermitian noise operator carries the weight
+\begin{equation*}
+ (x^{1-t}-y^{1-t})(x^t-y^t)\ge4t(1-t)(\sqrt x-\sqrt y)^2 .
+\end{equation*}
+Indeed for positive $x,y$ put $v=\tfrac12\log(x/y)$ and compare the series of $\cosh v-\cosh((1-2t)v)$ with that of $4t(1-t)(\cosh v-1)$. Continuity includes zeros.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:gap}]
+For each $g>0$ we have $p_J(g)-\log2\ge c_g>0$ with probability tending to one. Here is a direct trial state. Split the sites into sets $U,V$ as equally as possible. Use classical spins along the third axis. Draw independent uniform signs $x_i$ in $U$ and, conditionally, independent signs in $V$ with means $\tanh(g h_j)$ where $h_j=\sum_{i\in U}J_{ij}x_i$. In the Gibbs inequality the crossing energy and entropy relative to the uniform law give
+\begin{equation*}
+ \frac1n\sum_{j\in V}\E_x\log\cosh(g h_j)
+   \ \xrightarrow{\mathbb P}\ \tfrac12\E\log\cosh(g G/\sqrt2)>0 .
+\end{equation*}
+Here $G$ is standard normal. The summands before division by $n$ are independent over columns and have bounded second moment. The energy inside $U$ vanishes. The term from inside $V$ has conditional mean zero and conditional variance $O_g(1/n)$ after normalization, since its coefficients depend only on the crossing block. This proves the claim.
+
+Use Proposition~\ref{p:coercive} with $\zeta=c_g/(4g)$. At every time $1/4\le t\le3/4$ where the derivative exists and admissibility holds, either
+\begin{equation*}
+ g\Tr\rho_t H\le n c_g/2
+ \quad\text{or}\quad
+ \EE_{C(t)}(\rho_t)\ge n(c_g/(4gK))^2 .
+\end{equation*}
+In the first case $D(\rho_t\Vert\rho_*)\ge n c_g/2$ since the entropy is at most $n\log2$. In the second case use \eqref{e:dyson}. On the rest of the time interval both deficits in \eqref{e:slope} are nonnegative. Integrating from zero to one gives \eqref{e:loss} with
+\begin{equation*}
+ \eta_g=\tfrac12\min\{c_g/2,\tfrac34(c_g/(4gK))^2\}.
+\end{equation*}
+All high probability estimates held simultaneously for the choices made at every time. At every finite input the inequality with $\eta_g=0$ follows from \eqref{e:slope} alone. For completeness $\Tr A_1\ge 2^n$ since $\partial_t\Tr\log A_t\ge0$. The anticommutator contributes $g\Tr H=0$ and the diffusion is nonnegative in that derivative by the scalar inverse order of positive eigenvalues after diagonalization, equivalently by concavity of $\Tr\log$ under unital trace preserving channels. Thus the expectation is finite independently of any growth of the chosen covariance with the disorder.
+\end{proof}
+
+\section{Interpretation}
+The result is a limitation on one way to seek a positive stochastic spin representation. Even if the covariance completion is chosen optimally on each realization and noiseless directions are allowed to depend on the entire exchange matrix, a positive product step loses pressure at fixed nonzero $g$. The two-site inverse was essential. Counting the total noise or estimating isolated local marginals would leave the possibility of a large joint null space. The proof uses no one-site stationarity, overlap structure or thermodynamic limit assumption.
+
+A different calculation would be needed for random sparse pair updates in which each term of a single infinitesimal step is allowed its own partition. In particular, at fixed volume one can sample a single bond with inverse probability scaling in its drift and obtain the exact generator to first order with zero extra diffusion. The fluctuations of those steps on the scale of the volume are then a separate issue.
+
+\begin{thebibliography}{9}
+
+
+\bibitem{TD} A. Tilloy and L. Di\'osi, \emph{Principle of least decoherence for Newtonian semiclassical gravity}, Phys.\ Rev.\ D \textbf{96} (2017), 104045, \href{https://arxiv.org/abs/1706.01856}{arXiv:1706.01856}.
+\end{thebibliography}
+\end{document}

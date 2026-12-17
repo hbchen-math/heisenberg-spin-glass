@@ -1,0 +1,228 @@
+\chapter{The static atom and the cuts of a path}\label{ch:06}
+
+Suppose one knows all the ordered words of a spin. Does one know how much of its field was supplied by the other replicas? One can move a constant part of the bath into a Gaussian increment at mass one. The operation preserves all the words and changes the endpoint. In this chapter we determine what can be read despite this ambiguity. In particular we recover a matrix second moment of the path from the behavior of the two-mark kernel at the origin, and identify this same matrix in a conditional identity for the original overlaps.
+
+Except where explicitly indicated, take a pair $(C,Q)$ as in Definition~\ref{05:path} satisfying \eqref{05:cuts}. We use Pauli units and set $M:=M(C)$, $J:=J(C)$ and $D:=Q(1-)$. Write $A:B:=\tr(A^{\mathsf T}B)$ for real matrices. The endpoint kernel is $K:=C-D$. Every equation below involving several cuts refers to a single walk with this terminal kernel.
+
+\section{Derivatives at a cut}
+
+\begin{proposition}\label{06:cut}
+The gradient $m_a$ is a martingale under the forward walk. At any cut, with the corresponding one-sided conventions,
+\begin{equation}\label{06:Hessian}
+ \E_* L_a=M-aQ(a)-\int_a^1 Q(u)\dd u .
+\end{equation}
+Moreover
+\begin{equation}\label{06:field}
+ g^{-2}\E_*[H m_1^{\mathsf T}]=D M-\int_0^1Q(u)^2\dd u .
+\end{equation}
+The square denotes matrix multiplication, with the displayed order of the product $D M$.
+\end{proposition}
+
+\begin{proof}
+For a step at mass $u$ write $m_\pm,L_\pm$ for the derivatives on either side at the corresponding fields, and $\E_-$ for conditional expectation given the past. Differentiate \eqref{05:rec} once and twice to get
+\begin{equation}\label{06:recurse}
+ m_-=\E_-m_+\quad\text{and}\quad L_-=\E_-L_++u\big(\E_-m_+m_+^{\mathsf T}-m_-m_-^{\mathsf T}\big).
+\end{equation}
+In particular $0\preceq L_\pm$ and $L_\pm+m_\pm m_\pm^{\mathsf T}\preceq I_3$ by induction from \eqref{05:deriv}, since the integrated two-mark matrix is bounded by $I_3$. With $P(u):=\E_*m_um_u^{\mathsf T}$, summing the second identity gives
+\begin{equation*}
+ \E_*L_a=\E_*L_1+\int_{(a,1]} u\,\mathrm d P(u).
+\end{equation*}
+This formula holds before imposing any moment equation. It passes to general paths by integration by parts, bounded convergence at continuity masses, and approximation preserving the observed cut. Then $P=Q$ and $\E_*L_1=M-D$ by \eqref{05:cuts} and \eqref{05:deriv}. Integration by parts gives \eqref{06:Hessian}.
+
+For an increment $z$ at $u$, condition on the past. Replace $m_1$ by $m_u$ by the martingale property. Gaussian integration by parts including the density in \eqref{05:rec} gives
+\begin{equation*}
+ g^{-2}\E_*[z m_1^{\mathsf T}]=\Delta Q(u)\big(\E_*L_u+uP(u)\big).
+\end{equation*}
+The expression in parentheses equals $\E_*L_1+P(1)-\int_u^1P(v)\dd v$ by the calculation above. Summing over increments and integrating first in $u$ gives $D(\E_*L_1+P(1))-\int_0^1 Q(v)P(v)\dd v$. This expression passes directly to the limit. The fields are uniformly integrable, for example by Gaussian integration by parts in the tilted increments or by the density bound below. Imposing the moment equations proves \eqref{06:field}.
+\end{proof}
+
+For the field bound just used, at a step of covariance $V$ and mass $u\le1$, exponential tilting by an additional $t\cdot z$ translates the ordinary Gaussian by $Vt$. The remaining function is one-Lipschitz. Hence the conditional moment generating function is at most $\exp(t^{\mathsf T}Vt/2+|Vt|)$. Iteration gives a bound $\exp(g^2t^{\mathsf T}Dt/2+g^2\tr(D)|t|)$ independent of the number of steps.
+
+\begin{proposition}\label{06:initial}
+If $C$ is real, then $Q(0)=0$ and
+\begin{equation*}
+ 0\preceq M-\int_0^1 Q(u)\dd u\preceq g^{-1}I_3.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Apply the initial-cut argument of \BookPlace{P005-t2.1}{[P005, Lemma~2.1]}. For $V=Q(0)$, the real kernel gives an even remaining payoff by spin reversal. With $H_0=gV^{1/2}Z$ the vector $V^{1/2}m_0$ is therefore centered. If $V\ne0$, the cut moment equation gives it strictly positive second moment $\|V\|_{\mathrm F}^2$. Gaussian Poincar\'e is strict for a bounded nonconstant function, whereas stability tested on $V$ gives $g^2\E_*\tr(VL_0VL_0)\le\|V\|_{\mathrm F}^2$. This contradiction proves $V=0$. Now $L_0$ is deterministic, and the same stability inequality on each rank-one projector bounds it by $g^{-1}I_3$. Apply \eqref{06:Hessian}.
+\end{proof}
+
+\section{What the minimum test compares}
+
+For a terminal function $f$ and paths eventually equal to a fixed $D$, \symdef{06:minimum}let $\mathcal V_D(r;f)$ denote the expression in \eqref{05:minimum} with endpoint $D$ and function $f$. \symdef{06:P}Write $P_r(u)$ for the second moment of the gradient at the cut $u$ of this recursion. The first variation already explains the moment equation.
+
+\begin{lemma}\label{06:first}
+For step paths $r,r'$ with common endpoint $D$, and $f=\phi_K$ or a remaining function in Definition~\ref{05:path},
+\begin{equation*}
+ \left.\frac{\mathrm d}{\mathrm d t}\mathcal V_D((1-t)r+t r';f)\right|_{t=0+}
+ =\frac{g^2}{2}\int_0^\infty(r(u)-P_r(u)):(r'(u)-r(u))\dd u .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Refine to the union of the jump masses and write $W=r'-r$. The Gaussian covariance derivative at mass $u$ is
+\begin{equation*}
+ \frac{g^2}{2}\Delta W(u):\big(\E_*L_u+uP_r(u)\big).
+\end{equation*}
+Indeed differentiating the Gaussian integral of $e^{u F_+}$ inserts half its Hessian, and differentiation through earlier steps gives their forward tilts. At zero use the expectation rule. Degenerate covariances follow by adding a small positive multiple of the identity to the increments and using dominated convergence along the segment. The matrix in parentheses is continuous across each jump by \eqref{06:recurse}. Between jumps it has derivative $P_r(u)$. Summation by parts gives $-(g^2/2)\int W:P_r$ since $W(0-)=0$ and $W$ is eventually zero. Differentiating the integral penalty gives the other term.
+\end{proof}
+
+If $r$ minimizes among such paths, and $P_r(u)\preceq D$ everywhere, one may take $r'=P_r$ through any fixed mass and then jump to $D$. Indeed $P_r$ is increasing by the martingale property. In the case $P_r=D$ beyond the last jump this test immediately gives $r=P_r$ almost everywhere. For the selected path we have the moment identities independently by Theorem~\ref{05:transfer}. The minimum in that theorem compares paths with an unchanged endpoint and an unchanged remaining function. Both restrictions will matter when we separate the static atom.
+
+Another useful variation is a rotation. For real $C$ and a real skew-symmetric matrix $A$ put $U(t):=AC(t)-C(t)A$ and $K_a':=AQ(a)-Q(a)A$. Let $\mathscr R(K):=\mathsf R_{g^2Q}\phi_K$, holding the path fixed.
+
+\begin{proposition}[Angular second variation]\label{06:angular}
+For a real physical stationary pair with $C(0)=I_3$, thermal stationarity in all real symmetric even kernel directions, the cut moments and stability on symmetric matrices, one has
+\begin{equation*}
+ \frac{2}{g^2}\partial_K^2\mathscr R(K)[U,U]-\|U\|_2^2
+ \ge\int_0^1\big(\|K_a'\|_{\mathrm F}^2-g^2\E_*\tr(K_a'L_aK_a'L_a)\big)\dd a\ge0 .
+\end{equation*}
+Also $C=cI_3$ implies that $Q(a)$ is scalar at all $a<1$. On each compact positive $g$-interval there are $n$ and $b<\infty$ for which
+\begin{equation*}
+ \|C^0\|_2\le b\|\Pi_n^+ C^0\|_2,\quad\text{where}\quad C^0(t):=C(t)-\tfrac13\tr C(t) I_3,
+\end{equation*}
+with $\Pi_n^+$ the orthogonal projection onto the first $n$ nonconstant cosine modes in each entry.
+\end{proposition}
+
+\begin{proof}
+Use \BookPlace{P005-t3.1}{[P005, Proposition~3.1]} with the auxiliary initial variation $Y=0$ and $s=g^2/2$. Then $s^{-1}\partial_K^2\mathscr R(K)[U,U]$ is the only surviving derivative term. Stability gives the second inequality. The rigidity in the scalar case is proved in \BookPlace{P005-t3.2}{[P005, Lemma~3.2]}. For the finite-mode bound use \BookPlace{P005-t1.2}{[P005, Theorem~1.2, proved in Sections~3--5]}, where the simultaneous initial variation $Y=\int_0^1 U(t)\dd t$ removes the constant mode. Its hypotheses hold for a real transferred pair. Indeed for every real symmetric even kernel direction, \eqref{05:deriv} differentiated through the recursion gives $(g^2/2)[C,U]$ for the variation of $\mathscr R$ by \eqref{05:cuts}. The penalty in \eqref{05:score} cancels this term. The same cut equations supply the gradient moments and stability on this very walk.
+\end{proof}
+
+For example, whenever the thermal second variation of the penalized functional is strictly negative on nonzero rotation directions, the inequality forces $AC=CA$ for every infinitesimal rotation. The common commutant on $\R^3$ consists of scalar matrices, so the path is then scalar as well.
+
+\section{Separating the static atom}
+
+\symdef{06:V}
+Write $V:=J-D=J(K)$. The thermal and terminal moment equations imply the centered equation
+\begin{equation}\label{06:fixed}
+ K=\E_*\big(T_K(H)-m_K(H)m_K(H)^{\mathsf T}\big).
+\end{equation}
+Given $H=h$, introduce an increment $z$ with law
+\begin{equation}\label{06:tilt}
+ \frac{Z_g(K-V,h+z)}{Z_g(K,h)}\,\mathcal N(0,g^2 V)(\mathrm d z).
+\end{equation}
+It is a probability by Lemma~\ref{05:split}. Put $b=h+z$, $y=m_{K-V}(b)$, $x=m_K(h)$ and use $\E^\circ$ for the joint average. Differentiating the normalization yields $\E^\circ[y\mid H]=x$, while two marked insertions give $\E^\circ[T_{K-V}(b)\mid H]=T_K(H)$. Consequently
+\begin{equation}\label{06:variance}
+ K=\E^\circ\big(T_{K-V}(b)-yy^{\mathsf T}\big)+\E^\circ (y-x)(y-x)^{\mathsf T}.
+\end{equation}
+The last term is constant in time. The first term could still carry an atom at zero on the basis of the calculation alone. Even a spin with a deterministic nonzero field and no pair bath has a conserved longitudinal observable.
+
+\begin{proposition}[Conserved observables of the self-consistent bath]\label{06:ergodic}
+Let $g>0$ and let $K$ be a physical kernel satisfying \eqref{06:fixed} for any probability on finite real fields. After \eqref{06:tilt}, the centered two-mark kernel $T_{K-V}(b)-yy^{\mathsf T}$ has zero static atom almost surely.
+\end{proposition}
+
+\begin{proof}
+Apply \BookPlace{O099-t1.1}{[O099, Theorem~1.1]}. With spin marks $\sigma/2$, take bath $K/4$, field $2h$ and inverse temperature $4g$. The centered kernel and its static projection are divided by four. A Gaussian $\zeta$ of covariance $V/4$ changes the physical field from $2h$ to $2h+4g\zeta$, hence $z=2g\zeta$ has precisely the pre-tilt covariance in \eqref{06:tilt}. This verifies both the fixed equation and the change of law in that theorem, also for singular $V$.
+
+The essential use of self-consistency is in \BookPlace{O099-s2}{[O099, Section~2 and Lemma~3.2]}. The spectral measure of the spin off zero agrees after averaging with that of the dynamical bath. Absolute continuity there and the domination in Lemma~3.2 imply that commutation with a spin preserves the invariant algebra. By \BookPlace{O099-t3.3}{[O099, Theorem~3.3 and the realization in Section~4]} that algebra consists of scalar functions of the remaining field. The invariant projection of a spin in each fiber therefore equals its conditional mean. Its centered spectral atom vanishes after averaging and hence almost surely by positivity.
+\end{proof}
+
+\begin{proposition}\label{06:atom}
+Under \eqref{06:fixed},
+\begin{equation*}
+ V=\E^\circ (y-x)(y-x)^{\mathsf T}
+ \quad\text{and}\quad K-V=\E^\circ\big(T_{K-V}(b)-yy^{\mathsf T}\big).
+\end{equation*}
+For a pair satisfying \eqref{05:cuts}, append the jump $V$ at mass one and change the terminal kernel to $C-J$. The new terminal gradient has second moment $J$. The score, all one-spin words and all earlier remaining functions are unchanged.
+\end{proposition}
+
+\begin{proof}
+Take the static atom in \eqref{06:variance} using Proposition~\ref{06:ergodic}. The projection can be interchanged with expectation by averaging the real-time spectral functions with bounded multipliers as in Proposition~\ref{05:gram}. Subtract the resulting constant to get the second identity. The conditional mean property gives $\E^\circ yy^{\mathsf T}=D+V$. At mass one the backward recursion integrates the trace itself, so Lemma~\ref{05:split} restores every earlier function, and the same calculation with marks restores every word. The Lebesgue integral of $\|Q\|_{\mathrm F}^2$ in \eqref{05:score} is unaffected.
+\end{proof}
+
+For real physical pair sources the corresponding statement uses two different kernels. If $B=\E(T_{B+S}(H)-m_{B+S}(H)m_{B+S}(H)^{\mathsf T})$ with $B,S$ real physical, the full variance after splitting $J(B+S)$ equals $J(B)$. This sourced version is \BookPlace{P186-t1.1}{[P186, Theorem~1.1]}. It allows discrete nonzero frequencies in $S$.
+
+There is a useful test for the possible strictness of $D\preceq J$. Split off only $tV$ in \eqref{06:tilt} and call the resulting gradient and Hessian $y_t,\chi_t$. Let $\E_t$ include this conditional tilt and the original field. Then
+\begin{equation}\label{06:average}
+ V=g^2\int_0^1\E_t[\chi_t V\chi_t]\dd t .
+\end{equation}
+Use the martingale variance calculation following \BookPlace{O099-t5.1}{[O099, Corollary~5.1]}. The increments there are successive mass-one splittings. Their density ratios telescope, so the intermediate gradients form a martingale even though the split kernels need not be fixed points. In the units of that calculation $J=V/4$, the field Hessian is $\chi_t/4$ and the squared inverse temperature is $16g^2$. Thus the integrated martingale covariance there is $(g^2/4)\int_0^1\E_t[\chi_t V\chi_t]\dd t$. Its value is $V/4$ by Proposition~\ref{06:atom}, giving \eqref{06:average}.
+
+If $V\ne0$ and terminal stability is strict on $V$, contraction of \eqref{06:average} with $V$ forces $g^2\E_t\tr(V\chi_t V\chi_t)>\|V\|_{\mathrm F}^2$ at some intermediate $t$. No stability at such an intermediate splitting was assumed. Likewise the old minimum in \eqref{05:minimum} supplies no lower bound against all competing paths to $J$. A competitor may reach part of $V$ earlier and have a different remaining function below mass one. The earlier cut tests apply to the original response, and the additional terminal moment identity in Proposition~\ref{06:atom} does not extend those tests to arbitrary new endpoints.
+
+
+\section{Recovering the extended terminal field}
+
+\symdef{06:mu}
+Let $\widehat\mu$ be the law of $b$ in \eqref{06:tilt}. We can recover it from $C$ and $\Theta$ without assuming uniqueness of the path.
+
+\begin{theorem}\label{06:tomography}
+Suppose \eqref{05:words} holds for a probability law of $H$ on finite fields and $0\preceq D\preceq J$. The law $\widehat\mu$ depends only on $C,\Theta$. At fixed $D$ the law of $H$ is also determined.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{05:split}, \eqref{05:words} holds with $D,H$ replaced by $J,b$. For $|v|\le1$ use the convex combination $\mathscr L_\ell(v)$ of rational-time contraction lists in \BookPlace{P231-t3.1}{[P231, Lemma~3.1]}. Its insertions are cyclic rank-one maps between independent spinors with density matrix $(I_2+v\cdot\sigma)/2$. The factor two multiplying the trace in that lemma is already included in our ordinary trace. Thus
+\[
+ \lim_{\ell\to\infty} Z_g(C-J,b;\mathscr L_\ell(v))
+ =\exp\left(v\cdot b+\tfrac{g^2}{2}v^{\mathsf T}(M-J)v\right).
+\]
+The normalized insertions have modulus at most one by Lemma~\ref{05:positive}. Passing to the limit gives the inversion formula of \BookPlace{P231-t1.2}{[P231, Theorem~1.2, Section~3]} in our normalization,
+\[
+ \int e^{v\cdot b}\,\frac{\widehat\mu(\mathrm d b)}{Z_g(C-J,b)}
+ =e^{-g^2v^{\mathsf T}(M-J)v/2}\lim_{\ell\to\infty}\Theta(\mathscr L_\ell(v)).
+\]
+The left side is a Laplace transform finite in a neighborhood of zero. Fourier uniqueness after continuation on lines determines the finite measure and hence $\widehat\mu$. A countable dense set of $v$ suffices, giving measurable recovery by Borel inversion. Finally \eqref{06:tilt} says that this finite measure is the convolution of the law of $H$ divided by $Z_g(C-D,H)$ with $\mathcal N(0,g^2(J-D))$. The Gaussian characteristic function never vanishes, proving the last assertion.
+\end{proof}
+
+\section{A matrix read from the initial time slope}
+
+\symdef{06:B}
+For a transferred kernel define
+\begin{equation}\label{06:matrix}
+ \mathcal B(C):=\int_0^1 C(t)^{\mathsf T}C(t)\dd t
+ -\frac1{2g^2}\left(\operatorname{Re} C'(0+)^{\mathsf T}-\tfrac12\operatorname{Re}\tr C'(0+)I_3\right).
+\end{equation}
+
+\begin{theorem}\label{06:slope}
+The derivative in \eqref{06:matrix} exists. Every transferred representation satisfies
+\begin{equation}\label{06:read}
+ \mathcal B(C)=\int_0^1 Q(u)^2\dd u
+ =J M-g^{-2}\int b\,m_{C-J}(b)^{\mathsf T}\,\widehat\mu(\mathrm d b)
+ \quad\text{and}\quad d(C,Q)=-\frac{\operatorname{Re}\tr C'(0+)}{8g}.
+\end{equation}
+\symdef{06:array}For the original array in Proposition~\ref{05:mixture}, let $\mathscr F_r$ be the sigma field of the kernels, words and cross blocks on its first $r$ replicas. For $i\le r$,
+\begin{equation}\label{06:conditional}
+ r\,\E[R_{i,r+1}R_{i,r+1}^{\mathsf T}\mid\mathscr F_r]
+ =\mathcal B(B_i)+\sum_{j\le r,\ j\ne i}R_{ij}R_{ij}^{\mathsf T}.
+\end{equation}
+One can omit the words from the conditioning.
+\end{theorem}
+
+\begin{proof}
+First integrate by parts in $z$ in \eqref{06:tilt}. The product $Z_g m$ is the field derivative of the trace and the normalized second derivative is the integrated two-mark matrix. Hence
+\begin{equation}\label{06:by}
+ \E^\circ[b\,y^{\mathsf T}\mid H=h]
+ =h\,m_K(h)^{\mathsf T}+g^2(J-D)M(T_K(h)).
+\end{equation}
+Together with \eqref{06:field} and \eqref{05:cuts} this gives the second expression for $\int Q^2$ in \eqref{06:read}.
+
+For a single spin write $T=T_K(h)$ and $m=m_K(h)$. The initial derivative obeys
+\begin{equation}\label{06:comm}
+ \operatorname{Re}T'(0+)=2\big(F^{\mathsf T}-\tr(F)I_3\big),
+ \quad\text{where}\quad F:=\operatorname{Re}\left(hm^{\mathsf T}+g^2\int_0^1 K(t)^{\mathsf T}T(t)\dd t\right).
+\end{equation}
+This is \BookPlace{P231-t4.2}{[P231, Lemma~4.2]}. The transpose comes from the coefficient $K^{cd}(-t)=K^{dc}(t)$ when the moving mark crosses one member of a pair. In the product $[\sigma^a,\sigma^c]\sigma^b$ the scalar term $2\mathrm i\varepsilon_{acb}I_2$ contributes only to the imaginary part because $h$ and $M(K)$ are real. The lemma bounds the difference quotients by $c_g(1+|h|)$ at bounded spectral mass. The field bound after Proposition~\ref{06:cut} makes this integrable.
+
+Average \eqref{06:comm} on the original walk of the transferred representation. By \eqref{06:field}, $K=C-D$ and the thermal equation, the average of $F$ equals $g^2(\int C^{\mathsf T}C-\int Q^2)$. The first integral is real since $C(1-t)=\bar C(t)$. Solving the averaged matrix identity for $\int Q^2$ gives \eqref{06:matrix}. Taking traces gives the energy assertion in \eqref{06:read} by \eqref{05:score}.
+
+To prove \eqref{06:conditional} we need the original array as the \emph{output} of one update. Delete one site along the defining sequence, keeping the original bond denominator. In Theorem~\ref{05:row} this amounts to replacing $g_j$ on $n=N_j-1$ old sites by $g_j\sqrt{n/N_j}$, tending to $g$. Extract the old mixture and use the same row argument, now retaining the old words among the tests. This extension is \BookPlace{P231-t2.1}{[P231, Lemma~2.1, Step~1]}. In the numerator computation the finitely many fixed old lists merely occupy their prescribed gaps. Pairings touching their sites are still negligible, and the denominator approximation is unchanged. Moving a list at the new site to a fresh old site as in Corollary~\ref{05:diag} gives, with $\mathscr F_\infty=\bigvee_r\mathscr F_r$,
+\begin{equation*}
+ \Theta_i(V)=\widehat\E[Z_{\alpha_i}(V)/Z_{\alpha_i}\mid\mathscr F_\infty].
+\end{equation*}
+The two-mark identities of that corollary also hold with this larger conditioning, and $D_i$ is measurable in the cross blocks. Apply Theorem~\ref{06:tomography} to this conditional law of $h_i=h_{\alpha_i}$. Its extension is exactly the one in \eqref{06:read} at $(B_i,\Theta_i)$, even when $D_i$ differs from the transferred endpoint. By \eqref{06:by},
+\begin{equation}\label{06:conditionalfield}
+ g^{-2}\widehat\E[h_i m_i^{\mathsf T}\mid\mathscr F_\infty]=D_i M(B_i)-\mathcal B(B_i).
+\end{equation}
+
+For a second calculation of the same moment use the Gaussian integration by parts in \BookPlace{P231-t4.1}{[P231, Lemma~4.1]}. Before reweighting an $\mathscr F_r$-test depends on the sampled labels and is independent of $W$. Differentiating the numerator of the density $\prod_{j\le r}Z_{\alpha_j}/L^r$ together with the marked vector gives the diagonal contribution $D_i M(B_i)$ after conditioning, and one term $R_{ij}R_{ij}^{\mathsf T}$ for each $j\ne i$. The derivative of $L^{-r}$ adds $-r$ times the corresponding term with a fresh label. Projecting \eqref{06:conditionalfield} onto $\mathscr F_r$ cancels the conditional expectation of $D_i M(B_i)$, without assuming that $D_i$ is observed on the first $r$ labels. This proves \eqref{06:conditional} for the output law, which is the original one. The slope is Borel in $B_i$ by interior averages and one-sided limits. Projecting to the smaller sigma field therefore removes the words.
+\end{proof}
+
+Taking $r=1$ in \eqref{06:conditional} shows what one thermal kernel already says about a second replica. For example, if all transferred pairs have the same $C,Q$, then
+\begin{equation*}
+ \lim_{N\to\infty}\frac1{N^2}\sum_{p,q=1}^N
+ \E\big|\Tr\rho_{N,G}\,\sigma_p\cdot\sigma_q\big|^2=\int_0^1\|Q(u)\|_{\mathrm F}^2\dd u .
+\end{equation*}
+Indeed the diagonal sites cost $O(1/N)$ and the distinct-site rule identifies the remaining limit along every subsequence with $\E\|R_{12}\|_{\mathrm F}^2$. The calculation proves a conditional identity for a specific matrix observable. The full overlap law requires additional tests, developed in Chapter~\ref{ch:15}.
+

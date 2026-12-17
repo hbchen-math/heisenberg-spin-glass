@@ -1,0 +1,487 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ipm}[2]{\left\langle #1,#2\right\rangle}
+\allowdisplaybreaks
+\raggedbottom
+\title[Inverse clocks for vector fields]{Convexity in independent inverse clocks\\
+for vector Gaussian log recursions}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A078}\par\smallskip
+{\raggedright\Large\bfseries Convexity in independent inverse clocks for vector Gaussian log recursions\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Consider a Gaussian log recursion with a convex terminal function
+and covariance path $q=q_0+\sum_\ell a_\ell P_\ell$.
+The matrices $P_\ell$ are positive semidefinite and need not commute.
+Keeping the endpoints and the residual path $q_0$ fixed, the value
+is jointly convex in the generalized inverses of all the scalar
+increasing functions $a_\ell$. We give a sorting argument, a second variation proof,
+an exact lower support, and a quadratic estimate in the original
+covariances. The latter uses only the oscillation of the response
+across the swept clock intervals. We include the distinction between
+a bound along a continuous covariance path and a bound across
+a jump, relevant when passing to thermodynamic limits.
+\par\endgroup\smallskip
+
+
+\section{Independent scalar clocks}
+
+Let $n$ be a positive integer and let $f\colon\R^n\to\R$ be convex
+and Lipschitz. For a $C^1$ path $q$ of real symmetric matrices
+with $q(0)=0$ and $A(r)=q'(r)\succeq0$, set
+\begin{align}
+ -\partial_r u&=\frac12 A:(\nabla^2u+r\,\nabla u\,\nabla u\topT),
+          \qquad u(1,x)=f(x),\label{eq:pde}\\
+ F(q)&=u(0,0). \nonumber
+\end{align}
+The colon denotes the Frobenius pairing. The convention agrees
+on intervals of constant mass $m$ with the update
+$m^{-1}\log\E\exp(m f(x+G))$ for a centered Gaussian $G$ with
+the corresponding covariance increment. At $m=0$ the update is
+ordinary expectation. Covariance jumps are integrated at the
+mass of the jump. In particular an initial covariance at mass
+zero and a final covariance at mass one are permitted. The total
+covariance counts both of these atoms. We give the precise
+continuous extension below.
+
+Fix a bounded increasing positive semidefinite residual path $q_0$
+and positive semidefinite matrices $P_1,\ldots,P_b$. For positive
+constants $T_\ell$, let $a_\ell$ be scalar covariance paths of
+total mass $T_\ell$, and write
+\begin{equation}\label{eq:clock}
+ q=q_0+\sum_{\ell=1}^b a_\ell P_\ell,\qquad
+ \zeta_\ell(z)=\inf\{r\in[0,1]:a_\ell(r)\ge z\},\quad 0<z<T_\ell .
+\end{equation}
+We take right-continuous paths with their prescribed values at
+one. The distributional inverses $\zeta_\ell$ are understood up to
+Lebesgue null sets. Conversely $a_\ell$ is the distribution function
+of the image of Lebesgue measure on $(0,T_\ell)$ under $\zeta_\ell$.
+
+\begin{theorem}\label{th:clock}
+Under \eqref{eq:clock} the value $F(q)$ is a jointly convex
+function of $(\zeta_1,\ldots,\zeta_b)$ on the product of the
+sets of increasing clocks taking values in $[0,1]$.
+The conclusion also holds after averaging $F$ over auxiliary
+parameters of the terminal function, whenever the averages
+are finite.
+\end{theorem}
+
+The matrices may act on different spin components, different sites,
+different species or the same subspace. In particular $f$ may be the
+log trace of a finite-dimensional Hermitian exponent plus a linear
+combination of Hermitian operators with coefficients $x_j$. It is
+convex by the nonnegativity of the Duhamel variance, with bounded
+first derivatives by the operator norms. The theorem applies
+before taking a limit in system size.
+
+
+\section{A direct proof by sorting the masses}
+
+The following argument was motivated by the comparison of phases.
+For a finite list of covariance increments $A_i\succeq0$ and
+assigned masses $m_i\in[0,1]$, let $F_\pi$ be the value when
+they are integrated in the order $\pi$ from outside to inside.
+This definition makes sense for every permutation. It agrees with
+\eqref{eq:pde} for the sorted order.
+
+For each fixed order $F_\pi$ is jointly convex in all masses.
+Indeed, relabel the increments in the order used, take independent
+standard Brownian motions $B_i$ on unit intervals in succession
+and let $\alpha_i$ be bounded controls adapted to the Brownian
+filtration up to that time, including preceding intervals. The value
+equals
+\begin{align*}
+ \sup_\alpha\E\bigg[
+ f\bigg(\sum_i A_i^{1/2}
+   \bigg(B_i(1)+m_i\int_0^1\alpha_i(v)\dd v\bigg)\bigg)
+       -\frac12\sum_i m_i\int_0^1|\alpha_i(v)|^2\dd v\bigg].
+\end{align*}
+To check this for smooth convex Lipschitz payoffs with bounded
+positive-order derivatives, solve \eqref{eq:pde} on successive unit
+intervals with $A_i,m_i$ fixed on each. Evaluate those solutions
+along the controlled path with drift $m_i A_i^{1/2}\alpha_i$
+and diffusion coefficient $A_i^{1/2}$. It\^o's formula after
+subtracting the running cost gives drift
+$-m_i|\alpha_i-A_i^{1/2}\nabla u|^2/2$.
+The feedback attaining zero is bounded and Lipschitz at fixed
+finite parameters. Approximation by smoothing gives the formula
+for the stated terminal data. Each fixed control gives a convex
+function of the masses, as claimed.
+
+For two adjacent masses $0<a<b$, putting the smaller one outside
+the larger one increases or preserves the value. Indeed for any
+remaining log payoff $g(x,y)$ this is the inequality
+\begin{equation*}
+ \big\|\|e^g\|_{L^a_x}\big\|_{L^b_y}
+ \ \le\ \big\|\|e^g\|_{L^b_y}\big\|_{L^a_x}.
+\end{equation*}
+After raising to the power $a$ it is Minkowski's inequality with
+exponent $b/a$. The increments, their laws and their assigned
+masses are interchanged together, and their sum enters the
+remaining function. A zero mass is allowed by continuity. All
+outer integrations are increasing. The sorted value is therefore
+$\max_\pi F_\pi$, again convex.
+
+For step inverse clocks take the common refinement of their
+$z$-intervals at the two ends of the interpolation. For each
+piece use the increment given by its length times $P_\ell$ and
+assign to it the corresponding clock value. Include the fixed
+residual increments as well. The interpolation is affine in the
+whole list of assigned masses. This proves the theorem for finite
+lists, including perturbations in which the ordering changes.
+The approximation given below extends this proof to all the clocks.
+The differential proof next gives additional information on the
+second variation in the original covariance variables.
+
+
+\section{A lower bound on the second variation}
+
+We first take smooth covariance paths with positive definite
+$A$ and smooth terminal data with bounded derivatives of all
+positive orders. All derivatives in $x$ below are evaluated at
+$(r,x)$, and we put
+\begin{equation*}
+ m=\nabla u,\qquad H=\nabla^2u,\qquad
+ L=\partial_r+\tfrac12 A:\nabla^2+r(Am)\cdot\nabla .
+\end{equation*}
+The diffusion $X_r$ of $L$ starts at zero. Its drift is $r A m$
+and its diffusion coefficient is $A^{1/2}$. Write
+\begin{equation*}
+ R(r)=\E[m(r,X_r)m(r,X_r)\topT].
+\end{equation*}
+Indeed $Lm=0$ and $LH=-r H A H$ by differentiating
+\eqref{eq:pde}, so
+\begin{equation}\label{eq:rd}
+ R'(r)=\E[H A H](r,X_r),\qquad H\succeq0 .
+\end{equation}
+For the last assertion integrate the equation for $H$ to the
+convex terminal datum, starting the diffusion at $(r,x)$.
+
+For clarity, in this smooth case the heat integral equation with
+a smooth cutoff on the gradient nonlinearity has a solution by
+contraction on short intervals, using the $O(h^{-1/2})$ bound on
+the gradient of the Gaussian kernel over time $h$. Differentiating
+in $x$ gives the same integral equation with the highest derivative
+entering linearly and yields bounded derivatives at each order.
+The first directional derivatives solve linear parabolic equations
+with drift, so their suprema are bounded by those of the terminal
+derivatives. Thus a sufficiently large cutoff is inactive. Smooth
+variation in uniformly elliptic diffusion coefficients follows
+by taking difference quotients in the equations, with the variation
+of the second-order term acting on already bounded spatial
+derivatives. These arguments also give convergence under a
+uniform approximation of the mass $r$ in \eqref{eq:pde} by
+piecewise constant masses. On each such interval the displayed
+log integration solves the equation by the exponential transform.
+A translation of the terminal data by a bounded amount changes
+the solution by no more than its uniform norm, by the same linear
+equation for differences.
+
+Use a smooth scalar variation parameter $\theta$ for $q$, and
+write
+\begin{equation*}
+ D=\partial_\theta q,\qquad E=\partial_\theta^2 q,\qquad
+ p=\partial_\theta u,\qquad g=\partial_\theta^2 u.
+\end{equation*}
+The endpoints are fixed, so $D,E$ vanish at both ends.
+
+\begin{lemma}\label{le:hess}
+The first and second variations satisfy
+\begin{align}
+ \partial_\theta F&=-\tfrac12\int_0^1 D:R\dd r,\label{eq:first}\\
+ \partial_\theta^2 F&\ge
+ -\tfrac12\int_0^1 E:R\dd r-
+ \tfrac12\int_0^1 \E\Tr(D H D H)(r,X_r)\dd r .
+ \label{eq:hess}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For a matrix path $B$ define
+\begin{equation*}
+ G_B=\tfrac12 B:(H+r mm\topT),\qquad
+ J_B v=\tfrac12 B:\nabla^2 v+r(Bm)\cdot\nabla v .
+\end{equation*}
+By differentiation, $Lp=-G_{D'}$ and
+$L G_D=G_{D'}+\tfrac12 D:mm\topT$. Hence
+$w=p+G_D$ has terminal value zero and $Lw=\tfrac12 D:mm\topT$.
+At the origin $w=p$, which proves \eqref{eq:first}.
+
+The identities used for a second differentiation are
+\begin{align*}
+ Lg&=-2J_{D'}p-r\,(\nabla p)\topT A\nabla p-G_{E'},\\
+ L(J_D v)&=J_D(Lv)+J_{D'}v+(Dm)\cdot\nabla v
+                      -r\,(\nabla G_D)\topT A\nabla v,\\
+ J_D G_B&=J_B G_D .
+\end{align*}
+For the middle identity one may differentiate $Lv$ in $x$
+once and twice. The terms containing $\nabla^2v$ and $H$
+cancel against the diffusion product in $L((Dm)\cdot\nabla v)$.
+The last identity follows by commuting the constant-coefficient
+second derivatives in the exponential transform at fixed $r$,
+and at $r=0$ by continuity.
+Furthermore
+\begin{equation*}
+ J_D(\tfrac12 D:mm\topT)=(Dm)\cdot\nabla G_D+
+                                      \tfrac12\Tr(D H D H).
+\end{equation*}
+Consequently $v=g+2J_D p+J_D G_D+G_E$ has terminal value zero,
+agrees with $g$ at the origin and satisfies
+\begin{equation}\label{eq:Lv}
+ Lv=-r\,b\topT A b+2(Dm)\cdot b+
+            \tfrac12\Tr(D H D H)+\tfrac12 E:mm\topT ,
+                 \qquad b=\nabla w .
+\end{equation}
+To control the first two terms note that $Lb=H Dm-r H A b$.
+If $H$ is invertible, convexity of $(b,H)\mapsto b\topT H^{-1}b$
+gives
+\begin{equation*}
+ L(b\topT H^{-1}b)\ge
+ 2 b\topT H^{-1} Lb-b\topT H^{-1}(LH)H^{-1}b
+             =2(Dm)\cdot b-r\,b\topT A b.
+\end{equation*}
+The integral in expectation of the left side is nonpositive
+since $b(1,\cdot)=0$.
+For a uniform justification replace $H$ by $H+\eta I$ and put
+$B_\eta=H(H+\eta I)^{-1}$. The resulting right side is
+\begin{equation*}
+ 2 (Dm)\cdot B_\eta b-2r(B_\eta b)\topT A b+
+                              r(B_\eta b)\topT A B_\eta b .
+\end{equation*}
+It tends to the desired expression if $H$ is positive definite
+pointwise and the limit follows by bounded convergence.
+This pointwise property is ensured by first adding
+$\epsilon(1+|x|^2)^{1/2}$ to the convex terminal data. The
+strictly positive terminal Hessian and \eqref{eq:rd} give strict
+positivity earlier by the diffusion representation. The estimates
+for the first and second variations persist as $\epsilon$ tends to
+zero, since the added gradient and every positive derivative are
+uniformly $O(\epsilon)$ and the equations for the derivatives
+involve only positive spatial derivatives of the terminal data.
+Integrating \eqref{eq:Lv} now proves \eqref{eq:hess}.
+\end{proof}
+
+\section{Convexity and passage to arbitrary clocks}
+
+\begin{proof}[Proof of Theorem~\ref{th:clock}]
+First interpolate linearly in the inverse clocks between two
+systems of smooth increasing bijections with strictly positive
+derivatives. Assume for now that $q_0$ is smooth with strictly
+positive definite derivative. At fixed $r$ write $d_\ell=
+\partial_\theta a_\ell(r)$. Implicit differentiation of
+$\zeta_\ell(a_\ell(r))=r$ along the interpolation gives
+\begin{equation*}
+ d_\ell=-a_\ell'(\partial_\theta\zeta_\ell)(a_\ell),\qquad
+ \partial_\theta^2 a_\ell=\partial_r(d_\ell^2/a_\ell').
+\end{equation*}
+In particular $D=\sum_\ell d_\ell P_\ell$. By \eqref{eq:rd},
+integration by parts gives
+\begin{equation*}
+ -\int_0^1 E:R\dd r
+  =\sum_\ell\int_0^1\frac{d_\ell^2}{a_\ell'}
+                              \E\Tr(P_\ell H A H)\dd r .
+\end{equation*}
+Since $\Tr(P_\ell H P_j H)\ge0$ and
+$A\succeq\sum_j a_j'P_j$, the elementary inequality
+\begin{equation*}
+  2d_\ell d_j\le d_\ell^2 a_j'/a_\ell'+d_j^2 a_\ell'/a_j'
+\end{equation*}
+implies the pointwise bound
+\begin{equation*}
+ \Tr(D H D H)\le \sum_\ell\frac{d_\ell^2}{a_\ell'}
+                                  \Tr(P_\ell H A H).
+\end{equation*}
+The desired convexity follows from Lemma~\ref{le:hess}.
+
+Here are details of the extension. The Lipschitz constant $C$
+of $f$ bounds $|m|$ and thus $|R|$ by $C^2$. For equal total
+covariances \eqref{eq:first} bounds pressure differences by
+$C^2\|q-\bar q\|_{L^1}/2$. A common independent Gaussian covariance
+$\epsilon I$ at mass one changes the terminal function uniformly
+by at most $\log\E e^{C\sqrt\epsilon |G|}$ for a standard Gaussian
+$G$. This follows by comparing the two terminal exponentials, and
+the bound tends to zero. Thus one can use a common strictly
+positive regularization, move its mass to the endpoint by the
+$L^1$ estimate, and remove it. More explicitly, for step covariances
+with a strictly positive regularization first use the cumulative
+trace of the covariance, augmented by the mass variable $r$, as
+the time coordinate. Interpolate a jump of covariance linearly
+at its fixed mass. The matrix derivative in the new coordinate is
+bounded, and the mass is continuous and nondecreasing. For a step
+path this gives exactly the Gaussian log recursion, since there is
+no covariance change between jumps. Uniformly approximate the
+mass by step functions with values in $[0,1]$. A change of at most
+$\delta$ in the mass changes the value by at most
+$\delta C^2\Tr(q(1))/2$ by the equation for the difference, or by
+the Gaussian update on a common partition. At fixed step masses
+the distribution of the covariance inside each interval does
+not matter. Hence the ramp approximation agrees with the log
+update at the jumps. This proves the claimed extension and the
+same $L^1$ comparison for step paths. General increasing paths
+are obtained by step approximation. Smooth convolution of $f$
+changes it uniformly by a quantity tending to zero. These estimates
+also justify path approximation for Lipschitz terminal data.
+Finally the area identity
+\begin{equation*}
+ \int_0^1 |a_\ell-\bar a_\ell|\dd r
+       =\int_0^{T_\ell}|\zeta_\ell-\bar\zeta_\ell|\dd z
+\end{equation*}
+follows by integrating the area between the two graphs.
+Smooth increasing bijections with strictly positive derivatives
+are dense in the clock $L^1$ norm, for instance by linear
+interpolation, mixing with a strictly increasing affine function,
+and smoothing. Joint convexity extends by continuity.
+\end{proof}
+
+\section{Supports and response estimates}
+
+For an increasing $a_\ell$ of total mass $T_\ell$ and a comparison
+$\bar a_\ell$ with the same total mass, set $d_\ell=\bar a_\ell-a_\ell$.
+A signed integral with reversed endpoints has the negative of
+the usual value.
+
+\begin{proposition}\label{pr:support}
+There are bounded increasing functions $W_\ell$ on $(0,T_\ell)$
+such that for every allowed comparison,
+\begin{align}
+ F(\bar q)-F(q)
+ &\ge \frac12\sum_\ell \int_0^{T_\ell}
+               (\bar\zeta_\ell-\zeta_\ell)W_\ell\dd z\label{eq:invsup}\\
+ &=-\frac12\sum_\ell\int_0^1\int_{a_\ell(r)}^{\bar a_\ell(r)}
+                          W_\ell(z)\dd z\dd r .\label{eq:fub}
+\end{align}
+In the smooth strictly increasing case
+$W_\ell(z)=P_\ell:R(\zeta_\ell(z))$. For general clocks
+one may take any joint $L^1$ limit of the smooth supporting
+responses along the approximation above. This last assertion also
+applies to limits of expected, normalized pressures with the same
+clocks when the normalized $W_\ell$ are uniformly bounded.
+\end{proposition}
+\begin{proof}
+For smooth paths and terminal data differentiate along the segment
+in the inverse clocks using \eqref{eq:first}. Substitution of
+$d_\ell=-a_\ell'(\partial_\theta\zeta_\ell)(a_\ell)$ at the starting
+point, with the derivative in place of the finite displacement,
+gives \eqref{eq:invsup} by convexity.
+For \eqref{eq:fub} use
+$\int_0^1 \one_{\{z>a_\ell(r)\}}\dd r=\zeta_\ell(z)$ almost
+everywhere and interchange integrations.
+Monotonicity follows from \eqref{eq:rd}. For fixed $n$ the
+bound $\|P_\ell\|_{\op}C^2$ and Helly selection give compactness
+in $L^1$ for the response functions. Passing to the limit in
+\eqref{eq:invsup} proves the assertion, first for any fixed
+comparison clock and then simultaneously, since the supporting
+functions depend only on the base point. The same argument works
+after normalization and averaging under the indicated bound.
+\end{proof}
+
+\begin{corollary}\label{co:support}
+Suppose each $a_\ell$ is strictly increasing, possibly with
+jumps. Write $R_\ell(r)=W_\ell(a_\ell(r))$ almost everywhere,
+using the one-sided limits at endpoints.
+If each $W_\ell$ has Lipschitz constant $L_\ell$, then
+\begin{equation}\label{eq:quad}
+ F(\bar q)-F(q)\ge
+ -\frac12\sum_\ell\int_0^1 d_\ell R_\ell\dd r
+ -\frac14\sum_\ell L_\ell\int_0^1 d_\ell^2\dd r .
+\end{equation}
+Alternatively if $a_\ell(v)-a_\ell(u)\ge\alpha_\ell(v-u)$
+for $0<u<v<1$ with $\alpha_\ell>0$, then the last loss in
+\eqref{eq:quad} can always be replaced by
+\begin{equation}\label{eq:sup}
+ \frac12\sum_\ell\frac{ \operatorname{osc}(W_\ell)}{\alpha_\ell}
+                                    \|d_\ell\|_\infty^2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For \eqref{eq:quad} integrate $L_\ell|z-a_\ell(r)|$ over the
+interval in \eqref{eq:fub}. For the second estimate put
+$b=\|d_\ell\|_\infty$. In the signed double integral of
+$W_\ell(z)-W_\ell(a_\ell(r))$, insert the Stieltjes measure
+$\dd W_\ell(y)$ between the two arguments. The contribution for
+a given $y$ is at most the integral in $r$ of
+$(b-|y-a_\ell(r)|)_+$. The image of Lebesgue measure by $a_\ell$
+has density bounded by $1/\alpha_\ell$ by the inverse Lipschitz
+bound. The integral is therefore at most $b^2/\alpha_\ell$.
+\end{proof}
+
+In particular \eqref{eq:sup} gives a quadratic $L^2$ loss on
+every fixed finite-dimensional subspace of bounded directions.
+When a scalar clock is continuous and takes all values from zero
+to $T_\ell$, the estimate
+$R_\ell(v)-R_\ell(u)\le L_\ell(a_\ell(v)-a_\ell(u))$
+for the continuous version of the response suffices for
+\eqref{eq:quad}. In contrast, a jump of the scalar covariance
+leaves an interval of $z$ on which this test only uses the total
+change of $W_\ell$. The assumption on the clock response in
+\eqref{eq:quad} then needs a separate check. The exact support
+\eqref{eq:invsup} includes the response on those intervals as well.
+
+\end{document}

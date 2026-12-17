@@ -1,0 +1,179 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+\title[Collision entropy and Pauli support]{Collision entropy, Pauli support and spectral corrections for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T019}\par\smallskip
+{\raggedright\Large\bfseries Collision entropy, Pauli support and spectral corrections for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We replace the entropy term of the pressure by the logarithm of a quadratic form on spin correlations. The replacement is valid after optimization. Keeping all Pauli words supported on at most three quarters of the sites suffices at every temperature. The fraction is sharp for the uniform approximation of collision entropy. A dual formula minimizes the top energy after a correction of exponentially small normalized Hilbert--Schmidt norm. At high temperature the necessary support fraction for that formula is of order $\beta/\log(1/\beta)$. The leading constant can be computed when the correction is a polynomial in the interaction.
+\par\endgroup\smallskip
+
+\section{Entropy after optimization}
+On $n$ spin-$1/2$ sites, write $\tau=2^{-n}\Tr$, $\mathcal P$ for tensor products of the identity and the three Pauli matrices without phases, and $|P|$ for the number of nonidentity factors. For a density matrix $\rho$ of trace one put
+\begin{equation*}
+ K_k(\rho)=\sum_{P\in\mathcal P:\,|P|\le k}(\Tr\rho P)^2,\qquad
+ K_n(\rho)=2^n\Tr\rho^2.
+\end{equation*}
+Given a Hermitian energy per spin $X$ and $g\ge0$, define
+\begin{equation*}
+ F_n(g)=\frac1n\log\tau e^{ngX},\qquad
+ U_k(g)=\max_{\rho}\left\{g\Tr\rho X-\frac1n\log K_k(\rho)\right\}.
+\end{equation*}
+For the glass we take
+\begin{equation}\label{eq:glass}
+ X=n^{-3/2}\sum_{i<j}G_{ij}\sum_{a=1}^3\sigma_i^a\sigma_j^a,\qquad
+ g=\beta/4 ,
+\end{equation}
+with independent standard real Gaussians on unordered pairs and Pauli matrices $\sigma^a$. Then $\log2+F_n(g)$ converges to the physical pressure $p(4g)$ by \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}.
+
+\begin{theorem}\label{thm:collision}
+For every $X$, put $m=\lfloor3n/4\rfloor$. Then
+\begin{equation}\label{eq:all}
+ F_n(g)-\frac{1+\log(1+2ng\|X\|)}n
+ \le U_n(g)\le F_n(g),\qquad
+ U_n(g)\le U_m(g)\le U_n(g)+\frac{\log(4n+4)}n .
+\end{equation}
+The second pair of bounds holds by uniform comparison of the costs for every density matrix. The constant $3/4$ is optimal for the latter comparison at vanishing error per spin.
+\end{theorem}
+\begin{proof}
+Jensen gives $-\log\Tr\rho^2\le-\Tr \rho\log\rho$. The Gibbs variational formula proves the upper bound for $U_n$. Partition the spectrum of $ngX$ into at most $1+2ng\|X\|$ intervals of length at most one, including singleton endpoints as needed. On an interval carrying the largest contribution to the partition sum, take the normalized spectral projection. Its two entropies coincide with the logarithm of the dimension, and the log trace on that interval differs from its entropy plus its mean exponent by at most one. This proves the first pair of inequalities.
+
+Give $P\in\mathcal P$ probability proportional to $(\Tr\rho P)^2$. The probability of the identity at site $i$ is
+\begin{equation}\label{eq:twirl}
+ \frac14\sum_{a=0}^3
+    \frac{\Tr(\rho\,\sigma_i^a\rho\,\sigma_i^a)}{\Tr\rho^2}\ge\frac14 ,
+ \qquad \sigma^0=I .
+\end{equation}
+Indeed the Pauli conjugation average deletes all nonidentity coefficients there. Each summand is nonnegative by positivity. Thus $\E|P|\le 3n/4$ and
+\begin{equation*}
+ K_m/K_n\ge1-\frac{3n}{4(m+1)}\ge\frac1{4n+4}.
+\end{equation*}
+
+For optimality take a uniform complex unit vector of dimension $2^n$ and its pure state. Its expected squared coefficient at a traceless $P$ equals $1/(2^n+1)$, by integrating the square of the difference of the masses on the two equal eigenspaces. These masses have the beta law with both parameters $2^{n-1}$ by normalized independent exponentials. Consequently for $k=\lfloor\alpha n\rfloor$, $0<\alpha<3/4$, some pure state satisfies
+\begin{equation*}
+ \frac{K_k}{K_n}\le 2^{-n}+4^{-n}\sum_{j\le k}\binom nj3^j
+ \le 2^{-n}+\exp\{-n(\log4-H(\alpha)-\alpha\log3)\},
+\end{equation*}
+where $H(x)=-x\log x-(1-x)\log(1-x)$. The last bound follows by exponential tilting of a binomial law. Both terms decay exponentially. This example concerns uniform collision entropy, leaving open improvement for optimizers of a specific model.
+\end{proof}
+
+The role of positivity in \eqref{eq:twirl} is important. A real array of correlations constrained only by its Euclidean norm can put all nonconstant mass at weight $n$.
+The Gibbs optimizer itself need not have matching von Neumann and collision entropies at order $n$. Independent nonuniform bits already give an extensive difference.
+
+\section{A formula using only top eigenvalues}
+Let $V$ be any real linear space of Hermitian matrices containing $I$ and let $\Pi_V$ be orthogonal projection for the scalar product $\tau(AB)$. Write
+\begin{equation*}
+ K_V(\rho)=\tau\big((\Pi_V(2^n\rho))^2\big),\qquad
+ U_V(g)=\max_\rho\{g\Tr\rho X-n^{-1}\log K_V(\rho)\}.
+\end{equation*}
+For $V=V_k$, the span of the words of support at most $k$, these give the preceding definitions. The correction below can involve signed coefficients and arbitrary coupling dependence.
+\begin{proposition}\label{prop:dual}
+With $\|B\|_2^2=\tau B^2$,
+\begin{equation}\label{eq:dual}
+ U_V(g)=\frac2n+
+ \max_{0\le s\le\log2}
+ \left\{-s+\min_{B\in V,\ \|B\|_2\le(2/n)e^{-ns/2}}
+               \lambda_{\max}(gX-B)\right\}.
+\end{equation}
+A grid including zero with mesh at most $\eta$, including the right endpoint, costs at most $\eta$.
+\end{proposition}
+\begin{proof}
+At fixed $s$ write the eigenvalue as a maximum over density matrices of the linear expectation. Interchange the minimum and maximum by finite-dimensional bilinear minimax on compact convex sets. The support function of the ball is $(2/n)e^{-ns/2}\sqrt{K_V(\rho)}$. At each state the maximum in $s$ occurs at $s=n^{-1}\log K_V(\rho)$, which lies in $[0,\log2]$ since $1\le K_V\le2^n$. This proves \eqref{eq:dual}. Rounding $s$ upwards only shrinks the ball, proving the mesh claim.
+\end{proof}
+In particular the limit of \eqref{eq:dual} with $V=V_{\lfloor3n/4\rfloor}$ identifies $p(4g)-\log2$ almost surely and in $L^1$. The norm of $X$ stays bounded almost surely and in mean by the site matrix bound in \textup{[\BookPlace{T002-s4}{T002}, Section 4]}. At each fixed $s$ this is a convex optimization with a matrix inequality. For invariant $X$ the correction can be averaged over simultaneous spin rotations because $V_k$ is invariant. Its Hilbert--Schmidt norm and the objective do not increase. The matrix dimension in the constraint still grows exponentially.
+
+\section{How many sites at high temperature?}
+Put $E=\lim_n\lambda_{\max}(X)$ in the Gaussian model, as given by \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}. This number is positive. For example choose $z$-spins $+1$ on the first half and on the rest the signs of their fields from the first half. The expected cross energy per spin tends to $1/(2\sqrt\pi)$, and the other edges have mean zero. Let $W_l$ be the real span of $I,X,\ldots,X^l$, so that $W_l\subset V_{2l}$ when $2l\le n$. For $0<g<1$ set $L=\log(1/g)$.
+\begin{theorem}\label{th:depth}
+Fix $0<\delta<E$. For every sufficiently small fixed $g>0$, the following hold almost surely.
+\begin{enumerate}
+\item With $l=\lceil(E+\delta)gn/L\rceil$, both $U_{W_l}(g)$ and $U_{2l}(g)$ converge to $p(4g)-\log2$.
+\item With $l=\lfloor(E-\delta)gn/L\rfloor$, both $U_{W_l}(g)$ and $U_l(g)$ have lower limit strictly above $p(4g)-\log2$.
+\end{enumerate}
+\end{theorem}
+Thus the threshold for the polynomial degree has asymptotic constant $E$. For unrestricted Pauli support the high-temperature constants in the lower and upper bounds differ by a factor two. The truncation in this theorem is in the cost of a maximization over every state. It differs from the depth of a quadrature which averages over the trace law.
+
+\begin{proof}
+Write $F=p(4g)-\log2$. We have $0\le F\le 9g^2/4$ by \textup{[\BookPlace{T002-s3}{T002}, Section 3]}, Jensen and symmetry. On a probability-one event we have $F_n(\pm g)\to F$ and $n^{-1}\log \tau e^{ng|X|}\to F$, by squeezing between one trace and the sum of the two. We can also assume $\|X\|\le D$ eventually for a deterministic constant $D$ and the bounds from \textup{[\BookPlace{T002-s4}{T002}, Section 4]}.
+
+First consider $l=\lceil(E+\delta)gn/L\rceil$. We only need an upper bound on $U_{W_l}$ since $U_n\le U_{2l}\le U_{W_l}$. Take maximizing states along any subsequence on which $e_n=\Tr\rho X$ converges to $e$. If $e\le0$, their limiting upper score is at most zero. Otherwise, for every positive even $j\le l$, Cauchy--Schwarz and Jensen give
+\begin{equation}\label{eq:powers}
+ K_{W_l}(\rho)\ge\frac{(\Tr\rho X^j)^2}{\tau X^{2j}}
+ \ge\frac{e_n^{2j}}{\tau X^{2j}}.
+\end{equation}
+Write $a=(E+\delta)g/L$. If $ge/2\le a$, choose $j/n\to ge/2$ from the available even degrees. Use
+\begin{equation*}
+ \tau X^{2j}\le
+ \left(\frac{2j}{ng\exp(1)}\right)^{2j}\tau e^{ng|X|} .
+\end{equation*}
+Then $\liminf n^{-1}\log K_{W_l}\ge ge-F$, as needed.
+If $e>2a/g$, choose $j$ the last even degree. The moment bound \textup{[\BookPlace{T002-s3}{T002}, Section 3]} and Markov's inequality with factor $\exp(\sqrt n)$ give almost surely
+\begin{equation*}
+ \limsup \frac1n\log\tau X^{2j}\le a\log(9a).
+\end{equation*}
+Thus the lower limit of the cost is at least
+\begin{equation*}
+ a\log\frac{4a}{9g^2}=(E+\delta)g\left(1+\frac{\log(4(E+\delta)/9)-\log L}{L}\right)>Eg
+\end{equation*}
+for sufficiently small $g$. This excludes a spurious gain since $e\le E$.
+
+For the lower bound for $W_l$ take a pure state at the top eigenvalue $x_n$. Let $D_j$ be the monic orthogonal polynomials of the actual trace law of $X$, and $h_j=\tau(D_j(X)^2)$. The sector $2j$ lower bound of \textup{[\BookPlace{T002-t4.1}{T002}, Theorem 4.1 and proof]} holds also without symmetrization, since it applies to every monic polynomial in $X$. Thus $h_j\ge j!(c/n)^j$ up to a small linear degree and the polynomials exist there. Each zero of $D_j$ belongs to $[-D,D]$ by compression. In the orthonormal polynomial basis this yields
+\begin{equation*}
+ K_{W_l}=\sum_{j=0}^l\frac{D_j(x_n)^2}{h_j}
+ \le 1+\sum_{j=1}^l(C n/j)^j .
+\end{equation*}
+For $l=\lfloor bn\rfloor$, $b=(E-\delta)g/L$, the limiting upper cost is at most $b\log(C/b)$ after enlarging $C$. This is at most $(E-\delta/2)g$ for all sufficiently small $g$.
+
+For the space $V_l$ we can bound the cost at every state. Choose a random subset $S$ of sites with independent inclusion probability $s$. Write $\rho_S$ for the restriction. Orthogonality gives
+\begin{equation*}
+ s^l K_l(\rho)\le
+ \sum_P s^{|P|}(\Tr\rho P)^2
+ =\E_S 2^{|S|}\Tr\rho_S^2\le(1+s)^n .
+\end{equation*}
+Choose $s=b/(1-b)$ for $b<1/2$. Then $n^{-1}\log K_l\le H(b)$, again at most $(E-\delta/2)g$. At the top state both lower scores therefore have lower limit at least $\delta g/2>F$ for sufficiently small $g$.
+\end{proof}
+
+\begin{corollary}
+For every fixed $g>0$ and $k=o(n)$, $U_k(g)\to gE$ almost surely, with a strict gap to $p(4g)-\log2$.
+\end{corollary}
+\begin{proof}
+Apply the subset bound with $b=k/n$ (with the evident interpretation at zero). The strict inequality follows from $F(g)=p(4g)-\log2\le 9g^2/4$ near zero and $F(g)-F(h)\le(g-h)E$ for $0<h<g$, by the finite-volume energy bound.
+\end{proof}
+
+\section{What remains}
+The uniform cost bound does not show that states with the large Pauli weight of a typical pure vector occur at high energy. At high temperature the unresolved factor two asks for either additional low-support observables beyond powers of $X$, or states with simultaneously high energy and small low-support squared correlations. In \eqref{eq:dual}, a sufficient next estimate at a proposed degree $k$ is to find, for every $0\le s\le\log2$, corrections satisfying the norm constraint and
+\begin{equation*}
+ \lambda_{\max}(gX-B)\le s+F_n(g)+o(1)
+\end{equation*}
+uniformly in $s$. One may restrict to a mesh tending slowly to zero. This is a finite-size target with a known comparison quantity. It would not itself supply a volume modulus.
+
+\end{document}

@@ -1,0 +1,427 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\raggedbottom
+\allowdisplaybreaks
+\title[Equilibrium depth]{The logarithmic equilibrium measure and a cold Lanczos bound for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T003}\par\smallskip
+{\raggedright\Large\bfseries The logarithmic equilibrium measure and a cold Lanczos bound for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the original trace law a sufficient Lanczos depth per site is an
+Abel integral of the inverse temperature as a function of energy.
+It is $o(\sqrt{\beta})$ as the temperature tends to zero. A version
+using only the bound on the spin entropy and the spectral edge
+requires no knowledge of the pressure. We identify the full Jacobi
+prefix data at every positive depth for a regularized trace law
+with the same pressure. The bound is then exact. The regularization
+uses independent draws from one fixed sample and vanishing energy
+smoothing. Identifying the unregularized Jacobi law at all positive
+depths would require additional local spectral information.
+\par\endgroup\smallskip
+
+
+\section{Setting and results}
+For the Pauli glass set $g=\beta/4$ and
+\[
+ X_n=n^{-3/2}\sum_{i<j}G_{ij}\sum_{a=1}^3\sigma_i^a\sigma_j^a,
+ \qquad \mu_n=\text{symmetrization of the normalized trace law of }X_n.
+\]
+The $G_{ij}$ are independent standard real Gaussians, one per unordered pair.
+Work on a typical sample sequence. More generally let $\mu_n$ be any
+even probability measures with maximum absolute support tending to
+$E\in(0,\infty)$ and
+\[
+ \Lambda_n(h)=\frac1n\log\int e^{nhx}\mu_n(\dd x)\longrightarrow\Lambda(h)
+ \quad(h\in\R),\qquad
+ I(x)=\sup_{h\in\R}\{hx-\Lambda(h)\}.
+\]
+Assume $I(E)<\infty$ and $I(x)>0$ for $x>0$. Then $I$ is even,
+convex, continuous on $[-E,E]$, infinite outside and $I(0)=0$.
+Continuity at the endpoints follows from lower semicontinuity and
+convexity. For the spin law, $\Lambda(h)=p(4|h|)-\log2$ and
+$I(E)\le\log2$ by the extremal eigenvalue weight.
+The pressure and edge convergence follow from \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}
+for both signs. The upper bound $\Lambda(h)\le9h^2/4$ follows by
+pairings as in \textup{[\BookPlace{T002-s3}{T002}, Section 3]}, giving strict positivity of
+$I$ off zero. Positivity of $E$ follows already by choosing
+the first half of the $z$-spins up and the remaining ones along
+the signs of their Gaussian fields from the first half. The
+expected cross term tends to $1/(2\sqrt\pi)$, the other terms
+have zero expectation, and the edge converges in mean.
+
+Let $J_{n,k}$ be the $k$-dimensional Jacobi compression for
+$\mu_n$, capped at the dimension of $L^2(\mu_n)$, and set
+\[
+ T_{n,k}(g)=(\exp(ng J_{n,k}))_{11}.
+\]
+Let $f=I'_+$ on $[0,E)$, and define
+\begin{equation}\label{depth}
+ D(b)=\frac1\pi\int_0^b\frac{x f(x)}{\sqrt{b^2-x^2}}\dd x
+       \quad(0<b<E),\qquad D(0)=0,\qquad D(E)=D(E-).
+\end{equation}
+For $t>0$ let $b(t)$ be the inverse, setting $b(t)=E$ if
+$t\ge D(E)$, which can be infinite. For $g>0$ write
+$e_+(g)=\Lambda'_+(g)$ for the largest maximizer of
+$gx-I(x)$.
+
+\begin{theorem}\label{raw}
+For the original measures, if $k_n/n\to t>D(e_+(g))$ then
+\[
+ \lim_{n\to\infty}\frac1n\log T_{n,k_n}(g)=\Lambda(g).
+\]
+The sufficient threshold obeys
+\[
+ D(e_+(g))\le\frac1\pi\sqrt{g^2 e_+(g)^2-\Lambda(g)^2}
+ \le\frac1\pi\sqrt{2gE I(E)},\qquad
+ D(e_+(g))=o(\sqrt g)\quad(g\to\infty).
+\]
+In particular $k_n/n\to t>\sqrt{2gE\log2}/\pi$ suffices for
+the glass. One may replace $E$ by $3\sqrt{\log2}$, by optimizing
+$gE\le\log2+9g^2/4$.
+\end{theorem}
+
+A separate result determines the entire positive-depth data
+for a law regularized as follows. Let $N=n^2$ and let $\widehat\mu_N$
+be the law of
+\begin{equation}\label{reg}
+     \frac{Y_1+\dots+Y_n}{n}+U,\qquad
+ Y_i\ \text{independent of law }\mu_n,\qquad
+ U\ \text{independent uniform on }[-n^{-1/4},n^{-1/4}].
+\end{equation}
+The $Y_i$ use one realization of the disorder throughout.
+The logarithmic moment generating functions at speed $N$ differ
+from $\Lambda_n(h)$ by at most $|h|n^{-1/4}$. In particular the
+limiting pressure is unchanged. Equivalently one may replace this
+uniform variable by its exact Gaussian quadrature through degree
+$2N^2-1$ when forming Jacobi matrices of any fixed linear depth.
+The word Gaussian here refers to the quadrature rule.
+
+Let $\rho_a$ be the arcsine probability on $[-a,a]$ of density
+$1/(\pi\sqrt{a^2-x^2})$. Put
+\[
+ \nu_t=\int_0^t\rho_{b(s)}\dd s,\qquad
+ \ell_t=2\int_0^t\log(b(s)/2)\dd s .
+\]
+Use hats for quantities of \eqref{reg}, writing $\widehat h_j$
+for the squared norm of the monic polynomial of degree $j$.
+\begin{theorem}\label{regthm}
+For $k/N\to t>0$, writing $\lambda_i$ for eigenvalues of
+$\widehat J_{N,k}$,
+\begin{align}
+ \frac1N\sum_{i=1}^k\delta_{\lambda_i}&\Longrightarrow\nu_t,
+ &\max_i\lambda_i&\longrightarrow b(t),
+ & \widehat h_{k-1}^{1/N}&\longrightarrow e^{\ell_t},\label{trip}\\
+ \lim_{N\to\infty}\frac1N\log \widehat T_{N,k}(g)
+     &=\max_{|x|\le b(t)}(gx-I(x)).\label{trunc}
+\end{align}
+The same conclusions hold for the original measures if they have
+densities with $n^{-1}\log(\dd\mu_n/\dd x)\to-I(x)$ uniformly
+on compact subsets of $(-E,E)$. In the double-prefix notation of
+\textup{[\BookPlace{T002-s6}{T002}, Section 6]} the limiting counting measure is $2\nu_t$.
+\end{theorem}
+
+The law in \eqref{reg} is a modification of the quadrature input.
+A discrete unmodified spin trace does not meet the density hypothesis.
+The equilibrium formula in Theorem \ref{regthm} takes $\Lambda$ as
+input. It gives explicit information on the known pressure interval
+and a structural relation elsewhere. It is not by itself a
+determination of the unknown cold pressure.
+
+\section{The potential}
+For a compactly supported measure $\nu$ write
+$U_\nu(z)=\int\log|z-y|\nu(\dd y)$. The elementary arcsine identity is
+\[
+ U_{\rho_a}(x)=\log(a/2)+
+          \mathbf 1_{\{|x|>a\}}\operatorname{arcosh}(|x|/a).
+\]
+For example, write $x=a\cos\theta$ inside the interval and factor the
+difference of cosines into two sines. The average of
+$\log|1-e^{i\theta}|$ on the circle is zero by taking radial limits
+of the power series for the logarithm. Outside the interval one can
+differentiate, obtaining $1/\sqrt{x^2-a^2}$ for $x>a$ by integrating
+over the angle, and then use continuity.
+
+\begin{lemma}\label{equil}
+$D$ increases continuously and strictly on $[0,E)$ and
+\[
+ 2U_{\nu_t}(x)-I(x)=\ell_t\quad(|x|\le b(t)),\qquad
+ 2U_{\nu_t}(x)-I(x)<\ell_t\quad(|x|> b(t)).
+\]
+The real potential is continuous on the whole line.
+\end{lemma}
+\begin{proof}
+On $[0,E)$ use the nonnegative measure $\gamma$ with
+$\gamma([0,x])=f(x)$. By interchanging integrals,
+\[
+ D(a)=\pi^{-1}\int_{[0,a]}\sqrt{a^2-y^2}\,\gamma(\dd y).
+\]
+This gives continuity, strict increase since $I(x)>0$ for $x>0$,
+and $D(a)=O(a)$ at zero. Hence $\log b(s)$ is integrable near
+zero. The arcsine formula now gives continuity by dominated
+convergence. In particular the real potential is finite. By
+the same formula or the bound $|z-y|\ge|\Re z-y|$ and upper
+semicontinuity, the potential is continuous from the complex
+plane as well.
+
+On $(0,E)$ the measure $\dd D(a)$ has density
+$\pi^{-1}\int_{[0,a)}a(a^2-y^2)^{-1/2}\gamma(\dd y)$ by Tonelli.
+Consequently for almost every $0<x<E$,
+\[
+ 2\int_{(0,x)}\frac{\dd D(a)}{\sqrt{x^2-a^2}}=f(x),
+\]
+since the integral of $a/\sqrt{(a^2-y^2)(x^2-a^2)}$ between
+$y$ and $x$ is $\pi/2$. The arcsine identity now gives
+$2U_{\nu_t}(x)-2U_{\nu_t}(0)=I(x)$ up to $b(t)$ by integrating
+in $x$. Above $b(t)$ the omitted interval of increase in $D$
+gives a strict loss. If $t>D(E)$ the extra mass at radius $E$
+contributes only a constant inside $[-E,E]$. Continuity gives the
+endpoint statements.
+\end{proof}
+
+We use an elementary exponential upper bound. If $\kappa_n$
+are compactly supported measures of uniformly bounded support with
+the above log moment limit, and functions $B_n$ satisfy
+$\limsup B_n(x_n)\le B(x)$ whenever $x_n\to x$, with $B$
+upper semicontinuous and bounded above on the common compact
+set, then for closed $F$,
+\begin{equation}\label{Var}
+ \limsup\frac1n\log\int_F e^{nB_n(x)}\kappa_n(\dd x)
+ \le\sup_F(B-I).
+\end{equation}
+Indeed near each $x$ choose one $h$ making
+$B(x)-hx+\Lambda(h)$ less than any fixed strict upper bound
+on the right side. The strict inequality persists for large $n$
+in a neighborhood, with $B_n,\Lambda_n$. Integrate using the
+exponential moment and take a finite subcover.
+When $\zeta_n\to\zeta$ weakly on a compact set the potentials
+$U_{\zeta_n}$ have this upper-limit property with $B=U_\zeta$,
+by bounding the logarithm below at $-M$ before letting $M\to\infty$.
+
+\section{Original trace law}
+\begin{proof}[Proof of Theorem \ref{raw}]
+Put $b=b(t)$ and $U=U_{\nu_t}$. There exists $z>b$ with
+\begin{equation}\label{sep}
+       gz-2U(z)+\ell_t<\Lambda(g).
+\end{equation}
+If $b>e_+(g)$ this follows at $b$ and hence just to its right.
+In the remaining case $b=e_+(g)=E$ and $t>D(E)$. The extra arcsine
+mass at radius $E$ makes the right derivative of $U$ at $E$
+infinite, giving \eqref{sep}. Choose $b<z_0<z$.
+
+Assume the dimension of the trace law exceeds $k=k_n$, since
+otherwise the quadrature is already exact. Pick $k$ distinct
+interpolation nodes in $[-b,b]$ whose counting measures divided
+by $n$ tend to $\nu_t$, for instance quantiles. Write $P$ for their
+monic product and $H$ for the Hermite interpolant of $e^{ng x}$
+matching values and first derivatives at them. The repeated-node
+error formula gives $0\le e^{ng x}-H(x)$ on the real line.
+Also $H(x)\ge0$ to the right of the largest node, since all Newton
+coefficients are nonnegative by positivity of the derivatives.
+For $x\le z_0$ the residue formula for this interpolation gives
+\[
+ e^{ng x}-H(x)=\frac{P(x)^2}{2\pi}
+  \int_\R\frac{\exp(ng(z+i y))}{(z+i y-x)P(z+i y)^2}\dd y .
+\]
+Indeed the residues at the nodes, multiplied by $-P(x)^2$, form
+a polynomial in $x$ of degree at most $2k-1$. The residue at $x$
+gives the exponential, and the error vanishes quadratically at
+the nodes. The contour closes on the left by exponential decay
+there and the polynomial denominator. Since
+$|P(z+i y)|^2\ge P(z)^2(1+y^2/(z+b)^2)^k$, the error on this set
+is at most $C(z,z_0,b)e^{ngz}P(x)^2/P(z)^2$.
+Use \eqref{Var} for $P(x)^2$ and Lemma \ref{equil}. The integrated
+error up to $z_0$ has limiting upper exponent at most
+$gz-2U(z)+\ell_t$. To the right of $z_0$ it is bounded by the
+exponential itself, with strictly suboptimal rate by \eqref{Var}
+since $z_0>e_+(g)$. Thus $\int H\dd\mu_n$ has limiting exponent
+$\Lambda(g)$.
+
+The spectral measure at the first Jacobi coordinate integrates
+polynomials through degree $2k-1$ exactly, since a tridiagonal
+walk leaving this prefix and returning needs at least $2k$
+steps. Its weights are positive. In particular $T_{n,k}(g)$
+is at least $\int H\dd\mu_n$. It is at most the full exponential
+integral by applying the same Hermite lower interpolant argument
+at the actual Jacobi eigenvalues, which are distinct by
+irreducibility. This proves the limit.
+
+For $e=e_+(g)$, convexity gives $0\le f(x)\le g$ on $[0,e)$
+and $\int_0^e f=I(e)=ge-\Lambda(g)$. The weight in \eqref{depth}
+is increasing in $x$. The integral is therefore bounded above by
+the one with $f$ replaced by $g$ on $[e-I(e)/g,e]$ and zero
+elsewhere. Integration gives both displayed bounds, including
+when $e=0$ by continuity. To improve the order as $g\to\infty$,
+fix $0<a<E$. The portion of the integral from $f\mathbf1_{[0,a]}$
+is at most $E f(a)/\pi$. Apply the same rearrangement to the
+remainder, whose integral is at most $I(E)-I(a)$. Divide by
+$\sqrt g$ and let $a\uparrow E$.
+\end{proof}
+
+\section{The regularized law}
+\begin{proof}[Proof of Theorem \ref{regthm}]
+First we verify the density condition at speed $N$ for \eqref{reg}.
+Fix a compact subinterval of $(-E,E)$ and set $\epsilon=n^{-1/4}$.
+There are slopes $h=h_n(x)$ bounded uniformly in this interval with
+$\Lambda_n'(h)=x$ for large $n$. Indeed the derivatives at large
+positive and negative arguments bracket this interval by the
+secant bounds from convergence, since
+$\Lambda(h)\ge |h|E-I(E)$. Hence
+$I_n(x)=h x-\Lambda_n(h)\to I(x)$ uniformly there by uniform
+convergence of $\Lambda_n$ on compact intervals. Under exponential
+tilting of each $Y_i$ by $nh Y_i$, the average has mean $x$ and
+variance $O(1/n)$. It lies within $\epsilon$ of $x$ with probability
+$1-O(n^{-1/2})$. Undoing the tilt on that interval costs a factor
+between $\exp(-N(I_n(x)\pm |h|\epsilon))$ with the two possible
+signs. Division by $2\epsilon$ gives the asserted density bound.
+In the remainder use $N$ for the speed in either version and
+$\kappa_N$ for the corresponding measure.
+
+For a polynomial $Q$ write $\|Q\|^2=\int |Q|^2\dd\kappa_N$.
+For monic polynomials of degree $j$ with $j/N\to t$, the minimal
+squared norm $h_j$ satisfies
+\begin{equation}\label{norm}
+                  N^{-1}\log h_j\longrightarrow\ell_t .
+\end{equation}
+Indeed trial zeros whose counting measures divided by $N$ tend
+to $\nu_t$ yield the upper bound by \eqref{Var} and
+Lemma \ref{equil}. For the lower bound fix $0<a<b=b(t)$.
+For arbitrary monic $Q$ of degree $j$, apply Jensen using
+$\rho_a$ on $[-a,a]$ and the density lower bound to get
+\[
+ N^{-1}\log\|Q\|^2\ge
+       2(j/N)\log(a/2)-\int I\dd\rho_a-o(1).
+\]
+The entropy of $\rho_a$ against Lebesgue measure is finite and
+the integral of the log distance to any zero is at least
+$\log(a/2)$ by the arcsine formula. Let $a\uparrow b$. The resulting
+constant equals $\ell_t$ upon integrating the equilibrium equality
+against $\rho_b$ and interchanging the logarithmic integrals,
+since $\nu_t$ is supported on $[-b,b]$.
+
+Let $Q$ now be the monic orthogonal polynomial, and $\zeta$ any
+subsequential limit of the zero counting measure divided by $N$.
+The zeros lie in the convex hull of the support by the Jacobi
+compression, so $\zeta$ has mass $t$ in $[-E,E]$. Repeating Jensen
+with any continuous compactly supported probability density in
+$(-E,E)$ shows
+\[
+                 2 U_\zeta(x)-I(x)\le\ell_t
+                 \quad\text{for Lebesgue almost all }x\in(-E,E).
+\]
+Here the averaged logarithm against a continuous density of compact
+support is a continuous function of the position of each zero,
+by local integrability of the logarithm. Integration against
+$\rho_b$ shows the inequality must be equality almost everywhere
+on $[-b,b]$, and $\zeta$ has no mass outside that interval, by
+strict increase of the arcsine potential there. It follows that
+$\zeta=\nu_t$. Indeed the difference has total mass zero and its
+logarithmic potential vanishes almost everywhere on $[-b,b]$.
+For $m\ge1$, integrating that potential at $b\cos\theta$ against
+$\cos(m\theta)\dd\theta/\pi$ on $[0,\pi]$ yields
+$-1/m$ times the moment of $\cos(m\phi)$ with $y=b\cos\phi$.
+This identity follows by factoring the difference of cosines and
+integrating the Fourier series of $\log|1-e^{i\theta}|$ by radial
+limits. Absolute logarithmic integrals in $\theta$ are uniformly
+bounded in $\phi$, justifying the interchange. These moments and
+the mass determine the measure by polynomial approximation.
+This proves weak convergence of the zeros, which are the Jacobi
+eigenvalues.
+
+For clarity we give the separate estimate excluding edge outliers.
+For each compact interval $J\subset(-E,E)$ of positive length,
+polynomials of degree at most $O(N)$ satisfy uniformly
+\begin{equation}\label{eval}
+       |Q(x)|^2\le \|Q\|^2\exp(N(I(x)+o(1)))\quad(x\in J).
+\end{equation}
+Indeed on a fixed small subinterval the supremum is bounded by
+a polynomial in $N$ times the Lebesgue $L^2$ norm. To see this
+directly, after affine rescaling to $[-1,1]$, write
+$Q(\cos\theta)$ as a trigonometric polynomial. Its coefficients
+are bounded by its supremum and its angular derivative by
+$O(N^2)$ times that supremum. An interval of angles of length
+at least $cN^{-2}$ has modulus at least half the supremum,
+and projects to length at least $c'N^{-4}$. Now use the density
+lower bound, take a finite cover by subintervals where the
+oscillation of $I$ is small, and let this oscillation tend to zero.
+
+If $b<E$ and the degree is at most $Nt$, the maximum principle gives
+\begin{equation}\label{bern}
+ \frac1N\log|Q(z)|-U_{\nu_t}(z)
+ \le \max_{|x|\le b}\left(\frac1N\log|Q(x)|-U_{\nu_t}(x)\right)
+ \quad(z\in\mathbb C).
+\end{equation}
+Indeed the left side is subharmonic off the interval, including
+at infinity with its bounded-above extension by the degree bound.
+For $k/N\to t$ use any fixed $t'>t$ close enough to have
+$b(t')<E$, and apply \eqref{bern} with $t'$ to polynomials of
+degree $<k$ and norm one. By \eqref{eval} the right side is at
+most $-\ell_{t'}/2+o(1)$. By \eqref{Var} and the strict
+equilibrium inequality, the squared norms on $|x|\ge b(t')+\epsilon$
+are exponentially small, uniformly over these polynomials.
+The Rayleigh quotient bounds the upper limit of the largest
+eigenvalue by $b(t')+\epsilon$. Let $t'\downarrow t$ and
+$\epsilon\downarrow0$. For $b=E$ the support bound suffices.
+Weak convergence supplies the reverse bound since the support of
+$\nu_t$ is all of $[-b,b]$. This proves \eqref{trip}.
+
+Finally each quadrature weight at an interior node $x$ is
+$\min\{\|Q\|^2:\deg Q<k,\ Q(x)=1\}$, by exactness on squares
+and Lagrange interpolation at the nodes. By \eqref{eval} it is at
+least $e^{-N(I(x)+o(1))}$ uniformly on compact interior intervals.
+Weak convergence supplies nodes approaching every point of
+$(-b,b)$. This proves the lower bound in \eqref{trunc}, including
+the endpoints by continuity. For $0\le h\le g$, the upper exponent
+is at most $\Lambda(h)+(g-h)b$, by the edge limit and the full
+trace bound at $h$. Minimizing gives the claimed maximum. Indeed
+if an optimizer for $\Lambda(g)$ is in $[0,b]$, take $h=g$.
+Otherwise take a supporting slope of $I$ at $b$ between zero
+and $g$. This proves the theorem.
+\end{proof}
+
+\section{What the original pressure cannot determine by itself}
+A density or equivalent local norm estimate is an additional
+hypothesis. For example put a mesh of spacing $O(n^{-1/2})$ on
+$[-E,E]$ containing zero and both endpoints, with $O(\sqrt n)$
+points in symmetric pairs apart from zero. Give point $x$ weight
+proportional to $e^{-n I(x)}$. Its logarithmic moment limit is
+$\Lambda$ by elementary maximization, yet every fixed positive
+linear depth integrates the full law exactly. Even an exponential
+number of distinct points alone does not repair the missing
+estimate. Split each point into $2^n$ distinct equally weighted
+points in an interval of radius $e^{-n^2}$ centered there,
+preserving symmetry. For any fixed $t>0$, use a monic polynomial
+of degree $\lfloor nt\rfloor$ vanishing at the old mesh and put
+all remaining zeros at zero. Its squared norm is at most
+$e^{-2n^2+O(n)}$, contradicting the finite limit \eqref{norm}.
+These examples concern general input laws, not the Heisenberg model.
+
+For the original signed trace a precise next lemma is \eqref{eval}
+on compact interior intervals for degrees $O(n)$. Together with
+the exponential upper bound already available, that lemma alone
+suffices. It gives the integrated lower estimates in the proof
+of \eqref{norm} by integrating the pointwise logarithmic inequality,
+and directly gives the two other uses of the density bound. The
+weaker upper depth result in Theorem \ref{raw} requires no such
+lemma.
+
+\end{document}

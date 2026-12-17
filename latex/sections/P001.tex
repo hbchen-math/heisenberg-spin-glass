@@ -1,0 +1,346 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bS}{\boldsymbol S}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\one}{\mathbf1}
+\title[Equality in the refinement formula]{A mass-one path at each optimizer with strict loss under nontrivial refinements}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P001}\par\smallskip
+{\raggedright\Large\bfseries A mass-one path at each optimizer with strict loss under nontrivial refinements\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a pressure optimizer we consider the refinements attaining equality in the formula for its prescribed-law residual. Every pressure optimizer has such a refinement to an optimizer admitting no further nontrivial equality. At each optimizer with this last property we obtain a thermal kernel, a minimizing path reaching its endpoint by mass one, and the terminal law and pressure formula, all at the prescribed optimizer. The criterion only compares refinements for which the conditional classical energy is exactly paid for by the decrease of the residual. The main steps are a packet selection with a penalty applied to the parent distribution alone and a uniform bound on the conditional classical energy after pinning. The latter uses the original correlation constraint before revealing any spins.
+\par\endgroup\smallskip
+
+
+\section{The criterion}
+Fix $\beta>0$ and set $a=\beta^2/2$. Use ordinary trace, spins $\bS=\boldsymbol\sigma/2$ and the ball $K$ of radius $1/2$ in $\R^3$. For a symmetric matrix $W$ with zero diagonal and independent $N(0,1/N)$ entries above it, put $h_W(x)=(2N)^{-1}\sum_{ij}W_{ij}x_i\cdot x_j$ and $L_x=N^{-1}\sum_i\delta_{x_i}$. Write $e(\mu)$ for the limiting maximum of this energy at prescribed empirical distribution $\mu$. The centered residual $R_\beta$ uses prescribed spin means and the off-site bound of \textup{[\BookPlace{P152-s1}{P152}, Section 1]}. By \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2]} the limiting pressure of the exponent $\beta\sum_{i<j}W_{ij}\bS_i\cdot\bS_j$ is
+\begin{equation}
+ p(\beta)=\max_{\mu\in\cP(K)}\{\beta e(\mu)+R_\beta(\mu)\}.
+ \label{eq:p}
+\end{equation}
+
+Use the class laws of \textup{[\BookPlace{O024-s2}{O024}, Section~2]}. Given $\alpha\in\cP(\cP(K))$, sample $\tau$ of law $\alpha$ and set $X=\int z\tau(\mathrm dz)$, $Z\sim\tau$ conditionally on $\tau$. Denote the parent law by $\nu_\alpha=\cL(X)$ and the child law by $\mu_\alpha=\cL(Z)$. Write $D_\mu=\mu(xx\topT)$ and
+\begin{equation*}
+ \Delta_\alpha=D_{\mu_\alpha}-D_{\nu_\alpha}=\E[(Z-X)(Z-X)\topT].
+\end{equation*}
+For a finite number of classes, $E_\beta(\alpha)$ is the limiting maximum of $\beta h_W(z-x)$ with the child rows permuted within each fixed parent class and the empirical distributions tending to the given conditional laws. We include the bond coefficient in $E_\beta$. We use its continuous extension in the iterated weak topology from \textup{[\BookPlace{O024-s2}{O024}, Section~2]}. In that notation
+\begin{align}
+ R_\beta(\nu)&=\max_{\alpha:\nu_\alpha=\nu}\{E_\beta(\alpha)+R_\beta(\mu_\alpha)\},\label{eq:ref}\\
+ \beta e(\mu_\alpha)&\ge\beta e(\nu_\alpha)+E_\beta(\alpha).\label{eq:class}
+\end{align}
+The second inequality is \textup{[\BookPlace{Ch04-t4.11.1}{Chapter~4}, Theorem 4.11.1]}, extended from finitely many classes by continuity and by merging classes with the same parent when necessary.
+
+Call a class law \emph{active} at $\nu$ if it attains the maximum in \eqref{eq:ref}. The condition of interest at an optimizer $\nu$ of \eqref{eq:p} is
+\begin{equation}
+ \text{every active class law at $\nu$ satisfies }\Delta_\alpha=0 .
+ \label{eq:strict}
+\end{equation}
+It asks that every equality in \eqref{eq:ref} uses a child equal to its parent almost surely. In particular it holds at any optimizer maximal in convex order, by the first assertion below.
+
+\begin{theorem}\label{thm:main}
+Assume the prescribed-law and packet estimates of \textup{[\BookPlace{Ch04}{Chapter~4}]}, the class-law composition comparison of \textup{[\BookPlace{O024-s2}{O024}, Section~2]}, the zero-source classical and endpoint arguments specified in \textup{[\BookPlace{P111-t1.1}{P111}, Theorem 1.1]} and the local variation estimate of \textup{[\BookPlace{P152}{P152}]}.
+\begin{enumerate}
+ \item Let $\nu$ be any optimizer in \eqref{eq:p}. Every active class law $\alpha$ at $\nu$ has an optimizing child $\mu_\alpha$ and equality in \eqref{eq:class}. A choice of largest $\tr\Delta_\alpha$ exists. Every such choice has a child satisfying \eqref{eq:strict}.
+ \item At every prescribed optimizer satisfying \eqref{eq:strict}, the conclusions of \textup{[\BookPlace{P111-t1.1}{P111}, Theorem 1.1]} hold, including the physical kernel and the path reaching the selected endpoint by mass one. In particular every optimizer $\nu$ has an active refinement to an optimizer with these conclusions.
+\end{enumerate}
+\end{theorem}
+
+Explicitly, at the specified optimizer $\nu$ of the second assertion there is a physical centered kernel $B$ in the sense of \textup{[\BookPlace{P111-s1}{P111}, Section 1]}. With $D=D_\nu$, $f(z)=\log Z_0(aB,\beta z)$, $M_B=\int_0^1 B(t)\dd t$ and $I(x)=\sup_z(\beta z\cdot x-f(z))$, there is an increasing covariance path $q$ starting at $q(0-)=0$ and with $q(1)=D$ that minimizes
+\begin{equation}
+ \cR_r f-\frac a2\int_0^\infty(|D|^2-|r(u)|^2)\dd u
+ \label{eq:path}
+\end{equation}
+on the half-line class $\cA_D$ of \textup{[\BookPlace{P111-s1}{P111}, Section 1]}. In that notation $\cR$ is the successive logarithmic Gaussian recursion and $Z_q$ its tilted terminal field. With $[B,B']=\int_0^1\sum_{ij}B^{ij}(t)(B')^{ij}(t)\dd t$ and $m_u$ the conditional expectation of $\nabla f(Z_q)/\beta$ given the field through $u$, the conclusions include
+\begin{align}
+ \cL(\beta^{-1}\nabla f(Z_q))&=\nu,\qquad q(u)=\E m_u m_u\topT\quad(0\le u\le1),\label{eq:terminal}\\
+ B&=\nu(T_x(B)),\qquad
+ \beta^2\nu\big(\tr(L\chi_x L\chi_x)\big)\le |L|^2,\label{eq:fixed}\\
+ p(\beta)&=\cR_q f-\frac a2\left([B+D,B+D]-\int_0^1|q(u)|^2\dd u\right).
+ \label{eq:pressure}
+\end{align}
+Here $T_x(B)$ is the ordered centered two-mark kernel of the spin at mean $x$, $\chi_x=\int_0^1 T_x(B)(t)\dd t$ and $L$ ranges over real symmetric matrices. Matrix norms are Frobenius unless otherwise specified.
+
+\begin{proof}[Proof of the first assertion]
+Combining \eqref{eq:p}, \eqref{eq:ref} and \eqref{eq:class} at an active law gives both equalities and optimality of the child. The active set is compact and nonempty by continuity and the identity refinement, so a largest trace exists. If its child has a further nontrivial active refinement, merge any classes of the latter with the same parent, using conditional averaging. This cannot decrease the classical value, so by \eqref{eq:ref} equality persists. The merging inequality for arbitrary class laws follows by first grouping the parents into a finite partition of small diameter, then passing to the limit along refining partitions. For detail, at a fixed partition approximate each group by a finite distribution of classes within it. Merge these classes and note that replacing the original parent rows by their new mean changes each displacement by at most the cell diameter, hence costs at most $C\beta$ times this diameter by the matrix norm bound. Take the finite approximation limit by continuity. Along refining partitions, the grouped conditional laws tend in expected weak distance to the law given the parent by martingale convergence for countably many continuous tests on the compact ball.
+
+Now apply the composition inequality of \textup{[\BookPlace{O024-s2}{O024}, Section~2]} to the original class law and this conditional transition from its child. It gives a new class law with the same first parent, the final child and classical energy at least the sum of the two energies. The two equalities in \eqref{eq:ref} force equality for the composite by \eqref{eq:ref} itself. Its second-moment increment has strictly larger trace, a contradiction.
+\end{proof}
+
+\section{Selecting the kernel using a penalty on the parent}
+Fix henceforth an optimizer $\nu$ satisfying \eqref{eq:strict}. The problem in selecting its kernel is that other optimizing laws may dominate it in convex order. The penalty in the following argument is placed on the input of a class law. When one refines its output the penalty is unchanged.
+
+Choose smooth functions $\psi_j$ on $K$ separating probability laws and bounded in $C^1$ norm by one. For instance use a countable family of polynomials separating laws and rescale the individual functions. With $c_j>0$ and $\sum_j c_j\le1$ set
+\begin{equation}
+ P(\lambda)=\sum_j c_j(\lambda(\psi_j)-\nu(\psi_j))^2,\qquad
+ p_\lambda(x)=2\sum_j c_j(\lambda(\psi_j)-\nu(\psi_j))\psi_j(x).
+ \label{eq:penalty}
+\end{equation}
+We have $0\le P(\lambda')-P(\lambda)-(\lambda'-\lambda)(p_\lambda)\le W_1(\lambda',\lambda)^2$. Also $P$ vanishes precisely at $\nu$ and $\|p_\lambda\|_\infty\to0$ as $\lambda\to\nu$.
+
+Use $L_\theta(\mu)=\mu(l_\theta)$ with
+\begin{equation*}
+ l_\theta(x)=\theta|x|^2-\theta^2 g(1/4-|x|^2),\qquad
+ g(t)=(\log(e^2/t))^{-1/2}\ (t>0),\qquad g(0)=0 .
+\end{equation*}
+At $\theta>0$ take a maximizing class law $\alpha_0$ in
+\begin{equation}
+ p_\theta=\max_\alpha\big\{\beta e(\nu_\alpha)-P(\nu_\alpha)
+         +E_\beta(\alpha)+R_\beta(\mu_\alpha)+L_\theta(\mu_\alpha)\big\}.
+ \label{eq:theta}
+\end{equation}
+Write $\lambda_0=\nu_{\alpha_0}$, $\mu_0=\mu_{\alpha_0}$ and $E_0=E_\beta(\alpha_0)$. At $\theta=0$, \eqref{eq:ref} and \eqref{eq:p} force the parent to be $\nu$ and the law to be active there. Thus \eqref{eq:strict} forces the identity. By compactness and uniform vanishing of $L_\theta$,
+\begin{equation}
+ \lambda_0,\mu_0\longrightarrow\nu,\qquad E_0\longrightarrow0,\qquad
+ p_\theta\longrightarrow p(\beta)\qquad(\theta\downarrow0).
+ \label{eq:limit}
+\end{equation}
+
+\begin{lemma}\label{lem:select}
+There is a physical $B$ satisfying \eqref{eq:fixed}, the support $\beta[B,B]/2\in\partial_\beta R_\beta(\nu)$ and
+\begin{align}
+ p(\beta)&=\beta e(\nu)+\nu(k_B)-a[B,B]/2,\qquad
+ k_B(x)=-I(x)-a x\topT M_B x,\label{eq:value}\\
+ X&\in\operatorname*{arg\,max}_{z\in K}\{k_B(z)+\beta Y\cdot z\}
+ \quad\text{almost surely}
+ \label{eq:graph}
+\end{align}
+for a classical field law $(X,Y)$ at $\nu$ realized on the additional matrix events of \textup{[\BookPlace{P134-t3.1}{P134}, Lemma 3.1]}.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. A penalty estimate at the output.}
+For any class law $\alpha$ with finite child law and any martingale table $\pi$ from that child, put $v(\pi)=\E|Z-X|^2$ for the table displacement, $E_\beta(\pi)$ its conditional classical energy. The composition inequality and the improvement $L_\theta(\pi_2)-L_\theta(\mu_\alpha)\ge\theta v(\pi)$ of \textup{[\BookPlace{O024-s2}{O024}, Section~2]} give
+\begin{equation}
+ R_\beta(\pi_2)+E_\beta(\pi)+\theta v(\pi)
+ \le p_\theta-\beta e(\nu_\alpha)+P(\nu_\alpha)-E_\beta(\alpha)-L_\theta(\mu_\alpha).
+ \label{eq:slack}
+\end{equation}
+The support argument of those same lines applies to $\mu_0$, since on refining the output the parent terms do not change. Thus the output law is supported on a closed inner ball together with the sphere. In fact the orthogonal chord refinement of \textup{[\BookPlace{Ch04-s4.11}{Chapter~4}, Section~4.11]} near the sphere keeps the parent unchanged, cannot decrease the classical energy by composition and gains more in $L_\theta$ than its residual cost. Pure sites can be frozen in the packet argument.
+
+\smallskip
+\noindent\emph{Step 2. Packet rewards.}
+Take a classical field law $(X_0,Y_0)$ at $\lambda_0$ on the additional matrix events of \textup{[\BookPlace{P134-t3.1}{P134}, Lemma 3.1]}. Such a choice is allowed by \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}. For a finite list of couplings to finite-valued competitors $Z_i$ of laws $\lambda_i$, $1\le i\le n$, write $a_i=\E[Y_0\cdot(Z_i-X_0)]$. Use as competitor class laws the identity refinements $\alpha_i$ of these $\lambda_i$, with $\mu_i=\lambda_i$. For a probability vector $w=(w_0,\ldots,w_n)$ let $\alpha_w=\sum_i w_i\alpha_i$, $\delta=1-w_0$. Thinning with the mixed competitor gives
+\begin{equation}
+ \beta e(\nu_{\alpha_w})\ge\beta e(\lambda_0)+\beta\sum_{i>0}w_i a_i-\beta\delta^2
+ \label{eq:thin}
+\end{equation}
+by \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}. The conditional classical energy satisfies
+\begin{equation}
+ E_\beta(\alpha_w)=(1-\delta)^{3/2} E_0\ge(1-3\delta/2)E_0 .
+ \label{eq:scale}
+\end{equation}
+Indeed the added classes have zero displacement. For a finite class law the remaining spins use the original optimization with normalization $\sqrt N$ on a fraction $1-\delta$ of the sites, giving this factor by Gaussian scaling. Identical conditional classes can be split at no limiting cost as in \textup{[\BookPlace{O024-s2}{O024}, Section~2]}. Pass to general laws by continuity. Nonnegativity follows by testing a fixed assignment.
+
+Define $c_0=\beta e(\lambda_0)-P(\lambda_0)+E_0+L_\theta(\mu_0)$, and for $i>0$ use the constants
+\begin{equation}
+ c_i=c_0+\beta a_i-(\lambda_i-\lambda_0)(p_{\lambda_0})
+        -\tfrac32 E_0+L_\theta(\mu_i)-L_\theta(\mu_0)-\gamma
+ \label{eq:reward}
+\end{equation}
+at fixed $\gamma>0$. Equations \eqref{eq:penalty}, \eqref{eq:thin}, \eqref{eq:scale} imply, for $\delta\le\gamma/(2(1+\beta))$,
+\begin{equation}
+ \sum_i w_i c_i\le\beta e(\nu_{\alpha_w})-P(\nu_{\alpha_w})
+  +E_\beta(\alpha_w)+L_\theta(\mu_{\alpha_w})-\gamma\delta/2 .
+ \label{eq:mix}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. The common selection.}
+Use \textup{[\BookPlace{O024-s2}{O024}, Section~2]} and \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]} with child packets of common size, rounded to accuracy $s^6$ in $W_1$, $s$ the small probing variance parameter. A coupling from each child distribution to its rounded version gives a rounded class law by applying the transition inside every class as of \textup{[\BookPlace{O024}{O024}]}. The accuracy may be made arbitrarily better at fixed $s$. Uniform continuity therefore preserves \eqref{eq:mix} with additive error $s^2$ for these rounded laws and their mixtures. The reference value is $R_\beta(\mu_0)+c_0=p_\theta$.
+
+For precision restrict $\delta$ above by a fixed positive number less than one satisfying \eqref{eq:mix}. Use the reward $\sum_i w_i c_i+B_s(w)$, $B_s(w)=s^2\sum_i\log w_i$. The lower test of \textup{[\BookPlace{O024-s2}{O024}, Section~2]} with $w_i=s^4$ for $i>0$ gives optimized soft value at least $p_\theta-o(s)$ in the successive size and penalty limits. By \eqref{eq:slack}, the rounded \eqref{eq:mix} and the field error bound there, every limiting maximizing table from the rounded mixture satisfies
+\begin{equation*}
+ p_\theta-o(s)\le p_\theta+s^2-\gamma\delta/2+B_s(w)
+              -\theta v(\pi)+\beta\sqrt{3s v(\pi)} .
+\end{equation*}
+Thus $\delta=O(s/\gamma)$, $-B_s(w)=O(s)$ and $v(\pi)\le (3\beta^2/\theta^2+o(1))s$. At fixed small $s$ the restriction on $\delta$ is inactive and all weights are positive. These are precisely the estimates for the neighboring-system comparison of \textup{[\BookPlace{O024}{O024}]}. The parent variables only entered the constants in the rewards and the two estimates \eqref{eq:slack}, \eqref{eq:mix}. They never occur in the soft trace, the thermal probes or the field probes. Hence that calculation supplies a common limiting $B$ with
+\begin{align*}
+ p_\theta&=R_\beta(\mu_0)+c_0
+          =\mu_0(k_B)-a[B,B]/2+c_0\\
+ &\ge\mu_i(k_B)-a[B,B]/2+c_i
+ \qquad(i>0).
+\end{align*}
+The same selection gives \eqref{eq:fixed} at $\mu_0$ and the residual bond support there. Send $\gamma\downarrow0$ and use the compact finite intersection argument of \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]} to retain all competitors. Quantization then permits arbitrary couplings of $(X_0,Y_0)$ to a competitor $Z$, by continuity, bounded spins and $\E|Y_0|<\infty$.
+
+\smallskip
+\noindent\emph{Step 4. Removal of the tilt.}
+Use \eqref{eq:limit} and take a common subsequence of kernels and field laws as in \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}, keeping the extra matrix events by diagonal choice. In \eqref{eq:reward}, the term in $E_0$, the derivative of $P$ and $L_\theta$ all vanish uniformly. The kernel equation, stability, support and value pass by the continuity there. At this limit for every coupling to $Z$ the preceding inequalities give
+\begin{equation*}
+ \nu(k_B)\ge \E[k_B(Z)+\beta Y\cdot(Z-X)] .
+\end{equation*}
+To see the passage for a fixed coupling, attach it conditionally to couplings of the converging field laws and their limit in $W_1$. The linear term converges by bounded spins and uniform integrability of the fields. This proves \eqref{eq:graph} by testing each point of a countable dense set on its improvement event, using $Z=X$ on the complement. The formula for $k_B$ is the translation identity of \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}.
+\end{proof}
+
+\section{A uniform conditional energy bound}
+The next comparison applies to a distribution of displacement arrays, possibly chosen after observing $W$. Put $\|v\|_N^2=N^{-1}\sum_i|v_i|^2$ and treat arrays as $N$ by $3$ matrices. We will bound the Frobenius norm of the averaged Gram matrix of the displacements. This is weaker than requiring any individual such Gram matrix to have small norm.
+
+\begin{lemma}\label{lem:uniform}
+Let $\epsilon>0$, $p_1,\ldots,p_k\in K$ be fixed and let $\delta_N\to0$ be positive. For a site partition $c=(c_i)_{i=1}^N$ with $c_i\in\{1,\ldots,k\}$ write $t_j=|\{i:c_i=j\}|/N$. Given $z\in K^N$ let $\tau_j$ be its empirical law in class $j$, $\bar z_j$ its class average and $\alpha_{c,z}=\sum_jt_j\delta_{\tau_j}$, omitting empty classes. On events of probability tending to one, simultaneously for every $c$ and every probability measure $\pi$ on pairs $(w,z)\in K^N\times K^N$ with
+\begin{equation}
+ |w_i-p_{c_i}|\le\epsilon\text{ almost surely for every }i,\qquad
+ \left|\E_\pi (z-w)(z-w)\topT\right|\le N\delta_N ,
+ \label{eq:cap}
+\end{equation}
+we have
+\begin{equation}
+ \beta\E_\pi h_W(z-w)\le\E_\pi E_\beta(\alpha_{c,z})+C_\beta\epsilon+o(1).
+ \label{eq:uniform}
+\end{equation}
+Here $o(1)$ is uniform for the stated fixed parameters and $C_\beta$ is independent of $k$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Fixed partition.}
+Write $\bar z_c=(\bar z_{c_i})_{i=1}^N$. For a deterministic partition $c$, \textup{[\BookPlace{Ch04-t4.2.2}{Chapter~4}, Proposition 4.2.2]} gives
+\begin{equation}
+ \E_W\sup_{z\in K^N}
+ \big(\beta h_W(z-\bar z_c)-E_\beta(\alpha_{c,z})\big)\longrightarrow0 .
+ \label{eq:fixedpart}
+\end{equation}
+The mean in \eqref{eq:fixedpart} uses the convergence uniform over conditional tables at fixed class locations. If the labels in that result are fixed, approximate the finitely many centroids by a fixed finite net, at cost at most $C\beta\|W\|_{\op}$ times the mesh in the sample comparison, and then remove the mesh. The convergence of the expectations is uniform over the deterministic partitions for fixed $k$. Indeed after taking a subsequence the class fractions converge. When the limits are positive use \textup{[\BookPlace{Ch04-t4.2.2}{Chapter~4}, Proposition 4.2.2]} with those fractions, noting that the mean depends only on the counts. Classes of vanishing fraction can be dropped. By Cauchy--Schwarz this costs at most $C\beta\|W\|_{\op}$ times the square root of their total fraction in the sample energy. The normalization of the complementary matrix changes by a factor tending to one. Continuity of $E_\beta$ on the compact class-law space bounds the change there uniformly. This proves the assertion for every sequence of deterministic partitions.
+
+For a probability law in \eqref{eq:cap} let $\bar w_j$ be the class means of $w$, and let $\Pi_c$ project onto the span of the site class indicators in $\R^N$. Then
+\begin{equation*}
+ \E_\pi\sum_j t_j|\bar z_j-\bar w_j|^2
+ =N^{-1}\Pi_c:\E_\pi(z-w)(z-w)\topT
+ \le \sqrt k\,\delta_N .
+\end{equation*}
+Also $|w_i-\bar w_{c_i}|\le2\epsilon$. Thus by the norm comparison,
+\begin{equation*}
+ \E_\pi\big|h_W(z-w)-h_W(z-\bar z_c)\big|
+ \le \|W\|_{\op}(2\epsilon+k^{1/4}\sqrt{\delta_N}).
+\end{equation*}
+Taking the supremum over these laws in the difference $\beta\E_\pi h_W(z-w)-\E_\pi E_\beta(\alpha_{c,z})$ defines a function $\Phi_c(W)$. The last estimate and \eqref{eq:fixedpart} give $\E_W\Phi_c\le C_\beta\epsilon+o(1)$ uniformly in deterministic partitions.
+
+\smallskip
+\noindent\emph{Step 2. Simultaneous comparison.}
+Each affine function in this supremum has coefficients in the independent standard Gaussian variables above the diagonal equal to $\beta N^{-3/2}$ times the corresponding entries of $\E_\pi (z-w)(z-w)\topT$. Hence $\Phi_c$ has Lipschitz constant at most $\beta\delta_N/\sqrt N$. The set of laws defining it is deterministic and compact. The Gaussian exponential moment bound for Lipschitz functions gives
+\begin{equation*}
+ \E_W\max_c(\Phi_c-\E_W\Phi_c)\le\beta\delta_N\sqrt{2\log k}.
+\end{equation*}
+The positive part obeys the same bound with $\log k$ replaced by $\log(2k)$ by including zero. This proves \eqref{eq:uniform} in probability with a deterministic vanishing error threshold. In particular $w$ may be chosen adaptively without a uniform comparison of uncapped classical energies over the partitions.
+\end{proof}
+
+\section{Pinning yields an active class law}
+Use $\mathcal D_N(w)$ and $\mathcal F_W(\rho)$ as in \textup{[\BookPlace{P106-s1}{P106}, Section~1]}. Thus $\mathcal D_N(w)$ is the set of density matrices of prescribed means $w$ with off-site connected correlation matrix of Frobenius norm at most $N/\log N$, and $\mathcal F_W$ is the uncentered Gibbs variational payoff per spin. Use simultaneously the matrix events of \textup{[\BookPlace{P106-s1}{P106}, Section~1]} and Lemma~\ref{lem:uniform}. For the latter it suffices to impose countably many fixed finite partitions of $K$ and corresponding representatives, with diameter bounds $\epsilon_j\to0$ and boundaries of $\nu$-measure zero, using a diagonal choice. Such partitions can be chosen nested by using successively finer rectangular grids avoiding atoms of all the coordinate projections. We take $\delta_N=C/\log N$ in \eqref{eq:cap} for a sufficiently large fixed constant $C$.
+
+\begin{proposition}\label{prop:pin}
+Let $\nu$ be an optimizer of \eqref{eq:p}. Along such matrices suppose $L_w\to\nu$, $\rho\in\mathcal D_N(w)$ and $\mathcal F_W(\rho)\to p(\beta)$. Use the six-outcome spin measurement of \textup{[\BookPlace{P106-s3}{P106}, Section~3]} on the first $b=o(N)$ sites of an independent uniform permutation. Let $w'$ be the conditional means on unrevealed sites with $w_i$ restored on revealed ones. Continue to $b+J$ sites, with $J$ independent uniform on $\{0,\ldots,\lceil\sqrt N\log N\rceil-1\}$, and let $w''$ be the corresponding array.
+\begin{enumerate}
+ \item Every subsequential limit in distribution of $N^{-1}\sum_i\delta_{(w_i,w_i'')}$ is almost surely a martingale coupling of $\nu$ to another optimizer. The law of its conditional distribution of the second spin given the first is active at $\nu$.
+ \item If \eqref{eq:strict} holds, then $\E\|w'-w\|_N^2\to0$. The conclusion holds also for random $w,\rho$ satisfying the assumptions in probability, with the random choices in the measurement independent conditionally on $w,\rho$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Step 1. The original cap.}
+The six effects are $(\id\pm\sigma^a)/6$, giving outcomes $\pm3 e_a/2$ for $1\le a\le3$. Write $U$ for the full array of outcomes, so $\E U_i=w_i$ and the off-site covariance entries equal the connected spin correlations. The $N$ by $N$ scalar Gram expectation
+\begin{equation*}
+ G=\E(U-w)(U-w)\topT
+\end{equation*}
+therefore satisfies $|G|\le C(N/\log N+\sqrt N)$ by Cauchy--Schwarz on the three diagonal components of each off-site block and bounded diagonal entries.
+
+Condition on the chosen permutation and length of the longer record. Let $P$ be the diagonal projection onto the unmeasured sites. With $\mathcal B$ the measurement record and $z=w''$, we have $z-w=P\E[U-w\mid\mathcal B]$. By conditional Jensen,
+\begin{equation*}
+ \E(z-w)(z-w)\topT\preceq PGP
+\end{equation*}
+with this choice of measured sites fixed. Positive semidefinite order implies the corresponding inequality in Frobenius norm. Averaging over permutations and lengths gives \eqref{eq:cap} for the joint law of $(w,z)$ with $w$ fixed and for the prescribed $\delta_N$, independently of $b$. Also for every bounded continuous $\varphi$ on $K$,
+\begin{equation*}
+ \E\left|N^{-1}\sum_i\varphi(w_i)(z_i-w_i)\right|^2
+ \le \|\varphi\|_\infty^2\delta_N .
+\end{equation*}
+This proves the martingale property of each limiting empirical coupling, almost surely by testing a countable dense family.
+
+\smallskip
+\noindent\emph{Step 2. The longer record.}
+Restore the measured qubits as independent product states of their old means in the conditional state after the longer record. By the pinning argument of \textup{[\BookPlace{P106-s3}{P106}, Section~3]}, the resulting state belongs to $\mathcal D_N(z)$ with probability tending to one and its uncentered variational payoff tends in probability to $p(\beta)$. Recall that the conditional mutual information of the next and last measurement outcomes averaged over the extra random length is at most $\log 6/\lceil\sqrt N\log N\rceil$ by the chain rule. Pinsker and averaging the distinct unmeasured sites give expected squared off-site Frobenius norm at most $C N^2/\lceil\sqrt N\log N\rceil$. Restoring the measured sites costs $o(N)$ in entropy and energy in expectation, by the record length and the norm bound as in that proof. The unconditioned sample pressure bounds every conditional payoff from above.
+
+The uniform hard and classical comparisons now give
+\begin{equation}
+ \beta h_W(w)+R_\beta(L_w)\to p(\beta),\qquad
+ \beta h_W(z)+R_\beta(L_z)\to p(\beta)
+ \label{eq:values}
+\end{equation}
+in probability and in expectation by boundedness. Every limiting second marginal is optimizing. The conditional expectation of $z$ before recording the outcomes is $w$ even at fixed measured sites. Thus $\E h_W(z-w)=\E h_W(z)-h_W(w)$. Subtracting in \eqref{eq:values} gives
+\begin{equation}
+ R_\beta(\nu)=\lim_N\E\big[\beta h_W(z-w)+R_\beta(L_z)\big].
+ \label{eq:gain}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. The conditional energy.}
+Take a subsequence on which the empirical coupling converges in distribution to $\Lambda$. For a fixed partition of $K$ above, assign each site by its old mean $w_i$. The random laws $\alpha_{c,z}$ of Lemma~\ref{lem:uniform} converge in distribution to the grouped class law $\alpha_j(\Lambda)$ obtained by conditioning the second coordinate on the cell of the first. This follows by weak convergence, since the first marginal of $\Lambda$ is $\nu$ and all the boundaries are null. Cells of limiting mass zero give vanishing contributions. Apply \eqref{eq:uniform} to the conditional law of $z$ with $w$ fixed and use \eqref{eq:gain} and continuity of $E_\beta,R_\beta$. We obtain for every $j$
+\begin{equation*}
+ R_\beta(\nu)\le\E\big[E_\beta(\alpha_j(\Lambda))+R_\beta(\Lambda_2)\big]+C_\beta\epsilon_j .
+\end{equation*}
+For each limiting coupling the grouped conditional laws converge in expected weak distance to the conditional law given the first coordinate, by the same martingale convergence argument as for merging classes. Thus $\alpha_j(\Lambda)$ tends almost surely to the distribution $\alpha(\Lambda)$ of this last conditional law. It is a measurable function of $\Lambda$ by this construction, and its parent is $\nu$ by Step 1. Passing to the limit gives
+\begin{equation*}
+ R_\beta(\nu)\le\E\big[E_\beta(\alpha(\Lambda))+R_\beta(\Lambda_2)\big].
+\end{equation*}
+The integrand is bounded above by $R_\beta(\nu)$ by \eqref{eq:ref}. It therefore equals it almost surely, as claimed.
+
+Under \eqref{eq:strict} the limiting coupling must be diagonal. Thus $\E\|w''-w\|_N^2\to0$. The full conditional expectations of $U$ along a fixed permutation form a martingale in the record length, so their expected squared displacement is nondecreasing. Resetting at revealed sites costs at most $C(b+\lceil\sqrt N\log N\rceil)/N$ in this squared displacement. This proves the claim for the shorter record. The random version follows by conditioning and compactness, since a violation would supply deterministic choices satisfying the assumptions and violating the conclusion along a subsequence.
+\end{proof}
+
+\section{The endpoint}
+\begin{proof}[Proof of the second assertion of Theorem~\ref{thm:main}]
+Use Lemma~\ref{lem:select} to supply the graph, thermal equation, stability and common value. The verification in \textup{[\BookPlace{P111-s3}{P111}, Sections 3--4]} of the four inputs of \textup{[\BookPlace{P106-t1.1}{P106}, Theorem 1.1]} now applies. We give the dependencies to clarify that no assumption of maximality in convex order has been reintroduced. The uniform comparisons and the inner-ball variation are from \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorems 4.1.2 and 4.3.1]} and \textup{[\BookPlace{P152-t1.1}{P152}, Theorem 1.1]}. The classical grid and one-jump estimates come from \textup{[\BookPlace{P030-t1.1}{P030}, Theorem 1.1]} and \textup{[\BookPlace{P111-t3.1}{P111}, Lemma 3.1]}. The support graph \eqref{eq:graph} excludes pure means by the entropy gain of moving inward, since $k_B$ dominates the qubit entropy and vanishes on the sphere. It yields $\beta Y=\nabla I(X)+\beta^2 M_BX$. When $D\ne0$ the volume and compression arguments of \textup{[\BookPlace{P134-s3}{P134}, Section~3]} apply by the additional events in Lemma~\ref{lem:select} and \eqref{eq:fixed}. Thus on $E=\ran D$ we have the density, conjugacy and response hypotheses of \textup{[\BookPlace{P106-s1}{P106}, Section~1]}. The identity for the pressure there follows from \eqref{eq:value} since $[B,D]=M_B:D$. When $D=0$ the zero field enforces the zero mean and the zero path suffices.
+
+For $D\ne0$, use the proof of \textup{[\BookPlace{P106-t1.1}{P106}, Theorem 1.1]} with Proposition~\ref{prop:pin} replacing its pinning lemma. Its other uses of the selected law require only that it realizes the pressure, that the targeting penalty in its Gaussian perturbation vanishes uniquely there, and that the displayed inputs hold. Indeed the field perturbation, trace comparison, recovery of the susceptibility and integration in the mass of \textup{[\BookPlace{P106}{P106}]} use these inputs. The prediction argument there requires the shorter-record conclusion of Proposition~\ref{prop:pin} along every sequence of lengths $o(N)$, including the lengths up to $\lfloor\sqrt t\,N\rfloor$ in the successive limits $N\to\infty$, $t\downarrow0$. The matrix events in that proof may be intersected with the countable diagonal choice of the present comparison. The argument therefore gives the minimum in \eqref{eq:path} at a path with $q(1)=D$, the terminal and cut identities \eqref{eq:terminal} and the pressure \eqref{eq:pressure}. The slice comparison follows from the same classical half-line argument of \textup{[\BookPlace{O014-s5}{O014}, Section~5]} and the fixed second moment, since $\alpha(x\topT M_B x)=M_B:D$ there. The slope follows directly from Lemma~\ref{lem:select}.
+\end{proof}
+
+\begin{corollary}\label{cor:slope}
+Let $\alpha$ be active at an optimizing law $\nu$ and put $\mu=\mu_\alpha$. Then
+\begin{equation*}
+ e(\mu)+\partial_\beta R_\beta(\mu)
+ \ \subseteq\ e(\nu)+\partial_\beta R_\beta(\nu)
+ \ \subseteq\ \partial p(\beta).
+\end{equation*}
+If $D_\nu\ne0$, both residual subdifferentials are singletons under the additional hypotheses of \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]}, and the two supporting slopes of the full pressure coincide.
+\end{corollary}
+\begin{proof}
+For every $b\ge0$,
+\begin{equation*}
+ R_b(\nu)\ge (b/\beta)E_\beta(\alpha)+R_b(\mu)
+\end{equation*}
+by \eqref{eq:ref}, with equality at $\beta$. Use equality in \eqref{eq:class} to translate the support and then test \eqref{eq:p} at $\nu$. The differentiability conclusion follows from \textup{[\BookPlace{P089-t1.1}{P089}, Theorem 1.1]} since $D_\mu\succeq D_\nu$.
+\end{proof}
+
+
+\end{document}

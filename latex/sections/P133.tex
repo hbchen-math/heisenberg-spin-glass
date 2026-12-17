@@ -1,0 +1,441 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\title[Thermal kernels under pinning]{Thermal kernels after pinning a vanishing fraction of the sites in a quantum spin glass}
+\hypersetup{pdftitle={Thermal kernels after pinning a vanishing fraction of the sites in a quantum spin glass}}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P133}\par\smallskip
+{\raggedright\Large\bfseries Thermal kernels after pinning a vanishing fraction of the sites in a quantum spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For Gibbs states of Gaussian quantum spin glasses we identify the two-mark thermal functions of the conditional states after measurements on $o(N)$ sites. The estimate is in mean absolute error over the measurement records and extends to every fixed ordered word. In particular, retaining the record and then computing fractional powers of the conditional density gives the same limiting averaged kernel as computing fractional powers before measuring. The result also applies to finite-degree interactions and tilted Gaussian fields in a covariance recursion. The proof uses real-time commutator bounds and a least-squares representation of the weighted geometric mean. It allows finite blocks, class penalties of bounded strength at positive class proportions, and arbitrary measurements on the pinned sites. We also describe signed probes of the full thermal kernel, and give an obstruction to a direct nonlinear extension of the Gibbs variational problem.
+\par\endgroup\smallskip
+
+
+\section{Conditional thermal functions}
+
+Work on a tensor product of $N$ finite-dimensional sites. For the quantum Heisenberg glass take a qubit at each site, ordinary trace, and exponent
+\[
+ H=\frac{g}{\sqrt N}\sum_{i<j} G_{ij}\,\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j,\qquad g=\beta/4,
+\]
+where the $G_{ij}$ are independent standard real Gaussians. We use the following larger class. The $N$ sites can themselves be blocks. Write
+\begin{equation}\label{eq:model}
+ H=\sum_i H_i+\sum_{i<j}\left(\frac1{\sqrt N}\sum_{a=1}^{d}G_{ij,a} V_{ij,a}+\frac1N D_{ij}\right).
+\end{equation}
+All coefficients are deterministic Hermitian matrices on the indicated sites, the Gaussians are independent and standard, and $d$ is bounded. Each $V_{ij,a}$ and $D_{ij}$ is a sum of products of single-site contractions with total absolute coefficient at most $L$, uniformly. We assume $\|H_i\|_{\op}\le L$. Constants may depend on $L,d$. Fixed finite block exponents and quadratic penalties on block averages in each of finitely many classes of positive limiting proportions have this form, by expanding the squares. See \textup{[\BookPlace{P028}{P028}, \BookPlace{P020}{P020}]}. The hypotheses concern the exponent used to compute the Gibbs state.
+
+Let $\rho=e^H/\Tr e^H$. Choose a set $S$ of $m$ sites deterministically or independently of the disorder. On the tensor factors of $S$ perform any measurement with finitely many effects $M_y\succeq0$, $\sum_y M_y=I$. Its outcomes have probabilities $p_y=\Tr\rho M_y$ and conditional density on the complementary sites
+\[
+ \rho_y=p_y^{-1}\Tr_S(\rho M_y)\qquad (p_y>0).
+\]
+We suppress tensor identities. A zero effect is omitted. The effects themselves may depend on the disorder. For a full-rank density $\gamma$ use the notation
+\[
+ T_z(\gamma;A,B)=\Tr\gamma^{1-z}A^*\gamma^z B,\quad
+ 0\le\Re z\le1 .
+\]
+Every nonzero effect gives a full-rank conditional density by strict positivity of $\rho$. We permit $A,B$ to be deterministic contractions on the same single site $i\notin S$. They need not be Hermitian.
+
+\begin{theorem}\label{thm:pin}
+For $m=o(N)$ and any compact subset $K$ of the closed strip $0\le\Re z\le1$,
+\begin{equation}\label{eq:pin}
+ \sup_{z\in K}\E\sum_y
+ \left|p_y T_z(\rho_y;A,B)-T_z(\rho;M_y A,B)\right|\longrightarrow0 .
+\end{equation}
+The convergence is uniform in the stated choices, including the site outside $S$. In particular the unweighted average of the conditional thermal functions has the original limit.
+\end{theorem}
+
+The absolute values in \eqref{eq:pin} allow any further bounded selection depending on the record and on the disorder. The right term uses the effect at the time of the first mark. It need not be $p_y$ times the unconditioned kernel. No factorization of the record and the thermal observable is assumed.
+
+The statement also gives convergence of empirical averages over the unmeasured sites, and discarding the measured sites from a bounded unweighted average changes it by $O(m/N)$. For independent random sets one first conditions on the set. The proof also applies to an independently selected index outside that set. It does not allow the set itself to be chosen adaptively from the disorder.
+
+\section{Real-time control}
+
+For $r\in\R$ put $\alpha_r(A)=e^{\ii r H}Ae^{-\ii r H}$. Write $\|X\|_{\rho,2}^2=\Tr\rho X^*X$.
+The next estimate extends the deleted-row argument of \textup{[\BookPlace{P227}{P227}, Step 1 of the real-time word proof]} from one spectator site to a measured set. We give the details because the size of the set is allowed to grow, and the row need not be centered in its spin variables.
+
+\begin{lemma}\label{lem:comm}
+For deterministic contractions $A$ supported at $i\notin S$ and $B$ supported on $S$, and every fixed $R<\infty$,
+\begin{equation}\label{eq:comm}
+ \sup_{|r|\le R}\left(\E\|[\alpha_r(A),B]\|_{\rho,2}^2\right)^{1/2}
+ \le C_R\sqrt{m/N}.
+\end{equation}
+The same bound holds with any deterministic contraction on the right of the commutator inside the norm. Also $\E\|[H,A]\|_{\rho,2}^2\le C$.
+\end{lemma}
+
+\begin{proof}
+Keep the full tensor product and local exponents, deleting all interactions meeting any specified subset. The normalization remains $N$. Call any such exponent $T$ and write $Z_T=\Tr e^T$. Fix $L_0\ge2R$. Consider the supremum $h(t)$ of
+\begin{equation}\label{eq:env}
+ \left(\E\big\|Z_T^{-1/2}[\alpha_{\delta t}^T(A_i),B_S]
+               e^{\ii\delta t T}Y(T)\big\|_{\HS}^2\right)^{1/2},
+ \qquad 0\le t\le L_0,\quad \delta=\pm1,
+\end{equation}
+over these choices and the stated deterministic contractions with $|S|\le m$. The spectator $Y$ can be any finite product of deterministic contractions, unitary propagators of total absolute time at most $L_0-t$, and positive propagators $e^{vT}$ with $v\ge0$ summing to $1/2$. Schatten H\"older gives $h(t)\le2$. Supremums can equivalently be taken over countable dense lists at each length.
+
+Delete the row at $i$, writing $T=T_0+V$. Conditional on $T_0$, put
+\[
+ c=\Tr(Ve^{T_0})/Z_{T_0},\qquad V'=V-cI,\qquad T'=T-cI.
+\]
+Convexity of log trace gives $Z_{T'}\ge Z_{T_0}$. Both the dynamics and the norm in \eqref{eq:env} are unchanged by this scalar shift, including the normalization of the positive half length. The coefficients of the centered row in perturbative expansions are products of deterministic contractions or such products multiplied by scalars depending on $T_0$ of uniformly bounded modulus. The latter scalars can be dropped in the upper bounds. There is no dependence on the independent row variables in these coefficients.
+
+Let $U(v)=e^{\ii\delta v T'}e^{-\ii\delta v T_0}$ and $A_t=\alpha_{\delta t}^T(A_i)$. The local $\alpha_{\delta t}^{T_0}(A_i)$ commutes with $B_S$, so that $A_t$ commutes with $U(t)B_SU(t)^*$. Differentiating this last conjugation in its time variable gives
+\[
+ [A_t,B_S]=\ii\delta\int_0^t
+  [U(v)[\alpha_{\delta v}^{T_0}(V),B_S]U(v)^*,A_t]\dd v .
+\]
+After right multiplication as in \eqref{eq:env}, drop the left contractions and use
+$U(v)^*e^{\ii\delta tT'}=e^{\ii\delta v T_0}e^{\ii\delta(t-v)T'}$
+and $A_te^{\ii\delta tT'}=e^{\ii\delta tT'}A_i$. It suffices to consider products beginning with
+\[
+ Z_{T_0}^{-1/2}[\alpha_{\delta v}^{T_0}(V),B_S]e^{\ii\delta v T_0},
+\]
+followed by propagators of $T'$ and contractions with remaining unitary budget $L_0-v$ and positive length $1/2$.
+
+Expand those remaining propagators about $T_0$ in $V'$. At degree $n$ the total variation of the integration weights is at most $(L_0+1/2)^n/n!$. In the first commutator the tensor factor at $i$ evolves deterministically by $H_i$, commutes with all operators on the other sites and can be dropped at the left. If the other end $j$ of that first row term is outside $S$, the resulting coefficient norm with all scalar row weights removed is bounded by $h(v)$. If $j\in S$ it is bounded by two. In both cases the remaining insertions are allowed spectators.
+
+For clarity, fix which of the $n+1$ row terms are Gaussian. If there are $k$ such terms, squaring the norm and pairing gives at most $(2k-1)!!$ pairings, with the empty pairing counted once. Each free paired label and its two factors $N^{-1/2}$ have total cost bounded by $d$, and each deterministic row sum with its factor $1/N$ has bounded cost. If the first label is restricted to $S$, one Gaussian pair costs at most $d m/N$ instead of $d$, or the first deterministic sum costs at most $m/N$. Apply Cauchy--Schwarz to the row-deleted coefficient inner products and take square roots. The sum over choices and tensor decompositions is absorbed by a factor $C^{n+1}$. Thus
+\[
+ h(t)\le C'\int_0^t\big(h(v)+2\sqrt{m/N}\big)\dd v,\qquad
+ C'\le 2\sum_{n\ge0}\frac{C^{n+1}(L_0+1/2)^n\sqrt{(2n+1)!!}}{n!}<\infty .
+\]
+Absolute summability justifies the expansion. Iteration gives the claimed bound. In \eqref{eq:env} use the compensating unitary, the desired right contraction and $e^{T/2}$ in that order. Finally, the same row expansion with one commutator $[V,A_i]$ in front of the half-length propagator and unrestricted labels bounds its squared state norm in mean. The local term costs at most $2L$. This proves the lemma.
+\end{proof}
+
+Let $\mathcal E_S$ denote partial normalized trace on $S$ followed by tensoring with its identity. Averaging over a finite unitary basis on $S$ expresses $\mathcal E_S X$ as an average of $U^*XU$. In particular by Lemma~\ref{lem:comm}
+\begin{equation}\label{eq:partial}
+ \E\|\alpha_r(A)-\mathcal E_S\alpha_r(A)\|_{\rho,2}^2
+ \le C_R^2 m/N
+\end{equation}
+for bounded $r$, also after taking adjoints. In the identity $U^*XU-X=U^*[X,U]$ the unitary on the left can be dropped before applying the estimate.
+
+\section{A quadratic representation of the thermal coefficients}
+
+For a full-rank density $\gamma$ write $\Delta_\gamma X=\gamma X\gamma^{-1}$ on the Hilbert space of matrices with scalar product $(A,B)_\gamma=\Tr\gamma A^*B$. The operator $\Delta_\gamma$ is positive self-adjoint in this scalar product. For $s>0$ define
+\[
+ f_s(x)=\frac{x}{x+s},\qquad
+ J_s(\gamma;B,X)=\Tr\gamma X^*X+s^{-1}\Tr\gamma(B-X)(B-X)^* .
+\]
+In an eigenbasis of $\gamma$ of eigenvalues $p_i$, the two coefficients in a fixed entry $ij$ are $p_j$ and $p_i/s$. Completing the square gives
+\begin{align}
+ X_s^\gamma(B)&=f_s(\Delta_\gamma)B,\qquad
+ \inf_X J_s(\gamma;B,X)=(B,f_s(\Delta_\gamma)B)_\gamma,\label{eq:opt}\\
+ J_s(\gamma;B,X)-\inf J_s&=
+ \|X-X_s^\gamma(B)\|_{\gamma,2}^2+
+ s^{-1}\|(X-X_s^\gamma(B))^*\|_{\gamma,2}^2 .\label{eq:err}
+\end{align}
+For instance, $x^u=(\sin\pi u/\pi)\int_0^\infty s^{u-1}f_s(x)\dd s$ for $0<u<1$ gives the corresponding representation of $T_u(\gamma;B,B)$.
+
+Denote the pinning channel by $\cM$, with output $\sigma=\bigoplus_y p_y\rho_y$ on the direct sum of matrix algebras. Thus $\cM^*(\bigoplus_y X_y)=\sum_y M_y X_y$ is unital completely positive. For an operator on the complementary tensor factors put $j(X)=\bigoplus_y X$. We have $\cM^*j(X)=X$ and equality in the Schwarz inequality on this subalgebra.
+
+\begin{lemma}\label{lem:wit}
+For $B$ as in Theorem~\ref{thm:pin} and fixed $s>0$, there are operators $Y$ supported off $S$, depending on the disorder and $S$ but independent of the measurement, such that
+\begin{equation}\label{eq:wit}
+ \E\left(\|Y-X_s^\rho(B)\|_{\rho,2}^2+
+ \|j(Y)-X_s^\sigma(j(B))\|_{\sigma,2}^2\right)\longrightarrow0 .
+\end{equation}
+The same holds with adjoints on the two differences.
+\end{lemma}
+
+\begin{proof}
+The spectral measure of $\log\Delta_\rho$ at $B$ has mass $\|B\|_{\rho,2}^2\le1$ and expected second moment $\E\|[H,B]\|_{\rho,2}^2\le C$ by Lemma~\ref{lem:comm}. Multiplication of this measure by $e^x$ gives the spectral measure at $B^*$ reflected about zero, so it has the same bounds. On any fixed large interval in the variable $x$ approximate $f_s(e^x)$ uniformly by a finite trigonometric polynomial $p(x)$ with $\sup_{\R}|p|\le1$. This follows by periodically extending after a continuous interpolation outside the interval and using Fej\'er means. By the two tail bounds, $p(\log\Delta_\rho) B$ approximates $X_s^\rho(B)$ to arbitrary accuracy in both expected squared norms. Replace each $\alpha_r(B)$ in this polynomial by $\mathcal E_S\alpha_r(B)$ at vanishing cost by \eqref{eq:partial}. This gives a choice $Y$ with arbitrarily small mean error in \eqref{eq:err} for $\rho$, by a slow diagonal choice of approximations.
+
+For any output variable $X$, Schwarz applied to $X$ and to $(j(B)-X)^*$ gives
+\[
+ J_s(\sigma;j(B),X)\ge J_s(\rho;B,\cM^*X)\ge\inf J_s(\rho;B,\cdot).
+\]
+At $X=j(Y)$ the first inequality is equality. The error above the output minimum is thus no larger than the input error at $Y$. Use \eqref{eq:err} again. This proves \eqref{eq:wit} and its adjoint version.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pin}]
+For arbitrary complex $|w_y|\le1$, write $D=\bigoplus_y w_y I$ and $M_w=\sum_y w_y M_y$. Both have operator norm at most one. The difference
+\begin{equation}\label{eq:test}
+ \Tr\sigma j(A)^*D f(\Delta_\sigma) j(B)
+ -\Tr\rho A^* M_w f(\Delta_\rho)B
+\end{equation}
+tends to zero in expected absolute value uniformly in the weights for $f=f_s$. Indeed replace the two filtered operators by $j(Y),Y$ using Lemma~\ref{lem:wit} and Cauchy--Schwarz. The resulting expressions are equal by definition of $\cM^*$. This error estimate is uniform even when weights are chosen after observing the disorder and all effects. For $f=1$ the same equality is exact. It is also exact for $f=x$ by cyclicity and the fact that $A,B$ commute with $M_w$, and $D$ is central on the output.
+
+For $f=(1+x)g$ the absolute value of either term of \eqref{eq:test} is at most $2\|g\|_\infty$. This follows by spectral Cauchy--Schwarz with weight $1+x$, since $\|B\|_{\rho,2}^2+\|B^*\|_{\rho,2}^2\le2$, and likewise for $M_w^*A$ and the output contractions. The linear span of
+\[
+ \frac1{1+x},\quad \frac{x}{1+x},\quad
+ \frac{x}{(x+s)(1+x)}\quad(s>0)
+\]
+is dense among continuous functions on the compactification $[0,\infty]$. It contains the constants and $(x+s)^{-1}$ by linear combinations. Products of resolvents at distinct parameters are linear combinations of resolvents, and repeated parameters follow by uniform limits. Apply Stone--Weierstrass. This proves the assertion for every continuous $g$, uniformly on compact sets of such functions.
+
+To handle $f(x)=x^z$ up to the boundary of the strip, truncate the variable $\log x$ to a compact interval by a continuous cutoff. On this interval the functions $x^z/(1+x)$ with $z\in K$ form a compact family, and their moduli are at most one everywhere on $(0,\infty)$. The discarded part is uniformly small as the interval increases. Indeed, the input spectral measure at $B$ weighted by $1+x$ has uniformly small expected tails in $\log x$, by the second moments in Lemma~\ref{lem:wit}. For the output the same tightness in the limit follows from the continuous $g$ result with $A=B$, $D=I$, and continuous cutoff functions equaling one on the two tails. Spectral Cauchy--Schwarz needs the tail bound only at $B$, since the other contraction still has total weighted mass at most two. We have proved convergence for all $f(x)=x^z$, uniformly in $z\in K$. Finally choose the weights separately at each disorder realization and $z$ to align the terms in the sum of absolute values. This gives \eqref{eq:pin}.
+\end{proof}
+
+\section{Longer words}
+
+The two-mark statement extends to any fixed product. For a full-rank state $\gamma$ put $\alpha_z^\gamma(A)=\gamma^{\ii z}A\gamma^{-\ii z}$. In particular $\alpha_r^\rho=\alpha_r$ for real $r$.
+
+\begin{theorem}\label{thm:words}
+For a fixed number $k$ of deterministic single-site contractions $A_j$ off $S$, possibly at repeated sites, let
+\[
+ W(\gamma)=\prod_{j=1}^k\alpha_{z_j}^\gamma(A_j)
+\]
+in the displayed order. If all $z_j$ are real, or $z_j=-\ii v_j$ with $0\le v_1\le\cdots\le v_k\le1$, then
+\begin{equation}\label{eq:word}
+ \E\sum_y\left| p_y\Tr\rho_y W(\rho_y)-\Tr\rho M_y W(\rho)\right|\longrightarrow0 .
+\end{equation}
+More generally one may take arbitrary real parts with $0\ge\Im z_1\ge\cdots\ge\Im z_k>-1$.
+\end{theorem}
+
+\begin{proof}
+For a single real time $r$ and a contraction $A$ as above, write $Y_r=\mathcal E_S\alpha_r^\rho(A)$, a contraction. We claim
+\begin{equation}\label{eq:local}
+ \E\big(\|\alpha_r^\rho(A)-Y_r\|_{\rho,2}^2+
+ \|\alpha_r^\sigma(j(A))-j(Y_r)\|_{\sigma,2}^2\big)\to0.
+\end{equation}
+The first estimate is \eqref{eq:partial}. For the second, use the bounded expected spectral tails at $A,j(A)$ from the proof of Theorem~\ref{thm:pin}. Approximate $x^{\ii r}$ by a continuous bounded function on $[0,\infty]$ agreeing on a large interval of $\log x$, then approximate that function uniformly by linear combinations of $1$ and the $f_s$. This span is dense by the same resolvent argument. Applying Lemma~\ref{lem:wit} to finitely many terms yields a common complementary-site approximation $Y$ in the two expected squared norms, with arbitrarily small limiting error. For any two complementary-site operators $Y,Y_r$ one has $\|j(Y)-j(Y_r)\|_{\sigma,2}=\|Y-Y_r\|_{\rho,2}$. The triangle inequality proves \eqref{eq:local}.
+
+We justify passing to products because state norms are not invariant under right multiplication. For either state $\gamma=\rho,\sigma$ use $A$ or $j(A)$ as applicable. Let $p_\eps$ be the centered Gaussian density of standard deviation $\eps$ and smooth a real-time factor by
+\[
+ V_\eps=\int_\R p_\eps(x)\alpha_{r+x}^\gamma(A)\dd x .
+\]
+This is a contraction. The mean squared state-norm error tends to zero uniformly in the limit $N\to\infty$ followed by $\eps\downarrow0$, by spectral tightness at $A$ and the multiplier $e^{-\eps^2(\log x)^2/2}$. Moreover
+\[
+ \|\gamma^{-1/2}V_\eps\gamma^{1/2}\|_{\op}\le e^{1/(8\eps^2)}.
+\]
+Indeed shift the Gaussian contour by $\ii/2$ in the integral for the modular translate, or check the matrix entries in an eigenbasis and integrate against the complex shifted density. Consequently $\|Z V_\eps\|_{\gamma,2}\le e^{1/(8\eps^2)}\|Z\|_{\gamma,2}$.
+
+For a product of real-time factors replace them by $Y_{r_j}$ or $j(Y_{r_j})$ from left to right. Each error has contractions on the left and a fixed-length suffix of actual real-time factors on the right. Its expected state norm goes to zero. To see this, first smooth the rightmost factor with error bounded by twice its expected state-norm error. With that smoothing fixed, smooth the preceding one, paying additionally the displayed bound for the already smoothed suffix. Continue to the left, choosing each width to make the respective error arbitrarily small. For the fully smoothed suffix \eqref{eq:local} applies with a fixed finite constant. This proves convergence for the products. Now $\Tr\sigma D\prod_j j(Y_{r_j})=\Tr\rho M_w\prod_jY_{r_j}$, so choosing the weights as in Theorem~\ref{thm:pin} gives \eqref{eq:word} at real times.
+
+For complex times write $z_j=r_j-\ii v_j$ with $0\le v_1\le\cdots\le v_k<1$. If $v_k>0$, replace the times simultaneously by $r_j+\zeta v_j$ in the weighted difference. Throughout $-1/v_k\le\Im\zeta\le0$ the two terms are bounded by one by Schatten H\"older applied to the ordered gaps and the contractions $D$ or $M_w$. For each fixed point on the real boundary the expected absolute difference tends to zero, uniformly in the chosen weights. The Poisson bound for the absolute value on the strip would retain an error from the opposite boundary. Instead apply the two-constants inequality in logarithmic form, or the following equivalent normal-family argument. For any sequence of weights the expected complex difference is a bounded holomorphic function on the strip. At the real boundary its modulus converges pointwise to zero. The harmonic-measure bound for its log modulus at $-\ii$, truncated below by $-L$, gives limiting log modulus at most $-L$ times the positive harmonic measure of the real boundary. Indeed apply the subharmonic bound to the maximum of the log modulus and $-L$, and use dominated convergence at that boundary. Let $L\to\infty$. Take the random weights that align the discrepancies at $-\ii$, kept fixed while varying $\zeta$. This proves the complex assertion. Finally for purely imaginary times with some $v_j=1$, cyclically move all the trailing marks at time one to the front at time zero. Their order is preserved and they commute with $M_w$ since they are supported off $S$. This reduces to the case just proved.
+\end{proof}
+
+\section{A consequence for conditional states}
+
+Suppose the ordinary two-time observable is sufficiently concentrated in the following sense. For deterministic site contractions $A_i,B_i$ define
+\[
+ U_N(r)=\frac1N\sum_i A_i^*\alpha_r(B_i).
+\]
+Suppose for each $r\in\R$ there is a number $u(r)$ such that
+\begin{equation}\label{eq:conc}
+ \E\Tr\rho\,|U_N(r)-u(r)I|^2\longrightarrow0.
+\end{equation}
+This hypothesis is separate from Theorem~\ref{thm:pin}. For unmeasured operators write $A_i,B_i$ also for their restrictions to the retained tensor product.
+
+\begin{corollary}\label{cor:conc}
+Under \eqref{eq:conc}, for each fixed $z$ in the closed strip,
+\[
+ \E\sum_y p_y\left|
+ \frac1N\sum_{i\notin S} T_z(\rho_y;A_i,B_i)
+ -\E\frac1N\sum_{i=1}^N T_z(\rho;A_i,B_i)
+ \right|\longrightarrow0 .
+\]
+\end{corollary}
+
+\begin{proof}
+For $z=\ii r$ the weighted effect term in Theorem~\ref{thm:pin} is $\Tr\rho M_w U_N(r)$ up to $O(m/N)$ after averaging over sites. Cauchy--Schwarz and \eqref{eq:conc} permit replacement of $U_N(r)$ by $u(r) I$. For other $z$ argue by weak limits of spectral measures.
+
+Consider the complex spectral measure in $\log x$ representing
+\[
+ f\longmapsto \E\frac1N\sum_{i\notin S}\Tr\rho A_i^* M_w f(\Delta_\rho)B_i
+ -(\E\Tr\rho M_w)\E\frac1N\sum_{i=1}^N\Tr\rho A_i^* f(\Delta_\rho)B_i ,
+\]
+where $M_w$ is allowed to depend on the disorder. Its total variation weighted by $1+x$ is bounded, with uniformly small tails by Cauchy--Schwarz as above. For every real $r$ its Fourier transform tends to zero by \eqref{eq:conc}. Every subsequential weak limit is therefore zero by Fourier uniqueness. The weighted tails extend the convergence to $f=x^z$. The argument works for arbitrary weight sequences. Combining with \eqref{eq:pin} and taking weights aligning the conditional discrepancies proves the assertion.
+\end{proof}
+
+\section{Finite-degree interactions and tilted fields}
+
+The pinning statement survives two modifications at once. One may insert interactions of higher fixed degree, and one may sample the Gaussian coefficients by the tilted law along a finite covariance recursion.
+
+For each $N$ let $e$ run over a finite list of nonempty site sets of size at most $D_0$, with repetitions allowed. Write the exponent as
+\begin{equation}\label{eq:higher}
+ H=\sum_e(d_e U_e+v_e G_e V_e),
+\end{equation}
+where $d_e,v_e\ge0$, $G_e$ are independent standard Gaussians, and $U_e,V_e$ are deterministic Hermitian contractions supported on $e$. Suppose
+\begin{equation}\label{eq:incidence}
+ \sup_i\sum_{e\ni i}(d_e+v_e^2)\le L,
+ \qquad
+ \sup_{i\ne j}\sum_{e\supset\{i,j\}}(d_e+v_e^2)\le L/N.
+\end{equation}
+These conditions include the usual Gaussian interactions on ordered $p$-tuples of sites at coefficients bounded by $C N^{-(p-1)/2}$ with bounded multiplicity and fixed $p$.
+
+Partition the Gaussian coordinates into levels $0,\ldots,K$. Fix $0=u_0\le u_1\le\cdots\le u_K\le1$. Put $\Psi_K=\log\Tr e^H$ and
+\[
+ \Psi_{j-1}=u_j^{-1}\log\E_j e^{u_j\Psi_j}\qquad(1\le j\le K)
+\]
+where $\E_j$ integrates the coordinates at level $j$, with ordinary expectation of $\Psi_j$ used for $u_j=0$. The density
+\[
+ D_H=\exp\Big(\sum_{j=1}^K u_j(\Psi_j-\Psi_{j-1})\Big)
+\]
+has mean one. The law at level zero is unchanged.
+
+\begin{theorem}\label{thm:tilt}
+Theorems~\ref{thm:pin} and~\ref{thm:words}, and Corollary~\ref{cor:conc} with its own concentration hypothesis, hold for \eqref{eq:higher}--\eqref{eq:incidence} with expectations in the tilted law $D_H\dd\mathbb P$. The estimates are uniform in the number and sizes of the levels. The contractions tested may have any fixed bound on the number of sites in their support, disjoint from the measured set.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove Lemma~\ref{lem:comm} and its state-norm commutator moment bound under the new hypotheses. Increase $D_0$ if necessary to cover the prescribed supports. In \eqref{eq:env} take $A$ on any subset $I$ of size at most $D_0$ disjoint from $S$. The exponents $T$ there now allow any subset of the terms in \eqref{eq:higher} to have been deleted, and their expectations are taken with their own tilted laws $D_T\dd\mathbb P$. In each step delete the whole row $R$ of the remaining terms whose supports meet $I$, including terms on singletons in $I$. Denote the result by $T_0$. Thus $\alpha_t^{T_0}(A)=A$ and the initial commutator calculation is unchanged. The row weights satisfy
+\begin{equation}\label{eq:restricted}
+ \sum_{e\in R}(d_e+v_e^2)\le L D_0,
+ \qquad
+ \sum_{e\in R,\ e\cap S\ne\varnothing}(d_e+v_e^2)\le L D_0 m/N.
+\end{equation}
+
+We first compare densities conditional on all Gaussians outside $R$. Write $\E_R$ for ordinary Gaussian expectation in the row and $\Delta\Psi_j=\Psi_j(T)-\Psi_j(T_0)$. For $L'=L D_0$ we have
+\[
+ \E_R\Delta\Psi_j\ge -L'\quad(0\le j\le K),\qquad
+ \E_R\Delta\Psi_K\le 3L'/2 .
+\]
+For the lower bound consider the recursion as a functional of the terminal log trace. It is convex, order preserving and commutes with additive constants. Jensen's inequality first removes the retained centered row coordinates at levels up to $j$, since the log trace and all subsequent recursions are convex in them. In the remaining integrations one may put each further row coordinate equal to zero as a lower bound, using convexity in it and Jensen at its own level. Removing the deterministic row then costs at most $L'$. The upper bound at the terminal level follows by ordinary Jensen on $\log$ and iterating Golden--Thompson, using $\E e^{v_eG_eV_e}=e^{v_e^2 V_e^2/2}\preceq e^{v_e^2/2}I$. All these bounds are uniform in the outside coordinates.
+
+Each $\Delta\Psi_j$ has Lipschitz constant at most $\sqrt{L'}$ in the retained row coordinates, by the norm bound at the terminal level and monotonicity and translation equivariance backwards. Hence
+\[
+ \log(D_T/D_{T_0})=u_K\Delta\Psi_K-
+ \sum_{j=0}^{K-1}(u_{j+1}-u_j)\Delta\Psi_j
+\]
+has row Lipschitz constant at most $2\sqrt{L'}$ and row expectation at most $5L'/2$. Gaussian concentration yields
+\begin{equation}\label{eq:ratio}
+ \E_R(D_T/D_{T_0})^2\le e^{13 L'}.
+\end{equation}
+
+As before subtract the scalar $\Tr((T-T_0)e^{T_0})/Z_{T_0}$ from $T$ inside the norm to lower bound the denominator by $Z_{T_0}$. The law used in this step stays $D_T\dd\mathbb P$. Conditional on the outside variables, a degree $n$ term of the propagator expansion including the initial commutator is a Hilbert-space-valued polynomial $P$ of degree at most $n+1$ in the row Gaussians, once the norm denominator has been replaced. By \eqref{eq:ratio}, Cauchy--Schwarz and Gaussian polynomial hypercontractivity,
+\[
+ \E_R (D_T/D_{T_0})\|P\|_{\HS}^2
+ \le e^{13L'/2} 3^{n+1}\E_R\|P\|_{\HS}^2.
+\]
+Here the scalar inequality $\|p\|_{L^4}\le 3^{(n+1)/2}\|p\|_{L^2}$ is applied to orthogonal real coordinates and then the triangle inequality in $L^2$ to their squares.
+
+The remaining row expectation is the ordinary pairing calculation. Each free Gaussian pair now costs at most $L'$ and each deterministic sum at most $L'$. When the first support meets $S$, one such cost is bounded by $L'm/N$ by \eqref{eq:restricted}. Otherwise the full first interaction matrix on at most $D_0$ sites qualifies as the next $A$ in the envelope for $T_0$, with no additional propagators. The remaining outside expectation has density $D_{T_0}$, as required for this envelope. The additional geometric factor in $n$ preserves convergence of the majorant in Lemma~\ref{lem:comm}. The same comparison applies to the one extra commutator $[H,A]$ without the restriction to $S$. This proves the needed estimates and completes the proof.
+\end{proof}
+
+\section{Signed thermal probes}
+
+We return to the ordinary, untilted law in \eqref{eq:model}. There is a direct positive finite-system probe of both signs for the restriction $\Re z=1/2$. On the Hilbert space of matrices use the Hilbert--Schmidt scalar product and define
+\begin{equation}\label{eq:source}
+ W_r=e^{(1/2+\ii r)H},\qquad
+ \mathcal L(X)=\sum_i A_i X B_i,\qquad
+ p_N(a,r)=\frac1N\E\log (W_r,e^{a\mathcal L}W_r)_{\HS}.
+\end{equation}
+Here all $A_i,B_i$ are deterministic Hermitian single-site contractions. The operator $\mathcal L$ is self-adjoint on the matrix Hilbert space, with norm at most $N$. Under vectorization it is $\sum_i A_i\otimes B_i^{\mathsf T}$. The transpose is important even if both factors are Pauli matrices.
+
+\begin{proposition}\label{prop:signed}
+For fixed real $r$ the function $p_N(\cdot,r)$ is convex and $1$-Lipschitz on all of $\R$. It equals the original pressure at zero, and
+\[
+ \partial_a p_N(0,r)=\E\frac1N\sum_i T_{1/2+\ii r}(\rho;A_i,B_i).
+\]
+Assume in addition $\|H\|_{\op}=O_{\mathbb P}(N)$, which holds for bounded site dimensions. For any subsequence on which $p_N(\cdot,r)$ converges near zero to a differentiable-at-zero function $p(\cdot,r)$,
+\begin{equation}\label{eq:condprobe}
+ \E\sum_y p_y\left|
+ \frac1N\sum_{i\notin S} T_{1/2+\ii r}(\rho_y;A_i,B_i)-\partial_a p(0,r)
+ \right|\longrightarrow0 .
+\end{equation}
+If this differentiability premise holds along a common subsequence for every rational $r$, the averaged conditional thermal functions converge in mean absolute value to a common deterministic limit at every $z$ in the closed strip. The limit is the unique function in the stated spectral class having the given midpoint Fourier transform.
+\end{proposition}
+
+\begin{proof}
+At fixed disorder, the spectral measure of $\mathcal L/N$ in the unit vector $V_r=\rho^{1/2+\ii r}$ is a probability on $[-1,1]$. The log moment generating function at $Na$, divided by $N$ and added to the ordinary pressure, gives the integrand in \eqref{eq:source}. This proves convexity, the Lipschitz bound and the derivative formula. Let $d=\partial_a p(0,r)$.
+
+To verify the additional norm hypothesis at bounded site dimensions, iterate the Golden--Thompson inequality over the individual independent Gaussian terms in \eqref{eq:model}. The expectation of $e^{G V/\sqrt N}$ is $e^{V^2/(2N)}\preceq e^{L^2/(2N)}I$. Since the deterministic terms have total norm $O(N)$, we obtain $\E\Tr e^{\pm H}\le e^{C N}$ if the total logarithmic dimension is $O(N)$. Markov's inequality then proves the assertion.
+
+Let $X=\mathcal L/N$ and let $\mu_H$ denote its spectral probability in $V_r$, with mean $d_H=(V_r,XV_r)_{\HS}$. We show
+\begin{equation}\label{eq:concprobe}
+ \E\|(X-d)V_r\|_{\HS}^2\longrightarrow0 .
+\end{equation}
+First, $\E d_H\to d$ by the two convex secant inequalities. For every $\delta,\eta>0$ there is $a>0$ so small that, for all sufficiently large $N$ in the subsequence, except on a disorder event of probability less than $\eta$,
+\begin{equation}\label{eq:tails}
+ \mu_H(\{|x-d_H|>\delta\})\le2e^{-a\delta N/2}.
+\end{equation}
+Indeed the two nonnegative centered log moments
+$N^{-1}\log\int e^{\pm Na(x-d_H)}\mu_H(\dd x)$
+have expectations $p_N(\pm a,r)-p_N(0,r)\mp a\E d_H$. Differentiability makes these at most $a\delta\eta/8$ by the choice of $a$ and then $N$. Apply Markov's inequality and the exponential tail estimate. This step alone does not exclude randomness of $d_H$.
+
+Suppose that $d_H$ fails to concentrate at $d$. Extract a subsequence on which its laws on $[-1,1]$ converge to a nonconstant law. Choose $c_0\in\R$ and $\delta>0$ such that the two events
+\[
+ d_H<c_0-4\delta,\qquad d_H>c_0+4\delta
+\]
+each have probability bounded below by a common positive constant. Shrink these sets by imposing \eqref{eq:tails} with sufficiently small $\eta$, and $\|H\|_{\op}\le C_0 N$ for a fixed sufficiently large $C_0$. Both events still have probability at least some $q>0$. In the Euclidean space of the standard Gaussian coefficients they contain points at distance at most $C_q$ from each other, uniformly in dimension. For example the distance to the first event is $1$-Lipschitz and its variance is at most one by Gaussian Poincar\'e. Since it vanishes on a set of measure at least $q$, its second moment is bounded by $1+1/q$ and a fixed enlargement meets the second event. By Cauchy--Schwarz in \eqref{eq:model}, for the corresponding exponents $H,H'$ we have
+\begin{equation}\label{eq:close}
+ \|H-H'\|_{\op}\le C\sqrt N .
+\end{equation}
+
+For these two points the separation of the spectral supports up to exponentially small tails persists on a whole interval of real times around $r$. To verify it, write $H_L$ for left multiplication by $H$ on matrices. Each term is supported on at most two doubled sites, while $\mathcal L$ is a sum of commuting single-site contractions. With $P_j$ denoting its spectral projection on $[j,j+1)$,
+\[
+ P_k H_L P_j=0\quad\text{if }|k-j|>5.
+\]
+Indeed a term supported on two sites changes the sum of the two local eigenvalues by at most four. Each band $\sum_jP_{j+l} H_L P_j$ has norm at most $\|H\|_{\op}$ by orthogonality. Conjugating by $\exp(\pm\sum_j jP_j)$ multiplies that band by $e^{\pm l}$. The remaining factor in $e^{\pm\mathcal L}$ and its inverse have norms at most $e$. Consequently
+\[
+ \|e^{\pm\mathcal L} H_L e^{\mp\mathcal L}\|_{\op}
+ \le C_1N,\qquad
+ \|e^{\pm\mathcal L} e^{\ii vH_L}e^{\mp\mathcal L}\|_{\op}
+ \le e^{C_1N|v|}.
+\]
+The constants apply to both exponents. From $V_{r+v}=e^{\ii vH_L}V_r$ we get, at the lower-mean point,
+\[
+ \|\mathbf1_{\{X\ge c_0\}}V_{r+v}\|_{\HS}
+ \le \sqrt2 e^{-a\delta N/4}+e^{-(3\delta-C_1|v|)N},
+\]
+by first restricting $V_r$ to $X\le c_0-3\delta$. At the higher-mean point the same bound holds for the complementary projection applied to $V'_{r+v}$. Thus there are constants $b,\delta'>0$ for which
+\[
+ |F(s)|\le e^{-b N}\quad (|s-r|\le\delta',\ s\in\R),
+ \qquad F(z)=\Tr\rho^{1/2-\ii z}(\rho')^{1/2+\ii z}.
+\]
+By Schatten H\"older the holomorphic function $F$ is bounded by one on $|\Im z|\le1/2$. The two-constants principle gives $|F(0)|\le e^{-b' N}$ for some $b'>0$. If zero is outside the interval, take a bounded rectangle inside the strip containing both zero and the interval in its interior and remove the closed interval. Its harmonic measure at zero is strictly positive, and the maximum principle applied to $\log|F|$ gives the bound. If zero belongs to the interval the bound holds directly.
+
+On the other hand, in the two eigenbases of $\rho,\rho'$ with eigenvalues $p_j,p'_k$, apply Jensen to $\sqrt{p'_k/p_j}$ in its exponential form under the probabilities $p_j|\langle j,k'\rangle|^2$. This gives
+\[
+ F(0)\ge \exp\left(-\tfrac12\Tr\rho(\log\rho-\log\rho')\right)
+ \ge e^{-\|H-H'\|_{\op}} .
+\]
+The second inequality uses the Lipschitz bound of log trace in the exponent norm. This contradicts \eqref{eq:close}. Thus $d_H$ concentrates at $d$, and \eqref{eq:tails} and boundedness prove \eqref{eq:concprobe}.
+
+For \eqref{eq:condprobe} apply Theorem~\ref{thm:pin} to the unmeasured sites, with weights of modulus at most one depending on all data. The effect insertion, summed with those weights and averaged over the sites, equals
+\[
+ (V_r,(M_w)_L X V_r)_{\HS}+O(m/N),
+\]
+because $M_w$ commutes with $A_i$ on the retained sites. By \eqref{eq:concprobe}, $X V_r$ can be replaced by $d V_r$ in mean norm. Since $(V_r,(M_w)_LV_r)_{\HS}=\Tr\rho M_w$, choosing the weights to align the discrepancies gives the assertion.
+
+For the final statement, associate to an averaged two-mark function its complex spectral measure $\nu$ in the variable $x=\log\Delta$, so that $T_z=\int e^{zx}\nu(\dd x)$. The averaged input measures have bounded total variation with weight $1+e^x$ and uniformly small weighted tails, by Lemma~\ref{lem:wit}. Any subsequential weak limit is uniquely determined by the rational Fourier values of $e^{x/2}\nu(\dd x)$ by continuity and Fourier uniqueness. Thus the averaged input limits exist at every $z$ in the strip. To transfer to conditional means, apply the same argument to the expected weighted difference with arbitrary sequences of record weights as in Corollary~\ref{cor:conc}, taking the output spectral measures and using the tail bounds in Theorem~\ref{thm:pin}. Every subsequential limit is zero by \eqref{eq:condprobe}, giving convergence in mean absolute value.
+\end{proof}
+
+\begin{remark}
+One can use the choices $A_i=\sigma_i^a$, $B_i=\sigma_i^b$ to test the entire matrix kernel, including its imaginary skew component. The midpoint Fourier values are real for Hermitian $A_i,B_i$ since $V_r^*A_iV_r$ and $B_i$ are Hermitian. The two signs of $r$ retain the order of the marks. Convexity of the probe gives differentiability at almost every amplitude on a convergent subsequence, but the argument above needs differentiability at zero. A nonzero amplitude in \eqref{eq:source} changes the matrix vector used to test the observable. We make no claim that the original one-spin selection or source-cone comparison extends to that amplitude.
+\end{remark}
+
+\section{Why an unrestricted state variation loses the derivative}
+
+An alternative finite-dimensional formula for a signed response would maximize
+\[
+ \Tr\gamma H-\Tr\gamma\log\gamma
+  +a\sum_i T_u(\gamma;P_i,P_i),\qquad 0<u<1,
+\]
+over densities $\gamma$ for a fixed Hermitian Pauli mark $P_i$. At zero the unique Gibbs maximizer gives the desired derivative at fixed volume. The following example shows why such derivatives need not pass to a thermodynamic limit.
+
+Take $H=0$, $P_i=\sigma_i^3$ and $J=(\sigma^1)^{\otimes N}$. The state $\gamma=2^{-N}(I+J)$ has entropy $(N-1)\log 2$. Each $P_i$ exchanges the two eigenspaces of $J$, hence $T_u(\gamma;P_i,P_i)=0$. For negative $a$, nonnegativity of $T_u$ gives an upper bound $N\log 2$ on the maximum, so the limit per site is $\log2$. At $a\ge0$ the limit per site is $\log2+a$, already attained by the maximally mixed state using the upper bound $T_u\le1$ from H\"older. Thus the limiting left slope is zero while every finite-size derivative at zero is one. Tracing out just one site restores a maximally mixed state on the remainder and changes every remaining thermal correlation to one. This also shows the need for a hypothesis on the states in Theorem~\ref{thm:pin}.
+
+
+\end{document}

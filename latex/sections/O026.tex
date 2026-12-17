@@ -1,0 +1,222 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks
+\hypersetup{pdftitle={The first quantum correction after partial annealing}}
+\numberwithin{equation}{section}
+\title[The first quantum correction]{The first quantum correction after partial annealing\protect\\ in the Heisenberg spin glass}
+\author{}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O026}\par\smallskip
+{\raggedright\Large\bfseries The first quantum correction after partial annealing in the Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For quenched bond amplitude $r$ and annealed bond variance $s$, the leading terms in the pressure are $s/64$ and $r e_{\rm I}/4$ when $r\ll s\ll r^2$. We obtain the next term $r^2/(4s)$, using a uniform bound on the energy at prescribed spin means and an explicit unitary trial state. We also give the variational limit at fixed $s/r$ and determine the leading deficit of the spin means of its maximizers as $s/r$ increases. The limit at fixed $s/r$ still contains the constrained quantum ground energy.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Let $J_{ij}=J_{ji}=g_{ij}/\sqrt N$ for $i<j$, where the $g_{ij}$ are independent standard Gaussian variables, and let $J_{ii}=0$. Take an independent copy $J'$ and write $\Sop=\boldsymbol\sigma/2$ for the spin triple. We use positive pressure and the ordinary trace. For $r>0$ and $s\ge0$, put
+\begin{equation*}
+ P_N(r,s)=\frac1N\E_J\log\E_{J'}\Tr\exp\left(\sum_{i<j}(rJ_{ij}+\sqrt s J'_{ij})\Sop_i\cdot\Sop_j\right)
+ \quad\text{and}\quad P(r,s)=\lim_{N\to\infty}P_N(r,s).
+\end{equation*}
+Let $e_{\rm I}$ be the limit of $N^{-1}\E\max_{\tau\in\{-1,1\}^N}\sum_{i<j}J_{ij}\tau_i\tau_j$. For a law $\mu$ on $K=\{x\in\R^3:|x|\le1/2\}$, write $e(\mu)$ for the corresponding limit with $\tau_i\tau_j$ replaced by $x_i\cdot x_j$ and the maximum restricted to permutations of a list with empirical law tending to $\mu$. Put
+\begin{equation*}
+ D_\mu=\int xx^{\mathsf T}\mu(\mathrm d x),\qquad b_\mu=\frac14-\tr D_\mu
+ \quad\text{and}\quad \delta_\mu=\frac14-\lambda_{\max}(D_\mu).
+\end{equation*}
+We use the Frobenius norm $|\cdot|$ on matrices unless indicated otherwise.
+
+Here are the inputs from the preceding sections. For fixed site means $x_i=\Tr\rho\Sop_i$, consider the maximum, divided by $N$, of
+\begin{equation*}
+ \mathcal S(\rho)+v\sum_{i<j}J_{ij}\Tr\big(\rho(\Sop_i-x_i)\cdot(\Sop_j-x_j)\big)
+\end{equation*}
+over density matrices $\rho$ with these means and with Frobenius norm at most $N/\log N$ for the off-site connected spin correlations, counting all components. Here $\mathcal S(\rho)=-\Tr\rho\log\rho$. Denote the limit of its expectation by $R_v(\mu)$ as the empirical law of the means tends to $\mu$. Our index $v$ is an amplitude. We use convergence and continuity at prescribed laws from \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2 and Section 4.2]}. Set $E_0(\mu)=\lim_{v\to\infty}R_v(\mu)/v$. Since the entropy per site lies in $[0,\log 2]$, the same limit is obtained by dropping the entropy and using unit amplitude in the constrained maximum. Indeed the latter expected maximum lies within $(\log 2)/v$ of the normalized value at $v$ for every size. Hence $E_0$ is continuous, with
+\begin{equation}\label{eq:entropy}
+ 0\le R_v(\mu)-vE_0(\mu)\le\log 2 .
+\end{equation}
+
+For the same lists let $G_\mu(r,s)$ be the limit of
+\begin{equation*}
+ \frac1N\E_J\log\E_{J'}\exp\max_y\sum_{i<j}(rJ_{ij}+\sqrt s J'_{ij}) y_i\cdot y_j ,
+\end{equation*}
+where $y$ ranges over their permutations. We use \textup{[\BookPlace{O096-t1.1}{O096}, Theorems 1.1 and 4.1]}, with one class, center zero, no constraint on the class mean, and variance parameters $r^2,s$. These give existence of $P$, continuity of $G$ in the law and
+\begin{equation}\label{eq:split}
+ P(r,s)=\max_\mu\{R_{\sqrt{r^2+s}}(\mu)+G_\mu(r,s)\}.
+\end{equation}
+The estimate from below in Section~\ref{sec:trial} only needs the Ising limit.
+
+\begin{theorem}\label{thm:main}
+Under these inputs there is a numerical constant $C$ such that for $r\ge1$ and $r\le s\le r^2$,
+\begin{equation}\label{eq:joint}
+ \left|P(r,s)-\frac{s}{64}-\frac r4 e_{\rm I}-\frac{r^2}{4s}\right|
+ \le C\left(\frac{r^3}{s^2}+\frac r{\sqrt s}\right).
+\end{equation}
+For every fixed $\alpha\ge0$,
+\begin{equation}\label{eq:gamma}
+ \Gamma(\alpha):=\lim_{r\to\infty}\frac{P(r,\alpha r)}r
+ =\max_\mu\left\{e(\mu)+E_0(\mu)+\frac\alpha4|D_\mu|^2\right\}.
+\end{equation}
+As $\alpha\to\infty$,
+\begin{equation}\label{eq:expansion}
+ \Gamma(\alpha)=\frac\alpha{64}+\frac{e_{\rm I}}4+\frac1{4\alpha}+O(\alpha^{-2}).
+\end{equation}
+Every maximizing law in \eqref{eq:gamma} satisfies $b_\mu=2\alpha^{-2}+O(\alpha^{-5/2})$ and $\delta_\mu-b_\mu=O(\alpha^{-3})$, uniformly as $\alpha\to\infty$.
+\end{theorem}
+
+In particular the error in \eqref{eq:joint} is $o(r^2/s)$ when $s/r\to\infty$ and $s/r^2\to0$. In the notation of \textup{[\BookPlace{O098}{O098}, Section on the Ising limit after annealing]}, $r=\beta\sqrt t$ and $s=\beta^2 s_{\rm old}$. The correction is $t/(4s_{\rm old})$ in this regime. The order of this correction was established there.
+
+\section{Two upper estimates}
+We first estimate the extra classical gain within a fixed law.
+\begin{lemma}\label{lem:class}
+For every $\mu$,
+\begin{equation}\label{eq:class}
+ 0\le G_\mu(r,s)-r e(\mu)-\tfrac s4|D_\mu|^2\le C(1+\sqrt{s\delta_\mu})
+ \quad\text{and}\quad e(\mu)\le e_{\rm I}/4+C\delta_\mu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the empirical matrix $D$ and put $\delta=1/4-\lambda_{\max}(D)$. Take a top unit eigenvector $z$. Projecting a list onto $z$ bounds its longitudinal energy by the Ising maximum divided by four, by multilinearity on the cube. The transverse part has squared norm at most $N\delta$, so its energy is at most $N\delta\|J\|_{\op}/2$ in absolute value. We use throughout that $\|J\|_{\op}$ has bounded moments of every fixed order, by the Gaussian tail on a $1/4$-net of the unit sphere.
+
+For the lower estimate choose the maximizing permutation for $J$ before integrating $J'$. Its scalar Gaussian energy has variance $s N|D|^2/2+O(s)$ by omitting the diagonal. For the upper estimate bound the quenched part by its maximum and group the permutations by the signs of $z\cdot y_i$, using a fixed convention at zero. Within a group put $\widetilde y_i=\operatorname{sign}(z\cdot y_i) z/2$. Then
+\begin{equation*}
+ N^{-1}\sum_i|y_i-\widetilde y_i|^2\le 2N^{-1}\sum_i(1/4-(z\cdot y_i)^2)=2\delta .
+\end{equation*}
+The expected maximum of the annealed energy within this group is at most $CN\sqrt{s\delta}$, by subtracting the common centered Gaussian energy of $\widetilde y$ and bounding the difference by $CN\|J'\|_{\op}\sqrt{s\delta}$. This maximum has squared Lipschitz constant at most $sN|D|^2/2$ in the standard Gaussian variables because each linear form has this variance bound. Gaussian concentration bounds its exponential moment by $\exp(CN\sqrt{s\delta}+sN|D|^2/4)$. Summing over at most $2^N$ groups and taking the normalized logarithm proves \eqref{eq:class} in the limit.
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+For every $\mu$,
+\begin{equation}\label{eq:pure}
+ 0\le E_0(\mu)\le\sqrt{b_\mu/8}+C b_\mu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The lower bound uses product states. For the upper bound, take prescribed means and any state with these means. All calculations hold for a vector $\psi$ purifying the state, with operators extended by the identity. At site $i$ take a positively oriented orthonormal frame $(e_i,f_i,z_i)$ with $x_i=|x_i|z_i$. Write $a_i=|\uparrow\rangle\langle\downarrow|$ in this local basis, $n_i=a_i^*a_i$, $d_i=\langle n_i\rangle=1/2-|x_i|$ and $u_i=(e_i-\mathrm i f_i)/2$. Then
+\begin{equation*}
+ \Sop_i-x_i=u_i a_i+\overline u_i a_i^*-z_i(n_i-d_i),\qquad
+ \|a_i\psi\|^2=d_i\quad\text{and}\quad \|(n_i-d_i)\psi\|^2=d_i(1-d_i).
+\end{equation*}
+Set $b=N^{-1}\sum_i d_i(1-d_i)$ and $d=N^{-1}\sum_i d_i\le 2b$. Except for the terms in $a_i a_j$ and $a_i^*a_j^*$, the centered energy per site is bounded in absolute value by $C\|J\|_{\op}d$. Indeed, commute operators at different sites to put a creation operator on the left or an annihilation operator on the right. Each resulting sum is a matrix pairing of two vector families of norms at most $\sqrt{Nd}$, with coefficients obtained by multiplying $J$ on each side by bounded diagonal matrices.
+
+With $B_{ij}=J_{ij}u_i^{\mathsf T}u_j$ the pair energy per site is $N^{-1}\operatorname{Re}\sum_{ij}B_{ij}\langle a_i a_j\rangle$. Weighted Cauchy--Schwarz bounds its square by
+\begin{equation*}
+ b\,\frac1N\sum_i\frac1{1-d_i}\left\|\sum_j\overline B_{ij} a_j^*\psi\right\|^2
+ \le b\left(\frac1N\sum_{ij}\frac{|B_{ij}|^2}{1-d_i}+C\|J\|_{\op}^2d\right).
+\end{equation*}
+In fact $[a_j,a_k^*]=\mathbf 1_{j=k}(1-2n_j)$, so commuting the two operators leaves a diagonal contribution bounded by the displayed sum and a squared norm involving $a_j\psi$. The latter estimate uses $\|B\|_{\op}\le C\|J\|_{\op}$ and $1-d_i\ge1/2$.
+
+Rotations of the frames about their third axes only change $u_i,u_j$ by phases. We may take $f_i=f_j$ perpendicular to $z_i,z_j$, giving $|u_i\cdot u_j|=(1-z_i\cdot z_j)/4$. Since $N^{-2}\sum_{ij}(1-z_i\cdot z_j)^2\le 2$ and $(1-d_i)^{-1}\le1+2d_i$, the expectation of the first sum inside parentheses is at most $1/8+Cd$. Here the list of means is fixed independently of $J$. Jensen's inequality now gives an upper bound $\sqrt{b(1/8+Cb)}+Cb$. Taking the size limit proves \eqref{eq:pure}.
+\end{proof}
+
+\section{A trial state with pair creation}\label{sec:trial}
+\begin{lemma}\label{lem:trial}
+For $s\ge r>0$,
+\begin{equation}\label{eq:lower}
+ \liminf_{N\to\infty}P_N(r,s)\ge\frac{s}{64}+\frac r4 e_{\rm I}+\frac{r^2}{4s}-C\frac{r^3}{s^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1. The trial state.}
+Let $G$ have the law of $J$, choose an Ising maximizer $\tau^*$ for $G$ and use independent uniform signs $\epsilon_i$, independent of $G$. Put $J_{ij}=\epsilon_i\epsilon_jG_{ij}$ and $\tau_i=\epsilon_i\tau_i^*$. Thus $J$ has the required law and $\tau$ maximizes its Ising energy. Use the local frames $(e_1,\tau_i e_2,\tau_i e_3)$ for the standard basis $(e_1,e_2,e_3)$ and the operators of Lemma~\ref{lem:pure}. With $\Omega$ the all-up state in these frames, put
+\begin{equation*}
+ B_{ij}=\tfrac14 J_{ij}(1-\tau_i\tau_j),\qquad A=\sum_{i<j}B_{ij}a_i a_j
+ \quad\text{and}\quad \psi_u=\exp(u(A^*-A))\Omega\quad(u\ge0).
+\end{equation*}
+These definitions give $\|B\|_{\op}\le L:=\|J\|_{\op}$ and
+\begin{equation}\label{eq:kappa}
+ \kappa=N^{-1}\sum_{ij}B_{ij}^2,\qquad \E\kappa=\frac{N-1}{8N},
+\end{equation}
+since the conditional probability of opposite signs given $G$ is $1/2$ for every pair of distinct indices.
+
+\smallskip
+\noindent\emph{Step 2. The pair energy and the density of down spins.}
+Write $\langle\cdot\rangle_u$ for the vector state $\psi_u$, $d_i(u)=\langle n_i\rangle_u$, $d(u)=N^{-1}\sum_i d_i(u)$ and $F(u)=2N^{-1}\operatorname{Re}\langle A\rangle_u$. Differentiating the unitary gives
+\begin{equation*}
+ d'(u)=2F(u)\quad\text{and}\quad F'(u)=\frac2N\langle[A,A^*]\rangle_u .
+\end{equation*}
+The commutator equals
+\begin{equation*}
+ \sum_{i<j}B_{ij}^2(1-n_i-n_j)+\sum_i\sum_{j\ne k}B_{ij}B_{ik} a_k^*(1-2n_i)a_j .
+\end{equation*}
+Indeed disjoint pairs commute, and pairs sharing just $i$ contribute $[a_i,a_i^*]=1-2n_i$. Adding the missing diagonal $j=k$ in the second sum costs at most $NL^2d(u)$ in expectation since each squared column norm is at most $L^2$. With this diagonal the absolute expectation is bounded by $\sum_i\|\sum_jB_{ij}a_j\psi_u\|^2\le NL^2d(u)$. The first sum differs in expectation from $N\kappa/2$ by at most $NL^2d(u)$ as well. Thus $|F'(u)-\kappa|\le CL^2d(u)$. Since $0\le d(u)\le1$ and $F(0)=d(0)=0$, integration first gives $d(u)\le CL^2u^2$. Substitution and a second integration yield
+\begin{equation}\label{eq:exp}
+ F(u)=\kappa u+O(L^4u^3)\quad\text{and}\quad d(u)=\kappa u^2+O(L^4u^4).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. The longitudinal field.}
+For each subset $I$ of sites set $d_I=N^{-1}\sum_{i\in I}d_i$. Differentiating as above yields
+\begin{equation*}
+ |d_I'(u)|=\frac2N\left|\operatorname{Re}\sum_{i\in I,j}B_{ij}\langle a_i a_j\rangle_u\right|
+ \le 2\sqrt{d_I(u)}\left(L^2 |I|/N+L^2d(u)\right)^{1/2}.
+\end{equation*}
+The bound follows by commuting $a_j$ and $a_k^*$ in the vector norm as in Lemma~\ref{lem:pure}, using the squared row norm bound $L^2$ on $I$. Integrate the derivative of $\sqrt{d_I+\varepsilon}$ from zero to $u$ and send $\varepsilon\downarrow0$. The estimate on $d(u)$ gives
+\begin{equation*}
+ d_I(u)\le C_1 L^2u^2 |I|/N+C_1 L^4u^4
+ \quad\text{and hence}\quad N^{-1}\sum_i(d_i(u)-C_1 L^2u^2)_+\le C_1 L^4u^4
+\end{equation*}
+by taking the subset on which the positive part is nonzero. The local fields $\ell_i=\sum_j J_{ij}\tau_i\tau_j$ satisfy $N^{-1}\sum_i\ell_i^2\le L^2$. Splitting $d_i$ at $C_1 L^2u^2$ and using that the positive part is bounded by one gives
+\begin{equation*}
+ N^{-1}\sum_i|\ell_i|d_i(u)\le C_1L^3u^2+L(C_1L^4u^4)^{1/2}\le CL^3u^2 .
+\end{equation*}
+The longitudinal spin is $\tau_i(1/2-n_i)$ along $e_3$. The linear terms in $n_i$ therefore cost at most $CL^3u^2$ per site. The quadratic terms and the hopping terms in $a_i^*a_j$ cost at most $CLd(u)$ by the vector norm estimate. The pair terms give exactly $F(u)$. We have proved
+\begin{equation}\label{eq:quenched}
+ \frac1N\sum_{i<j}J_{ij}\langle\Sop_i\cdot\Sop_j\rangle_u
+ \ge\frac1{4N}\sum_{i<j}J_{ij}\tau_i\tau_j+\kappa u-C(L^3u^2+L^4u^3).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 4. The annealed term.}
+Write $c_{ij}=\langle\Sop_i\cdot\Sop_j\rangle_u$, including $c_{ii}=3/4$. Positivity of variances for $\sum_i\tau_i\Sop_i$ in each component and Cauchy--Schwarz give
+\begin{equation*}
+ \frac1{N^2}\sum_{ij}c_{ij}^2\ge\left(\frac1{N^2}\sum_{ij}\tau_i\tau_j c_{ij}\right)^2
+ \ge (1/2-d(u))^4\ge 1/16-d(u)/2.
+\end{equation*}
+For each fixed realization of the trial state, Jensen's inequality in its spectral measure bounds the trace from below by the exponential of the expected exponent. Since the trial is independent of $J'$, the annealed Gaussian contributes $s\sum_{i<j}c_{ij}^2/(2N^2)$ to the normalized logarithm. Combining \eqref{eq:kappa}, \eqref{eq:exp} and \eqref{eq:quenched}, taking expectations and then the lower size limit gives
+\begin{equation*}
+ \liminf_N P_N(r,s)\ge\frac r4 e_{\rm I}+\frac{s}{64}+\frac18\left(ru-\frac{s u^2}8\right)-C\big(r(u^2+u^3)+su^4\big).
+\end{equation*}
+Here the diagonal costs $O(s/N)$ before the limit. Choosing $u=4r/s$ proves \eqref{eq:lower}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Let $s=\alpha r$. At fixed $\alpha\ge0$ the estimates \eqref{eq:entropy}, \eqref{eq:class} and \eqref{eq:pure} in \eqref{eq:split} give \eqref{eq:gamma} by uniform convergence of the normalized objectives. Compactness gives attainment. We now work with $1\le\alpha\le r$. For a maximizing law of \eqref{eq:split} put $b=b_\mu$ and $\delta=\delta_\mu$. We have $b\le\delta$ and
+\begin{equation}\label{eq:matrix}
+ |D_\mu|^2\le (1/4-\delta)\tr D_\mu\le1/16-\delta/4,\qquad
+ |D_\mu|^2\le(1/4-\delta)^2+\delta^2 .
+\end{equation}
+The second estimate uses that the other eigenvalues sum to at most $\delta$. Put $H=P(r,\alpha r)/r-\alpha/64-e_{\rm I}/4$. Testing an Ising product state before the annealed average gives $H\ge0$. By Lemmas~\ref{lem:class} and \ref{lem:pure}, \eqref{eq:entropy} and the first bound of \eqref{eq:matrix},
+\begin{equation*}
+ 0\le H\le C(\sqrt\delta+1/r)-\alpha\delta/16.
+\end{equation*}
+It follows that $\delta\le C(\alpha^{-2}+1/(r\alpha))\le C\alpha^{-2}$. Using now the second bound of \eqref{eq:matrix}, we obtain
+\begin{align*}
+ H&\le \sqrt{b/8}-\frac{\alpha\delta}{8}
+ +C\left(\delta+\alpha\delta^2+\frac\alpha r\sqrt b+\frac1r+\sqrt{\frac{\alpha\delta}r}\right)\\
+ &\le \frac1{4\alpha}-\frac\alpha8\left((\sqrt b-\sqrt2/\alpha)^2+\delta-b\right)
+ +C\left(\frac1{\alpha^2}+\frac1{\sqrt{\alpha r}}\right).
+\end{align*}
+Together with Lemma~\ref{lem:trial} this proves \eqref{eq:joint}, and \eqref{eq:expansion} follows by taking $r\to\infty$ at fixed $\alpha$. For any maximizing law in \eqref{eq:gamma} the same two bounds on $H$ apply with $H=\Gamma(\alpha)-\alpha/64-e_{\rm I}/4$ and the terms depending on $r$ omitted, directly by \eqref{eq:class} and \eqref{eq:pure}. Consequently $(\sqrt b-\sqrt2/\alpha)^2+\delta-b\le C\alpha^{-3}$, as claimed.
+
+
+\end{document}

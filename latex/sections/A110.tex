@@ -1,0 +1,434 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{{\mathbb T_g}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\Sp}[1]{\mathfrak S_{#1}}
+\newcommand{\Kop}{\mathbf K}
+\newcommand{\Dop}{\mathbf D}
+\newcommand{\Aop}{\mathbf A}
+\newcommand{\Mop}{\mathbf M}
+\newcommand{\Rop}{\mathbf R}
+\newcommand{\Pop}{\mathbf P}
+\newcommand{\G}{\mathsf G}
+\newcommand{\Smat}{\mathsf S}
+\newcommand{\Nmat}{\mathsf N}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\title{Trace-norm convergence of the normalized scalar Hessian correction in the quantum Heisenberg glass}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A110}\par\smallskip
+{\raggedright\Large\bfseries Trace-norm convergence of the normalized scalar Hessian correction in the quantum Heisenberg glass\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+We prove that the correction to the negative identity in the normalized scalar Hessian converges in trace norm along every sequence defining a scalar cold limit. The result includes convergence of the ordinary Fredholm determinant. The main input is a decomposition of four ordered marks into two resonant Gram matrices and a regular remainder. On each frequency band we separate a finite-dimensional space of polynomials, with degree depending on the terminal field, and use the Gram identities with a second ordering of the spin labels. The path part uses a quantitative terminal martingale estimate. The proof concerns all scalar candidates and does not presume local stability.
+\par\endgroup\smallskip
+
+\section{The operator}
+
+Use the notation of \textup{[\BookPlace{A070-s1}{A070}, Section 1]} at a zero-source scalar candidate, with $g=\beta/4$ and the time circle $\T=\R/(g\Z)$ of length $g$. All circle integrals use Lebesgue measure. The scalar bath has susceptibility measure $\nu$ and deficit $q(w)$ as in \textup{[\BookPlace{A192}{A192}]}. Write $d$ for the overlap endpoint and $\alpha$ for the scaled cumulative mass. Thus the field potential and forward diffusion obey
+\[
+ -\partial_t F_t=\tfrac12(\Delta F_t+\alpha(t)|\nabla F_t|^2),
+ \qquad \dd Y_t=\dd W_t+\alpha(t)\nabla F_t(Y_t)\dd t,\qquad Y_0=0 .
+\]
+Here $W$ is standard three-dimensional Brownian motion and $F_d$ is the ordered log trace per unit length with the scalar bath. Write $Y=Y_d$, $p(r)$ for its density relative to three-dimensional Lebesgue measure at radius $r$ and $m(r)=F_d'(r)$ in radial coordinates. For the centered two-mark matrix $T_y$ at the terminal field $y$ let $T_{y,k}$ be its Fourier integral at $k\in(2\pi/g)\Z$. Put
+\[
+ D(k)=1-\tfrac13\E\Tr T_{Y,k}^2,\qquad
+ A_f(y)=\int_\T f(s)\Tr T_y(s)\dd s .
+\]
+The disconnected gap operator $\Dop_g$ on the even real mean-zero space has symbol $D(k)$.
+
+The full centered bilinear form $L_g$ of \textup{[\BookPlace{A011-s1}{A011}, Section 1]} on thermal and mass arguments is used on the whole even time space. Its thermal part and mass blocks are
+\begin{align*}
+ L_g[(f,0),(h,0)]&=\ip f{(\Rop_g+\Pop_g)h},\\
+ 6L_g[(f,0),(0,a)]&=\ip{\Mop_g f}a_{\mathcal A_g},\qquad
+ 6L_g[(0,b),(0,a)]=\ip{\Aop_g b}a_{\mathcal A_g},
+\end{align*}
+where $\mathcal A_g=L^2([0,d],K_t\dd t)$ with
+$K_t=\E\Tr((\nabla^2 F_t(Y_t))^3)$. Here $\Mop_g$ denotes the unnormalized mixed map at zero thermal trial mass, denoted by $\mathbf M_g^0$ in \textup{[\BookPlace{A167}{A167}]}. The operator $\Rop_g=\E\Rop_Y$ is the integrated fourth cumulant, and $\Pop_g$ is positive. In the notation of \textup{[\BookPlace{A158}{A158}]}, for $f_k(s)=\cos(ks)$ including $f_0=1$,
+\begin{equation}\label{eq:K}
+ \ip{f_k}{\Rop_y f_l}=\frac16\sum_{a,b=1}^3 K_{aa,bb}(k,l).
+\end{equation}
+Indeed in the four-mark integral each of the two cosines gives the same result with either sign of the frequency by swapping the identical spin labels. The average is real by transposition and reversal of time, taking axes in the field frame. We may use this frame for each radius by rotation invariance. The definition through the ordered cumulant in \eqref{eq:K} includes zero frequencies even when the Gram decomposition is applied only to positive ones.
+
+The exact normalized correction is the self-adjoint operator with form
+\[
+ \ip w{\Kop_g w}=\min_a L_g[(f,a),(f,a)],
+ \qquad f=\Dop_g^{-1/2}w .
+\]
+The normalized reduced Hessian is $\Kop_g-I$. Extend operators by zero to $L^2_{\rm even}(\R)$ after embedding by zero extension from the centered period. Use $\Sp j$ for the Schatten classes.
+
+\begin{theorem}\label{th:main}
+On any sequence of scalar candidates converging to a cold triple in the sense of \textup{[\BookPlace{A026-t1.1}{A026}, Theorem 1.1]},
+\[
+ \|\Kop_g-\Kop\|_{\Sp1}\longrightarrow0,\qquad \Kop\in\Sp1 ,
+\]
+where $\Kop$ is the intrinsic cold correction of \textup{[\BookPlace{A027-t1.1}{A027}, Theorem 1.1]}. In particular $\Tr\Kop_g\to\Tr\Kop$ and
+\[
+ \det(I-z\Kop_g)\ \longrightarrow\ \det(I-z\Kop)
+\]
+locally uniformly on $\C$. The trace norms are bounded uniformly over all scalar candidates for sufficiently large $g$.
+\end{theorem}
+The theorem gives an ordinary determinant for the spectral test. It does not rule out an eigenvalue at or above one.
+
+\section{Scales and the field law}
+Use positive Fourier frequencies $k=2\pi n/g$. Write
+\[
+ R=\frac{g}{2\pi 2^j},\quad j=0,1,\ldots,\qquad
+ I_R=\{k:1/R\le k<2/R\},\qquad
+ B_R=R D(1/R).
+\]
+These bands partition the positive grid. Low bands have $R\ge R_0$ for a fixed sufficiently large $R_0$. All other bands together form the high space. On each band $D(k)\asymp B_R/R$, and on the high space $D(k)\asymp1$, by \textup{[\BookPlace{A070-s1}{A070}, Section 1]}. Use the weights
+\begin{equation}\label{eq:w}
+ w_k=\sqrt{2/(g D(k))},\qquad W_R=\sum_{k\in I_R}w_k^2\asymp 1/B_R .
+\end{equation}
+Thus $\Dop_g^{-1/2}$ applied to an orthonormal basis gives $w_k f_k$. Constants independent of the candidate and all sufficiently large $g$ are denoted by $C,c$. Constants may also depend on the fixed $R_0$.
+
+On low bands write
+\begin{align*}
+ \ell_R&=1+\log R,\quad r_R=R^{-1/4},\quad m_R=m(r_R),\quad p_R=p(r_R),\\
+ T_R&=R q(1/R),\quad N_R=1+\int_{r_R}^1 m(s)^3\,\frac{\dd s}s,\quad
+ \kappa=\frac{\pi}{\pi+4}.
+\end{align*}
+
+\begin{lemma}\label{le:scale}
+Uniformly on low bands,
+\begin{align}
+ &p_R\asymp N_R^{\kappa-1},\qquad
+ B_R\asymp T_R N_R^\kappa,\qquad
+ B_R\ge c\ell_R^{b_0},\qquad b_0=7(1+\kappa)/15>1/2,\label{eq:B}\\
+ &\frac{p_R m_R}{B_R}\le C\ell_R^{-4/3},\qquad
+ \frac{p_R m_R}{\sqrt{B_R}}\le C\ell_R^{-17/18} .
+ \label{eq:gain}
+\end{align}
+\end{lemma}
+\begin{proof}
+The density law \textup{[\BookPlace{A046-t1.2}{A046}, Theorem 1.2]}, the gap comparison \textup{[\BookPlace{A167-s2}{A167}, Section 2]} and the gap lower bound \textup{[\BookPlace{A070-s1}{A070}, Section 1]} give \eqref{eq:B}. We spell out a useful estimate from the interval argument of \textup{[\BookPlace{A084-s4}{A084}, Section 4]}. In the interval $[r_R^{3/4},r_R^{1/2}]$ the length in logarithmic coordinates where $h\le m<2h$ satisfies
+\[
+ n_h\le C(\log T_R)^2+C(T_R N_R^2)^{1/3}h^{-4/3}.
+\]
+Here $h$ runs over dyadic values. In that proof $m\ge c T_R^{-2}$ throughout the interval, so there are at most $C(1+\log T_R)$ occupied ranges. All have $2h\ge m_R$. Since $T_R\le C\ell_R^2$ by \textup{[\BookPlace{A085}{A085}]}, summing and absorbing the polylogarithmic error into half the length gives
+\[
+ m_R\le C (T_R N_R^2/\ell_R^3)^{1/4}.
+\]
+Also \textup{[\BookPlace{A084-t1.1}{A084}, Theorem 1.1]} yields $T_R\ge c\ell_R^{7/9}N_R^{-2/3}$. Consequently
+\[
+ \frac{m_R}{T_R N_R}\le C\ell_R^{-3/4}T_R^{-3/4}N_R^{-1/2}
+ \le C\ell_R^{-4/3},
+\]
+and
+\[
+ \frac{m_R N_R^{\kappa/2-1}}{\sqrt{T_R}}
+ \le C\ell_R^{-3/4}T_R^{-1/4}N_R^{\kappa/2-1/2}
+ \le C\ell_R^{-17/18}N_R^{\kappa/2-1/3}.
+\]
+Use $\kappa<2/3$ and \eqref{eq:B}.
+\end{proof}
+
+We center every low column independently. Put
+\[
+ h_k=f_k-1\quad(k\text{ in a low band}),\qquad
+ h_k=f_k\quad(k\text{ in the high space}).
+\]
+By the exact row identity $L_g[(1,\alpha),(f,a)]=0$ of \textup{[\BookPlace{A011-t2.1}{A011}, Theorem 2.1]}, replacing each $f_k$ by $h_k$ before exact minimization over $a$ does not change the result. At fixed $g$ this changes only finitely many columns. Let $\mathcal C_g$ map the standard basis of the coefficient space to $w_k h_k$. By the uniform mass bound $cI\preceq\Aop_g\preceq CI$ of \textup{[\BookPlace{A056-t1.1}{A056}, Theorem 1.1]},
+\begin{equation}\label{eq:schur}
+ \Kop_g=\mathcal C_g^*(\Rop_g+\Pop_g)\mathcal C_g
+       -\tfrac16(\Mop_g\mathcal C_g)^*\Aop_g^{-1}(\Mop_g\mathcal C_g).
+\end{equation}
+We use the matrix representation in the real cosine basis and allow complexification when estimating norms.
+
+\section{The path and mass terms}
+Let $V_t^f(Y_t)=\E[A_f(Y)\mid\mathcal F_t]$ in the forward diffusion and put $s=d-t$. The estimate in the proof of \textup{[\BookPlace{A167-t4.1}{A167}, Lemma 4.1]} gives
+\begin{align}
+ \|\Mop_g f\|_{\mathcal A_g}^2+\ip f{\Pop_g f}
+ &\le C\left(\E|A_f(Y)|^2+
+      \int_0^d \lambda(t)\dd\E|V_t^f(Y_t)|^2\right),\label{eq:path}\\
+ \lambda(t)&=1+\alpha(t)+s^{-1/4}+s^{-1/2}(1+\log(1/s))^{-4/3}.\nonumber
+\end{align}
+Its proof by the translation score applies to the constant mode as well. In particular the only terminal variable it uses is $A_f(Y)$.
+
+\begin{lemma}\label{le:path}
+For $k\in I_R$ on a low band,
+\[
+ \|\Mop_g h_k\|_{\mathcal A_g}^2+\ip{h_k}{\Pop_g h_k}
+ \le C(p_R m_R+R^{-1/8}).
+\]
+\end{lemma}
+\begin{proof}
+Write $M_R^*=C\ell_R^3/R$. The two-slot cut bound in \textup{[\BookPlace{A070-s4}{A070}, Section 4]} gives $\E|A_{h_k}(Y)|^2\le C M_R^*$. Since $\alpha(d-s)\le C/\sqrt s$, the part $s\ge R^{-1}$ of the integral in \eqref{eq:path} is at most $C\sqrt R\,M_R^*$ by the martingale isometry.
+
+For $s\le\epsilon=R^{-1}$ use \textup{[\BookPlace{A091-s4}{A091}, Section 4]}. With $N(r)=p(r)m(r)^2$ and $\mathcal V(s)=\E|A_{h_k}(Y)-V_{d-s}^{h_k}(Y_{d-s})|^2$ the estimate there gives
+\[
+ \mathcal V(s)\le C\left(s+\int_0^\infty N(r)\min(1,s/r^2)\dd r\right).
+\]
+This uses the uniform absolute sum of Fourier coefficients of $h_k$. The density bound $p(r)\le C p_R$ on $0\le r\le r_R$ follows from \textup{[\BookPlace{A052-t3.1}{A052}, Lemma 3.1]}. Thus
+\[
+ \mathcal V(s)\le C\left(p_R m_R^2\sqrt s+s/r_R\right).
+\]
+Dyadic summation against the part $1+s^{-1/4}+s^{-1/2}(1+\log(1/s))^{-4/3}$ of the weight gives at most $C(p_R m_R^2+\sqrt\epsilon/r_R)$.
+
+For the remaining weight use the nonincreasing property of $s\mapsto\alpha(d-s)$ to test the derivative of the first majorant for $\mathcal V$, as in \textup{[\BookPlace{A091-s4}{A091}, Section 4]}. It suffices to estimate
+\begin{equation}\label{eq:mag}
+ \int_0^\epsilon\alpha(d-s)\left(1+\int_{\sqrt s}^\infty
+              \frac{N(r)}{r^2}\dd r\right)\dd s .
+\end{equation}
+We give the rate in the heat-average argument of \textup{[\BookPlace{A091-s3}{A091}, Section 3]}. There the Gaussian average $Q(s)$ of $p_{d-s}$ with fixed covariance multiplier times $s$ satisfies
+\[
+ p(\sqrt s)\le C Q(s),\qquad
+ \frac{\dd}{\dd s}\big(e^{C s}Q(s)\big)
+ \ge c\,\alpha(d-s)m(\sqrt s)Q(s)/\sqrt s .
+\]
+Also $Q(s)\le C p_R+C\exp(-c r_R^2/s)$ for $s\le\epsilon$. Indeed the density comparison in that argument bounds $p_{d-s}(r)$ by $C p(C_1\max(r,\sqrt s))$ at small radii. Use this up to $r_R/C_1$ and the Gaussian tail beyond it. It follows that
+\[
+ \int_0^\epsilon\alpha(d-s)\frac{N(\sqrt s)}{\sqrt s}\dd s
+ \le C m_R e^{C\epsilon}Q(\epsilon)
+ \le C(p_R m_R+e^{-c\sqrt R}).
+\]
+To estimate the rest of \eqref{eq:mag}, the function $\widetilde N(r)=e^{r^2/(2d)}N(r)$ is nondecreasing on $[0,1]$. Integrate by parts on $[\sqrt s,1]$ and exchange the nonnegative integrals. As in \textup{[\BookPlace{A091}{A091}]}, the additional cost is bounded by
+\[
+ C\sqrt\epsilon+C\int_0^1\min(1,\sqrt\epsilon/r)\dd\widetilde N(r)
+ \le C(p_R m_R^2+\sqrt\epsilon/r_R).
+\]
+This proves the stated estimate.
+\end{proof}
+
+The two positive operators in the right side of \eqref{eq:schur} involving $\Pop_g$ and $\Aop_g^{-1}$ therefore have uniformly small trace on low bands with $R$ tending to infinity. Indeed by \eqref{eq:w} and \eqref{eq:gain} the bound summed over each band is $C(\ell_R^{-4/3}+R^{-1/8})$. On the high space their full traces are bounded by \textup{[\BookPlace{A167-t4.1}{A167}, Lemma 4.1]} and $\Tr\Pop_g\le C$ from \textup{[\BookPlace{A011-t3.1}{A011}, Theorem 3.1]}, since the weights there are the inverse square root gap applied to the orthonormal basis. Smallness of trace on a subspace also controls the off-diagonal blocks. For any positive $X$ and orthogonal projection $E$,
+\begin{equation}\label{eq:off}
+ \|X-(I-E)X(I-E)\|_{\Sp1}
+ \le 2\sqrt{\Tr X}\sqrt{\Tr(EXE)}
+\end{equation}
+by factoring through $X^{1/2}$.
+
+For later use the unnormalized family $\Mop_g^*\Aop_g^{-1}\Mop_g$ is precompact in trace norm on the common real-line space. In fact for the $L^2(\T)$-valued variable $Z(Y)=\Tr T_Y$ the covariances $\E[Z(Y)\otimes Z(Y)]$ are precompact in trace norm by \textup{[\BookPlace{A011-s3}{A011}, Section 3]}. The terminal prediction error is bounded in mean squared time norm by $C s(1+\log(1/s))$ there. Sum \eqref{eq:path} on an orthonormal basis of the complement of any fixed finite-rank projection in $L^2_{\rm even}(\R)$, with restriction to the period understood. For $s<\epsilon$, dyadic summation against $\lambda(d-s)\le C/\sqrt s$ gives a uniformly vanishing bound as $\epsilon\downarrow0$, irrespective of the projection. For $s\ge\epsilon$, isometry bounds the sum by $C_\epsilon$ times the trace of the covariance on the same complement. This trace can be made arbitrarily small by choice of the projection. Use the inverse bound and \eqref{eq:off}. The same argument applies to $\Pop_g$. We will use these two conclusions on fixed frequency windows, where the exact correction can be evaluated with the original uncentered columns.
+
+\section{Thermal terms and changes of the constant column}
+
+For a radius $r=|y|$ let $U_y(k,l)=\ip{f_k}{\Rop_y f_l}$. At low $l\in I_S$, $M_S^*=C\ell_S^3/S$, we use
+\begin{align}
+ |U_y(k,l)-U_y(k,0)|
+ &\le C\min(m(r)r^{-3},M_S^* r^{-4}),\label{eq:entry}\\
+ \|\Rop_y(f_l-1)\|_{L^2(\T)} &\le C r^{-5/2}.\label{eq:col}
+\end{align}
+These are the single-column estimates \textup{[\BookPlace{A070-t2.1}{A070}, Lemma 2.1]}, retaining the factor $m(r)$ supplied by \textup{[\BookPlace{A091-t2.1}{A091}, Lemma 2.1]} in the raw bound. They hold also at $k=0$. Moreover the field-averaged high projection of this column has the estimate
+\begin{equation}\label{eq:hightail}
+ \E\|\mathcal P_{>\Lambda}\Rop_Y(f_l-1)\|_{L^2(\T)}\le C\Lambda^{-1/2}
+ \qquad(\Lambda\ge1)
+\end{equation}
+even with the norm taken before expectation, where $\mathcal P_{>\Lambda}$ projects onto frequencies exceeding $\Lambda$ in modulus. This follows from the translation estimate in the proof of the same lemma, with integrable prefactor $C r^{-5/2}\sqrt{1+r}$. Both this prefactor and $r^{-5/2}$ from \eqref{eq:col} stay integrable with the extra weight $\sqrt{1+\log(1+r)}$.
+
+We also need the cut part of \eqref{eq:entry} for the auxiliary ordering $K_{ab,ab}$. More generally, shifting one opposite pair of frequencies in $K_{ab,cd}$ by $v,-v$ changes the value by at most
+\begin{equation}\label{eq:shift}
+ C r^{-4}|v|\big(1+\log(1/|v|)\big)^3,\qquad 0<|v|\le1 .
+\end{equation}
+The shifts here are on the Fourier grid. Indeed the proof of \textup{[\BookPlace{A070-t2.1}{A070}, Lemma 2.1]} first removes the bath below $|v|$, then uses the two-slot cut of \textup{[\BookPlace{A135-t4.1}{A135}, Lemma 4.1]}. That proof of the cut transfers an indicator factor between two slots after cutting each of its changes of value. All other factors in those slots can be arbitrary bounded functions because the indicator is constant on each resulting interval and the log trace splits into independent intervals. Thus it applies with the prior exponential factors and arbitrary unit axes on the four slots. The same budget bound $\nu([0,|v|])+|v|(1+\int_{[|v|,\infty)}x^{-1}\nu(\dd x))\le C|v|(1+\log(1/|v|))^3$ gives \eqref{eq:shift}.
+
+Define a matrix $C_y$ blockwise. For $R\le S$ with $S$ low and $(k,l)\in I_R\times I_S$ its entry is
+\[
+ C_y(k,l)=w_k w_l\big(U_y(k,l)-U_y(k,0)\big).
+\]
+For $R>S$ with $R$ low use the transpose block. For two high bands use $w_k w_l U_y(k,l)$. Within a single low band use the first rule on the entire square, without imposing symmetry. The doubly centered thermal matrix $\mathcal C_g^*\Rop_g\mathcal C_g$ differs from $\E C_Y$ only on pairs of low bands. For $R\le S$ the difference there is
+\begin{equation}\label{eq:bridge}
+ w_k w_l\,b_l,\qquad
+ b_l=\E[U_Y(0,0)-U_Y(0,l)],
+\end{equation}
+and for $R>S$ it is the transpose.
+
+\begin{lemma}\label{le:bridge}
+The matrix of differences \eqref{eq:bridge} is uniformly bounded in trace norm and has uniformly vanishing trace-norm tails when either band length tends to infinity.
+\end{lemma}
+\begin{proof}
+By the row formula $6U_y(0,l)=\Delta A_{f_l}(y)$ of \textup{[\BookPlace{A011-s1}{A011}, Section 1]} the signed average on $r\le r_S$ in the difference costs $C(p_S m_S+r_S^2)$. Indeed the radial integral of $\Delta A_{h_l}$ there, divided by $4\pi$, is
+\[
+ p(r_S) r_S^2 A'_{h_l}(r_S)
+ -\int_0^{r_S}p'(r)r^2 A'_{h_l}(r)\dd r.
+\]
+Use $|A_{h_l}'(r)|\le C m(r)/r^2$ and $p'(r)\ge-r p(r)/d$ as in \textup{[\BookPlace{A091-s4}{A091}, Section 4]}. At larger fields \eqref{eq:entry} costs $C M_S^*/r_S$. Thus
+\[
+ |b_l|\le C(p_S m_S+S^{-1/4}).
+\]
+In band $I_R$ let $\mathbf u_R=(w_k)$ and $\mathbf v_R=(w_k b_k)$. By \eqref{eq:w}, \eqref{eq:B} and \eqref{eq:gain},
+\[
+ \|\mathbf u_R\|^2\le C\ell_R^{-b_0},\qquad
+ \|\mathbf v_R\|^2\le C\ell_R^{-17/9}.
+\]
+Number low bands by $i=1,2,\ldots$ in increasing order of length. Then $\ell_{R_i}\asymp1+i$ uniformly. Group columns $j\in[n,2n)$ for $n$ dyadic. The part in the first $2n$ row bands before the triangular restriction $i\le j$ has rank one, with trace norm at most
+\[
+ C n^{(1-b_0)/2} n^{(1-17/9)/2}=C n^{1/18-b_0/2}.
+\]
+The triangular restriction costs at most $C\log(2n)$ in trace norm. To verify this, conjugate with the diagonal unitaries having phase $e^{\ii i t}$ on block $i$ and integrate against the one-sided Dirichlet kernel of length $2n$ with the appropriate sign. Its normalized $L^1$ norm is at most $C\log(2n)$ by the geometric-sum formula. The exponent $1/18-b_0/2$ is negative, so the dyadic sum converges. The strictly lower triangle follows by transposition. The same bounds on a final partial group of columns give the assertion about tails.
+\end{proof}
+
+\section{The finite-dimensional part on low bands}
+For each radius $r$ choose on every low band the projection $P_R=P_R(r)$ onto the weighted polynomials $(w_k(kR)^j)_{k\in I_R}$ with $0\le j<d_R(r)$ where
+\[
+ d_R(r)=\left\lceil 12\big(1+\log_2\ell_R+\log_2(1+Rr)\big)\right\rceil .
+\]
+On high bands set $d_R=0$, $P_R=0$. Write $P$ for the direct sum and $Q=I-P$. These projections depend measurably on $r$. We use the trace-norm estimate for a block $C_{R,S}$ in $C_y$,
+\begin{equation}\label{eq:rank}
+ \|C_{R,S}-Q_R C_{R,S} Q_S\|_{\Sp1}
+ \le (\sqrt{d_R}+\sqrt{d_S})\|C_{R,S}\|_{\Sp2},\qquad Q_R=I-P_R .
+\end{equation}
+
+\begin{lemma}\label{le:finite}
+The expectations of the trace norms in \eqref{eq:rank}, summed over all pairs of low bands, are uniformly bounded with uniformly vanishing tails at large band lengths. The same conclusion holds for blocks between one low band and the full high space.
+\end{lemma}
+\begin{proof}
+For $R\le S$ low put $D_*=\sqrt{d_R}+\sqrt{d_S}$. From \eqref{eq:entry}, \eqref{eq:col} and the number of columns we have
+\begin{equation}\label{eq:bound}
+ \|C_{R,S}\|_{\Sp2}\le
+ \frac{C}{\sqrt{B_R B_S}}
+ \min\left(\sqrt R\,r^{-5/2},m(r)r^{-3}, M_S^*r^{-4}\right).
+\end{equation}
+For the first bound, sum the squares in a column using Parseval in the orthonormal cosine basis and the row factor $D(k)^{-1}\le C R/B_R$. Sum over the columns with \eqref{eq:w}. For the other two bounds count the entries using the weights. We treat the two ranges of $R$ separately.
+
+If $R<S\ell_S^{-32}$, split the field integral at $\rho=1/\sqrt{RS}$. On smaller fields integrate the first bound in \eqref{eq:bound}. On larger fields integrate the last bound. Since $D_*\le C\sqrt{\ell_S+\log(1+r)}$ and $p$ is bounded, this gives
+\[
+ \E[D_*\|C_{R,S}\|_{\Sp2}]
+ \le C\ell_S^4\big((R/S)^{1/4}+(R/S)^{1/2}\big).
+\]
+Here the first integral before the rank factor is at most $C\sqrt{R\rho}$, and the second at most $C M_S^*/\rho$. We used $B_R,B_S\ge c$. Summing geometrically over such $R$ gives $C\ell_S^{-4}$.
+
+Suppose now $S\ell_S^{-32}\le R\le S$. Use
+\[
+ a=\ell_S^{-12}/S,\qquad b=\ell_S^{12}/S .
+\]
+For sufficiently large $S$ the interval $[a,b]$ lies below $r_S$. On this interval $D_*\le C\sqrt{1+\log\ell_S}$, $p(r)\le C p_S$ and $m(r)\le m_S$. Integrating the middle bound in \eqref{eq:bound} there gives at most
+\[
+ \frac{C p_S m_S(1+\log\ell_S)^{3/2}}{\sqrt{B_R B_S}}.
+\]
+Since $r_S\le r_R$, we have $p_S m_S\le C p_R m_R$, and $\ell_S\asymp\ell_R$ here. Thus by taking the geometric mean of \eqref{eq:gain} on the two scales this is at most $C\ell_S^{-4/3}(1+\log\ell_S)^{3/2}$. Below $a$ use the first bound in \eqref{eq:bound}, at cost at most $C\sqrt{1+\log\ell_S}\sqrt{R a}$. Above $b$ the last bound costs at most $C\sqrt{\ell_S} M_S^*/b$. These two terms are $O(\ell_S^{-5})$. There are $O(1+\log\ell_S)$ choices of $R$ in this range. Summation in $S$ proves the first assertion.
+
+For the whole high space against band $S$, the rank factor is just $\sqrt{d_S}$. We give the details for the order of expectation and norm. Split the high rows at $\Lambda=S^{1/4}$. Above $\Lambda$ the translation bound used for \eqref{eq:hightail} gives for each individual column, before the factor $w_l$, a bound $C r^{-5/2}\sqrt{1+r}\,\Lambda^{-1/2}$ on its norm. Sum the squares in $l$ at fixed $r$ and integrate the resulting norm with $\sqrt{d_S}$. This gives $C\sqrt{\ell_S}\Lambda^{-1/2}$. On the remaining rows use \eqref{eq:col} for $r<S^{-1/4}$ and the last bound of \eqref{eq:entry} at larger radii. Now the sum of squares of row weights is at most $C\Lambda$, and the inverse gap is uniformly bounded. This gives
+\[
+ C\sqrt{\ell_S}\left(S^{-1/8}+\sqrt\Lambda\,M_S^* S^{1/4}\right).
+\]
+Both estimates are summable over the geometrically increasing $S$. This proves the claim.
+\end{proof}
+
+\section{The orthogonal complements}
+On both sides of a matrix let a tilde denote multiplication by the weights $w_k$ of \eqref{eq:w}. In particular each low $Q_R$ annihilates the vector of these weights. Hence $Q C_y Q$ has exactly the same compression as the uncentered matrix with entries $w_k w_l U_y(k,l)$. This includes all low and high mixed blocks. We use the positive matrices $\G,\Smat$ and analytic remainder $\Nmat$ of \textup{[\BookPlace{A158-t1.3}{A158}, Theorem 1.3]}, with the radius fixed. In the next estimates all finite frequency restrictions can first be taken to be unions of whole bands.
+
+\begin{lemma}\label{le:analytic}
+For every choice of the four spin labels, the trace norms of $Q_R\widetilde{\Nmat}Q_S$ admit bounds summable over all pairs of bands after averaging over the radius. The resulting tails vanish uniformly as either band length tends to zero or infinity.
+\end{lemma}
+\begin{proof}
+For $R\le S$ the analytic compression bound of \textup{[\BookPlace{A158-t2.1}{A158}, Corollary 2.1]} gives
+\[
+ \|Q_R\widetilde{\Nmat}Q_S\|_{\Sp1}
+ \le C\frac{R S^2}{\sqrt{B_R B_S}}2^{-d_R-d_S}.
+\]
+When $S$ is low, $\E 2^{-d_S}\le C\ell_S^{-12} S^{-3}$ by the bounded density and the integral of $(1+S r)^{-12}r^2$. The resulting bound is $C\ell_S^{-12}(R/S)/\sqrt{B_R B_S}$. Sum in $R\le S$ using $B_R\ge c$ on the low bands and $B_R\ge cR$ on the high ones, and then sum in $S$. When $S$ is high the original bound is $C\sqrt R\,S^{3/2}$. This is summable over both high indices. The case $S<R$ uses the same estimates with the indices exchanged. The geometric sums at small band lengths and the powers of $\ell_S$ at large lengths also give the asserted uniform tails.
+\end{proof}
+
+\begin{lemma}\label{le:gram}
+For each ordered pair $a,b$ the positive numbers
+\[
+ \mathcal T_R^{ab}=\Tr Q_R
+  \big(\widetilde\G_{ab,ab}+\widetilde{\Smat}_{ab,ab}\big)Q_R
+\]
+admit measurable upper bounds with uniformly bounded sum of expectations and uniformly small expected tails as $R\to0$ or $R\to\infty$.
+\end{lemma}
+\begin{proof}
+By the alternate pairing in \textup{[\BookPlace{A158-t2.2}{A158}, Corollary 2.2]}, the quantity in question is
+\[
+ \Tr Q_R(\widetilde K_{ab,ab}-\widetilde{\Nmat}_{ab,ab})Q_R.
+\]
+The remainders have already been handled, so we bound the first trace using its absolute value.
+
+When $R$ is small, $Q_R=I$. The diagonal high-frequency estimate \textup{[\BookPlace{A158-t3.3}{A158}, Corollary 3.3]} gives
+\[
+ \E\sum_{k\in I_R} w_k^2 |K_{ab,ab}(k,k)|
+ \le C R (1+|\log R|)^3 .
+\]
+Here $q(1)\ge c$ from the positive mass of the susceptibility measure in a fixed bounded interval and the radial density bound holds by \textup{[\BookPlace{A052}{A052}]}. On bounded ranges of $R$ away from zero the raw bound
+\begin{equation}\label{eq:raw}
+ |K_{ab,ab}(k,l)|\le C\min\left(m(r)r^{-3},\frac1{r^2 q(1/R)}\right)
+ \quad(k,l\in I_R)
+\end{equation}
+from \textup{[\BookPlace{A158-t3.1}{A158}, Lemma 3.1]} is uniformly integrable. The rank factor satisfies $\sqrt{d_R}\le C\sqrt{1+\log(1+r)}$ on such ranges.
+
+For the low bands $R$ large, set $a_*= \ell_R^{-12}/R$ and $b_*=\ell_R^{12}/R$. Below $b_*$ retain the matrix $K_{ab,ab}$ on this block. Above $b_*$ subtract $K_{ab,ab}(k,0)$ from every entry in row $k$, without changing the weighted compression. Call the resulting matrix $X$. If its entries have modulus bounded by $M$, then
+\[
+ |\Tr Q_R\widetilde X Q_R|
+ \le |\Tr\widetilde X|+\sqrt{d_R}\|\widetilde X\|_{\Sp2}
+ \le C(1+\sqrt{d_R})M/B_R .
+\]
+On $r<a_*$ the second bound in \eqref{eq:raw} gives cost at most $C\sqrt{1+\log\ell_R}\,a_*/(B_R q(1/R))=O(\ell_R^{-11})$. On $a_*\le r\le b_*$ use the first bound in \eqref{eq:raw}, $p(r)m(r)\le C p_R m_R$ and $d_R\le C(1+\log\ell_R)$. The result is
+\[
+ \frac{C p_R m_R}{B_R}(1+\log\ell_R)^{3/2}
+ \le C\ell_R^{-4/3}(1+\log\ell_R)^{3/2}
+\]
+as before. On $r>b_*$ the shifted bound \eqref{eq:shift} gives $M\le C M_R^*r^{-4}$, costing $C\sqrt{\ell_R} M_R^*/b_*=O(\ell_R^{-8})$. These bounds are summable and give the required uniform tails.
+\end{proof}
+
+\begin{proposition}\label{pr:thermal}
+The family $\mathcal C_g^*\Rop_g\mathcal C_g$ is uniformly bounded in trace norm. The error in trace norm on restricting both frequency indices to a growing union of bands away from zero and infinity tends to zero uniformly as the excluded ends shrink.
+\end{proposition}
+\begin{proof}
+Apply the expansion \eqref{eq:K} and \textup{[\BookPlace{A158-t1.3}{A158}, Theorem 1.3]} to $Q C_y Q$. Lemma~\ref{le:analytic} treats the remainders. Each remaining matrix has form $Q\widetilde\G_{aa,bb}Q$ or $Q\widetilde{\Smat}_{ab,ba}Q$. For any set of row bands $E$ and column bands $F$, the trace norm of its corresponding submatrix is at most
+\[
+ \left(\sum_{R\in E}\mathcal T_R^{a_1 b_1}\right)^{1/2}
+ \left(\sum_{S\in F}\mathcal T_S^{a_2 b_2}\right)^{1/2},
+\]
+where the two ordered pairs are those of the component. This is the Gram bound \textup{[\BookPlace{A158-t2.2}{A158}, Corollary 2.2]}. Importantly, the square roots are taken after summing the diagonal traces. Use the measurable majorants of Lemma~\ref{le:gram} and Cauchy--Schwarz in the radius. We have obtained the trace bound and both tails for the averaged compression of $C_y$.
+
+For the rest of $C_y$ the low-low tails and the low-high tails at large low-band length follow from Lemma~\ref{le:finite}. With a bounded family of low-band lengths fixed, its high-row tail at frequencies above $\Lambda$ also tends to zero by the first part of the high-row argument there, which costs at most $C\sqrt{\ell_S}\Lambda^{-1/2}$ for each fixed $S$. All high-high blocks are in the compression. Add Lemma~\ref{le:bridge}. The estimates hold on all finite unions of bands, controlling the two tails independently of the size of the finite restriction. Thus they give a Cauchy family in trace norm and identify the limit by its entries. This argument only integrates the original matrices and the stated upper bounds.
+\end{proof}
+
+\section{Trace compactness on a fixed frequency window}\label{sec:end}
+On the high side of any positive lower cutoff the two uncentered path operators are precompact after normalization. We give the remaining compactness argument for the uncentered fourth cumulant. This will also handle possible concentration on the frequency diagonal.
+
+\begin{lemma}\label{le:window}
+Fix $0<\epsilon<L<\infty$. On frequencies $[\epsilon,L]$ the matrices with entries $w_k w_l \E U_Y(k,l)$ are precompact in trace norm along every sequence of candidates tending to a cold limit.
+\end{lemma}
+\begin{proof}
+Partition this window into finitely many intervals of length at most $\delta$, with positive lengths. Use the projection $P$ onto vectors equal to a constant times $w_k$ on each interval, and let $Q=I-P$ in the window. On a diagonal block of one interval $I$ we have for any matrix $X$
+\[
+ \Tr Q_I\widetilde X Q_I
+ =\sum_{k\in I} w_k^2
+     \left(X(k,k)-\frac{\sum_{l\in I} w_l^2 X(k,l)}
+                             {\sum_{l\in I} w_l^2}\right)
+\]
+with empty blocks omitted. On the window $\sum_k w_k^2\le C_{\epsilon,L}$. For $X=K_{ab,ab}$ the expectation of the absolute value of the difference inside parentheses tends to zero uniformly as $\delta\downarrow0$. Indeed, for $r$ bounded away from zero use \eqref{eq:shift}, and for $r$ close to zero use the integrable bound $C_\epsilon/r^2$ from \textup{[\BookPlace{A158-t3.1}{A158}, Lemma 3.1]}. For $X=\Nmat_{ab,ab}$ this follows from the uniform analytic bound and Cauchy's formula. Therefore the Gram traces on $Q$ have measurable majorants with uniformly vanishing expectations. Their total trace on the window is uniformly bounded in the same sense by the raw and analytic bounds. The mixed Gram estimate of \textup{[\BookPlace{A158-t2.2}{A158}, Corollary 2.2]} now makes every term with at least one projection onto $Q$ uniformly small in trace norm on average.
+
+For the analytic remainders use finitely many fixed subintervals of the window on which the Taylor expansion argument of \textup{[\BookPlace{A158-t2.1}{A158}, Corollary 2.1]} applies in each variable. Take the partition above refining these subintervals. Uniformly in the radius, the weighted matrices are approximable in trace norm by finite sums of products of weighted polynomials in the two variables on these subintervals, with degrees and coefficient bounds depending only on the window and tolerance. For each such product a projection onto $Q$ in one slot gives a vanishing trace norm, since the weighted vector of a fixed polynomial is approximated by its values at one point per interval with error bounded by $C_{\epsilon,L}\delta$ times its derivative bound. This proves uniform trace-norm approximation of the averaged matrix by its compression onto $P$.
+
+Finally the subspaces for $P$ converge in the common real-line space on taking a subsequence. In fact the vector of weights on an interval $I$ represents
+\[
+ \frac2g\sum_{k\in I}D(k)^{-1/2}\cos(k t)
+\]
+on the centered period and zero outside. By uniform convergence of the gap symbol on compact frequency sets after extraction \textup{[\BookPlace{A011-s3}{A011}, Section 3]}, these sums converge locally to the cosine transform with measure $\dd k/\pi$ of the limiting weighted indicator. Their norms also converge to the norm of that transform by the Fourier isometry and Riemann sums. Thus each vector converges strongly. The limiting vectors are nonzero and mutually orthogonal. The compressed matrices are uniformly bounded in a space of fixed finite dimension after identification by these bases, proving precompactness by the preceding approximation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For the centered representation \eqref{eq:schur}, Section 3 gives uniformly vanishing trace-norm tails of the path terms at low frequency. They also have small tails at high frequency. On the high space, the columns are uncentered, the multiplier is uniformly bounded, and the unnormalized operators are precompact in trace norm by Section 3. The high-frequency projections above $\Lambda$ tend strongly to zero uniformly along sequences with $\Lambda,g\to\infty$, as follows by testing on smooth compactly supported functions and using Parseval for their first derivatives. Hence their compressed path traces vanish. Use \eqref{eq:off} to include the mixed blocks. Together with Proposition~\ref{pr:thermal} this proves uniform trace bounds and arbitrarily small tails along every sequence in the theorem. In passing from band cutoffs to exact frequency cutoffs one can include the entire intersecting end bands in the tails and then use contractivity of orthogonal projections in trace norm.
+
+On each fixed window $[\epsilon,L]$, apply the row identity again to evaluate the whole compressed exact correction using the original uncentered columns in \eqref{eq:schur}. The thermal matrix is precompact by Lemma~\ref{le:window}. The unnormalized path operators are precompact in trace norm by Section 3 and their normalizing Fourier multipliers restricted to the window are uniformly bounded and strongly convergent after extraction by \textup{[\BookPlace{A027-s2}{A027}, Section 2]}. Multiplication on both sides preserves precompactness, by approximation with finite-rank operators and self-adjointness of the multipliers. Thus the exact compressions are precompact in trace norm. Combined with the tail statements this proves precompactness for the whole sequence. Its only possible limit is $\Kop$ by \textup{[\BookPlace{A070-t1.1}{A070}, Theorem 1.1]}. Trace convergence follows immediately, and the ordinary Fredholm determinants converge locally uniformly by trace-norm continuity, for instance by their exterior-power series.
+\end{proof}
+
+
+\end{document}

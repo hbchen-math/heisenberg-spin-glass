@@ -1,0 +1,554 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ipm}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\TV}{\operatorname{TV}}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\weak}[1]{\|#1\|_{\diamond}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\PPb}{\mathbb P}
+\newcommand{\bfI}{\mathbf I}
+\newcommand{\Avg}{\mathbb E_{\omega}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title[Variance from conditional means]{Recovering the variance of matrix overlap paths\\ from the conditional means of subpopulations}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A159}\par\smallskip
+{\raggedright\Large\bfseries Recovering the variance of matrix overlap paths from the conditional means of subpopulations\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a family of one-spin fixed points at a common exterior covariance we compare the full path variance to the squared differences of conditional means, each multiplied by the population of the conditioning event. The loss is one logarithm. At almost every cut a majority of the fixed points obey a uniform stability inequality. This controls small differences by the primitive of the path difference and the change of thermal input. The primitive enters because the nonlocal terms in the cut differential pair against functions of uniformly bounded variation. Large differences are controlled by monotonicity on finitely many intervals determined by the mean path. Weakly coupled spins in finitely many prescribed fields give the remaining thermal estimate. We state the required one-spin equations and the precise dependence on the exterior covariance. The argument does not require atomicity of the population or continuity of the paths.
+\par\endgroup\smallskip
+
+
+\section{The comparison and its hypotheses}\label{sec:rv-setting}
+
+We use Pauli matrices $\s=(\sigma^1,\sigma^2,\sigma^3)$ and ordinary trace. The total thermal kernel $U$ is a square integrable Hermitian matrix function of the time lag $l\in(0,1)$ satisfying $U(1-l)=U(l)^\top$. The real part is symmetric and even in lag, the imaginary factor is skew and odd. Call a kernel physical if it is a positive mixture of
+\begin{equation*}
+ \frac{e^{-\tau l}vv^*+e^{-\tau(1-l)}\bar v v^\top}{1+e^{-\tau}},
+ \qquad \tau\ge0,\qquad v\in\mathbb C^3,\quad |v|=1 ,
+\end{equation*}
+or an $L^1$ limit of finite such mixtures. A covariance path $V$ on $[0,1)$ is bounded, right-continuous, nondecreasing and positive semidefinite, with real symmetric matrix values and $V(0-)=0$. We require $U-V(1-)$ physical, identifying symmetric matrices with constant kernels.
+
+For field $h\in\R^3$ use the terminal function $\phi(U-V(1-),h)$ equal to the log of the ordered trace with field $h\cdot\s$ and pair coefficient $(U-V(1-))/2$. A pair with kernel $W$ means integrating $\sum_{a,b} W^{ab}(l-l')\sigma^a(l)\sigma^b(l')/2$ over both times, with lag taken modulo one and exponential factorials for the number of pairs. Order all marks in decreasing time with field propagators in the gaps. Use the successive Gaussian log recursion of \textup{[\BookPlace{P086-s1}{P086}, Sections 1 and 2]}. On a jump of covariance $D$ at mass $u$ the update in the backwards recursion is
+\begin{equation}\label{eq:rv-update}
+     f_-(h):=u^{-1}\log\E e^{u f_+(h+G_D)},\qquad G_D\sim\mathcal N(0,D)
+\end{equation}
+with expectation at zero mass. Under the corresponding forward transition law the density relative to this Gaussian is $e^{u(f_+(h+G_D)-f_-(h))}$. Denote the value by $\Psi(U,V)$, with entering field fixed or given either of two opposite values with equal probabilities, averaged outside the recursion. For the field history through a cut $u$ let $m_u$ be the conditional mean of the terminal field gradient, equivalently the gradient of the remaining function at that field. Write $H_u$ for its field Hessian. These quantities are taken just after a jump at the cut. The thermal and path responses are
+\begin{equation}\label{eq:rv-map}
+  X+\ii Y:=\E C_{\rm term},\qquad R(u):=\E m_u m_u^\top,
+     \qquad \cT_u B:=\E[H_u B H_u]\quad(B=B^\top),
+\end{equation}
+where $C_{\rm term}^{ab}(l)$ is the terminal normalized ordered trace with two extra marks $\sigma^a(l),\sigma^b(0)$. The expectation in \eqref{eq:rv-map} includes the entering field and the tilted history. For general paths take step limits. We justify the versions used below in Section~\ref{sec:rv-cut}.
+
+Consider finitely many species $i$ with positive weights $\pi_i$ summing to one. Apply these maps separately in each species. Write $|D|$ for the weighted Euclidean norm of a list of matrices with Frobenius norms, $\|D\|$ for the corresponding $L^2$ norm of paths or thermal kernels, and use the same notation in a single species. For real paths put
+\begin{equation}\label{eq:rv-weak}
+                  \weak D:=\sup_{0\le t\le1}\left|\int_0^t D(u)\dd u\right|.
+\end{equation}
+
+We first use any positive definite self-adjoint operator $L$ on the species-indexed real symmetric matrices, acting identically at all cuts, and preserving the positive semidefinite order,
+\begin{equation}\label{eq:rv-strong}
+                   L D\succeq0\qquad\text{whenever }D_j\succeq0\text{ for all }j .
+\end{equation}
+Write $\bfI$ for the list of identities. Define $\|D\|_L^2:=\langle D,LD\rangle$ in the weighted $L^2$ scalar product.
+
+Let $\omega$ index a probability space with law $\PPb$. All data below are measurable, with $\Avg$ denoting expectation over this population. The entering field law in each species is fixed throughout the population. Fix $S<\infty$, $k_0>0$ and consider $0\le s\le S$ and $k\ge k_0$. Suppose that the response $R_\omega$ in \eqref{eq:rv-map} at $(U_\omega,V_\omega)$ satisfies
+\begin{equation}\label{eq:rv-fixed}
+       M:=\Avg R_\omega,\qquad q:=\eta+k L M,\qquad
+       V_\omega=q+s L R_\omega ,
+\end{equation}
+where $\eta$ is a covariance path with $\eta(v)-\eta(u)\succeq\alpha(v-u)\bfI$ for $0<u<v<1$, $\alpha>0$. Assume the entering fields, the $L^1$ norms of $U_\omega$ and the traces of $V_\omega(1-)$ are bounded by a fixed constant in every species. The covariance response is increasing by martingale orthogonality and has trace at most one since each terminal field gradient has norm at most one.
+
+For a random member $Z$ of a Hilbert space write $\Var Z:=\Avg\|Z-\Avg Z\|^2$, assuming square integrability. Define
+\begin{equation}\label{eq:rv-gap}
+       d:=\sup_{\PPb(A)>0}\PPb(A)\left\|\E[R_\omega\mid A]-M\right\|^2,
+       \qquad \ell(t):=t\log(e+1/t)\ (t>0),\quad\ell(0):=0 .
+\end{equation}
+Jensen gives $d\le\Var R_\omega$. Either norm on paths, $\|\cdot\|$ or $\|\cdot\|_L$, gives equivalent estimates with changed constants.
+
+\begin{theorem}\label{th:rv-main}
+Under \eqref{eq:rv-strong} and \eqref{eq:rv-fixed} there is a finite constant $C$ depending only on $S,k_0$, the fixed species and operator, and the indicated input bounds, such that for $\Avg\|U_\omega\|^2<\infty$,
+\begin{equation}\label{eq:rv-main}
+           \Var R_\omega\le C\big(\ell(d)+\Var U_\omega\big).
+\end{equation}
+If for two independent draws $\omega,\omega'$ one has, almost surely, with a fixed $A_0<\infty$,
+\begin{equation}\label{eq:rv-thermal}
+   \|U_\omega-U_{\omega'}\|\le A_0
+        \big(\weak{R_\omega-R_{\omega'}}+\|Y_\omega-Y_{\omega'}\|\big),
+\end{equation}
+then
+\begin{equation}\label{eq:rv-final}
+           \Var R_\omega\le C_{A_0}\big(\ell(d)+\Var Y_\omega\big).
+\end{equation}
+The constants are independent of $\alpha>0$ and the number of jumps.
+\end{theorem}
+
+We verify \eqref{eq:rv-thermal} under additional weak species hypotheses in Section~\ref{sec:rv-probe}. The assumption that $k$ is bounded away from zero matters. Constants in these estimates need not be uniform as $k_0$ or the strengths of the additional species tend to zero.
+
+\section{The nonlocal part of the cut differential}\label{sec:rv-cut}
+
+We work in one species. A constant $C$ may change from line to line and is uniform on the bounded ranges above. We write $\TV$ for total variation on the mass interval. For any matrix path $G$ of bounded variation and an interval $I\subset[0,1]$, integration by parts against a primitive gives
+\begin{equation}\label{eq:rv-pair}
+        \left|\int_I G(u):D(u)\dd u\right|\le
+               2(\|G\|_\infty+\TV(G))\weak D .
+\end{equation}
+Use the Frobenius product for real matrices and the thermal pairing $[C,J]:=\int\sum_{a,b} C^{ab}(l)J^{ab}(l)\dd l$, with no conjugation.
+
+We record the bounds used in differentiating the recursion. The normalized trace of an ordered word of norm-one spin marks has modulus at most one for a physical kernel. This is the finite auxiliary realization of \textup{[\BookPlace{A041-s2.1}{A041}, Section 2.1]}, with coupling and total normalization as follows. For an atom of weight $b$ at $(\tau,v)$ use $n$ independent qubits of exponent $\tau\sigma^3/2$ and couple each by $\sqrt{b/n}\sum_j\sigma^j\otimes((\Rea v_j)\sigma^1-(\Ima v_j)\sigma^2)$. Divide out the free qubit traces. The normalized word bound follows from Schatten H\"older, and at order $2r$ in the couplings only labels appearing with even multiplicities contribute. The terms with $r$ distinct labels yield the pair contractions in the limit, by the two-level free state. At fixed $r$ all other terms are $O(n^{-1})$ after summation. The absolute sum at that order divided by the uncoupled spin trace is bounded by $(C\sum b)^r/r!$ by counting pairings and applying the word bound before taking the limit. Separate atoms use disjoint sets of qubits. This proves the assertion for finite sums. The denominator is at least $2\cosh|h|$ by convexity of the log trace in the coupling and zero derivative at zero. The ordered series with prescribed marks is absolutely bounded by $2e^{|h|+C\|W\|_1}$ at kernel $W$, and continuous for the $L^1$ norm by telescoping products of pairs. The assertions thus pass to physical limits.
+
+Consequently every fixed positive-order field derivative of $\phi$ is bounded uniformly in $h$, and the first thermal derivative in $J$, with any fixed number of field derivatives, is bounded by $C\|J\|$. Indeed such derivatives insert static marks and a pair against $J/2$ and differentiate the denominator. In particular $|\nabla_h\phi|\le1$. A signed insertion is valid also at a boundary of the physical cone by differentiating the ordered series. For example the bound on the series relative to the physical lower bound gives a neighborhood of zero insertion, uniform in $h$, where the log and its derivatives are defined.
+
+The remaining field functions on every finite grid have uniform positive-order derivative bounds. To see this, write $u_j$ for consecutive masses and $f_j$ for the remaining log functions evaluated after each increment. With all increments held fixed and only the entering field differentiated, the positive-order derivatives of the log density are the sums of $u_j$ times the corresponding differences of derivatives of $f_j$. Their absolute values are bounded by twice the maximum of those derivatives by summation by parts. The gradient is the tilted expectation of the terminal gradient. Inductively differentiate this expectation using the density bound of the preceding orders. This proves the assertion also on every suffix.
+
+\begin{lemma}\label{le:rv-bv}
+On a finite grid with any horizon at most one, perturb the terminal function by $t g$, with $g$ and its first derivatives bounded. Write a dot for the derivative at zero. Then
+\begin{equation}\label{eq:rv-BV}
+              \|\dot R\|_\infty+\TV(\dot R)\le C\|g\|_{C_b^1}.
+\end{equation}
+The same bound with a constant $C$ holds for the derivative of $R$ in an entering field of unit speed. Further, $\|\cT\|_\infty+\TV(\cT)\le C$ in operator norm.
+\end{lemma}
+
+\begin{proof}
+Assume $\|g\|_{C_b^1}\le1$. Under the original tilted walk let $\E_j$ condition just after increment $j$. Write $G$ for the terminal gradient, $m_j=\E_j G$, $g_j=\E_j g$, and let $*$ be the final index. Holding the coordinates of the field history fixed during differentiation, the log derivative of the prefix density is
+\begin{equation*}
+        S_j:=\sum_{\ell\le j}u_\ell(g_\ell-g_{\ell-1}).
+\end{equation*}
+This is a martingale bounded by $2$ by summation by parts. With $n_j:=\E_j(\nabla g+G S_*)$, differentiation of the conditional mean gives $\dot m_j=n_j-m_j S_j$. Including the prefix derivative,
+\begin{equation*}
+              \dot R_j=\E\big[n_jm_j^\top+m_j n_j^\top-m_jm_j^\top S_j\big].
+\end{equation*}
+For a product of two or three bounded scalar martingales, expand the increments about the previous values. Terms linear in an increment have zero expectation. The absolute sum of the expectations of the remaining terms is bounded by Cauchy--Schwarz, since $\sum_j\E|\Delta Z_j|^2\le\E|Z_*|^2$ for each martingale $Z$. This proves \eqref{eq:rv-BV}. An entering field derivative corresponds to the terminal test given by the directional field derivative.
+
+For the last assertion use the differentiated update
+\begin{equation*}
+             H_{j-1}=\E_{j-1}H_j+u_j\E_{j-1}
+                  [(m_j-m_{j-1})(m_j-m_{j-1})^\top].
+\end{equation*}
+Thus $\sum_j\E|\E_{j-1}\Delta H_j|\le1$ by orthogonality. Expanding the difference of $\E|H_j|^2$ and summing gives $\sum_j\E|\Delta H_j|^2\le C$, using boundedness of $H_j$. In the product $H_j B H_j$ the linear terms are therefore bounded in summed expectation by the drift estimate and the quadratic ones by the last bound, all uniformly for $|B|\le1$. This proves the assertion.
+\end{proof}
+
+For two inputs write $\Delta U:=U_1-U_0$, $\Delta V:=V_1-V_0$ and similarly for the responses. The two endpoint kernels need only be physical after their respective endpoint covariances are subtracted. In particular the segment between the pairs is feasible.
+
+\begin{proposition}\label{pr:rv-cut}
+For almost every cut $u$ one has
+\begin{align}
+ |\Delta R(u)-\cT_{0,u}\Delta V(u)|
+    &\le C\big(\|\Delta U\|+\weak{\Delta V}+|\Delta V(u)|^2\big),\label{eq:rv-local}\\
+ \|\Delta\cT_u\|_{\op}
+    &\le C\big(\|\Delta U\|+\|\Delta V\|_1+|\Delta V(u)|\big).
+            \label{eq:rv-T}
+\end{align}
+Here $\cT_{0,u}$ is taken at the first input. Moreover the mass derivatives satisfy
+\begin{equation}\label{eq:rv-der}
+             R'(u)=\cT_u V'(u)\quad\text{for almost every }u.
+\end{equation}
+The thermal response satisfies
+\begin{equation}\label{eq:rv-mean}
+ \|\Delta(X+\ii Y)\|\le C(\|\Delta U\|+\weak{\Delta V}).
+\end{equation}
+More precisely $\Delta(X+\ii Y)$ is a sum of a term bounded by $C\weak{\Delta V}$ in $L^2$ and a term bounded by $C\|\Delta U\|$ in lag Lipschitz norm. The contribution of the path variation to $\int_0^1\Delta R(u)\dd u$ along the segment is bounded by $C\weak{\Delta V}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. The suffix and the prefix.}
+On a common finite grid consider a variation $(J,D)$ in $(U,V)$. The first derivative is
+\begin{equation}\label{eq:rv-grad}
+     \dot\Psi=\tfrac12[X+\ii Y,J]-\tfrac12\int_0^1 R(v):D(v)\dd v .
+\end{equation}
+
+Indeed, at an increment of mass $v$ a variation of its covariance contributes one half the expected later Hessian plus $v/2$ times the expected later gradient square, contracted against that variation. This follows from the heat equation. Adjacent coefficients telescope by the conditional Hessian identity from Lemma~\ref{le:rv-bv}. At the terminal step the pair change $-D(1-)$ cancels the remaining endpoint term by Gaussian differentiation inside the trace. A thermal change inserts the marked pair against $J/2$, giving the first term. All calculations can first add arbitrarily small positive definite increments to the segment, also adding their sum to $U$, and then pass to the limit on this fixed grid.
+
+At a cut $u$ write $F(h)$ for the remaining field function and $m=\nabla F$, $H=\nabla^2 F$. Put $B:=D(u)$ and
+\begin{equation*}
+        W_B:=\tfrac12 B:(H+u mm^\top),\qquad
+        L_B g:=\tfrac12 B:\nabla^2g+u(Bm)\cdot\nabla g .
+\end{equation*}
+Write $\E_{u,h}$ for the tilted suffix. The same summation by parts on it gives
+\begin{equation}\label{eq:rv-suffix}
+ \dot F(h)=-W_B(h)+E(h),\qquad
+ E(h):=\E_{u,h}\D_W\phi[J]
+       -\tfrac12\int_u^1 \E_{u,h}[m_v m_v^\top]:D(v)\dd v .
+\end{equation}
+Here $\phi$ and its kernel derivative are evaluated at the original terminal kernel and terminal field. To see the coefficient at the initial cut, the increment at the first later mass $r$ is decreased by $B$ and its derivative coefficient equals $(H+r mm^\top)/2$ at the cut. On $(u,r)$ the second moment in \eqref{eq:rv-suffix} is $mm^\top$, giving the rest of that coefficient. A cut after the last increment uses $r=1$ and the terminal compensation. Thus the formula covers every cell.
+
+Uniformly in the cut, \eqref{eq:rv-pair} and Lemma~\ref{le:rv-bv} give
+\begin{equation}\label{eq:rv-E}
+        \|E\|_{C_b^1}\le C(\|J\|+\weak D)
+  \quad\text{and}\quad
+        \|E\|_{C_b^2}\le C(\|J\|+\|D\|_1).
+\end{equation}
+For the first bound the second moment in the suffix is itself increasing, of trace at most one, and its field derivative has bounded variation by that lemma. For the second bound differentiate the tilted suffix expectation twice and use the uniform derivative bounds before that lemma.
+
+For a smooth bounded scalar test $g$ at the cut, which may itself vary, add $t g$ to $F$ in the prefix. Write $\E^{(t)}$ for the resulting prefix law and $R^{(t)}(v)$ for its second moment before the cut. The variation of this modified prefix value is
+\begin{equation*}
+  \E^{(t)}[\dot F+t\dot g+W_B(F+tg)]
+        -\tfrac12\int_0^u R^{(t)}(v):D(v)\dd v ,
+\end{equation*}
+where $W_B(F+tg)$ uses the derivatives of $F+t g$ in place of those of $F$. This follows by the same summation with fixed horizon $u$ and no terminal compensation. The derivative in $t$ at zero of the value itself is $\E g$. Exchanging the two derivatives and using \eqref{eq:rv-suffix}, we obtain
+
+\begin{equation}\label{eq:rv-prefix}
+ \frac{\mathrm d}{\mathrm d\theta}\E g=
+ \E[\dot g+L_B g]+\left.\partial_t\E^{(t)} E\right|_{t=0}
+       -\tfrac12\int_0^u\left.\partial_t R^{(t)}(v)\right|_{t=0}:D(v)\dd v ,
+\end{equation}
+where $\theta$ denotes the variation parameter. In the middle term the test $E$ is held fixed. The derivative of the prefix log density is bounded by $2\|g\|_\infty$ by summation by parts. By \eqref{eq:rv-E}, Lemma~\ref{le:rv-bv} and \eqref{eq:rv-pair}, the last two terms cost at most $C\|g\|_{C_b^1}(\|J\|+\weak D)$.
+
+\emph{Step 2. The localized coefficient.}
+For $g=mm^\top$ entrywise, $L_Bm=\nabla W_B$ and $\dot m=-\nabla W_B+\nabla E$ by \eqref{eq:rv-suffix}. The product formula yields
+\begin{equation*}
+          \dot g+L_B g=H B H+(\nabla E)m^\top+m(\nabla E)^\top.
+\end{equation*}
+Consequently
+\begin{equation}\label{eq:rv-inline}
+       |\dot R(u)-\cT_u D(u)|\le C(\|J\|+\weak D).
+\end{equation}
+Integrating in $u$, the first term from $\cT$ costs at most $C\weak D$ by Lemma~\ref{le:rv-bv} and \eqref{eq:rv-pair}. This gives the assertion on the path contribution to the integrated response by linearity in the two simultaneous variations. In \eqref{eq:rv-prefix} with $g=H P H$ entrywise and $|P|\le1$, no cancellation is needed. Its explicit derivative is bounded by $C(|B|+\|E\|_{C_b^2})$, and $L_Bg$ is bounded by $C|B|$. This gives \eqref{eq:rv-T} by \eqref{eq:rv-E} and integration on the segment.
+
+Integrate \eqref{eq:rv-inline} with $(J,D)=(\Delta U,\Delta V)$ along the entire segment. Replacing $\cT$ there by its initial value costs at most
+\begin{equation*}
+ C|D(u)|\big(\|J\|+\|D\|_1+|D(u)|\big)
+          \le C'\big(\|J\|+\weak D+|D(u)|^2\big).
+\end{equation*}
+Indeed $D$ has uniformly bounded supremum norm and total variation by the endpoint trace bounds, and $\|D\|_1^2\le\|D\|^2\le C\weak D$ by \eqref{eq:rv-pair}. This proves \eqref{eq:rv-local} on grids.
+
+\emph{Step 3. The thermal response.}
+Differentiate \eqref{eq:rv-grad} in a thermal direction $J_*$ at fixed path. Equivalently differentiate the response $[X+\ii Y,J_*]/2$ in the original variation. The contribution of $D$ is
+\begin{equation*}
+   -\tfrac12\int_0^1 \D_U R(v)[J_*]:D(v)\dd v ,
+\end{equation*}
+bounded by $C\|J_*\|\weak D$ by \eqref{eq:rv-pair} and Lemma~\ref{le:rv-bv} for the terminal test $\D_W\phi[J_*]$. The bilinear contraction has the same dual norm as the usual Hilbert product, by conjugating the test.
+
+For the contribution of $J$, the terminal ratio $C_{\rm term}(l)$ and its derivative with kernel insertion $J$ have lag Lipschitz norms bounded respectively by $C e^{C|h|}$ and $C e^{C|h|}\|J\|$ at terminal field $h$. In the ordered series expand also the field propagators. Moving the prescribed mark across an interval of length $\epsilon$ changes the order only if an integrated endpoint or field mark is in that interval. Integrating the partner of a pair first gives a factor $\epsilon\|W\|_1$ or $\epsilon\|J\|_1$ for that pair. For a field insertion the factor is bounded by $C\epsilon|h|$. Summing over the possible marks costs only a polynomial in the expansion orders. Summing the absolute series and using the lower bound for the denominator proves the claim, including after quotient differentiation. At the lag endpoints use the one-sided versions.
+
+For each fixed vector $v$ the conditional expectation of $e^{v^\top G_D}$ under a tilted increment of covariance $D$ is at most $\exp(v^\top Dv/2+|Dv|)$ by a Gaussian shift and the field Lipschitz bound. Iteration and the trace bound give all fixed exponential moments of the terminal field uniformly. The derivative of the full log density in $J$ is bounded by $C\|J\|$ by the proof of Lemma~\ref{le:rv-bv}. Thus averaging preserves the asserted lag Lipschitz estimate for the $J$ part. Integration on the segment proves \eqref{eq:rv-mean} with its stated decomposition.
+
+\emph{Step 4. Variation in mass and passage to limits.}
+For consecutive cuts spanning one increment of trace $t$ and covariance $A$, the tilted centered field increment has conditional covariance $A+O(t^{3/2})$. Indeed the tilted density relative to the Gaussian differs from one by $O(\sqrt t)$ in every fixed $L^p$ norm by the Lipschitz bound and Gaussian exponential moments. The conditional mean of the increment is then $O(t)$ and the conditional fourth moment is $O(t^2)$. Taylor expansion of the later gradient about the entering field, with its bounded second derivatives, gives
+\begin{equation*}
+ \E_{j-1}[(\Delta m_j)(\Delta m_j)^\top]
+             =H_{j-1} A H_{j-1}+O(t^{3/2}).
+\end{equation*}
+Here the later Hessian at the entering field differs by $O(\sqrt t)$ from $H_{j-1}$ by the conditional Hessian identity and the uniform field derivative bounds. Also $\E_{j-1}|\Delta H_j|^2\le C t$ and $|\E_{j-1}\Delta H_j|\le C t$. Expanding two Hessians as in Lemma~\ref{le:rv-bv} gives $\|\cT_j-\cT_{j-1}\|_{\op}\le C t$. Summation between two cuts $u<v$ and orthogonality of the gradient increments now give
+\begin{equation}\label{eq:rv-time}
+      |R(v)-R(u)-\cT_u(V(v)-V(u))|
+             \le C(\tr(V(v)-V(u)))^{3/2},
+\end{equation}
+using the uniform total trace bound for the quadratic error from changing $\cT$.
+
+Round masses to common grids with mesh tending to zero, using only masses below one and preserving total covariances. For a $C$-Lipschitz terminal function the value error is at most $C^2\tr V(1-)$ times half the mesh size. Indeed the derivative of one update in its mass is the relative entropy of the tilt divided by the squared mass. The Gaussian logarithmic Sobolev inequality bounds it by half the squared Lipschitz constant times the trace of the increment, and earlier steps contract the uniform distance. The same estimate holds on suffixes and after a smooth bounded test is inserted at a cut kept fixed in rounding. By the uniform field derivative bounds, first and second field derivatives of suffix values converge uniformly by finite differences. To test products of such derivatives under the prefix, fix the test from one approximant and differentiate the prefix value with respect to its coefficient at zero. The second derivative in the coefficient is bounded by the squared supremum norm of the test, by the mass-weighted conditional variance identity as in Lemma~\ref{le:rv-bv}. The expectations thus converge by secants and uniform approximation. This gives convergence of $R$ and $\cT$ at continuity cuts of $V$. The same argument for bounded terminal marks gives convergence of the thermal response in $L^2$ by bounded convergence. Consequently \eqref{eq:rv-local}, \eqref{eq:rv-T} and \eqref{eq:rv-time} pass to common continuity cuts, and \eqref{eq:rv-mean} with its decomposition passes using compactness of a bounded lag Lipschitz ball. The primitive norm is continuous in $L^1$. Right limits specify the versions at jumps by the bounds from Step 4. Dividing \eqref{eq:rv-time} by $v-u$ and using almost everywhere differentiability of monotone paths gives \eqref{eq:rv-der}. The estimate on the integrated path contribution also holds in every subsequential limit of the two contributions, since it is uniform on the approximants.
+\end{proof}
+
+\section{A stability estimate at almost every cut}
+
+For each member of the population let $\cT_{\omega,u}$ act separately on the species as in \eqref{eq:rv-map}. It is a self-adjoint operator on the weighted matrix space. It preserves the positive semidefinite order since it averages congruences by real symmetric matrices. In particular $\cT_{\omega,u}L$ is self-adjoint for the scalar product $\ip x y_L:=\ip x{Ly}$ on this finite-dimensional space.
+
+\begin{lemma}\label{le:rv-gap}
+There is $\gamma>0$ depending only on $S,k_0$ and the number of species such that for almost every $u$,
+\begin{equation}\label{eq:rv-majority}
+       \PPb\left(\left\|s\cT_{\omega,u} L\right\|_{L\to L}
+                              \le 1-\gamma\right)\ge3/4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Fubini and \eqref{eq:rv-der}, for almost every $u$ the individual derivatives $A_\omega:=R_\omega'(u)$ exist almost surely and satisfy
+\begin{equation*}
+       A_\omega=\cT_{\omega,u}(q'(u)+s L A_\omega).
+\end{equation*}
+Fix such a cut where $\eta,M,q$ are also differentiable. By Fatou's lemma applied to the right difference quotients in a countable dense set of quadratic forms, $\Avg A_{\omega,i}\preceq M_i'(u)$ for each species. Only this inequality is used. In particular a singular part of a random path can contribute to the derivative of the average.
+
+Write $P_i:=M_i'(u)$ and let $P_i^\dagger$ be its Moore--Penrose inverse. Since the $A_{\omega,i}$ are positive semidefinite, each vanishes on $\ker P_i$ almost surely. If $m$ is the number of species, then
+\begin{equation*}
+        \Avg\sum_i\tr(P_i^\dagger A_{\omega,i})
+                     \le\sum_i\tr(P_i^\dagger P_i)\le 3m .
+\end{equation*}
+On an event of probability at least $3/4$, this sum is at most $12m$. On that event, for each species the positive matrix $(P_i^\dagger)^{1/2}A_{\omega,i}(P_i^\dagger)^{1/2}$ has norm at most $12m$. Conjugating back by $P_i^{1/2}$ and using the kernel inclusion gives $A_{\omega,i}\preceq12m P_i$, also if $P_i=0$. Thus \eqref{eq:rv-strong} gives
+\begin{equation*}
+ q'(u)=\eta'(u)+k L M'(u)\succeq
+                   \alpha\bfI+c L A_\omega,\qquad c:=k_0/(12m).
+\end{equation*}
+Choose $\varepsilon>0$ so small that $(S+c)\varepsilon L\bfI\preceq\alpha\bfI$, and set $P:=A_\omega+\varepsilon\bfI$. Positivity gives
+\begin{equation*}
+       (s+c)\cT_{\omega,u} L P\preceq A_\omega\preceq P.
+\end{equation*}
+Thus $(s+c)\cT_{\omega,u} L$ has norm at most one for $|D|_P:=\inf\{t\ge0:-tP\preceq D\preceq tP\}$ by order preservation. Its eigenvalues have modulus at most one. Self-adjointness for the $L$ scalar product gives \eqref{eq:rv-majority} with $\gamma:=c/(S+c)$.
+\end{proof}
+
+For a pair $\omega,\omega'$ write $\Delta$ for the first minus the second and set
+\begin{equation*}
+                  Z_{\omega,\omega'}:=\|\Delta U\|+\weak{\Delta R}.
+\end{equation*}
+
+\begin{lemma}\label{le:rv-small}
+For fixed constants $\epsilon>0,C<\infty$ depending only on the data of Theorem~\ref{th:rv-main}, and for almost every cut and pair, one has
+\begin{equation}\label{eq:rv-small}
+   |\Delta R(u)|\le C Z_{\omega,\omega'}
+\end{equation}
+whenever $\omega$ satisfies the event in \eqref{eq:rv-majority} at $u$ and $|\Delta R(u)|\le\epsilon$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:rv-local} with initial input $\omega$. By \eqref{eq:rv-fixed}, $\Delta V=s L\Delta R$. Summing the one-species estimates and using the fixed positive weights gives
+\begin{equation*}
+     |(I-s\cT_{\omega,u}L)\Delta R(u)|
+                    \le C_1\big(Z_{\omega,\omega'}+|\Delta R(u)|^2\big).
+\end{equation*}
+
+On the event in \eqref{eq:rv-majority}, the inverse of $I-s\cT_{\omega,u}L$ has norm at most $1/\gamma$ in the $L$ metric, hence at most some $C_2$ in the original metric. Choose $\epsilon$ with $C_1 C_2\epsilon\le1/2$ and absorb the squared term. The almost everywhere qualification follows by Fubini.
+\end{proof}
+
+\section{Conditional means and large differences}\label{sec:rv-large}
+
+The next estimate only uses monotonicity, boundedness and the definition \eqref{eq:rv-gap}. We keep the normalizations of Section~\ref{sec:rv-setting}.
+
+\begin{lemma}\label{le:rv-large}
+For every $a>0$,
+\begin{equation}\label{eq:rv-large}
+         \int_0^1\PPb\big(|R_\omega(u)-M(u)|>a\big)\dd u\le C_a \ell(d).
+\end{equation}
+Also, for every $b>0$,
+\begin{equation}\label{eq:rv-prim}
+       \Avg\weak{R_\omega-M}^2\le b\Var R_\omega+C_b\ell(d).
+\end{equation}
+Here constants may depend on the species and weights.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Large differences.}
+For a species index $i$ and a real unit vector $v$ let $r_\omega(u):=v^\top R_{\omega,i}(u)v$ and $m(u):=\Avg r_\omega(u)$. These increasing functions take values in $[0,1]$. For every event $A$ of positive probability, \eqref{eq:rv-gap} implies
+\begin{equation*}
+      \PPb(A)\int_0^1\big(\E[r_\omega(t)\mid A]-m(t)\big)^2\dd t\le d/\pi_i.
+\end{equation*}
+Fix $h>0$ and divide the interval of masses into the level intervals of $m$ given by a partition of $[0,1]$ into value intervals of length at most $h/2$. Use disjoint half-open intervals with a closed last endpoint.
+
+On such a mass interval with endpoints $l,r$, take $u\in(l,r)$ and the event $A_u:=\{r_\omega(u)-m(u)>h\}$. On $A_u$ and for $u<t<r$,
+\begin{equation*}
+                 r_\omega(t)-m(t)>h/2
+\end{equation*}
+by monotonicity of $r_\omega$ and the bound on the oscillation of $m$. Consequently
+\begin{equation*}
+                 \PPb(A_u)\le\min\left(1,\frac{4d}{\pi_i h^2(r-u)}\right).
+\end{equation*}
+For the opposite inequality $r_\omega(u)-m(u)<-h$ use $l<t<u$ and replace $r-u$ by $u-l$. For $z>0$, the integral of $\min(1,z/t)$ over $(0,1)$ is $z(1+\log(1/z))$ if $z\le1$, and one otherwise. The integral vanishes at $z=0$. Summing the bounds over the finite partition gives \eqref{eq:rv-large} for this quadratic form with changed constants. In every species take $v$ from the coordinate vectors and the normalized sums of two distinct coordinate vectors. These forms span the symmetric matrices, so a finite union with some $h$ proportional to $a$ gives \eqref{eq:rv-large}.
+
+\emph{Step 2. The primitive.}
+For any fixed unit $L^2$ test $g$ let $Z:=\langle R_\omega-M,g\rangle$. We have $|Z|\le2$. Applying \eqref{eq:rv-gap} on the two events $Z>t$ and $Z<-t$ gives
+\begin{equation*}
+         \PPb(|Z|>t)\le\min(1,2d/t^2),\qquad t>0 .
+\end{equation*}
+Hence $\E Z^2\le C\ell(d)$ by integrating $2t\PPb(|Z|>t)$ up to two. Take the finitely many primitives at the points $j/n$ for $0\le j\le n$ in a fixed orthonormal basis of the species matrix space. These are tests of norm at most one.
+
+For any path $D$, the primitive differs from its value at the preceding grid point by at most $n^{-1/2}\|D\|$ by Cauchy--Schwarz. Thus
+\begin{equation*}
+   \Avg\weak{R_\omega-M}^2\le C n\ell(d)+\frac2n\Var R_\omega .
+\end{equation*}
+Choosing $2/n\le b$ gives \eqref{eq:rv-prim}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rv-main}]
+For each cut in Lemma~\ref{le:rv-gap}, let $G_u$ be the event there. Write $\E_2$ for the expectation over two independent population members and use the notation of Lemma~\ref{le:rv-small}. Since for each deterministic $P$,
+$\Avg |R_\omega(u)-P|^2\ge\Avg |R_\omega(u)-M(u)|^2$, we have
+\begin{align*}
+   \tfrac34\Avg|R_\omega(u)-M(u)|^2
+    &\le \E_2\one_{\{\omega\in G_u\}}|\Delta R(u)|^2\\
+    &\stackrel{\mathrm{L.\,\ref{le:rv-small}}}{\le}
+          C^2\E_2 Z_{\omega,\omega'}^2+4\PPb^{\otimes 2}(|\Delta R(u)|>\epsilon).
+\end{align*}
+If the last event holds, at least one of the two members is farther than $\epsilon/2$ from $M(u)$. Integration in $u$ and \eqref{eq:rv-large} give
+\begin{equation}\label{eq:rv-averaged}
+       \Var R_\omega\le C_3\big(\ell(d)+\Var U_\omega+
+                           \Avg\weak{R_\omega-M}^2\big).
+\end{equation}
+Choose $b$ in \eqref{eq:rv-prim} with $C_3 b\le1/2$ and absorb that term. This gives \eqref{eq:rv-main}.
+
+Under \eqref{eq:rv-thermal}, conditioning on one fixed member with finite thermal norm gives square integrability of $U_\omega$, since $R_\omega,Y_\omega$ are bounded. Further,
+\begin{equation*}
+  \Var U_\omega=\tfrac12\E_2\|\Delta U\|^2\le
+       A_0^2\big(4\Avg\weak{R_\omega-M}^2+2\Var Y_\omega\big).
+\end{equation*}
+Apply this to \eqref{eq:rv-averaged}, choose $C_3(1+4A_0^2)b\le1/2$ and use \eqref{eq:rv-prim}. This proves \eqref{eq:rv-final}.
+\end{proof}
+
+\section{Weak species and the primitive norm}\label{sec:rv-probe}
+
+We give a version of the weak field argument of \textup{[\BookPlace{A154-s2}{A154}, Section 2]} for the primitive norm \eqref{eq:rv-weak}. We include the details because the $L^2$ norm of the path cannot be used in place of its primitive in the absorption in \eqref{eq:rv-averaged}.
+
+Fix $\epsilon_0\ge0$. Use species $i=0,\ldots,n$ and the operator
+\begin{equation}\label{eq:rv-design}
+    (L D)_i:=\sum_j\pi_j(c_i c_j+\lambda\one_{i=j})
+                         \big(D_j+\epsilon_0\tr(D_j)I_3\big),
+       \qquad c_0=1,\quad c_i=\xi\quad(i>0),
+\end{equation}
+where $\lambda>0$ and $0<\xi<1$. Extend this operator to thermal kernels entrywise in lag. The trace term is zero on purely skew matrices. The operator is self-adjoint positive definite because it is the product of commuting positive definite maps on species and matrix entries. On species the form is a rank-one square plus $\lambda\sum_i\pi_i^2 |D_i|^2$. Equation \eqref{eq:rv-strong} holds by the nonnegative trace term and positive species coefficients.
+
+For fixed $h$ let $C_h$ be the free two-mark function at field $h$, with zero kernel. Set $m_h:=h\tanh(|h|)/|h|$ away from zero and $m_0:=0$. Define
+\begin{equation}\label{eq:rv-B}
+       \cB_h J:=\tfrac12\big(m_h(\nabla_h[C_h,J])^\top+
+                                      (\nabla_h[C_h,J])m_h^\top\big),
+       \qquad \cB_{\pm h}:=\tfrac12(\cB_h+\cB_{-h}).
+\end{equation}
+
+\begin{lemma}\label{le:rv-free}
+For a single species with fixed bounded entering field $\pm h$ averaged fairly, if both inputs have $\|U\|_1+\tr V(1-)\le\epsilon$, then
+\begin{equation}\label{eq:rv-free}
+ \left|\int_0^1\Delta R(u)\dd u-\cB_{\pm h}\Delta U\right|
+       \le C\weak{\Delta V}+\tau(\epsilon)\|\Delta U\|,\qquad
+               \lim_{\epsilon\downarrow0}\tau(\epsilon)=0 .
+\end{equation}
+The maps $\cB_{\pm h}$ on any dense list of fields in $0<|h|<1$ separate the real symmetric even kernels.
+\end{lemma}
+\begin{proof}
+For \eqref{eq:rv-free} work first on a grid and one entering sign. By Step 2 of Proposition~\ref{pr:rv-cut}, the integrated path contribution costs at most $C\weak{\Delta V}$. Along the segment, the terminal field converges to $h$ in $L^2$ uniformly as $\epsilon$ tends to zero. Indeed for an increment $D$ the conditional Gaussian shift estimate in Step 3 there gives absolute conditional mean at most $\tr D$ by differentiation at zero. The conditional second moment is bounded by $C\tr D$ by the same tilted Lipschitz estimate as in Step 4 there. Add the drifts and use orthogonality of the centered increments.
+
+For $\|J\|\le1$ the terminal gradient and its derivative in $J$ converge in $L^2$ to $m_h$ and $\nabla_h[C_h,J]/2$, respectively, uniformly in $J$. This follows from the field derivative bounds and the ordered series bound on an additional pair of size $\|U-V(1-)\|_1\le C\epsilon$. The conditional means converge uniformly in the cut in $L^2$ by contraction. In differentiating these means the log density derivative on a suffix is bounded by a constant and has zero conditional expectation. Subtracting $m_h$ from the terminal gradient thus makes its contribution tend uniformly to zero. The same argument for the prefix with $m_hm_h^\top$ subtracted shows that the thermal derivative of the cut response differs uniformly from $\cB_h J$ by a quantity tending to zero. Integration on the segment, averaging the signs and using the step convergence in Proposition~\ref{pr:rv-cut} proves \eqref{eq:rv-free}.
+
+For separation, write $h=r e$ with $r>0$ and $|e|=1$. Multiplying Pauli matrices in a field eigenbasis gives, for real symmetric $J$,
+\begin{equation*}
+       [C_h,J]=e^\top\left(\int_0^1 J(l)\dd l\right)e+
+       \int_0^1 \frac{\cosh(r(1-2l))}{\cosh r}(I-ee^\top):J(l)\dd l .
+\end{equation*}
+Indeed the component along $e$ commutes with the field and the two perpendicular components switch the two eigenvalues. The symmetric cross terms vanish. The function is even in $h$, so $\cB_{\pm h}J=\cB_h J$. For $m_h\ne0$ the map $z\mapsto m_h z^\top+z m_h^\top$ is injective by evaluation on $m_h$. Thus vanishing of the tests on the dense list implies that the displayed function has zero gradient throughout the punctured ball. It is constant there, and then along every ray for all $r>0$ by real analyticity.
+
+Letting $r$ tend to infinity removes the integral by dominated convergence and identifies the first term with that constant. The integral therefore vanishes identically. The matrices $I-ee^\top$ span the symmetric matrices, since a symmetric matrix orthogonal to all of them has all quadratic forms on unit vectors equal to its trace and must be zero. Multiply by $\cosh r$ and differentiate at zero. Every entry of $J$ has all even moments about $1/2$ equal to zero. Density of even polynomials in the even $L^2$ subspace proves $J=0$.
+\end{proof}
+
+Take the main species of weight $\pi_0\ge1/2$ and zero entering field. In all others take the first $n$ fields of a dense list as in Lemma~\ref{le:rv-free}, with signs averaged fairly. In \eqref{eq:rv-design} let $n$ tend to infinity, $\xi$ tend to zero and $\lambda=o(\xi)$, with the positive weights otherwise arbitrary. Fix $0<K_0\le K_1<\infty$. Use the common input equations
+\begin{equation}\label{eq:rv-thermal-fixed}
+       U_\omega=U_*+K L X_\omega+\ii s L Y_\omega,\qquad
+       V_\omega=q+s L R_\omega,\qquad
+       K_0\le K\le K_1,\quad 0\le s\le S .
+\end{equation}
+Take a fixed uniform bound on $\|U_{\omega,0}\|_1+\tr V_{\omega,0}(1-)$ and a bound tending to zero on $\|U_{\omega,i}\|_1+\tr V_{\omega,i}(1-)$ for all $i>0$.
+
+\begin{theorem}\label{th:rv-weak}
+For every sufficiently late fixed design in this sequence there is a finite $A_0$ such that all pairs satisfying \eqref{eq:rv-thermal-fixed} in the indicated ranges satisfy \eqref{eq:rv-thermal}. In particular for these designs, \eqref{eq:rv-final} holds whenever \eqref{eq:rv-fixed} is also satisfied.
+\end{theorem}
+
+\begin{proof}
+It suffices to bound $\max_i\|\Delta X_i\|$ by a design-dependent constant times $\weak{\Delta R}+\|\Delta Y\|$, by \eqref{eq:rv-thermal-fixed}. Suppose no such finite bound exists at infinitely many designs. On this subsequence take violating pairs with $b:=\max_i\|\Delta X_i\|>0$ and
+\begin{equation*}
+                \max_i(\weak{\Delta R_i}+\|\Delta Y_i\|)\le \xi^2 b .
+\end{equation*}
+Indeed in each fixed design the weights are positive and the list finite, so violation by an arbitrarily large factor permits this coordinatewise bound. All constants in the following estimates are uniform on this subsequence.
+
+The row sums in \eqref{eq:rv-design} without the fixed matrix factor are bounded, and for $i>0$ they are at most $\xi+\lambda$. Thus
+\begin{equation*}
+       \max_i\weak{\Delta V_i}\le C\xi^2 b,\qquad
+       \|\Delta U_0\|\le C b,\qquad
+       \max_{i>0}\|\Delta U_i\|\le C\xi b .
+\end{equation*}
+Equation \eqref{eq:rv-mean} implies $\max_{i>0}\|\Delta X_i\|\le C\xi b$, so that the main species realizes the maximum for all sufficiently late designs. The decomposition in Proposition~\ref{pr:rv-cut} shows that $\Delta X_0/b$ differs by $O(\xi^2)$ in $L^2$ from a function in a fixed lag Lipschitz ball. After extraction there exist a real symmetric even kernel $J$, a number $\pi\ge1/2$ and $K_*\ge K_0$ with
+\begin{equation*}
+  \lim_{n\to\infty}\|\Delta X_0/b-J\|=0,\qquad
+   \|J\|=1,\qquad
+   \lim_{n\to\infty}\pi_0=\pi,\qquad \lim_{n\to\infty}K=K_* .
+\end{equation*}
+
+For each fixed $i>0$, \eqref{eq:rv-design} and \eqref{eq:rv-thermal-fixed} then give
+\begin{equation*}
+      \lim_{n\to\infty}
+       \left\|\frac{\Delta U_i}{\xi b}-K_*\pi\big(J+\epsilon_0\tr(J)I_3\big)\right\|=0,
+\end{equation*}
+since $\lambda/\xi$ tends to zero. But the primitive norms of both $\Delta R_i/(\xi b)$ and $\Delta V_i/(\xi b)$ tend to zero. Using \eqref{eq:rv-free} and taking the limit forces $\cB_{\pm h_i}(J+\epsilon_0\tr(J)I_3)=0$ for every field on the list. By Lemma~\ref{le:rv-free}, $J+\epsilon_0\tr(J)I_3=0$. Taking traces and using $1+3\epsilon_0>0$ yields $J=0$, a contradiction.
+\end{proof}
+
+
+Suppose in addition that $U_*$ is real and all field laws are invariant under sign change. In the skew thermal space choose any dense linear span of odd lag functions. For example one can use arbitrary skew matrices times $\sinh(\tau(1/2-l))/\cosh(\tau/2)$ for a dense list of positive $\tau$. Density follows by analytic continuation against an orthogonal test and differentiation at $\tau=0$, which gives all odd monomials about $1/2$.
+
+\begin{corollary}\label{co:rv-imag}
+For a fixed design in Theorem~\ref{th:rv-weak} there is a finite-dimensional projection $\Pi$ onto such functions, used separately in each species, so that with
+\begin{equation*}
+          d_Y:=\sup_{\PPb(A)>0}\PPb(A)\|\Pi\E[Y_\omega\mid A]\|^2
+\end{equation*}
+we have
+\begin{equation*}
+      \Var R_\omega+\Avg\|Y_\omega\|^2\le C\big(\ell(d)+\ell(d_Y)\big).
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Compare $U_\omega$ to its conjugate at the same $V_\omega$. Antiunitary spin reversal sends each Pauli matrix to its negative. Conjugation of the ordered series together with the field sign change therefore conjugates the normalized two-mark response and leaves the gradient second moment unchanged. The centered Gaussian increments permit simultaneous change of their signs, with the entering sign also averaged. Since the two total kernels differ by $2\ii s L Y_\omega$, the lag Lipschitz part of Proposition~\ref{pr:rv-cut} with $\Delta V=0$ gives
+\begin{equation*}
+        \|Y_\omega\|_{\Lip}\le C\|Y_\omega\| .
+\end{equation*}
+Thus the normalized nonzero factors are relatively compact in $L^2$. Approximate a finite net by the indicated dense span and take the orthogonal projection $\Pi$ onto a finite subspace so that $\|\Pi Y_\omega\|\ge\|Y_\omega\|/2$ for all members.
+
+Each real coordinate of $\Pi Y_\omega$ in a fixed orthonormal basis is bounded uniformly by the normalized mark bound. Its tail above absolute level $t>0$ has probability at most $\min(1,2d_Y/t^2)$ by taking the positive and negative tail events in the definition of $d_Y$. Integrating as in Step 2 of Lemma~\ref{le:rv-large} and summing over the finite coordinates gives $\Avg\|Y_\omega\|^2\le C\ell(d_Y)$. Use \eqref{eq:rv-final}.
+\end{proof}
+
+\begin{remark}
+To apply \eqref{eq:rv-final} to a pressure comparison, a bound on the conditional means in \eqref{eq:rv-gap} is required for all measurable subpopulations of positive mass. It suffices to compare a set of mass at most $1/2$ to its complement. Indeed, writing $p:=\PPb(A)$ and $M_A:=\E[R_\omega\mid A]$ for $0<p<1$, we have
+\begin{equation*}
+            p\|M_A-M\|^2=p(1-p)^2\|M_A-M_{A^c}\|^2.
+\end{equation*}
+For $p>1/2$ this is bounded by the corresponding expression for $A^c$. The theorem by itself does not give the pressure inequality bounding this quantity.
+\end{remark}
+
+
+\end{document}
+

@@ -1,0 +1,334 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\raggedbottom
+\title[The spectral wall identity]{The spectral wall identity for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{W001}\par\smallskip
+{\raggedright\Large\bfseries The spectral wall identity for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Impose an upper spectral wall at two on a GOE matrix by an exponential penalty on its largest eigenvalue. We identify the limiting derivative of the tested annealed pressure at this wall. The correction is the squared positive part of the excess integrated response. The same excess occurs as a matrix atom of the Duhamel correlation measure at the edge. A double commutator estimate shows that this mass is static, so it may be removed from the real thermal kernel while preserving physicality in the limit.
+\par\endgroup\smallskip
+
+
+\section{Statement}\label{sec:main}
+
+Let $W$ be GOE of law $P$ at variance $1/N$ above the diagonal and $2/N$ on the diagonal. Fix $g>0$. For $0\le\alpha\le g$ use the Pauli exponent
+\begin{equation*}
+ K_\alpha(W)=\alpha\sum_{i<j}W_{ij}\bs_i\cdot\bs_j .
+\end{equation*}
+The original inverse temperature for spins $\bs/2$ is $4g$ at $\alpha=g$. Fix $L>3g$. Use
+\begin{equation}\label{eq:wall}
+ H(W)=\exp\{-NL(\lambda_1(W)-2)_+\},
+\end{equation}
+where $\lambda_1$ is the largest eigenvalue. All unqualified matrix norms in estimates are operator norms. Write $|D|$ for the Frobenius norm.
+
+We use the conventions for sources and tests of \textup{[\BookPlace{S003-s2}{S003}, Section 2]}. A real physical kernel $R$ in $\K$ has the representation
+\begin{equation}\label{eq:physical}
+ R(t)=\int_{[0,\infty)}k_\omega(t)\,\xi_R(\mathrm d\omega),
+ \qquad k_\omega(t)=\frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)},\quad 0\le t\le1 ,
+\end{equation}
+where the real matrix measure $\xi_R$ is positive semidefinite with trace mass at most three. Write $J(R)=\xi_R(\{0\})$ and $\|R\|_2^2=\int_0^1 |R(t)|^2\dd t$. The representation is unique by continuation to $1/2+i\R$ and uniqueness of the cosine transform. We extend kernels periodically, using the specified one-sided orders of marks at coincident times.
+
+For $B\in g^2\K$, $Z_{\alpha,B}$ is the trace with interaction $K_\alpha$ and on-site pair coefficient $B/2$. A pair at site $i$ inserts $\sigma_i^b(s),\sigma_i^c(t)$ with weight $B^{bc}(s-t)/2$, integrated over $s,t\in[0,1]$ and summed over $i,b,c$. All insertions are ordered together with propagation by $K_\alpha$ between them. The term for $k$ pairs carries $1/k!$. We also use $Z_{\alpha,B}^y$, obtained by placing at each site $r$ test qubits with exponents
+\begin{equation}\label{eq:test}
+ \omega Z_l/2 +\zeta\,\sigma^k X_l+\zeta^2 y_l\,\sigma^j P_l,\qquad
+ \zeta=(r+2)^{-2},\quad 1<y_l<2 .
+\end{equation}
+Here $(X_l,Y_l,Z_l)$ are the test Pauli matrices. Take the first $r$ members of an enumeration of all $j,k\in\{1,2,3\}$, $P_l=X_l,Y_l$ and nonnegative integers $\omega$. Divide out the free test traces. The parameters are the same at all sites. Set
+\begin{equation*}
+ P_H^y(\alpha,B)=N^{-1}\log\E_P[H Z_{\alpha,B}^y]
+ \quad\text{and}\quad
+ P_H(\alpha,B)=N^{-1}\log\E_P[H Z_{\alpha,B}].
+\end{equation*}
+Choose any maximizer in $y$ of $P_H^y(\alpha,B)+\zeta\sum_l\log(4(y_l-1)(2-y_l))$. This maximum differs from $P_H(\alpha,B)$ by $O(r\zeta)$ by testing at the midpoint and using the norm bound on the perturbation at each site. Derivatives of $P_H^y$ always hold the tests fixed at the selected parameters. Let $\Q$ be the law proportional to $H Z_{\alpha,B}^y\mathrm dP$, and $\langle\cdot\rangle$ the normalized ordered trace for that exponent at fixed $W$. Put
+\begin{equation*}
+ C^{bc}(t)=\E_\Q\langle\sigma_1^b(t)\sigma_1^c(0)\rangle,\qquad
+ X=\Re C,\quad Y=\Im C,\quad M=\int_0^1 X(t)\dd t .
+\end{equation*}
+Here $C(t)$ is Hermitian, $C(1-t)=C(t)^\top$ and $X\in\K$. For $\alpha>0$ write $S_\alpha(M)=(M-\alpha^{-1}\Id)_+$ by spectral calculus and set $S_0(M)=0$.
+
+\begin{theorem}\label{thm:wall}
+Let $q_N$ denote the decreasing midpoint semicircle quantiles and let $O$ be Haar orthogonal. Then
+\begin{equation}\label{eq:orbit}
+ P_H(g,0)=\frac1N\log\E_O Z_{g,0}(O\diag(q_N)O^\top)+o_N(1) .
+\end{equation}
+There is a sufficiently slow choice $r=r(N)\to\infty$ for which
+\begin{equation}\label{eq:derivative}
+ \partial_\alpha P_H^y(\alpha,B)
+ =\frac{\alpha}{2}\big(\|X\|_2^2-\|Y\|_2^2-|S_\alpha(M)|^2\big)+o_N(1)
+\end{equation}
+uniformly over $0\le\alpha\le g$, $B\in g^2\K$ and all maximizing tests above. Along any such sequence with $\alpha\to a$ and $C\to C_*$ in $L^2$, set $X_*=\Re C_*$ and $M_*=\int_0^1 X_*$. Then
+\begin{equation}\label{eq:static}
+ J(X_*)\succeq S_a(M_*).
+\end{equation}
+In particular $\dist_{L^2}(X-S_\alpha(M),\K)=o_N(1)$ uniformly, where the subtracted matrix denotes a constant kernel.
+\end{theorem}
+
+We only use the test Hessian bound at that same point and make no stationarity or scalarity assumption on $C_*$.
+
+\section{The penalized law}\label{sec:law}
+
+The auxiliary realizations in \textup{[\BookPlace{P061-s2}{P061}, Section 2]} apply with spin convention $\bs/2$ there, coefficient $2B$ there, and amplitude $\alpha$ in Pauli units here. For clarity, a mode $b\,k_\omega(t)vv^\top$ of $B$ with $|v|=1$ is realized at each site by $m$ free qubits of exponent $\omega Z/2$ with separate interactions $\sqrt{b/m}\,(v\cdot\bs_i)X_{\rm aux}$. Normalize by the free traces. Expanding the interactions, the surviving distinct-qubit pairings give the paired series as $m\to\infty$. The sum of squared coupling strengths per site is bounded by the trace mass. Approximate general $B$ by finite mode sums in $L^2$. We use the resulting positivity, ordered trace bound by the product of mark norms, and spectral representation \eqref{eq:physical} of real two-point functions. These follow for finite realizations by convexity under a sign flip, Schatten H\"older and spectral decomposition, respectively, and pass to the limit as in the cited source. For finite realizations the complex kernels use the two exponential weights $e^{\pm(1/2-t)\omega}/(2\cosh(\omega/2))$ with conjugate Hermitian matrix masses. These maps in $\omega$ are continuous into $L^2$ on the compactified half-line with limit zero at infinity. In particular the sets of possible kernels are relatively compact in $L^2$, and $\K$ is compact.
+
+Write $D$ for the ordered eigenvalues of $W$ and
+\begin{equation*}
+ F_N(D)=N^{-1}\log\E_O Z_{\alpha,B}^y(O\diag(D)O^\top).
+\end{equation*}
+The next argument also applies without tests. The density of $\Q$ against $P$ has second moment at most $e^{cN}$ uniformly. Indeed $\|K_\alpha(W)\|\le3gN\|W\|$ by treating the three axes separately. On-site source terms have exponential bounds $e^{\pm cN}$ at zero interaction by the free normalization and the absolute series, and $H\ge e^{-NL\|W\|}$. The GOE norm tail then gives the claim and uniform norm tails $\Q(\|W\|>t)\le e^{-c'Nt^2}$ for sufficiently large $t$. The empirical spectrum converges in probability under $\Q$ to the semicircle, since under $P$ Lipschitz spectral averages concentrate at speed $N^2$ by Hoffman--Wielandt and Gaussian concentration.
+
+Adding $3\alpha\Tr W/2$ to the exponent restores the diagonal. For a positive semidefinite increment $A$ the resulting change in the exponent lies between zero and $3\alpha N\|A\|/2$ times the identity, by simultaneous diagonalization on each axis. Monotonicity of trace exponentials yields
+\begin{equation}\label{eq:mono}
+ F_N(D)-F_N(q_N)\le
+ \tfrac{3g}{2}\max_i(D_i-q_{i,N})_+
+ +\tfrac{3g}{2N}\left|\sum_i(D_i-q_{i,N})\right|.
+\end{equation}
+This follows by first bounding the restored exponent by its value at the coordinatewise maximum. Empirical convergence gives, in $L^1(\Q)$,
+\begin{equation*}
+ \max_i(D_i-q_{i,N})_+\le(\lambda_1-2)_++o_N(1),
+ \qquad
+ N^{-1}\left|\sum_i(D_i-q_{i,N})\right|=o_N(1).
+\end{equation*}
+For the first bound clip $D$ into $[-2,2]$, use continuity of the semicircle quantile function up to its endpoints, then restore the positive deviations. The entropy variational identity for the marginal on $D$ gives
+\begin{equation*}
+ P_H^y\le \E_\Q[F_N(D)-L(\lambda_1-2)_+]
+ \le F_N(q_N)-(L-3g/2)\E_\Q(\lambda_1-2)_++o_N(1).
+\end{equation*}
+On the other hand $\|D-q_N\|_\infty\to0$ in $P$-probability by the GOE semicircle and edge laws. Restriction to this event with any fixed tolerance, using the $3g$-Lipschitz bound in maximum norm and then sending the tolerance to zero, yields $P_H^y\ge F_N(q_N)-o_N(1)$. This proves \eqref{eq:orbit} and shows
+\begin{equation}\label{eq:edge}
+ \lambda_1\longrightarrow 2\quad\text{in each fixed }L^p(\Q),\quad 1\le p<\infty .
+\end{equation}
+These conclusions are uniform in the stated parameters.
+
+
+\section{Static chain moments}\label{sec:chains}
+
+Let $v$ be a measurable real unit top eigenvector of $W$, and write
+\begin{equation*}
+ A_v^b=N^{-1/2}\sum_i v_i\sigma_i^b .
+\end{equation*}
+These operators have norm at most one. The top eigenvalue is simple almost surely. Since $\Q$ is absolutely continuous, all choices on the exceptional set are immaterial.
+
+\begin{lemma}\label{lem:factor}
+Choose $r(N)$ sufficiently slowly as in Theorem~\ref{thm:wall}. Along any sequence with $C\to C_*$ in $L^2$, let $B_0$ be a fixed list of pairs of physical spin marks. Each pair has its own independent uniform site label, shared by its two marks, with the uniform averages understood in the ordered trace. Write $B_0(C_*)$ for the product of the corresponding two-point entries. Let $F$ be empty or consist of two marks $A_v^b,A_v^c$ at fixed times. For bounded disorder multipliers $T_N$ with a common bound,
+\begin{equation}\label{eq:factor}
+ \E_\Q T_N\langle B_0 F\rangle
+    =B_0(C_*)\,\E_\Q T_N\langle F\rangle+o_N(1).
+\end{equation}
+The identity holds at fixed insertion times, with a specified order at ties.
+\end{lemma}
+\begin{proof}
+The case without $F$ is the argument of \textup{[\BookPlace{S003-t2.1}{S003}, Lemma 2.1]}. We detail its use here, including the effect of the collective marks. In a finite auxiliary realization let $T$ be the total exponent, $\rho=e^T/\Tr e^T$, and $D_l=N^{-1}\sum_i\sigma_i^jP_{il}$ the averaged probe in \eqref{eq:test}. At fixed $r$ the maximizing parameters lie in a common compact interior box by the bound $|\partial_{y_l}P_H^y|\le\zeta^2$ and the logarithmic barrier. Thus $\partial^2_{y_l}P_H^y\le c_r$. As the spectral weight is independent of $y$, this yields
+\begin{equation*}
+ \E_\Q\int_0^1\Tr(\rho^{1-t}D_l\rho^tD_l)\dd t
+     -(\E_\Q\langle D_l\rangle)^2\le c_r/(N\zeta^4).
+\end{equation*}
+Here this bound is applied in the physical limit of the realized expressions. Replacing the integral by $\Tr(\rho D_l^2)$ costs at most half the mean double commutator $\Tr\rho[D_l,[D_l,T]]$ by spectral decomposition. The bond cost is bounded by $cN^{-2}\E_\Q\sum_{i<j}|W_{ij}|=O(N^{-1/2})$. The probe cost is $O_r(N^{-1})$. For a source coupling of strength $\theta$ the commutator after division by $\theta$ is odd under flipping its auxiliary and has norm $O(N^{-2})$. Restoring that coupling costs $O(|\theta|)$ times the norm by ordered trace differentiation. Summing $O(\theta^2/N^2)$ thus gives $O_g(N^{-1})$. All bounds persist in the physical limit. Choose $r(N)\uparrow\infty$ sufficiently slowly that the mean centered square of every listed $D_l$ is at most $\zeta^r$ and $N^{1/2}\zeta\to\infty$.
+
+Insert $D_l$ at the first time of the pair to be removed, subtracting its deterministic mean. In a gap of available length $0<d\le1/2$, the centered insertion costs $o(\zeta)$ by Schatten H\"older and the interpolation inequality
+\begin{equation*}
+ \|\rho^d U\|_{1/d}\le\|U\|^{1-2d}(\Tr\rho UU^*)^d ,
+ \qquad U=D_l-\E_\Q\langle D_l\rangle .
+\end{equation*}
+The subscript on the left denotes a Schatten norm. The other marks are contractions, even for $F$ depending on $W$. At a time shared with another mark we can order the test next to a gap. Commutation of the averaged test with a fixed local mark costs at most $2/N$, and with $A_v^b$ it costs at most $2\sum_i|v_i|/(N\sqrt N)\le 2/N$.
+
+In each summand, expand only its own probe coupling at that site, inside the normalized word at fixed $W$. The other marks, including $F$, are independent of that auxiliary qubit. Its free trace with one mark vanishes. Dividing by $\zeta$, the first-order response inserts a second spin at the same site, with $u$ equal to the first time minus the second modulo one, against the respective kernels
+\begin{equation*}
+ k_\omega(u)\quad\text{and}\quad
+ -i\sinh((1/2-u)\omega)/\cosh(\omega/2).
+\end{equation*}
+This follows by multiplying the two free Pauli marks. The remainder after division is $O(\zeta)$ by the exponential series, since the ratio of denominators differs from one by $O(\zeta^2)$. Restoring the probe in the resulting normalized word incurs another $O(\zeta)$. The disorder law is unchanged during this argument. For the subtracted deterministic mean make the same expansion with no other marks and multiplier one. The linear span of the displayed kernels contains polynomials in $e^u$ and is dense in $L^1[0,1]$. Thus we have removal of one pair tested against any fixed integrable function of the second time.
+
+To obtain pointwise removal, use the time displacement estimate of \textup{[\BookPlace{P061-s4}{P061}, Section 4]}. For a moved local Pauli mark $A$ and $0<h<d/2\le1/4$ it bounds
+\begin{equation*}
+ \|\rho^{d-h}A\rho^h-\rho^d A\|_{1/d}
+ \le c_d\big(h\Tr\rho[A,[A,T]]\big)^d.
+\end{equation*}
+The mean double commutator is bounded uniformly for the fresh averaged site. Indeed summing the bond part over the sites gives eight times the two other axis interactions, of norm $O_g(N\|W\|)$. The local part is bounded by the squared-strength argument above and the bounded sum of probe interaction norms per site. On each interval between fixed marks the estimate and its adjoint give equicontinuity including the one-sided endpoints, by using the adjacent gap of larger length. The same estimate gives uniform convergence of $C$ to its continuous one-sided representative from $L^2$ convergence. At a tie with a collective mark the moved local spin commutes past it at cost at most $2|v_i|/\sqrt N$. Different local pairs at ties commute except at coincident labels of probability $O(1/N)$. These estimates prove removal at every indicated time. Iterating it proves \eqref{eq:factor}.
+\end{proof}
+
+For any real symmetric matrix $D$ of site coefficients put
+\begin{equation*}
+ \mathcal D_{bc}(D)=\frac1N\sum_{i,j}D_{ij}
+       \int_0^1\!\int_0^1 \sigma_i^b(s)\sigma_j^c(t)\dd s\dd t
+\end{equation*}
+as an insertion in an ordered word. Define the real positive matrix measure $\mu_N$ and the real positive matrix $b_N$ by
+\begin{equation}\label{eq:measures}
+ \mu_N(f)=\E_\Q\langle\mathcal D(f(W))\rangle
+ \quad\text{and}\quad
+ b_N=\E_\Q\mathbf 1_{\{\lambda_1>2\}}\langle\mathcal D(vv^\top)\rangle .
+\end{equation}
+Indeed integration over both times gives the Duhamel inner product, real symmetric on Hermitian observables. Positivity follows by diagonalizing the site coefficient when it is positive. We have $\mu_N(1)=M$ and $0\preceq b_N\preceq M$. For the polynomials $U_0=1$, $U_1(x)=x$, $U_{m+1}=xU_m-U_{m-1}$, pass to a subsequence on which $\alpha\to a$, $C\to C_*$, $b_N\to b$ and $\mu_N\to\mu$ weakly with all moments. The uniform norm tail and the ordered mark bound justify extraction and polynomial convergence. In particular $\mu$ has compact support in $(-\infty,2]$ by \eqref{eq:edge}. Write $D_m=\mu(U_m)$.
+
+\begin{lemma}\label{lem:recurrence}
+The moments satisfy
+\begin{equation}\label{eq:recurrence}
+ D_0=M_*,\qquad D_{m+1}=a M_* D_m-2L(m+1)b,\quad m\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We show simultaneously that adding any $B_0$ as in Lemma~\ref{lem:factor} to the $m$th insertion multiplies its limit by $B_0(C_*)$. At $m=0$ this follows from \eqref{eq:factor} since the insertion is an integrated pair at a uniform site. We recall the contraction bound of \textup{[\BookPlace{S002-s2}{S002}, Section 2]}. Before time integration and for fixed spectator labels,
+\begin{equation}\label{eq:bound}
+ \left|\frac1N\sum_{i,j}D_{ij}
+  \langle B_0 \sigma_i^b(s)\sigma_j^c(t)\rangle\right|\le\|D\|.
+\end{equation}
+At vertices of the simplex of real gap lengths, imaginary powers are unitaries and one real power is $\rho$. Cutting at $\rho$ leaves two arrays of contractions indexed by $i$ and $j$. Hilbert--Schmidt Cauchy--Schwarz after inserting $\rho^{1/2}$ on either side bounds the sum by $N\|D\|$. Three-lines interpolation on segments in the simplex gives the estimate throughout it. It also holds after averaging labels and taking the physical limit.
+
+Use the matrix $WU_m(W)$ in the insertion and integrate its first entry $W_{il}$ by parts against $P$. The symmetric derivative direction is $(E_{il}+E_{li})/N$, also on the diagonal. The trace is unnormalized since its denominator cancels against $Z_{\alpha,B}^y$. Differentiating $U_m$ gives insertions with coefficient matrices
+\begin{equation*}
+ \sum_{p+q=m-1}\left(N^{-1}U_pU_q+
+                        N^{-1}\Tr(U_p)U_q\right)
+\end{equation*}
+by differentiation of $(I-zW+z^2I)^{-1}$. By \eqref{eq:bound}, norm moments and empirical semicircle convergence, only the $p=0$ trace contribution survives when $m\ge1$. It cancels the subtraction $U_{m-1}$ in $U_{m+1}$.
+
+On differentiating the trace the new marks are $\alpha\sigma_i^k(w)\sigma_l^k(w)$ summed in $k$ and integrated in $w$. Site $i$ becomes a fresh uniform spectator paired with the old left mark. The remaining $U_m$ insertion connects $l$ and $j$. Including $l=i$ costs $O_g(N^{-1/2})$ in mean for fixed $m$, since $\sum_{ij}|(U_m)_{ij}|\le N^{3/2}\|U_m\|$. To spell out the induction, perform it before integrating the two endpoint times. For the unaveraged times the limiting matrix at degree $m$ is a kernel $K_m(s-t)$, whose integral is the moment denoted $D_m$ above. The induction claim is pointwise convergence with the same spectator factor at all fixed endpoint times. At degree zero the kernel is $C_*$. The derivative on the trace gives
+\begin{equation*}
+ a B_0(C_*)\int_0^1 C_*(s-w)K_m(w-t)\dd w.
+\end{equation*}
+This uses \eqref{eq:bound} for dominated convergence.
+
+The remaining derivative is on $H$. Its log derivative in direction $E_{il}+E_{li}$ is $-2NL\mathbf1_{\{\lambda_1>2\}} v_i v_l$. The Lipschitz penalty admits weak differentiation, so this is valid under Gaussian integration. Using $v^\top U_m(W)=U_m(\lambda_1)v^\top$ gives
+\begin{equation}\label{eq:boundary}
+ -2L\E_\Q\mathbf1_{\{\lambda_1>2\}} U_m(\lambda_1)
+      \langle B_0 A_v^b(s)A_v^c(t)\rangle .
+\end{equation}
+The polynomial tends to $U_m(2)=m+1$ in $L^1(\Q)$ by \eqref{eq:edge}. The collective pair in \eqref{eq:boundary} has a constant limit in time after the indicated expectation, equal to the $(b,c)$ entry of the limiting boundary matrix by Lemma~\ref{lem:static} below. Lemma~\ref{lem:factor} supplies the spectator factor. This proves the pointwise induction with the new kernel given by the convolution term and the constant correction. Integrating the endpoint times gives \eqref{eq:recurrence} since $\int_0^1 C_*=M_*$.
+\end{proof}
+
+
+\section{The static mass at the wall}\label{sec:edge}
+
+\begin{lemma}\label{lem:static}
+Let $\Pi=\Pi(W)$ be an orthogonal projection of rank $k$ in site space with $\E_\Q k/N\to0$. Then the matrix kernel
+\begin{equation}\label{eq:projected}
+ R_{\Pi,N}^{bc}(t)=\frac1N\E_\Q\sum_{i,j}\Pi_{ij}
+              \langle\sigma_i^b(t)\sigma_j^c(0)\rangle
+\end{equation}
+differs from its time integral by $o_N(1)$ uniformly on $[0,1]$. Any limiting integral is a real positive matrix bounded above by $J(X_*)$. This applies in particular to $\mathbf1_{\{\lambda_1>2\}}vv^\top$.
+\end{lemma}
+\begin{proof}
+Write $\Pi=\sum_{l=1}^k v_l v_l^\top$ for real orthonormal vectors. The expression \eqref{eq:projected} is the sum of the expected two-point kernels of the corresponding $A_{v_l}$. Fix a real unit spin direction $e$ and let $A_l=N^{-1/2}\sum_i(v_l)_i(e\cdot\bs_i)$. For a finite auxiliary realization, summing over $l$ gives
+\begin{equation}\label{eq:commutator}
+ 0\le\sum_l\Tr\rho[A_l,[A_l,T]]
+ \le c_g\left(\|W\|\sqrt{k/N}+k/N\right).
+\end{equation}
+In fact, in the bond contribution the terms where the two commutators act at distinct sites have total norm bounded by
+\begin{equation*}
+ c_gN^{-1}\sum_{i,j}|W_{ij}\Pi_{ij}|
+ \le c_g \|W\|\sqrt{k/N}.
+\end{equation*}
+For two actions at the same site we must bound sums with $\Pi_{ii} W_{ij}$. The resulting spin factors are finite sums of products $B_i C_j$ with bounded one-site operators independent of the indices apart from their sites. In the state inner product the arrays $\Pi_{ii}B_i^*$ and $C_j$ have norms at most $c\sqrt k$ and $c\sqrt N$, respectively, since $\sum_i\Pi_{ii}^2\le k$. Apply Cauchy--Schwarz with the off-diagonal part of $W$, of norm at most $2\|W\|$. The local terms carry $\Pi_{ii}/N$ and sum to $O_g(k/N)$ using the squared-strength estimate in Lemma~\ref{lem:factor}. This proves \eqref{eq:commutator} pointwise. The expectation of its right side tends to zero by Cauchy--Schwarz.
+
+For a Hermitian mark $A$ the diagonal scalar spectral representation uses the weight $k_\omega(t)$ in \eqref{eq:physical} with mass equal to $\Tr\rho A^2$. The double commutator integrates $2\omega\tanh(\omega/2)$ against this measure, as follows by pairing the two ordered entries for each eigenvalue gap of $T$. Thus the spectral mass of the real part of \eqref{eq:projected} on $[\eps,\infty)$ tends to zero for every $\eps>0$. The mass is uniformly bounded since for each unit $e$ the sum of $\Tr\rho A_l^2$ is at most the sum for an orthonormal basis of all site directions, which is one. The complex representation uses Hermitian positive matrix masses and their transposes. The odd multiplier is bounded in absolute value by $\tanh(\omega/2)$. Therefore both the imaginary part and the variation in $t$ tend uniformly to zero, by first restricting to $\omega<\eps$ and then sending $\eps$ to zero. These estimates pass to the physical limit by finite-mode approximation. Equivalently one can take weak limits on the compactified half-line for the measures, using \eqref{eq:commutator} to exclude mass escaping to infinity in the projected kernel.
+
+The complementary projection has real kernel $X-\Re R_{\Pi,N}\in\K$ by completion of the orthonormal basis. If the integral of $R_{\Pi,N}$ tends to $D$, compactness gives $X_*-D\in\K$. By uniqueness in \eqref{eq:physical}, $0\preceq D\preceq J(X_*)$.
+\end{proof}
+
+\begin{proposition}\label{prop:solve}
+The matrix $b$ and the mass of $\mu$ at two satisfy
+\begin{equation}\label{eq:b}
+ 2L b=a\,S_a(M_*)^2
+ \quad\text{and}\quad
+ \mu(\{2\})=S_a(M_*) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+When $a>0$, symmetry of the second moment $D_2$ in \eqref{eq:recurrence} gives $M_* D_1=D_1M_*$. The first recurrence then gives $M_* b=b M_*$. Work in a common real orthonormal eigenbasis. The recurrence makes all the moments diagonal, hence the measure is diagonal by polynomial approximation on its compact support.
+
+For a unit eigenvector let $m$ and $b_0$ be the diagonal entries of $M_*$ and $b$, $\nu$ the scalar measure of $\mu$, and $t=am$. For $a=0$ use any real unit vector in the same definitions. By the generating function of the $U_j$, \eqref{eq:recurrence} gives
+\begin{equation}\label{eq:gen}
+ (1-tz)\int\frac{\nu(\mathrm dx)}{1-zx+z^2}
+ = m-\frac{2L b_0 z}{(1-z)^2},\qquad 0<z<1 .
+\end{equation}
+The equality holds first for small $z$, then by real analyticity since the compact support lies in $(-\infty,2]$. In particular the denominator is at least $(1-z)^2$. For $t\le1$ the left side is nonnegative, so $b_0=0$. For $t>1$ evaluation at $z=1/t$ yields $2L b_0=m(t-1)^2/t$. This proves the first identity, including $a=0$ by polarization.
+
+By bounded convergence the integral in \eqref{eq:gen} times $(1-z)^2$ tends to $\nu(\{2\})$ as $z\uparrow1$. For $t\le1$ this is zero even at equality. For $t>1$ it is $2L b_0/(t-1)=m-1/a$. This proves the second identity.
+
+For completeness, write $\gamma_c$ for the measure with density $(1-cx+c^2)^{-1}$ against the semicircle law for $0\le c\le1$. Its $U_j$ moments are $c^j$ by orthogonality, with $c=1$ obtained by domination by a multiple of $(2-x)^{-1}$. Consequently the scalar measure $\nu$ in \eqref{eq:gen} is $m\gamma_t$ for $t\le1$ and $a^{-1}\gamma_1+(m-a^{-1})\delta_2$ for $t>1$, by substitution in \eqref{eq:gen} and compact support.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wall}]
+We have proved \eqref{eq:orbit} in Section~\ref{sec:law}. To identify the static bound choose $\eps_N\downarrow0$ sufficiently slowly that the spectral projection $\Pi_N=\mathbf1_{[2-\eps_N,2+\eps_N]}(W)$ has expected rank $o(N)$ under $\Q$ and $\mu_N([2-\eps_N,2+\eps_N])\to\mu(\{2\})$. This is possible by empirical convergence to the atomless semicircle, weak convergence of the matrix measures and a diagonal choice of continuity radii. The latter matrices are exactly the time integrals of \eqref{eq:projected}. By Lemma~\ref{lem:static} and Proposition~\ref{prop:solve}, $J(X_*)\succeq S_a(M_*)$.
+
+Finally differentiate in $\alpha$. For the term with $W_{ij}$ use integration by parts. Differentiating the ordered trace gives
+\begin{equation*}
+ \frac{\alpha}{N^2}\sum_{i<j}\E_\Q
+   \int_0^1\langle(\bs_i\cdot\bs_j)(u)(\bs_i\cdot\bs_j)(0)\rangle\dd u
+ =\frac{\alpha}{2}(\|X\|_2^2-\|Y\|_2^2)+o_N(1)
+\end{equation*}
+by \eqref{eq:factor}, bounded convergence and symmetry of $X$ versus skew-symmetry of $Y$. Replacing independent site pairs by the distinct pair average costs $O_g(1/N)$. Differentiating the penalty contributes
+\begin{equation*}
+ -\frac{2L}N\E_\Q\mathbf1_{\{\lambda_1>2\}}\sum_{i<j}v_iv_j
+           \langle\bs_i\cdot\bs_j\rangle
+ =-L\tr b_N+o_N(1).
+\end{equation*}
+Here the diagonal omission costs at most $3L/N$ and Lemma~\ref{lem:static} replaces equal time by the time integral. Substitution of \eqref{eq:b} proves \eqref{eq:derivative} along the extraction. The function $(a,M)\mapsto S_a(M)$ is continuous on the parameter range including zero. Every sequence admits such a further extraction, proving uniformity of \eqref{eq:derivative} and of the distance assertion by compactness. All kernel and spectral constraints refer to the same tests and the same law.
+\end{proof}
+
+
+\section{Other frequencies}\label{sec:frequencies}
+
+The same argument controls nonzero frequencies even when $C_*$ is complex. For a real matrix $D$ put $\operatorname{sym}D=(D+D^\top)/2$. The following constraints concern the response of the tested state, without enlarging the physical trial domain.
+
+\begin{proposition}\label{prop:fourier}
+For $n\in\mathbb Z\setminus\{0\}$ let
+\begin{equation*}
+ D=a\int_0^1 e^{-2\pi i n u} C_*(u)\dd u,\qquad A=\operatorname{sym}D .
+\end{equation*}
+Then $D$ is real, and
+\begin{equation}\label{eq:fourier}
+ A\succeq D^\top D,\qquad A\succeq D^\top(2\Id-A)D .
+\end{equation}
+In particular $\|D-\Id/2\|\le 1/2$. For real $C_*$ all these $D$ have eigenvalues in $[0,1]$.
+\end{proposition}
+\begin{proof}
+Use the matrix measure
+\begin{equation*}
+ \nu_{n,N}^{bc}(f)=\frac{a}N\E_\Q \sum_{i,j} f(W)_{ij}
+ \int_0^1 e^{-2\pi i n u}\langle\sigma_i^b(u)\sigma_j^c(0)\rangle\dd u .
+\end{equation*}
+For real $f$ the entries are real by conjugating and changing $u$ to $1-u$. Its symmetric part is a positive semidefinite measure. Indeed for $f\ge0$ diagonalize $f(W)$ and take a real spin direction. Each resulting scalar autocorrelation has nonnegative Fourier coefficients, since that of $k_\omega$ is $2\omega\tanh(\omega/2)/(\omega^2+4\pi^2n^2)$ for $n\ne0$. The norm tails and \eqref{eq:bound} give bounded variation entrywise, with compactly supported subsequential limits in $(-\infty,2]$ and convergence of polynomial moments. The convolution and constant boundary term in the proof of Lemma~\ref{lem:recurrence} show that every such limit $\nu_n$ satisfies
+\begin{equation*}
+ \nu_n(U_p)=D^{p+1},\qquad p\ge0 ,
+\end{equation*}
+because the boundary term vanishes at the selected frequency.
+
+For $0<z<1$ put $h_z(y)=(1-zy+z^2)^{-1}$. Summing near zero and extending by real analyticity yields
+\begin{equation*}
+ \nu_n(h_z)(\Id-zD)=D,\qquad
+ \nu_n((1-z^2)h_z^2)(\Id-zD)^2=D .
+\end{equation*}
+The second equality uses $\partial_z(zh_z)=(1-z^2)h_z^2$. Both integrated matrices have positive semidefinite symmetric part by positivity of their weights on the support. Take the corresponding congruences by $\Id-zD$ and $(\Id-zD)^2$ and let $z\uparrow1$. The two symmetric parts on the right are then $A-D^\top D$ and $A-2D^\top D+D^\top A D$. This proves \eqref{eq:fourier}. Expanding $(D-\Id/2)^\top(D-\Id/2)$ gives the norm bound.
+\end{proof}
+
+
+
+\end{document}

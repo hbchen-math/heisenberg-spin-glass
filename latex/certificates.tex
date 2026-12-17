@@ -1,0 +1,131 @@
+\chapter{Computer-assisted inequalities and numerical certificates}\label{app:checks}
+\markboth{A\enspace Numerical certificates}{A\enspace Numerical certificates}
+
+The two tests nearest the transition illustrate different uses of computation. A curvature estimate on a whole set of kernels is needed to prove that a branch is unique. Once that branch is known, two strict inequalities at individual temperatures suffice to locate the crossing. The second test acquires its meaning from the first.
+
+The mark \caverify\ in the numbered chapters records a dependence of a principal assertion on a finite verification, including a dependence through a preceding result. We specify below which parts of a statement use the computation. We omit the mark for elementary arithmetic and for numerical illustrations. The proof of convergence in Chapter~\ref{ch:04} and the polynomial formulas of Theorem~\ref{11:main} require no numerical certificate.
+
+\section{The comparison at the transition}
+
+In the units of Chapter~\ref{ch:07} we have $g=\beta/4$ and $\lambda=g^2$. The estimates on the annealed problem enter in three places.
+
+\paragraph{Restriction to a scalar kernel.}
+Proposition~\ref{07:criterion} uses the rotation comparison of \BookPlace{P155}{P155} and the spectral and loop comparisons of \BookPlace{P163}{P163}. The exclusion for large $g$ uses \BookPlace{P031}{P031}. The assertions on the existence of the annealed limit and the scalar maximum precede these estimates.
+
+\paragraph{Curvature.}
+In \BookPlace{P221-s5}{P221, Section~5}, the two subdivisions for the unrestricted inequality of Proposition~\ref{07:boxes} have $3016$ and $9692$ terminal boxes. Those for the mean-zero inequality have $4$ and $7$. The respective constants are $.326$ and $.272$. In particular
+\[
+ 1-.326\lambda\ \ge\ 1-.326\cdot49/16=.001625
+ \qquad(0\le g\le 7/4).
+\]
+This is the positive denominator in the estimate on the distance to a trial kernel. The second constant permits the sharper estimate on a derivative along the branch. See Propositions~\ref{07:analytic} and~\ref{07:enclosure}.
+
+\paragraph{Location.}
+Write $b_\star=\lambda r(g)$ and use $m_C,N_g,J_g$ of Section~\ref{07:cross}. The quantity whose sign is sought satisfies
+\[
+ |m_C g\eps(4g)-N_g|\le J_g,\qquad m_C>0.
+\]
+For $4g=6.7883596$ take $\sigma=-1$, and for $4g=6.7883597$ take $\sigma=1$. The lower bounds on $10^{12}(\sigma N_g-J_g)$ in the calculation of \BookPlace{P024}{P024} are $1836$ and $8530$, respectively. These bounds retain the rounding in the two separate margin tests. Subtraction of the coarser printed bounds in Chapter~\ref{ch:07} also gives a strictly positive result. The oscillator truncation, the tails of the marked traces and the error of the dual test are all needed. A zero of the finite oscillator equation alone would give no such enclosure.
+
+The exclusion in Proposition~\ref{07:exclusion} uses the tail estimate of \BookPlace{O042}{O042}, the reality estimate of \BookPlace{O075}{O075} and the stability test of \BookPlace{P203}{P203}. The warm-side argument is in \BookPlace{P214}{P214}. Theorem~\ref{07:transition} uses these comparisons as well as the crossing.
+
+\section{Uniqueness, selection and endpoint estimates}
+
+\paragraph{Uniqueness.}
+In Proposition~\ref{08:loop} a uniform choice of a center is required. The computation of \BookPlace{A086-s6}{A086, Section~6} tests all $2145$ cases. Its two subdivisions have $75719$ and $6919930$ terminal boxes. The first uses a bound on the sum of squared lengths when the longest length is at most $.4$. The second uses the longest length as a variable. The two cutoffs $.36$ and $.4$ thus concern different coordinates. The argument gives the scalar uniqueness and regularity assertions of Theorem~\ref{08:saddle} and Proposition~\ref{08:derivative} through $\beta=10$. Existence of a scalar candidate at arbitrary coupling is proved separately.
+
+\paragraph{Reality.}
+The integer numerator $S$ in \BookPlace{O075-s4}{O075, Section~4} is printed in two blocks, with nine places in the second. The comparison needed for Propositions~\ref{08:selection} and~\ref{16:real} is
+\[
+ S=627906269796291287123,\qquad
+ 10^8 S<2163^2\cdot512^3\cdot10^{14}.
+\]
+Indeed the squared norm is bounded by $S/(512^3\cdot10^{14})$, and $.2163(8.6/4)^2<1$. The auxiliary estimate of Section~5 of the same proof uses
+\[
+ S'=8346464737920485733260021739919,\qquad
+ 10^4 S'<622\cdot512^3\cdot10^{24}.
+\]
+We compare the integers before taking any square root. Reality is a property of the selected response. A path minimum or an identity of slopes for another response cannot be substituted in the comparison.
+
+\paragraph{Strict comparison.}
+The table in Proposition~\ref{08:gap} specifies the proof on each of eighteen consecutive intervals. The table starts at $\beta_c$ and ends at $8.20$. Its interval tests concern real competitors. The estimates on the stationary spectrum and the two-loop terms in \BookPlace{P208}{P208}, \BookPlace{P223}{P223} and \BookPlace{P230}{P230} are used repeatedly. The midpoint comparison also uses the zero-power case of \BookPlace{P079}{P079}.
+
+For Lemma~\ref{08:upperd} the six lower sums have $1250$ terms each. The program \texttt{verify\_endpoint.py} evaluates the majorants by backward recurrence and checks every rounded entry against the formula for the upper endpoint. For the entropy test of Proposition~\ref{08:entropy}, the computation of \BookPlace{P059}{P059} gives $4035$ subdivisions, $81$ exclusions and $3956$ verified boxes. The three lower margins for the angular test, the response test and the final comparison are $16622$, $134150$ and $10061$ in units of $10^{-9}$. For the distinct fractional comparison of Proposition~\ref{19:frac}, \BookPlace{P079}{P079} gives $88329$ subdivisions, $345$ exclusions and $87987$ verified boxes. These counts are useful for locating a discrepancy. The proof uses the inequalities on the terminal boxes and the coverage of the domain.
+
+\paragraph{Openness.}
+For the three rows of \BookPlace{P118-t2.1}{P118, Lemma~2.1} write $u$ for the last column and set $\kappa=\frac34 g_-^2(1-\nu g_+^2)$. The arithmetic needed after \BookPlace{P056}{P056}, \BookPlace{P054}{P054} and \BookPlace{P059}{P059} consists of
+\begin{align*}
+ h&>.00046,\qquad \kappa(h-.00046)^2>\gamma,\\
+ .406g_+^2(b+h)&<u\le .999892,\qquad
+ \tfrac12 g_-^2(1-u)>.00022 .
+\end{align*}
+The input table consists of decimal rationals. The checker also verifies that the closed rows meet consecutively and cover $[813/400,41/20]$. On the last row the angular factor on the left is $199978294047/200000000000$. In particular the small difference from the printed cap has the required sign. Compactness in \BookPlace{P118}{P118} then yields a positive extension of the pressure formula beyond $8.20$. There is no numerical bound here for the length of the extension. Nor does the uniqueness range alone imply equality of the scalar value with the physical pressure.
+
+\section{A polynomial certificate that can be checked separately}
+
+We give a second way to verify the inequality used in Proposition~\ref{09:radial}. It separates the task of finding a subdivision from that of checking it. Use the definitions of $h,J_0,M,D$ in \BookPlace{A150-s5}{A150, Section~5}, and write
+\[
+ Q=5h^2J_0M-D^2,\qquad y=1-a.
+\]
+The exceptional point $x=a=0$ is treated directly in that proof. There are two finite pieces of data for the rest of the argument, a list of monomials and three lists of binary words.
+
+\paragraph{Identity.}
+The coordinate degrees of $M,D$ in $(x,a,\rho)$ are at most $(4,4,2)$ and $(4,3,1)$, respectively. Thus the coordinate degrees of $Q$ are at most $(8,6,2)$. Reject the proposed list if it violates these bounds. Evaluate its polynomial and the defining expression independently on
+\[
+ \{0,\ldots,8\}\times\{0,\ldots,6\}\times\{0,1,2\}.
+\]
+Equality at these $189$ points implies polynomial equality by three applications of univariate interpolation. This argument takes place in the polynomial ring, so grid points outside the physical domain cause no difficulty. All $109$ nonzero terms $x^ia^j\rho^k$ satisfy $i+j\ge4$.
+
+\paragraph{Coverage.}
+In the three charts of \BookPlace{A150}{A150} the indices $(i,j,k)$ become
+\[
+ (i,i+j-4,k),\qquad (i+j-4,j,k),\qquad (8-i,j,k)
+\]
+before the substitution $\rho=4R-1$. The charts cover $x\le a$, $a\le x\le1$ and $1\le x$ respectively. The lists of words prescribe successive bisections, cycling through the three coordinates. At each prefix either the prefix is a leaf with no descendants or both children must occur. Induction on the depth shows that the resulting closed boxes cover the unit cube. Checking only that there are $29$, $34$ and $37$ leaves would not prove this assertion.
+
+\paragraph{Signs.}
+On any one leaf an old variable is $(b+dt)/D_0$ with $0\le t\le1$ and $D_0>0$. The coefficient with index $h'$ of its $m$th power in the Bernstein basis of degree $n\ge m$ is
+\[
+ D_0^{-m}\sum_{j=0}^{\min(m,h')}
+ \binom mj b^{m-j}d^j\,\frac{\binom{h'}j}{\binom nj}.
+\]
+Indeed the last quotient is the coefficient of $t^j$, as follows by expanding $t^j(t+1-t)^{n-j}$. Multiplication by $n!D_0^n$ clears every denominator. Apply the resulting integer matrices successively in the three coordinates, using degrees $(8,10,2)$, $(10,6,2)$ and $(8,6,2)$ in the three charts. Each resulting entry is positive. The tensor products of Bernstein basis functions are nonnegative and sum to one, including at the boundary. This proves the required strict inequality on each leaf.
+
+The file \texttt{A150.json} supplies the candidate data. The program \texttt{verify\_A150.py} implements these three tests using integers. It does not import the algorithm that found the subdivision.
+
+\section{Further uses of the estimates}
+
+\paragraph{Replica observables.}
+The results of Chapter~\ref{ch:09} use the radial estimate, the scalar branch and the location of the transition where indicated. The identification in Theorem~\ref{15:physical} and its transfer in Proposition~\ref{15:transfer} use the strict comparisons of \BookPlace{P118}{P118}. This dependence persists in the physical applications of Chapters~\ref{ch:16} and~\ref{ch:18}. The general convex-hull argument and the abstract simplicity assertion in Proposition~\ref{18:simple} are independent of the computations.
+
+\paragraph{Powers and spectra.}
+The positive-power variational argument of Proposition~\ref{19:real} is analytic. Its specializations near the transition use the fractional and critical estimates. The matched law and the analysis of outliers in Chapter~\ref{ch:20} use the annealed comparison. In Proposition~\ref{20:orbit} only the equality through $9.64$ requires the wall estimate of \BookPlace{T049}{T049}. The last Schur numerator there is $1526127$, and the endpoint numerator is $101285697$, whose quotient by $512$ rounds upwards to $197824$.
+
+\paragraph{Spin sectors.}
+The estimate of \BookPlace{P105}{P105} for Proposition~\ref{24:magnetic} uses six iterations to choose weights. The final rounded Schur bound is $2151562\cdot10^{-7}<.2152$. The conclusions include Corollary~\ref{24:small} and Proposition~\ref{19:variance}. The two applications of Proposition~\ref{24:upperinput} use the rational subdivisions in \BookPlace{O110}{O110} and \BookPlace{O091}{O091}, each with $256$ cells. For Corollary~\ref{24:densities} the $1600$-point midpoint sum in \BookPlace{O115}{O115} is enclosed below $1.17522$ by interval arithmetic. The tail and quadrature errors are estimated separately there.
+
+\paragraph{Low temperatures.}
+The scalar estimates in Chapters~\ref{ch:25} and~\ref{ch:26} use \BookPlace{A052}{A052} and \BookPlace{A051}{A051}, in particular the comparisons of \BookPlace{P031}{P031} and \BookPlace{A150}{A150}. Their conclusions concern scalar candidates. Identification of the physical pressure from such a candidate still requires the corresponding selection argument.
+
+\section{Register of finite calculations}\label{app:register}
+
+The first column gives a proof address. A program can check only part of a proof, and several programs can test the same estimate. The letter E denotes an exact finite calculation, including finite examples. The letter I denotes an enclosure, often implemented by integer or rational arithmetic. The accompanying directory \texttt{verification} contains the register with more precise locations, input tables, source programs and reference outputs. Exploratory calculations are listed separately there.
+
+From that directory, \texttt{python3 verify\_all.py} runs the calculations below. To check just the polynomial certificate, use \texttt{python3 verify\_all.py -{}-only verify\_A150.py}. One may also select a section, for example \texttt{-{}-only P024}. In each case the proof in the indicated section gives the reduction to the finite test. A reference output records the test and permits comparison on another machine.
+
+\begingroup\small
+\setlength{\LTleft}{\fill}\setlength{\LTright}{\fill}
+\renewcommand{\arraystretch}{1.11}
+\begin{longtable}{@{}p{124pt}c@{\hspace{20pt}}l@{}}
+\toprule
+Location & Test & Program\\\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Register of finite calculations, continued}}\\[3pt]
+\toprule
+Location & Test & Program\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{check-register}
+\end{longtable}
+\endgroup

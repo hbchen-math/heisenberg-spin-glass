@@ -1,0 +1,565 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bS}{\boldsymbol S}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\nrm}[1]{\|#1\|_{\mathrm{op}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Variation and the susceptibility]{A susceptibility bound for variations of the quantum Heisenberg residual at arbitrary laws}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P153}\par\smallskip
+{\raggedright\Large\bfseries A susceptibility bound for variations of the quantum Heisenberg residual at arbitrary laws\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We study derivatives of the limiting residual under changes in the distribution of the prescribed spin means. We represent directional derivatives by smooth functions of the mean and obtain a matrix curvature inequality for these functions. Its proof uses the class penalties and the Gaussian bonds in the original quantum model. We differentiate the expectation of a field propagated through a finite product of the bond matrix and diagonal matrices. Positivity of the Duhamel covariance then gives a quadratic inequality on a direct sum of spaces of functions of independent spin means. Eliminating successive levels yields the bound by the free-qubit susceptibility after a constant matrix correction. No optimality of the prescribed law is required.
+\par\endgroup\smallskip
+
+
+\section{The result}
+Let $\bS$ be the vector of Pauli matrices divided by two and let $K=\{x\in\R^3:|x|\le1/2\}$. We use the centered residual $R_\beta$ of \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2]} for $\beta>0$, recalled in \textup{[\BookPlace{P152-s1}{P152}, Section 1]}. In finite volume it is the expected maximum per site of entropy plus the expected centered Gaussian interaction at prescribed spin means $x_i$, with the off-site connected correlations bounded by $N/\log N$ in Frobenius norm. The empirical law of the $x_i$ tends to the argument of $R_\beta$. We use uniform convergence to $R_\beta$, its continuity in the law, and the approximation by a penalty on class sums from \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorems 4.1.2 and 4.3.1]}. We use the direct one-site argument of \textup{[\BookPlace{P152}{P152}]} under these assumptions.
+
+Write $S(x)$ for the entropy of the qubit state with mean $x$ and
+\begin{equation}
+ U(x)=(-\nabla^2 S(x))^{-1},\qquad x\in K^\circ .
+ \label{eq:U}
+\end{equation}
+Indeed $S(x)$ is the binary entropy at $1/2+|x|$. By the qubit Gibbs formula $U(x)$ is the Hessian of $\log(2\cosh(|h|/2))$ at the field of mean $x$. It obeys $0\prec U(x)\preceq\id/4$ and extends continuously with value zero at the sphere by the radial and tangential derivatives.
+
+\begin{theorem}\label{thm:score}
+Fix a probability law $\mu$ on $K$ with $\mu(\partial K)=0$. There is a compact convex family $\cA_\mu$ of functions $k\in C(K)\cap C^\infty(K^\circ)$ in the topology of local smooth convergence, with the following properties. Write $H_k=-\nabla^2k$. For every $k\in\cA_\mu$,
+\begin{align}
+ S(x)&\le k(x)\le S(x)+C_\beta\sqrt{\tau_x},\qquad \tau_x=1/2-|x|,\label{eq:bound}\\
+ |\nabla^d k(x)|&\le C_{\beta,d}\tau_x^{-c_d}\quad(x\in K^\circ,\ d\ge1),\label{eq:bounds}\\
+ \mu(k)&=R_\beta(\mu)+\frac{\beta}{2}\,r,\qquad
+ r\in\partial_\beta R_\beta(\mu).\label{eq:euler}
+\end{align}
+Here $\partial_\beta$ is the convex subdifferential in the bond coefficient. There exists a symmetric $M$, $0\prec M\preceq\id/4$, such that
+\begin{align}
+ H_k(x)&\succeq U(x)^{-1}+\beta^2 M \qquad(x\in K^\circ),\label{eq:curv}\\
+ \chi_x&=(H_k(x)-\beta^2 M)^{-1},\qquad M=\mu(\chi),\label{eq:M}\\
+ \beta^2\int\tr(L\chi_x L\chi_x)\,\mu(\mathrm dx)&\le\tr(L^2)\qquad(L=L\topT).\label{eq:AT}
+\end{align}
+The last three statements also hold on a nonzero linear subspace containing the support of $\mu$ when $H_k$ and $U^{-1}$ are first compressed to that subspace and $M$ is chosen there.
+
+Let $\eta$ be a finite signed measure of total mass zero supported on a compact subset of $K^\circ$ such that $\mu+t\eta$ is a probability for all sufficiently small $t>0$. For every subsequential limit
+\begin{equation}
+ \lim_{i\to\infty}\frac{R_\beta(\mu+t_i\eta)-R_\beta(\mu)}{t_i},\qquad t_i\downarrow0,
+ \label{eq:direction}
+\end{equation}
+there exists $k\in\cA_\mu$ for which this limit is $\eta(k)$.
+\end{theorem}
+
+In particular $k(x)+\beta^2 x\topT Mx/2-S(x)$ is concave. The constants in \eqref{eq:bound}--\eqref{eq:bounds} may be chosen locally uniformly in $\beta$. The positive correction in \eqref{eq:curv} is used to pass from the classical field graph to a convex terminal payoff. The last assertion of Theorem~\ref{thm:score} concerns each direction separately. At a pressure maximum a single function for all displacements can be selected by a convex separation argument.
+
+\subsection{Plan of the proof}
+The derivative of a soft pressure in the probabilities of independent labels is represented by inserting one site in a common bulk. The penalty at the new site can be replaced by a deterministic field as in \textup{[\BookPlace{P152}{P152}]}. Its optimized expected log trace increment is a smooth function $k_N$ of the new mean. To prove \eqref{eq:curv}, we use class averages of fields given by finite words in the bond matrix and diagonal matrices. We first delete the new site wherever it occurs inside the word. For the resulting field, the expectation tends to zero at every label. We include a small mass on a dense set of labels before taking limits. Thus the limiting expectation is zero throughout the open ball and its derivatives vanish there. Differentiating before restoring the deleted terms gives a relation between the full Duhamel covariance and the matrix of second derivatives of the insertion value. The relation is tested against fixed finite words only.
+
+\section{The finite-volume insertion}
+Fix distinct $x_1,\ldots,x_m\in K^\circ$ and assign independent labels $a_i\in\{1,\ldots,m\}$ with probabilities $p_j>0$. Let $W$ be symmetric with independent $g_{il}/\sqrt N$ above the diagonal, $g_{il}$ standard real Gaussian, and zero diagonal, independent of the labels. Put $Y_i=\bS_i-x_{a_i}\id$, $M_j=N^{-1}\sum_{i:a_i=j}Y_i$ and
+\begin{equation}
+ H_N=\beta\sum_{i<l}W_{il}Y_i\cdot Y_l
+       +N\sum_{j=1}^m(u_j\cdot M_j-\kappa|M_j|^2),\qquad
+ \psi_N^{\beta,\kappa}(p,u)=\frac1N\E\log\Tr e^{H_N}.
+ \label{eq:soft}
+\end{equation}
+Here $u\in[-1,1]^{3m}$, $\kappa>0$, and $|M_j|^2$ means the sum of the squares of the components. Write $\omega$ for uniform probability on this cube. Expectation $\E$ includes bonds and labels while holding $u,p$ fixed, and $\E_j$ denotes conditioning on $a_N=j$. Use $\langle\cdot\rangle$ for the Gibbs state and $\Gamma$ for the real symmetric Duhamel covariance on the $3N$ spin components in this state. Thus for Hermitian marks $P,Q$,
+\begin{equation*}
+ \Cov_H(P,Q)=\partial_s\partial_t\log\Tr e^{H+sP+tQ}\big|_{s=t=0},
+ \qquad
+ \Gamma_{ib,lc}=\Cov_{H_N}(Y_i^b,Y_l^c).
+\end{equation*}
+The covariance is positive semidefinite on real linear combinations of marks. Its diagonal is bounded by the ordinary variance by \textup{[\BookPlace{P152}{P152}, equation (2.1)]}. In particular $\Tr\Gamma\le3N/4$.
+
+Remove the last site without changing denominators in \eqref{eq:soft} and call the resulting exponent $B$. Use the independent fresh Gaussians $g_i=g_{iN}$ and define
+\begin{align}
+ G_N&=\frac1{\sqrt N}\sum_{i<N}g_i Y_i,\qquad
+ Y(x)=\bS_N-x\id,\qquad
+ H(x,h)=B+(h+\beta G_N)\cdot Y(x),\label{eq:one}\\
+ \ell_N(x,h)&=\E\log\frac{\Tr e^{H(x,h)}}{\Tr e^B},\qquad
+ k_N(x)=\min_h\ell_N(x,h),\qquad h_N(x)=\operatorname*{arg\,min}_h\ell_N(x,h).\label{eq:score}
+\end{align}
+The minimizing field in \eqref{eq:score} is unique by \textup{[\BookPlace{P152-t2.1}{P152}, Lemma 2.1]}. The $C^d$ norms of $k_N,h_N$ on compact inner balls are bounded independently of the bulk for every fixed $d$. The product trial and the estimate of $\ell_N(x,0)$ there give $S(x)\le k_N(x)\le C_\beta$ throughout the open ball. With $\langle\cdot\rangle_x$ for the Gibbs state of $H(x,h_N(x))$, we have
+\begin{equation}
+ \E\langle\bS_N\rangle_x=x,\qquad \nabla k_N(x)=-h_N(x)-\beta\E\langle G_N\rangle_x .
+ \label{eq:gradient}
+\end{equation}
+
+For a fixed finite alphabet we use the following convention. A scalar error $e_N$ tends to zero \emph{in the averaged limits} if for every fixed lower bound $c>0$ on the label probabilities,
+\begin{equation}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \sup_{p:\,\min_jp_j\ge c}\int |e_N(p,u)|\dd\omega(u)=0 .
+ \label{eq:limits}
+\end{equation}
+When there are matrix or vector errors use any fixed norm. We will later arrange these limits for each finite list before making the list dense. In particular the lower bound $c$ may depend on that list. By \textup{[\BookPlace{P152-t3.1}{P152}, Lemmas 3.1 and 4.1]}, in these limits
+\begin{equation}
+ \E\langle |M_j|^2\rangle\longrightarrow0,\qquad
+ d_{N,j}-k_N(x_j)\longrightarrow0,\qquad
+ d_{N,j}:=\E_j\big(\log\Tr e^{H_N}-\log\Tr e^B\big).
+ \label{eq:input}
+\end{equation}
+The endpoint convergence of $\psi_N^{\beta,\kappa}$ integrated in $u$ to $R_\beta(\sum_jp_j\delta_{x_j})$ holds at each fixed $p$ by \textup{[\BookPlace{P152}{P152}, equation (3.4)]}. It holds also with absolute errors inside the $u$ integral since changing $u$ on the cube costs $O_{\beta,m}(\kappa^{-1/2}+N^{-1/2})$. Hence it may be integrated over any fixed distribution of positive $p$ using the uniform bound for $\psi_N$ at $N\to\infty$ from the product trial and bond norm estimate there. More precisely the reverse Fatou inequality at fixed $\kappa$ bounds the upper limit of the error integral by the integral of the upper limits, which are uniformly bounded independently of $\kappa$.
+
+\subsection{Words and cavity marks}
+A scalar word is a finite product
+\begin{equation}
+ P=D_0 W D_1 W\cdots W D_l,\qquad D_s=\diag(d_s(x_{a_i}))_{i=1}^N
+ \label{eq:word}
+\end{equation}
+with real continuous functions $d_s$ on $K$. The constant function one is allowed. Block words use real $3$ by $3$ matrix coefficients and $W\otimes\id_3$ in place of $W$. We use scalar words for single component calculations and pass to block words by finite sums. Denote by $P^{[i]}$ the same word on the complement of site $i$, using the corresponding minor of $W$. For $b\in\{1,2,3\}$ define
+\begin{equation}
+ O_i^b(P)=\sum_{j\ne i}W_{ij}\big(P^{[i]}Y^b_{-i}\big)_j,\qquad
+ V_N^b(P,x)=\E\langle O_N^b(P)\rangle_x ,
+ \label{eq:mark}
+\end{equation}
+where $Y^b_{-i}$ is the vector of the $b$th marks off site $i$. In particular $G_N^b=O_N^b(\id)$. The functions $V_N^b$ depend on the bulk, including its field parameters, but the mark itself is independent of $x$ and $h$.
+
+\begin{lemma}\label{lem:moments}
+For a fixed word in \eqref{eq:mark}, the moments $\E_j\langle O_N^b(P)^{2r}\rangle$ and $\E\langle O_N^b(P)^{2r}\rangle_x$ are bounded by constants depending only on $\beta,r$ and the word. The second bound holds at any deterministic real field $h$ in \eqref{eq:one}. The functions $V_N^b(P,\cdot)$ have uniform bounds on derivatives of every order on each compact inner ball.
+\end{lemma}
+\begin{proof}
+Condition on all bulk data, and on $a_N$ when using the original exponent. The fresh Gaussian coefficient in the exponent is $N^{-1/2}A_i$ with $\nrm{A_i}\le3\beta$. Write the observable as $O=N^{-1/2}\sum_{i<N}g_i L_i$. Since the $Y_l^b$ for a fixed $b$ commute, so do the $L_i$, and
+\begin{equation}
+ \left\|\sum_{i<N} L_i^2\right\|_{\op}\le N\nrm{P^{[N]}}^2 .
+ \label{eq:row}
+\end{equation}
+Expand $O^{2r}$ and integrate by parts in the fresh Gaussian variables repeatedly. A term has disjoint pairs among its $2r$ indices, with Gaussian differentiation of the Gibbs expectation for each remaining index. This follows by choosing one remaining Gaussian factor and applying the product rule to all the others and to the normalized trace. A pair identifies the two indices and contributes $\sum_i L_i^2/N$. Each differentiation inserts $A_i/\sqrt N$ in an ordered trace or in an extra normalized trace with a minus sign from the denominator. The resulting number of terms and total integration volumes are bounded in terms of $r$. These differentiations are valid at fixed size by the norm bounds on finite matrices and Gaussian integrability.
+
+Here are the operator estimates for the unpaired indices. Products of normalized ordered traces may be written as one ordered trace with density $\rho^{\otimes q}$ by putting each trace on a separate copy and taking the union of the insertion times. The product of $L_i$ acts on the first copy and can be put at the end by cyclicity. In the other marks an $A_i$ acts on any one copy. On a Schatten class of exponent $1\le p\le\infty$, the map
+\begin{equation*}
+ Z\longmapsto\sum_i A_i Z L_i
+\end{equation*}
+has norm at most $\nrm{\sum_i A_i^2}^{1/2}\nrm{\sum_i L_i^2}^{1/2}$. For $p=\infty$ this is the product of the norms of a row and a column with the diagonal action of $Z$ between them. The bound for $p=1$ follows by duality and intermediate bounds by interpolation. It is at most $3\beta N\nrm{P^{[N]}}$ by \eqref{eq:row}. Order the commuting $L_i$ in reverse order to their partner marks $A_i$. Perform the index sums starting at the innermost pair. Each preceding map cancels one factor $1/N$ from the normalizations of these two marks. Between applications multiply by the density powers using Schatten H\"older, with exponent $1/t$ for a density power at gap $t$ and hence norm one. The final trace uses total gap one. Thus the conditional bound is $C_{\beta,r}(1+\nrm{P^{[N]}})^{2r}$. The operator norm of $W$ has bounded moments of each fixed order by the Gaussian net bound, so taking expectations proves the moment assertions.
+
+For derivatives of the expectation of $O$ at real $x,h$ one first differentiates the normalized trace, keeping the displayed field independent of $x$. The new marks are bounded deterministic terms on bounded sets or sums $N^{-1/2}\sum g_i A'_i$ with uniformly bounded matrix coefficients. Apply the same repeated integration by parts. There is now just one $L_i$ factor. Its partner is either an $A'_i$ from a pairing or an $A_i$ from differentiation. Sum this index by the preceding map estimate, placing the one $L_i$ at the end. All remaining indices can be summed using the individual uniform bounds since each summation has a factor $1/N$. This bounds each derivative at bounded fields. Composition with $h_N(x)$ proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+The functions $k_N$ extended by zero to the sphere satisfy \eqref{eq:bound} and \eqref{eq:bounds}, with constants locally uniform in $\beta$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Value at a nearly pure mean.}
+Write $\rho$ for the insertion state in \eqref{eq:gradient}, $\rho_0$ for its last-site reduction and $\rho_-$ for the bulk reduction. Subadditivity and the variational principle for the bulk imply
+\begin{equation*}
+ k_N(x)\le \E[-\Tr\rho_0\log\rho_0]+\beta\E\langle G_N\cdot Y(x)\rangle_x.
+\end{equation*}
+The deterministic field cancels by the mean constraint, and the first term is at most $S(x)$ by concavity of entropy. Use the spin basis in direction $e=x/|x|$, arbitrary if $x=0$, with projections $P_+,P_-$. We have $\E\langle P_-\rangle_x=\tau_x$. The longitudinal term is bounded by $C_\beta\sqrt{\tau_x}$ by Cauchy--Schwarz since $\E\langle(e\cdot Y(x))^2\rangle_x=\tau_x(1-\tau_x)$, and the second moment of $e\cdot G_N$ is bounded by Lemma~\ref{lem:moments}. For a transverse unit vector $v$, $T=v\cdot\bS_N$ is off diagonal. With $G=v\cdot G_N$, the two parts of $\langle G T\rangle_x$ are conjugates and
+\begin{equation*}
+ |\langle P_- T P_+ G\rangle_x|\le\tfrac12\langle P_-\rangle_x^{1/2}\langle G^2\rangle_x^{1/2}.
+\end{equation*}
+This proves \eqref{eq:bound} together with the product lower bound.
+
+\smallskip
+\noindent\emph{Step 2. Lower bound on the field Hessian.}
+At $h=h_N(x)$ put $m=\langle\bS_N\rangle_x$, $a=|h|$, and let $e_h=h/a$ if $a>0$. Uniformly in the bulk and $x$, for $a$ sufficiently large we have
+\begin{equation}
+ \mathbb P_g(e_h\cdot m\le1/2-1/16)\le C_\beta e^{-c_\beta a^2}.
+ \label{eq:tail}
+\end{equation}
+Here only the fresh Gaussian variables are random. Indeed consider the log trace ratio in \eqref{eq:score} before expectation, adding back $h\cdot x$, and subtract its value at zero field. Its conditional expectation is at least $a/2-C_\beta$ by Jensen in the fresh Gaussians and \textup{[\BookPlace{P152}{P152}, equations (2.4)--(2.5)]}. Its Lipschitz constant in these Gaussians is at most $6\beta$ since each derivative in either log trace is bounded by $3\beta/\sqrt N$. At a realization in the indicated event, the difference is at most $a(1/2-1/16)$ by convexity in the field. Thus \eqref{eq:tail} follows by Gaussian concentration.
+
+Fix a unit vector $v$ with $v\cdot h\ge0$, and set $p=1/2-v\cdot m$. By the mean constraint $\E p\ge \tau_x$. The entropy estimate of \textup{[\BookPlace{P152-t2.1}{P152}, Lemma 2.1, Step 2]} gives
+\begin{equation*}
+ \E p\ge\E p(1-p)\ge c_\beta\exp(-C_\beta a).
+\end{equation*}
+Indeed the expected reverse relative entropy there is bounded by $C_\beta+a/2$ by the bond trace estimate and the norm bound on $h\cdot\bS_N$. On the complement of the event in \eqref{eq:tail} one has $|m-e_h/2|<1/4$ by $|m|\le1/2$. Thus $p\le3/4$ there. As the exceptional probability is at most $(\E p)/2$ for all sufficiently large $a$, we get $\E p(1-p)\ge(\E p)/8$ in that case. For bounded $a$ use the entropy estimate directly. We obtain $\E p(1-p)\ge c_\beta\tau_x$ for every field at its optimum.
+
+The left side is the averaged ordinary variance of $v\cdot\bS_N$. Its double commutator in the insertion state is bounded in expectation by $C_\beta(1+a)$ as in \textup{[\BookPlace{P152-t2.1}{P152}, Lemma 2.1, Step 2]}. If $b=v\topT\nabla_h^2\ell_N(x,h)v$, it follows that
+\begin{equation*}
+ c_\beta\tau_x\le b+C_\beta\sqrt{(1+a)b}.
+\end{equation*}
+The minimizer has $a\le C_\beta/\tau_x$ by coercivity. Using $b\le1/4$ gives $b\ge c_\beta'\tau_x^3$. Reversing $v$ does not change the Hessian test.
+
+\smallskip
+\noindent\emph{Step 3. Derivatives.}
+All positive-order derivatives of $\ell_N(x,h)+h\cdot x$ are bounded at \emph{all} real fields by constants depending only on $\beta$ and the order. Indeed differentiate the log trace with this scalar term removed from the exponent. The marks are components of $\bS_N$ and $-\beta G_N$. Each ordered normalized trace and each product of these traces is treated by repeated Gaussian integration by parts as in Lemma~\ref{lem:moments}. All Gaussian sums now have individually bounded matrix coefficients times $1/\sqrt N$, and each free index has a factor $1/N$, so ordinary trace H\"older suffices for every term. Consequently implicit differentiation of the minimizing field, exactly as in \textup{[\BookPlace{P152-t2.1}{P152}, Lemma 2.1, Step 3]}, now costs at most a fixed power of $\tau_x^{-1}$ at each fixed order by Step 2. The bound for the minimizing field itself and the composition with $\ell_N$ prove \eqref{eq:bounds}.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Condition on $a_N=j$. Use as marks components of $Y_N$ or $O_N^b(P)$ for finitely many fixed words. In the averaged limits \eqref{eq:limits}, the expectations of single marks and of the Duhamel covariances of any two marks change by $o(1)$ on replacing $H_N$ by $H(x_j,h_N(x_j))$.
+\end{lemma}
+\begin{proof}
+First take bounded marks, of norms at most $L$, possibly depending on all the disorder and labels. Set $m_j=\E\langle M_j\rangle$, $h_j=u_j-2\kappa m_j$, $\widetilde H=H(x_j,h_j)$ and $V=H_N-\widetilde H$. As in \textup{[\BookPlace{P152}{P152}, equations (4.3)--(4.4)]}, at fixed $\kappa$ we have $\nrm V\le C_\kappa$ and
+\begin{equation*}
+ \sup_{p:\min p_i\ge c}\int\E_j\langle V^2\rangle\dd\omega(u)\longrightarrow0
+ \qquad(N\to\infty).
+\end{equation*}
+For every perturbation $Z$ of norm at most $2L$, the Gibbs state $\rho'$ at $H_N+Z$ or $\widetilde H+Z$ has relative entropy at most $2(C_\kappa+2L)$ with respect to the Gibbs state $\rho$ at $H_N$. This follows from the log trace Lipschitz bound in operator norm. Measuring $V^2$ and testing the resulting classical relative entropy at $sV^2$ gives
+\begin{equation*}
+ s\Tr\rho' V^2\le2(C_\kappa+2L)+s e^{s C_\kappa^2}\Tr\rho V^2 .
+\end{equation*}
+Take $N\to\infty$ at fixed $s,\kappa,L$ in the same averages and then $s\to\infty$. Hence both perturbed expectations of $|V|$ vanish in these limits. The log trace difference at the two perturbed exponents lies between their expectations of $V$. Taking $Z$ to be small scalar multiples of either mark or their sum, we may therefore compare first and second differences of the log traces. The third derivatives along these lines are bounded by $C L^3$ by ordered differentiation and Schatten H\"older. Send the difference step to zero after $N\to\infty$, using polarization for the mixed derivative. This proves the comparison at $h_j$.
+
+For the passage to $h_N(x_j)$, \textup{[\BookPlace{P152}{P152}, equations (3.2) and (4.5)]} give $\nabla_h\ell_N(x_j,h_j)\to0$ in the averaged limits. If its norm is at most $(1/2-|x_j|)/2$, both fields stay bounded by a constant depending only on $\beta,x_j$ by convexity and the linear coercive lower bound on $\ell_N$. The uniform lower Hessian bound in \textup{[\BookPlace{P152-t2.1}{P152}, Lemma 2.1]} then gives $|h_j-h_N(x_j)|\le C_{\beta,x_j}|\nabla_h\ell_N(x_j,h_j)|$. The exceptional set has vanishing measure, so bounded marks and their covariances pass by the uniform derivative bounds.
+
+Finally truncate a Hermitian mark $O$ spectrally at height $L$. The squared error in either state is bounded in expectation by $L^{-2}$ times the fourth moment. The covariance of an error with another mark is bounded by the geometric mean of their second moments by positivity and the ordinary variance bound. Lemma~\ref{lem:moments} therefore permits $L\to\infty$ in the comparison.
+\end{proof}
+
+\section{Expectations of propagated fields}
+For a fixed class $j$ let $I_j=\{i:a_i=j\}$. We first work in the original soft system. For clarity, in expressions involving $P Y^b$ the spin operators are entries of a column and the scalar matrices act on the site index.
+
+\begin{lemma}\label{lem:vanish}
+For every scalar word $P$, class $j$ and component $b$,
+\begin{equation}
+ \frac1N\E\sum_{i\in I_j}\langle(PY^b)_i\rangle\longrightarrow0,
+ \qquad V_N^b(P,x_j)\longrightarrow0
+ \label{eq:vanish}
+\end{equation}
+in the averaged limits.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Full words.}
+We give two elementary facts on the traces used in the induction. For fixed words the normalized trace converges in mean square to a deterministic function of $p$, uniformly in $p$. The function is obtained by the usual closed walk count with independent labels at the distinct vertices. Indeed a nonzero Gaussian moment uses each edge at least twice. With $h$ bond factors and $v$ distinct vertices its normalized contribution is $O(N^{v-1-h/2})$, and only a tree traversing each edge twice can contribute at leading order. In the second moment the disjoint walks factor. Walks with a common vertex have connected union and order at most $O(1/N)$ by the same count with two trace normalizations. The constants are uniform by the bounds on the diagonal functions and fixed degree.
+
+For a diagonal word the first limit in \eqref{eq:vanish} follows from \eqref{eq:input}. For the induction it suffices to prove this limit for $WP$ given it for all words with at most as many bond factors as $P$, since a left diagonal coefficient is constant on each class. Use Gaussian integration by parts in the first factor $W_{il}$, $i\in I_j$, $l\ne i$. The terms differentiating the Gibbs state are
+\begin{equation}
+ \frac{\beta}{N^2}\E\sum_{i\in I_j}\sum_{l\ne i}
+  \Cov_{H_N}\big((PY^b)_l,Y_i\cdot Y_l\big).
+ \label{eq:gibbs}
+\end{equation}
+For each $l$ the sum in the second entry over $i$ equals $(NM_j-\one_{\{l\in I_j\}}Y_l)\cdot Y_l$. The two sites in every summand with $i\ne l$ commute. The expectation of the square of this sum is bounded by $C(N^2\langle |M_j|^2\rangle+1)$ in the Gibbs state, by applying the squared-sum inequality to the three components and using the component norm bounds. Also
+\begin{equation}
+ \sum_l\langle (PY^b)_l^2\rangle\le N\nrm P^2 .
+ \label{eq:fullrow}
+\end{equation}
+Cauchy--Schwarz in the state and over the sites bounds \eqref{eq:gibbs} by $C_{\beta,P}((\E\langle |M_j|^2\rangle)^{1/2}+1/N)$.
+
+For each differentiated bond factor write $P=L W R$. The derivative of the matrix part gives
+\begin{equation*}
+ \frac1{N^2}\E\sum_{i\in I_j}\sum_{l\ne i}
+   \big(L_{li}\langle(RY^b)_l\rangle+L_{ll}\langle(RY^b)_i\rangle\big).
+\end{equation*}
+Including the terms $l=i$ costs $O(1/N)$ by \eqref{eq:fullrow} and the norm moments. The first sum with these terms included is $O(1/N)$ by the operator norm applied to the class indicator. In the second sum replace $\Tr L/N$ by its deterministic limit with error $o(1)$ by the trace estimate and \eqref{eq:fullrow}. The remaining expression tends to zero by induction for $R$. This proves the first assertion.
+
+\smallskip
+\noindent\emph{Step 2. Deletion inside a word.}
+For $P$ in \eqref{eq:word} let $\Pi_i$ delete row coordinate $i$, acting as the diagonal projection zero on $i$ and one elsewhere. Put $P_r=D_r W\cdots W D_l$ and define
+\begin{equation*}
+ b_{i,0}=W_{ii}=0,\qquad
+ b_{i,r}=(W\Pi_i D_0 W\Pi_i D_1\cdots W\Pi_i D_{r-1}W)_{ii}
+ \quad(1\le r\le l).
+\end{equation*}
+By separating terms according to the first return to $i$,
+\begin{equation}
+ (WPY^b)_i= O_i^b(P)+\sum_{r=0}^l b_{i,r}(P_rY^b)_i .
+ \label{eq:first}
+\end{equation}
+For each $r$ there is a scalar $b_r(p)$, independent of $i$ and its label, with
+\begin{equation}
+ \sup_{p,i}\E|b_{i,r}-b_r(p)|^4\longrightarrow0 .
+ \label{eq:root}
+\end{equation}
+To verify this, expand the first and second moments in walks based at $i$. The root label is absent by the projections. The leading single walks are trees with two traversals per edge and no intermediate return to $i$. Distinct vertices off the root have independent labels. Their contribution up to $O(1/N)$ defines $b_r(p)$. For two walks on the same root the leading configurations again have a tree union with each edge used twice. Since each walk is closed on that tree it crosses each of its edges at least twice. The walks therefore have no common edge, and no common vertex except the root by the tree property. This gives $b_r(p)^2$ up to $O(1/N)$ for the second moment. Bounded higher moments from $\nrm W$ upgrade the mean-square convergence to \eqref{eq:root}.
+
+Class averaging \eqref{eq:first}, the replacement $b_{i,r}\mapsto b_r(p)$ costs $o(1)$ by \eqref{eq:fullrow}, \eqref{eq:root} and Cauchy--Schwarz. Step 1 implies that the expectation of the class sum of $O_i^b(P)$, divided by $N$, tends to zero. Exchangeability identifies it with $p_j\E_j\langle O_N^b(P)\rangle$. Since the probabilities are bounded below for this finite list, Lemma~\ref{lem:transfer} gives the second assertion of \eqref{eq:vanish}.
+\end{proof}
+
+\section{The covariance identity on words}\label{sec:response}
+We now state precisely how the successive limits will be used. Consider finite alphabets in $K^\circ$ becoming dense on each compact subset, with probabilities $p_j$ allowed to depend on the alphabet. Suppose their laws tend weakly to $\alpha$ with $\alpha(\partial K)=0$. Choose field parameters $u$, sizes $N$ and penalties $\kappa$ for each alphabet so that $N\to\infty$ and the following errors vanish as the alphabets vary.
+\begin{enumerate}
+ \item The first error of \eqref{eq:input}, the two limits of \eqref{eq:vanish} and the errors of Lemma~\ref{lem:transfer} vanish for all classes of the current alphabet, taking the maximum of absolute errors over those classes. Require also $|\E_j\langle Y_N\rangle|\to0$ uniformly in the current labels, possible since $p_j\E_j\langle Y_N\rangle=\E\langle M_j\rangle$.
+ \item Use a countable collection of scalar words closed under taking subwords, containing the identity, with coefficients from a countable uniformly dense family in $C(K)$ and including a countable family of compactly supported functions dense among continuous functions supported on interior balls. The requirements in the first item for words need hold only for each fixed word eventually, using an increasing sequence of finite lists.
+\end{enumerate}
+Call these choices a converging sequence of systems. Such choices can be imposed with probability tending to one in the parameters used later, by \eqref{eq:limits} at each fixed alphabet. By the uniform smooth bounds, after taking a subsequence,
+\begin{equation}
+ k_N\longrightarrow k,\qquad h_N\longrightarrow h,\qquad
+ V_N^b(P,\cdot)\longrightarrow0
+ \quad\text{locally smoothly in }K^\circ.
+ \label{eq:smooth}
+\end{equation}
+Indeed every limit of the last functions vanishes on the open ball by density of the labels, the uniform label requirement and Lemma~\ref{lem:moments}. Thus $h=-\nabla k$ by \eqref{eq:gradient}. In particular $H=\nabla h=-\nabla^2 k$ is symmetric. These limits concern functions already averaged over the bonds and the labels.
+
+Let $\tau_N$ denote trace divided by $N$, including all three coordinates for block words. Define the matrix on $\R^{3N}$
+\begin{equation}
+ A_N=\diag\big(\nabla h_N(x_{a_i})\big)_{i=1}^N-\beta W\otimes\id_3 .
+ \label{eq:A}
+\end{equation}
+In \eqref{eq:A} we use the Jacobian convention $(\nabla h)_{ba}=\partial_{x^a}h^b$. We will multiply its unbounded diagonal only where the corresponding spin means are in a fixed compact inner set.
+
+\begin{lemma}\label{lem:wordidentity}
+Along \eqref{eq:smooth}, for any block word $P$ whose leftmost diagonal factor is supported in a compact subset of $K^\circ$,
+\begin{equation}
+ \E\tau_N(P\Gamma A_N)-\E\tau_N(P)\longrightarrow0 .
+ \label{eq:identity}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a label $x_{a_i}$ and coordinate $a$ write
+\begin{equation*}
+ T_i^a=\big(\partial_{x^a}h_N(x_{a_i})\big)\cdot Y_i-\beta(W Y^a)_i .
+\end{equation*}
+These are the derivative marks at a distinguished site. In fact differentiating $H(x,h_N(x))$ in $x^a$ gives this mark at $i=N$, up to a scalar, when $a_N=j$ and $x=x_j$. The derivative of the first equation of \eqref{eq:gradient} therefore yields
+\begin{equation}
+ \E_j\Cov_{H_N}(Y_N^b,T_N^a)=\delta_{ba}+o(1)
+ \label{eq:base}
+\end{equation}
+uniformly over labels in any given compact inner ball, by Lemma~\ref{lem:transfer}. Here $\delta_{ba}$ is the Kronecker delta. Similarly, for a fixed scalar word from the countable list, $\partial_{x^a}V_N^b(P,x)$ is the expected covariance of $O_N^b(P)$ with this same derivative mark in the insertion state, since $O_N^b(P)$ is independent of $x$. By \eqref{eq:smooth} and the transfer of the two types of covariances we obtain
+\begin{equation}
+ \E_j\Cov_{H_N}(O_N^b(P),T_N^a)=o(1)
+ \label{eq:step}
+\end{equation}
+with the same uniformity. The coefficients of the derivative marks are bounded there.
+
+For a scalar word $P$ and continuous $d$ supported on a compact inner ball, we claim
+\begin{equation}
+ \frac1N\E\sum_i d(x_{a_i})
+ \left(\Cov_{H_N}((P Y^b)_i,T_i^a)-P_{ii}\delta_{ba}\right)
+ \longrightarrow0 .
+ \label{eq:ind}
+\end{equation}
+For diagonal $P$ this is \eqref{eq:base} and exchangeability. For $WP$ use \eqref{eq:first}. Its first term contributes $o(1)$ by \eqref{eq:step}. The remaining coefficients $b_{i,r}$ can be replaced by $b_r(p)$ also in the covariance. Indeed write $\epsilon_i=b_{i,r}-b_r(p)$. By Cauchy--Schwarz, \eqref{eq:fullrow} and the variance bound, the error is at most a constant times
+\begin{equation*}
+ \left(\frac1N\sum_i\E |d(x_{a_i})|^2\epsilon_i^2
+                \langle (T_i^a)^2\rangle\right)^{1/2}=o(1).
+\end{equation*}
+This uses \eqref{eq:root} and the fourth moments of $(W Y^a)_i$ from Lemma~\ref{lem:moments}. The fourth moment after adding a bounded linear combination of the spin marks is also bounded, since the off-site field commutes with all marks at $i$. The same coefficient replacement is valid on the right side of \eqref{eq:ind}, by the norm moments. The diagonal of the first term in \eqref{eq:first}, seen as a matrix acting on $Y^b$, is zero. The induction hypothesis for $P_r$ therefore proves \eqref{eq:ind} for $WP$, and multiplication by one more left diagonal is absorbed in $d$.
+
+Expanding block words in components now gives \eqref{eq:identity} for the indicated countable family. Approximate arbitrary coefficients uniformly, keeping the leftmost one supported in a common compact inner ball. The estimate
+$|\tau_N(P\Gamma A_N)|\le (\Tr\Gamma/N)\nrm{A_N P}$
+and $\Tr\Gamma/N\le3/4$ justify passage by the norm moments and the local bounds on $\nabla h_N$. The same proof applies to finite sums of words and coefficients depending on $N$ that converge uniformly with the same support restriction.
+\end{proof}
+
+\section{Eliminating the levels of a word}
+Assume here that the limit law $\alpha$ in Section~\ref{sec:response} gives positive measure to every open ball in $K^\circ$.
+
+\begin{proposition}\label{prop:matrix}
+For $k$ in \eqref{eq:smooth} there exists $M$ satisfying \eqref{eq:curv} and \eqref{eq:M} with $\alpha$ in place of $\mu$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1. The qubit bound on the diagonal.}
+For each class $j$ let $\bar x_j=\E_j\langle\bS_N\rangle$. Then
+\begin{equation}
+ \E_j\Gamma_{NN}\preceq U(\bar x_j).
+ \label{eq:diagU}
+\end{equation}
+Here $\Gamma_{NN}$ denotes the $3$ by $3$ diagonal block. To see this let $\rho$ be the Gibbs state and $\rho'$ the state with the perturbation $t v\cdot\bS_N$ added to the exponent. The log trace increment is $t\Tr\rho' v\cdot\bS_N-\Ent(\rho'\mid\rho)$. Take the conditional expectation. By contraction of relative entropy under restriction to the last site and joint convexity, the averaged entropy is bounded below by $\Ent(\bar\rho'\mid\bar\rho)$ for the two averaged reductions. Thus the averaged increment is at most $\log\Tr e^{\log\bar\rho+t v\cdot\bS}$. Equality holds at zero and the first derivatives agree. Taking second derivatives proves \eqref{eq:diagU} by \eqref{eq:U}. The reduced state $\bar\rho$ is strictly positive at each finite size.
+
+Let $D$ denote a block diagonal matrix with blocks $D(x_{a_i})$ given by a continuous matrix function compactly supported in $K^\circ$. For any finite sum $P$ of block words with leftmost factors supported compactly in the interior, positivity of $\Gamma$ gives
+\begin{equation}
+ \E\tau_N(D\topT\Gamma D)
+ \ge2\E\tau_N(D\topT\Gamma A_NP)
+        -\E\tau_N(P\topT A_N\topT\Gamma A_NP).
+ \label{eq:square}
+\end{equation}
+By \eqref{eq:diagU} and $\max_j|\bar x_j-x_j|\to0$, the left side has upper limit at most $\int\tr(D(x)\topT U(x)D(x))\alpha(\mathrm dx)$. On the right use cyclicity and Lemma~\ref{lem:wordidentity} for $P D\topT$ and $P P\topT A_N\topT$. In the latter, $P\topT$ restricts the adjacent diagonal of $A_N\topT$ to a compact inner ball, where its coefficients converge uniformly to $H$ by \eqref{eq:smooth}. We obtain the right side
+\begin{equation*}
+ 2\E\tau_N(D\topT P)-\E\tau_N(P\topT A_N\topT P)+o(1).
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 2. The limiting quadratic inequality.}
+Use the real Hilbert space
+\begin{equation*}
+ \cH=\bigoplus_{j=0}^\infty L^2(\alpha^{\otimes(j+1)},\R^{3\times3})
+\end{equation*}
+with the Frobenius inner product on the matrices. Let $\Omega$ be the identity on level zero and zero elsewhere, and let $\mathcal S$ send level $j$ to level $j+1$ by
+$(\mathcal S v)(x_0,\ldots,x_{j+1})=v(x_1,\ldots,x_{j+1})$.
+Use subscript $\infty$ to replace the bond matrix in each word by $\mathcal S+\mathcal S^*$ and each block diagonal by left multiplication at $x_0$. As in \textup{[\BookPlace{P106-s4}{P106}, Section 4]},
+\begin{equation*}
+ \lim_{N\to\infty}\E\tau_N(T)=\ip{\Omega}{T_\infty\Omega}_{\cH}
+\end{equation*}
+for every fixed word with continuous bounded coefficients. Indeed the tree walks of Lemma~\ref{lem:vanish} correspond to the levels of distance from the root, reading the word from right to left. An outward edge introduces a fresh independent spin variable, and the return edge integrates it. The labels at distinct vertices are independent and their laws tend to $\alpha$. In products involving $H$ we first extend it boundedly from the compact support on which it acts. Applying this rule to \eqref{eq:square}, and writing $v=P_\infty\Omega$ with levels $v_0,\ldots,v_l$, gives
+\begin{equation}
+ \ip D{UD}\ge
+ 2\ip D{v_0}-\sum_{j=0}^l\ip{v_j}{Hv_j}
+ +2\beta\sum_{j=0}^{l-1}\ip{v_{j+1}}{\mathcal S v_j}.
+ \label{eq:level}
+\end{equation}
+We identify $D$ with its level-zero vector and use the appropriate level inner products. All instances of $H$ act on the first variable.
+
+We may take independently any finite levels $v_j$ continuous with compact support in $(K^\circ)^{j+1}$. Indeed products of compactly supported scalar functions of the successive arguments times a constant matrix are dense in these functions with a slightly larger common support on each coordinate, by uniform approximation on compact sets and cutoffs. Each such product is realized at the highest level of a word with the indicated diagonal factors, taking the up step at every bond factor. The other components are finite sums of products of the same kind on lower levels, by integration of the returned variables. Subtract words for those lower components inductively. The leftmost factors remain compactly supported. This proves the claimed freedom by continuity of \eqref{eq:level}.
+
+\smallskip
+\noindent\emph{Step 3. The iteration.}
+Choose $D=U^{-1}v_0$ and put $M_0=0$. The case $l=0$ gives $H(x)\succeq U(x)^{-1}$ on all of $K^\circ$ by continuity and full support. Whenever the indicated inequality is known for $M_i$, define
+\begin{equation}
+ H(x)\succeq U(x)^{-1}+\beta^2M_i,\qquad
+ M_{i+1}=\int (H(x)-\beta^2M_i)^{-1}\alpha(\mathrm dx).
+ \label{eq:iterate}
+\end{equation}
+To obtain the inequality for $M_l$ from the preceding ones, maximize the last two terms involving $v_l$ in \eqref{eq:level}. At this first step the optimum is $v_l=\beta H^{-1}\mathcal S v_{l-1}$ and the gain is $\beta^2\ip{v_{l-1}}{M_1v_{l-1}}$. This leaves the diagonal $H-\beta^2M_1$ at level $l-1$. Continue backwards. At a step with coefficient $H-\beta^2 M_i$ the gain uses precisely $M_{i+1}$ from \eqref{eq:iterate}, since $\mathcal S v$ is independent of the first variable. Each maximizing vector can be tested by multiplying the inverse at its first variable by cutoffs increasing to one. The lost quadratic value is bounded by a constant times the squared norm of $\mathcal S v$ on the omitted set, since the inverse is bounded above by $\id/4$. This proves the successive suprema on the allowed functions. We conclude
+\begin{equation*}
+ \ip{v_0}{(H-\beta^2M_l)v_0}\ge\ip{v_0}{U^{-1}v_0}.
+\end{equation*}
+This is the claimed inequality for $M_l$ as in the first step. By order reversal of the inverse, the sequence $M_i$ increases and is bounded above by $\id/4$. Its limit satisfies both \eqref{eq:curv} and \eqref{eq:M} by bounded convergence, and is positive definite since already $M_1\succ0$.
+\end{proof}
+
+\begin{lemma}\label{lem:convex}
+Suppose a function $k$ satisfies \eqref{eq:bound}--\eqref{eq:bounds} and for some $0\preceq M_*\preceq\id/4$,
+\begin{equation}
+ H_k(x)\succeq U(x)^{-1}+\beta^2 M_* \quad(x\in K^\circ),
+ \qquad
+ M_*\succeq\int(H_k(x)-\beta^2 M_*)^{-1}\mu(\mathrm dx).
+ \label{eq:super}
+\end{equation}
+Then there exists a matrix satisfying \eqref{eq:curv}--\eqref{eq:AT}, including the assertion on any nonzero linear subspace containing the support of the law. The set of pairs $(k,M_*)$ in \eqref{eq:bound}--\eqref{eq:bounds} and \eqref{eq:super} is convex and compact for local smooth convergence and ordinary matrix convergence. It is closed also when the laws converge weakly to a law giving no mass to the sphere.
+\end{lemma}
+\begin{proof}
+At fixed $\mu$, convexity follows from the affine lower bound for $H_k$ and the convexity of $T\mapsto T^{-1}$ in positive definite order. For the latter use
+$v\topT T^{-1}v=\sup_w(2v\cdot w-w\topT T w)$.
+The same formula, restricting $w$ to a subspace, shows that the inverse of the compression is bounded above by the compression of the inverse. This proves \eqref{eq:super} also after compression. Compactness follows from the uniform local derivative bounds by diagonal extraction and compactness in the matrix variable. The integrands are bounded above by $\id/4$ and converge locally uniformly. The integral therefore passes to the limit under the stated condition on the laws by continuous cutoffs exhausting the interior.
+
+Iterate \eqref{eq:iterate} with $\mu$ and $H_k$. The supersolution $M_*$ bounds all iterates by monotonicity, so the limit $M$ satisfies \eqref{eq:curv} and \eqref{eq:M}. To prove stability put $T_j=M-M_j$. These matrices are positive definite at every finite step, first since $M\succ0$, then by strict order reversal of inversion. Let $\mathcal L(L)=\beta^2\mu(\chi L\chi)$ with $\chi$ from \eqref{eq:M}. Since $T_j\to0$ and $\chi\preceq\id/4$, the inverse difference gives
+\begin{equation*}
+ T_{j+1}\succeq(1+\beta^2\|T_j\|_{\op}/4)^{-1}\mathcal L(T_j).
+\end{equation*}
+Indeed apply $I-(I+V)^{-1}\succeq V/(1+\|V\|_{\op})$ to $V=\beta^2\chi^{1/2} T_j\chi^{1/2}$, then conjugate by $\chi^{1/2}$ and average. The largest eigenvalue $\rho$ of the self-adjoint map $\mathcal L$ on real symmetric matrices has a nonzero positive semidefinite eigenmatrix $L_0$. In a diagonalizing basis of any maximizing matrix in the Rayleigh quotient, replacing its eigenvalues by their absolute values can only increase the quotient since the coefficients of their pairwise products are $\beta^2\mu(\chi_{ab}^2)\ge0$. Take the pairing with $L_0$ and use $T_{j+1}\preceq T_j$ and $\tr(T_j L_0)>0$. We obtain $\rho\le1+\beta^2\nrm{T_j}/4$. Sending $j\to\infty$ proves \eqref{eq:AT}.
+\end{proof}
+
+\section{Returning to the residual}
+There is one scalar constraint on the additive normalization of $k$. It is obtained by averaging sizes and retaining the change of bond normalization on deleting a site.
+
+\begin{lemma}\label{lem:euler}
+At fixed finite alphabet and positive $p$ write $\alpha=\sum_jp_j\delta_{x_j}$. Put
+\begin{equation*}
+ B_L^{\beta,\kappa}(p)=\frac1{L-1}\sum_{N=2}^L
+             \int\sum_jp_j k_N(x_j)\dd\omega(u).
+\end{equation*}
+For any $0<r<\beta$, in the successive limits $L\to\infty$ and then $\kappa\to\infty$ the distance of $B_L^{\beta,\kappa}(p)$ from the interval
+\begin{equation}
+ R_\beta(\alpha)+\frac\beta2
+ \left[\frac{R_\beta(\alpha)-R_{\beta-r}(\alpha)}{r},
+       \frac{R_{\beta+r}(\alpha)-R_\beta(\alpha)}{r}\right]
+ \label{eq:interval}
+\end{equation}
+tends to zero. This holds after integration of the distance against any fixed distribution of positive $p$ bounded away from zero.
+\end{lemma}
+\begin{proof}
+Replace $k_N(x_j)$ by $d_{N,j}$ by \eqref{eq:input} and Ces\`aro averaging. The exact relation is
+\begin{equation}
+ \sum_jp_j d_{N,j}
+ =N\psi_N^{\beta,\kappa}(p,u)
+ -(N-1)\psi_{N-1}^{\beta\sqrt{1-1/N},\,\kappa(1-1/N)}(p,u).
+ \label{eq:tel}
+\end{equation}
+Indeed in the old system of size $N-1$ the bond denominator is $\sqrt N$, the penalty on each class sum is $\kappa/N$, and the linear fields are unchanged. Add and subtract $(N-1)\psi_{N-1}^{\beta,\kappa}$. The telescoping part of the average in \eqref{eq:tel} tends to $R_\beta(\alpha)$ in the successive limits by the integrated endpoint comparison following \eqref{eq:input}. The initial size costs $O_{\beta,m,\kappa}(1/L)$.
+
+For the remaining difference first change the bond parameter at penalty $\kappa$. The normalized pressure is convex in that parameter. For $N$ large the contribution is bounded above and below by the corresponding two secants at distance $r$ times $(N-1)\beta(1-\sqrt{1-1/N})\to\beta/2$. Those secants are uniformly bounded by the expected bond norm per spin. For the change of penalty the contribution is nonpositive. With $b=\beta\sqrt{1-1/N}$ its absolute value is bounded by
+\begin{equation*}
+ 4\big(\psi_{N-1}^{b,\kappa/2}(p,u)-\psi_{N-1}^{b,\kappa}(p,u)\big)
+ \qquad(N\ge4),
+\end{equation*}
+by convexity and monotonicity in $\kappa$, comparing the interval of length $\kappa/N$ with the preceding interval of length at least $\kappa/4$. Replacing $b$ by $\beta$ here costs $O_\beta(1/N)$. Apply the integrated endpoint comparison and Ces\`aro averaging at $\beta,\beta-r,\beta+r$ and penalties $\kappa,\kappa/2$. This gives \eqref{eq:interval} with errors tending to zero in the stated order, including after the integration in $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:score}]
+Take $\cA_\mu$ to be the set of functions satisfying \eqref{eq:bound}--\eqref{eq:euler} and \eqref{eq:super} for some $M_*$, with the constants of Lemma~\ref{lem:pure} for the optimized insertions. By Lemma~\ref{lem:convex} this is compact and convex and all its members have the required susceptibility. The subdifferential in \eqref{eq:euler} is a closed interval by convexity and local boundedness of the residual as a function of the bond coefficient. Convexity follows by taking the limit of the expected maxima of affine functions in the finite hard problems.
+
+\smallskip
+\noindent\emph{Step 1. Adding a dense set of labels.}
+Fix $t>0$ as in the statement, a probability $\sigma$ with full support on $K$ and $\sigma(\partial K)=0$, and $0<\delta<1$. Use the segment
+\begin{equation}
+ \alpha_s=(1-\delta)(\mu+st\eta)+\delta\sigma,\qquad 0\le s\le1 .
+ \label{eq:seg}
+\end{equation}
+Take finite interior approximations $\alpha_s^n$ by applying the same Borel quantization with mesh tending to zero to each member of the segment. Arrange that the images of the support of $\eta$ remain in one compact inner ball. For the law of $\sigma$ one may use a separate quantization. The alphabet is the union of the two endpoint supports, with coincident labels merged. Its points become dense on every compact inner ball by the component $\delta\sigma$. Write $\eta_n$ for the quantized signed measure and $p^n(s)$ for the probabilities of $\alpha_s^n$. On $1/n\le s\le1-1/n$, $n\ge3$, they have a strictly positive lower bound for each fixed $n$.
+
+Choose $s$ uniformly on this shortened interval, $u$ from $\omega$ and $N$ uniformly from $\{2,\ldots,L\}$, independently. All the functions in \eqref{eq:smooth} are now random through these parameters. At fixed $n$ first use the limit $L\to\infty$ at fixed $\kappa$, then $\kappa\to\infty$. The conditions at the start of Section~\ref{sec:response} can be imposed with errors tending to zero in probability, for the first $n$ words and all classes, by the averaged limits and Markov's inequality. We may also impose \eqref{eq:input}, the endpoint comparisons at $s=1/n,1-1/n$, and Lemma~\ref{lem:euler} for the first $n$ numbers of a fixed sequence $r_i\downarrow0$ in $(0,\beta)$. Concretely, for each $n$ choose $\kappa$ large and then $L$ large enough to make each required integrated absolute error smaller than $1/n$ divided by the number of these tests, and to have $\mathbb P(N<n)<1/n$. Here and below $\mathbb P$ and $\mathbb E_{\rm par}$ refer only to the newly chosen parameters.
+
+By the independent-label derivative of \textup{[\BookPlace{P152}{P152}, equation (4.6)]} and the approximation by $k_N$ in \eqref{eq:input},
+\begin{align}
+ R_\beta(\alpha^n_{1-1/n})-R_\beta(\alpha^n_{1/n})
+ &=(1-2/n)(1-\delta)t\,\mathbb E_{\rm par}\eta_n(k_N)+o_n(1).
+ \label{eq:finite}
+\end{align}
+In fact for the soft pressure this is exact with $d_{N,j}$ in the finite sum, before comparison of the endpoints. The common bulk contribution cancels because $\eta_n$ has total mass zero.
+
+\smallskip
+\noindent\emph{Step 2. The limiting probability on functions.}
+The uniform bounds on all derivatives on compact sets give compactness of the closure of the possible $k_N,h_N$ and of the individual word functions in \eqref{eq:smooth}. Take limits in distribution along a subsequence of $n$, retaining $s$ and this countable family of functions. Write $\Pi_{\delta,t}$ for the marginal limit on $(s,k)$. Almost surely under $\Pi_{\delta,t}$, the pair $k,\alpha_s$ satisfies the conclusion of Proposition~\ref{prop:matrix}. Indeed the errors in the conditions of Section~\ref{sec:response} tend to zero in probability. One can keep sets of probability tending to one where all required errors, with the growing list, tend to zero and $N\ge n$. Every convergent sequence of parameter choices in these sets has the conclusions of \eqref{eq:smooth} and Proposition~\ref{prop:matrix} because $\alpha_s$ has full support and every limit of the corresponding finite laws is the law at the limiting $s$. The set of such accumulation points is closed and has full limiting probability by compactness. This argument does not require convergence along every realization of the parameter sequence.
+
+Passing to the limit in \eqref{eq:finite} gives
+\begin{equation}
+ R_\beta(\alpha_1)-R_\beta(\alpha_0)
+  =(1-\delta)t\int\eta(k)\dd\Pi_{\delta,t}(s,k).
+ \label{eq:pairing}
+\end{equation}
+This uses the compact support of the signed differences and uniform gradient bounds there. Also $\alpha_s^n(k_N)$ passes in expectation to $\int \alpha_s(k)\dd\Pi_{\delta,t}$ by the uniform bound in \eqref{eq:bound} and the uniformly small mass near the sphere. Lemma~\ref{lem:euler} implies that this integral lies between the averages over $s\in[0,1]$ of the two ends of \eqref{eq:interval} at $\alpha_s$, for every fixed $r_i$. The residual terms converge by continuity.
+
+\smallskip
+\noindent\emph{Step 3. Removing the extra mass.}
+Take $t=t_i\downarrow0$ along any sequence giving \eqref{eq:direction}. Choose $\delta=\delta_i\downarrow0$ so that both endpoint changes in the left side of \eqref{eq:pairing} on adding $\delta\sigma$ are $o(t_i)$, possible by continuity at the two laws for each fixed $i$. Pass to a weakly convergent subsequence of the probability measures on the same compact set of functions and $s$. Write $\Pi$ for the limit. The laws in \eqref{eq:seg} now converge uniformly to $\mu$. By closedness in Lemma~\ref{lem:convex} the functions in this limit satisfy \eqref{eq:super} at $\mu$ almost surely, with some matrix for each function. The projection of the compact convex set of such pairs onto the function variable is compact and convex. It therefore contains the average $\bar k=\int k\dd\Pi$, as seen by finite approximation in the local smooth topology. For each fixed $r_j$ the two bounds of \eqref{eq:interval} pass to $\mu$ by continuity. Sending $r_j\downarrow0$ gives \eqref{eq:euler} for $\bar k$. Finally \eqref{eq:pairing} divided by $t_i$ yields the limit $\eta(\bar k)$. Applying the same construction with $\eta=0$ gives nonemptiness for every $\mu$ in the theorem.
+\end{proof}
+
+\section{Fixing a subgradient of the residual}
+At a maximizing law we will need a particular subgradient in \eqref{eq:euler}. We introduce the following minorant. For $r\in\partial_\beta R_\beta(\mu)$ let
+\begin{equation}
+ P_r(\alpha)=\min_{\beta/2\le b\le3\beta/2}
+ \left\{R_b(\alpha)-r(b-\beta)+\tfrac12(b-\beta)^2\right\}.
+ \label{eq:minorant}
+\end{equation}
+This function is continuous, is bounded above by $R_\beta$ and agrees with $R_\beta$ at $\mu$. Its minimizer at $\mu$ is uniquely $\beta$.
+
+\begin{corollary}\label{cor:sub}
+Fix $\mu$ and $\eta$ as in Theorem~\ref{thm:score}. For every subsequential limit of
+\begin{equation*}
+ \frac{P_r(\mu+t\eta)-P_r(\mu)}t\qquad(t\downarrow0)
+\end{equation*}
+there is a function $k\in\cA_\mu$ giving this limit as $\eta(k)$ and satisfying $\mu(k)=R_\beta(\mu)+\beta r/2$ with the specified $r$.
+\end{corollary}
+\begin{proof}
+For $t>0$ small put $\mu_s=\mu+st\eta$ for $0\le s\le1$ and $L(s,b)=R_b(\mu_s)$. This function is Lipschitz separately in its two variables, with constants $Ct$ and $C$ on $[0,1]\times[\beta/4,2\beta]$. The first estimate follows from \textup{[\BookPlace{P152-t1.1}{P152}, Theorem 1.1]}, whose proof has uniform constants on compact positive temperature-parameter intervals by its insertion bounds. The second follows by the expected bond norm per spin. By Fubini both partial derivatives exist for almost every pair in this rectangle. At such pairs with $s$ interior, Theorem~\ref{thm:score} at $\mu_s,b$ gives a function $k$ as there with
+\begin{equation}
+ \eta(k)=\partial_s L(s,b)/t,\qquad
+ \mu_s(k)=L(s,b)+(b/2)\partial_b L(s,b).
+ \label{eq:both}
+\end{equation}
+The second assertion uses differentiability in $b$ at this pair. The bounds in \eqref{eq:bound}--\eqref{eq:bounds} can be taken common on this parameter interval, as we do also for the class $\cA_\mu$ at $\beta$.
+
+Replace the term $L(s,b)$ in \eqref{eq:minorant} by its convolution in $b$ with a smooth probability density $\rho_\epsilon$ supported on $[-\epsilon,\epsilon]$, taking $\epsilon=t^2$. This costs $O(t^2)$ uniformly. The modified minimum $\Phi(s)$ has a unique minimizer $b_s$ by strict convexity, continuous in $s$ by compactness. Moreover $b_s\to\beta$ uniformly as $t\downarrow0$, by uniqueness in \eqref{eq:minorant} at $\mu$ and uniform convergence on the compact interval. For all small $t$ the minimizer is interior, so
+\begin{equation*}
+ \int\partial_b L(s,b)\rho_\epsilon(b_s-b)\dd b=r-(b_s-\beta).
+\end{equation*}
+Also $\Phi$ is $Ct$-Lipschitz and for almost every $s$,
+\begin{equation*}
+ \Phi'(s)=\int\partial_s L(s,b)\rho_\epsilon(b_s-b)\dd b .
+\end{equation*}
+Indeed take $s$ where the partial derivative exists for almost every $b$. Dominated convergence gives this derivative at fixed $b_s$, also with the density centered at $b_{s+h}$ in the difference quotient of step $h$ by continuity of the center in $L^1$ for fixed $t$. Testing the two minima at each other's minimizer bounds the difference quotient from both sides.
+
+Thus the average of the pair of derivatives $(\partial_s L/t,\partial_b L)$ against $\rho_\epsilon(b_s-b)\dd b\dd s$ is
+\begin{equation*}
+ \left((P_r(\mu+t\eta)-P_r(\mu))/t+O(t),\ r+o(1)\right).
+\end{equation*}
+It is in the closed convex hull in $\R^2$ of the pairs in \eqref{eq:both} on this averaging set. Approximate the average with error $o(1)$ by convex combinations of at most three such pairs, by the finite-dimensional convex hull theorem. Along a subsequence giving the specified limit, pass to common subsequential limits of the weights, numbers and the corresponding functions in \eqref{eq:both}. The uniform bounds give compactness, including uniform convergence on $K$ by \eqref{eq:bound}. Since $\mu_s\to\mu$ weakly and $b\to\beta$, Lemma~\ref{lem:convex} gives \eqref{eq:super} at $\mu,\beta$ for each limiting function. The proof of closedness there is unchanged for converging positive bond coefficients. Take the same convex combination of the limiting functions. Its integral against $\mu$ is exactly $R_\beta(\mu)+\beta r/2$ by \eqref{eq:both}, and it has the claimed pairing with $\eta$. Convexity in Lemma~\ref{lem:convex} completes the proof.
+\end{proof}
+
+
+\end{document}

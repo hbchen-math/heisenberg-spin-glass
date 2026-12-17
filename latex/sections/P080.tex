@@ -1,0 +1,920 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Em}{\mathbb E_p}
+\newcommand{\Eb}{\mathbb E_{\rm b}}
+\newcommand{\Id}{I_3}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bt}{\boldsymbol \tau}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\title[A static upper bound below power one]{A static upper bound for fractional moments and a cubic lower bound on the pressure gap in the quantum Heisenberg model}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P080}\par\smallskip
+{\raggedright\Large\bfseries A static upper bound for fractional moments and a cubic lower bound on the pressure gap in the quantum Heisenberg model\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Just beyond the annealing transition we prove a replica-symmetric upper
+bound for powers of the partition function below one. It also bounds
+the quenched pressure, without assuming convergence or a path formula.
+In particular the lower limit of the quenched--annealed gap is at least
+$\eps^3/2-O(\eps^4)$, where $\eps$ is the excess integrated response.
+The argument retains the nonnegative two-copy overlap error in a
+Gaussian interpolation. An estimate for the new spin bounds the thermal
+error by that same overlap error times a factor tending to zero.
+A maximization over additional positive thermal sources supplies a
+one-sided derivative test even at the original zero-source endpoint.
+\par\endgroup\smallskip
+
+
+\section{Setting and statement}
+Use the Pauli matrices $\bs$, independent standard Gaussian bonds $G_{ij}$
+and ordinary trace. Put
+\begin{equation*}
+ Z_N(g)=\Tr\exp\left(\frac g{\sqrt N}\sum_{i<j}
+                  G_{ij}\,\bs_i\cdot\bs_j\right),\quad
+ P_{N,p}(g)=\frac1{pN}\log\E Z_N(g)^p,\quad
+ P_{N,0}(g)=\frac1N\E\log Z_N(g).
+\end{equation*}
+Our parameters are $g=\beta/4$ and $s=g^2$. A pair kernel $B$ has
+coefficient $B/2$ multiplying two Pauli marks in the ordered series.
+Thus at $n$ pairs each pair gives
+$\tfrac12 B^{jk}((t-u)\bmod1)\sigma^j(t)\sigma^k(u)$, with both times
+integrated over $[0,1]$ and axes summed. Take the trace with decreasing
+order of all marks and the exponential of the exponent times the gap length
+in every complementary gap. Sum over $n\ge0$ with weights $1/n!$.
+Use $\cZ(B,h)$ for one spin with exponent $h\cdot\bs$, and
+$\cZ_\alpha(B,h)$ for its version with a prescribed ordered pair $\alpha$
+of axes and times. Write $T_h(B)$ for the uncentered two-mark kernel
+$\cZ_\alpha(B,h)/\cZ(B,h)$ at lags $(u,0)$ and $x_h(B)=\nabla_h\log\cZ(B,h)$.
+
+The real physical kernels in $\cK$ have the form
+\begin{equation}\label{eq:phys}
+ K(u)=\int_{[0,\infty)}
+  \frac{\cosh((1/2-u)\omega)}{\cosh(\omega/2)}
+  \,\mu(\mathrm d\omega),\quad
+ J(K)=\mu(\{0\}),\quad
+ \Tr\mu([0,\infty))\le3 ,
+\end{equation}
+where $\mu$ is real symmetric positive semidefinite. The measure is
+unique by the cosine transform at $\Re u=1/2$.
+In complex physical kernels the integrand including its measure becomes
+\[
+ \frac{e^{(1/2-u)\omega}\mu(\mathrm d\omega)
+    +e^{-(1/2-u)\omega}\mu(\mathrm d\omega)^\top}
+       {2\cosh(\omega/2)}
+\]
+with a positive Hermitian measure, real at zero. The mass limit can
+be replaced by any finite bound for input kernels.
+Write $\|\cdot\|$ for the $L^2$ norm with Frobenius matrix norm
+$|\cdot|$, and $[B,C]$ for the bilinear $L^2$ pairing. A matrix
+in a sum with a kernel denotes a constant kernel.
+
+For $U\succeq0$ such that $B-U$ is physical put
+\begin{align}
+ f_p(B,U)&=\frac1p\log\int\cZ(B-U,h)^p\,\gamma_U(\mathrm dh),
+     \label{eq:f}\\
+ \cT_p(B,U)&=\frac{\int\cZ(B-U,h)^p T_h(B-U)\,\gamma_U(\mathrm dh)}
+                    {\int\cZ(B-U,h)^p\,\gamma_U(\mathrm dh)},\qquad
+ \cD_p(B,U)=\frac{\int\cZ(B-U,h)^p x_h x_h^\top\,\gamma_U(\mathrm dh)}
+                    {\int\cZ(B-U,h)^p\,\gamma_U(\mathrm dh)},\label{eq:T}
+\end{align}
+where $\gamma_U$ is Gaussian of covariance $U$ and $x_h=x_h(B-U)$.
+Use the continuous convention at $p=0$. For $K\in\cK$ and
+$0\preceq D\preceq J(K)$ define
+\begin{equation}\label{eq:trial}
+ \mathcal F_p(K,D)=f_p(sK,sD)
+        -\frac s4\big(\|K\|^2-(1-p)|D|^2\big).
+\end{equation}
+The annealed objective $\cA_g(K)=\log\cZ(sK,0)-s\|K\|^2/4$
+is $\mathcal F_1(K,D)$ by Gaussian pairing.
+
+We use the annealed and critical-point results of
+\textup{[\BookPlace{P061}{P061}, \BookPlace{P221}{P221}, \BookPlace{P163}{P163}]}. Write $A(g)=\max_{\cK}\cA_g$,
+$R_g=r_g\Id$ for the unique maximizing real kernel near $g_c$,
+$m(g)=\int_0^1r_g$ and $\eps=gm(g)-1$.
+Thus $\eps>0$ just above $g_c$, with a simple zero at $g_c$.
+We spell out all inputs in Section~\ref{sec:inputs}.
+
+\begin{theorem}\label{th:main}
+Fix $0<\bar p<1$. For $g_c<g<g_c+\eta(\bar p)$ and
+$0\le p\le\bar p$ there is a scalar physical pair $K=k\Id$, $D=d\Id$
+with $0\prec D\preceq J(K)$ satisfying
+\begin{equation}\label{eq:self}
+ K=\cT_p(sK,sD),\qquad D=\cD_p(sK,sD),\qquad
+ \|K-R_g\|=O(\eps^2),\quad d=\frac{2\eps}{(2-p)g}+O(\eps^2).
+\end{equation}
+For this pair one has
+\begin{equation}\label{eq:upper}
+ \limsup_N P_{N,p}(g)\le\mathcal F_p(K,D)
+    =A(g)-\frac{2(1-p)}{(2-p)^2}\eps^3+O(\eps^4).
+\end{equation}
+The error bounds in these deterministic formulas are uniform in $p$.
+In particular
+\begin{equation}\label{eq:quenched}
+ \liminf_N \big(P_{N,1}(g)-P_{N,0}(g)\big)
+     \ \ge\ \eps^3/2-C\eps^4 .
+\end{equation}
+\end{theorem}
+
+The upper bound in \eqref{eq:upper} also holds for every nearby
+physical pair satisfying just the \emph{thermal} equation
+$K=\cT_p(sK,sD)$, with $K$ sufficiently close to $R_{g_c}$ and
+$|D|$ sufficiently small, at $0<p\le\bar p$. We do not use the
+static stationarity equation in that proof. This is an upper bound,
+with no matching lower bound on the pressure asserted here.
+
+\section{Inputs and the scalar pair}\label{sec:inputs}
+The needed spectral and trace facts are those of \textup{[\BookPlace{P061-s2}{P061}, Section 2]}.
+Physical kernels are compact at bounded mass in $L^2$, by compactifying
+frequency with $k_\infty=0$. The series converges in the kernel norm.
+For a physical coefficient, realize a finite spectral measure by many
+independent auxiliary qubits per mode, with couplings of order the inverse
+square root of their number, and divide out their free traces. In the limit
+only pairings of the same auxiliary qubit survive. This gives the
+ordered series, its lower bound by the no-source trace, and the bounds
+on normalized words by products of mark norms. General kernels follow
+by spectral approximation. In particular
+\[
+ 2\cosh|h|\le \cZ(B,h)\le 2\cosh|h|e^{C\|B\|}.
+\]
+Each fixed derivative in a kernel direction or in the field, divided
+by the trace, is uniformly bounded on bounded physical sets, for
+directions of unit norm. Indeed insert the corresponding pairs or
+single marks and use the normalized word bound. These estimates also
+hold for the marked numerator divided by the unmarked trace.
+The trace stays nonzero in a common small kernel neighborhood by the
+series and the same bounds. Use one-sided covariance derivatives
+on feasible segments, differentiating the Gaussian integral by half
+the field Laplacian with the appropriate matrix coefficients. The
+formulas extend to singular endpoints by dominated convergence, with
+bounds uniform for $0\le p\le1$. The $1/p$ in $f_p$ is removable
+by expanding at $p=0$. In particular
+\[
+ \mathrm D_B f_p(B,U)[H]=\tfrac12[\cT_p(B,U),H],\qquad
+ \mathrm D_U f_p(B,U)[V]=-\tfrac{1-p}2\,\cD_p(B,U):V .
+\]
+The latter follows because $\partial_{U,V}+\tfrac12 V:\nabla_h^2$
+kills $\cZ(B-U,h)$. For real $B$ the tilted two-mark kernel is real by
+spin time reversal and $h\mapsto-h$. More generally
+$\cT_p(\overline B,U)=\overline{\cT_p(B,U)}$.
+At real $B$ and $U=0$ the first derivative of $\cT_p$ in $U$ vanishes.
+Indeed the same heat operator kills the unnormalized marked numerator
+and the trace, and the additional product terms from the power all
+contain the zero-field mean, which vanishes.
+
+The critical-point inputs from \textup{[\BookPlace{P061}{P061}, \BookPlace{P221}{P221}, \BookPlace{P163}{P163}]} are as follows.
+At $g_c$, with $s_c=g_c^2$ and $R_c=R_{g_c}$,
+\begin{equation}\label{eq:curv}
+ \mathrm D^2\cA_{g_c}(R_c)[H,H]\le-c\|H\|^2
+\end{equation}
+for real symmetric even $H$. This is the deterministic strict thermal
+curvature estimate in \textup{[\BookPlace{P104-s4}{P104}, Section 4, strict thermal curvature]},
+using the scalar estimate of \textup{[\BookPlace{P221}{P221}]} and the symmetric traceless
+two-pair estimate of \textup{[\BookPlace{P163}{P163}]}. No statement about a selected path in
+\textup{[\BookPlace{P104}{P104}]} is used. The kernel $R_c$ uniquely maximizes $\cA_{g_c}$,
+and $R_g=T_0(sR_g)$ by testing the segment toward the response.
+The scalar branch is analytic. Finally for $0\le a\le s_c$, the
+system with bond amplitude $\sqrt{a/N}$, total thermal kernel
+$(s_c-a)R_c$ and no site field has annealed and quenched limits equal to
+\begin{equation}\label{eq:L}
+ L_c(a)=\log\cZ(s_cR_c,0)-a\|R_c\|^2/4 .
+\end{equation}
+At $a=s_c$ this is the critical equality in \textup{[\BookPlace{P221}{P221}]}. For $a<s_c$
+it follows from \textup{[\BookPlace{P061-t1.2}{P061}, Theorem 1.2]} and Gaussian concentration.
+Indeed the static entropy along the interpolation is zero since at
+$s_c$ it is zero, and the entropy along a fixed static covariance
+ray is convex with value zero at zero. Its derivative is half the
+contraction of that covariance direction with the mean Gram of the
+revealed field, which increases by conditional variance. The Gaussian
+entropy inequality then bounds the pressure gap by a constant times
+the square root of the specific forward entropy. Rescaling to \textup{[\BookPlace{P061}{P061}]}
+uses $a_{\rm EC}=8a$, $B_{\rm EC}=2B$, $U_{\rm EC}=2U$ and
+$K_{\rm EC}=K/4$.
+
+\subsection{A physical nonzero stationary pair}
+Let $K=k\Id$ be real physical close to $R_g$.
+Write $\mu_K\Id=\nabla_h^2\log\cZ(sK,0)$. For $t\Id\preceq sJ(K)$
+write $\cD_p(sK,t\Id)=b_p(K,t)\Id$. We will use
+\begin{align}
+ \cT_p(sK,t\Id)&=T_0(sK)+O(t^2),\nonumber\\
+ b_p(K,t)&=\mu_K^2 t-(2-p)\mu_K^3 t^2+O(t^3).\label{eq:series}
+\end{align}
+The first assertion follows from the vanishing covariance derivative.
+For the second, let $\Phi(t,h)=\log\cZ(sK-t\Id,h)$.
+At $p=1$, differentiation under the trace tilt has generator
+$\mathcal L=\partial_t+\tfrac12\Delta+\nabla\Phi\cdot\nabla$ by the
+backward heat equation for $e^\Phi$. One has
+$\mathcal L\nabla\Phi=0$ and $\mathcal L\nabla^2\Phi=-(\nabla^2\Phi)^2$.
+Thus $3b_1'$ is the tilted mean of $|\nabla^2\Phi|^2$, whose derivative
+at zero is $-6\mu_K^3$ because the third field derivative vanishes.
+For general $p$, changing the power by $p-1$ changes the quadratic
+coefficient by $(p-1)\mu_K^3$. Indeed at $h=\sqrt t\,Z$ for
+$Z$ standard Gaussian the leading variable in $|\nabla\Phi|^2/3$
+is $\mu_K^2 t|Z|^2/3$ and the first random part of the log weight
+is $\mu_K t|Z|^2/2$. Their covariance is $\mu_K^3t^2$ since
+$\Var(|Z|^2)=6$. The uniform derivative bounds above give the cubic
+remainder on the whole feasible segment.
+
+We recall why $J(R_g)$ is large enough to start the construction.
+For the real fixed point, $g(\int R_g-J(R_g))\preceq\Id$ by the
+dynamic bound of \textup{[\BookPlace{P148-s2}{P148}, Section 2]}. Thus
+$J(R_g)\succeq(\eps/g)\Id$. Take the compact convex set of scalar
+physical pairs
+\[
+ \|K-R_g\|\le L\eps^2,\qquad
+ \frac{\eps}{4g}\le d\le\frac{4\eps}{g},\qquad
+ K-d\Id\ \text{physical},\quad K\in\cK .
+\]
+It contains $(R_g,\eps\Id/(4g))$. The map on the right in
+\eqref{eq:self} always preserves physical feasibility and the mass
+bound. Subtracting the mean product from each thermal output leaves a
+physical kernel by the spectral representation. Take the real part
+and average over the tilted field. Isotropy preserves scalarity.
+
+Replace this map by a small fixed convex combination of it with the
+identity, giving the new map weight $\theta>0$. In the first coordinate
+at $d=0$ the damped map is a contraction near $R_c$. In fact the
+derivative of $T_0$ is bounded and self-adjoint on the real symmetric
+even space because it is twice a log-trace Hessian. By \eqref{eq:curv}
+the eigenvalues of $s_c\,\mathrm DT_0(s_cR_c)$ are bounded above
+strictly below one. A sufficiently small $\theta$ therefore gives
+operator norm less than one after damping, uniformly in a neighborhood.
+The $O(d^2)$ term in \eqref{eq:series} is absorbed by taking $L$
+large. For the second coordinate, $\mu_K=m(g)+O_L(\eps^2)$, hence
+\[
+ b_p(K,sd)=d\left(1+2\eps-(2-p)gd+O_L(\eps^2)\right).
+\]
+Using either sign of a constant times $\eps^2$ for the remainder gives
+two increasing quadratic polynomials in $d$ on the interval. The lower
+one is above the left endpoint there and the upper one below the right
+endpoint there, for sufficiently small $\eps$. This comparison needs
+no unphysical continuation past the available atom. The damped map
+preserves the whole set. Schauder's fixed point theorem gives a pair
+satisfying \eqref{eq:self}, including its expansion for $d$ by division
+by $d>0$.
+
+To compute the trial value put $w=\mu_K s d$ and
+$\delta=1-1/(g\mu_K)^2$. Integrating the covariance derivative of
+$f_p$ in \eqref{eq:series} gives
+\begin{equation}\label{eq:Fexp}
+ \mathcal F_p(K,D)=\cA_g(K)-\frac{3(1-p)}2
+       \left(\frac{\delta w^2}2-\frac{(2-p)w^3}3+O(w^4)\right).
+\end{equation}
+Now $\delta=2\eps+O(\eps^2)$, $w=\delta/(2-p)+O(\eps^2)$,
+and $\cA_g(K)=A(g)+O(\eps^4)$ by stationarity and the bounded
+Hessian. This gives the expansion in \eqref{eq:upper}.
+
+\section{The interpolating pressure and its tests}\label{sec:test}
+Fix $p\in(0,\bar p]$ for the volume limit. Write $\mathcal P_{N,p}(a,B,U)$
+for the pressure with bond amplitude $\sqrt{a/N}$, additional pair
+coefficient $(B-U)/2$ at each site and independent fields
+$h_i\sim\gamma_U$. Its expectation uses the bonds and fields.
+The full trace is denoted by $Y_N$. The normalized trace is
+$\av{\cdot}$, with extra copies independent given this disorder.
+Write $\Em$ for disorder expectation weighted by $Y_N^p/\E Y_N^p$.
+In a tested system below these symbols include its tests.
+Put
+\begin{align*}
+ C^{jk}(u)&=N^{-1}\sum_i\Em\av{\sigma_i^j(u)\sigma_i^k(0)},
+   \qquad C=X+\ii Y,\quad X=\Re C,\quad Y=\Im C,\\
+ Q^{jk}&=N^{-1}\sum_i\sigma_{i,1}^j\sigma_{i,2}^k,\qquad
+ D_N=N^{-1}\sum_i x_i x_i^\top,\quad
+ x_i=\av{\bs_i},\qquad \bar D=\Em D_N,\\
+ b_N&=\Em\av{|Q|^2},\qquad
+ V_N(D)=\Em\av{|Q-D|^2}=b_N-2\bar D:D+|D|^2 .
+\end{align*}
+For a matrix of self-adjoint operators $|Q|^2$ denotes the sum of
+entrywise squares. In particular $b_N$ is the sum of squares of the
+conditional mean scalar bonds divided by $N^2$, summed over all
+ordered pairs of sites including the diagonal. These definitions imply
+\begin{equation}\label{eq:variance}
+ V_N(D)=V_N(\bar D)+|\bar D-D|^2,\qquad
+ \Em|D_N-\bar D|^2\le V_N(\bar D).
+\end{equation}
+The eigenbasis representation of the ordered spin correlations gives
+$C-\bar D$ complex physical, with $X\in\cK$. Always $b_N\le9$.
+We use a tilde for the $N-1$ site bulk with its own tilt, deleting the
+last row without changing the bond denominator.
+
+\subsection{Small tests}
+Use the auxiliary-qubit tests of \textup{[\BookPlace{P061-s4}{P061}, Section 4]}, without
+revealed-covariance tests. For the first $r$ of a countable list of
+$(j,k,\omega,P)$, with integer $\omega\ge0$ and $P$ one of the first
+two auxiliary Paulis, put at each site
+\[
+ \tfrac\omega2 Z_{\rm aux}+\tau \sigma_i^k X_{\rm aux}
+      +\tau^2 y_l \sigma_i^j P_{\rm aux},\qquad
+ \tau=(r+2)^{-2},\quad 1<y_l<2 .
+\]
+Divide out the free auxiliary traces. Also multiply the bond amplitude
+by $1+\tau z$, $-1<z<1$. Maximize in these coordinates after subtracting
+$\tau$ times the sum of the barriers
+$-\log(4(t-l)(r'-t)/(r'-l)^2)$ on their respective intervals $(l,r')$.
+Call this maximum $\mathcal P^*_{N,p}(a,B,U)$.
+Its difference from the original pressure is $O((r+1)\tau)$ uniformly
+on bounded sets, by the operator bounds and the Gaussian bond derivative.
+A slow sequence $r=r(N)$ tends to infinity. Below all response quantities
+are evaluated at maximizing tests with the test parameters held fixed
+for differentiation.
+
+\begin{lemma}\label{lem:tests}
+At any sequence of maximizing tests on bounded feasible sets take a
+subsequence on which $C\to C_0$ in $L^2$, $a\to a_0$, and $b_N,\bar D$
+and the analogous bulk quantities converge. A sufficiently slow choice
+of $r(N)$ gives the following statements.
+\begin{enumerate}
+\item $\widetilde C\to C_0$ as well. At either size, same-copy pairs
+on distinct fresh sites in a fixed finite collection of normalized
+ordered words may be replaced by the corresponding entries of $C_0$
+under the tilted expectation, up to $o(1)$. Additional pairs with
+one mark in each of two different copies at other fresh sites are allowed.
+\item At the full size, writing $\mathcal P^{\rm test}$ for the tested
+pressure with parameters frozen, one has
+\begin{align}
+ \partial_a\mathcal P^{\rm test}
+  &=\tfrac14\left(\|X\|^2-\|Y\|^2-(1-p)b_N\right)+o(1),\nonumber\\
+ \mathrm D_B\mathcal P^{\rm test}[H]&=\tfrac12[C,H],\qquad
+ \mathrm D_U\mathcal P^{\rm test}[W]=-\tfrac{1-p}2\bar D:W .
+ \label{eq:slope}
+\end{align}
+The derivatives are on feasible segments. At the bulk size the same
+statements hold with tildes. If $a_0>0$ then
+$b_N-\widetilde b_{N-1}\to0$.
+\item At either size, if only different-copy pairs on distinct fresh
+sites remain, their limiting expected product of ordered words is
+unchanged when all their times are set equal. At equal times one can
+replace the fresh sites by separate site averages with error $o(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first part use \textup{[\BookPlace{P061-t4.1}{P061}, Lemma 4.1]} with the spectator extension
+of \textup{[\BookPlace{P147-s2}{P147}, Section 2, Step 1]}. The proof of that lemma needs $p>0$
+fixed. To see the range of the input, the pressure second derivative
+in a probe parameter is a positive multiple of the sum of the
+integrated connected probe variance and $p$ times the disorder variance
+of its mean. The bounds for first derivatives put all maximizers in a
+common compact subbox at each fixed list. The second derivative upper
+bound is the barrier curvature. The bulk has its own tilt, and the
+normalized pressures at the two sizes differ uniformly by $O(1/N)$
+by interpolation of the deleted row variances. The convex secant
+argument in \textup{[\BookPlace{P061-s4.3}{P061}, Section 4.3]} transfers the first derivatives and
+bounds the bulk second derivatives by $o(N)$ at fixed list. This first
+uses an upper supporting parabola at the full maximum, then secants
+on an interval of radius $N^{-1/2}$, and the $O_r(N^2)$ bound on the
+third derivatives. The probe variance bounds therefore hold at both
+sizes. Thresholds can depend on the fixed $p$. The normalization change
+from spins to Pauli matrices only changes constants. The proof removes
+one probe at fixed disorder in one copy. Other copies are bounded
+spectators with the same disorder weight, and collisions cost $O(1/N)$.
+
+The derivative identities follow by Gaussian differentiation as in
+\textup{[\BookPlace{P061-s2.2}{P061}, Section 2.2]}. The thermal term factors by the first part.
+The squared conditional means term is kept in full, up to its
+$O(1/N)$ diagonal. The factor $(1+\tau z)^2$ and the bulk denominator
+ratio differ from one by $o(1)$. Since $X$ is symmetric and $Y$ skew,
+$[C,C]=\|X\|^2-\|Y\|^2$. At fixed list both pressures are convex in
+$z$ by convexity in a linear exponent for $p>0$. The same full maximum
+and the $O(1/N)$ comparison yield a difference of their first $z$
+derivatives of $O_r(N^{-1/2})$ by the endpoint secants at
+$\pm N^{-1/2}$ around the maximizing coordinate. Each derivative is
+$2a\tau/(1+\tau z)$ times its $a$ derivative. Enlarge the size thresholds
+before increasing $r$. At $a_0>0$ the thermal terms at the two sizes
+agree in the limit, giving the claim on $b_N$. This extra bond test
+uses no convexity in the revealed covariance.
+
+We give details of the third part. Work first with finite auxiliaries,
+writing $\rho=e^H/\Tr e^H$ for the state in a single copy. For a
+designated pair, first average its fresh index by exchangeability,
+keeping the indices of all other pairs fixed. This inserts
+$M=N^{-1}\sum_i\sigma_i^j\otimes\sigma_i^k$ on its two copies,
+at possibly different times. Omitting collisions costs $O(1/N)$.
+For $H_1=H\otimes I$ we have
+\begin{equation}\label{eq:dc}
+ 0\le L_1:=\Tr(\rho\otimes\rho)[M,[M,H_1]],\qquad
+ \Em L_1=O(1/N).
+\end{equation}
+For the sign diagonalize both copies and write their eigenvalues as
+$p_i,p_l$. The sum has terms
+\[
+ p_l (p_i-p_j)\log(p_i/p_j)\,|M_{il,jk}|^2
+\]
+summed over all indices, since the second copy has the same total
+second-axis observable on each side in each site pair. More explicitly,
+in the expansion of $M$ into site terms,
+$\Tr\rho\,\sigma_u^k\sigma_v^k=\Tr\rho\,\sigma_v^k\sigma_u^k$
+for all sites. Thus in the second trace the two orders agree, so
+one may symmetrize in the two first-copy eigenindices. This yields
+the stated positive formula after summing the second-copy indices.
+For the size estimate only the two sites of a bond contribute to its
+two commutators, since all second-copy factors on different sites
+commute. The cost per bond before its coefficient is $O(N^{-2})$.
+Gaussian integration by parts gains another factor of the bond
+coefficient, also for the derivative of the tilt. The field terms work
+the same way. Each local physical coupling gains a second factor of
+its strength by oddness in that auxiliary qubit and differentiation
+from zero. Its sum of squared strengths per site is bounded.
+The free auxiliaries commute with $M$ and the remaining test interactions
+have bounded total strength per site. This proves \eqref{eq:dc} as in
+\textup{[\BookPlace{P061-s4.2}{P061}, Section 4.2]}, uniformly in the auxiliary realization.
+
+Take a gap of length at least $d$ on the same side of the two marks
+in their separate copies, with $0<d\le1/2$. Moving the first time by
+$0\le h\le d$ into that gap costs at most
+\begin{equation}\label{eq:move}
+ \left\|(\rho^{d-h}\otimes\rho^d)M(\rho^h\otimes I)
+        -(\rho^d\otimes\rho^d)M\right\|_{1/d}
+       \le C_d L_1^d
+\end{equation}
+in the normalized product word. For the norm, use the analytic
+family replacing $d$ by $z/2$, $h$ by $hz/(2d)$ on the left
+and multiply by $e^{z^2}$. Its operator norm on $\Re z=0$ is
+bounded. On $\Re z=1$ the squared Hilbert--Schmidt norm is at most
+$C L_1$ by the spectral sum just proved and
+\[
+ p_i\left|\exp\left(\frac{hz}{2d}\log(p_j/p_i)\right)-1\right|^2
+ \le C(1+|\Im z|^2)(p_i-p_j)\log(p_i/p_j).
+\]
+This last inequality follows from the mean value estimate
+for the exponential on a bounded interval of real parts when
+$|\log(p_j/p_i)|\le1$, and from $C(p_i+p_j)$ otherwise.
+Interpolation at $z=2d$ gives \eqref{eq:move}. The other factors form
+a product of the two spectator words with total gap length $1-d$ in
+each copy. Its Schatten $1/(1-d)$ norm is at most one by Hölder in
+each copy. Cyclic rotation in the two separate traces justifies putting
+the selected marks at the common cut for this estimate.
+For the opposite orientation take adjoints. The same proof applies
+with the roles of the copies reversed.
+
+For fixed times one can move all marks in turn to zero.
+Indeed for each selected pair, if the other copy has a positive adjacent
+gap on the required side, split the move into finitely many pieces
+no longer than that gap and $1/2$, stopping at every intervening
+mark in the moving copy. At ties move the chosen mark to the required
+side by commuting distinct sites. If the other copy has ties use the
+same operation to obtain a positive gap. One may cyclically rotate its
+trace afresh in each step. After taking disorder expectations
+\eqref{eq:move} vanishes by \eqref{eq:dc}. Restore the specified
+fresh index by exchangeability before treating the next pair.
+The argument applies to either size and passes through the finite
+auxiliary limit. Finally average all distinct fresh indices independently
+at equal times, dropping collisions at bounded cost $O(1/N)$ for
+the fixed number of marks.
+\end{proof}
+
+\section{The row estimate in terms of the overlap error}\label{sec:row}
+
+Use a subsequential limit from Lemma~\ref{lem:tests}, dropping the
+subscripts from limiting $a,B,U,C$. Let $D_{\rm b}$ be the limit of
+$\widetilde{\bar D}$, let $b_{\rm b}$ be the limit of
+$\widetilde b_{N-1}$ and put $v=b_{\rm b}-|D_{\rm b}|^2$.
+In particular $C-D_{\rm b}$ is complex physical. We do not assume
+agreement of the mean Grams at the two sizes.
+
+\begin{proposition}\label{prop:row}
+On bounded feasible parameter sets there is a constant $C_1$,
+uniform for fixed powers $0<p\le\bar p$ after taking the volume
+limit, such that
+\begin{equation}\label{eq:row}
+ \|C-\cT_p(B+a C,U+a D_{\rm b})\|\le C_1 a\sqrt v .
+\end{equation}
+Moreover, if along a sequence of these limiting data
+\begin{equation}\label{eq:small}
+ B+aC\to s_c R_c,\quad U+aD_{\rm b}\to0,\quad a^2v\to0 ,
+\end{equation}
+the factor $C_1$ can be replaced by a number tending to zero.
+This includes $v=0$, in which case the two kernels agree.
+\end{proposition}
+
+\begin{proof}
+For the deletion of the last site let $\Eb$ average the old disorder
+with its bulk tilt, the independent last row and the fresh field.
+Let $a_N'$ be $a_N(1+\tau z)^2$ for the tested amplitude. Write
+\[
+ R=Y_N/\widetilde Y_{N-1},\qquad
+ R_\alpha=R\av{\sigma_N^j(u)\sigma_N^k(0)},\qquad
+ z_N=\sqrt{a_N'/N}\sum_{i<N}G_{iN}\widetilde x_i .
+\]
+We allow the empty label for the unmarked ratio.
+For comparison take the limiting physical residual
+\[
+ P=B-U+a(C-D_{\rm b}),\qquad
+ r=\cZ(P,h_N+z_N),\qquad r_\alpha=\cZ_\alpha(P,h_N+z_N).
+\]
+Both $R$ and $r$ are at least two. For $R$ this follows by tracing
+over a free last spin and switching on all its traceless interactions
+by convexity, with free auxiliary traces divided out.
+Also $|R_\alpha|\le R$ and $|r_\alpha|\le r$.
+
+\smallskip
+\noindent\emph{Step 1. A second-moment comparison.}
+We claim
+\begin{align}
+ \limsup_N|\Eb(R_\alpha-r_\alpha)|&\le C_2 a^2 v,\nonumber\\
+ \limsup_N\Eb |R_\alpha-r_\alpha|^2&\le C_2 a^2 v .
+ \label{eq:l2}
+\end{align}
+The constants work for the empty mark and all prescribed pairs.
+To see the first assertion expand the row in $R_\alpha$. Pairing its
+Gaussians and factoring same-copy pairs in the bulk gives the limit
+$\cZ_\alpha(B+aC,0)$, since the fresh field restores $U$.
+For $r_\alpha$, condition on the old disorder. The covariance of
+$h_N+z_N$ is
+\[
+ U_N+a_N'\frac{N-1}N\,\widetilde D_{N-1}.
+\]
+Pairing now gives $\cZ_\alpha(B+aC+
+a(\widetilde D_{N-1}-D_{\rm b}),0)$ up to a uniform $o(1)$.
+A Taylor expansion with bounded second derivative in that matrix,
+followed by bulk expectation, gives the bound by \eqref{eq:variance}.
+
+Here are the details needed for the square. Compare the three products
+$R_\alpha\overline{R_\alpha}$, $R_\alpha\overline{r_\alpha}$ and
+$r_\alpha\overline{r_\alpha}$ under $\Eb$. Conjugation can be performed
+by reflecting the times and reversing order in the corresponding
+two-mark numerator, equivalently interchanging its axes at fixed lag,
+by the finite-state trace. Expand the fresh row in each factor,
+keeping the single-site sources and fresh field in the gaps.
+The terms at even total row degree $l$ after pairing are bounded
+in absolute sum by
+\begin{equation}\label{eq:major}
+ C_3^{l+1}(l-1)!!/l! .
+\end{equation}
+Indeed the pairings leave at most $N^{l/2}$ old-site assignments
+against $(a_N'/N)^{l/2}$. The sum of the time simplex volumes is
+$2^l/l!$, spin marks are bounded and the fresh-field exponentials
+integrable. The same argument for any fixed positive integer number of
+copies gives uniform bounds on all fixed moments of the ratios.
+The series at finite volume can first be integrated by Gaussian
+exponential domination. The estimates justify the subsequent limits.
+Two different pairs choosing the same old site cost $O_l(1/N)$ at
+fixed degree. The fresh test interactions disappear in this limit.
+
+A row pair within an actual factor $R_\alpha$ gives the deterministic
+kernel $C$ by Lemma~\ref{lem:tests}. A pair within a predicted factor
+$r_\alpha$ gives $\widetilde D_{N-1}$, multiplied as usual by the
+row variance and with the harmless size factor. Between factors the
+possible contractions, apart from transposition, are
+\[
+ \widetilde Q^{jk},\qquad
+ Q_{1x}^{jk}:=\frac1{N-1}\sum_{i<N}\sigma_{i,1}^j\widetilde x_i^k,
+ \qquad \widetilde D_{N-1}^{jk} .
+\]
+Here the first case is for two actual factors, the second for a mixed
+product and the third for two predicted factors. To justify this rule,
+represent each old mean from a projected slot by its own spectator
+replica with one mark. First use the same-copy factorization on fresh
+sites, then the equal-time statement in Lemma~\ref{lem:tests} on all
+remaining pairs. Average the fresh indices independently. The spectator
+replicas can now be integrated back to their means. The products of the
+resulting entries are ordered matrix products, with arbitrary fixed
+order between different sites prior to averaging. A choice of order
+after independent averaging can only affect collisions.
+
+Replace every one of these random contractions by $D_{\rm b}$.
+Each centered entry has limiting tilted expectation zero and its
+limiting second moment bounded by $v$ (or upper limit so bounded).
+For $Q_{1x}$ this follows by taking conditional expectation in the
+second copy before squaring, and for $\widetilde D_{N-1}$ by taking
+both. At fixed degree the expected error in the product is bounded
+by a constant times $l^2 v$ after taking limits. In fact expand each
+entry as its deterministic mean plus a centered entry. Terms with
+one centered entry vanish. Group the others by the first and last
+centered entry, keeping the intervening entries unexpanded, all of
+operator norm at most one. Cauchy--Schwarz in the product state and
+then in the disorder bounds each such term by $v$. This argument
+works also for noncommuting entries. At least two row pairs were used
+for any surviving error, hence it has a factor $a^2$. Summing
+\eqref{eq:major}, with this factor extracted and with the polynomial
+in $l$, bounds each of the three errors by $C_4 a^2 v$. The argument
+at each degree passes through the time integrals by bounded convergence,
+or by the upper-limit form of Fatou applied to the bounded errors.
+
+With deterministic contractions all three products give the same
+answer,
+\[
+ \int |\cZ_\alpha(P,w)|^2\,\gamma_{U+a D_{\rm b}}(\mathrm dw).
+\]
+Indeed the within-copy row kernel in the actual factor is $aC$,
+which decomposes into the separate kernel $a(C-D_{\rm b})$ and the
+common Gaussian covariance $aD_{\rm b}$. The predicted factor already
+has the separate kernel and receives precisely the common covariance
+from the projected slots. The between-copy pairing has weight
+$aD_{\rm b}$ in all cases. These coefficients follow by Gaussian
+pairing on the full time cubes, with $1/2$ for an unordered pair
+within a copy and the two orders between copies. This proves
+\eqref{eq:l2}. No identification of a probability law from moments of
+a trace is needed.
+
+\smallskip
+\noindent\emph{Step 2. Fractional weights.}
+The full response entry is $\Eb R^{p-1}R_\alpha/\Eb R^p$ by
+exchangeability and change of disorder law. For $r$ the analogous
+numerator and denominator agree with those defining
+$\cT_p(B+a C,U+aD_{\rm b})$ up to $O(a^2 v)$ in the limit.
+Indeed condition on the old disorder and apply the same covariance
+Taylor bound as for the first moment, now to the Gaussian expectations
+of $\cZ(P,w)^{p-1}\cZ_\alpha(P,w)$ and $\cZ(P,w)^p$.
+All second covariance derivatives are uniformly bounded by the
+normalized mark estimates and Gaussian integration, also along
+singular segments. Both denominators are bounded below by one.
+
+The function $u(x)=x^{p-1}$ and its first two derivatives are uniformly
+bounded on $[2,\infty)$. The difference of the two numerators is
+\begin{equation}\label{eq:diff}
+ \Eb u(R)(R_\alpha-r_\alpha)
+       +\Eb(u(R)-u(r))r_\alpha .
+\end{equation}
+Cauchy--Schwarz, the moment bounds and \eqref{eq:l2} give
+\eqref{eq:row}, including the empty mark in the denominator.
+For the improvement under \eqref{eq:small} write
+$c_0=\cZ(s_cR_c,0)$ and $c_\alpha=\cZ_\alpha(s_cR_c,0)$.
+Then $r_\alpha\to c_\alpha$ in bulk $L^2$ in the successive limits,
+uniformly in the mark. Indeed $P\to s_cR_c$ and the expected squared
+field length tends to zero by \eqref{eq:small}, with uniform Gaussian
+exponential moments. The same conclusion for $R_\alpha$ follows
+from \eqref{eq:l2}. In the first term of \eqref{eq:diff} replace
+$u(R)$ by $u(c_0)$, with error $o(1)a\sqrt v$ by Cauchy--Schwarz.
+In the second term first replace $r_\alpha$ by $c_\alpha$ at the
+same cost. Then replace $u(R)-u(r)$ by $u'(c_0)(R-r)$ using
+\[
+ |u(R)-u(r)-u'(c_0)(R-r)|
+ \le C|R-r|(|R-c_0|+|r-c_0|).
+\]
+All remaining first differences cost $O(a^2v)$ by \eqref{eq:l2}.
+This proves the claimed small factor, uniformly for the kernel norm
+by the mark bounds and integration over the lag.
+\end{proof}
+
+\section{Extra positive thermal sources and localization}\label{sec:local}
+The following annealed upper bound holds for real feasible $(B,U)$,
+also along convergent sequences of bounded parameters,
+\begin{equation}\label{eq:ann}
+ \limsup_N\mathcal P_{N,1}(a,B,U)
+ \le\max_{X\in\cK}\{\log\cZ(B+aX,0)-a\|X\|^2/4\}.
+\end{equation}
+For completeness, the field can be integrated out at power one.
+Use the same-copy tests of Lemma~\ref{lem:tests} at $p=1$.
+At a maximizing test take a backward step of length $h$ in $a$
+and add $hX$ to $B$ with $X$ its real response.
+The forward slope on this segment is
+$-(\|X\|^2+\|Y\|^2)/4+o_N(1)$ by \eqref{eq:slope}.
+The next maximum is at least the value at the current tests.
+Sum the resulting inequalities over a backward mesh.
+At fixed volume the Taylor error divided by step length vanishes
+uniformly as the mesh shrinks by continuity up to one-sided endpoints
+on the compact bounded-mass sets. Jensen on the average of the $X$'s
+bounds their total squared cost from below. The pressure at zero bonds
+without tests is the one-site log trace. Removing the vanishing tests
+there proves \eqref{eq:ann}. The uniformity of the slope errors at
+fixed power follows by contradiction with the subsequence statements
+in Lemma~\ref{lem:tests}.
+
+At $B=(s_c-a)R_c+H$, $0\le a\le s_c$, $H\in\cK$, the right side of
+\eqref{eq:ann} is at most
+\begin{equation}\label{eq:ann2}
+ L_c(a)+\tfrac12[R_c,H]+C_5\|H\|^2 .
+\end{equation}
+Indeed take $W=R_c+(a/s_c)(X-R_c)$. Without $H$ the trial is exactly
+\[
+ \cA_{g_c}(W)+\frac{s_c-a}4\|R_c\|^2
+    -\frac{a(s_c-a)}{4s_c}\|X-R_c\|^2 .
+\]
+By uniqueness, compactness and \eqref{eq:curv},
+$\cA_{g_c}(W)\le A(g_c)-c_1\|W-R_c\|^2$ on all of $\cK$.
+Adding $H$ gives the linear term in \eqref{eq:ann2}, an error
+$C\|H\|\|W-R_c\|$ by continuity with bounded first response derivative,
+and a quadratic error. Absorb the mixed error in the negative square.
+In particular at $H=0$ and $a>0$ the sole maximizer is $R_c$.
+At that point, keeping $B=(s_c-a)R_c$ fixed and varying the bond
+amplitude $u$ near $\sqrt a$, the upper bound in \eqref{eq:ann}
+with $a$ replaced by $u^2$ has derivative
+$\sqrt a\|R_c\|^2/2$ at $\sqrt a$. This follows by differentiating
+the trial at its unique maximizer. The derivatives are continuous on
+the compact trial set, so taking a convergent subsequence of maximizers
+at nearby amplitudes proves both one-sided statements.
+
+Now take a physical pair $K,D$ close to $R_c,0$ satisfying only
+$K=\cT_p(sK,sD)$. For a constant $M>C_5$ introduce
+\begin{align}
+ F_N(a)=\max_{H\in\cK}\{&
+ \mathcal P^*_{N,p}(a,(s-a)K+H,(s-a)D)\nonumber\\
+ &-\tfrac12[K,H]-M(1+a)\|H\|^2\},\qquad 0\le a\le s .
+ \label{eq:aux}
+\end{align}
+The set $\cK$ is compact and convex. The trial $H=0$ is allowed.
+All estimates on the small tests apply at every maximizer here,
+as the remaining parameters are held fixed in taking those maxima.
+
+\begin{lemma}\label{lem:pin}
+Fix any $M>C_5$. First take the volume limit along any subsequences
+at the maximizing tests and sources in \eqref{eq:aux} with fixed
+$p,g,K,D$ and converging bond parameter and responses. Next let these
+limiting data vary with $0<p\le\bar p$, $g\to g_c$,
+$K\to R_c$, $D\to0$. In these successive limits,
+\begin{equation}\label{eq:pin}
+ H\to0,\quad C\to R_c,\qquad a^2 b_N\to0,\quad
+ a^2 \widetilde b_{N-1}\to0 ,
+\end{equation}
+where the quantities indexed by the sizes stand for their first
+subsequential limits.
+\end{lemma}
+\begin{proof}
+Extract further subsequences for compact parameters and write $a_0$
+for the final limit of $a$. These successive limits may be realized
+by diagonal sequences, taking volumes large enough for each fixed
+power. The original pressure at $H=0$ converges to $L_c(a_0)$.
+Indeed it lies between its quenched and annealed values, and
+\eqref{eq:L} applies at the limiting parameters. Comparison to those
+parameters uses the uniform bounds on the three first derivatives
+by the normalized mark estimates and Gaussian integration by parts
+before factorization, along feasible straight segments. The tests
+have vanishing cost. At any maximizing $H$, Jensen in power and
+\eqref{eq:ann2} now force $\|H\|\to0$, because $M>C_5$.
+The tested pressure without penalties tends to $L_c(a_0)$ as well.
+
+If $a_0>0$, hold the selected sources and probes fixed and vary the
+unmodified amplitude $\sqrt a$ in the tested pressure. This is a
+convex function of the amplitude even before removing the tests.
+At the central point it tends to $L_c(a_0)$. At each fixed nearby
+amplitude the upper bound is \eqref{eq:ann} with
+$B=(s_c-a_0)R_c$, by Jensen and vanishing test cost.
+Both signed secants and the derivative computation after
+\eqref{eq:ann2} imply convergence of the central derivatives to
+$\sqrt{a_0}\|R_c\|^2/2$. Hence \eqref{eq:slope} gives
+\begin{equation}\label{eq:energy}
+ \|X\|^2-\|Y\|^2-(1-p)b_N=\|R_c\|^2+o(1).
+\end{equation}
+For each volume test the maximizing $H$ on the segment towards the
+actual $X\in\cK$. Its one-sided derivative gives
+\begin{equation}\label{eq:dir}
+ [X-K-4M(1+a)H,X-H]\le0 .
+\end{equation}
+Thus $\|X\|^2\le [R_c,X]+o(1)$, and \eqref{eq:energy} forces
+$X\to R_c$, $Y\to0$, $b_N\to0$ since $1-p\ge1-\bar p$.
+The bulk statement follows by Lemma~\ref{lem:tests}. This argument
+only adds positive physical sources. A signed perturbation at the
+zero-source endpoint is unnecessary.
+
+If $a_0=0$, boundedness of the two overlap squares suffices for their
+conclusions. Apply \eqref{eq:row}. Its right side tends to zero, and
+the arguments in $\cT_p$ tend to $(s_cR_c,0)$ by $H\to0$.
+At that point the response is $R_c$ for every $p$, giving $C\to R_c$.
+\end{proof}
+
+\section{Absorbing the thermal error}\label{sec:finish}
+Use the successive limits of Lemma~\ref{lem:pin}.
+Let $b$ be the first limit of $b_N$ and $\bar D$ that of the full
+mean Gram. In the row estimate we need the bulk mean Gram as well.
+We
+can arrange equality of these two means with an extra test that costs
+$o(1)$ and preserves all preceding estimates.
+
+\begin{lemma}\label{lem:means}
+The maximizing tests can be augmented so that in all first subsequential
+limits $D_{\rm b}=\bar D$.
+\end{lemma}
+\begin{proof}
+For a finite spanning list $W_l=v_l v_l^\top$ of real symmetric
+matrices add independent Gaussian fields of the form
+$\tau(1+z_l)G_{il}v_l$ with $-1/2<z_l<1/2$ and the same barriers
+as before. Here $G_{il}$ are independent standard normals.
+The total $B$ and the covariance $U$ increase by the same matrix
+$\tau^2\sum_l(1+z_l)^2 W_l$, preserving $B-U$. This changes the pressure
+by $O(\tau^2)$ by the derivative formulas. All previous estimates
+apply to these modified parameters, with the modifications vanishing in
+the limits, including in the independent fresh field of the row proof.
+In particular the first derivative bounds hold uniformly on the
+enlarged boxes. Each pressure is convex in $z_l$ since the exponent,
+with the additional Gaussians fixed, is linear in $z_l$.
+Its derivative is
+\[
+ \tau^2(1+z_l)\big([C,W_l]-(1-p)\bar D:W_l\big).
+\]
+The $O(1/N)$ uniform pressure comparison and the same two-sided
+secants as for the bond test show that the two derivatives agree up
+to $O_r(N^{-1/2})$ for fixed list. Increase the thresholds.
+The thermal outputs agree in the limit, so $D_{\rm b}=\bar D$ by
+the spanning list and $p<1$. This argument uses convexity in a
+linear field amplitude, never the sign-indefinite curvature of
+the pressure in a covariance split at fixed total kernel.
+\end{proof}
+
+Put $V=b-2\bar D:D+|D|^2$, the limit of $V_N(D)$.
+At $a>0$, Lemmas~\ref{lem:tests} and \ref{lem:means} imply
+\[
+ v+|D_{\rm b}-D|^2=V .
+\]
+At $a=0$ we only need this identity multiplied by $a^2$.
+By Lemma~\ref{lem:pin} all hypotheses \eqref{eq:small} hold along
+the successive limits. Thus, with $B=(s-a)K+H$, $U=(s-a)D$,
+\begin{equation}\label{eq:smallerr}
+ C=\cT_p\big(sK+H+a(C-K),\,sD+a(D_{\rm b}-D)\big)
+             +o(1)a\sqrt V .
+\end{equation}
+Subtract $K=\cT_p(sK,sD)$ and take real parts.
+Along the feasible segment joining the two arguments, all derivatives
+converge in operator norm to the ones at $(s_cR_c,0)$, uniformly in
+$p$ in the indicated range. For the kernel derivative this follows
+from the paired series with a single extra integrated pair and the
+uniform field bounds. For the covariance derivative it follows by
+two field derivatives and a pair insertion as in Section~\ref{sec:inputs}.
+At $(s_cR_c,0)$ the latter derivative is zero.
+The real part of the kernel derivative annihilates imaginary
+variations by conjugation symmetry. Writing $T'=\mathrm DT_0(s_cR_c)$
+on the real symmetric even space, we obtain
+\begin{align}
+ (I-aT')(X-K)
+   &=T'H+o(1)\left(\|H\|+\|X-K\|+\|Y\|+\sqrt V\right)
+       \label{eq:linearized}
+\end{align}
+in $L^2$. The term $o(1)$ here and below refers to the second limit.
+By \eqref{eq:curv} the inverse of $I-aT'$ has bounded norm uniformly
+for $0\le a\le s$ when $s$ is sufficiently close to $s_c$. Thus for
+a fixed $C_6$ depending only on the critical derivative,
+\begin{equation}\label{eq:key}
+ \|X-K\|^2\le C_6\|H\|^2+o(1)(\|Y\|^2+V).
+\end{equation}
+The value of $C_6$ can be chosen independently of $M$. Fix
+$M>\max(C_5,C_6,1)$, large enough also to dominate half the uniform
+thermal Hessian bound of $f_p$ on the real bounded sets in
+\eqref{eq:aux} at $a=0$. Choose the neighborhood of $(g_c,R_c,0)$
+so small that for every first limit the last coefficient in
+\eqref{eq:key} is less than $\min(1,1-\bar p)/2$. This uniform
+statement follows by contradiction using precisely the successive
+limits above. No uniform volume threshold as $p\downarrow0$ is needed.
+
+Along the ray in \eqref{eq:aux} differentiate at fixed $H$ and all
+fixed maximizing probes. By \eqref{eq:slope} the derivative including
+the explicit penalties equals
+\begin{align*}
+ &-\frac14\big(\|K\|^2-(1-p)|D|^2\big)-M\|H\|^2\\
+ &\qquad+\frac14\left(\|X-K\|^2-\|Y\|^2-(1-p)V_N(D)\right)+o_N(1).
+\end{align*}
+By \eqref{eq:key} it is bounded above by
+$-(\|K\|^2-(1-p)|D|^2)/4+o_N(1)$, uniformly on the ray for
+the fixed parameters. This follows by taking first limits along any
+contrary subsequence. Integrate backwards, always testing the next
+maximum at the current maximizing $H$ and probe parameters, and send
+the mesh to zero at fixed size as for \eqref{eq:ann}. We obtain
+\[
+ F_N(s)\le F_N(0)-\frac s4\big(\|K\|^2-(1-p)|D|^2\big)+o_N(1).
+\]
+At $s$ take $H=0$ to bound the desired pressure from above by
+$F_N(s)+o_N(1)$. At zero bonds the untested product gives
+\[
+ F_N(0)\le
+ \max_{H\in\cK}
+ \{f_p(sK+H,sD)-\tfrac12[K,H]-M\|H\|^2\}+o_N(1)
+ = f_p(sK,sD)+o_N(1)
+\]
+by the thermal equation and the Hessian bound. This proves the
+claimed static upper bound at every $0<p\le\bar p$ for every nearby
+physical pair satisfying the thermal equation.
+
+For $p=0$ use $P_{N,0}\le P_{N,p}$ for each $p>0$. At a fixed $g$
+in the resulting common neighborhood take stationary pairs from
+Section~\ref{sec:inputs} along $p\downarrow0$ and extract a limit.
+The feasible set is compact and all the equations, the trial value
+and the uniform estimates pass to the limit by the one-site bounds.
+This proves \eqref{eq:upper} with one such limiting pair at $p=0$,
+and hence \eqref{eq:quenched}. \qed
+
+\paragraph{Scope.}
+The nonlinear estimate \eqref{eq:key} uses the strict real thermal
+curvature at the annealing crossing. The proof absorbs the error in
+the negative two-copy term only on powers bounded away from one.
+It gives no sign for that term in a lower comparison and no limiting
+pressure formula in the strict-gap phase.
+
+
+\end{document}
+

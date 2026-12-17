@@ -1,0 +1,332 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\newcommand{\CC}{\mathbb C}
+\newcommand{\SSph}{\mathbb S^2}
+\newcommand{\ee}{e_{\mathrm{vec}}}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\ddotg}{\mathcal D}
+\newcommand{\cb}{\mathcal C}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\calL}{\mathcal L}
+\hypersetup{pdftitle={Brownian two-spin rotations in the quantum Heisenberg glass}}
+\numberwithin{equation}{section}
+\title[Brownian two-spin rotations]{Brownian two-spin rotations in the\\ quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O043}\par\smallskip
+{\raggedright\Large\bfseries Brownian two-spin rotations in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We use a diffusion of unitary rotations between pairs of aligned spins in local frames. Its Brownian drivers also generate the couplings. The spin means and the mean bond energy then satisfy closed equations to leading order. The limiting ground energy in the maximizing convention exceeds the optimal product energy by at least $0.022$ per site, and is at least $0.23604$. Both statements apply to the lower limit without a thermodynamic convergence hypothesis. There is an analogous bound for the pressure at every temperature.
+\par\endgroup\smallskip
+
+
+\section{The bound}
+Let $J$ have independent $\mathcal N(0,1/N)$ upper triangular entries, zero diagonal and $J_{ji}=J_{ij}$. Write
+\[
+ H_N=\sum_{i<j}J_{ij}\Sop_i\cdot\Sop_j,\qquad
+ p_N(\beta)=\frac1N\E\log\Tr e^{\beta H_N},\qquad
+ e_N=\frac1N\E\lambda_{\max}(H_N),
+\]
+where $\Sop=\boldsymbol\sigma/2$ and the trace is ordinary. Let
+\[
+ \ee=\lim_N\frac1N\E\max_{z\in(\SSph)^N}\sum_{i<j}J_{ij}z_i\cdot z_j,\qquad
+ h(r)=-\sum_{\pm}\frac{1\pm r}{2}\log\frac{1\pm r}{2}.
+\]
+The unit sphere is in $\R^3$. The limiting optimal product energy is $\ee/4$ by multilinearity and the qubit Bloch ball. Section~\ref{sec:vec} gives the elementary classical facts used below.
+
+\begin{theorem}\label{th:gate}
+For $\beta\ge0$,
+\begin{equation}\label{eq:ga}
+ \liminf_N p_N(\beta)\ge
+ \max_{0\le r,u\le1}
+ \left\{h(r)+\frac\beta4
+ \left(r^2u^2\ee+r\sqrt{\frac{2u(1-u)}3}\right)\right\}.
+\end{equation}
+In particular
+\begin{equation}\label{eq:gain}
+ \liminf_N e_N\ \ge\
+ \max_{0\le u\le1}\frac14\left(u^2\ee+\sqrt{\frac{2u(1-u)}3}\right)
+ >\max\left\{\frac{\ee}4+0.022,\ 0.23604\right\}.
+\end{equation}
+\end{theorem}
+
+Compared with the trial in \textup{[\BookPlace{O113}{O113}]}, the rotations below need not commute. The proof uses two separate maximizations. First we prescribe a deterministic list of spin means. A unitary diffusion yields a trial with that list up to a small error. The trial has small connected correlations on average over pairs, even though their energy contribution is extensive. Gaussian concentration then allows us to permute the list to collect its full classical energy in the same disorder. This last step is the concentration argument at prescribed means in \textup{[\BookPlace{Ch04}{Chapter~4}]}. We include it to separate the result from the convergence claims there.
+
+\section{A rotation for each edge}
+Fix a finite law $\nu$ on $\SSph$ invariant under $z\mapsto-z$. Choose deterministic lists $z_1,\ldots,z_N$ in its support with frequencies rounded to within $O_\nu(1/N)$. We will prescribe $x_i=ru z_i/2$. Write $e_\nu$ for the limiting expected classical maximum per site over permutations of these directions in the unit-sphere convention. Let $\psi(z,z')$ be symmetric, nonnegative and zero when $z=z'$, satisfying
+\begin{equation}\label{eq:rows}
+ \int \psi(z,z')^2\,\nu(\rd z')=1
+ \quad\text{for every support point }z .
+\end{equation}
+We later optimize over a family of such functions. Put $q_{ij}=z_i\cdot z_j$ and $\psi_{ij}=\psi(z_i,z_j)$.
+
+In a positively oriented orthonormal frame $(e_i,f_i,z_i)$ let $a_i=|\uparrow\rangle\langle\downarrow|$ be the raising operator, $Z_i$ the third Pauli matrix, and $v_i=(e_i-\mathrm i f_i)/2$. Then
+\[
+ \Sop_i=v_i a_i+\overline v_i a_i^*+z_i Z_i/2,\qquad
+ |v_i\cdot v_j|=(1-q_{ij})/4 .
+\]
+The dot product here is bilinear. The modulus follows by taking a common normal to the two third axes as a transverse axis and using invariance under changes of phases. Choose $\lambda_{ij}$ of modulus $\psi_{ij}$ such that $\lambda_{ij}(v_i\cdot v_j)\ge0$ is real. On the corresponding pair of sites set
+\[
+ K_{ij}=\lambda_{ij}a_i^*a_j^*-\overline\lambda_{ij}a_i a_j,\qquad
+ \mathcal L_{ij}^*O=\tfrac12[[O,K_{ij}],K_{ij}].
+\]
+The generator rotates the two basis vectors $\uparrow\uparrow$ and $\downarrow\downarrow$, leaving the other two fixed.
+
+Use independent standard real Brownian motions $B_{ij}$. For $T>0$ put $u=e^{-2T}$ and define the disorder by
+\begin{equation}\label{eq:w}
+ J_{ij}=N^{-1/2}\int_0^T w(t)\,\rd B_{ij}(t),\qquad
+ w(t)=\frac{e^{-T-t}}{\left(\int_0^T e^{-2T-2s}\,\rd s\right)^{1/2}}.
+\end{equation}
+This has exactly the required distribution. In Stratonovich form solve
+\[
+ \rd U_t=N^{-1/2}\sum_{i<j} K_{ij}U_t\circ\rd B_{ij}(t),\qquad U_0=I .
+\]
+It is a unitary process since $K_{ij}^*=-K_{ij}$. Let $\rho_t=U_t\rho_0 U_t^*$ with $\rho_0=\bigotimes_i(I+r Z_i)/2$. Every trajectory has entropy $Nh(r)$. For $M_t(O)=\Tr(\rho_t O)$, the It\^o equation is
+\begin{equation}\label{eq:ito}
+ \rd M_t(O)=N^{-1/2}\sum_{i<j} M_t([O,K_{ij}])\,\rd B_{ij}
+       +N^{-1}\sum_{i<j}M_t(\mathcal L_{ij}^*O)\,\rd t.
+\end{equation}
+
+\begin{lemma}\label{le:moment}
+For fixed $\nu,\psi,r,T$,
+\begin{equation}\label{eq:moment}
+ \frac1N\E\Tr\rho_T H_N\ \longrightarrow\
+ \frac r4\sqrt{\frac{u(1-u)}2}
+ \iint (1-z\cdot z')\psi(z,z')\,\nu(\rd z)\nu(\rd z').
+\end{equation}
+\end{lemma}
+\begin{proof}
+Direct two-site multiplication gives
+\[
+ \mathcal L_{ij}^*Z_i=-\psi_{ij}^2(Z_i+Z_j),\qquad
+ \mathcal L_{ij}^*a_i=-\tfrac12\psi_{ij}^2a_i,\qquad
+ [a_i a_j,K_{ij}]=\lambda_{ij}(Z_i+Z_j)/2 .
+\]
+The diagonal subalgebra is invariant under the averaged evolution. On a diagonal density the adjoint action in the Schr\"odinger picture exchanges the two aligned probabilities at rate $\psi_{ij}^2$. In particular $\E\rho_t$ remains diagonal. For $m_i(t)=\E M_t(Z_i)$,
+\[
+ m'_i=-N^{-1}\sum_j\psi_{ij}^2(m_i+m_j).
+\]
+The row sums divided by $N$ equal $1+O(N^{-1})$, so $m_i(t)=r e^{-2t}+O_T(N^{-1})$ uniformly by the integral equation and Gronwall's inequality. Constants in this proof may depend on the finite table.
+
+For fixed $i<j$ put $L_{ij}(t)=\int_0^t w(s)\,\rd B_{ij}(s)$ and
+\[
+ F_t(O)=\sqrt N\,\E[L_{ij}(t)M_t(O)],\qquad
+ \mathcal L^*=N^{-1}\sum_{k<l}\mathcal L_{kl}^* .
+\]
+By \eqref{eq:ito}, $F'_t(O)=F_t(\mathcal L^*O)+w(t)\E M_t([O,K_{ij}])$ with zero initial data. For diagonal $O$ the source vanishes, hence $F_t$ vanishes throughout the diagonal subalgebra. The same conclusion for terms with odd transverse parity follows since the state commutes with $\prod_i Z_i$. For $a_i a_j^*$ the direct edge generator and source vanish, and all other edges give only scalar damping. Thus only the conjugate pair $a_i a_j,a_i^*a_j^*$ contributes to the energy.
+
+For $O=a_i a_j$, all edges except the direct one give total damping rate
+\[
+ \frac1{2N}\sum_{k\ne i,j}(\psi_{ik}^2+\psi_{jk}^2)=1+O(N^{-1}).
+\]
+The direct contribution $F_t(\mathcal L_{ij}^*O)/N$ is $O(N^{-1/2})$ by the operator norm bound and $\E L_{ij}(t)^2\le1$. It follows that
+\[
+ F_T(a_i a_j)=r\lambda_{ij}\int_0^T e^{-(T-t)}w(t)e^{-2t}\,\rd t+O_T(N^{-1/2}).
+\]
+The integral equals $\sqrt{u(1-u)/2}$ by \eqref{eq:w}. Multiply by $2(v_i\cdot v_j)$, take real parts and sum over $i<j$ with factor $N^{-2}$ to obtain \eqref{eq:moment}.
+\end{proof}
+
+\section{Concentration inside the trial state}
+The diffusion is used only to produce a state. To combine it with the classical energy we need control of the means of an individual trial and its connected correlations. We give the details because convergence of the averaged state alone would be insufficient.
+
+\begin{lemma}\label{le:bbgky}
+Let $\sigma_i(t)=(I+r e^{-2t}Z_i)/2$. For fixed $k$ and any $O$ supported on at most $k$ sites with norm at most one,
+\[
+ \sup_{0\le t\le T}\E\left|
+ M_t(O)-\Tr\left(\bigotimes_i\sigma_i(t)\right)O
+ \right|^2\le C_{k,T,\nu,\psi}N^{-\eta}
+\]
+for some $\eta>0$ independent of the sites.
+\end{lemma}
+\begin{proof}
+Group the two copies of each site together. The density $\omega_N(t)=\E\rho_t^{\otimes2}$ satisfies
+\[
+ \omega_N'=N^{-1}\sum_{i<j}\mathcal D_{ij}\omega_N,\qquad
+ \mathcal D_{ij}\omega=\tfrac12[\widetilde K_{ij},[\widetilde K_{ij},\omega]],\quad
+ \widetilde K_{ij}=K_{ij}^{(1)}+K_{ij}^{(2)} .
+\]
+The generator norms in trace norm are uniformly bounded by a constant depending on $\psi$. Put $\tau_i=\sigma_i^{\otimes 2}$. We have in trace norm
+\begin{equation}\label{eq:one}
+ \tau_i'=N^{-1}\sum_{j\ne i}\Tr_j\mathcal D_{ij}(\tau_i\otimes\tau_j)+O_T(N^{-1}).
+\end{equation}
+Here $\Tr_j$ removes both copies of site $j$. The terms where both commutators act on one copy give precisely its diagonal rate equation from Lemma~\ref{le:moment}, up to rounding. For the mixed terms the trace over $j$ is zero, since each copy of $j$ then carries one off-diagonal operator against a diagonal matrix. This verifies \eqref{eq:one} including the joint evolution of the two copies.
+
+For a set $I$ of $k$ sites write $\omega_I$ for the corresponding reduced density and let
+\[
+ d_k(t)=\max_{|I|=k}\left\|\omega_I(t)-\bigotimes_{i\in I}\tau_i(t)\right\|_1.
+\]
+Trace out the complement. Edges outside $I$ disappear, internal edges cost $O(k^2/N)$, and external edges meeting $I$ once involve the density on $k+1$ sites. Subtract the product derivative from \eqref{eq:one}, absorbing omitted internal partners into the $O(k^2/N)$ term. For $t\ge t_0$ this gives
+\[
+ d_k(t)\le d_k(t_0)+\int_{t_0}^t \big(Ck d_{k+1}(s)+C k^2/N\big)\,\rd s
+\]
+with $d_{N+1}=0$. All $d_k\le2$ and $d_k(0)=0$. To record a rate, suppose at $t_0$ that $d_k(t_0)\le A4^k N^{-\gamma}$ for all $k$, with $A\ge1$ and $0<\gamma\le1$. Then $d_k(t_0)\le\sqrt{2A}\,2^k N^{-\gamma/2}$. The integrated source on an interval of length $h\le1$ is at most $C'2^k/N$. Iteration on this interval, for $4Ch\le1$, gives
+\[
+ d_k(t)\le (\sqrt{2A}+C')2^k N^{-\gamma/2}
+       \sum_{m\ge0}\binom{k+m-1}{m}(2Ch)^m
+ \le (\sqrt{2A}+C')4^k N^{-\gamma/2}.
+\]
+Starting at $\gamma=1$ and covering $[0,T]$ by finitely many such intervals proves a positive power bound. Apply it to $O\otimes O^*$ and to the one-copy first moments to obtain the assertion.
+\end{proof}
+
+\section{Insertion of the classical energy}
+For a state $\rho$ let $c_{ij}^{ab}(\rho)=\Tr\rho S_i^a S_j^b-(\Tr\rho S_i^a)(\Tr\rho S_j^b)$ for $i\ne j$ and set the diagonal entries to zero. Use the Euclidean norm over all indices. At a prescribed list $x_i=ru z_i/2$ consider
+\begin{equation}\label{eq:hard}
+ T_N(J,x)=\frac1N
+ \max_{\rho:\ \Tr\rho\Sop_i=x_i,\ |c(\rho)|\le N/\log N}
+ \left\{\mathcal S(\rho)+\beta\sum_{i<j}J_{ij}\sum_a c_{ij}^{aa}(\rho)\right\}.
+\end{equation}
+Here $\mathcal S$ denotes von Neumann entropy. This maximum is feasible by product states.
+
+\begin{lemma}\label{le:insert}
+For any fixed list sequence as in Section 2, $0\le r\le1$, $0<u<1$, let
+\[
+ G_\nu=\iint (1-z\cdot z')\psi(z,z')\,\nu(\rd z)\nu(\rd z').
+\]
+Then
+\begin{align}
+ \liminf_N \E T_N(J,x)&\ge h(r)+\tfrac{\beta r}4\sqrt{u(1-u)/2}\,G_\nu,\label{eq:res}\\
+ \liminf_N p_N(\beta)&\ge h(r)+\tfrac\beta4
+ \left(r^2u^2 e_\nu+r\sqrt{u(1-u)/2}\,G_\nu\right).\label{eq:ins}
+\end{align}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{le:bbgky}, for $y_i=\Tr\rho_T \Sop_i$,
+\[
+ \E N^{-1}\sum_i|y_i-x_i|^2+\E N^{-2}|c(\rho_T)|^2=O(N^{-\eta}).
+\]
+The second bound uses the two-site estimate and the one-site estimates, with bounded spin means. On failure of the cap, which has probability $O(N^{-\eta}\log^2N)$, replace the state by the product of the prescribed marginals. The cost in expected pressure vanishes. Indeed $\|H_N\|_{\op}/N\le3\|J\|_{\op}/8$ by diagonalizing each spin coordinate on all sites, and $\E\|J\|_{\op}^2$ is bounded by the Gaussian tail on a $1/4$-net.
+
+On success set $d=(1-ru)/2>0$ and $s_i=|y_i-x_i|/(d+|y_i-x_i|)$. Independently at each site reset the qubit with probability $s_i$ to the state of mean $y_i+(x_i-y_i)/s_i$, skipping sites with $s_i=0$. This mean lies within distance $d$ of $x_i$, hence in the spin ball. The resulting averaged density has exact means $x_i$ and its off-site connected entries are multiplied by $(1-s_i)(1-s_j)$, preserving the cap. By concavity of entropy and subadditivity the entropy loss is at most $(\log2)\sum_i s_i$.
+
+For a deterministic set of $k$ reset sites, all terms on the complement retain their expectation. The norm of the sum of terms meeting this set is at most $C\|J\|_{\op}\sqrt{kN}$, by the same separate-coordinate bound on the internal and rectangular submatrices. Thus the expected normalized change vanishes by Cauchy--Schwarz since $\E\sum_i s_i=o(N)$. For the corrected state the difference between full and centered energy is $\sum_{i<j}J_{ij}x_i\cdot x_j$, of expectation zero. The trial may depend on the Brownian path beyond $J$, since the maximum is taken pointwise. Lemma~\ref{le:moment} now proves \eqref{eq:res}.
+
+The Lipschitz constant of $T_N(J,x)$ in the independent standard normals $\sqrt N J_{ij}$ is at most $C\beta/(\sqrt N\log N)$ by the cap. All permutations $x_\pi$ give the same expected maximum. Gaussian concentration and the union bound therefore imply
+\[
+ \E\max_{\pi\in\mathfrak S_N}
+ |T_N(J,x_\pi)-\E T_N(J,x)|\le C\beta/\sqrt{\log N}.
+\]
+Take the permutation maximizing the classical energy in the Gibbs variational principle. This proves \eqref{eq:ins}.
+\end{proof}
+
+\section{Optimization of the pair rotations}
+\begin{lemma}\label{le:scale}
+Every symmetric finite law as above admits $\psi$ satisfying \eqref{eq:rows} and $G_\nu\ge 2/\sqrt3$.
+\end{lemma}
+\begin{proof}
+Minimize over positive even functions $b$ on the support the expression
+\[
+ L(b)=\int b\,\rd\nu+
+ \tfrac12\iint\frac{1+(z\cdot z')^2}{b(z)+b(z')}\,\nu(\rd z)\nu(\rd z').
+\]
+The linear term controls large coordinates and the diagonal terms diverge when any coordinate tends to zero. At a minimizer differentiation gives
+\[
+ \int\frac{1+(z\cdot z')^2}{(b(z)+b(z'))^2}\,\nu(\rd z')=1 .
+\]
+Both sides are even in $z$, so the restriction to even variations suffices. Put $\psi(z,z')=(1-z\cdot z')/(b(z)+b(z'))$. By symmetry it satisfies \eqref{eq:rows} and $G_\nu$ is the double integral in $L$ without the factor $1/2$. Scaling $b$ at the optimum gives $G_\nu=2\int b\,\rd\nu=L(b)$.
+
+Write $A(z)=zz^{\mathsf T}-I_3/3$. The identity $1+(z\cdot z')^2=4/3+A(z):A(z')$ gives
+\[
+ \iint\frac{A(z):A(z')}{b(z)+b(z')}\,\nu(\rd z)\nu(\rd z')
+ =\int_0^\infty \left|\int A(z)e^{-t b(z)}\,\nu(\rd z)\right|^2\rd t\ge0.
+\]
+By Jensen's inequality $L(b)\ge m+1/(3m)\ge 2/\sqrt3$ for $m=\int b\,\rd\nu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gate}]
+Use Lemma~\ref{le:scale} in \eqref{eq:ins} and take the supremum over symmetric finite laws, equal to $\ee$ in the classical term by the next section. Continuity extends the inequality to $u=0,1$. Since $p_N(\beta)\le\log2+\beta e_N$, take $r=1$ and then $\beta\to\infty$ to get the first bound in \eqref{eq:gain}. For the difference with $\ee/4$ use $u=0.953$ and the upper bound in \eqref{eq:vec}. For the absolute estimate use $u=0.946$ and the lower bound there. Direct substitution with $3.14159<\pi<3.14160$ gives the two stated strict inequalities.
+\end{proof}
+
+\section{Classical estimates}\label{sec:vec}
+We supply the ingredients for
+\begin{equation}\label{eq:vec}
+ \ee=\sup_{\nu\ \mathrm{finite,\ symmetric}} e_\nu,
+ \qquad
+ \frac8{3\pi}\le \ee\le \sqrt{\frac8{3\pi}} .
+\end{equation}
+The first argument follows the classical comparison in \textup{[\BookPlace{O046}{O046}]}. Add independent diagonal entries of variance $2/N$ to make $J$ a Gaussian orthogonal ensemble matrix $M$ and use the half-sum convention. This adds a common centered random scalar to the classical energy on unit directions. With $R=N^{-1}\sum z_i(z_i')^{\mathsf T}$ the covariance of two energies is $N|R|^2/2$.
+
+For a rational law and sizes divisible by a denominator, restrict the combined problem to assignments realizing the same law separately on two blocks. Its covariances are at most those of independent block problems by convexity of $|R|^2$, with equal variances since both blocks have the same second moment. Gaussian maximum comparison gives superadditivity of the expected maxima and hence existence of the normalized limit. Here and below the comparison follows by replacing a maximum by the log sum of exponentials divided by its inverse temperature, interpolating in the covariance, and differentiating. The derivative is a positive multiple of the weighted mean difference of increment variances. Let the inverse temperature tend to infinity.
+
+Changing $l$ letters of a list changes its normalized maximum by at most $C\|J\|_{\op}\sqrt{l/N}$, by the quadratic form bound. Padding to the next multiple of the denominator with $O(1)$ sites costs $o(1)$ in expectation, since the added rows cost $O(\|J\|_{\op}/\sqrt N)$ per site for fixed padding and the normalization ratio tends to one. This proves convergence for rounded lists. The same modulus gives general finite proportions by rational approximation, uniformly on a fixed finite alphabet by compactness. Maximization over a fixed alphabet costs only $o(1)$ beyond the best expected value at fixed counts, by Gaussian concentration at scale $O(N^{-1/2})$ for each normalized orbit maximum and polynomially many counts. A mesh of size $\delta$ on the sphere costs $O(\delta\E\|J\|_{\op})$ by the same quadratic form estimate. This proves existence of $\ee$ and identification with the supremum over finite laws. Finally multiply an optimizing assignment by independent site signs $\epsilon_i$ and replace $J_{ij}$ by $\epsilon_i\epsilon_jJ_{ij}$. The new matrix has the same law and the energy is unchanged. The new proportions converge to those of the symmetrized law in probability, so the count correction costs $o(1)$ in expectation. Thus symmetric laws suffice.
+
+For the upper estimate take a fixed empirical law of second moment $D$. Compare the bond energy to $\sum_i h_i\cdot z_i$ with independent Gaussian fields of covariance $D$. The latter increment variance exceeds the former by $N|D-R|^2$. The field maximum per site is bounded in expectation by $\E|D^{1/2}g|$ for a standard Gaussian $g$ in $\R^3$, maximized at $D=I_3/3$ by concavity, rotational invariance and $\Tr D=1$. This gives the upper estimate.
+
+For the lower estimate take the top three orthonormal eigenvectors of $M$ as columns of $V$, with independent random signs, and normalize each row to a unit vector to obtain $Z$. The expected energy per site is $(2N)^{-1}\E\Tr(Z^{\mathsf T}MZ)$. The three top eigenvalues tend to two in $L^1$, by the semicircle law and the standard Gaussian upper bound. To recall the latter, the increment variance of $v^{\mathsf T}Mv$ on the sphere is $4(1-(v\cdot w)^2)/N\le 4|v-w|^2/N$. Gaussian comparison gives expected top eigenvalue at most two, with variance at most $2/N$ by Gaussian Poincar\'e. The fixed-moment semicircle law already gives the lower bound on the third eigenvalue. Indeed expanding normalized traces, only closed walks visiting a tree with each edge traversed twice contribute in the limit, giving the Catalan moments, and the variance tends to zero by the same count with two walks sharing an edge. The norm moment bound permits passage to expectations.
+
+Conditional on $V$ and the eigenvalues, the contribution of the remaining eigenspaces to the matrix mean is the projector onto their sum times their average eigenvalue, which tends to zero in $L^1$ by the trace bound. Orthogonal invariance gives $V$ the law of $G(G^{\mathsf T}G)^{-1/2}$ with $G$ an $N$ by $3$ standard Gaussian matrix. By the law of large numbers,
+\[
+ N^{-1/2} V^{\mathsf T} Z\ \longrightarrow\
+ \E\frac{g g^{\mathsf T}}{|g|}=\frac{\E|g|}{3}I_3
+\]
+in probability. Indeed $(G^{\mathsf T}G/N)^{-1/2}$ tends to the identity, changing each normalized row direction by at most twice the operator norm error. The left side has Frobenius norm at most one. Therefore the expected normalized energy tends to $(\E|g|)^2/3=8/(3\pi)$.
+
+\appendix
+\section{An entropy test by canonical purification}\label{sec:pur}
+We record a separate test for the physical Gibbs state. Let $\rho$ now be any random density matrix on $N$ qubits. In the same fixed bases on each copy let $|\sqrt\rho\rangle$ denote the vector with coefficients $(\sqrt\rho)_{ab}$ on the two copies. It is a unit vector with marginals $\rho$ and $\rho^{\mathsf T}$. Set
+\[
+ W_N=\E|\sqrt\rho\rangle\langle\sqrt\rho|,\qquad
+ I(A\rangle B)_\sigma=\mathcal S(\sigma_B)-\mathcal S(\sigma_{AB}).
+\]
+For a subset of $k$ sites let $(W_N)_k$ denote its two-copy marginal. Suppose the law of $\rho$ is permutation invariant.
+
+\begin{lemma}\label{le:ent}
+With $A,B$ denoting the first and second copies, respectively,
+\[
+ \frac1N\E\mathcal S(\rho)\ge
+ \frac{\lfloor N/k\rfloor}{N}\,I(A^k\rangle B^k)_{(W_N)_k}
+ -\frac{k\log2}{N}.
+\]
+If along a size sequence $(W_N)_k\to\int\gamma^{\otimes k}\,\rd\Lambda(\gamma)$ for every fixed $k$, with a common law on two-qubit states, then
+\[
+ \liminf_N\frac1N\E\mathcal S(\rho)
+ \ge \int\big(\mathcal S(\gamma_B)-\mathcal S(\gamma)\big)\,\rd\Lambda(\gamma).
+\]
+\end{lemma}
+\begin{proof}
+Negative conditional entropy is convex by strong subadditivity applied to a classical label of a mixture. Its value on a pure state is the entropy of either marginal. Therefore $\E\mathcal S(\rho)\ge I(A^N\rangle B^N)_{W_N}$. The latter dominates the sum of the coherent informations over a partition of the sites, by the conditional entropy chain rule and strong subadditivity. Use equal groups of size $k$ and a remainder, whose contribution is bounded below by $-k\log2$.
+
+For any probability law on states $\gamma$ of fixed dimension, the entropy of $\int\gamma^{\otimes k}\rd\Lambda$ divided by $k$ converges to $\int\mathcal S(\gamma)\rd\Lambda$. Indeed concavity gives the lower bound. For the upper bound partition into finitely many cells of diameter at most $\epsilon$ in trace norm. Mixing costs at most the logarithm of the number of cells, and within a cell subadditivity bounds entropy per site by the entropy of the average one-site state. Apply uniform continuity and send $k$ to infinity before $\epsilon$ goes to zero. Apply this argument separately to the two terms in coherent information.
+\end{proof}
+
+For the Gibbs density of $\beta H_N$, the first inequality with one-site groups has no remainder. Its left side equals $p_N-\beta p_N'$. Put
+\[
+ F_N=\frac14+\frac1N\sum_{i,a}\E\Tr(\sqrt\rho S_i^a\sqrt\rho S_i^a).
+\]
+This is the weight of the maximally entangled vector $(|00\rangle+|11\rangle)/\sqrt2$ in $(W_N)_1$, by expanding its projector in the Pauli basis. The marginals of $(W_N)_1$ are maximally mixed by rotational invariance. Pinching onto this vector and its orthogonal complement bounds the entropy above by $h_2(F_N)+(1-F_N)\log3$, where $h_2$ is the binary entropy in nats. Hence the exact finite-size inequality
+\[
+ p_N-\beta p_N'\ge\log2-h_2(F_N)-(1-F_N)\log3.
+\]
+The parameter $F_N$ uses the midpoint in imaginary time. For the mixture version, the mixed moments of the entries of $\gamma$ are precisely products of single-site matrix elements on distinct sites in $W_N$. In particular the local test $S^a\otimes (S^b)^{\mathsf T}$ corresponds to one insertion on each side of $\sqrt\rho$ in a single trace. Thus a thermal mixture for such ordered words, as in \textup{[\BookPlace{O046}{O046}]}, can be used directly in the lemma.
+
+
+\end{document}

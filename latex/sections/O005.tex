@@ -1,0 +1,294 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\diam}{\operatorname{diam}}
+\raggedbottom
+\title[Assignment energy from the covariance]{Lower bounds on the conditional assignment energy from the displacement covariance}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O005}\par\smallskip
+{\raggedright\Large\bfseries Lower bounds on the conditional assignment energy from the displacement covariance\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove two dimension-independent lower bounds on the Gaussian assignment energy for classes of vector spins. A Gaussian transport estimate with the diameter of each class gives a common proof. A Gaussian trial in the tilted recursion also gives a response inequality in every rank, with a relative entropy cost. These inequalities constrain individual lower phases even when a comparison uses a mixture of them.
+\par\endgroup\smallskip
+
+
+\section{Two bounds}
+Use fixed finite dimension $n$, Gaussian couplings $g_{ij}$ independent and standard for unordered pairs, and the energy
+\begin{equation*}
+ \frac1{N\sqrt N}\sum_{i<j}g_{ij}\,d_i\cdot d_j .
+\end{equation*}
+Partition sites into a fixed finite set of classes $a$, with proportions tending to $p_a>0$. Within each class maximize over permutations of a deterministic bounded list of vectors with empirical law tending to $\sigma_a$. Assume $\sigma_a$ is centered and has diameter at most one, as is the case for displacements $d=y-x$ with $|y|\le1/2$ and $\E[y\mid x]=x$. Write $e_{\rm c}$ for the lower limit of the expected maximum, and
+\begin{equation*}
+ \Delta=\sum_a p_a\int dd^{\mathsf T}\,\sigma_a(\dd d)
+\end{equation*}
+for the displacement covariance. The bounds transfer to any limit along finite-class approximations for which the covariances converge.
+
+\begin{theorem}\label{main}
+Using the Frobenius norm $|\cdot|$ and the positive semidefinite square root of $\Delta$, one has
+\begin{equation}\label{bound}
+ e_{\rm c}\ge L(\Delta):=
+ \max\left\{
+ \frac23\sqrt{\frac8\pi}\tr(\Delta^{3/2}),
+ \quad \frac8\pi|\Delta|^2
+ \right\}.
+\end{equation}
+\end{theorem}
+
+\begin{lemma}\label{gauss}
+For a bounded random vector $Y$ of diameter $D>0$ one can couple a standard Gaussian $Z$ of the same dimension to its law so that
+\begin{equation}\label{couple}
+ \E Z\cdot Y\ \ge\ \sqrt{8/\pi}\,D^{-1}\E|Y-\E Y|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a finitely supported law with distinct atoms $y_j$ of positive weights $p_j$, minimize over real $a_j$ the quantity
+\begin{equation*}
+ \E\max_j (Z\cdot y_j+a_j)-\sum_jp_j a_j .
+\end{equation*}
+Normalize $\max a_j=0$. The first term is nonnegative, giving coercivity. The minimum is unconstrained by translation invariance, so differentiating gives each cell probability $p_j$ since ties are null. Thus $Y=T(Z)$ where $T$ is the gradient of this maximum of affine functions. Smooth the convex potential by convolution with a smooth probability density supported on a ball shrinking to zero. The resulting gradients $T_\eps$ are bounded, have positive semidefinite derivatives, and converge almost everywhere to $T$.
+
+Let $Z'$ be an independent copy and $Z_\theta=Z\cos\theta+Z'\sin\theta$. Its velocity is an independent standard Gaussian at each fixed $\theta$. For a positive semidefinite matrix $C$, diagonalization and the triangle inequality give $\E|CZ|\le\sqrt{2/\pi}\,\tr C$. Consequently
+\begin{align*}
+ \E|T_\eps(Z)-T_\eps(Z')|
+ &\le\int_0^{\pi/2}\E|DT_\eps(Z_\theta)\dot Z_\theta|\,\dd\theta\\
+ &\le\sqrt{\pi/2}\,\E\tr DT_\eps(Z)=\sqrt{\pi/2}\,\E Z\cdot T_\eps(Z).
+\end{align*}
+Pass to the limit and use $2\E|Y-\E Y|^2=\E|T(Z)-T(Z')|^2\le D\,\E|T(Z)-T(Z')|$. Approximation by finite laws on the support, tightness and uniform integrability give \eqref{couple} for general $Y$. A symmetric two-point law attains equality.
+\end{proof}
+
+\section{Two assignments}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any real $n$ by $n$ matrix $A$, apply Lemma~\ref{gauss} in each class to $Y=A d$ and lift the coupling to $d$ by its conditional law. In the proof of that lemma use instead, for independent copies in the same class,
+\begin{equation*}
+ |A(d-d')|\ge (d-d')^{\mathsf T}A(d-d'),
+\end{equation*}
+by the unit diameter and Cauchy--Schwarz. Thus $\E|Y-Y'|\ge 2\tr(A\E dd^{\mathsf T})$ in the class. The finite approximation can be done in the original spin variable. With $Z$ standard Gaussian of the row dimension in every class, the resulting couplings satisfy
+\begin{equation}\label{lift}
+ \sum_a p_a\E_a[Z\cdot A d]\ \ge\
+ \sqrt{8/\pi}\,\tr(A\Delta)
+\end{equation}
+for $A\ne0$. The cross moment of any such coupling is attainable asymptotically with deterministic lists of vectors whose two marginals converge in quadratic Wasserstein distance to the required laws. Indeed sample independent pairs from the coupling and match each sampled list separately to its prescribed marginal by a permutation of minimal squared cost. Both average squared errors tend to zero by convergence of empirical laws. Cauchy--Schwarz gives convergence of the cross moments. This reasoning also works in probability for random lists with convergence in probability, and a measurable assignment can be chosen by maximizing the scalar pairing over the finite set of permutations.
+
+\smallskip
+\noindent\emph{Successive groups.}
+Split each class into $l$ groups of equal asymptotic size and each prescribed list into $l$ sublists with the same limiting law. Such splits exist by random permutation. Process the groups in order, combining the corresponding pieces of all classes. For a site $i$ in the next group reveal only its edges to earlier sites $j$ and form
+\begin{equation*}
+ G_i=N^{-1/2}\sum_{j\ {\rm earlier}}g_{ij}d_j .
+\end{equation*}
+Conditionally these are independent Gaussians of covariance $N^{-1}\sum_{j\ {\rm earlier}}d_jd_j^{\mathsf T}$, deterministic by permutation and tending to $u\Delta$ if $ul$ groups precede this one. Within each class of the group maximize the pairing with $G_i$. Apply \eqref{lift} with $A=\Delta^{1/2}$, using $\sqrt u\,\Delta^{1/2}Z$ as the limiting field. The field lists converge in quadratic Wasserstein distance by Gaussian sampling, also for singular $\Delta$. The limiting expected pairing per site in this group is at least
+\begin{equation*}
+ \sqrt{u}\sqrt{8/\pi}\,\tr(\Delta^{3/2}).
+\end{equation*}
+Uniform integrability follows from the field second moments and bounded spins. Within-group edges are unused and have zero mean. Each other edge is counted exactly once. Average over the groups and then let $l\to\infty$, giving $\int_0^1\sqrt u\,\dd u=2/3$.
+
+\smallskip
+\noindent\emph{Leading eigenvectors.}
+Add the independent diagonal of variance $2/N$ to the symmetric coupling matrix $J=(g_{ij}/\sqrt N)$, at an expected per-site cost tending to zero by the maximum diagonal bound. Put $k=n$ and write $U$ for its first $k$ orthonormal eigenvectors in decreasing eigenvalue order, with independent uniform signs. The rows of $\sqrt N U$ in each class converge empirically in quadratic Wasserstein distance in probability to the standard Gaussian in $\R^k$. Indeed the uniform frame has the distribution $G(G^{\mathsf T}G)^{-1/2}$ for a matrix $G$ of independent standard Gaussians. Use the assignment in \eqref{lift} with $A=\Delta$, assuming $\Delta\ne0$. Use only $U$ to choose the assignment. Write $X$ for the matrix of assigned rows $d_i^{\mathsf T}$. By Cauchy--Schwarz and $|A|^2=|\Delta|^2$,
+\begin{equation*}
+ \liminf_N \E\,\frac{|U^{\mathsf T}X|^2}{N}\ \ge\
+ \frac8\pi\,|\Delta|^2.
+\end{equation*}
+Indeed the pairing is $A:(U^{\mathsf T}X/\sqrt N)$. The $k$ leading eigenvalues tend to $2$ in $L^1$ by the standard Gaussian orthogonal ensemble edge theorem. Conditionally on $U$ and the eigenvalues, the mean remaining matrix is the complementary projection times the average of the remaining eigenvalues, which goes to zero in $L^1$ by the trace bound. Since $|X|^2/N$ is bounded, the expected value of $\tr(X^{\mathsf T}JX)/(2N)$ differs from $\E|U^{\mathsf T}X|^2/N$ by $o(1)$. This proves the second bound. Both expressions in \eqref{bound} are continuous also at zero.
+\end{proof}
+
+\section{A response bound in every rank}
+Now suppose the stochastic path identities of \textup{[\BookPlace{O078}{O078}]} hold. Let $Z$ be the sum of the tilted innovations with input covariance increments $\dd r$, conditional on the parent $x$. The child mean is $y=\nabla\phi(Q,h_x+bZ)$ with $\E[y\mid x]=x$, where $Q$ is the common physical pair source seen by the spin. Put $d=y-x$, $\Delta=r(1)=\E dd^{\mathsf T}$, and
+\begin{align*}
+ M_B&=\E\nabla^2\phi(Q,h_x+bZ),\qquad
+ J=\int_{[0,1]}u\,\dd r(u),\qquad
+ \mathcal V=|\Delta|^2-\int_0^1|r(u)|^2\,\dd u,\\
+ \mathcal D&=\E_x\Ent\big(\cL(Z-bJx\mid x)\,\big\vert\,\cN(0,\Delta)\big).
+\end{align*}
+Here $\E_x$ averages the parent law. Covariances may be singular. Write $\mathcal G$ for the average over parents of the largest $\E[W\cdot d\mid x]$ among couplings of the conditional displacement with $W\sim\cN(0,\Delta)$. These optimal values are measurable by continuity in the displacement law for the quadratic Wasserstein metric.
+
+\begin{theorem}\label{entropy}
+Suppose the finite-path approximations at fixed endpoint converge with the tilted fields and the conditional means as in \textup{[\BookPlace{O078}{O078}]}. For $b>0$,
+\begin{equation}\label{ent}
+ b\big(M_B:\Delta+\mathcal V\big)
+ =\E Z\cdot d\ \ge\ \mathcal G+\mathcal D/b
+ \ \ge\ \sqrt{8/\pi}\tr(\Delta^{3/2})+\mathcal D/b.
+\end{equation}
+This extends the rank-one bound in \textup{[\BookPlace{O060}{O060}]}. In particular the selected energy identity gives
+\begin{equation*}
+ 2e_{\rm c}\ge b M_B:\Delta+\sqrt{8/\pi}\tr(\Delta^{3/2})+\mathcal D/b .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+First take a finite path with masses $u_j$ in increasing order, covariance increments $D_j$ and total covariance $\Delta$. At a fixed parent let $P$ be the joint law of tilted increments $\zeta_j$ and let $P_j$ denote their successive conditional laws given the past. For a mass zero its conditional law is the original Gaussian. The nested logarithmic recursion equals
+\begin{equation*}
+ \E_P\phi(Q,h_x+bZ)-
+ \sum_{u_j>0}u_j^{-1}\E_P\Ent(P_j\mid\cN(0,D_j)),
+ \qquad Z=\sum_j\zeta_j .
+\end{equation*}
+This is the maximum over successive conditional laws with the same mass-zero rule. Indeed the ordinary entropy variational formula at each positive mass gives its exponential tilt, and iteration gives the assertion.
+
+Choose as trial the product of $P_j^0=\cN(bu_jD_jx,D_j)$. The trial sum is $Z'=W+bJx$. Couple $W$ optimally with a copy $y'$ of the tilted child at this parent. This auxiliary coupling changes no trial marginal. Since $y$ is the actual gradient, the tangent inequality for the terminal payoff gives
+\begin{equation*}
+ \E\phi(Q,h_x+bZ')-\E_P\phi(Q,h_x+bZ)
+ \ge b\big(\E[W\cdot(y'-x)]+b x^{\mathsf T}Jx-\E_P[Z\cdot y]\big).
+\end{equation*}
+Indeed this is the tangent bound at a copy of $Z$ giving $y'$, obtained by sampling conditionally given $y'$. The difference of the actual entropy cost and the trial cost is exactly
+\begin{equation*}
+ \sum_{u_j>0}u_j^{-1}\E_P\Ent(P_j\mid P_j^0)
+       +b x\cdot\E_P Z-b^2x^{\mathsf T}Jx .
+\end{equation*}
+This follows from the log density ratio on the range of $D_j$, and the zero mass contributes zero to the expected increment. Subtract the two displays using optimality. The parent terms cancel, giving
+\begin{equation*}
+ b\,\E_P[Z\cdot (y-x)]\ge
+ b\,\E[W\cdot(y'-x)]+\sum_{u_j>0}u_j^{-1}\E_P\Ent(P_j\mid P_j^0).
+\end{equation*}
+The entropy sum dominates the entropy of the sum of the increments relative to its trial law by $u_j\le1$, the chain rule and projection. Integrate over the parents. The Gaussian reward has the lower bound in \eqref{ent} by \eqref{lift} with $A=\Delta^{1/2}$ applied class by class, using the actual conditional covariances of the finite approximation before taking limits.
+
+For the left identity write $v_j=\E[y\mid x,\zeta_1,\ldots,\zeta_j]$, $v_0=x$, and $R_j=\E(v_j-x)(v_j-x)^{\mathsf T}$, with $R(w)$ its step path. Write $M'$ for the averaged terminal Hessian. Differentiating the future recursion twice gives for the average Hessian after step $j$ the matrix $M'+\sum_{\ell>j}u_\ell(R_\ell-R_{\ell-1})$, by the covariance rule for the logarithmic integral. Conditional Gaussian integration by parts differentiates $v_j$ and the tilt, respectively, giving
+\begin{align*}
+ \E[\zeta_j\cdot (y-x)]
+ &=bD_j:\left(M'+\sum_{\ell>j}u_\ell(R_\ell-R_{\ell-1})+u_j R_j\right)\\
+ &=bD_j:\left(M'+R(1)-\int_{u_j}^1 R(w)\,\dd w\right).
+\end{align*}
+The tilt term uses $\E v_j(v_j-x)^{\mathsf T}=R_j$. Summation replaces the integral term by $-b\int r(w):R(w)\,\dd w$.
+
+Pass to approximations with fixed endpoint and enforcing fields chosen at each step of approximation. The assumed convergence gives $M'\to M_B$, $R(1)\to\Delta$, and $R(w)\to r(w)$ at continuity masses. Bounded convergence gives the left identity. The terminal field first moments pass by the uniform second moment bound of \textup{[\BookPlace{O078}{O078}]}, and the optimal Gaussian rewards converge by bounded spin support and conditional weak convergence. Relative entropy is lower semicontinuous, including for degenerate Gaussian reference measures. Equivalently use the joint law of the parent and centered field against the product of the fixed parent and Gaussian laws. This proves \eqref{ent}.
+\end{proof}
+
+\section{The cost fixed by the two value identities}
+For selected phases the preceding entropy bound can be sharpened. Write $s=b^2/2$, $D=\E xx^{\mathsf T}$, $\mu=\cL(y)$, $Q=A+sB$ and $J=\Delta-\int_0^1r(u)\,\dd u$. Let $I_Q=\phi(Q,\cdot)^*$ and let $I$ be the field conjugate of the tilted recursive payoff before imposing the parent. Use the two values and energy identity of \textup{[\BookPlace{O078}{O078}]}. In the notation here these imply
+\begin{equation}\label{values}
+ \mu(I_Q)-\nu(I)=b e_{\rm c}+sJ:D+s\mathcal V/2,\qquad
+ e_{\rm c}/b=M_B:\Delta+\mathcal V/2 .
+\end{equation}
+Indeed expand $[B+\Delta,B+\Delta]$ in the path value and subtract the child value. We assume here convergence of the field conjugates in the averaged identities, as in that section.
+
+For any coupling of the conditional displacement to $W\sim\cN(0,\Delta)$ with the Gaussian law fixed in every class, write
+\begin{equation*}
+ G=\E W\cdot d,\qquad C=\Delta^\dagger\E Wd^{\mathsf T}
+\end{equation*}
+using the Moore--Penrose inverse. Define the nonnegative number
+\begin{equation*}
+ \mathcal J_C=\int_{[0,1]}u\,\dd r(u):
+ C^{\mathsf T}\frac{r(u-)+r(u)}2 C .
+\end{equation*}
+This is a matrix Stieltjes integral with the displayed midpoint convention at jumps, including the terminal jump.
+
+\begin{theorem}\label{feedback}
+Under the preceding hypotheses,
+\begin{align}
+ \mathcal D&\le b^2\mathcal V/4,\label{entceil}\\
+ b\left(M_B:\Delta+\tfrac34\mathcal V\right)
+ &\ge G+\tfrac b2\mathcal J_C .\label{stronger}
+\end{align}
+Thus the left side in \eqref{stronger} is at least $\sqrt{8/\pi}\tr(\Delta^{3/2})$. In rank one with nonzero eigenvalue $\lambda$ one has $\mathcal J_C=(G/\lambda)^2\mathcal V/2$.
+\end{theorem}
+\begin{proof}
+In the finite recursion write $\mathcal A$ for the parent average of $\sum_{u_j>0}u_j^{-1}\E_P\Ent(P_j\mid P_j^0)$. By the terminal gradient identity and the Gaussian shift computation in the preceding proof,
+\begin{equation*}
+ \mathcal A=b\E[Z\cdot(y-x)]+sJ:D-\mu(I_Q)+\nu(I),
+\end{equation*}
+with the finite approximation's own quantities. This formula can be taken pointwise in the parent before averaging, so that unbounded enforcing fields cancel. By \eqref{values} and Theorem~\ref{entropy} its limit is
+\begin{equation*}
+ b^2(M_B:\Delta+\mathcal V)-b e_{\rm c}-s\mathcal V/2
+ =b^2\mathcal V/4.
+\end{equation*}
+Projection and lower semicontinuity give \eqref{entceil}. In particular the weighted entropy has a prescribed limit even in the presence of jumps.
+
+For the second inequality use a trial with a linear dependence on the previously revealed Gaussian field. In the finite recursion take independent $W_j\sim\cN(0,D_j)$ with sum $W$, put $W_{<j}=\sum_{\ell<j}W_\ell$, $R_{<j}=\sum_{\ell<j}D_\ell$, and use trial increments
+\begin{equation*}
+ \zeta'_j=W_j+b u_j D_j\big(x+C^{\mathsf T}W_{<j}\big).
+\end{equation*}
+The triangular map is invertible, so the conditional entropy cost is obtained by Gaussian translation. Couple a copy of the child with $W$ conditionally on the parent, independently of the Gaussian bridge given $W$. Gaussian regression gives
+$\E W_{<j}(y'-x)^{\mathsf T}=R_{<j} C$. For the moment take the finite path's coupling and matrix $C$. Relative to the trial in the preceding proof, the expected tangent payoff increases by
+$b^2\sum_j u_j D_j:C^{\mathsf T} R_{<j}C$ and the weighted entropy cost increases by half this quantity. The terms linear in $x$ vanish after averaging over the independent Gaussian field. Consequently
+\begin{equation*}
+ b\,\E[Z\cdot d]\ge bG+\mathcal A+
+                   \tfrac{b^2}2\sum_j u_j D_j:C^{\mathsf T} R_{<j}C .
+\end{equation*}
+Splitting each increment into equal independent pieces at the same mass leaves the recursive value and the tilted law of the sum unchanged. It also preserves $\mathcal A$ by its value expression. Letting the number of pieces increase gives exactly the midpoint convention at every jump of the finite path.
+
+To pass to general paths choose step approximations grouping the measure $\dd r$ in successive partition intervals of mesh tending to zero. The last term converges by the double integral representation, with integrand given by pairing the increment at the later time against $C^{\mathsf T}$ times the earlier increment times $C$, weighted by the later time. Equal times receive weight one half. Under grouping, the ordering converges pointwise with this convention, and the product of the trace measures dominates the integrals up to a fixed constant. For the coupling, keep the limiting $W$ and attach a finite-approximation displacement to the limiting displacement by conditional transport within each parent. Boundedness and conditional weak convergence give mean square error tending to zero. Such couplings can also be obtained by matching masses inside successive small cells, with a vanishing unmatched portion, choosing cell boundaries null for the averaged limiting law. Thus $G,C$ converge since $\Delta$ is fixed. Taking limits proves \eqref{stronger}. In rank one the scalar midpoint product rule gives $\int u\, p_{\rm mid}\,\dd p=(\lambda^2-\int p^2)/2$ for the only active component $p$ of $r$, giving the stated formula.
+\end{proof}
+
+\begin{corollary}\label{explicit}
+In the setting of Theorem~\ref{feedback} write
+\begin{equation*}
+ \mathcal U=\tr(\Delta^3)-
+ \int_0^1\tr\left(\Delta^{1/2}r(u)\Delta^{1/2}r(u)\right)\,\dd u .
+\end{equation*}
+Then $\mathcal U\ge0$ and
+\begin{equation}\label{explicitbound}
+ \boxed{\displaystyle
+ b\left(M_B:\Delta+\tfrac34\mathcal V-\tfrac2\pi\mathcal U\right)
+ \ge \sqrt{8/\pi}\tr(\Delta^{3/2}).}
+\end{equation}
+In rank one with $\Delta=\lambda vv^{\mathsf T}$ and $\lambda>0$, this gives
+\begin{equation*}
+ b\left(v^{\mathsf T}M_Bv+
+ \left(\tfrac34-\tfrac{2\lambda}{\pi}\right)\mathcal V/\lambda\right)
+ \ge\sqrt{8\lambda/\pi}.
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Put $a=\sqrt{8/\pi}$. We can couple a standard Gaussian $g$ in every parent class to the conditional displacement so that
+\begin{equation}\label{moment}
+ \E g d^{\mathsf T}=a\Delta .
+\end{equation}
+Indeed the set of attainable average matrices is compact and convex. For general parent laws consider couplings of $(x,d)$ with $(x,g)$ having the prescribed two marginals and coincident parent coordinates. Tightness and uniform integrability give compactness of the matrix image. Its support function in any real matrix direction $A$ is at least $a\tr(A\Delta)$ by \eqref{lift}. To see this without a measurable selection, partition the parent space into finitely many cells of vanishing mesh, couple $g$ to the averaged displacement law in each cell, then restore $x$ conditionally given the cell and $d$. In such a cell the diameter of the displacements is at most one plus the mesh, and the mean is zero. The proof of \eqref{lift} thus loses at most that diameter factor. In the limit $g$ is independent of $x$ because it was independent of the cell at every stage. This proves the support bound in full generality. Separation in the finite-dimensional matrix space proves \eqref{moment}.
+
+Now use $W=\Delta^{1/2}g$ in Theorem~\ref{feedback}. We get $G=a\tr(\Delta^{3/2})$ and $C=a\Delta^{1/2}$ even for singular covariance. The midpoint product rule applied to $\tr(CrCr)$ gives $\mathcal J_C=a^2\mathcal U/2$. This also proves nonnegativity. Substitution proves \eqref{explicitbound}.
+\end{proof}
+
+\section{Consequences for comparison}
+At any selected phase of \textup{[\BookPlace{O078}{O078}]} use its path $r$, thermal kernel $B$, bond amplitude $b>0$, $M_B=\int_0^1 B(u)\,\dd u$ and the bilinear kernel pairing of \BookPlace{O078}{O078}. The selected energy identity implies
+\begin{equation}\label{path}
+ b\left(M_B:\Delta+\tfrac12\left(|\Delta|^2-\int_0^1|r(u)|^2\,\dd u\right)\right)
+ \ge L(\Delta).
+\end{equation}
+Consequently a separated contact at target $K$ with nonpositive slope must satisfy
+\begin{equation*}
+ M_K:\Delta\ge \tfrac12[B-K,B-K]+L(\Delta)/b .
+\end{equation*}
+For real kernels this controls the squared distance to the target. The inequality applies to complex competitors with the indicated bilinear pairing. At a mixed comparison contact each phase individually must pass \eqref{path}. In particular a positive time gap $H_*>\E H_i$ as in \textup{[\BookPlace{O059}{O059}]} requires
+\begin{equation*}
+ [K,K]>\E\left([B_i,B_i]+2L(\Delta_i)/b\right).
+\end{equation*}
+Indeed $2H_i=[B_i,B_i]+2e_{{\rm c},i}/b$ by the same identity.
+
+For the second phase in the algebraic example of \textup{[\BookPlace{O059-s2}{O059}, Section 2]} one has $d=0.24$, $b=10000$, $\rho=10^{-6}$ and $m_v<4\cdot10^{-5}$. The left side of \eqref{path} is
+\begin{equation*}
+ b\big((0.25-d)m_v d+\rho d^2/2\big)<0.00125,
+ \qquad L(\Delta)\ge (8/\pi)d^2>0.146 .
+\end{equation*}
+Thus the energy identity excludes that example by a factor exceeding one hundred. This calculation leaves open whether phases satisfying all the nonlinear path and contact constraints can give a positive time gap.
+
+\end{document}

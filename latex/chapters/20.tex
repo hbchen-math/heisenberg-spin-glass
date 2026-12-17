@@ -1,0 +1,284 @@
+\chapter{Spherical integrals and the spectrum of the bonds}\label{ch:20}
+
+Complete the symmetric bond matrix by adding independent Gaussian diagonal entries. The new entries never enter the Hamiltonian. Their introduction makes the eigenvectors Haar distributed conditionally on the eigenvalues. Suppose the latter are revealed. How accurately can one then predict the partition function?
+
+\section{A rotation of the disorder}
+\symdef{20:W}Write $W_{ij}=G_{ij}/\sqrt N$ for $i<j$ and take diagonal variance $2/N$. Let $\mathsf P$ denote this GOE law and define
+\begin{equation*}
+ K(W)=g\sum_{i<j}W_{ij}\,\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j,\qquad
+ Z(W)=\Tr e^{K(W)},\quad\text{and}\quad
+ \mathrm d\mathsf Q=\frac{Z(W)}{\E_{\mathsf P}Z(W)}\,\mathrm d\mathsf P .
+\end{equation*}
+Let $D$ be the decreasing list of eigenvalues and $O$ the orthogonal matrix of eigenvectors with randomized signs. In the integrals below $O$ has Haar probability law $\mathsf H$. For a deterministic list $d$ put $W_d=O\diag(d)O^\top$ and
+\symdef{20:orb}
+\begin{equation*}
+ \mathscr F_N(d)=\frac1N\log\int Z(W_d)\dd\mathsf H,\quad\text{and}\quad
+ \mathscr L_N(d)=\frac1N\int\log Z(W_d)\dd\mathsf H .
+\end{equation*}
+\symdef{20:quantile}Let $\mu$ have density $\sqrt{4-x^2}/(2\pi)$ on $[-2,2]$, and let $\lambda_N$ be its decreasing midpoint quantiles. We shall see that
+\begin{equation}
+ \lim_N\mathscr L_N(\lambda_N)=p(\beta),\quad\text{and}\quad
+ p(\beta)\le\liminf_N\mathscr F_N(\lambda_N)
+ \le\limsup_N\mathscr F_N(\lambda_N)\le a(\beta).
+ \label{20:sandwich}
+\end{equation}
+The two outer quantities agree through $\beta_c$. Immediately above $\beta_c$ both inequalities separating the three pressures are strict. The cost of changing the spectrum first appears at cubic order in $g m(g)-1$. That of changing the conditional distribution of the angles first appears at quartic order.
+
+\section{Two entropy decompositions}
+
+For a real symmetric matrix $B$ diagonalize the commuting spins of one axis at a time. Their joint eigenvalues are sign vectors of length $\sqrt N$. Including and subtracting the diagonal in each quadratic form gives
+\begin{equation*}
+ \|K(B)\|_{\op}\le \frac{3g}2(N\|B\|_{\op}+|\tr B|)
+ \le 3gN\|B\|_{\op}.
+\end{equation*}
+The Gibbs variational principle and then the integral give the Lipschitz constant $3g$ in maximum norm for both $\mathscr F_N$ and $\mathscr L_N$. The semicircle and edge theorems for the GOE give $\|D-\lambda_N\|_\infty\to0$ in $\mathsf P$-probability. Indeed convergence of the empirical distribution functions is uniform since the limiting distribution is continuous, and its inverse is uniformly continuous on the closed unit interval. The edge bounds handle the two ends. The GOE norm tail makes this convergence valid in mean as well. The normalization of these random matrix theorems is that of \BookPlace{S002-s2}{[S002, Sections~2--3]}.
+
+\symdef{20:entropy}Write $\mathsf P^D,\mathsf Q^D$ for the spectral marginals and $\mathsf Q^{O\mid D}$ for the conditional law. Disintegration gives
+\begin{equation}
+ \frac{\mathrm d\mathsf Q^D}{\mathrm d\mathsf P^D}(d)
+  =e^{N(\mathscr F_N(d)-a_N)},\qquad
+ \frac{\mathrm d\mathsf Q^{O\mid d}}{\mathrm d\mathsf H}(O)
+  =Z(W_d)e^{-N\mathscr F_N(d)},
+ \quad\text{and}\quad a_N=\frac1N\log\E_{\mathsf P}Z .
+ \label{20:like}
+\end{equation}
+These formulas also specify continuous versions on lists with repeated eigenvalues. With $D_{\rm KL}$ denoting relative entropy, integration of the negative logarithms gives
+\begin{align*}
+ \frac1N D_{\rm KL}(\mathsf P^D\Vert\mathsf Q^D)
+     &=a_N-\mathscr F_N(\lambda_N)+o(1),\\
+ \frac1N\E_{\mathsf P^D}D_{\rm KL}(\mathsf H\Vert\mathsf Q^{O\mid D})
+     &=\mathscr F_N(\lambda_N)-p_N(\beta)+o(1).
+\end{align*}
+Together with the Lipschitz estimate these identities prove \eqref{20:sandwich}. In the opposite direction we must average over spectra under $\mathsf Q$. Their extreme eigenvalues can change by a macroscopic amount even though their empirical law stays the same.
+
+\section{An ordinary real spherical integral}
+
+The rank-one formula specializes Guionnet and Ma\"ida \cite{GM}. For general finite frames and the joint rate of extreme eigenvalues see Guionnet and Husson \cite[Proposition~2.1 and Theorem~2.3]{GH}. We give a direct proof for the semicircle and coincident upper limits. The event in Lemma~\ref{20:tube} also constrains the remaining eigenvalues.
+
+\symdef{20:J}For a symmetric $n\times n$ matrix $A$ and a uniform unit vector $v$, set
+\begin{equation*}
+ J_n(t,A)=\frac1n\log\E\exp\{nt\,v^\top Av/2\},\qquad t\ge0 .
+\end{equation*}
+The following calculation will serve twice. It gives a likelihood for the spectral change under $\mathsf Q$, and its convex conjugate measures a constraint in the one-spin problem.
+
+\begin{proposition}\label{20:sphere}
+Suppose $\|A_n\|_{\op}$ is bounded, its empirical spectral law tends to $\mu$ and its largest eigenvalue tends to $x\ge2$. Write
+\begin{equation*}
+ G(y)=\int\frac{\mu(\mathrm db)}{y-b}
+     =\frac{y-\sqrt{y^2-4}}2,\quad\text{and}\quad
+ L(y)=\int\log(y-b)\mu(\mathrm db),\qquad y\ge2.
+\end{equation*}
+Then $J_n(t,A_n)$ converges locally uniformly in $t\ge0$ to
+\begin{equation*}
+ J(t,x)=
+ \begin{cases}
+ t^2/4,&0\le t\le G(x),\\
+ (tx-1-\log t-L(x))/2,&t>G(x).
+ \end{cases}
+\end{equation*}
+In particular, $J(t,2)=t-\tfrac12\log t-\tfrac34$ for $t>1$.
+\end{proposition}
+
+\begin{proof}
+The substitution $b=2\cos\theta$ in the integral for $G$ gives the stated transform. Integration with $L(y)-\log y\to0$ at infinity gives
+\begin{equation}
+ L(w+w^{-1})=\log w+\frac1{2w^2},\qquad w\ge1 .
+ \label{20:potential}
+\end{equation}
+For $t>0$ and $y>x$ consider a standard Gaussian vector $\xi$ in $\R^n$. The normalizing integral of
+\begin{equation*}
+ \exp\{\tfrac12 \xi^\top(t A_n+(1-ty)I)\xi\}
+\end{equation*}
+against its law is $\det(t(yI-A_n))^{-1/2}$ for large $n$. On the shell $\big||\xi|^2/n-1\big|\le\eta$ the exponent differs from $nt\,v^\top A_n v/2+n(1-ty)/2$ by at most $C_{y,t}\eta n$, where $v=\xi/|\xi|$. Under the original Gaussian law the shell probability tends to one and the direction is independent of the radius. Consequently
+\begin{equation*}
+ \limsup_n J_n(t,A_n)\le (ty-1-\log t-L(y))/2 .
+\end{equation*}
+Equality holds if $G(y)=t$, since under the probability with this density the covariance is $(t(yI-A_n))^{-1}$. Its normalized trace tends to one, and the variance of $|\xi|^2/n$ tends to zero by the uniform bound on the covariance. Thus the shell also carries asymptotically all the new mass. For $t<G(x)$ take $y=t+t^{-1}$ and use \eqref{20:potential}. For $t\ge G(x)$ let $y\downarrow x$ in the upper bound.
+
+To recover the latter bound choose a top unit eigenvector and prescribe the squared projection $b$ of $v$ on it. Its density is proportional to $b^{-1/2}(1-b)^{(n-3)/2}$. For any $b_0\in(0,1)$ the cost in normalized log probability of a small interval about $b_0$ tends, as the interval shrinks, to $\frac12\log(1-b_0)$. The remaining direction is uniform on the orthogonal sphere. Whenever $t(1-b_0)<G(x)$ the preceding shell proof applies there, since its largest eigenvalue has upper limit at most $x$. It follows that
+\begin{equation*}
+ \liminf_n J_n(t,A_n)\ge
+ \frac{t b_0x}2+\frac12\log(1-b_0)+\frac{t^2(1-b_0)^2}4 .
+\end{equation*}
+The factor $n/(n-1)$ in the remaining tilt tends to one. Send $1-b_0$ up to $G(x)/t$ and use \eqref{20:potential} again. This includes equality at the threshold. Finally $|\partial_t J_n|\le\|A_n\|_{\op}/2$ gives local uniformity, including $t=0$.
+\end{proof}
+
+\begin{corollary}\label{20:frame}
+Suppose the top $r$ eigenvalues all tend to the same $x\ge2$, with $r$ fixed, under the other hypotheses of Proposition~\ref{20:sphere}. For a Haar orthonormal frame $(v_1,\ldots,v_r)$ and fixed $t_i\ge0$,
+\begin{equation*}
+ \lim_n\frac1n\log\E\exp\left\{\frac n2\sum_{i=1}^r t_i v_i^\top A_n v_i\right\}
+       =\sum_{i=1}^r J(t_i,x).
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Condition on the first $r-1$ columns. The last one is uniform on their orthogonal complement. Interlacing keeps its compressed top eigenvalue between the first and $r$th original eigenvalues. The empirical law changes by $o(1)$ uniformly over the complements. Proposition~\ref{20:sphere} therefore applies uniformly, since a sequence violating uniformity would itself satisfy the hypotheses. Integrate out one column and repeat.
+\end{proof}
+
+It is important here that the limiting top eigenvalue has the required multiplicity. A single isolated eigenvector can be used up by the first column.
+
+\section{The cost of three outliers}
+
+\symdef{20:cost}Write $d_N(x)$ for $\lambda_N$ with its first three entries replaced by $x\ge2$. Put
+\begin{equation*}
+ X(t)=\begin{cases}2,&0\le t\le1,\\ t+t^{-1},&t>1,\end{cases}
+ \quad\text{and}\quad I(x)=\frac12\int_2^x\sqrt{y^2-4}\dd y.
+\end{equation*}
+
+\begin{lemma}\label{20:tube}
+For $T_\delta(x)=\{\|D-d_N(x)\|_\infty<\delta\}$,
+\begin{equation*}
+ \lim_{\delta\downarrow0}\limsup_N
+ \left|\frac1N\log\mathsf P(T_\delta(x))+3I(x)\right|=0 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For $x=2$ this is the semicircle and edge convergence. For $x>2$ let $x=X(t)$ with $t>1$. Add $tVV^\top$ to an independent GOE matrix $W$, with $V$ a Haar frame of three columns. The resulting law has likelihood relative to the GOE
+\begin{equation*}
+ L_{N,t}(D)=\int\exp\left\{
+       \frac{Nt}2\tr(V^\top\diag(D)V)-\frac{3Nt^2}4\right\}\dd V
+\end{equation*}
+by translation of the density proportional to $e^{-N\tr W^2/4}$. At $d_N(x)$ the normalized logarithm tends by Corollary~\ref{20:frame} to
+\begin{equation*}
+ 3(J(t,x)-t^2/4)
+   =\frac34(t^2-t^{-2}-4\log t)=3I(x).
+\end{equation*}
+The last equality follows by differentiation in $t$ and the value at one.
+
+Under the shifted law $T_\delta(x)$ has probability tending to one. Indeed for $y>2$ the matrix $yI-W$ is positive with high probability, and congruence shows that the number of shifted eigenvalues above $y$ is the number above one of
+$tV^\top(yI-W)^{-1}V$. This matrix converges in probability to $tG(y)I$. For each diagonal entry use the spherical variance bound $2\|B\|_{\op}^2/N$ for $v^\top Bv$ on the event of a bounded resolvent. Polarization gives the other entries. Since $G(x)=1/t$, levels on either side of $x$ locate all three eigenvalues. Interlacing controls the others. Finally $N^{-1}\log L_{N,t}$ is $3t/2$-Lipschitz in maximum norm. Integrating the likelihood on the tube proves the assertion.
+\end{proof}
+
+What makes this computation relevant to a quantum model? In the law tilted by one power, the static susceptibility supplies the strength $t$ of the spectral change.
+
+\begin{proposition}[Bond eigenvalues under the partition function tilt, \caverify]\label{20:outliers}
+For $0<\beta\le7$, let $r_g I$ denote the scalar annealed Pauli kernel and $m(g)=\int_0^1 r_g(v)\dd v$. Then
+\begin{equation*}
+ \|D-d_N(X(gm(g)))\|_\infty\longrightarrow0
+ \quad\text{in $\mathsf Q$-probability}.
+\end{equation*}
+The norms $\|W\|_{\op}$ have bounded moments of every fixed order under $\mathsf Q$. See \BookPlace{S002-t1.1}{[S002, Theorems~1.1--1.2 and Section~2]}, using the annealed one-copy selection. For a mixture of selected kernels $C$, the three limiting locations are distributed as $X(t_i)$ with $t_i$ the ordered eigenvalues of $g\int_0^1 C$. This last statement is along the subsequence giving that mixture.
+\end{proposition}
+
+Here is the mechanism accounting for the ordinary multiplicity in this result. Write $U_0=1$, $U_1(y)=y$, $U_{m+1}(y)=yU_m(y)-U_{m-1}(y)$. In the ordered two-mark observable one inserts $U_m(W)_{ij}$ between site labels $i,j$ and sums with weight $1/N$. Gaussian integration by parts cancels the backtracking term $U_{m-1}$ and leaves a convolution of $m+1$ thermal pairs, with coefficient $g^m$. The cancellation uses the unnormalized trace, since the denominator is canceled by the tilt. The argument with spectator pairs and exterior eigenvalue tests is given in the cited proof. In Fourier variables each eigenvalue $b$ of $\widehat C(k)$ therefore gives moments $b(gb)^m$ in the basis $U_m$. The measure with moments $w^m$ in this basis is
+\begin{equation*}
+ \frac{\mu(\mathrm dy)}{1-wy+w^2}
+       +\1_{\{w>1\}}(1-w^{-2})\,\delta_{X(w)}(\mathrm dy).
+\end{equation*}
+For $w<1$ expand the generating function and use orthonormality in the semicircle measure. At $w=1$ pass by domination near $2$. For $w>1$ the continuous part gives $w^{-m-2}$, and the recurrence shows that the atom supplies $w^m-w^{-m-2}$. Only the zero mode can have $gb>1$, by the annealed bound $g(\bar C-J_0(C))\preceq I$ where $J_0(C)$ is the static mass and $\bar C$ the mean over time. Indeed the nonzero Fourier coefficients of each mode are bounded by its mean and vanish on the static atom. The last integration by parts in the exterior test divides its weight by $y-2G(y)$ for $y>2$. At $w=gb>1$ the resulting weight is exactly
+\begin{equation*}
+ \frac{w(1-w^{-2})}{X(w)-2G(X(w))}=1.
+\end{equation*}
+Thus the mass seen in the two-mark observable and the count of outliers differ.
+
+\begin{theorem}[\caverify]\label{20:matched}
+For $0<\beta\le7$ and $x=X(gm(g))$,
+\begin{equation*}
+ \lim_N\mathscr F_N(d_N(x))=a(\beta)+3I(x),\quad\text{and}\quad
+ \lim_N\frac1N D_{\rm KL}(\mathsf Q^D\Vert\mathsf P^D)=3I(x).
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+On $T_\delta(x)$ the normalized logarithm of the first likelihood in \eqref{20:like} differs from $\mathscr F_N(d_N(x))-a_N$ by at most $3g\delta$. The integral of that likelihood there tends to one by Proposition~\ref{20:outliers}. Apply Lemma~\ref{20:tube} and let $\delta$ decrease to zero. The second conclusion follows by integrating the normalized logarithm under $\mathsf Q$, using uniform integrability and the Lipschitz bound.
+\end{proof}
+
+In particular, the spectral entropy in this direction agrees at order $N$ with that of the rank-three shift. This conclusion alone gives no equality of conditional angular laws. It also concerns a different spectrum from $\lambda_N$ as soon as $gm(g)>1$.
+
+
+\section{Holding the spectrum at the semicircle}
+
+\symdef{20:wall}Let $\mathcal K$ be the compact convex class of physical kernels of trace mass at most three from Chapter~\ref{ch:19}. Write $\bar V=\int_0^1 V(t)\dd t$. Define
+\begin{equation}
+ \mathscr U(g)=\max_V
+ \left\{\phi_{\int_0^{g^2} V_s\dd s}(0)
+ -\frac14\int_0^{g^2}\|V_s\|^2\dd s\right\},
+ \qquad V_s\in\mathcal K,\quad \sqrt{s}\,\bar V_s\preceq I
+ \label{20:wall}
+\end{equation}
+for measurable paths, with the constraints almost everywhere. The parameter $s$ is the accumulated bond variance in Pauli units. The constraint on the integral of each kernel will be called the spectral wall. The maximum exists. The paths form a bounded weakly closed convex subset of the Hilbert space of square-integrable paths. Their integrated kernels lie in the norm compact set $g^2\mathcal K$. Thus the terminal term is weakly continuous there and the negative cost is weakly upper semicontinuous.
+
+\begin{proposition}[Pressure on the semicircle orbit, \caverify]\label{20:orbit}
+At every finite $g$, $\limsup_N\mathscr F_N(\lambda_N)\le\mathscr U(g)$. For $0\le4g\le9.64$ the limit exists and equals $\mathscr U(g)$. See \BookPlace{W003-s1}{[W003, Sections~1--2, Theorems~1.1 and~2.1]} and the extension by the frequency-one reality test in \BookPlace{T049-t1.1}{[T049, Theorem~1.1 and Corollary~1.2]}. The selection uses the wall pressure with a real physical thermal source. The two Fourier inequalities for its reality test hold on the same response.
+\end{proposition}
+
+We explain how the spherical integral reappears in \eqref{20:wall}. For a scalar $z\ge0$ define
+\symdef{20:psi}
+\begin{equation*}
+ \psi(z)=
+ \begin{cases}
+ 0,&z\le1,\\
+ \tfrac14-\tfrac12\log(2-z)-z^2/4,&1<z<2,\\
+ +\infty,&z\ge2.
+ \end{cases}
+\end{equation*}
+Direct maximization from Proposition~\ref{20:sphere} gives
+\begin{equation*}
+ \sup_{t\ge0}\{tz/2-J(t,2)\}=z^2/4+\psi(z).
+\end{equation*}
+The optimizing parameter is $z$ below the threshold and $1/(2-z)$ above it. For $z\ge2$ the logarithmic term at infinity gives infinite cost.
+
+\begin{proposition}\label{20:clip}
+For $g>0$ let $R=g^{-2}\int_0^{g^2}V_s\dd s$. The path cost in \eqref{20:wall} is at least
+\begin{equation}
+ \frac{g^2}4\|R\|^2+\tr\psi(g\bar R).
+ \label{20:cost}
+\end{equation}
+For $C\in\mathcal K$ put $M=\bar C$ and $S_a(M)=(M-I/a)_+$ by spectral calculus. Whenever $J_0(C)\succeq S_g(M)$, the path $V_s=C-S_{\sqrt s}(M)$ attains this lower bound with
+\begin{equation*}
+ R=C-f_g(M),\qquad f_g(m)=(m-1/g)_+^2/m,\quad\text{and}\quad f_g(0)=0.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Split the Hilbert space into constant kernels and those of integral zero. Jensen's inequality handles the latter part. Diagonalize $\bar R$ and discard the off-diagonal costs of $\bar V_s$ in that basis. For each eigenvalue $\rho$ of $\bar R$ we must minimize $\int_0^{g^2}v_s^2\dd s/4$ at prescribed integral $g^2\rho$ and with $0\le v_s\le s^{-1/2}$. If $g\rho\le1$, use the constant $\rho$. Otherwise the pointwise minimizer of $v^2-2cv$ is $\min(c,s^{-1/2})$. Its integral is $2g-1/c$ when $c>1/g$. Taking $c=1/(g(2-g\rho))$ gives cost $1/4+\log(gc)/2$, as asserted. Equality at $g\rho=2$ would require the cap itself, whose square is nonintegrable.
+
+For the proposed path the subtracted matrix is bounded by the available static atom. Its time mean in a direction of eigenvalue $m$ is $\min(m,s^{-1/2})$, and its part of integral zero is constant in $s$. Integration gives the stated $R$ and all cost inequalities are equalities.
+\end{proof}
+
+One may therefore maximize $\phi_{g^2R}(0)$ minus \eqref{20:cost} over all $R\in\mathcal K$ to obtain an upper bound. The full path problem retains the requirement that one can remove the needed constant part from a physical mode measure. The static atom condition makes this requirement explicit. The stationarity proof in \BookPlace{W003-s2}{[W003, Section~2]} gives a $C$ attaining the path maximum in the equality range of Proposition~\ref{20:orbit}, satisfying $C=T_{g^2R}(0)$ in the notation of \eqref{19:stat}.
+
+\section{The remaining angular cost}
+
+\symdef{20:angular}Set $B_N(z)=N^{-1}\log\int Z(W_{\lambda_N})^z\dd\mathsf H$, so that $B_N(1)=\mathscr F_N(\lambda_N)$ and $B_N'(0)=\mathscr L_N(\lambda_N)$. With $m_c=1/g_c$ let $\kappa$ be the fourth directional field derivative of $\phi_{g_c^2r_{g_c}I}$ at zero in any unit direction. Put
+\begin{equation*}
+ \eps=g m(g)-1,\qquad
+ c_*=\sqrt{5/18}\,|\kappa|/m_c^2,\quad\text{and}\quad A_4=\frac{5\kappa^2}{48m_c^4}.
+\end{equation*}
+
+\begin{proposition}[Angular expansion, \caverify]\label{20:angular}
+For $g$ just above $g_c$, $B(z)=\lim_N B_N(z)$ exists for $0<z\le1$, $\kappa<0$, and
+\begin{align*}
+ a(\beta)-B(1)&=\tfrac12\eps^3+O(\eps^4),\\
+ B(z)-z p(\beta)&=z^2 A_4\eps^4-
+ z^{3/2}(1-z)c_*^3\eps^{9/2}+O_z(\eps^5)
+\end{align*}
+at each fixed $z$. See \BookPlace{W003-t3.1}{[W003, Theorem~3.1]} for $z=1$ and \BookPlace{T022-t1.1}{[T022, Theorem~1.1 and Sections~2--5]} for $0<z<1$. The common neighborhood of existence and the transition to a varying path are given by \BookPlace{T021-s2}{[T021, Sections~2--3, Theorem~1.1 and Corollary~3.1]}, using the joint wall and cut tests, local rotation with a maximizing source, and the scalar branch estimates specified in Section~1 there.
+\end{proposition}
+
+Thus the two entropies in the direction from $\mathsf P$ to $\mathsf Q$ begin with $\eps^3/2$ and $A_4\eps^4$ per site, respectively. In the direction from $\mathsf Q$ to $\mathsf P$ the spectral part is
+\begin{equation*}
+ 3I(X(1+\eps))=2\eps^3-3\eps^4+O(\eps^5).
+\end{equation*}
+The conditional part in this direction is $16 A_4\eps^4+O(\eps^5)$ by the forward entropy expansion in \BookPlace{S002-t1.1}{[S002, Theorem~1.1 and Section~3]}. Reversing the direction changes even the leading coefficients.
+
+For clarity we give the variation accounting for the angular correction when $0<z<1$. Use the scalar branch $K,q$ of Proposition~\ref{20:angular}, with $K$ the scalar entry of its thermal output, and set
+\begin{equation*}
+ M=\bar K-\int_z^1 q(v)\dd v,\quad
+ D=\frac{(M-1/g)_+^2}{zM},\quad R=K-D,\quad b(v)=q(v)-D .
+\end{equation*}
+Here $D$ is a scalar correction. The shifted path has inverse mass $u(t)=z+\int_z^1\1_{\{b(v)\le t\}}\dd v$. Use the recursion of Chapter~\ref{ch:19} on $[0,l]$ with terminal kernel $g^2(R-l)I$ at $l=b(1-)$, or on its short mass-one extension. The angular formula of the cited selection theorem reads
+\begin{equation*}
+ \frac{B(z)}z=F_0(0)-\frac{3g^2}4\|R\|_2^2+
+ \frac{3g^2}2\int_0^l t(1-u(t))\dd t-\frac3z\psi(w),
+ \quad w=g\left(\bar R-l+\int_0^l u(t)\dd t\right).
+\end{equation*}
+Fubini gives $l-\int_0^l u(t)\dd t=\int_z^1 b(v)\dd v$. Thus $w=g(M-zD)$ and on the active side $w=2-1/(gM)$. Differentiation gives $\psi'(w)=gzD/2$ on either side. In the thermal variation the difference $K-R=D$ cancels this derivative term. In the mass variation, putting $j(t)=\E|\nabla F_t(H_t)|^2/3$, the integrand after removing $3g^2/2$ is $j(t)-t-D$. It vanishes at observed cuts because $j(b(v))=q(v)$. Both identities use the same selected path and thermal response. They explain how a signed correction to the value is compatible with stationarity even when no path minimum for this fractional wall system has been supplied.
+
+The expansion at fixed $z$ is nonuniform as $z\downarrow0$. In fact at fixed $g$ in the stated neighborhood the small-power result in \BookPlace{T021-t3.1}{[T021, Corollary~3.1]} gives
+\begin{equation*}
+ B(z)-zp(\beta)=\frac{32}{3645}\left(\frac g{\rho_g}\right)^3 z^6+O_g(z^7),
+\end{equation*}
+with $\rho_g$ as in Chapter~\ref{ch:19}. This is another sixth-power law, with a different coefficient from the one obtained when the eigenvalues are allowed to move. The distinction matters for any attempt to compute the pressure using functions only of the spectrum. Such functions can change the spectral marginal of a Gaussian integral while leaving the conditional distribution of the angles exactly Haar.
+

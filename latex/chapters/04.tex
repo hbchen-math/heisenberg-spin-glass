@@ -1,0 +1,1961 @@
+\chapter{Prescribing the means}\label{ch:04}
+
+Consider a list of $N$ vectors in the ball of radius $1/2$. We are allowed to permute the list after seeing the couplings. We must then prepare a quantum state in which each spin has the expectation assigned to it. How much does the freedom to permute contribute to the pressure?
+
+There is a qualification to this question. Rotation invariance puts the Gibbs state itself among the states with all expectations zero. Thus a prescription on the expectations alone allows us to store a great deal of information in the correlations. We shall put a second constraint on the state. After imposing it we shall recover the entire pressure by optimizing over lists. The gain from permutation will be a classical ground state problem.
+
+\newcommand{\cT}{\mathcal T}
+\newcommand{\scrT}{\mathsf T}
+
+\section{The two variational problems}
+We retain the conventions of Chapter~\ref{ch:01}. Write $g=(g_{ij})$ for the Gaussian array $G$ and use
+physical spin units for means, correlations and measurement outcomes.
+
+\begin{theorem}\label{04:sz-main}
+There is a deterministic function $p$ on $[0,\infty)$ such that $N^{-1}\log Z_N(\beta)\to p(\beta)$ almost surely and in $L^1$, locally uniformly in $\beta$. For $\beta>0$ the free energy per spin converges to $-p(\beta)/\beta$. Moreover
+\begin{equation*}
+ -\frac1N\min\operatorname{spec}H_N\longrightarrow \lim_{\beta\to\infty}\frac{p(\beta)}{\beta}
+ \quad\text{almost surely and in }L^1 .
+\end{equation*}
+\end{theorem}
+
+\symdef{04:K}Let $K$ be the closed ball of radius $1/2$ in $\R^3$. Write $\mathcal P_N(K)$ for empirical measures of $N$ points in $K$. We prescribe the spin expectation at each site, center the interaction at these means and impose a bound $N/\log N$ on the Frobenius norm of the off-site connected correlations. Write $R_N$ for the expected constrained pressure defined in \eqref{04:hard}, viewed as a function of the empirical law of the means. Write $e(\nu)$ for the classical maximum energy per spin at prescribed law $\nu$ in the limit, as in Proposition~\ref{04:class}.
+
+\begin{theorem}\label{04:limit}
+\symdef{04:R}For every $\beta>0$ there is a continuous function $R$ on $\mathcal P(K)$ such that
+\begin{equation}\label{04:eq:sz-all}
+ \lim_{N\to\infty}\sup_{\nu\in\mathcal P_N(K)}|R_N(\nu)-R(\nu)|=0.
+\end{equation}
+This convergence holds locally uniformly in $\beta\ge0$, writing $R_\beta=R$ at positive temperatures and taking the entropy per spin of the product state at zero. The pressure has the representation
+\begin{equation}\label{04:value}
+ p(\beta)=\max_{\nu\in\mathcal P(K)}\{\beta e(\nu)+R(\nu)\}.
+\end{equation}
+\end{theorem}
+
+In Theorem~\ref{04:top} we show that at a suitably chosen maximizing law the constrained quantum value in \eqref{04:value} equals a one-spin critical value. The same kernel satisfies a matrix stability inequality and a global comparison with every other law of the same second moment. We do not know how to select the kernel from these conditions alone. The second moment is determined by the kernel via \eqref{04:eq:id-D}.
+
+\paragraph{Strategy.}
+Write $y$ and $R_0$ for the upper and lower size limits at each law. A refinement draws a new mean $z$ conditionally on an old mean $x$ with $\E[z\mid x]=x$. We maximize $y-R_0$ plus a small perturbation increasing strictly under refinement. The same classical energy gain is available on every subsequence. This gives a bound on the mean squared displacement of the means for any refinement attaining the upper value approximately. Two independent measurements give a bound of the same order on the centered overlap.
+
+To test an intermediate level $\lambda$ close to the upper value we maximize an expected log trace minus $\lambda$ times the size, with additional variables controlling thermal correlations. Two neighboring increments then bracket $\lambda$. Their leading terms agree because the test variables give the same thermal data on a fixed number of nearby systems. The analytic function in the last step is attached to a \emph{fixed} law. Part of the perturbation of the law keeps its support a positive distance from the sphere. This permits analytic optimization over fields enforcing the prescribed means. The thermal kernel can be complex and the quadratic correction has both signs. The Hessian is an invertible operator plus a compact operator.
+
+To see the relevant scales, let $y_*$ denote the upper value at the maximizing law $\nu_*$. If the gap is positive, then for each sufficiently small $\delta>0$ the choice $\lambda=y_*-\delta$ gives a physical correlation kernel $C_\delta$ with
+\begin{equation*}
+ F_{\nu_*}(C_\delta)=y_*-\delta+O(\delta^2),\qquad
+ \|\nabla F_{\nu_*}(C_\delta)\|_2=O(\delta).
+\end{equation*}
+Here $F_{\nu_*}$ is the one-spin function of \eqref{04:eq:sz-zero}. The two estimates are proved together in Section~\ref{04:sec:sz-finish}. The value estimate is stronger than the gradient estimate because the linear term in the second moment of the cavity ratio contains the square of a centered mean. At any limit point of the kernels the analytic gradient inequality forces the value error relative to $y_*$ to be $o(\delta)$. This is the contradiction. We never need to compare the values at two different critical points.
+
+We shall obtain the analytic estimate by reducing to the finite-dimensional
+\L{}ojasiewicz gradient inequality.
+
+\paragraph{Identification.}
+The arguments after Section~\ref{04:sec:sz-finish} use the convergence theorem and the preceding estimates. Section~\ref{04:sec:id-smooth} shows that the classical gain under refinement is available even when the parent assignment was optimized using the same disorder. We then select the law by adding a small strictly convex function of its means. This controls the overlap in a weak quenched field, allowing the computation of a matrix of static responses in Section~\ref{04:sec:at}. In Section~\ref{04:sec:id-main} we also vary the sites added to the system. This gives a simultaneous comparison of competing laws at a fixed second moment. A second variation replaces a small fraction of an optimal classical assignment at sites selected using its local fields. It identifies the field enforcing the prescribed spin mean and gives the pressure slope in terms of the derivative of the thermal correlation at time zero.
+
+\section{Prescribed spin means and classical energies}\label{04:sec:sz-foundations}
+
+We equip $\mathcal P(K)$ with its $1$-Wasserstein distance $W_1$ for the Euclidean metric. Fix $\beta>0$ and write $J_{il}=J_{li}=g_{il}/\sqrt N$ for $i<l$, with $J_{ii}=0$. For a density matrix $\rho$ on $N$ qubits use $\langle U\rangle_\rho=\Tr(\rho U)$ and $\mathcal S(\rho)=-\Tr(\rho\log\rho)$. Put $m_i=\langle\boldsymbol S_i\rangle_\rho$. For $i\ne l$ let
+\begin{equation*}
+ c_{il}^{ab}(\rho)=\langle S_i^a S_l^b\rangle_\rho-m_i^a m_l^b,\qquad
+ c_{ii}^{ab}(\rho)=0,\qquad
+ |c(\rho)|^2=\sum_{i,l,a,b}|c_{il}^{ab}(\rho)|^2 .
+\end{equation*}
+\symdef{04:Y}For $x\in K^N$ let $L_x=N^{-1}\sum_i\delta_{x_i}$ and set
+\begin{equation*}
+ Y_i=\boldsymbol S_i-x_i I,\quad
+ A_x(g)=\beta\sum_{i<l}J_{il}Y_i\cdot Y_l,\quad
+ V_g(\rho)=N^{-1}\big(\mathcal S(\rho)+\langle A_x(g)\rangle_\rho\big).
+\end{equation*}
+\symdef{04:T}The profile in $V_g$ will be kept fixed when varying $\rho$. For $\delta>0$ define
+\begin{equation}\label{04:hard}
+ T_{N,\delta}(g,x)=\max_{\rho:\ m=x,\ |c(\rho)|\le\delta N} V_g(\rho),
+ \qquad R_N(L_x)=\E T_{N,\delta_N}(g,x),\qquad
+ \delta_N=\frac1{\log N}\quad(N\ge3).
+\end{equation}
+We abbreviate $T_{N,\delta_N}(g,x)$ to $T_N(g,x)$, and use $R_{N,\beta}$ for $R_N$ when indicating the temperature. For each $u\in K$, the state $\rho_u=I/2+u\cdot\boldsymbol\sigma$ is the unique qubit density of mean $u$. The product of the $\rho_{x_i}$ is feasible, and compactness gives attainment. On the feasible set $\langle Y_i\cdot Y_l\rangle_\rho=\sum_a c_{il}^{aa}(\rho)$ for $i\ne l$. Permutation invariance in law gives the stated dependence of $R_N$ on the empirical measure.
+
+\symdef{04:S}When the sites are partitioned into classes $I_j$ with $x_i$ constant in each class, define
+\begin{equation}\label{04:eq:sz-soft}
+ B_x=\sum_j\left|\sum_{i\in I_j}Y_i\right|^2,
+ \qquad
+ S_{N,\kappa}(x)=\frac1N\E\log\Tr\exp\left(A_x(g)-\frac{\kappa}{N}B_x\right).
+\end{equation}
+Here a squared vector of Hermitian matrices means the sum of the coordinate squares. This soft constraint controls class sums, keeping separate penalties even for classes with identical targets. The Gibbs variational principle gives $S_{N,\kappa}(x)=\E\max_\rho\{V_g(\rho)-\kappa N^{-2}\langle B_x\rangle_\rho\}$.
+
+\subsection{Continuity of the hard values and simultaneous limits}
+
+We use the real inner product $\operatorname{Re}\Tr\rho U^*V$ on matrices after quotienting by the null space, and denote its norm by $\|U\|_\rho$. For two families of matrices, applying $J$ to the site coordinate and using Cauchy--Schwarz gives
+\begin{equation}\label{04:gram}
+ \left|\sum_{i,l,a}J_{il}\operatorname{Re}\Tr\rho (U_i^a)^*V_l^a\right|
+ \le \|J\|_{\rm op}
+ \left(\sum_{i,a}\|U_i^a\|_\rho^2\right)^{1/2}
+ \left(\sum_{l,a}\|V_l^a\|_\rho^2\right)^{1/2}.
+\end{equation}
+In particular $|V_g(\rho)|\le \log 2+C\beta\|J\|_{\rm op}$ uniformly over states and profiles. We have $\sup_N\E\|J\|_{\rm op}^2<\infty$. Indeed the operator norm is at most twice the maximum absolute quadratic form on a $1/4$-net of the unit sphere of size at most $9^N$. Each such quadratic form has variance at most $2/N$, so the Gaussian tail estimate and integration give the bound.
+
+\begin{lemma}\label{04:mod}
+There is a constant $C$ independent of $N,\delta,x,y$ such that
+\begin{equation}\label{04:eq:sz-modulus}
+ |T_{N,\delta}(g,x)-T_{N,\delta}(g,y)|
+ \le C(1+\beta\|J\|_{\rm op})
+ \left(\frac1N\sum_i|x_i-y_i|\right)^{1/2}.
+\end{equation}
+The functions $R_N$ admit uniformly bounded extensions to $\mathcal P(K)$ with a common $1/2$-H\"older modulus in $W_1$. On every sequence tending to infinity one can extract a subsequence with $R_N\to R$ uniformly on $\mathcal P(K)$ for some continuous $R$. Along it,
+\begin{equation}\label{04:eq:sz-uniform}
+ \E\sup_{x\in K^N}|T_{N,\delta_N}(g,x)-R(L_x)|\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with a feasible state of means $x$. At a site with mean $x_i$ let $d_i=1/2-|x_i|$. Its entropy is the binary entropy $h_2(d_i)$. For $y\in K^N$ set $s_i=\min(1,|y_i-x_i|/d_i)$, with $s_i=1$ if $d_i=0$ and $x_i\ne y_i$ and $s_i=0$ if $x_i=y_i$. There exists $z_i\in K$ with $y_i=(1-s_i)x_i+s_i z_i$. When $0<s_i<1$ take $z_i=x_i+(y_i-x_i)/s_i$.
+
+Apply independently at the sites the channels replacing the local state by the state of mean $z_i$ with probability $s_i$ and doing nothing otherwise. The resulting state has mean $y$ and off-site covariances $(1-s_i)(1-s_j)c_{ij}^{ab}(\rho)$. Hence it preserves the covariance cap. Concavity of entropy, followed by subadditivity for each fixed replacement set (Lemma~\ref{03:processing}), bounds the loss of entropy by
+\begin{equation*}
+ \sum_i s_i h_2(d_i)\le C\sum_i s_i\sqrt{d_i}\le C\sum_i\sqrt{|y_i-x_i|}.
+\end{equation*}
+
+We claim that the same modulus holds for the residual energy. Let $\psi_i$ be a unit eigenvector of the one-site density matrix with eigenvalue $1-d_i$ and let $\ell_i^a=\langle\psi_i,S^a\psi_i\rangle$. In the basis starting with $\psi_i$, the Hermitian matrix $S^a-\ell_i^a I$ has the form $\left(\begin{smallmatrix}0&z\\\bar z&w\end{smallmatrix}\right)$. Thus it is $(L_i^a+(L_i^a)^*)/2$ for $L_i^a=\left(\begin{smallmatrix}0&2z\\0&w\end{smallmatrix}\right)$. In particular $\|L_i^a\|_\rho^2\le C d_i$. For $i\ne j$,
+\begin{equation*}
+ c_{ij}^{aa}(\rho)=\operatorname{Re}\Tr\rho(L_i^a)^*(S_j^a-x_j^a I).
+\end{equation*}
+Decompose $1-(1-s_i)(1-s_j)=s_i+(1-s_i)s_j$. In the first term use the preceding identity at $i$, and in the second at $j$. By \eqref{04:gram} and $s_i^2 d_i\le |x_i-y_i|$, the energy loss per site is at most $C\beta\|J\|_{\rm op}(N^{-1}\sum_i|x_i-y_i|)^{1/2}$. Exchanging $x$ and $y$ gives \eqref{04:eq:sz-modulus}.
+
+For empirical laws an optimal matching for $W_1$ is realized by a permutation, by the decomposition of doubly stochastic matrices into convex combinations of permutations. Match, take expectations, and use permutation invariance to obtain the modulus $C_\beta W_1^{1/2}$ for $R_N$. Extend by the infimum of $R_N(\mu)+C_\beta W_1(\mu,\cdot)^{1/2}$ over empirical laws $\mu$ of size $N$. The same modulus and a common bound hold on the compact space $\mathcal P(K)$, giving the subsequence by Arzel\`a--Ascoli. Any two such extensions agree asymptotically since the empirical laws become uniformly dense by rounding weights on a finite net.
+
+For fixed $x$, $T_{N,\delta_N}$ is $C\beta\delta_N/\sqrt N$-Lipschitz in the independent standard Gaussians. Indeed on each feasible state the squared coefficient norm is at most $3\beta^2 |c(\rho)|^2/N^3$. On a fixed finite $\eps$-net $A$ of $K$, Gaussian concentration and the union bound therefore give
+\begin{equation*}
+ \E\max_{x\in A^N}|T_{N,\delta_N}(g,x)-R_N(L_x)|
+ \le C\beta\delta_N\sqrt{\log(2|A|)} .
+\end{equation*}
+By \eqref{04:eq:sz-modulus} and its expected version the cost of passing to all profiles is at most $C_\beta\sqrt\eps$ in expectation. First let $N\to\infty$ and then $\eps\downarrow0$ and use uniform convergence of $R_N$.
+\end{proof}
+
+\subsection{The classical maximum within classes}
+
+Fix finitely many labels $a_1,\ldots,a_k\in K$ for the classes $I_1,\ldots,I_k$, with prescribed means $x_i=a_j$ for $i\in I_j$. Let $n_j=|I_j|$ and suppose $n_j/N\to p_j>0$ for each $j$. For a profile $z\in K^N$ let $\mu_{j,N}(z)=n_j^{-1}\sum_{i\in I_j}\delta_{z_i}$. Define
+\begin{equation}\label{04:eq:sz-classical}
+ E_N(g,x,z)=\frac{\beta}{N}\sum_{i<l}J_{il}(z_i-x_i)\cdot(z_l-x_l).
+\end{equation}
+
+\begin{proposition}\label{04:class}
+\symdef{04:table}For $\pi=\sum_j p_j\delta_{a_j}\otimes\mu_j$, retaining the class index if some labels coincide, there is a continuous classical value $E(\pi)=E_\beta(\pi)$, including the factor $\beta$, such that
+\begin{equation}\label{04:eq:sz-classuniform}
+ \E\sup_{\substack{\mu_j\ \mathrm{empirical}\\\mathrm{of\ size}\ n_j}}
+ \left|\max_{z:\ \mu_{j,N}(z)=\mu_j\ \forall j} E_N(g,x,z)-E(\pi)\right|
+ \longrightarrow0 .
+\end{equation}
+The value is the limit of the expected maxima for any approximations of the conditional laws $\mu_j$ and weights $p_j$. No condition on the means of $\mu_j$ is imposed. In the case of a single class with label zero put $\beta e(\mu)=E(\delta_0\otimes\mu)$.
+\end{proposition}
+
+\begin{proof}
+First take a rational table, meaning that each $\mu_j$ is finitely supported and all joint masses are rational. Use multiples of a common denominator. For $v_i=z_i-x_i$ augment the unnormalized Hamiltonian $NE_N$ by independent Gaussian diagonal terms to give it the law of $\beta(2N)^{-1/2}\sum_{i,l}g'_{il}v_i\cdot v_l$, with all $g'_{il}$ independent standard Gaussians. The change of expected maximum per site is $O_\beta(N^{-1/2})$ by summing the absolute diagonal terms. The covariance of the augmented process at $v,v'$ is
+\begin{equation*}
+ \frac{\beta^2 N}{2}\left|\frac1N\sum_i v_i(v'_i)^{\mathsf T}\right|^2 ,
+\end{equation*}
+where the matrix norm is Frobenius. Partition a system of size $n+m$ into two blocks of compatible sizes with the same table in each block. On the configurations so restricted, the covariance of the full process is bounded above by that of the sum of independent block processes by convexity of the squared norm. The variances agree since the self matrix is determined by the table. Gaussian comparison therefore bounds the expected full maximum below by the sum of the two expected block maxima. Indeed interpolation from the block covariance to the full covariance in the expected log sum of exponentials at multiplier $s>0$, divided by $s$, gives derivative equal to $s/2$ times the diagonal covariance change minus $s/2$ times the Gibbs average of the two-sample covariance change. This is nonnegative. Send $s\to\infty$ and remove the restriction on the full system. The augmented expected maxima are thus superadditive on the multiples of the denominator. They have a linear bound by the operator norm estimate, so division by size gives a limit, unchanged on removing the diagonal.
+
+For clarity we give the approximation argument allowing different class proportions. For two lists of increments $v,v'$ with norms bounded by one, the difference of the normalized quadratic forms is bounded by
+\begin{equation}\label{04:eq:sz-classmatch}
+ C\beta\|J\|_{\rm op}\left(\frac1N\sum_i|v_i-v'_i|^2\right)^{1/2}.
+\end{equation}
+For two tables of the same size, permute the sites deterministically so that their classes agree on $\sum_j\min(n_j,n'_j)$ sites. Within each class match the two empirical conditional laws by optimal transport. More precisely, scale an optimal coupling by $\min(n_j,n'_j)$ and add the excess atoms on the larger side against dummy entries on the smaller side. The resulting fractional matching has unit row and column totals on individual entries, splitting identical atoms equally. A permutation minimizing the cost with zero cost on dummy matches has no greater cost. Given any assignment in the first table, one may first move the entries matched to dummies to sites outside the common class part, using at most $\sum_j |n_j-n'_j|$ swaps. Copy the matched entries of the second table to their assigned sites in the common part and fill the remaining positions arbitrarily within their classes. Thus, with $p_j=n_j/N$, $p'_j=n'_j/N$, the expected maxima differ by at most
+\begin{equation*}
+ C\beta\left(\sum_j |p_j-p'_j|+\sum_j\min(p_j,p'_j) W_1(\mu_j,\mu'_j)\right)^{1/2}.
+\end{equation*}
+Here we used \eqref{04:eq:sz-classmatch} in both directions, $|z-z'|^2\le |z-z'|$ on $K$ and permutation invariance of the disorder. A change in the label $a_j$ costs at most a further $C\beta(\sum_j p_j |a_j-a'_j|^2)^{1/2}$ at fixed weights. These bounds pass to the limits for rational tables by taking common multiples.
+
+For any fixed rational table, pad the largest compatible size $n\le N$ with the bounded number of remaining sites having $z_i=x_i$ in one chosen class. With those extra positions fixed the expected maximum per site is multiplied by $(n/N)^{3/2}$. For each disorder realization, allowing them to move inside that class changes the normalized maximum by at most $C\beta\|J\|_{\rm op}\sqrt{(N-n)/N}$ by moving the extra entries back with at most $N-n$ swaps. This proves convergence on these padded approximations at all sizes. By the preceding modulus, rational approximation gives the continuous extension $E$ and convergence of expected maxima for every convergent sequence of tables with positive limiting weights. For fixed limiting weights the convergence is uniform over the conditional laws by compactness of $\mathcal P(K)^k$.
+
+Finally, for a fixed table the normalized maximum is $C\beta/\sqrt N$-Lipschitz in the standard Gaussians by boundedness of $v_i$. On a finite $\eps$-net $A$ of $K$ the number of conditional empirical tables is at most $(N+1)^{k|A|}$. The expected maximum deviation on this net is therefore $O_{\beta,k,A}(\sqrt{\log(N+1)/N})$ by Gaussian concentration. Rounding all entries to the net costs $C\beta\|J\|_{\rm op}\sqrt\eps$ for the maxima in either direction by matching inside each class using \eqref{04:eq:sz-classmatch}. Taking expectations, then $N\to\infty$ and $\eps\downarrow0$, proves \eqref{04:eq:sz-classuniform}.
+\end{proof}
+
+\section{A centered quantum pressure at a prescribed profile}\label{04:sec:sz-soft}
+
+The hard constraint \eqref{04:hard} prescribes the mean of each spin and bounds the connected two-site correlations. In this section we replace it by a penalty on the total spin of each class. We allow different classes with identical prescribed means, keeping their penalties separate.
+
+Partition the sites into $d$ classes $I_s$ of sizes $n_s\ge cN$ for a fixed $c>0$. Fix $a_s\in K$ and put $x_i=a_s$ on $I_s$. Write $\nu_N=L_x$ and $L_s=\sum_{i\in I_s}Y_i$, so that $B_x=\sum_s|L_s|^2$ in \eqref{04:eq:sz-soft}.
+
+\begin{theorem}\label{04:thm:sz-soft}
+For every fixed $\beta\ge0$, finite list of targets and sequences of class sizes as above,
+\begin{equation}\label{04:eq:sz-equivalence}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+      |S_{N,\kappa}(x)-R_N(\nu_N)|=0 .
+\end{equation}
+More generally take $\kappa_N\to\infty$, $\kappa_N=o(N)$ and write
+$t_{N,\delta}(\nu_N)=\E T_{N,\delta}(g,x)$. Then
+\begin{align*}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ |S_{N,\kappa_N}(x)-S_{N,\kappa}(x)|&=0,\\
+ \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+ |S_{N,\kappa_N}(x)-t_{N,\delta}(\nu_N)|&=0,\\
+ |S_{N,\kappa_N}(x)-t_{N,\delta'_N}(\nu_N)|&\longrightarrow0
+ \qquad\text{if } \delta'_N\to0,\quad \delta'_N\ge1/\log N.
+\end{align*}
+\end{theorem}
+
+When $\beta=0$, the hard value is the entropy per site of the product of the prescribed densities. To see the comparison in this case write $S(u)=\mathcal S(\rho_u)$, $t_s=n_s/N$, and let $u_s$ be the class average of the means in an arbitrary trial. Entropy subadditivity and concavity, followed by the lower bound on each squared class spin by its squared expectation, give
+\begin{equation*}
+ S_{N,\kappa}(x)\le\max_{(u_s)\in K^d}
+ \sum_s\big\{t_s S(u_s)-\kappa t_s^2|u_s-a_s|^2\big\}.
+\end{equation*}
+The product trial gives the lower bound $\sum_s t_s S(a_s)-C\kappa/N$. In the upper bound every maximizing $u_s$ tends uniformly to $a_s$ as $\kappa\to\infty$ since $t_s\ge c$. The hard value is independent of the cap at $\beta=0$. The same bounds apply with $\kappa=\kappa_N$ since $\kappa_N/N\to0$, proving all three comparisons in this case.
+
+Suppose $\beta>0$. We first compare the fixed penalty with the penalty at $\kappa_N=\sqrt N$. We will then smooth the latter Gibbs state in the Gaussian disorder to obtain a trial state with small connected correlations and nearly correct spin means.
+
+\subsection{Increasing the penalty}
+
+The Gram matrix estimate \eqref{04:gram} gives
+\begin{equation}\label{04:eq:szsf-norm}
+ \|A_x(g)\|_{\rm op}\le C_\beta N\|J\|_{\rm op},\qquad
+ \sup_N\E\|J\|_{\rm op}^2<\infty .
+\end{equation}
+The portion of $A_x(g)$ touching a set of $m$ sites has norm at most $C_\beta\sqrt{mN}\|J\|_{\rm op}$, by restricting one index to the set in the Gram estimate. Both assertions use $\sum_i\langle |Y_i|^2\rangle_\rho\le C N$.
+
+\begin{lemma}\label{04:lem:szsf-reservoir}
+Suppose a random state $\rho=\rho_g$ satisfies $b=N^{-2}\E\langle B_x\rangle_\rho$. For fixed $0<\eta<1/2$ and all sufficiently large $N$, there is a random state $\rho'_g$ satisfying
+\begin{align}
+ \E\langle B_x\rangle_{\rho'}&\le C N,\label{04:eq:szsf-reservoir1}\\
+ \E V_g(\rho')&\ge \E V_g(\rho)
+ - C\left(\sqrt\eta+b^{1/4}+\frac{\sqrt{b+1/N}}{\eta}
+                  +\frac{\log N}{N}\right).\label{04:eq:szsf-reservoir2}
+\end{align}
+Constants may depend on $c,d,\beta$ and the fixed vectors $a_s$.
+\end{lemma}
+
+\begin{proof}
+Put $m_i=\langle\boldsymbol S_i\rangle_\rho$. First consider a class with $|a_s|=1/2$. Let $u=2a_s$ and put $e_i=1/2-u\cdot m_i$. Then $0\le e_i\le1$ and
+$\sum_{i\in I_s}e_i\le\langle|L_s|^2\rangle_\rho^{1/2}$. Replace the class by the product of the pure states of mean $a_s$, keeping the reduced state on its complement. By subadditivity the entropy loss is at most $\sum_{i\in I_s}h_2(e_i)\le C\sqrt{N\sum_i e_i}$, with the sum restricted to this class and $h_2$ the binary entropy. This uses the measurement in the $u$ direction to bound each one-site entropy. The terms of $A_x$ touching this class have zero expectation after replacement. To bound their previous contribution, choose the basis with first vector the spin-up vector in direction $u$. In this basis each $Y_i^a$ on the class has the form
+\begin{equation*}
+ \begin{pmatrix}0&z\\\bar z&w\end{pmatrix}
+ =\tfrac12(D_i^a+(D_i^a)^*),\qquad D_i^a=\begin{pmatrix}0&2z\\0&w\end{pmatrix}.
+\end{equation*}
+Thus $\langle (D_i^a)^* D_i^a\rangle_\rho\le C e_i$ and, for $j\ne i$,
+$\langle Y_i^aY_j^a\rangle_\rho=\operatorname{Re}\langle (D_i^a)^*Y_j^a\rangle_\rho$. The Gram estimate, with the diagonal of $J$ zero, gives a bound $C_\beta\|J\|_{\rm op}\sqrt{N\sum_i e_i}$ on the energy loss. Averaging and using Cauchy--Schwarz in \eqref{04:eq:szsf-norm} gives the term $Cb^{1/4}$ in \eqref{04:eq:szsf-reservoir2}. Every replaced class contributes at most $C n_s$ to the new expectation of $B_x$ and the other classes are unchanged. We can now work on the classes with $|a_s|<1/2$.
+
+Remove $m_s=\lfloor\eta n_s\rfloor$ sites uniformly in each such class, independently of the state. Denote the retained sets by $I'_s$, their collective spins by $T_s=\sum_{i\in I'_s}\boldsymbol S_i$, and the reduced state by $\sigma$. By subadditivity and \eqref{04:eq:szsf-norm} the total cost per spin in expected entropy and energy is $O(\sqrt\eta)$. Sampling without replacement gives
+\begin{equation}\label{04:eq:szsf-sampling}
+ \E\sum_s\langle |T_s-(n_s-m_s)a_s|^2\rangle_\sigma\le C(N+bN^2).
+\end{equation}
+Indeed the coefficient of each off-diagonal term in a class is $(n_s-m_s)(n_s-m_s-1)/(n_s(n_s-1))$, while the diagonal terms are uniformly bounded. In the rest of this proof expectations include all the auxiliary random choices.
+
+We record the three coordinates of each $T_s$ successively with resolution $\sqrt N$. For one coordinate $T$ use the measurement operators $M_j=\chi_j(T/\sqrt N)$, $j\in\mathbb Z$, with
+\begin{equation*}
+ \chi_j(v)=\cos\big(\tfrac{\pi}2(v-j)\big)\1_{\{|v-j|\le1\}}.
+\end{equation*}
+These functions are uniformly Lipschitz, $\sum_j\chi_j^2=1$, and only $O(\sqrt N)$ outcomes are possible. The estimate of $T$ on outcome $j$ is $y=j\sqrt N$. The conditional state is the normalized sandwich $M_j\sigma M_j$ when the outcome has positive probability, and its expectation of $(T-y)^2$ is at most $N$.
+
+To check the effect of subsequent measurements, let $\mathcal E(U)=\sum_j M_j U M_j$ for a single measured coordinate. Every operator $U$ which is a polynomial of degree at most two in the spin entries decomposes into at most five parts $U_l$ satisfying $[T,U_l]=lU_l$, $-2\le l\le2$. This follows by expressing the perpendicular components in raising and lowering operators. Averaging $e^{\mathrm i\theta T}Ue^{-\mathrm i\theta T}$ against $e^{-\mathrm i l\theta}$ over a period shows $\|U_l\|_{\rm op}\le\|U\|_{\rm op}$. On a block mapping a $T$-eigenvalue $v$ to $v+l$, the multiplier of $\mathcal E$ is
+\begin{equation*}
+ \sum_j\chi_j(v/\sqrt N)\chi_j((v+l)/\sqrt N)
+ =1-\tfrac12\sum_j|\chi_j(v/\sqrt N)-\chi_j((v+l)/\sqrt N)|^2
+ =1+O(N^{-1}).
+\end{equation*}
+The blocks of a fixed $l$ have mutually orthogonal initial spaces and mutually orthogonal final spaces. Hence
+$\|\mathcal E(U)-U\|_{\rm op}\le C\|U\|_{\rm op}/N$.
+
+For the retained part of $A_x$, each measurement therefore changes its average expectation by $O_\beta(\|J\|_{\rm op})$. For any squared coordinate error with deterministic target of size $O(N)$ the corresponding change is $O(N)$. We may condition on earlier outcomes when using an earlier estimate as the target. Let $y_s$ be the three recorded estimates and $\sigma_y$ the final conditional state. The preceding bounds, the inequality $(u+v)^2\le2u^2+2v^2$ for real scalars and \eqref{04:eq:szsf-sampling} give
+\begin{equation}\label{04:eq:szsf-estimates}
+ \E\sum_s\langle |T_s-y_s|^2\rangle_{\sigma_y}\le CN,\qquad
+ \E\sum_s|y_s-(n_s-m_s)a_s|^2\le C(N+bN^2).
+\end{equation}
+The average entropy loss from the measurements is $O(\log N)$. Indeed each nonselective channel is unital and trace preserving, so entropy cannot decrease. This also follows from the doubly stochastic matrix relating the eigenvalues of the input and output in their respective eigenbases. Passing to the average conditional entropy costs at most the Shannon entropy of the outcomes, by the entropy bound for a mixture.
+
+On the event $|n_s a_s-y_s|\le m_s/2$ for all retained classes, place independent spins of mean $(n_s a_s-y_s)/m_s$ on the removed sites of each class. The first estimate of \eqref{04:eq:szsf-estimates} and the $O(m_s)$ variance of the product state bound the total contribution to \eqref{04:eq:szsf-reservoir1} on this event. The restored interactions cost $O(\sqrt\eta)$ per spin in expectation by \eqref{04:eq:szsf-norm}. On the complementary event take the product state of means $x_i$ on the entire system. The probability of this event is at most $C(b+1/N)/\eta^2$ by the second estimate of \eqref{04:eq:szsf-estimates}, since $1/2-|a_s|$ is strictly positive on every retained class. Cauchy--Schwarz and \eqref{04:eq:szsf-norm} bound the loss per spin by $C\sqrt{b+1/N}/\eta$. Finally average the constructed states conditionally on $g$. Concavity of entropy and linearity of the other terms give the claims.
+\end{proof}
+
+Let $\rho_g$ be the Gibbs state for $S_{N,\kappa}$. Testing at the product state of means $x_i$ and using \eqref{04:eq:szsf-norm} gives
+\begin{equation}\label{04:eq:szsf-b}
+ b=N^{-2}\E\langle B_x\rangle_{\rho_g}\le C_\beta/\kappa+C/N .
+\end{equation}
+Apply Lemma~\ref{04:lem:szsf-reservoir} to this state, and use $\rho'$ as a trial state at penalty $\kappa_N$. The penalty cost of $\rho'$ is at most $C\kappa_N/N$. Monotonicity in the penalty and then the limits $N\to\infty$, $\kappa\to\infty$, $\eta\downarrow0$ give
+\begin{equation}\label{04:eq:sz-grow}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}|S_{N,\sqrt N}(x)-S_{N,\kappa}(x)|=0 .
+\end{equation}
+For a state feasible for $T_{N,\delta_N}(g,x)$, the diagonal terms in $B_x$ and Cauchy--Schwarz on the off-diagonal terms give $N^{-2}\langle B_x\rangle_\rho\le C(\delta_N+1/N)$. The Gibbs variational principle thus gives
+\begin{equation}\label{04:eq:szsf-test}
+ R_N(\nu_N)\le S_{N,\kappa}(x)+C\kappa(\delta_N+1/N).
+\end{equation}
+
+\subsection{Smoothing the centered correlations}
+
+For the other comparison use the Gibbs state $\rho_g$ with penalty $\kappa=\sqrt N$, which suffices by \eqref{04:eq:sz-grow}. Set
+\begin{equation*}
+ f_{ij}(g)=\langle Y_i\cdot Y_j\rangle_{\rho_g},\qquad
+ g^r=rg+\sqrt{1-r^2}\,g',\qquad \widetilde f(g)=\E_{g'} f(g^r),
+\end{equation*}
+with $g'$ an independent copy of $g$. The matrix $f$ is positive semidefinite, $\Tr f\le CN$ and
+$\sum_s \E\1_{I_s}^{\mathsf T} f\1_{I_s}=bN^2$ with $b\le C_\beta N^{-1/2}$ by \eqref{04:eq:szsf-b}.
+
+\begin{lemma}\label{04:lem:szsf-graph}
+For $D=\lfloor c_0\log N/\log\log N\rfloor$ with $c_0>0$ sufficiently small and $r=1-8\log D/D$,
+\begin{equation*}
+ \frac1{N^2}\E\|\widetilde f\|_{\rm F}^2\le C D^{-16}
+\end{equation*}
+for all sufficiently large $N$.
+\end{lemma}
+
+\begin{proof}
+We exploit the symmetry under permutations preserving each of the prescribed classes. Put
+$F=\beta^{-1}\log\Tr\exp(A_x(g)-B_x/\sqrt N)$ and let $F_k$ denote its degree $k$ Gaussian chaos. For clarity, use the normalized Hermite polynomials $H_m$ defined by
+\begin{equation*}
+ e^{tg-t^2/2}=\sum_{m\ge0} H_m(g)t^m/\sqrt{m!}.
+\end{equation*}
+Their products $H_\alpha$ on independent Gaussian coordinates are orthonormal by taking the expectation of two generating functions. They are complete since orthogonality to all the polynomials forces the Gaussian-weighted Laplace transform to vanish by analyticity, hence also the Fourier transform. Conditional expectation under $g\mapsto g^r$ multiplies $H_\alpha$ by $r^{|\alpha|}$, by the same generating function. Gaussian integration by parts gives $\E[(\partial_e F)H_\alpha]=\sqrt{\alpha_e+1}\E[FH_{\alpha+\mathbf e_e}]$ for each edge $e$, where $\mathbf e_e$ is the corresponding unit multi-index. Indeed $gH_m(g)-H_m'(g)=\sqrt{m+1}H_{m+1}(g)$. These integrals exist since $F$ has at most linear growth at fixed $N$ and $\partial_{g_{ij}}F=f_{ij}/\sqrt N$ for $i<j$. Parseval's identity now gives
+\begin{equation*}
+ \frac1{N^2}\sum_{i\ne j}\E|\widetilde f_{ij}|^2
+   =\frac2N\sum_{k\ge1} k r^{2(k-1)} \E F_k^2,\qquad
+ \frac2N\sum_{k\ge1} k\E F_k^2\le C .
+\end{equation*}
+We claim that for $1\le k\le D$,
+\begin{equation}\label{04:eq:szsf-chaos}
+ \frac1N\E F_k^2\le (Ck)^{Ck}\big(b+N^{-1/2}\big).
+\end{equation}
+
+Each orbit of degree $k$ Hermite monomials under class-preserving permutations is a loopless multigraph $G$ with $k$ edges, no isolated vertices, and vertices colored by class. If $v_s$ vertices have color $s$, put $v=\sum_s v_s\le 2k$, $P_G=\prod_s(n_s)_{v_s}$ with falling factorials, and let $a_G$ be the number of color-preserving automorphisms. For an injective class-preserving labeling $\phi$ write $H_G(\phi)$ for the product of normalized Hermite polynomials of the edge Gaussians, each of degree the corresponding multiplicity. The polynomials
+\begin{equation*}
+ Q_G=(a_G P_G)^{-1/2}\sum_\phi H_G(\phi)
+\end{equation*}
+form an orthonormal basis of the invariant degree $k$ subspace. Indeed, there are $P_G/a_G$ distinct monomials in this orbit, each repeated $a_G$ times in the sum, and invariant functions have constant coefficients on each orbit. There are at most $(2kd)^{2k}$ such graphs by listing the $2k$ colored endpoints with labels in $\{1,\ldots,2k\}$. The function $F$ is invariant, so it suffices to bound its coefficients in this basis.
+
+Choose an edge $xy$ of multiplicity $m$, delete one copy keeping both vertices, and call the resulting graph $G'$. Set
+\begin{equation*}
+ M_{ij}=N^{-v/2}\sum_{\phi:\,\phi(x)=i,\,\phi(y)=j}H_{G'}(\phi).
+\end{equation*}
+Gaussian integration by parts on the chosen edge gives
+\begin{equation*}
+ \frac{\E[FQ_G]}{\sqrt N}
+ =\left(\frac{N^v}{m a_G P_G}\right)^{1/2}
+    \frac1N\E\sum_{i,j} f_{ij} M_{ij}.
+\end{equation*}
+The prefactor is at most $C^k$ since $n_s\ge cN$ and $k\le D$. Below $C_k$ denotes quantities bounded by $(Ck)^{Ck}$, with a possible enlargement of $C$.
+
+If $G$ has a leaf choose it as $x$, of color $s$. Keeping the normalization $N^{-v/2}$, form $M^0$ by omitting $x$ from the labeling, allowing the index $i\in I_s$ also to occur as a label of a remaining vertex, and using zero rows outside $I_s$. All rows on $I_s$ are identical. Orthogonality of Hermite monomials gives
+\begin{equation*}
+ \E\|M^0\|_{\rm F}^2\le C_k,\qquad \E\|M-M^0\|_{\rm F}^2\le C_k/N .
+\end{equation*}
+Indeed, with $y$ fixed there are at most $N^{v-2}$ terms in each entry, with at most $v!$ repetitions because only $y$ may be isolated among the remaining vertices. Off the diagonal a collision with $i$ leaves at most $vN^{v-3}$ terms (none when $v=2$), while on the diagonal there are only $N$ entries. For $u=\1_{I_s}/\sqrt{n_s}$, $M^0=uu^{\mathsf T}M^0$ and
+\begin{equation*}
+ N^{-2}\E\|fu\|^2\le C N^{-1}\E u^{\mathsf T} f u\le C b .
+\end{equation*}
+Cauchy--Schwarz and $\|f\|_{\rm F}\le CN$ now bound $|\E[FQ_G]|^2/N$ by $C_k(b+1/N)$.
+
+If there is no leaf choose an edge on a cycle, allowing a parallel pair. Then $G'$ has no isolated vertices and contains a path from $x$ to $y$. We have
+\begin{equation*}
+ \E\|M\|_{\rm op}^4\le \E\Tr((MM^{\mathsf T})^2)\le C_k/N .
+\end{equation*}
+To see the second bound expand the trace using four labelings of $G'$ with ordered endpoint pairs $(i,j),(l,j),(l,h),(i,h)$. Every distinct labeled edge in a nonzero expectation must occur in at least two copies, so each vertex label occurs in at least two copies. If there were $2v$ distinct labels, every label would occur exactly twice. In particular the four endpoint labels would be distinct. Starting at $i$, the path in the first copy from $i$ to $j$ must recur in the fourth copy, edge by edge, since each label has only two occurrences. This contradicts the two occurrences of $j$ in the first and second copies. Thus there are at most $2v-1$ free labels, at most $(4v)^{4v}$ identification patterns and normalization $N^{-2v}$. Each expectation in the expansion is bounded by $C_k$ by H\"older. Indeed the generating function gives
+\begin{equation*}
+ H_m(g)=\sqrt{m!}\sum_{j=0}^{\lfloor m/2\rfloor}\frac{(-1)^j g^{m-2j}}{2^j j!(m-2j)!}.
+\end{equation*}
+Using $\E g^{4m}=(4m-1)!!$ gives $\|H_m(g)\|_{L^4}\le (Cm)^{Cm}$ for $m\ge1$. The different edges in each copy use independent variables and the degrees sum to $k-1$. Color restrictions can only reduce the count. Since $|\sum_{i,j} f_{ij} M_{ij}|\le(\Tr f)\|M\|_{\rm op}$ and $\Tr f\le CN$, the squared coefficient $|\E[FQ_G]|^2/N$ is bounded by $C_k N^{-1/2}$. Summing over the graphs proves \eqref{04:eq:szsf-chaos}.
+
+With $c_0$ small, the terms $k\le D$ contribute at most $CN^{-1/4}$ to the smoothed sum. The remaining terms contribute at most $Cr^{2D}\le C D^{-16}$. The diagonal contributes $O(1/N)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{04:thm:sz-soft}]
+Let $\widetilde\rho_g=\E_{g'}\rho_{g^r}$ for the parameters of Lemma~\ref{04:lem:szsf-graph}. Entropy concavity, Gaussian regression $\E[g\mid g^r]=r g^r$, and \eqref{04:eq:szsf-norm} imply
+\begin{equation*}
+ \E V_g(\widetilde\rho_g)\ge S_{N,\sqrt N}(x)-C_\beta(1-r).
+\end{equation*}
+The penalty has been dropped. Set $z_i=\langle\boldsymbol S_i\rangle_{\widetilde\rho_g}-x_i$. The matrix $(z_i\cdot z_j)_{i,j}$ has rank at most three and is dominated by $\widetilde f$ in positive semidefinite order. Hence
+\begin{equation}\label{04:eq:szsf-meanerror}
+ \sum_i|z_i|^2\le\sqrt 3\,\|\widetilde f\|_{\rm F}.
+\end{equation}
+To control all connected correlations, form the positive semidefinite real Gram matrix $G$ of the centered operators $S_i^a-\langle S_i^a\rangle_{\widetilde\rho_g}I$ in the real inner product $\operatorname{Re}\langle U^*V\rangle_{\widetilde\rho_g}$. In its $N$-by-$N$ blocks, $\sum_a G^{aa}\preceq\widetilde f$ and
+$\|G^{ab}\|_{\rm F}^2\le\|G^{aa}\|_{\rm F}\|G^{bb}\|_{\rm F}$. The latter follows by writing $G^{ab}=U_a^{\mathsf T}U_b$ and applying Cauchy--Schwarz to $U_a U_a^{\mathsf T},U_b U_b^{\mathsf T}$. In particular $\|G\|_{\rm F}\le 3\|\widetilde f\|_{\rm F}$.
+
+Correct the means to $x_i$ by the independent replacement channels used in the proof of Lemma~\ref{04:mod}. Recall that at a site of current mean $m_i$ and $d_i=1/2-|m_i|$, one uses replacement probability $p_i=\min(1,|z_i|/d_i)$, taking $p_i=0$ for $z_i=0$ and $p_i=1$ for $d_i=0$, $z_i\ne0$. When $p_i>0$ the replacing state has mean $m_i-z_i/p_i\in K$. Each connected covariance at distinct sites is multiplied by $(1-p_i)(1-p_j)$. The entropy and the centered covariance energy together lose at most
+\begin{equation*}
+ C_\beta(1+\|J\|_{\rm op})\left(N^{-1}\sum_i|z_i|\right)^{1/2}
+\end{equation*}
+per spin by the same replacement estimate. For the present exponent one must also remove the term $\beta N^{-1}\sum_{i<j} J_{ij} z_i\cdot z_j$, whose modulus is at most $C_\beta\|J\|_{\rm op} N^{-1}\sum_i|z_i|^2$. The expected total loss tends to zero by \eqref{04:eq:szsf-norm}, \eqref{04:eq:szsf-meanerror} and Lemma~\ref{04:lem:szsf-graph}.
+
+Whenever $3\|\widetilde f\|_{\rm F}>\delta_N N$, take instead the product state of means $x_i$. The probability of this event is at most $C D^{-16}\delta_N^{-2}=o(1)$, so this last replacement costs $o(1)$ by Cauchy--Schwarz. The resulting state is feasible for the hard constraint. Consequently $R_N(\nu_N)\ge S_{N,\sqrt N}(x)-o(1)$. Combining this bound with \eqref{04:eq:szsf-test} at fixed $\kappa$ and \eqref{04:eq:sz-grow} proves \eqref{04:eq:sz-equivalence}.
+
+For arbitrary $\kappa_N\to\infty$ with $\kappa_N=o(N)$ the proof of \eqref{04:eq:sz-grow} applies unchanged. Indeed the state supplied by Lemma~\ref{04:lem:szsf-reservoir} pays at most $C\kappa_N/N$ and eventually $\kappa_N\ge\kappa$ for each fixed $\kappa$. Hence $S_{N,\kappa_N}(x)=R_N(\nu_N)+o(1)$ by comparison with the same fixed penalties. For every $\delta\ge\delta_N$, inclusion of feasible sets and the proof of \eqref{04:eq:szsf-test} yield
+\begin{equation*}
+ R_N(\nu_N)\le t_{N,\delta}(\nu_N)
+ \le S_{N,\kappa}(x)+C\kappa(\delta+1/N).
+\end{equation*}
+Keep $\kappa$ fixed as $N\to\infty$, with $\delta=\delta'_N$ or with $\delta$ fixed and subsequently sent to zero. Then let $\kappa\to\infty$. This proves the two remaining comparisons.
+\end{proof}
+
+\section{Refinement of the prescribed means and the support of the overlaps}\label{04:sec:sz-table}
+
+Fix a simultaneous subsequence of the hard values with limit $R$. Thus $R_N(\mu_N)\to R(\mu)$ whenever the empirical laws $\mu_N$ tend to $\mu$ along this subsequence. Throughout the section a size limit is taken on this subsequence. Fix $\nu=\sum_j p_j\delta_{x_j}$ with finitely many distinct atoms of positive weights. Take the prescribed profile $x$ in classes $I_j$ of sizes $n_j$ with $n_j/N\to p_j$. In site sums $x_i$ denotes the prescribed mean at site $i$. \symdef{04:ref}A table $\pi$ with first law $\nu$ is given by the conditional laws $\mu_j$ of $z$ given $x=x_j$. Put
+\begin{equation*}
+ \mu=\pi_2=\sum_jp_j\mu_j,\qquad
+ b(\pi)=\sum_j p_j^2\left|\int (z-x_j)\dd\mu_j(z)\right|^2,\qquad
+ v(\pi)=\int|z-x|^2\dd\pi(x,z).
+\end{equation*}
+
+\symdef{04:D}Use the six effects of \eqref{02:effects}, recording $X=y/2=\pm3e_a/2$ in physical units. The first moment operator for coordinate $a$ is $S^a$. A product measurement on different sites therefore reproduces the corresponding spin correlations. Take two copies of the Gibbs state, independent conditionally on the disorder, and measure them independently. Let
+\begin{equation*}
+ R_{12}^N=\frac1N\sum_i(X_i^1-x_i)(X_i^2-x_i)^{\mathsf T}.
+\end{equation*}
+
+Throughout this chapter $R_{12}^N$ and its subsequential limits $R_{12}$ denote this \emph{centered} overlap. At zero prescribed means it is one fourth of \eqref{02:replica}.
+
+\begin{proposition}\label{04:tables}
+For every fixed $\kappa\ge0$ we have
+\begin{equation}\label{04:eq:sz-table}
+ \lim_N S_{N,\kappa}(x)
+ =\max_{\pi_1=\nu}\{ R(\mu)+E(\pi)-\kappa b(\pi)\}.
+\end{equation}
+Let $\mathcal M_\kappa$ be the set of maximizers. For every distributional limit $R_{12}$ of $R_{12}^N$,
+\begin{equation}\label{04:eq:sz-support}
+ \|R_{12}\|_*\le\max_{\pi\in\mathcal M_\kappa}v(\pi)
+ \qquad\text{almost surely},
+\end{equation}
+where the star denotes the nuclear norm. These assertions still hold upon adding free test systems and further interactions of expected operator norm $o(N)$, with the free log traces subtracted and only the physical qubits measured.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. The payoff at a prescribed profile.}
+If a state $\rho$ has means $z_i$ and its connected correlation matrix $c$ satisfies $|c|\le\delta_N N$, its normalized entropy plus the expected centered bond exponent per site is the sum of the payoff centered at $z_i$ and the classical energy $E_N(g,x,z)$. In addition,
+\begin{equation}\label{04:eq:sz-tablepen}
+ \left|\frac1{N^2}\Tr\rho B_x-\sum_j\left|\frac1N\sum_{i\in I_j}(z_i-x_i)\right|^2\right|
+ \le C(\delta_N+N^{-1}).
+\end{equation}
+Indeed Cauchy--Schwarz bounds the off-diagonal connected terms by $CN|c|$ before division by $N^2$, and the diagonal costs $CN$.
+
+For the lower bound choose conditional empirical laws tending to $\mu_j$ and permute the $z_i$ in each class to attain the classical maximum. Use a maximizing state for $T_{N,\delta_N}(g,z)$ with that assignment. Equations~\eqref{04:eq:sz-uniform}, \eqref{04:eq:sz-classuniform} and \eqref{04:eq:sz-tablepen} yield the lower bound for this table. The uniformity is important because the permutation depends on the bonds. The same estimates bound the expected payoff of any random feasible state at its own means by
+\begin{equation}\label{04:eq:sz-tableupper}
+ \E\big\{R(\pi_2^N)+E(\pi^N)-\kappa b(\pi^N)\big\}+o(1),
+\end{equation}
+where $\pi^N$ has first law $\nu$ and the empirical conditional laws of $z_i$ in the classes. Here and below replacing $n_j/N$ by $p_j$ costs $o(1)$ by continuity and the fixed number of classes.
+
+\smallskip
+\noindent\emph{Step 2. Pinning.} The use of local measurements and the mutual information chain rule is related to the conditioning argument of Brand\~ao and Harrow \cite{BH}. Here we retain the conditional state on the unobserved spins.
+The variational principle bounds the absolute change of the expected normalized pressure upon adding the test interactions by their expected norm divided by $N$. The physical reduction of the perturbed Gibbs state has vanishing expected normalized variational loss in the unperturbed problem. Indeed entropy subadditivity bounds the contribution of the extra systems after removal of their interactions by their free log traces. Comparing the two pressures costs at most a second copy of the same norm bound. We may thus work directly on the physical space with any such nearly optimizing state.
+
+Let $1\le l<N$. Reveal the outcomes at the first $k$ positions of a uniform permutation, with $k$ independently uniform in $\{0,\ldots,l-1\}$. Keep the conditional state on the remaining sites and replace the revealed sites by product states of means $x_i$. Denote the resulting means by $z_i$. Writing $\rho'$ for this state we claim
+\begin{equation*}\tag{\theequation a}\label{04:pin}
+ \E |c(\rho')|^2\le CN^2/l .
+\end{equation*}
+Indeed, for a fixed permutation $\tau$, the chain rule gives
+\begin{equation*}
+ \sum_{k=0}^{l-1} I\big(X_{\tau(N)}:X_{\tau(k+1)}\mid X_{\tau(1)},\ldots,X_{\tau(k)}\big)
+ \le \log 6
+\end{equation*}
+at fixed disorder, with $I$ the conditional mutual information. Given the first $k$ indices, the next and last positions sample a uniform pair of distinct remaining sites. For each conditional joint distribution $P$ of a pair of outcomes, let $Q$ be the product of its marginals. Each conditional covariance is bounded in absolute value by $(9/4)\|P-Q\|_1$. By Lemma~\ref{03:processing} the square of this norm is at most twice $\mathcal D(P\mid Q)$, whose conditional average is the mutual information. Thus averaging over $k$ and summing over pairs costs at most $CN^2/l$. For distinct remaining sites the conditional outcome covariance equals the spin covariance in the conditional state. The replacement sites have zero connected correlations. This proves the claim.
+
+Take $l=\lceil\sqrt N\log N\rceil$ for all sufficiently large $N$. The probability of violating the cap is at most $C/(l\delta_N^2)=o(1)$. On failure substitute the product state with prescribed means $x_i$ for the entire system. Before this substitution the loss of entropy is at most $l(\log 2+\log 6)$ on average by subadditivity and the entropy bound for a mixture over the outcomes. The expected energy and penalty losses per site are at most $C_\beta\E\|J\|_{\rm op}\sqrt{l/N}+C\kappa l/N$. In fact expectations on unrevealed sites are unchanged after averaging the conditional states. The bonds touching the revealed sites satisfy the Gram bound with one vector supported on at most $l$ sites, and at most $2lN$ penalty terms are affected. The exceptional substitution costs $o(1)$ in expected normalized value by Cauchy--Schwarz, using the bound $C_\beta(1+\|J\|_{\rm op}+\kappa)$ on the absolute normalized payoff at fixed $\kappa$.
+
+Consequently the resulting states have vanishing expected normalized variational loss. Apply \eqref{04:eq:sz-tableupper} to prove the upper bound in \eqref{04:eq:sz-table}. Since the objective is continuous on a compact space of conditional laws, every limiting distribution of the tables $\pi^N$ is supported on $\mathcal M_\kappa$. The latter assertion also holds before the exceptional substitution.
+
+\smallskip
+\noindent\emph{Step 3. The whole support.}
+Perform the pinning independently in the two replicas at fixed disorder. Continue the original product measurements on the remaining sites, without making the exceptional substitution. This gives $R_{12}^N$ with its original law. We have
+\begin{equation}\label{04:eq:sz-meas}
+ \E\left|R_{12}^N-\frac1N\sum_i(z_i^1-x_i)(z_i^2-x_i)^{\mathsf T}\right|^2
+ \le C\big((l/N)^2+N^{-1}+l^{-1/2}\big).
+\end{equation}
+To see this, discard the union of the two revealed sets at cost $Cl/N$ in norm. Conditional on the disorder, both permutations and both records, the two continuations are independent. For a fixed entry of the overlap, the conditional covariance of the summands at distinct remaining sites $i,j$ is bounded by a constant times the sum of the absolute conditional covariances of the corresponding spin components in the two replicas. This follows by subtracting the product of four means from the product of the two second moments. Average over $i,j$ and apply Cauchy--Schwarz with the connected matrix estimate of Step~2. Coincident sites cost $C/N$.
+
+By the Hilbert--Schmidt product bound the nuclear norm of the approximating matrix in \eqref{04:eq:sz-meas} is at most
+\begin{equation*}
+ \left(\frac1N\sum_i|z_i^1-x_i|^2\right)^{1/2}
+ \left(\frac1N\sum_i|z_i^2-x_i|^2\right)^{1/2}.
+\end{equation*}
+In every joint limit of the two tables, both coordinates belong to $\mathcal M_\kappa$ almost surely by Step~2. Equation~\eqref{04:eq:sz-meas} proves \eqref{04:eq:sz-support}.
+\end{proof}
+
+Take $\kappa=0$ and $\nu=\delta_0$. With $\beta e(\mu)=E(\delta_0\otimes\mu)$, equation~\eqref{04:eq:sz-table} gives
+\begin{equation}\label{04:eq:sz-original}
+ \lim_N p_N=\max_{\mu\in\mathcal P(K)}\{\beta e(\mu)+R(\mu)\}
+\end{equation}
+along the chosen subsequence. For the general finite parent $\nu$, let $\kappa\to\infty$ in \eqref{04:eq:sz-table}. Theorem~\ref{04:thm:sz-soft} identifies the left side with $R(\nu)$. On the right any limit of maximizing tables satisfies $b(\pi)=0$, by comparison with the identity table and boundedness of the other terms. Testing each such feasible table at every penalty gives the reverse inequality. Hence
+\begin{equation}\label{04:refine}
+ R(\nu)=\max_{\pi_1=\nu,\ \E_\pi[z\mid x]=x}\{R(\pi_2)+E(\pi)\}.
+\end{equation}
+In particular the refinement inequality $R(\nu)\ge R(\pi_2)+E(\pi)$ holds for every martingale table at this parent. It holds also for the pointwise lower limit of the hard values by passing to a simultaneous subsequence attaining that limit at $\nu$.
+
+\section{Where to compare the upper and lower limits}\label{04:sec:sz-tilt}
+\symdef{04:gap}Let $y_\beta(\nu)$ and $R_{0,\beta}(\nu)$ denote the upper and lower limits of $R_N(\nu_N)$ along the full sequence, for any empirical $\nu_N\to\nu$. By Lemma~\ref{04:mod} they are independent of these approximations and continuous in $\nu$. They are Lipschitz in $\beta$ by \eqref{04:gram}. Write
+\begin{equation*}
+ G_\beta(\nu)=y_\beta(\nu)-R_{0,\beta}(\nu),\qquad
+ b_x=1/4-|x|^2,\qquad d(\nu)=\int |x|^2\dd\nu(x).
+\end{equation*}
+At $\beta=0$ the entropy bound by subadditivity is attained by a product state, so $G_0=0$. At fixed positive $\beta$ we write $y,R_0$ for $y_\beta,R_{0,\beta}$. Thus $R_0$ in the comparison of size limits refers to the lower limit at this same $\beta$. The refinement inequality \eqref{04:refine} holds for $R_0$ by taking a simultaneous subsequence realizing the lower limit at its first law.
+
+\subsection{Removing a small fraction of nearly pure sites}
+
+We first bound the cost of removing the interactions at an arbitrary group of sites. We need an estimate linear in the fraction removed. For a Hermitian $A$ put
+\begin{equation*}
+ D(\rho,A)=\int_0^1\Tr\rho^{1-u} A\rho^u A\dd u .
+\end{equation*}
+This is concave in $\rho$ and can only increase upon restriction to a subsystem on which $A$ acts. Indeed, for invertible densities the Gibbs variational principle gives
+\begin{equation*}
+ \log\Tr\exp(\log\rho+tA)=\sup_\tau\{t\Tr\tau A-\mathcal D(\tau\mid\rho)\}.
+\end{equation*}
+By Lemma~\ref{03:processing} the right side can only increase upon restriction. The values at zero and the first derivatives agree. The second derivative is $D(\rho,A)-(\Tr\rho A)^2$, giving the claim. To get concavity apply restriction to a classical register attached to a mixture, using homogeneity on each block. Continuity gives the result at singular densities.
+
+For Hermitian operators $A_i,B_j$ at distinct sites, we have
+\begin{equation}\label{04:eq:sz-compress}
+ D(\rho,A_i B_j)\le\|B_j\|_{\rm op}^2 D(\rho_i,A_i).
+\end{equation}
+First restrict to the two sites. Pinching the second site in an eigenbasis of $B_j$ is an average of unitaries commuting with $A_iB_j$, so this increases the square. In each resulting block the second factor is scalar. Use homogeneity, bound the scalar square by $\|B_j\|_{\rm op}^2$ and apply concavity to the first marginal.
+
+Set $w(b_x)=\sum_{a=1}^3D(\rho_x,S^a-x^a I)$ for the qubit of mean $x$. Diagonalizing along $x$ gives
+\begin{equation}\label{04:eq:sz-w}
+ w(b_x)= b_x+\frac{|x|}{\operatorname{arctanh}(2|x|)}
+\end{equation}
+by the logarithmic mean of the two eigenvalues, with continuous values at $|x|=0,1/2$. Thus $w(0)=0$ and $w(b)=O(1/\log(1/b))$ as $b\downarrow0$.
+
+Let $\nu$ be finite and designate a subset of its classes of total mass $1-u$, writing $\mu$ for the conditional law on the complement when $u>0$. For $\beta$ in a fixed compact interval we claim
+\begin{equation}\label{04:eq:sz-delete}
+ \big|G_\beta(\nu)-u G_{\beta\sqrt u}(\mu)\big|
+ \le C\int_{\rm designated}w(b_x)\dd\nu(x),
+\end{equation}
+with the second term on the left defined to be zero for $u=0$. In particular the error vanishes for pure designated means.
+
+\begin{proof}
+Use \eqref{04:eq:sz-soft} at fixed $\kappa$. Multiply the variance of all bonds incident to the designated sites by $s\in[0,1]$. Differentiating in $s$ gives the sum over these edges of
+\begin{equation*}
+ \frac{\beta^2}{2N^2}\E\big(D(\rho,Y_i\cdot Y_j)-\langle Y_i\cdot Y_j\rangle^2\big)
+\end{equation*}
+with the current normalized Gibbs state. Each summand is nonnegative. Choose a designated endpoint $i$ of each edge. By Cauchy--Schwarz for $D$, \eqref{04:eq:sz-compress} and $\|Y_j^a\|_{\rm op}\le1$, the Duhamel square is at most $3\sum_a D(\rho_i,Y_i^a)$. Average in each designated class and over disorder before taking this last square, by concavity. The averaged one-site state tends to the prescribed qubit uniformly in $s$ in the successive limits $N\to\infty$, $\kappa\to\infty$. Indeed the product trial and the upper bound from \eqref{04:gram} give $N^{-2}\E\langle B_x\rangle\le C(\kappa^{-1}+N^{-1})$ uniformly. For the matrix with some entries rescaled the same Gaussian net bound applies. Each class has fixed positive limiting proportion. Integration now bounds the pressure change by the right side of \eqref{04:eq:sz-delete} in the successive upper limit.
+
+Choose the rounding so that the number of remaining sites is $M=\lfloor uN\rfloor$ for $0<u<1$. At $s=0$ the trace factorizes. The designated part at zero coupling contributes its average one-site entropy in the successive limits by the zero-coupling case of Theorem~\ref{04:thm:sz-soft}. The other part has prefactor $M/N$, inverse temperature $\beta\sqrt{M/N}$ and penalty coefficient $\kappa M/N$. At fixed $\kappa$ one may replace these ratios by their limits using the Gram and penalty bounds. The integers $M$ visit every sufficiently large size, and we may choose the profile on the remaining sites by rounding $\mu$ as a function of $M$ alone. Theorem~\ref{04:thm:sz-soft} thus gives the stated upper and lower limits after deletion, with the same entropy term. Since each of the two size limits increases by an amount between zero and the displayed estimate when the incident bonds are restored, their difference obeys \eqref{04:eq:sz-delete}. The cases $u=0,1$ follow directly.
+\end{proof}
+
+The estimate extends to any decomposition of a probability law into two parts by approximating the two conditional laws separately by finite measures. If the two approximations share atoms, keep the class labels separate in Theorem~\ref{04:thm:sz-soft}. All functions in \eqref{04:eq:sz-delete} are continuous under this approximation.
+
+\subsection{A maximizer supported in the open ball}
+
+Suppose \eqref{04:eq:sz-all} fails at some $\beta_0>0$. The common modulus and compactness give a law with $G_{\beta_0}>0$. Put
+\begin{equation*}
+ g(b)=(\log(e^2/b))^{-1/2}\quad(0<b\le1/4),\qquad g(0)=0,\qquad
+ L(\nu)=\theta d(\nu)-\eta\int g(b_x)\dd\nu(x).
+\end{equation*}
+Here $\theta,\eta>0$ are so small that
+\begin{equation}\label{04:eq:sz-global}
+ m=\max_{0\le\beta\le\beta_0,\ \nu\in\mathcal P(K)}
+ \{G_\beta(\nu)+L(\nu)\}>\theta/4 .
+\end{equation}
+The function $g$ is increasing and concave by differentiation. In particular under any martingale refinement $\pi$ from $\nu$ to $\mu$ we have $L(\mu)-L(\nu)\ge\theta v(\pi)$.
+
+Fix a maximizing $(\beta,\nu_*)$. We have $\beta>0$ and $G_\beta(\nu_*)>0$ since $L\le\theta/4$. If the mass of the open ball were $u<1$, deleting the pure part in \eqref{04:eq:sz-delete} would give
+\begin{equation*}
+ m=u\big(G_{\beta\sqrt u}(\mu)+L(\mu)\big)+(1-u)\theta/4
+ \le um+(1-u)\theta/4<m ,
+\end{equation*}
+also with the obvious zero convention. This is why we maximize over the temperature parameter as well. Next designate the part $0<b_x<b_0$ and replace each such $x$ by $x/(2|x|)$. By applying \eqref{04:eq:sz-delete} before and after this replacement the loss in $G_\beta$ is at most $C\int_{0<b_x<b_0} w(b_x)\dd\nu_*(x)$. The gain in $L$ is at least $\eta\int_{0<b_x<b_0}g(b_x)\dd\nu_*(x)$. Since $w(b)/g(b)\to0$, maximality excludes positive mass in this interval for small enough $b_0$. Hence $\nu_*$ is supported on a compact ball $X$ strictly inside $K$. In what follows we keep this $\beta$, $\nu_*$, $\theta$ and $\eta$ fixed.
+
+\subsection{The overlap bound near the maximum}\label{04:sec:sz-pin}
+
+Let $\nu$ be a finite law near the maximum, with
+\begin{equation}\label{04:eq:sz-pin-near}
+ y(\nu)-R_0(\nu)+L(\nu)\ge m-\xi,\qquad m=\max_\mu\{y(\mu)-R_0(\mu)+L(\mu)\}.
+\end{equation}
+The common modulus in \eqref{04:eq:sz-modulus} gives continuity of $y,R_0$. Hence we may use rational weights with common denominator $D$ and arbitrarily small $\xi>0$. We keep $\nu$ fixed throughout the size and penalty limits.
+
+\begin{lemma}\label{04:lem:sz-pin}
+Fix $\kappa>0$. Consider the centered Gibbs states at this law with penalty $-\kappa B_x/N$. Allow the perturbations of Proposition~\ref{04:tables}. Suppose that the normalized expected pressures along a sequence have lower limit at least $y(\nu)-\delta$. If $R_{12}$ is any distributional limit of the centered measured overlap of two replicas along this sequence, then
+\begin{equation}\label{04:eq:sz-pin}
+ \|R_{12}\|_*\le \frac{\delta+\xi+\omega_\nu(\kappa)}{\theta}
+ \qquad\text{almost surely},\qquad \lim_{\kappa\to\infty}\omega_\nu(\kappa)=0 .
+\end{equation}
+The star denotes the nuclear norm. The error is independent of the sequence at fixed $\nu,L$. The same conclusion holds for a bulk differing by an interaction of vanishing expected norm per site.
+\end{lemma}
+
+\begin{proof}
+
+Extract a further simultaneous limit $R$ of the hard values along the given sizes. Proposition~\ref{04:tables} applies with this $R$. For a table $\pi$ put $x'_j=\E_\pi[z\mid x=x_j]$.
+
+For every maximizing table $b(\pi)\le C/\kappa$ by comparison with the identity table and boundedness of $E,R$. Write $x'=x'_j$ when $x=x_j$, let $\nu'$ be the law of $x'$ and $\pi'$ that of $(x',z)$. Then $\E[z\mid x']=x'$ and
+\begin{equation*}
+ W_1(\nu,\nu')\le \big(\E|x-x'|^2\big)^{1/2}\le C_\nu\kappa^{-1/2},
+ \qquad E(\pi)\le E(\pi')+C_\nu\kappa^{-1/2}.
+\end{equation*}
+For the last bound, replacing $z-x$ by $z-x'$ for any assignment costs at most $C\|J\|_{\rm op}(\E|x-x'|^2)^{1/2}$ per site in the empirical problem, by the Gram inequality. Merging classes with the same $x'$ can only increase the maximum. Approximation of the conditional laws gives the comparison. Also $v(\pi)=v(\pi')+\E|x-x'|^2$.
+
+The refinement inequality \eqref{04:refine} for $R_0$ gives $R_0(\nu')\ge R_0(\mu)+E(\pi')$. Also $L(\mu)-L(\nu')\ge\theta v(\pi')$ since $x\mapsto g(1/4-|x|^2)$ is concave and $d(\mu)-d(\nu')=v(\pi')$. Thus every maximizing table satisfies
+\begin{align*}
+ y(\nu)-\delta
+ &\le R(\mu)+E(\pi)-\kappa b(\pi)\\
+ &\le y(\mu)-R_0(\mu)+R_0(\nu')+C_\nu\kappa^{-1/2}\\
+ &\le m-L(\nu')-\theta v(\pi')+R_0(\nu')+C_\nu\kappa^{-1/2}.
+\end{align*}
+Use \eqref{04:eq:sz-pin-near} and the continuity moduli of $R_0,L$ to get
+\begin{equation}\label{04:eq:sz-v}
+ \theta v(\pi)\le\delta+\xi+\omega_\nu(\kappa).
+\end{equation}
+The bound is uniform in the further subsequence, so \eqref{04:eq:sz-support} proves \eqref{04:eq:sz-pin}.
+\end{proof}
+
+\section{The analytic estimate at prescribed means}\label{04:sec:sz-analytic}
+
+\subsection{The one-spin series}
+
+We describe the one-spin functions used below. For a list $U$ of marks $(t_i,O_i)$, with $0\le t_i\le1$, arrange the marks by decreasing times, keeping the listed order at ties. For a Hermitian exponent $A$ set
+\begin{equation*}
+ \scrT_A(U)=\Tr\left(e^{(1-t_1)A}O_1e^{(t_1-t_2)A}O_2\cdots O_l e^{t_l A}\right),
+ \qquad \scrT_A(\varnothing)=\Tr e^A.
+\end{equation*}
+A mark at time $t$ is also written $O(t)$ and $\sqcup$ denotes concatenation before ordering. Put $Y_x=\boldsymbol S-xI$ and $a=\beta^2/2$. For an integrable matrix kernel $C$ on $[0,1]$ with $C(1-u)=C(u)^{\mathsf T}$ use periodic extension off the integers. For $h\in\R^3$ define
+\begin{equation}\label{04:eq:sz-series}
+ Z_x(C,h;U)=\sum_{k=0}^\infty\frac{a^k}{k!}
+ \sum_{\boldsymbol b,\boldsymbol e}\int_{[0,1]^{2k}}
+ \scrT_{h\cdot Y_x}(U\sqcup U_k)
+ \prod_{i=1}^k C^{b_i e_i}(s_i-t_i)\dd\boldsymbol s\dd\boldsymbol t ,
+\end{equation}
+where $U_k$ consists of the marks $Y_x^{b_i}(s_i),Y_x^{e_i}(t_i)$ and the two lists of indices run over $\{1,2,3\}^k$. Use $Z_x(C,h)=Z_x(C,h;\varnothing)$. The physical kernels of mass at most two are the mixtures of the modes
+\begin{equation*}
+ K_{\omega,v}(u)=
+ \frac{e^{\omega(1/2-u)}vv^*+e^{-\omega(1/2-u)}\bar v v^{\mathsf T}}{2\cosh(\omega/2)},
+ \qquad \omega\ge0,\quad v\in\mathbb C^3,\quad |v|=1,
+\end{equation*}
+with a nonnegative measure of total mass at most two. In particular constant real positive semidefinite matrices with trace at most two are allowed.
+
+\subsection{The constrained analytic function}
+
+\symdef{04:F}Fix $\beta>0$, $a=\beta^2/2$ and a compact set $X$ in the open
+Bloch ball. Choose $\eta>0$ so that $|x|\le1/2-\eta$ on $X$.
+We use the real Hilbert space $\mathcal H$ of $L^2$ Hermitian matrix
+kernels with $C(1-u)=C(u)^{\mathsf T}$, equipped with the real
+Hilbert--Schmidt inner product integrated over $u$. With $\bar C$
+denoting entrywise conjugation in this section,
+\begin{equation*}
+ [C,D]=\int_0^1\sum_{b,e}C^{be}(u)D^{be}(u)\dd u
+      =\langle \bar C,D\rangle_{\mathcal H}.
+\end{equation*}
+The conjugation is a real linear isometry. We consider physical
+kernels of mass at most two, denoting this set by $\mathcal K_2$.
+It is compact in $\mathcal H$. Indeed the unit spectral modes
+extend continuously by the zero element of $\mathcal H$ at infinite
+frequency. Apply weak compactness of measures of bounded mass on the
+compactified parameter space, approximating this continuous family
+of modes uniformly by maps of finite-dimensional range.
+
+For $Y_x=\boldsymbol S-xI$, the one-spin trace with field $h\cdot Y_x$
+and centered pair coefficient $aC$ gives
+\begin{equation*}
+ F_x(C,h)=\log Z_x(C,h),\qquad
+ T_x^{be}(C,h)(u)=\frac{Z_x(C,h;Y_x^b(u)Y_x^e(0))}{Z_x(C,h)} .
+\end{equation*}
+Write
+\begin{equation}\label{04:eq:sz-min}
+ f_x(C)=\min_{h\in\R^3} F_x(C,h),\qquad
+ h_x(C)=\operatorname*{argmin}_{h\in\R^3} F_x(C,h).
+\end{equation}
+For a probability measure $\nu$ supported on $X$ put
+\begin{equation}\label{04:eq:sz-zero}
+ F_\nu(C)=\int f_x(C)\dd\nu(x)-\frac a2[C,C].
+\end{equation}
+We will control the change of this value near its critical set without
+assuming either uniqueness or nondegeneracy of the critical points.
+
+\subsection{Physical kernels and ordered traces}
+
+We record the spectral representation in the normalization of the
+proof. Let $A$ be a Hermitian exponent on any finite spin system
+and let $Y=(Y^1,Y^2,Y^3)$ be Hermitian. In a basis of decreasing
+eigenvalues $\lambda_m$ of $A$ put $p_m=e^{\lambda_m}/\Tr e^A$ and
+$z_{ml}=((Y^b)_{ml})_{b=1}^3$. Pairing the two orders of each pair
+of indices gives
+\begin{align}
+ \left(\frac{\Tr(e^{(1-u)A}Y^b e^{uA}Y^e)}{\Tr e^A}\right)_{b,e}
+ &=
+ \sum_m p_m z_{mm}z_{mm}^{\mathsf T}
+ +\sum_{m<l}(p_m+p_l)|z_{ml}|^2
+ K_{\lambda_m-\lambda_l,z_{ml}/|z_{ml}|}(u).\label{04:eq:sz-spectral}
+\end{align}
+Omit zero vectors. The mass is $\sum_b\Tr(e^A(Y^b)^2)/\Tr e^A$. For $Y=Y_x$
+it is at most $3/4+|x|+|x|^2\le3/2$. Therefore averages and
+$L^2$ limits of such kernels belong to $\mathcal K_2$.
+
+\begin{lemma}\label{04:sz-trace}
+For $x$ in the closed Bloch ball, $h\in\R^3$, $C\in\mathcal K_2$,
+and a list of inserted matrices $U$,
+\begin{align}
+ e^{-h\cdot x}\,2\cosh(|h|/2)&\le Z_x(C,h)
+ \le 2\exp\big(|h|+c_\beta\|C\|_1\big),\label{04:eq:sz-tr-bds}\\
+ |Z_x(C,h;U)|&\le Z_x(C,h)\prod_{O\in U}\|O\|_{\rm op}.\label{04:eq:sz-mark-bds}
+\end{align}
+The log trace $F_x(C,h)$ is convex in $h$.
+\end{lemma}
+
+\begin{proof}
+In any finite system Schatten H\"older bounds the absolute ordered
+trace by the unmarked trace times the product of the mark norms.
+Apply this first to the free qubit with exponent $h\cdot Y_x$.
+Each added pair has cost at most
+$a\sum_{b,e}\|C^{be}\|_1$ before the factorials, since
+$\|Y_x^b\|_{\rm op}\le1$. This gives the upper bound in
+\eqref{04:eq:sz-tr-bds}, and the same absolute series majorant with
+extra marks multiplied by their norms. Telescoping products in
+the series gives continuity under $L^1$ changes of the kernel,
+uniform for bounded parameters. Thus it suffices to prove the
+remaining assertions for a finite sum of modes.
+
+For a mode with frequency $\omega$ and $v=u-\mathrm i w$, let
+$\tau^1,\tau^2,\tau^3$ be Pauli matrices on an auxiliary qubit.
+Set $D^b=u_b\tau^1+w_b\tau^2$. In the free exponent
+$\omega\tau^3/2$, each odd ordered moment of the $D^b$ vanishes by
+conjugation with $\tau^3$. Direct multiplication gives the normalized
+two-time matrix $K_{\omega,v}$. For each term
+$b_jK_{\omega_j,v_j}$ of the finite sum, add $L$ such free qubits
+with the indicated parameters and the interaction
+\begin{equation*}
+ \beta\sqrt{b_j/L}\sum_{\ell=1}^L\sum_{d=1}^3
+                   Y_x^d D_{j\ell}^d .
+\end{equation*}
+Divide all traces by the product of the free auxiliary traces.
+Convexity in the common interaction amplitude and invariance under
+its sign reversal give the lower bound in \eqref{04:eq:sz-tr-bds}
+at each $L$.
+
+To see convergence, expand in the added interactions by the ordered
+exponential series. For $2k$ occurrences of one mode, every
+contributing assignment of qubit indices admits a pairing into
+equal indices. There are at most $(2k-1)!!\,L^k$ such assignments
+counted with a pairing, and the normalized free moments are bounded
+by one since $\|D^b\|_{\rm op}\le1$. This gives, after summing
+the axes and integrating the ordered times, the majorant
+$(9\beta^2 b_j/2)^k/k!$ for that mode. For several modes one
+multiplies the bounds by summing over the possible interlacings.
+The free spin trace and the norms of the fixed extra marks multiply
+this bound. At each order, assignments with distinct indices on
+distinct pairs give the Wick sum times $(L)_k/L^k$ for that mode,
+where $(L)_k$ is the falling factorial. The remaining assignments
+are bounded by the same pairing count times $1-(L)_k/L^k$, before
+the time and axis sums. Hence in the limit only pairings remain.
+Symmetrizing their times contributes
+$(2k-1)!!/(2k)!=1/(2^k k!)$, giving precisely the series with
+coefficient $aC$, also in the presence of the fixed marks.
+Passing the lower bound, the finite-system marked trace inequality
+and convexity of the log trace in $h$ to this limit proves the lemma.
+For the two marked spins defining $T_x(C,h)$, the finite systems
+have the symmetries and mass bound of \eqref{04:eq:sz-spectral}.
+Pointwise convergence of the marked series and the uniform bound
+\eqref{04:eq:sz-mark-bds} give convergence in $L^2$, first for a finite
+mixture and then by approximation for a general physical $C$.
+Consequently $T_x(C,h)\in\mathcal K_2$.
+\end{proof}
+
+\subsection{Field minimization}
+
+\begin{lemma}\label{04:sz-field}
+For $x\in X$ and $C\in\mathcal K_2$ the minimizer in
+\eqref{04:eq:sz-min} is unique and uniformly bounded. The values,
+minimizers and two-time kernels at the minimizers depend continuously
+on $(x,C)$, using the $\mathcal H$ norm for the kernels. There are
+constants $c<\infty$ and $\rho>0$ such that, for
+$d=|\nabla_h F_x(C,h)|\le\rho$,
+\begin{align}
+ |h-h_x(C)|+\|T_x(C,h)-T_x(C,h_x(C))\|_2&\le c d,\label{04:eq:sz-stable}\\
+ 0\le F_x(C,h)-f_x(C)&\le c d^2.\label{04:eq:sz-value-stable}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Differentiation in the field inserts an integrated mark in the
+ordered series. Lemma~\ref{04:sz-trace} therefore gives uniform
+bounds on any fixed positive number of field derivatives of the log
+trace and on the field derivatives of the two-time kernel.
+
+We give details of strict positivity of the field Hessian because the
+bath may have infinitely many modes. In a unit direction $e$ the second
+derivative is the integral of the centered ordered autocorrelation of
+$e\cdot\boldsymbol S$. The autocorrelation is nonnegative by the
+spectral representation in each finite realization, and this passes
+to the limit. It is continuous up to the one-sided equal-time value
+by dominated convergence in the marked series. That value is
+$1/4-m^2$, where $m$ is the expectation of $e\cdot\boldsymbol S$.
+If $m=\pm1/2$, convexity and the spin norm bound force the log
+trace to be affine on a ray parallel to $e$. It is real analytic
+on the entire line by absolute convergence and positivity. Affinity
+on the line contradicts the lower bound in \eqref{04:eq:sz-tr-bds}
+at its two ends. Thus the integral is strictly positive.
+
+The ordered series gives joint continuity of the marked traces and
+their field derivatives in $x,C,h$ for $C$ in the $\mathcal H$ norm,
+by $\|C\|_1\le\|C\|_2$ and the absolute bounds on bounded sets.
+This holds in $L^2$ of the insertion time as well. By
+\eqref{04:eq:sz-tr-bds}, $F_x(C,h)\ge\eta|h|$ and $F_x(C,0)$ is
+uniformly bounded. The minimizers are consequently unique, bounded
+and continuous. By convexity, $F_x(C,h)\le F_x(C,0)+d|h|$.
+Thus when $d\le\eta/2$ all fields under consideration belong to a
+common bounded ball. Compactness and continuity give a uniform positive
+lower bound on the field Hessian on this closed ball. Integration of
+the Hessian between the minimizer and $h$ bounds their distance by
+$c d$. The field Lipschitz bound for the two-time kernels and Taylor
+expansion at the minimizer prove the two inequalities.
+\end{proof}
+
+Both the trace and field conclusions hold at $\beta=0$ as well. In that case the series has only its term of degree zero. The restriction $\beta>0$ will matter for the Hessian in the kernel variable.
+
+\subsection{The analytic extension and the critical values}
+
+\begin{lemma}\label{04:lem:sz-analytic}
+Near each physical kernel in $\mathcal K_2$, $F_\nu$ has a real
+analytic extension to an open subset of $\mathcal H$. At physical
+$C$ in this neighborhood,
+\begin{equation}\label{04:eq:sz-grad}
+ \nabla F_\nu(C)=a\,\overline{\left(
+ \int T_x(C,h_x(C))\dd\nu(x)-C\right)} .
+\end{equation}
+Its Hessian is a Fredholm operator of index zero.
+\end{lemma}
+
+\begin{proof}
+The trace is jointly analytic in $C,h,x$ near each physical argument.
+Indeed the series of homogeneous kernel polynomials converges normally
+on bounded sets of the complexified variables. For a complex qubit
+exponent $A$ the same ordered product satisfies
+$|\scrT_A(U)|\le 2e^{\|A\|_{\rm op}}\prod_{O\in U}\|O\|_{\rm op}$
+by submultiplicativity, and $\|C\|_1\le\|C\|_2$.
+The finite matrix exponentials are entire.
+For real arguments in $\mathcal H$ the series is real by conjugating
+the trace and reversing time. It stays strictly positive near the
+compact graph of the minimizers at a fixed physical kernel $C_0$,
+by \eqref{04:eq:sz-tr-bds}. Its logarithm therefore has analytic
+branches agreeing with the real logarithm there.
+
+Apply the analytic implicit function theorem to the equation
+$\nabla_h F_x(C,h)=0$ at this graph. The field Hessians are
+uniformly positive definite. The solutions can be chosen on a common
+kernel ball around $C_0$ for every $x\in X$ with uniform analytic
+bounds. To see this, cover the graph by finitely many implicit
+function neighborhoods, reducing their radii to keep the solutions
+uniformly close to $h_x(C_0)$ by continuity in $x$. The field
+Hessian stays positive definite in that tube for real arguments by
+compactness. This gives uniqueness wherever the neighborhoods
+overlap. The finite cover also gives a common smaller complex kernel
+ball with bounded analytic extensions for every fixed real $x$.
+Integration against $\nu$ preserves analyticity by the uniform
+Taylor bounds. At physical $C$ the solutions still minimize the
+field problem by convexity.
+
+Differentiating the value in a kernel direction $D$ inserts one
+ordered pair with coefficient $aD$. Translation invariance around
+the time circle integrates out its starting time. The field derivative
+is zero at the minimizer. Thus the derivative of the integral in
+\eqref{04:eq:sz-zero} is $a\int [T_x(C,h_x(C)),D]\dd\nu(x)$,
+giving \eqref{04:eq:sz-grad}.
+
+For $\phi=F_x(C,h)$ the kernel Hessian after optimizing $h$ is
+\begin{equation*}
+ \phi_{CC}-\phi_{Ch}(\phi_{hh})^{-1}\phi_{hC}
+\end{equation*}
+at the minimizing field. In $\phi_{CC}$ the terms are integrals
+against kernels of two time differences obtained by integrating the
+starting times of four ordered marks, or products of two normalized
+pair integrals. All their entries are uniformly bounded by the
+marked estimates. Each mixed derivative in the second term is an
+integral with bounded coefficients obtained by adding a single
+integrated mark to the pair calculation. The matrix inverse is
+uniformly bounded. Consequently after integration in $x$ the whole
+expression still has a bounded integral kernel and defines a compact
+operator on $\mathcal H$, by the Hilbert--Schmidt criterion and
+orthogonal projection to $\mathcal H$ if needed. The remaining
+Hessian in \eqref{04:eq:sz-zero} is $D\mapsto-a\bar D$, an isomorphism
+since $\beta>0$. This proves the Fredholm assertion.
+\end{proof}
+
+\begin{theorem}\label{04:gradient}
+Fix $\nu$ supported on $X$. Let $\epsilon_n\downarrow0$ and suppose
+$C_n\in\mathcal K_2$ satisfy
+\begin{equation}\label{04:eq:sz-small}
+ F_\nu(C_n)\longrightarrow b,\qquad
+ \|\nabla F_\nu(C_n)\|_2=O(\epsilon_n).
+\end{equation}
+Then $F_\nu(C_n)=b+o(\epsilon_n)$.
+\end{theorem}
+
+\begin{proof}
+Along any subsequence extract a further one with $C_n\to C_0$
+in $\mathcal H$. By Lemma~\ref{04:lem:sz-analytic} we have
+$F_\nu(C_0)=b$ and $\nabla F_\nu(C_0)=0$.
+
+We give the reduction of the gradient estimate to finite dimensions.
+For a real analytic functional $F$ on a real Hilbert space, consider a critical point $z_*$ where the Hessian is Fredholm. Translate $z_*$ to zero. Write $P$ for orthogonal projection onto the kernel of the Hessian and $Q=I-P$. The range of $P$ is finite-dimensional and the Hessian is invertible on the complementary subspace. For $x\in\operatorname{ran}P$ near zero, solve $Q\nabla F(x+u(x))=0$ analytically for $u(x)\in\operatorname{ran}Q$ with $u(0)=0$. If $z=x+y$ with $y\in\operatorname{ran}Q$, the complementary Hessian averaged from $x+u(x)$ to $z$ is a small operator norm perturbation of the invertible restriction. Therefore
+\begin{equation*}
+ \|y-u(x)\|\le c\|\nabla F(z)\|\quad\text{and}\quad
+ |F(z)-F(x+u(x))|\le c\|\nabla F(z)\|^2 .
+\end{equation*}
+The second bound uses vanishing of the linear Taylor term on the segment. The reduced function $f(x):=F(x+u(x))$ has gradient $P\nabla F(x+u(x))$, of norm at most $c\|\nabla F(z)\|$. For a real analytic function of finitely many variables near a critical point the finite-dimensional \L{}ojasiewicz gradient inequality \cite{Loj} gives $|f(x)-f(0)|^\alpha\le c\|\nabla f(x)\|$ for some $\alpha<1$, which we may increase to at least $1/2$ by shrinking the neighborhood. For constant $f$ the same assertion is immediate. For $z$ sufficiently close to zero the bound $\|\nabla F(z)\|\le1$ and $2\alpha\ge1$ give
+\begin{equation*}
+ |F(z)-F(0)|^\alpha
+ \le C\big(\|\nabla F(z)\|^{2\alpha}+\|\nabla F(z)\|\big)
+ \le 2C\|\nabla F(z)\| .
+\end{equation*}
+
+Apply this inequality to the analytic function $F_\nu$ at $C_0$.
+Lemma~\ref{04:lem:sz-analytic} gives the Fredholm property of the Hessian.
+For some $\alpha\in[1/2,1)$ and $c<\infty$ we obtain
+\begin{equation*}
+ |F_\nu(C_n)-b|^\alpha\le c\|\nabla F_\nu(C_n)\|_2
+ =O(\epsilon_n).
+\end{equation*}
+Since $1/\alpha>1$, the required conclusion follows on this further
+subsequence. This suffices for the full sequence.
+\end{proof}
+
+\section{Weak probes and ordered spin insertions}\label{04:sec:sz-words}
+
+The cavity calculation requires two estimates at fixed class penalty. Both hold for any limiting overlap distribution.
+
+\subsection{Test observables}
+
+There are $M$ sites divided into a fixed finite number of classes $I_j$, with $p_{j,M}=|I_j|/M\to p_j>0$. On $I_j$ put $Y_i=\boldsymbol S_i-x_j I$ with $|x_j|\le1/2$. Set $B_x=\sum_j|\sum_{i\in I_j}Y_i|^2$, where a square of a vector of operators denotes the sum of the coordinate squares. The exponent before adding the probes is
+\begin{equation*}
+ H_M^0=\frac\beta{\sqrt{d_M}}\sum_{i<k}g_{ik}Y_i\cdot Y_k-\frac\kappa{d'_M} B_x,
+ \qquad d_M,d'_M\in\{M,M+1\}.
+\end{equation*}
+All estimates allow either denominator independently. Here $\kappa$ is fixed. Use a list of $r$ probes indexed by $s$ with parameters $y\in(1,2)^r$. Each probe belongs to a single class $j$ and adds, at every $i\in I_j$, one of the terms
+\begin{equation}\label{04:eq:sz-tests}
+ \eps^2 y_s Y_i^a,\qquad
+ \frac{\omega_s}2 Z_{is}+\eps Y_i^b X_{is}+\eps^2 y_s Y_i^a P_{is},
+ \qquad P_{is}\in\{X_{is},Y_{is}\}.
+\end{equation}
+The second term uses its own auxiliary qubit with Pauli matrices $X_{is},Y_{is},Z_{is}$. The subscript $is$ distinguishes its second Pauli matrix from a centered physical spin. Use all single axes and enumerate every ordered pair of axes, both choices of $P$ and every integer $\omega_s\ge0$ in each class. Write $H_M$ for the resulting exponent, $\rho=e^{H_M}/\Tr e^{H_M}$, $\langle A\rangle=\Tr(\rho A)$. Write $p$ for the expected log trace per site after subtracting the free log traces of the test qubits. The perturbation costs at most $C r\eps$ per site by the operator norm bound. Put
+\begin{equation*}
+ U_s=\frac1M\sum_{i\in I_j}Y_i^a P_{is},
+\end{equation*}
+using $P_{is}=I$ in the linear case. The free terms commute with all physical operators, and the probe interaction norm incident at each site is bounded for $r\eps\le1$.
+
+For a Hermitian $U$ define its Duhamel variance
+\begin{equation*}
+ V_{\rm D}(U)=\int_0^1\Tr(\rho^{1-u}U\rho^u U)\dd u-\langle U\rangle^2 .
+\end{equation*}
+Differentiation of the exponential gives $\partial_{y_s}p=\eps^2\E\langle U_s\rangle$ and $\partial_{y_s}^2p=M\eps^4\E V_{\rm D}(U_s)$. We have
+\begin{equation}\label{04:eq:sz-Duhamel}
+ 0\le\langle U^2\rangle-\langle U\rangle^2-V_{\rm D}(U)
+ \le\frac1{12}\langle[U,[U,H_M]]\rangle,\qquad
+ \E\langle[U_s,[U_s,H_M]]\rangle=O_s(M^{-1}).
+\end{equation}
+Indeed, in a common eigenbasis of $H_M,\rho$ let $k_l,p_l$ be their respective eigenvalues. The coefficient of $|U_{lm}|^2$ in the difference of variances is $(p_l+p_m)/2-(p_l-p_m)/(k_l-k_m)$, with the continuous convention. For $v>0$, $0\le\coth v-1/v\le v/3$, by expanding $\sinh v,\cosh v$ in the inequalities after clearing denominators. Applying this with $v=|k_l-k_m|/2$ bounds the coefficient by $(p_l-p_m)(k_l-k_m)/12$, giving the first assertion. The deterministic terms meeting $U_s$ have support on at most two sites and sum of norms $O_s(M)$, including the free terms of this probe. Each double commutator costs at most $C/M^2$ times the term norm. For a bond $g_{ik}A_{ik}$ with $\|A_{ik}\|_{\rm op}\le C/\sqrt M$, integration by parts gives
+\begin{equation*}
+ |\E g_{ik}\langle[U_s,[U_s,A_{ik}]]\rangle|
+ \le2\|A_{ik}\|_{\rm op}\|[U_s,[U_s,A_{ik}]]\|_{\rm op}\le C/M^3 .
+\end{equation*}
+Here a derivative inserts the coefficient in an ordered trace or differentiates its normalization. Schatten H\"older bounds every normalized ordered trace by the product of the mark norms. Summing gives \eqref{04:eq:sz-Duhamel}.
+
+Consider sequences with $r\to\infty$, $\eps\downarrow0$, $r\eps\to0$ on which
+\begin{equation}\label{04:eq:sz-concentration}
+ M\eps\longrightarrow\infty,\qquad
+ \E\big\langle(U_s-\E\langle U_s\rangle)^2\big\rangle=o(\eps^k)
+ \quad\text{for each fixed probe $s$ and each fixed positive integer $k$}.
+\end{equation}
+This is the only concentration assumption in this section. Write
+\begin{equation*}
+ m_{j,M}=\frac1M\sum_{i\in I_j}\E\langle Y_i\rangle,\qquad
+ C_{j,M}^{ab}(u)=\frac1{|I_j|}\sum_{i\in I_j}\E\Tr(\rho^{1-u}Y_i^a\rho^u Y_i^b),\qquad
+ C_M=\sum_j p_{j,M} C_{j,M}.
+\end{equation*}
+The kernels have one-sided values at the endpoints of $[0,1]$, with $C_{j,M}(1-u)=C_{j,M}(u)^{\mathsf T}$. They are Hermitian and have positive spectral measures. In fact summing $p_l v_{ilm}v_{ilm}^*$ at $k_m-k_l$, with $v_{ilm}=((Y_i^a)_{lm})_{a=1}^3$, then averaging over sites in the class and the disorder gives a matrix measure whose transform against $e^{u w}$ is $C_{j,M}(u)$. The trace mass is bounded by $3/2$ by \eqref{04:eq:sz-spectral}, and reflection of the measure under $w\mapsto-w$ gives its transpose times $e^w$.
+
+\subsection{Continuity and commutators}
+
+For times $1\ge u_1\ge\cdots\ge u_l\ge0$ the normalized ordered trace with marks $A_1,\ldots,A_l$ is
+\begin{equation*}
+ \Tr(\rho^{1-u_1}A_1\rho^{u_1-u_2}A_2\cdots \rho^{u_{l-1}-u_l}A_l\rho^{u_l}) .
+\end{equation*}
+At coincident times we preserve the prescribed order. We first verify that for any product $A$ of a fixed number of physical marks of norm at most one,
+\begin{equation}\label{04:eq:sz-comm}
+ \E\Tr\rho[H_M,A]^*[H_M,A]\le C,\qquad
+ \E\left\|\big(\langle[Y_i^a,[Y_l^a,H_M]]\rangle\big)_{i,l}\right\|_{\rm op}\le C\sqrt M .
+\end{equation}
+For the first estimate the deterministic terms meeting the word have bounded total interaction norm. In the random part write $H_M-H_M^{\rm det}=\sum_e a_e g_e A_e$ with $\|A_e\|_{\rm op}\le1$ and $|a_e|\le C/\sqrt M$, summing over bonds. For deterministic operators $L_e$ of uniformly bounded norm and an index set $\mathcal I$ we have
+\begin{equation*}
+ \E\Tr\rho\left|\sum_{e\in\mathcal I}a_eg_e L_e\right|^2
+ \le C\left(\sum_{e\in\mathcal I}a_e^2+\left(\sum_{e\in\mathcal I}a_e^2\right)^2\right).
+\end{equation*}
+Expand and use $\E g_e g_f F=\1_{\{e=f\}}\E F+\E\partial_{g_e}\partial_{g_f}F$ with $F=\langle L_e^*L_f\rangle$. The derivative is bounded by $C|a_ea_f|$ by ordered trace H\"older. For $L_e=[A_e,A]$ only the bonds incident at a mark occur, with sum of squares $O(1)$. This also applies to $A^*$. For the second assertion in \eqref{04:eq:sz-comm} take $L_e=[Y_i^a,[Y_l^a,A_e]]$, and use Cauchy--Schwarz in the state. The sum of squared coefficients is $O(1)$ for $i=l$ and $O(M^{-1})$ for $i\ne l$. The deterministic double commutators have norm $O(1)$ on the diagonal and $O_\kappa(1/M)$ off it. The expected squared Frobenius norm is thus $O(M)$, proving the assertion.
+
+Moving a physical insertion a distance $h$ within a gap with fixed neighboring insertion times costs $o(1)$ as $h\to0$ in averaged ordered traces, uniformly in $M$, also at either endpoint approached from the chosen side. Here and below the word length is fixed. Indeed, for $0<h\le c\le1/2$, put $v=h/c$. In the notation of Schatten norms one has
+\begin{equation*}
+ \|\rho^{c-h} A\rho^h-\rho^c A\|_{1/c}
+ \le C_c\big(h^2\Tr\rho([H_M,A]^*[H_M,A]+[H_M,A^*]^*[H_M,A^*])\big)^c .
+\end{equation*}
+Interpolate $e^{z^2}(\rho^{(1-v)z/2}A\rho^{vz/2}-\rho^{z/2}A)$ between operator norm at $\operatorname{Re}z=0$ and Hilbert--Schmidt norm at $\operatorname{Re}z=1$, evaluating at $z=2c$. The first bound is $2$. On the second boundary use
+\begin{equation*}
+ p_l|e^{vz(k_m-k_l)/2}-1|^2
+ \le \tfrac14 v^2 |z|^2(k_m-k_l)^2(p_l+p_m)
+\end{equation*}
+and sum against $|A_{lm}|^2$, using the Gaussian decay of $e^{z^2}$. The interpolation follows from the scalar three-lines theorem by pairing against a dual matrix of norm one in the Schatten class of exponent $1/(1-c)$, replacing each positive singular value $s$ by $s^{(1-z/2)/(1-c)}$ and retaining zeros. Allocate the length $c$ on the side with a fixed positive gap, reversing the comparison or taking adjoints if necessary. Use trace H\"older for the remaining factors and \eqref{04:eq:sz-comm} to obtain the assertion. In particular the class kernels are equicontinuous on $[0,1]$. After extraction we may assume $m_{j,M}\to m_j$ and $C_{j,M}\to C_j$ uniformly. Write $C=\sum_j p_j C_j$.
+
+\subsection{Insertions in distinct replicas}
+
+\begin{lemma}\label{04:lem:sz-static}
+Fix $l$, axes $a_1,\ldots,a_l$ and nonnegative gaps $d_1,\ldots,d_{l-1}$ with $b=\sum_{j<l}d_j<1$. For $I=(i_1,\ldots,i_l)$ write $A_j=Y_{i_j}^{a_j}$ and
+\begin{equation*}
+ T_I(z)=\Tr(\rho^{1-zb}A_1\rho^{zd_1}A_2\cdots\rho^{zd_{l-1}}A_l).
+\end{equation*}
+Then $M^{-l}\sum_I\E|T_I(1)-T_I(0)|^2\to0$. The same holds on restricting to distinct sites and to fixed classes of positive limiting proportions.
+\end{lemma}
+\begin{proof}
+For a Hermitian $A$ write $A(t)=e^{\mathrm i tH_M}Ae^{-\mathrm i tH_M}$ for real $t$. The spectral representation gives
+\begin{equation*}
+ \big\langle(A(t)-A)^2\big\rangle
+ =\sum_{m,n}(p_m+p_n)(1-\cos(t(k_m-k_n)))|A_{mn}|^2
+ \le c_t\langle[A,[A,H_M]]\rangle
+\end{equation*}
+because $(1-\cos(tx))/(x\tanh(x/2))$ is bounded, uniformly for $t$ in compact sets. For one fixed axis write $A_i=Y_i^a$, $L_i=A_i(t)-A_i$, $\Gamma_{ij}=\langle L_i L_j\rangle$. Applying this estimate to $\sum_i v_i A_i$ for real $v$ and using \eqref{04:eq:sz-comm} gives $\E\|\operatorname{Re}\Gamma\|_{\rm op}=O_t(\sqrt M)$. As $\Gamma\succeq0$ and $\Gamma\preceq \Gamma+\bar\Gamma$, the same holds for $\Gamma$.
+
+Let the bar denote entrywise conjugation in a fixed basis. Set
+\begin{equation*}
+ \eta=\rho\otimes\bar\rho,\qquad D_a(t,s)=M^{-1}\sum_i A_i(t)\otimes\overline{A_i(s)},\qquad D_a=D_a(0,0).
+\end{equation*}
+With $P_{ij}=\langle A_i A_j\rangle$ we have $P\succeq0$, $\Tr P\le M$ and
+\begin{equation*}
+ \E\Tr\big(\eta(D_a(t,0)-D_a)^2\big)=M^{-2}\E\Tr(\Gamma P)\le M^{-1}\E\|\Gamma\|_{\rm op}.
+\end{equation*}
+By stationarity in each factor and the triangle inequality the same $O(M^{-1/2})$ estimate holds for $D_a(t,s)-D_a$ uniformly on bounded real time intervals. We also have $\E\|[\eta,D_a]\|_1=o(1)$. Indeed $D_a(t,-t)$ is the evolution of $D_a$ generated by $\log\eta$. Averaging its squared change over $0\le t\le1$ gives in an eigenbasis of $\eta$ with eigenvalues $w_m$
+\begin{equation*}
+ \sum_{m,n}(w_m+w_n)(1-\sin x_{mn}/x_{mn})|(D_a)_{mn}|^2,\qquad x_{mn}=\log(w_m/w_n).
+\end{equation*}
+The ratio of $1-1/\cosh(x/2)$ to $1-\sin x/x$ is bounded by continuity at zero and at infinity. Hence $\E\|[\sqrt\eta,D_a]\|_2^2=o(1)$. Apply Schatten Cauchy--Schwarz to the two terms in $[\eta,D_a]=\sqrt\eta[\sqrt\eta,D_a]+[\sqrt\eta,D_a]\sqrt\eta$.
+
+It follows for bounded real times that
+\begin{equation*}
+ \E\Tr\left(\eta\prod_{j=1}^l D_{a_j}(t_j,s_j)\right)
+ =\E\Tr\left(\eta\prod_{j=1}^l D_{a_j}\right)+o(1).
+\end{equation*}
+Replace factors from left to right. Commute the preceding static factors past $\eta$ at cost $o(1)$, move them to the end by cyclicity and estimate the change of the next factor by Cauchy--Schwarz in $\eta$. Every remaining factor has norm at most one. For $z=\mathrm i t$, $T_I(z)$ equals the expectation of the ordered product of the real-time marks at $t_j=-t\sum_{k=j}^{l-1}d_k$. Hence $M^{-l}\sum_I\E T_I(\mathrm i t)\overline{T_I(\mathrm i s)}$ is the last display's left side, using the same convention for $s_j$. Entrywise conjugation preserves the order. Expanding the square proves $M^{-l}\sum_I\E|T_I(\mathrm i t)-T_I(0)|^2=o(1)$ uniformly for bounded $t$.
+
+When $b>0$ choose $1<L<1/b$. Throughout $0\le\operatorname{Re}z\le L$, $|T_I(z)|\le1$ by trace H\"older. Apply the three-lines theorem to $e^{z^2}(T_I(z)-T_I(0))$ paired with any unit vector in $L^2$ of the disorder and uniform tuple $I$. Analyticity in the open strip and boundary continuity follow by the uniform bound and scalar analyticity. The left boundary tends uniformly to zero by the real-time estimate and Gaussian decay, while the right boundary is bounded. At $z=1$ take the supremum over the unit vectors. For $b=0$ the assertion is immediate. Restricting the nonnegative squared errors to any specified classes and distinct indices costs at most a fixed factor.
+\end{proof}
+
+\subsection{Removal of one pair in a word}
+
+Use the product measurement with outcomes $\pm3e_a/2$ and effects $(I\pm2S^a)/6$. Subtract $x_j$ from each outcome in $I_j$, and write $w_i^\ell$ for the resulting observations on independent replicas conditionally on $H_M$. Suppose along the chosen sequence the measured overlaps
+\begin{equation*}
+ R_{\ell l'}^M=M^{-1}\sum_i w_i^\ell(w_i^{l'})^{\mathsf T},\qquad \ell\ne l',
+\end{equation*}
+converge jointly in law on the required finite set of replicas to $R_{\ell l'}$. This is always possible after extraction for fixed replica count by compactness. We require no identities for their limit.
+
+\begin{lemma}\label{04:lem:sz-words}
+Assume \eqref{04:eq:sz-concentration} and the convergences specified above. Consider a product of normalized ordered traces in finitely many replicas of the same exponent. Average over disorder and over uniform distinct sites assigned to the indices of a fixed word. Each index carries one or two marks $Y_i^a$. Single marks may be restricted to a fixed class $j$ and then have limiting factor $m_j^a/p_j$. Same-replica pairs with axes $a,b$ at decreasing times $s,t$ have factor $C^{ab}(s-t)$, or $C_j^{ab}(s-t)$ if restricted to class $j$. Pairs in distinct replicas $\ell,l'$ use unrestricted sites and have factor $R_{\ell l'}^{ab}$. The limiting average is the expectation of the product of all these factors. For a single replica no overlap assumption is needed.
+\end{lemma}
+
+\begin{proof}
+Write $\mathbb E_M[\cdot]$ for the indicated average with normalization in each trace. In a word with a positive gap next to a probe insertion the centered probe $D=U_s-\E\langle U_s\rangle$ contributes $o(\eps)$ by trace H\"older and
+\begin{equation*}
+ \|\rho^c D\|_{1/c}\le\|D\|_{\rm op}^{1-2c}(\Tr\rho DD^*)^c,\qquad 0<c\le1/2 .
+\end{equation*}
+This follows by interpolation of $\rho^{z/2}D$ on the unit strip as above. Use \eqref{04:eq:sz-concentration} with $kc>1$ and Jensen's inequality. The analogous bound holds on the other side. At a tie move the averaged insertion past the tied marks to the outside of the group. Commutators cost $O(1/M)$ because the other marks use finitely many sites. Excluding those sites from the average costs the same, which is $o(\eps)$. Thus the linear probes give the single-mark rule after division by $p_{j,M}$. It remains to treat a pair at a site different from all remaining indices.
+
+Fix its first insertion at time $s$ and let $F$ denote all the other marks except the pair, including any other traces. Insert the paired probe in class $j$ at time $s$. In each summand at site $i$ remove the two interactions of its test qubit and expand them by the ordered exponential formula, with the disorder law held fixed. At zero coupling the transverse mark $P_{is'}$ of the probe with index $s'$ has zero free trace. The linear term in $\eps Y_i^b X_{is'}$ gives the free two-point factor
+\begin{equation*}
+ k_{X,\omega}(u)=\frac{\cosh(\omega(1/2-u))}{\cosh(\omega/2)},\qquad
+ k_{Y,\omega}(u)=-\mathrm i\,\frac{\sinh(\omega(1/2-u))}{\cosh(\omega/2)}
+\end{equation*}
+for the respective choices of $P$, extended periodically for noninteger arguments. The terms of degree at least two and the $\eps^2y_{s'}$ term cost $O(\eps^2)$ uniformly, since the expansion of order $k$ has normalized absolute bound $(\eps+2\eps^2)^k/k!$ in one trace. The ratio of the perturbed and free-qubit normalizations is $1+O(\eps^2)$ by the vanishing linear term. Restoring the couplings after the linear term is extracted costs $O(\eps^2)$ in the original expression, also for the other replicas. The same calculation without the other marks gives the derivative identities
+\begin{equation}\label{04:eq:sz-derivatives}
+ \begin{aligned}
+ \eps^{-2}\partial_{y_{s'}}p&=m_{j,M}^a &&\text{for a linear probe},\\
+ \eps^{-3}\partial_{y_{s'}}p&=p_{j,M}\int_0^1 k_{P,\omega}(u) C_{j,M}^{ab}(u)\dd u+O(\eps)
+ &&\text{for a paired probe}.
+ \end{aligned}
+\end{equation}
+
+Subtract the product of the mean of the probe and the expectation with $F$ alone. Divide by $\eps p_{j,M}$. The centered insertion estimate gives
+\begin{equation*}
+ \int_0^1 k_{P,\omega}(s-t)\left(\mathbb E_M[Y_i^a(s)Y_i^b(t)F]
+ -C_{j,M}^{ab}((s-t)\bmod1)\,\mathbb E_M[F]\right)\dd t=o(1),
+\end{equation*}
+where $i$ is uniform in class $j$ apart from the excluded indices. The complex span of the free qubit factors at integer frequencies contains all polynomials in $e^u$ and is dense in $L^1([0,1])$. Translation and reflection on the circle preserve density. The uniform bound on the integrand in parentheses gives the same conclusion for every integrable test. On each gap in $t$ the averaged traces are equicontinuous by \eqref{04:eq:sz-comm} and the continuity estimate above. They are equicontinuous up to either end from inside that gap. The expression in parentheses therefore tends to zero pointwise on the gap and at each prescribed one-sided endpoint. At a tie the chosen side implements the required order, using cyclicity at the cut of the circle. This proves the pair rule in the class. Averaging classes proves the unrestricted rule. It also follows from \eqref{04:eq:sz-derivatives} and density that normalized pressure derivatives differing by $o(\eps^3)$ in each fixed coordinate force identical limiting means and kernels.
+
+Iterate the single-mark and pair removals. In each remaining trace the sites are distinct. Cut the circle inside an empty interval so that its total span is strictly less than one. Apply Lemma~\ref{04:lem:sz-static} to each trace, using Cauchy--Schwarz and the bound by one for the other traces. At equal time the measurement rule applies since its first moment operator at site $i$ is $Y_i$ and no site occurs twice in a replica. Restoring unrestricted choices of indices costs $O(1/M)$ because the outcomes are bounded. The resulting expectation is the moment of the measured overlaps claimed in the lemma.
+\end{proof}
+
+\section{Single-site increments from two moments}\label{04:sec:sz-single}
+
+We compare the logarithm of a cavity ratio with the logarithm of its first moment. The linear term in the second moment of the ratio for adding a site contains the square of a centered one-site mean. The mean constraint therefore allows a quadratic error in the overlap.
+
+Suppose the limiting class proportions are $p_j>0$ at means $x_j$, with $|x_j|\le1/2-\eta$ for some $\eta>0$. Write $Y_i=Y_{x_j,i}$ for $i\in I_j$, $L_j=\sum_{i\in I_j}Y_i$ and $B=\sum_j|L_j|^2$, with operator squares summed over coordinates. Fix $\kappa>0$. The bulk on $M$ old sites has exponent $\widetilde H_M$ with bond coefficient $\beta/\sqrt{M+1}$, penalty $-\kappa B/M$ and the old temporary tests. For an additional site in class $j$ put $Y_0=Y_{x_j,0}$. Take independent standard real Gaussians $g'_i,g''_{il}$ independent of the bulk. Define
+\begin{align*}
+ V_M^-&=\frac{\beta}{\sqrt{M(M+1)}}\sum_{i<l}g''_{il}Y_i\cdot Y_l,\\
+ V_M^+&=\frac{\beta}{\sqrt{M+1}}\sum_i g'_iY_i\cdot Y_0+
+   \frac{\kappa B}{M(M+1)}-\frac{2\kappa L_j\cdot Y_0}{M+1}
+   -\frac{\kappa |Y_0|^2}{M+1},\\
+ W_M^\pm&=\frac{\Tr\exp(\widetilde H_M+V_M^\pm)}{\Tr\exp(\widetilde H_M)}.
+\end{align*}
+The plus numerator includes the ordinary trace on the new site. In the minus numerator the variance of each bond is restored to $\beta^2/M$. The penalty in the plus numerator uses the enlarged class sum and denominator $M+1$. Thus the increment of the expected log trace equals $\E\log W_M^+-\E\log W_M^-$ up to the cost of adjusting temporary tests. We assume this cost and the change of any fixed normalized marked expectation tend to zero. Adding tests on the new site with sum of interaction norms tending to zero has these properties after subtracting the free log traces. This follows by differentiation and the normalized ordered trace bound.
+
+Use the following hypotheses on the size limits at fixed $\kappa$. All the bulk systems and their neighboring systems used in adding one packet have common limits $m_j$ of $M^{-1}\E\langle L_j\rangle$ and $C_j$ of the class averages of the ordered two-time kernels of $Y_i$. Put $C=\sum_jp_j C_j$, $h_j=-2\kappa m_j$. In each bulk assume the word estimates of Lemma~\ref{04:lem:sz-words}. In products averaged over distinct old sites, a single mark in class $l$ gives the corresponding coordinate of $m_l/p_l$, a pair in one replica at an unrestricted site gives the entry of $C$ at the time difference and a pair across replicas one and two gives the entry of the limiting centered measured overlap $R_{12}$, with expectation taken after multiplying all such entries. We may extract the latter law separately for every bulk. Assume only that $\E |R_{12}|^2\le v^2$ in each. Finally the new site in the full system is exchangeable in law within its class. Hence its limiting expected mean and two-time kernel are $m_j/p_j$ and $C_j$.
+
+\begin{proposition}\label{04:increment}
+There are constants $c_\beta,v_\beta>0$ depending only on $\beta$ such that for $0\le v\le v_\beta$,
+\begin{equation}\label{04:eq:sz-single-marks}
+ \left|\nabla_h F_{x_j}(C,h_j)-m_j/p_j\right|+
+ \left\|T_{x_j}(C,h_j)-C_j\right\|_2
+ \le c_\beta\big(v+\sqrt v\,|m_j|/p_j\big).
+\end{equation}
+For $v$ sufficiently small in terms of $\beta,\eta$, the $h_j$ are bounded by a constant depending only on $\beta,\eta$, uniformly in $\kappa$ and in the classes. Let $p_{\rm inc}$ be any limit of the increment per spin of a packet, with a proportion $p_j$ of additions in class $j$. Then
+\begin{align}
+ \left|p_{\rm inc}-\sum_jp_j F_{x_j}(C,h_j)+\frac a2[C,C]-\kappa\sum_j |m_j|^2\right|
+ &\le c_{\beta,\eta}\left(v^2+v\sum_j |m_j|^2/p_j\right),\label{04:eq:sz-single-value}\\
+ \left\|C-\sum_jp_j T_{x_j}(C,h_j)\right\|_2
+ &\le c_\beta\left(v+\sqrt v\sum_j|m_j|\right).\label{04:eq:sz-single-res}
+\end{align}
+The value estimate holds for a single addition in class $j$ with the one-site term and its error evaluated at that class, retaining the entire penalty correction.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. The first two moments.}
+Set $b=\kappa\sum_l|m_l|^2$, $x=x_j$, $h=h_j$, $Z=Z_x(C,h)$ and $\widehat m=\nabla_h F_x(C,h)$. We claim
+\begin{align}
+ \lim_M\E W_M^- &= e^{a[C,C]/2},&
+ \lim_M\E(W_M^-)^2 &= e^{a[C,C]}\,\E\exp\big(a|R_{12}|^2\big),\label{04:eq:sz-single-minus}\\
+ \lim_M\E W_M^+ &= e^b Z,&
+ \lim_M\E(W_M^+)^2 &= e^{2b} Z^2\,\E H(R_{12}),\label{04:eq:sz-single-plus}
+\end{align}
+where for a real matrix $R$ we use
+\begin{equation*}
+ H(R)=\sum_{l\ge0}\frac{(\beta^2)^l}{l!}
+  \sum_{\boldsymbol d,\boldsymbol e}\left(\prod_{i=1}^l R^{d_i e_i}\right)
+  \int_{[0,1]^{2l}}
+  \frac{Z_x(C,h;U_{\boldsymbol d,\boldsymbol s})Z_x(C,h;U_{\boldsymbol e,\boldsymbol t})}{Z^2}
+  \dd\boldsymbol s\dd\boldsymbol t .
+\end{equation*}
+Here $U_{\boldsymbol d,\boldsymbol s}$ consists of the single marks $(s_i,Y_x^{d_i})$. For every fixed tagged word $U$ on site zero, we also have
+\begin{equation}\label{04:eq:sz-single-marked}
+ \lim_M\E\big[ W_M^+\langle\cT U\rangle_+\big]=e^b Z_x(C,h;U),
+\end{equation}
+where the plus expectation uses the full exponent in the numerator of $W_M^+$.
+
+To prove these formulas, take one or two copies of the bulk trace normalized by its unperturbed trace, using the same disorder in both copies. Expand in the added terms by the ordered exponential series and average the fresh Gaussians by pairing. For each fixed $M$ the absolute exponential bound is integrable before pairing. After pairing, $k$ pairs and $l$ deterministic insertions cost at most $c(c_{\beta,\kappa})^{k+l}/(k!l!)$ by trace H\"older. Indeed the sum of the fresh variances is bounded, as is the sum of the norms of the deterministic terms after expanding the class sums, and both copies together merely multiply the bounds by constants. This gives a summable majorant at fixed $\kappa$, also with the specified tags. In each fixed term, collisions among old indices from different pairs or deterministic factors have weight $O_{\beta,\kappa,k,l}(1/M)$ by counting free indices. The diagonals of $B$ and the last term of $V_M^+$ also have vanishing weight.
+
+It is useful to track the factors of two. Symmetrizing the ordered insertions of $2k$ Gaussian marks over the unit cube gives a divisor $(2k)!$. There are $(2k-1)!!$ pairings. Thus each pair carries a factor $1/2$ besides the factorial for the number of pairs. A pair joining different replicas has two choices of which endpoint goes in the first replica, canceling this factor. These counts also follow by ordering on the tensor product of the two copies, since insertions in distinct factors commute.
+
+For $V_M^-$ a pair in a single replica uses the same two sites at the two times. The sum over edges with coefficient $\beta^2/(2M(M+1))$ gives $a[C,C]/2$ after averaging these sites and times. Indeed the $M(M-1)/2$ unordered edges leave coefficient $\beta^2/4$ in the limit, and the integral of the squared entries depends only on the lag modulo one. The contraction is bilinear because the two kernels come from the same time ordering. A pair across replicas uses twice the coefficient and gives $a|R_{12}|^2$ by the static word estimate, since the two sites carry the same pair of spin coordinates. For $V_M^+$ the term containing $B$ gives $b$ per replica by the single-mark rule. The term containing $L_j$ gives the deterministic insertion $h\cdot Y_0$. A pair of Gaussian marks in a single replica gives the kernel $a C$ at the two tag times. A pair across the two replicas gives $\beta^2 R_{12}$, leaving one mark at each tag. The field insertions sum into the local exponent by the ordered series, and the internal pairs sum to the one-site trace separately in each replica. These operations give \eqref{04:eq:sz-single-minus}--\eqref{04:eq:sz-single-marked} by the stated word estimates and the summable majorant.
+
+The term of degree one in $H$ is $\beta^2\widehat m^{\mathsf T}R\widehat m$ by time translation of a single mark. The absolute sum from degree two on is bounded by $c_\beta|R|^2$ by the normalized marked trace bound and the uniform bound on the measured overlap. Therefore
+\begin{equation}\label{04:eq:sz-single-var}
+ \limsup_M\frac{\operatorname{Var}W_M^-}{(\E W_M^-)^2}\le c_\beta v^2
+ \quad\text{and}\quad
+ \limsup_M\frac{\operatorname{Var}W_M^+}{(\E W_M^+)^2}\le c_\beta(v^2+v|\widehat m|^2).
+\end{equation}
+These constants are uniform in $h,\kappa$ because the marked traces were divided by $Z$.
+
+\smallskip
+\noindent\emph{Step 2. The normalized marks and the field bound.}
+For a word $U$ on the added site with all mark norms at most one, trace H\"older gives $|\langle\cT U\rangle_+|\le1$. Thus
+\begin{equation*}
+ \left|\E\langle\cT U\rangle_+-
+ \frac{\E[W_M^+\langle\cT U\rangle_+]}{\E W_M^+}\right|
+ \le\frac{\sqrt{\operatorname{Var} W_M^+}}{\E W_M^+}.
+\end{equation*}
+Apply this first to a single mark and then to two marks. By \eqref{04:eq:sz-single-plus}--\eqref{04:eq:sz-single-var} and exchangeability within the class we have
+\begin{equation*}
+ |\widehat m-m_j/p_j|+\|T_x(C,h)-C_j\|_2
+ \le c_\beta\big(v+\sqrt v|\widehat m|\big).
+\end{equation*}
+For the two-mark conclusion one may pass to almost everywhere convergent subsequences of the class kernels. The bounds are independent of the times. Using $|\widehat m|\le|\widehat m-m_j/p_j|+|m_j|/p_j$ and absorbing the first term for small $v$ proves \eqref{04:eq:sz-single-marks}. Taking the weighted sum proves \eqref{04:eq:sz-single-res}.
+
+By the bounds on the one-spin trace in Lemma~\ref{04:sz-trace} and convexity in $h$,
+\begin{equation*}
+ \eta|h|-c_\beta\le F_x(C,h)-F_x(C,0)
+ \le h\cdot\widehat m
+ \le |h|\big|\widehat m-m_j/p_j\big|.
+\end{equation*}
+Here $h\cdot m_j=-2\kappa|m_j|^2\le0$. Since $|m_j|/p_j\le1$, the final coefficient of $|h|$ is at most $\eta/2$ for sufficiently small $v$ by \eqref{04:eq:sz-single-marks}. This bounds $|h|$ uniformly, and also bounds $b=-\frac12\sum_l h_l\cdot m_l$ by a constant depending only on $\beta,\eta$.
+
+\smallskip
+\noindent\emph{Step 3. Passing to the logarithms.}
+For either sign write $X_M=W_M^\pm/\E W_M^\pm$. The logarithmic error is
+\begin{equation*}
+ \log\E W_M^\pm-\E\log W_M^\pm=\E(X_M-1-\log X_M).
+\end{equation*}
+For the plus sign test the product of the bulk state and the single-spin density of mean $x$ in the Gibbs variational principle. All terms linear in $Y_0$ vanish, the contribution of $B$ is nonnegative, and the entropy of the added spin is nonnegative. This gives $W_M^+\ge e^{-3\kappa/(M+1)}$ pointwise. By \eqref{04:eq:sz-single-plus} and the bounds on $h,b$, the limit of $\E W_M^+$ is bounded by a constant depending only on $\beta,\eta$. Thus $X_M$ is bounded below by a strictly positive constant depending only on $\beta,\eta$ for all sufficiently large $M$ at fixed $\kappa$. On this range $X_M-1-\log X_M\le c_{\beta,\eta}(X_M-1)^2$. By \eqref{04:eq:sz-single-var} and \eqref{04:eq:sz-single-marks},
+\begin{equation*}
+ \limsup_M|\E\log W_M^+-b-F_x(C,h)|
+ \le c_{\beta,\eta}(v^2+v|m_j|^2/p_j^2).
+\end{equation*}
+
+For the minus sign the same quadratic inequality applies on $\{X_M\ge1/2\}$. On the complement the pointwise variational bound $\log W_M^-\ge\langle V_M^-\rangle_{\rm bulk}$ gives
+\begin{equation*}
+ 0\le X_M-1-\log X_M\le |\log\E W_M^-|+|\langle V_M^-\rangle_{\rm bulk}|.
+\end{equation*}
+Independence of the new Gaussians and the centered measurement identity on distinct sites yield
+\begin{equation*}
+ \E\langle V_M^-\rangle_{\rm bulk}^2
+ =\frac{\beta^2}{M(M+1)}\sum_{i<l}\E\langle Y_i\cdot Y_l\rangle_{\rm bulk}^2
+ \longrightarrow a\,\E|R_{12}|^2\le a v^2.
+\end{equation*}
+Indeed expanding the squared norm of the measured overlap gives this sum twice with normalization $M^{-2}$, up to diagonal terms of order $1/M$. Since $\limsup_M\mathbb P(X_M<1/2)\le c_\beta v^2$ by \eqref{04:eq:sz-single-var}, Cauchy--Schwarz and \eqref{04:eq:sz-single-minus} bound the contribution of the complement by $c_\beta v^2$ in the upper limit. We obtain
+\begin{equation*}
+ \limsup_M|\E\log W_M^--a[C,C]/2|\le c_\beta v^2 .
+\end{equation*}
+Subtracting and averaging the single additions in their fixed proportions gives \eqref{04:eq:sz-single-value}.
+\end{proof}
+
+\section{Two neighboring increments at a prescribed pressure}\label{04:sec:sz-size}
+
+For now fix any finite interior law $\nu=\sum_jp_j\delta_{x_j}$ with rational positive weights. Choose an integer $D$ such that each $Dp_j$ is integral. Form a packet of $D$ sites with $Dp_j$ sites of each class in some fixed order, and repeat it. At a size not divisible by $D$ take the corresponding prefix. At a size $M$ write $A_M^z$ for the expected log trace with the exponent in \eqref{04:eq:sz-soft} and the first $r$ probes of \eqref{04:eq:sz-tests}, with parameters $z$ replacing the letter $y$ there, subtracting the free test log traces. The unperturbed quantity is $A_M=M S_{M,\kappa}(x)$. The two coefficients are $\beta/\sqrt M$ and $-\kappa/M$. Denote by $\widetilde A_M^z$ the same quantity with bond denominator $M+1$ and unchanged penalty, as in Section~\ref{04:sec:sz-single}.
+
+At fixed $\kappa,D$ the cost of adding a single site is bounded independently of $M$ and of $z\in(0,3)^r$ if $r\eps\le1$. Indeed, changing the bond variances costs at most a constant times their total absolute change, by Gaussian differentiation and the bound on the Duhamel square by the operator norm squared. This sum is bounded both for changing the old normalization and for adding the new bonds. The change of the penalty has norm $O(\kappa)$ by expansion of the squares. Before adding any couplings the new physical spin contributes $\log 2$ and all new auxiliary traces cancel. The probe interactions on that site cost $O(r\eps)$. This proves the bound, also with an old or new bulk normalization. The expected log traces per site are bounded by the trial and norm estimates used above. In particular any two of the normalized quantities a bounded number of sites apart, with the same probes, are within $O_{\kappa,D}(1/M)$ uniformly in the probe parameters.
+
+It follows that
+\begin{align}
+ \lim_{\kappa\to\infty}\limsup_{n\to\infty}\frac{A_{nD}}{nD}&=y(\nu),&
+ \lim_{\kappa\to\infty}\liminf_{n\to\infty}\frac{A_{nD}}{nD}&=R_0(\nu).
+ \label{04:eq:sz-dense}
+\end{align}
+Indeed the restriction to multiples does not affect either size limit at fixed penalty, and \eqref{04:eq:sz-equivalence} applies to the full sequence.
+
+\subsection{Selecting a prescribed increment}
+\label{04:sec:cross-inc}
+
+We record a consequence of oscillation for an expected log partition function. The slope in this lemma is prescribed strictly between the two limiting pressures. Both adjacent increments will be compared at the same perturbation parameters. Only an upper bound on the forward increment and a lower bound on the backward increment are required.
+
+\begin{lemma}\label{04:lem:cross-inc}
+Let $a_n$ be real, $p_n=a_n/n$, and assume $\sup_n|a_{n+1}-a_n|<\infty$. For each $l\ge1$ let $a_n^z$ depend smoothly and convexly on $z\in(0,3)^{b_l}$, where the index $l$ is suppressed. Write $p_n^z=a_n^z/n$. Assume
+\begin{equation*}
+ \sup_{n,z}|p_n^z-p_n|\le e_l\longrightarrow0
+ \qquad\text{and}\qquad
+ \sup_{n,z}|a_{n+1}^z-a_n^z|<\infty
+\end{equation*}
+with the second bound allowed to depend on $l$. Fix
+$\liminf_n p_n<\lambda<\limsup_n p_n$.
+Then, for each sufficiently large $l$, there are arbitrarily large $n$ with a cube $B_n$ of coordinate radius $n^{-2/3}$ contained in $[1,2]^{b_l}$ such that, uniformly on $B_n$,
+\begin{align}
+ p_n&\ge\lambda-o_l(1),\label{04:eq:cross-height}\\
+ a_{n+1}^z-a_n^z&\le\lambda+o_l(1)+O_l(n^{-1/3}),
+ &
+ a_n^z-a_{n-1}^z&\ge\lambda-o_l(1)-O_l(n^{-1/3}).\label{04:eq:cross-increments}
+\end{align}
+Here $o_l(1)$ tends to zero as $l\to\infty$. Moreover there is a vector $w_n$ with the following property. For every smooth convex $f$ on the parameter box with $\sup_z|f(z)-p_n^z|\le C_l/n$, one has
+\begin{equation}\label{04:eq:cross-gradient}
+ \sup_{z\in B_n}|\nabla f(z)-w_n|\le C'_l n^{-1/4}.
+\end{equation}
+The constant $C'_l$ may depend on $C_l$. Each coordinate second derivative of $f$ has average $O_l(n^{2/3})$ on $B_n$.
+\end{lemma}
+
+\begin{proof}
+Take $\eta>0$ and successive pairs $H<L$ with $H\to\infty$, $p_H>\lambda+\eta$ and $p_L<\lambda-\eta$. Let $T$ maximize $a_n-\lambda n$ over $1\le n\le L$. Then $a_T-\lambda T\ge\eta H$, so $T\to\infty$. Moreover,
+\begin{equation*}
+ \eta L\le(a_T-\lambda T)-(a_L-\lambda L)
+ \le \left(|\lambda|+\sup_n|a_{n+1}-a_n|\right)(L-T).
+\end{equation*}
+In particular the distance from $T$ to $L$ is bounded below by a fixed positive multiple of $T$. The argument requires no upper bound on $L/H$.
+
+Set
+\begin{equation*}
+ D_l(z)=\frac1{l b_l}\sum_{i=1}^{b_l}\left(\frac1{z_i-1}+\frac1{2-z_i}\right).
+\end{equation*}
+Choose $\gamma_l\downarrow0$ so slowly that $e_l+l^{-1}=o(\gamma_l)$. Maximize
+\begin{equation*}
+ a_n^z-\lambda n-nD_l(z)-\gamma_l|n-T|
+\end{equation*}
+over $T/2\le n\le\min(2T,L)$ and $z\in(1,2)^{b_l}$. Denote a maximizer by $(n,z_*)$. Compare with $T$ and the midpoint of the cube. By the definition of $T$,
+\begin{equation*}
+ n D_l(z_*)+\gamma_l|n-T|\le T(3e_l+4/l).
+\end{equation*}
+Thus $|n-T|=o_l(1)T$, and both neighboring sizes are available for all sufficiently large $l$ and then large $H$. The same comparison and $a_T-\lambda T\ge0$ give \eqref{04:eq:cross-height}. The last display places $z_*$ in a compact subbox at fixed $l$.
+
+Put $w_n=\nabla D_l(z_*)$. At the maximizing size we have $\nabla p_n^{z_*}=w_n$ and, for every $z$ in this cube,
+\begin{equation*}
+ p_n^{z_*}+w_n\cdot(z-z_*)\le p_n^z\le p_n^{z_*}+D_l(z)-D_l(z_*).
+\end{equation*}
+On $B_n$ centered at $z_*$ the loss in the maximized expression is therefore at most $C_l n^{-1/3}$. Comparing with $n+1,n-1$ at the same $z$, and using $D_l(z)\le D_l(z_*)+O_l(n^{-2/3})$, proves \eqref{04:eq:cross-increments}.
+
+For $z\in B_n$ compare the secants of $f$ at $z\pm n^{-1/4}e_i$ with the two bounds on $p_n^z$, using Taylor expansion of $D_l$ about $z_*$. Their difference from $(w_n)_i$ is at most $C'_l(n^{-1/4}+n^{-3/4})$. This gives \eqref{04:eq:cross-gradient}. In particular all coordinate slopes are uniformly bounded at fixed $l$. Integrating the nonnegative second derivative in its own coordinate gives the final assertion.
+\end{proof}
+
+\subsection{Simultaneous choice of the probes}
+\label{04:sec:sz-match}
+
+\begin{proposition}\label{04:bracket}
+Fix $\nu,D,\kappa$ as above. For any $\lambda$ strictly between the lower and upper limits in size of $A_{nD}/(nD)$, there is a sequence of sizes $N=nD\to\infty$ and probe parameters such that the limiting pressure per spin is at least $\lambda$ and
+\begin{equation}\label{04:eq:sz-bracket}
+ p_{\rm f}:=\lim\frac{A_{N+D}^z-A_N^z}{D}\le\lambda\le
+ p_{\rm b}:=\lim\frac{A_N^z-A_{N-D}^z}{D}.
+\end{equation}
+We have $r\to\infty$, $r\eps\to0$. For all the intermediate sizes $N-D\le M\le N+D$, both with the ordinary and the bulk normalization, the concentration condition \eqref{04:eq:sz-concentration} holds. The class means $m_j$ and class kernels $C_j$ in the limit are common to these systems. The overlap distributions can be extracted separately.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{04:lem:cross-inc} with $l=b_l=r$, $\eps=r^{-2}$, $a_n=A_{nD}/D$ and $a_n^z=A_{nD}^z/D$. The pressures are smooth and convex in the probes by the variational principle and the ordered derivative bounds. The cost is $e_r=O(r\eps)$ and the increment estimates were just verified. At the selected sizes consider the entire finite list of normalized pressures for ordinary and bulk systems in the specified range. Each is eligible as $f$ in \eqref{04:eq:cross-gradient}.
+
+For precision, the random log trace per site $\widehat f$ underlying any of them has variance $O_\beta(1/M)$ at each parameter by Gaussian concentration. The coefficient norm of its gradient in the disorder is at most $C_\beta/\sqrt M$. At any $z$ in the small cube and in a given coordinate, convexity bounds the random derivative between its two secants of step $h=n^{-1/4}$. The expected secants differ from the same deterministic slope $(w_n)_i$ by $O_{r,\kappa,D}(h+1/(nh))$, by the two bounds about $z_*$ in the proof of Lemma~\ref{04:lem:cross-inc}. Each random secant differs in $L^2$ from its expectation by at most $C_\beta/(h\sqrt M)$. Thus at fixed $r$ the disorder variance of $\langle U_s\rangle=\eps^{-2}\partial_{z_s}\widehat f$ tends to zero uniformly on the cube.
+
+The average of $\E V_{\rm D}(U_s)$ over this cube is $O_{r,\kappa,D}(n^{2/3}/M)$ by the final assertion of Lemma~\ref{04:lem:cross-inc} and the second derivative formula preceding \eqref{04:eq:sz-Duhamel}. By \eqref{04:eq:sz-Duhamel} the same conclusion of vanishing variance holds for the ordinary thermal variance. Sum the nonnegative errors over the finite list of systems and probes. At each $r$ choose $n$ large enough and a common deterministic point $z$ in the cube such that every total variance is at most $\eps^r$, all the derivative differences in \eqref{04:eq:cross-gradient} are at most $\eps^r$, $n\eps\ge r$ and the increment errors depending on $n$ are at most $1/r$. This gives the desired diagonal sequence.
+
+Extract all class kernels and means as in Section~\ref{04:sec:sz-words}. The derivatives agree to $o(\eps^3)$ at each fixed coordinate. Formula \eqref{04:eq:sz-derivatives} gives equality of the class means and of the integrals of the kernels against both types of test functions at all nonnegative integer frequencies. Their complex linear span contains the polynomials in $e^u$, so the limiting continuous class kernels agree. The pressure lower bound and \eqref{04:eq:sz-bracket} follow from \eqref{04:eq:cross-height}--\eqref{04:eq:cross-increments} after extraction, using bounded increments. All intermediate systems have the same limiting pressure. Compactness for the bounded measured overlaps gives their separate limits.
+
+For an increment from $M$ to $M+1$ the minus ratio of Section~\ref{04:sec:sz-single} restores exactly the exponent at $M$ in law. The plus system differs from the full system at $M+1$ only by the probes on the one new site. Their cost is $O(r\eps)$ after cancellation of the free traces, also for a normalized tagged word by one Duhamel differentiation and trace H\"older. In the full system the expectations at the new site agree with the class averages by permutation invariance. This verifies the matching hypotheses of Proposition~\ref{04:increment} for the two packets. In particular the two increments have a common set of $m_j,C_j$ obtained at the same parameters. Only the terms in the error estimates of that proposition use the separate overlap laws. 
+\end{proof}
+
+\section{Excluding a gap between the two size limits}
+\label{04:sec:sz-finish}
+
+We combine the preceding results. First fix a finite law $\nu$ in a ball $X=\{|x|\le1/2-\tau\}$ with $\tau>0$, with rational positive weights. The constants in the final bounds \eqref{04:eq:sz-level} depend only on $\tau,\beta$. Intermediate estimates may depend on the law and the penalty.
+
+\begin{lemma}\label{04:lem:sz-level}
+Suppose $\lambda$ is strictly between $R_0(\nu)$ and $y(\nu)$. Suppose also that for the selections of Proposition~\ref{04:bracket} at every sufficiently large fixed $\kappa$, the two-replica overlaps of every intermediate bulk satisfy
+\begin{equation*}
+ \big(\E|R_{12}|^2\big)^{1/2}\le v_\kappa,\qquad
+ \limsup_{\kappa\to\infty} v_\kappa\le v .
+\end{equation*}
+If $v$ is small enough, there exists $C\in\mathcal K_2$ such that
+\begin{equation}\label{04:eq:sz-level}
+ |F_\nu(C)-\lambda|\le c_{\beta,\tau}v^2
+ \qquad\text{and}\qquad \|\nabla F_\nu(C)\|_2\le c_{\beta,\tau} v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{04:eq:sz-dense}, for all large fixed $\kappa$ the slope $\lambda$ is strictly between the two limits of the soft pressures. Use Proposition~\ref{04:bracket}. Applying Proposition~\ref{04:increment} to each of the packets gives the \emph{same} center
+\begin{equation*}
+ B_\kappa=\sum_j p_j F_{x_j}(C,h_j)-\frac a2[C,C]+\kappa\sum_j|m_j|^2
+\end{equation*}
+for both estimates of the increment, since the $m_j$ and $C_j$ agree. Thus \eqref{04:eq:sz-bracket} gives
+\begin{equation*}
+ |\lambda-B_\kappa|\le c_{\beta,\tau}
+ \left(v_\kappa^2+v_\kappa\sum_j|m_j|^2/p_j\right).
+\end{equation*}
+Here $C,h_j,m_j$ can still depend on $\kappa$. The $h_j=-2\kappa m_j$ are bounded. Keep the weights fixed and send $\kappa$ to infinity along a subsequence on which the fields and kernels converge, using compactness of $\mathcal K_2$. Every $m_j/p_j$ and $\kappa\sum_j|m_j|^2$ tend to zero. Keeping the letters $C,h_j$ for the limits, we obtain
+\begin{align*}
+ \left|\lambda-\sum_jp_j F_{x_j}(C,h_j)+\frac a2[C,C]\right|&\le c_{\beta,\tau} v^2,\\
+ |\nabla_h F_{x_j}(C,h_j)|+\|T_{x_j}(C,h_j)-C_j\|_2&\le c_\beta v
+ \qquad\text{for every }j
+\end{align*}
+by \eqref{04:eq:sz-single-marks}. Replacing $h_j$ by $h_{x_j}(C)$ costs at most $c_{\beta,\tau} v^2$ in the value and $c_{\beta,\tau}v$ in the pair kernels by Lemma~\ref{04:sz-field}. Use $\sum_jp_j C_j=C$ and \eqref{04:eq:sz-grad}. This proves \eqref{04:eq:sz-level}. Neither the size nor the penalty limit was taken uniformly in the law.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{04:limit}]
+Suppose uniform convergence fails. Take $\beta,\nu_*,X,\theta,\eta$ as obtained from \eqref{04:eq:sz-global}. Put $y_*=y(\nu_*)$. For any sufficiently small $\delta>0$ fix
+\begin{equation*}
+ \lambda=y_*-\delta,\qquad R_0(\nu_*)<\lambda<y_*.
+\end{equation*}
+Approximate $\nu_*$ weakly by finite laws $\nu_l$ with rational weights supported in the same compact ball $X$. The strict inequalities continue to hold for all sufficiently large $l$, with the same $\lambda$, and the error $\xi_l$ in \eqref{04:eq:sz-pin-near} tends to zero. For each such $l$ the intermediate systems in Proposition~\ref{04:bracket} have limiting pressure at least $\lambda$. The old-site normalization of the bulk differs from the original normalization by an exponent of expected norm $O_\beta(1)$, by \eqref{04:eq:szsf-norm}. Thus Lemma~\ref{04:lem:sz-pin} applies to every one of them with pressure deficit $y(\nu_l)-\lambda$. Since the Frobenius norm is bounded by the nuclear norm we may apply Lemma~\ref{04:lem:sz-level} with
+\begin{equation*}
+ v_l=\frac{y(\nu_l)-\lambda+\xi_l}{\theta}\longrightarrow\frac{\delta}{\theta}.
+\end{equation*}
+We choose $\delta$ small before taking $l$ large. This gives kernels $C_l$ obeying \eqref{04:eq:sz-level} for $\nu_l$.
+
+At fixed $\delta$ take a further limit $C_l\to C_\delta$ in $\mathcal K_2$. The values and gradients in \eqref{04:eq:sz-level} converge to those for $\nu_*,C_\delta$. Indeed the maps $(x,C)\mapsto f_x(C),T_x(C,h_x(C))$ are continuous on the compact product $X\times\mathcal K_2$. For the Hilbert-valued integrals approximate the continuous map uniformly by maps of finite-dimensional range, using a finite cover and partition of unity. By \eqref{04:eq:sz-grad} we have proved
+\begin{equation}\label{04:eq:sz-contradiction}
+ F_{\nu_*}(C_\delta)=y_*-\delta+O(\delta^2),
+ \qquad\|\nabla F_{\nu_*}(C_\delta)\|_2=O(\delta).
+\end{equation}
+All constants are now fixed. Along any sequence $\delta\downarrow0$, Theorem~\ref{04:gradient} gives $F_{\nu_*}(C_\delta)=y_*+o(\delta)$, contradicting the first assertion.
+
+It follows that $y_\beta=R_{0,\beta}$ on the entire law space at every finite $\beta>0$. All subsequences in Lemma~\ref{04:mod} therefore have the same limit, which proves \eqref{04:eq:sz-all}. At zero the product entropy per spin is the integral of $\mathcal S(\rho_x)$ against the empirical law. On any compact temperature interval the convergence is uniform by a finite mesh, since \eqref{04:gram} gives a common Lipschitz bound in $\beta$ on all the hard values after expectation, hence also on the limiting values. For $\beta>0$ the pressure formula follows from \eqref{04:eq:sz-original}. At zero the maximum of the one-site entropy is $\log 2$, attained at the origin.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{04:sz-main}]
+The convergence of $p_N(\beta)$ follows from Theorem~\ref{04:limit} for $\beta>0$ and from $p_N(0)=\log 2$. Apply Theorem~\ref{03:universality} and Corollary~\ref{03:ground} with Gaussian bonds. Their proofs also give all the asserted limits for any independent identically distributed bonds of mean zero and variance one.
+\end{proof}
+
+\subsection{The constrained ground state}
+
+Write $R_\beta$ for the limit in Theorem~\ref{04:limit}, making its temperature dependence explicit. For $\nu=L_x$ put
+\begin{equation*}
+ e_N^{\rm c}(\nu)=\frac1N\E\max_{\rho:\,m=x,\ |c(\rho)|\le\delta_N N}
+ \sum_{i<j}J_{ij}\langle Y_i\cdot Y_j\rangle_\rho .
+\end{equation*}
+
+\begin{proposition}\label{04:prop:sz-zero-temperature}
+The functions $e_N^{\rm c}$ converge uniformly on the empirical laws to a continuous function $e^{\rm c}$ on $\mathcal P(K)$. Moreover
+\begin{equation*}
+ 0\le R_\beta(\nu)/\beta-e^{\rm c}(\nu)\le(\log 2)/\beta,\qquad
+ \lim_{\beta\to\infty}\frac{p(\beta)}{\beta}
+ =\max_{\nu\in\mathcal P(K)}\big\{e(\nu)+e^{\rm c}(\nu)\big\}.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The entropy per site lies in $[0,\log 2]$ on the same feasible set at every temperature. Thus the two inequalities hold at finite size with $R_{N,\beta}$ and $e_N^{\rm c}$. For $\beta'\ge\beta>0$ both finite-size ratios are within the same interval of length $(\log 2)/\beta$. Approximate each law by empirical laws and pass to the limit in the difference of ratios by Theorem~\ref{04:limit}. Hence $R_\beta/\beta$ converges uniformly to a continuous function $e^{\rm c}$ with the stated error. The finite-size inequalities now give
+\begin{equation*}
+ \limsup_{N\to\infty}\sup_{\nu\in\mathcal P_N(K)}
+ |e_N^{\rm c}(\nu)-e^{\rm c}(\nu)|\le(\log 2)/\beta
+\end{equation*}
+for every $\beta>0$. Send $\beta$ to infinity and use the uniform error to pass through the maximum in \eqref{04:value}.
+\end{proof}
+
+\subsection{A critical value at laws without further optimal refinements}
+
+The proof gives a more explicit value for certain laws. This also clarifies why a zero-overlap functional can occur in a proof covering low temperature.
+
+\begin{proposition}\label{04:prop:sz-stable}
+Let $\nu$ be a finite law of rational weights supported strictly inside the ball. Suppose every martingale table $\pi$ with first law $\nu$ and $R(\nu)=R(\pi_2)+E(\pi)$ has $v(\pi)=0$. There exists a physical kernel $C\in\mathcal K_2$ satisfying
+\begin{equation*}
+ R(\nu)=F_\nu(C),\qquad C=\int T_x(C,h_x(C))\dd\nu(x).
+\end{equation*}
+No uniqueness of the critical point is asserted.
+\end{proposition}
+
+\begin{proof}
+By \eqref{04:eq:sz-table} the expected soft pressures now converge at every fixed $\kappa$ to a number $\lambda_\kappa$. By \eqref{04:eq:sz-equivalence}, $\lambda_\kappa\to R(\nu)$. By compactness, the largest $v(\pi)$ among the maximizing tables at $\kappa$ tends to zero. Indeed $b(\pi)\le C/\kappa$, so every limit is a martingale table attaining equality in \eqref{04:refine}. Thus \eqref{04:eq:sz-support} gives the overlap bound with $v_\kappa\to0$.
+
+We spell out the minor change to Proposition~\ref{04:bracket} for a converging sequence. In the notation of Lemma~\ref{04:lem:cross-inc}, $p_n\to\lambda_\kappa$. For $l$ fixed and $T$ sufficiently large, $|p_n-\lambda_\kappa|\le1/l$ on $[T/2,2T]$. Maximize $a_n^z-\lambda_\kappa n-nD_l(z)-\gamma_l|n-T|$ on this interval and the same open cube. Comparison at $T$ and the midpoint gives $nD_l(z_*)+\gamma_l|n-T|\le T(3e_l+7/l)$. Hence both neighboring sizes are available, and the small cube, the gradient and second derivative estimates and the choice of probes apply verbatim. We obtain \eqref{04:eq:sz-bracket} with $\lambda_\kappa$ in place of $\lambda$. Repeat the proof of Lemma~\ref{04:lem:sz-level} with this slope and $v_\kappa\to0$ to obtain the two identities.
+\end{proof}
+
+The use of a small overlap in the proof of convergence was confined to a hypothetical maximizer of a difference of size limits. It does not give the hypothesis of Proposition~\ref{04:prop:sz-stable} at the unconstrained optimum in \eqref{04:value}.
+\section{Classical optimization under a refinement}\label{04:sec:id-smooth}
+
+We now seek to remove the constrained pressure from the value at an optimizing law. Put $D_\nu=\int xx^{\mathsf T}\dd\nu(x)$ and $d(\nu)=\Tr D_\nu$.
+
+\begin{theorem}\label{04:thm:id-class}
+If $\nu$ has finite support and $\pi$ is a martingale table from $\nu$ to $\mu$, then
+\begin{equation}\label{04:eq:id-ref}
+ \beta e(\mu)\ge\beta e(\nu)+E(\pi).
+\end{equation}
+For any fixed $D$, the map $e$ is concave on $\{\nu\in\mathcal P(K):D_\nu=D\}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Randomizing the classical maximizer.}
+Fix a rational joint table and use sizes divisible by its denominator. Fix a list $x$ of parents in classes $I_j$. Let $\mathcal W(x)$ consist of the assignments $w_i=z_i-x_i$ in this table. Every assignment has zero sum in each class. Write
+\begin{equation*}
+ H_g(v)=\sum_{i<l}J_{il}v_i\cdot v_l,\qquad F(g)=\max_{w\in\mathcal W(x)}H_g(w),\qquad G(w)=(w_i\cdot w_l)_{i,l}.
+\end{equation*}
+Let $f(g)$ be the mean of $G(w)$ under the uniform measure on maximizing assignments. It is positive semidefinite with trace at most $N$, and $f(g)\1_{I_j}=0$. Almost everywhere $\partial_{g_{il}}F=f_{il}/\sqrt N$ for $i<l$. Indeed outside the finitely many hyperplanes of equality between distinct linear forms all active forms have identical coefficients. Integration by parts is valid since $F$ is Lipschitz.
+
+With $g^r=rg+\sqrt{1-r^2}g'$ as in Lemma~\ref{04:lem:szsf-graph}, take $r$ and the cutoff $D'$ of that lemma. Its graph argument gives
+\begin{equation}\label{04:eq:id-sm}
+ N^{-2}\E\|\E_{g'} f(g^r)\|_{\rm F}^2\le C (D')^{-16}.
+\end{equation}
+The degree expansions use only the derivative identity, class permutation invariance of $F$ and the bounds on $f$. In the leaf case the row-constant part now contracts to zero exactly. The collision estimate, fourth moment bound in the cycle case and high-degree estimate are unchanged. The diagonal costs at most $1/N$ after normalization.
+
+Let $\widehat F(g,x)$ maximize $\int H_g(w)\dd\gamma(w)$ over probability measures on $\mathcal W(x)$ with
+\begin{equation*}
+ \left\|\int G(w)\dd\gamma(w)\right\|_{\rm F}\le N\delta_N .
+\end{equation*}
+Uniform independent permutations within classes satisfy the constraint for large sizes. In a class of size $m$ their mean Gram matrix has constant diagonal $a'\le1$ and off-diagonal $-a'/(m-1)$, while the cross blocks vanish. The resulting norm is $O(\sqrt N)$. The measure obtained by maximizing in $g^r$ and then averaging in $g'$ at fixed $g$ satisfies the constraint except on an event of probability $o(1)$ by \eqref{04:eq:id-sm}. Its expected energy before exceptional replacement is $r\E F(g)$ by Gaussian regression. On failure use the uniform permutations. Since $|H_g(w)|\le N\|J\|_{\rm op}/2$, Cauchy--Schwarz shows
+\begin{equation*}
+ 0\le N^{-1}(\E F(g)-\E\widehat F(g,x))=o(1).
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 2. Optimizing the parent using the same disorder.}
+By the cap, $\widehat F(g,x)/N$ is $\delta_N/\sqrt N$-Lipschitz in $g$. There are at most $k^N$ lists of parents for $k$ fixed labels. Gaussian concentration and permutation invariance give
+\begin{equation*}
+ \frac1N\E\max_x|\widehat F(g,x)-\E F(g)|\le o(1)+C\delta_N\sqrt{\log(2k)}=o(1).
+\end{equation*}
+Choose $x$ maximizing $H_g(x)$ among these lists with the prescribed counts and take a measure attaining $\widehat F(g,x)$. For $\bar w=\int w\dd\gamma$, $G(\bar w)\preceq\int G(w)\dd\gamma(w)$ by Jensen. Since $G(\bar w)$ has rank at most three,
+\begin{equation*}
+ \sum_i|\bar w_i|^2\le\sqrt3\,N\delta_N,\qquad
+ \left|\sum_{i,l}J_{il}x_i\cdot\bar w_l\right|\le C N\|J\|_{\rm op}\sqrt{\delta_N}.
+\end{equation*}
+Every $x+w$ has the prescribed child law. Averaging $H_g(x+w)$ and then taking expectations proves \eqref{04:eq:id-ref} for rational tables. Approximate arbitrary joint masses by rational ones on finite conditional nets and take the new parent values to be the conditional barycenters. These tend to the original labels, which may be taken distinct. If any parent labels coincide, merging can only increase the allowed conditional maximum. Proposition~\ref{04:class} and its label modulus give the result.
+
+\smallskip
+\noindent\emph{Step 3. Mixtures.}
+For two laws with common second moment $D$ prescribe them in separate blocks with fractions tending to $r$ and $1-r$, where $0<r<1$. For empirical approximations with second moments $D_1,D_2$ use the interpolation of Proposition~\ref{04:class} for the augmented Hamiltonians at unit bond strength with multiplier $s$. The off-diagonal covariance comparison has the favorable sign. For block fraction $r_N$ the variance loss divided by $N$ is $r_N(1-r_N)|D_1-D_2|^2/2$. On a fixed alphabet of size $k$, replacing a log sum divided by $sN$ by its normalized maximum costs at most $\log k/s$. Thus the full expected maximum per site is at least the weighted sum of block maxima per site minus
+\begin{equation*}
+ \frac{s}4 r_N(1-r_N)|D_1-D_2|^2+\frac{\log k}{s}+o_N(1).
+\end{equation*}
+Here only the restriction of the full system to block assignments is used. For general laws round to a common mesh $\varepsilon$ of size at most $C\varepsilon^{-3}$ and approximate these rounded laws empirically. Take the size limit with $s=1/\varepsilon$. The second moments then differ by at most $C\varepsilon$. Both errors vanish as $\varepsilon\downarrow0$. Continuity proves concavity.
+\end{proof}
+
+\subsection{Laws at which refinement costs pressure}
+
+For $\theta,\eta>0$ use the perturbation from Section~\ref{04:sec:sz-tilt},
+\begin{equation}\label{04:eq:id-tilt}
+ L(\nu)=\theta d(\nu)-\eta\int g(b_x)\dd\nu(x),\qquad
+ p_L=\max_{\nu\in\mathcal P(K)}\{\beta e(\nu)+R_\beta(\nu)+L(\nu)\}.
+\end{equation}
+Recall $b_x=1/4-|x|^2$ and $g(b)=(\log(e^2/b))^{-1/2}$ for $b>0$, $g(0)=0$. For every finite $\nu$ and martingale table $\pi$ out of $\nu$,
+\begin{equation}\label{04:eq:id-slack}
+ R_\beta(\pi_2)+E(\pi)+\theta v(\pi)
+ \le p_L-\beta e(\nu)-L(\nu).
+\end{equation}
+Indeed $L(\pi_2)\ge L(\nu)+\theta v(\pi)$, and we use \eqref{04:eq:id-ref} in the definition of $p_L$. Even without a tilt, equality in \eqref{04:refine} at an optimal finite parent forces its child to be optimal as well.
+
+Every maximizer of \eqref{04:eq:id-tilt} is supported on a compact ball in the open ball together with the sphere. Write $S(x)=\mathcal S(\rho_x)$. The deletion argument in Section~\ref{04:sec:sz-tilt}, now that convergence holds, gives for a designated submeasure $\zeta$ of $\nu$ of mass $1-u$, with $\nu-\zeta=u\mu$,
+\begin{equation}\label{04:eq:id-delete}
+ 0\le R_\beta(\nu)-uR_{\beta\sqrt u}(\mu)-\int S(x)\dd\zeta(x)
+ \le c_\beta\int w(b_x)\dd\zeta(x).
+\end{equation}
+Use zero for the term with $u=0$. This follows by integrating the nonnegative variance derivative with its stated upper bound, before differencing the size limits in that proof. Separate approximation of the two submeasures gives the assertion for any decomposition.
+
+Replace each $x$ in $0<b_x<b_0$ by an equal mixture of the two ends of a chord through $x$ perpendicular to $x$. A Borel choice results by projecting the first coordinate vector with nonzero orthogonal projection onto $x^\perp$ and normalizing. The classical maximum cannot decrease. For arbitrary parent laws this follows by partitioning the parent space into small cells and using the conditional mean of $x$ on each cell as parent, keeping the corresponding conditional child law. Apply \eqref{04:eq:id-ref}, $E\ge0$ and continuity. By \eqref{04:eq:id-delete} the quantum loss is at most the integral on this set of $S(x)+c_\beta w(b_x)$, and the gain in $L$ is at least the integral of $\eta g(b_x)$. Both $S(x)$ and $w(b_x)$ are $o(g(b_x))$ at the sphere. Thus a maximizing law has no mass on this set for some $b_0>0$.
+
+\subsection{One-spin data at a pure mean}
+
+Write $T_x^*(C)=T_x(C,h_x(C))$ in the open ball and use $\chi_x(C)=\int_0^1T_x^*(C)(u)\dd u$, equal to the field Hessian at the minimizer by translation of the ordered marks. At a pure mean set $f_x(C)=0$, $T_x^*(C)=0$ and $\chi_x(C)=0$. These are continuous extensions on $K\times\mathcal K_2$, with $L^2$ for the kernel. Indeed the finite auxiliary-spin approximation of Lemma~\ref{04:sz-trace} at the minimizing field has physical mean tending to $x$. Duhamel compression to the physical qubit followed by that limit gives
+\begin{equation}\label{04:eq:id-chib}
+ \Tr\chi_x(C)\le w(b_x),\qquad \|T_x^*(C)\|_2^2\le c w(b_x).
+\end{equation}
+The second bound uses positive semidefiniteness at each time and the uniform trace bound of the spectral representation. At $C=0$ the minimum equals $S(x)$ by the qubit Gibbs formula. Integrating the kernel derivative along $tC$, $0\le t\le1$, gives $|f_x(C)-S(x)|\le c_\beta w(b_x)$ since $|[T_x^*(tC),C]|\le 2\int\Tr T_x^*(tC)$ by the mass bound. Thus $F_\nu$ in \eqref{04:eq:sz-zero} is defined for every law. We make no claim about analytic continuation uniformly up to the sphere.
+
+\section{A necessary stability condition on the one-spin value}\label{04:sec:at}
+
+For $x$ in the open ball and a physical kernel $C$, recall the static susceptibility and define a linear map on real symmetric $3$ by $3$ matrices by
+\begin{equation}\label{04:eq:at-map}
+ \chi_x(C)=\nabla_h^2 F_x(C,h_x(C)),\qquad
+ \mathcal L_{\nu,C}(D)=\beta^2\int \chi_x(C)D\chi_x(C)\dd\nu(x).
+\end{equation}
+We use the Frobenius inner product on this space. The map is self-adjoint and positive semidefinite since its quadratic form is the integral of $\beta^2|\chi_x^{1/2}D\chi_x^{1/2}|^2$. Write $\rho$ for spectral radius.
+
+\begin{theorem}\label{04:thm:at-near}
+Fix $\theta,\tau>0$ and $\beta_n\to\beta>0$. Suppose $\nu_n$ are finite laws of rational weights in $X=\{|x|\le1/2-\tau\}$ with weak limit $\nu$. For every martingale table $\pi$ with $\pi_1=\nu_n$ suppose
+\begin{equation}\label{04:eq:at-slack}
+ R_{\beta_n}(\nu_n)\ge R_{\beta_n}(\pi_2)+E_{\beta_n}(\pi)
+             +\theta v(\pi)-\epsilon_n,\qquad \epsilon_n\longrightarrow0 .
+\end{equation}
+The subscript here denotes the inverse temperature, including its factor in the classical energy. Then for some $C\in\mathcal K_2$ and some real symmetric matrix $\Lambda\succeq0$, at inverse temperature $\beta$,
+\begin{align}
+ R_\beta(\nu)&=F_\nu(C),&
+ C&=\int T_x(C,h_x(C))\dd\nu(x),\label{04:eq:at-value}\\
+ \Lambda&=\mathcal L_{\nu,C}(I+\Lambda),&
+ \Tr\Lambda&\le 3\beta^2/\theta^2 .\label{04:eq:at-response}
+\end{align}
+In particular
+\begin{equation}\label{04:eq:at-near}
+ \rho(\mathcal L_{\nu,C})\le\frac{3\beta^2}{\theta^2+3\beta^2}<1 .
+\end{equation}
+\end{theorem}
+
+The same kernel appears in the value, critical point and stability conditions. To obtain the last one we add a small quenched field and compute the leading second moment of the local spin means.
+
+\subsection{Matching the second moments of the local means}
+
+Take $s=s_n>0$ tending to zero with $\epsilon_n=o(s_n)$. For now fix $n$ and suppress its index, writing $\beta,\nu$ for $\beta_n,\nu_n$. Write $\nu=\sum_jp_j\delta_{x_j}$. Fix a penalty $\kappa$. In the soft model add
+\begin{equation*}
+ \sum_j\sum_{i\in I_j} (U_j\xi_i)\cdot Y_i,\qquad P_j=U_jU_j^{\mathsf T},
+\end{equation*}
+where the $\xi_i$ are independent standard Gaussian vectors, independent of the bonds, and $U=(U_j)_j$ is a list of real $3$ by $3$ matrices. Put $|U|_*=\max_j\|U_j\|_{\rm op}$. The expected pressure converges to
+\begin{equation}\label{04:eq:at-soft}
+ \lambda_\kappa(U)=
+ \max_{\pi_1=\nu}\{R(\pi_2)+E_U(\pi)-\kappa b(\pi)\}.
+\end{equation}
+Here $E_U$ is the classical energy in Proposition~\ref{04:class} with $N^{-1}\sum_j\sum_{i\in I_j}(U_j\xi_i)\cdot(z_i-x_i)$ added. We give the changes in the proof. The additional covariance of the unnormalized process is linear in the class overlaps with the corresponding class weights, so its contribution to full minus block covariance is zero. Matching two lists of increments $v_i,v_i'$ in coinciding classes costs at most
+\begin{equation*}
+ |U|_*
+ \left(N^{-1}\sum_i|\xi_i|^2\right)^{1/2}
+ \left(N^{-1}\sum_i|v_i-v_i'|^2\right)^{1/2}.
+\end{equation*}
+On sites where the classes differ we use the same bound with the second factor replaced by twice the square root of their proportion. On padding from $n$ to $N$ the field term scales by $n/N$ instead of $(n/N)^{3/2}$, with a vanishing error by the same moment bound when $N-n$ is bounded. The Gaussian Lipschitz bound on a fixed table is still $O(N^{-1/2})$ for bounded $U$. Thus the convergence and uniform estimates hold with $E_U$, and $|E_U-E|\le c|U|_*$ uniformly. In Proposition~\ref{04:tables} the field enters exactly through the means. Removing the terms at pinned sites costs $o(1)$ by Cauchy--Schwarz, and the exceptional event costs $o(1)$ by the second moment estimate. This proves \eqref{04:eq:at-soft} and the support conclusion
+\begin{equation}\label{04:eq:at-supp}
+ \|R_{12}\|_*\le v,\qquad
+ v=v_\kappa(U)=\max_{\pi\ \mathrm{maximizing}\ \eqref{04:eq:at-soft}}v(\pi)
+\end{equation}
+for every limiting measured overlap, including in the perturbed bulks.
+
+The function $\lambda_\kappa$ is finite and convex in $U$ by the finite-size variational principle. Choose $U$ at a differentiability point simultaneously for all positive integer penalties $\kappa$, with
+\begin{equation}\label{04:eq:at-field-small}
+ \max_j\|U_j-\beta\sqrt{s}\,I\|_{\rm op}\le s^{3/2}.
+\end{equation}
+This is possible by almost everywhere differentiability of finite convex functions. Thus $P_j=\beta^2s I+O(s^2)$ uniformly. For all large $n$, $\Tr P_j\le\beta^2/2$, so that $C+P_j/\beta^2\in\mathcal K_2$ for the bulk kernels of mass at most $3/2$.
+
+As $\kappa\to\infty$ at fixed $n,U$, every limit of maximizing tables in \eqref{04:eq:at-soft} is a martingale table maximizing $R(\pi_2)+E_U(\pi)$ under that constraint. Indeed $b(\pi)=O(1/\kappa)$ by the identity table, and we can test each martingale table at every penalty. Write $\lambda(U)=\lim_{\kappa\to\infty}\lambda_\kappa(U)$. Cauchy--Schwarz for the field term gives $E_U(\pi)-E(\pi)\le\sqrt{3}|U|_*\sqrt{v(\pi)}$. By testing the identity table and using \eqref{04:eq:at-slack}, every limiting maximizing table satisfies
+\begin{equation*}
+ 0\le\lambda(U)-R(\nu)\le
+ \sqrt{3}|U|_*\sqrt{v(\pi)}-\theta v(\pi)+\epsilon_n .
+\end{equation*}
+Consequently
+\begin{equation}\label{04:eq:at-lim}
+ \lambda(U)-R(\nu)=O_\theta(s),\qquad
+ \limsup_{\kappa\to\infty}v_\kappa(U)\le
+ \big(3\beta^2/\theta^2+o(1)\big)s,
+\end{equation}
+by solving the quadratic inequality in $\sqrt{v(\pi)}$. Here and below $o(1)$ without a subscript refers to $n\to\infty$ after the other limits. Constants may depend on a compact interval of positive temperatures containing all $\beta_n$.
+
+Use the selection of Proposition~\ref{04:bracket} at the convergent slope $\lambda_\kappa(U)$ as in the proof of Proposition~\ref{04:prop:sz-stable}, holding $U$ fixed. The added Gaussian terms have bounded total squared coefficient norm at each site. Thus they contribute $O(1/M)$ to the expected probe double commutator in \eqref{04:eq:sz-Duhamel} on $M$ sites, $O(1)$ to the first bound in \eqref{04:eq:sz-comm} and terms of bounded second moment on the diagonal in the second bound there. This follows by the same integration by parts, viewing each field coordinate as a one-site Gaussian term. Gaussian concentration of the random pressure per site still has variance bound $O(1/M)$. The additional expected cost on the new site is bounded by $\max_j\E|U_j\xi|$. All word estimates and the common limits $m_j,C_j,C$ therefore hold. Extract joint measured overlap limits on two replicas for each bulk.
+
+For each intermediate system with $M$ sites put
+\begin{equation*}
+ d_i=\langle Y_i\rangle,\qquad
+ Q_M^\omega=\frac1M\sum_i d_i d_i^{\mathsf T},\qquad
+ Q_{j,M}=|I_j|^{-1}\sum_{i\in I_j}\E d_i d_i^{\mathsf T} ,
+\end{equation*}
+where $\omega$ denotes its disorder. The normalized expected log trace $p_M(U)$ at the selected probes satisfies
+\begin{equation}\label{04:eq:at-field}
+ \nabla_{U_j} p_M(U)=
+ p_{j,M}\left(\int_0^1 C_{j,M}(u)\dd u-Q_{j,M}\right)U_j .
+\end{equation}
+Indeed the derivative in $(U_j)_{ab}$ inserts $M^{-1}\sum_{i\in I_j}\xi_i^b Y_i^a$, and integration by parts in $\xi_i^b$ gives the integrated two-point function minus the product of the means. Hold the chosen probes fixed when varying $U$. As functions of an arbitrary list of matrices all these convex pressures converge pointwise to $\lambda_\kappa$ by \eqref{04:eq:at-soft} and the vanishing normalized perturbation bounds. Secants on either side of the selected differentiability point give convergence of their gradients to its gradient there. Since each $C_j$ is common and $U_j$ invertible, \eqref{04:eq:at-field} gives common limits $Q_j$ of $Q_{j,M}$ in every system. In particular $\E Q_M^\omega\to Q=\sum_jp_jQ_j$. For every limiting overlap we have $\E R_{12}=Q$ by conditional independence and the first moment of the measurement, so $\Tr Q\le v$ by \eqref{04:eq:at-supp}.
+
+\subsection{The first-order response from two replicas}
+
+For each addition in class $j$, include $(U_j\xi_0)\cdot Y_0$ in $V_M^+$ of Section~\ref{04:sec:sz-single}. Put
+\begin{align*}
+ B_j&=C+P_j/\beta^2,\qquad h_j=-2\kappa m_j,\qquad
+ Z_{*,j}=e^{\kappa\sum_l|m_l|^2}Z_{x_j}(B_j,h_j),\\
+ a_j&=\nabla_h F_{x_j}(B_j,h_j),\qquad
+ D_j=\int_0^1 T_{x_j}(B_j,h_j)(u)\dd u .
+\end{align*}
+The matrix $D_j$ is real symmetric. Field differentiation and translation of the marks on the time circle give
+\begin{equation}\label{04:eq:at-D}
+ D_j=\nabla_h^2 F_{x_j}(B_j,h_j)+a_j a_j^{\mathsf T}.
+\end{equation}
+Let $d_0^+=\langle Y_0\rangle_+$ and $X_M=W_M^+/\E W_M^+$. Write $r=v+|U|_*^2$. In the size limit at fixed $\kappa,n,U$ we claim
+\begin{align}
+ \lim_M\E W_M^+&=Z_{*,j},&
+ \limsup_M\E(X_M-1)^2&\le c_\beta(r^2+r|a_j|^2),\label{04:eq:at-W}\\
+ \lim_M\E X_M^2 d_0^+(d_0^+)^{\mathsf T}
+ &=a_j a_j^{\mathsf T}+D_j(P_j+\beta^2 Q)D_j+O_\beta(r^2).
+ \label{04:eq:at-W2}
+\end{align}
+The last error is in Frobenius norm. Both estimates are uniform in the fields $h_j$ and in the class weights.
+
+Indeed, in the Gaussian expansion of Proposition~\ref{04:increment} a pair inside one tag replica now contributes $\beta^2 B_j/2$, since the new field contributes $P_j/2$. A pair between replicas 1 and 2 contributes $L=P_j+\beta^2 R_{12}$. The series for $\lim_M\E X_M^2$ is the expectation of the function $H$ in that proof with $C$ replaced by $B_j$ and $\beta^2 R$ by $L$. For \eqref{04:eq:at-W2}, insert one more fixed tag mark in each replica, retaining the same normalization. The total variance of all fresh variables remains bounded, so the summable bounds and the collision argument there apply without change. The series without extra marks has constant and linear terms $1+a_j^{\mathsf T}L a_j$. The series with the two fixed marks has constant term $a_j a_j^{\mathsf T}$. Its linear term is $D_j L D_j$, because the extra mark paired across the replicas is integrated over an independent time in each replica. Averaging uses $\E R_{12}=Q$. In both series all higher terms have total absolute value at most $c_\beta |L|^2$ by \eqref{04:eq:sz-mark-bds}. Since $|L|\le c_\beta r$ by \eqref{04:eq:at-supp}, this proves \eqref{04:eq:at-W}--\eqref{04:eq:at-W2}.
+
+For clarity, take $n$ sufficiently large and then $\kappa$ sufficiently large depending on $n$, so that $r=O_\theta(s)$ by \eqref{04:eq:at-lim}. The one-tag marked first moment normalized by $\E W_M^+$ is the marked trace at $(B_j,h_j)$ divided by $Z_{x_j}(B_j,h_j)$. By \eqref{04:eq:at-W} and the same subtraction and absorption as in \eqref{04:eq:sz-single-marks},
+\begin{equation}\label{04:eq:at-marks}
+ |a_j-m_j/p_j|+\|T_{x_j}(B_j,h_j)-C_j\|_2
+ \le c_\beta(r+\sqrt r\,|m_j|/p_j).
+\end{equation}
+In this step the tag carries the new field, so restoring the probes at the tag suffices for exchangeability. Since $h_j\cdot m_j\le0$, the field bound in Proposition~\ref{04:increment} gives $|h_j|\le c_{\beta,\tau}$. The product trial of that proof still gives $W_M^+\ge e^{-3\kappa/(M+1)}$ since it has zero mean for $Y_0$. The minus ratio is unchanged in form. Thus the logarithmic estimates of that proposition apply with the one-spin terms evaluated at $(B_j,h_j)$, retaining $[C,C]$ for the old bonds. Both neighboring packet increments bracket $\lambda_\kappa(U)$, so
+\begin{equation}\label{04:eq:at-bracket}
+ \left|\lambda_\kappa(U)-\sum_jp_j F_{x_j}(B_j,h_j)
+       +\frac{\beta^2}4[C,C]-\kappa\sum_j|m_j|^2\right|
+ \le c_{\beta,\tau}\left(r^2+r\sum_j |m_j|^2/p_j\right).
+\end{equation}
+
+Take $\kappa\to\infty$ at fixed $n$ through a subsequence along which all the finitely many matrices, fields, kernels and $v$ converge, keeping the same symbols for their limits. Compactness follows from the field bound and compactness of $\mathcal K_2$. In particular $m_j/p_j\to0$ for each class, and $\kappa\sum_j|m_j|^2\to0$. Now $r=O_\theta(s)$, $\Tr Q\le v$ and $\max_j|a_j|=O_\theta(s)$, by \eqref{04:eq:at-marks}. The second moment in \eqref{04:eq:at-W2} can be unweighted at a smaller cost than order $s$ \emph{after averaging over the classes}. In fact, before the penalty limit, restoring the probes on the new site costs $o_M(1)$ in each normalized one-mark expectation. Thus $\E d_0^+(d_0^+)^{\mathsf T}\to Q_j$. Use $|d_0^+|\le1$ and $|X_M^2-1|\le2|X_M-1|+(X_M-1)^2$ to bound the cost by
+\begin{equation*}
+ 2\big(\E(X_M-1)^2\big)^{1/2}
+     \big(\E|d_0^+|^2\big)^{1/2}+\E(X_M-1)^2 .
+\end{equation*}
+After the size and penalty limits, \eqref{04:eq:at-W} bounds this by $c_{\beta,\theta}(s\sqrt{\Tr Q_j}+s^2)$. Since $\sum_jp_j\sqrt{\Tr Q_j}\le\sqrt{\Tr Q}=O_\theta(\sqrt s)$, summing \eqref{04:eq:at-W2} with the class weights gives
+\begin{equation}\label{04:eq:at-Q}
+ Q=\sum_jp_jD_j(P_j+\beta^2 Q)D_j+O_{\beta,\theta}(s^{3/2}).
+\end{equation}
+This argument requires no lower bound on the individual class proportions as $n$ varies.
+
+\begin{proof}[Proof of Theorem~\ref{04:thm:at-near}]
+We now take the limit in the law, with the notation $\beta_n,\nu_n,s_n$ restored. Denote the kernel and matrix obtained after the penalty limit by $C^{(n)}$ and $Q^{(n)}$. Since $\Tr Q^{(n)}\le(3\beta_n^2/\theta^2+o(1))s_n$, we can pass to a subsequence on which
+\begin{equation*}
+ C^{(n)}\longrightarrow C\in\mathcal K_2,\qquad
+ Q^{(n)}/s_n\longrightarrow\Lambda\succeq0,\qquad
+ \Tr\Lambda\le3\beta^2/\theta^2 .
+\end{equation*}
+The estimates of Lemma~\ref{04:sz-field} are uniform over inverse temperatures in a compact subinterval of $(0,\infty)$, by the same compactness and series bounds. Since $|a_j|=O_\theta(s_n)$ after the penalty limit, $h_j$ differs from the minimizing field at $(x_j,B_j)$ by $O_{\beta,\theta,\tau}(s_n)$ uniformly in the classes of $\nu_n$. Also $\max_j\|B_j-C^{(n)}\|_2=O(s_n)$. Thus by \eqref{04:eq:at-D} and joint continuity of the field Hessian, $\max_j|D_j-\chi_{x_j}(C)|\to0$, where $\chi$ on the right is evaluated at the final inverse temperature $\beta$. The analogous uniform convergence holds for the one-site values and kernels. The limiting residual is jointly continuous in the law and inverse temperature by \eqref{04:eq:sz-modulus} and the uniform expected bond norm bound. Consequently \eqref{04:eq:at-lim}, \eqref{04:eq:at-bracket} and the weighted sum of \eqref{04:eq:at-marks} give \eqref{04:eq:at-value}. The integrals of the kernels converge in $L^2$ by uniform approximation on the compact set $X$ by continuous maps of finite-dimensional range. Divide \eqref{04:eq:at-Q} by $s_n$ and use $P_j/s_n=\beta_n^2 I+O(s_n)$ from \eqref{04:eq:at-field-small}. The result is \eqref{04:eq:at-response}.
+
+Finally $\mathcal L_{\nu,C}$ preserves the positive semidefinite order. With $A=I+\Lambda$ and $b=3\beta^2/\theta^2$,
+\begin{equation*}
+ \mathcal L_{\nu,C}(A)=\Lambda\preceq \frac b{1+b} A
+\end{equation*}
+since $0\preceq\Lambda\preceq bI$. The operator norm for the matrix norm $\inf\{t\ge0:-tA\preceq D\preceq tA\}$ is therefore at most $b/(1+b)$. This proves \eqref{04:eq:at-near}.
+\end{proof}
+
+\section{One-spin identification at a maximizing law}\label{04:sec:id-main}
+
+For a law $\nu$ and $C\in\mathcal K_2$ put
+\begin{equation}\label{04:eq:id-score}
+ \mathcal J_\beta(\nu,C)=\beta e(\nu)+\int f_x(C)\dd\nu(x)-\frac{\beta^2}4[C,C].
+\end{equation}
+Recall that $C$ here is a correlation of the \emph{centered} spin, with the pure-mean convention of Section~\ref{04:sec:id-smooth}. We write $\nu(h)=\int h\dd\nu$.
+
+We first specify the classical local fields used in the selection. Call $\lambda$ a field law at $\nu$ if it is a $W_1$ limit of empirical laws of $(x_i,y_i)$, $y_i=\sum_l J_{il}x_l$, along deterministic systems with sizes tending to infinity, such that
+\begin{equation}\label{04:eq:lf-real}
+ L_x\to\nu,\qquad N^{-1}H_g(x)\to e(\nu),\qquad
+ \limsup_N\|J\|_{\rm op}\le 2,
+\end{equation}
+and the supremum inside \eqref{04:eq:sz-classuniform} for the single zero label tends to zero. Here $H_g(x)=\sum_{i<l}J_{il}x_i\cdot x_l$. These laws exist for every $\nu$. Indeed the expected supremum of $v^{\mathsf T}Jv$ over real unit vectors is at most two. Its Gaussian increments have variance at most $2\|vv^{\mathsf T}-ww^{\mathsf T}\|_{\rm F}^2/N\le4|v-w|^2/N$, so one compares with $2g'\cdot v/\sqrt N$ for a standard Gaussian vector $g'$. This comparison follows by the log sum interpolation of Proposition~\ref{04:class} on finite nets, grouping the derivative into increment variances, and taking limits. Both signed suprema have Lipschitz constant at most $\sqrt{2/N}$. Gaussian concentration and \eqref{04:eq:sz-classuniform} therefore allow the choice of such matrices and maximizing profiles at empirical approximations to $\nu$. Along a subsequence the empirical pairs converge in $W_1$ by the uniform second moment bound. The set of pairs $(\nu,\lambda)$ so obtained, allowing near maxima as in \eqref{04:eq:lf-real}, is compact by a diagonal choice and continuity of $e$. Always
+\begin{equation}\label{04:eq:lf-en}
+ \int |y|^2\dd\lambda\le 4d(\nu),\qquad
+ \int x\cdot y\dd\lambda=2e(\nu),\qquad d(\nu)=\int |x|^2\dd\nu(x).
+\end{equation}
+
+For a coupling $(x,y,z)$ with $(x,y)\sim\lambda$, $z\sim\mu$, put $b=\E[y\cdot(z-x)]$. For $0\le q\le1$ one has
+\begin{equation}\label{04:eq:lf-thin}
+ e((1-q)\nu+q\mu)\ge e(\nu)+q b-q^2\E|z-x|^2 .
+\end{equation}
+To prove this, couple the empirical pairs to $\lambda$ in $W_1$, then append $z$ conditionally on the limiting pair. At each site use the resulting conditional law of $z$ given the site, independently from site to site. Replace $x_i$ by this draw with probability $q$ and keep $x_i$ otherwise, with independent choices. The new empirical law converges in probability to the mixture, by the variance bound for averages of bounded continuous functions. The expected linear change in normalized energy tends to $q b$, since $z$ is bounded and the fields have uniformly bounded second moments. More explicitly, the products of $y_i$ with $x_i-x$ have vanishing average by Cauchy--Schwarz and boundedness of the spins. The quadratic term has expectation $H_g(m)/N$ with $m_i=q\E[z-x_i\mid i]$, by independence and the zero diagonal. Its lower limit is at least $-q^2\E|z-x|^2$ by \eqref{04:eq:lf-real}. The uniform classical estimate bounds the expected new energy above in the limit by the left side of \eqref{04:eq:lf-thin}. This proves the inequality without requiring convergence of the empirical pairs for every realization of the original disorder.
+
+\begin{theorem}\label{04:top}
+For each $\beta>0$ there is a law $\nu$ maximizing \eqref{04:value} and a physical kernel $C\in\mathcal K_2$ satisfying
+\begin{align}
+ p(\beta)&=\mathcal J_\beta(\nu,C)
+ =\max_{\mu:\,D_\mu=D_\nu}\mathcal J_\beta(\mu,C),\label{04:eq:id-slice}\\
+ C&=\int T_x^*(C)\dd\nu(x),\qquad \rho(\mathcal L_{\nu,C})\le1.\label{04:eq:id-fixed}
+\end{align}
+One can take $\nu$ of largest $d(\nu)$ among the maximizers of \eqref{04:value}. For this same choice there is a field law $\lambda$ at $\nu$ satisfying
+\begin{equation}\label{04:eq:lf-max}
+ x\in\operatorname*{argmax}_{z\in K}\{ f_z(C)+\beta y\cdot z\}
+ \quad\text{for }\lambda\text{-almost every }(x,y).
+\end{equation}
+In particular $h_x(C)=\beta y$ almost surely, as proved in Section~\ref{04:sec:lf-sum}. Moreover
+\begin{equation}\label{04:eq:id-sub}
+ p(b)\ge p(\beta)+(b-\beta)\left(e(\nu)+\frac\beta2[C,C]\right)\qquad (b\ge0).
+\end{equation}
+\end{theorem}
+
+The maximum in \eqref{04:eq:id-slice} compares every magnetization law with the specified second moment, holding the same kernel fixed. Equation~\eqref{04:eq:id-D} below identifies the second moment from the kernel. The theorem gives no prescription to maximize over kernels. The proof must select the same kernel for all the variations of the law and for the static response.
+
+\subsection{A simultaneous comparison at positive tilt}
+
+\begin{proposition}\label{04:prop:id-tilt}
+For any maximizer $\nu_0$ of \eqref{04:eq:id-tilt} and any field law $\lambda$ at $\nu_0$ there is $C\in\mathcal K_2$ such that
+\begin{align}
+ p_L&=\mathcal J_\beta(\nu_0,C)+L(\nu_0)
+ =\max_{\mu:\,D_\mu=D_{\nu_0}}\{\mathcal J_\beta(\mu,C)+L(\mu)\},\label{04:eq:id-slice-L}\\
+ C&=\int T_x^*(C)\dd\nu_0(x),\qquad
+ \rho(\mathcal L_{\nu_0,C})\le\frac{3\beta^2}{\theta^2+3\beta^2}.\label{04:eq:id-strict}
+\end{align}
+Writing $L(\nu)=\nu(l_L)$, one also has
+\begin{equation}\label{04:eq:lf-L}
+ x\in\operatorname*{argmax}_{z\in K}\{ f_z(C)+l_L(z)+\beta y\cdot z\}
+ \quad\text{for }\lambda\text{-almost every }(x,y).
+\end{equation}
+In addition, $R_b(\nu_0)\ge R_\beta(\nu_0)+(b-\beta)\beta[C,C]/2$ for every $b\ge0$.
+\end{proposition}
+
+Fix a field law $\lambda$ at $\nu_0$. We use two finite lists of competing laws $\nu_i$, indexed by disjoint sets $A$ and $B$ with union $\{1,\ldots,l\}$. Each law is finitely supported. For $i\in A$ we require $D_{\nu_i}=D_{\nu_0}$. For $i\in B$ we allow any law and prescribe a coupling $(x,y,z_i)$ of $\lambda$ with $\nu_i$. Set
+\begin{equation*}
+ a_0=e(\nu_0),\qquad a_i=e(\nu_i)\ (i\in A),\qquad
+ a_i=e(\nu_0)+\E[y\cdot(z_i-x)]\ (i\in B).
+\end{equation*}
+All supports of the spin laws are contained in $X_\tau=\{|x|\le1/2-\tau\}\cup\partial K$ for some $\tau>0$ by Section~\ref{04:sec:id-smooth}. Constants at a fixed list may depend on $\tau$.
+
+\paragraph{A lower bound at a mixture of the two lists.}
+For weights $r_0,\ldots,r_l$ with sum one let $t=\sum_{i\in A}r_i$, $u=\sum_{i\in B}r_i$ and $\alpha=t+u$. We claim, uniformly as $\alpha\downarrow0$,
+\begin{equation}\label{04:eq:lf-mix}
+ e\left(\sum_i r_i\nu_i\right)\ge\sum_i r_i a_i-o(\alpha).
+\end{equation}
+In a block of weight $1-t$ use the law
+$\omega=(r_0\nu_0+\sum_{i\in B}r_i\nu_i)/(1-t)$.
+Apply \eqref{04:eq:lf-thin} with $q=u/(1-t)$ and the mixture of the couplings in $B$ with weights $r_i/u$ when $u>0$. This gives $(1-t)e(\omega)\ge r_0a_0+\sum_{i\in B}r_i a_i-u^2/(1-t)$. For $t>0$ the other block uses $\omega'=\sum_{i\in A}r_i\nu_i/t$, for which $te(\omega')\ge\sum_{i\in A}r_i a_i$ by concavity at fixed moment. The two moments differ by $O(u)$ since $D_{\omega'}=D_{\nu_0}$. In the interpolation of Section~\ref{04:sec:id-smooth}, Step~3, round both laws on a mesh $\alpha^4$ and use multiplier $\alpha^{-3/2}$. Let the sizes tend to infinity at these fixed parameters. The total comparison error is at most
+\begin{equation*}
+ c\left(\alpha^2+\alpha^{-3/2}t(u+\alpha^4)^2+
+          \alpha^{3/2}\log(2/\alpha)\right)=o(\alpha).
+\end{equation*}
+The terms are the cost of rounding, the variance loss and the cost of replacing maxima by log sums. If $t=0$ no interpolation is needed. This proves \eqref{04:eq:lf-mix}. The factor $t$ in the variance loss permits both lists to be used in one selection.
+
+\paragraph{Frozen sites.}
+For a pure prescribed mean we can take a one-dimensional site with $Y=0$, no local energy and no probes. At fixed class penalty, apply the proof of Proposition~\ref{04:tables} only to the active sites and require $z=x$ on the frozen sites. Indeed a hard state at pure means factors there, since its one-site reductions are pure. Its connected covariances incident to those sites are zero. The hard value for any subsequent list of means is unchanged by restoring those pure factors. Thus the upper and lower arguments, including pinning, give \eqref{04:eq:at-soft} with this restriction. The overall denominators still count every site. Positions of frozen sites give zero centered observations. In the calculation for a new frozen site $V_M^+=\kappa B/(M(M+1))$, with notation as in Section~\ref{04:sec:sz-single}. Its first two moments tend to $e^{b'}$ and $e^{2b'}$, where $b'=\kappa\sum_j|m_j|^2$, by the single-mark rule in the expansion of the penalty. Since $1\le W_M^+\le e^{c\kappa}$, its expected logarithm tends to $b'$. All other insertion formulas hold with zero means and kernels there. If all sites in all the packets are frozen, the residual and kernel are zero and the maximization below uses a dummy parameter with zero interaction.
+
+\paragraph{Varying the proportions of packets.}
+Fix a positive number $\gamma$ and let $s>0$ be small. Approximate each $\nu_i$, including $\nu_0$, by an empirical law $\nu_i^s$ on $X_\tau$ of a common size $m=m(s)$, with $W_1$ error at most $s^6$. A packet of type $i$ is this entire list. Use one class for each distinct value in the union of the lists. For $r$ in the simplex of $l+1$ weights restricted by $1-r_0\le\delta_\gamma$ let $\nu_r^s=\sum_i r_i\nu_i^s$. Put
+\begin{equation*}
+ c_i=\beta a_i+L(\nu_i)-\gamma\1_{\{i>0\}},\qquad
+ B_s(r)=s^2\sum_{i=0}^l\log r_i,\qquad
+ G_s(r)=\sum_i r_i c_i+B_s(r)
+\end{equation*}
+with value $-\infty$ on missing coordinates. Uniformly in $r$,
+\begin{equation}\label{04:eq:id-mix}
+ \sum_i r_i c_i\le\beta e(\nu_r^s)+L(\nu_r^s)-\tfrac\gamma2(1-r_0)+o(s).
+\end{equation}
+Here choose $\delta_\gamma\in(0,1/2)$ so small that the error in \eqref{04:eq:lf-mix} multiplied by $\beta$ is at most $\gamma(1-r_0)/2$. Then apply the modulus of $e$ and uniform continuity of the integrand of $L$ on $X_\tau$. On that set it is Lipschitz, since the sphere is separated from the inner ball. No second moment condition is needed on the rounded packets.
+
+On active sites add the field $\beta\sqrt s\,\xi_i\cdot Y_i$ of Section~\ref{04:sec:at}. Write $\lambda_\kappa(r)$ for the limiting soft pressure \eqref{04:eq:at-soft} for $\nu_r^s$ with these fields and the frozen site convention. At fixed $\kappa,s$ this is continuous for strictly positive weights. For sequences of packet proportions converging to such weights this follows directly from the table formula with converging proportions. It is bounded above uniformly in $\kappa$ by the norm estimates and is nonnegative in the limit by the product trial. The maxima
+\begin{equation}\label{04:eq:id-lambda}
+ \ell_\kappa=\max_r\{\lambda_\kappa(r)+G_s(r)\}
+\end{equation}
+are thus attained in a compact subset of the open simplex at fixed $s$, independent of $\kappa$. By the penalty limit in Section~\ref{04:sec:at}, for any subsequential limit $r$ of maximizing weights as $\kappa\to\infty$, we have
+\begin{equation}\label{04:eq:id-lambda2}
+ \ell:=\lim_{\kappa\to\infty}\ell_\kappa
+ =R_\beta(\pi_2)+E_U(\pi)+G_s(r),\qquad U_j=\beta\sqrt{s}\,I,
+\end{equation}
+for any limit $\pi$ of the corresponding maximizing tables. The table is a martingale table from $\nu_r^s$. In detail, $b(\pi_\kappa)=O(1/\kappa)$, the limiting objective without penalty bounds the limit above, and every martingale table at $r$ can be tested at this very $r$ for all $\kappa$. This also proves the reverse inequality.
+
+Test the identity table with weights $s^4$ for each $i>0$ and remaining mass on type zero. By the modulus for $R_\beta$ the error in its value is $O(s^2)$ and $|B_s|=O(s^2|\log s|)$. Hence $\ell\ge p_L-o(s)$. Using \eqref{04:eq:id-slack}, \eqref{04:eq:id-mix} and the field bound from Section~\ref{04:sec:at}, for every limit just described,
+\begin{equation}\label{04:eq:id-key}
+ p_L-o(s)\le\ell\le p_L-\tfrac\gamma2(1-r_0)+B_s(r)-\theta v(\pi)+\beta\sqrt{3s v(\pi)}+o(s).
+\end{equation}
+Thus for fixed $\gamma,\theta,\eta$,
+\begin{equation}\label{04:eq:id-v}
+ 1-r_0=O(s/\gamma),\qquad -B_s(r)=O(s),\qquad
+ v(\pi)\le(3\beta^2/\theta^2+o(1))s.
+\end{equation}
+The last bound applies to the largest displacement of any limiting maximizing table. It is essential to keep the square root of the displacement in the field estimate.
+
+\subsection{Matching neighboring systems of different compositions}
+
+We justify a simultaneous choice at fixed $s,\kappa$. For counts $\boldsymbol n=(n_0,\ldots,n_l)$ write $n=\sum n_i$, $r_i=n_i/n$, $N=mn$. Use the probes of Section~\ref{04:sec:sz-size}, and on every active class also vary the field amplitude $U_j$ in \eqref{04:eq:at-soft} as $\beta\sqrt s\,I+\eps^2 Z_j$, where each of the nine entries of $Z_j$ is a separate probe coordinate in $(1,2)$. Write $z$ for all probe coordinates, and $A^z(\boldsymbol n)$ for the expected log trace with the free test logs subtracted. Their total normalized cost is at most $e_k\to0$ when the physical probe list has length $k$ and $\eps=k^{-2}$, since the extra field change costs at most $c\eps^2 N^{-1}\sum_i\E|\xi_i|$. The expected log trace is convex in all these coordinates together.
+
+By \eqref{04:eq:id-v}, for $s$ sufficiently small and then $\kappa$ sufficiently large every maximizing weight has $1-r_0<\delta_\gamma/2$. Thus the restriction used for \eqref{04:eq:lf-mix} will be inactive. For $T/2\le n\le 2T$ maximize
+\begin{equation}\label{04:eq:id-packetmax}
+ \frac1m A^z(\boldsymbol n)+n\big(G_s(r)-\ell_\kappa-D_k(z)\big)-\gamma_k|n-T|
+\end{equation}
+over counts with $1-r_0\le\delta_\gamma$ and over probe coordinates. Here $D_k$ is the barrier of Lemma~\ref{04:lem:cross-inc} with the total number of coordinates, and $\gamma_k\downarrow0$ with $e_k+1/k=o(\gamma_k)$. Comparison at $n=T$ with rounded proportions attaining \eqref{04:eq:id-lambda} and midpoint probes first places the weights in a fixed compact subset of the open simplex by the upper norm bound and $B_s$. On this compact set the unperturbed normalized pressures converge uniformly to $\lambda_\kappa(r)$ by the converging-proportions assertion above and compactness. Consequently, at the maximum,
+\begin{equation*}
+ nD_k(z)+\gamma_k|n-T|+n(\ell_\kappa-\lambda_\kappa(r)-G_s(r))
+ \le T(3e_k+4/k+o_T(1)).
+\end{equation*}
+Thus for large $k$ and then large $T$ both adding and deleting a packet of \emph{each} type are allowed. Every limiting $r$ in this selection maximizes \eqref{04:eq:id-lambda}.
+
+The argument in Lemma~\ref{04:lem:cross-inc} applies at fixed counts on the cube of radius $n^{-2/3}$ around the maximizing $z$. The loss in \eqref{04:eq:id-packetmax} there is $O_k(n^{-1/3})$. Each intermediate system in every single-packet change, with either bond normalization, has normalized pressure within $O(1/n)$ of the central normalized pressure on the enlarged probe box. Indeed old sites can be permuted within their classes, and at most $m$ sites change, each at bounded expected cost at fixed $s,\kappa,m$. Thus the secant bounds give common first derivatives to within $O_k(n^{-1/4})$ and average coordinate second derivatives bounded by $O_k(n^{2/3})$. As in Proposition~\ref{04:bracket}, choose $T$ sufficiently large and one common point of the cube for all systems to give \eqref{04:eq:sz-concentration} for the physical probes and derivative differences $o(\eps^3)$ in every fixed coordinate along the diagonal sequence. The Gaussian variance bound is unchanged as in Section~\ref{04:sec:at}. The extra field coordinates require only agreement of the expected first derivatives. Those derivatives are $\eps^2$ times \eqref{04:eq:at-field}, so the limiting $Q_j$ agree since the $C_j$ agree, all active class weights are positive and $U_j$ tends to the invertible matrix $\beta\sqrt s\, I$.
+
+Let $d_i^+$ and $d_i^-$ be the limiting forward and backward increments of $A^z/m$ for a packet of type $i$, extracted simultaneously. Writing $r$ for the limiting weights at this $\kappa$, comparison with each neighbor in \eqref{04:eq:id-packetmax} gives
+\begin{equation}\label{04:eq:id-adj}
+ d_i^++c_i+B_s(r)+s^2(1/r_i-l-1)\le\ell_\kappa
+ \le d_i^-+c_i+B_s(r)+s^2(1/r_i-l-1).
+\end{equation}
+Indeed the derivative of $nB_s(r)$ in $n_i$ is $B_s(r)+s^2(1/r_i-l-1)$, and the differences have this limit because the weights stay in the interior. The cost of $D_k$ and the localization tends to zero.
+
+\subsection{Passing to one kernel}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{04:prop:id-tilt}]
+All systems in the preceding selection have the same limiting proportions and limiting soft pressure at the chosen $\kappa$. Proposition~\ref{04:tables} with the field extension \eqref{04:eq:at-supp} applies separately to their overlap laws. Thus their common overlap bound has upper limit at most $(3\beta^2/\theta^2+o(1))s$ upon sending $\kappa$ to infinity, by \eqref{04:eq:id-v}. The probe choices are made before this penalty limit. In particular, at fixed $s$ all relevant positive class weights stay bounded below through that limit. There is no required uniform lower bound as $s$ tends to zero.
+
+Apply the two-moment argument of Section~\ref{04:sec:at} to each individual addition with these common data. In \eqref{04:eq:at-marks} the weights $p_j$ are the \emph{bulk} class proportions, regardless of the packet added. In the logarithmic estimate average over the classes in the \emph{added} packet. The uniform field bound on the inner ball gives $m_j/p_j\to0$ and $\kappa\sum |m_j|^2\to0$ as $\kappa\to\infty$. Thus, writing $C_s$ for the common limiting kernel along this extraction, the two increments for packet $i$ after the penalty limit both satisfy
+\begin{equation}\label{04:eq:id-incr}
+ d_i^\pm=\nu_i^s(f_\cdot(C_s+s I))-\frac{\beta^2}4[C_s,C_s]+O_{\beta,\tau,\theta}(s^2).
+\end{equation}
+Here $sI$ denotes a constant kernel. For active sites the field minimization error is $O(s^2)$ by \eqref{04:eq:sz-value-stable} and \eqref{04:eq:at-marks}. The frozen-site calculation gives exactly the zero one-site term. The contraction in the minus ratio uses the bulk kernel, so it is common to all packets.
+
+Take $s\downarrow0$ through a subsequence with $C_s\to C$. The bulk laws tend to $\nu_0$ by \eqref{04:eq:id-v}. The weighted versions of \eqref{04:eq:at-marks} and \eqref{04:eq:at-Q}, with the \emph{bulk} proportions, give
+\begin{equation*}
+ C=\int T_x^*(C)\dd\nu_0(x),\qquad
+ \Lambda=\mathcal L_{\nu_0,C}(I+\Lambda),\quad
+ 0\preceq\Lambda,\quad\Tr\Lambda\le 3\beta^2/\theta^2 .
+\end{equation*}
+In detail, every active class occurs in a packet, so \eqref{04:eq:at-W2} applies at a tag of that class. Weighting its error after unweighting the ratio as in \eqref{04:eq:at-Q} uses $\sum p_j\Tr Q_j=\Tr Q=O(s)$. The frozen classes have $Q_j=0$ and contribute zero. Divide by $s$ and extract $\Lambda=\lim Q/s$ as in Theorem~\ref{04:thm:at-near}. This proves \eqref{04:eq:id-strict} with this same $C$.
+
+In \eqref{04:eq:id-adj} the barrier contribution tends to zero for $i=0$. For every other type it is bounded below by $B_s(r)-s^2(l+1)$, which tends to zero. Since $\ell\to p_L$, \eqref{04:eq:id-incr} gives
+\begin{equation*}
+ p_L=\mathcal J_\beta(\nu_0,C)+L(\nu_0)
+ \ge\mathcal J_\beta(\nu_i,C)+\beta(a_i-e(\nu_i))+L(\nu_i)-\gamma\qquad (i>0).
+\end{equation*}
+
+For the supporting inequality, vary only the coefficient $\beta$ of the Gaussian bonds to $b$, leaving the small field and probes fixed. At the selected systems Gaussian integration by parts in the bonds gives the size limit of the derivative per spin as
+\begin{equation*}
+ \frac{\beta}{2}\left([C_\kappa,C_\kappa]-\E|R_{12}|^2\right)
+\end{equation*}
+where $C_\kappa$ denotes the kernel before the penalty limit. Indeed the derivative is $\beta/N^2$ times the sum over $i<j$ of the Duhamel variance of $Y_i\cdot Y_j$. Expanding both factors, Lemma~\ref{04:lem:sz-words} gives the sum of bilinear squares for the ordered term, and the product measurement gives the overlap square for the subtracted term, with $O(1/N)$ diagonal error. Apply the convex supporting inequality at finite size. At either bond coefficient the small field costs at most $c\sqrt s$ per site, by its expected norm. In the size and penalty limits the zero-field terms equal $R_b$ and $R_\beta$ at the limiting bulk law by the table formula and \eqref{04:refine}. For varying proportions through the penalty limit this follows by compactness for the upper bound and testing the identity table at the varying proportions for the lower bound. Now use \eqref{04:eq:id-v} and send $s$ to zero. This proves the claimed support for each $b$.
+
+Finally send $\gamma$ to zero by compactness. For each competitor the inequality is closed in $C$, as are all other conditions including the supports. The finite intersection property on $\mathcal K_2$ therefore gives one kernel working for all finite competitors. To approximate any law on the slice, partition $K$ into cells of diameter at most $\varepsilon$. In the closure of each occupied cell choose a finite probability distribution matching the conditional moment of $xx^{\mathsf T}$. This is possible by the finite-dimensional convex hull theorem on the compact closure. Combining with the cell masses gives an approximation with the exact second moment. Continuity completes \eqref{04:eq:id-slice-L}. For the second list we have, after cancellation,
+\begin{equation*}
+ \E\big[f_z(C)+l_L(z)+\beta y\cdot z\big]
+ \le\E\big[f_x(C)+l_L(x)+\beta y\cdot x\big]
+\end{equation*}
+for every coupling of $(x,y)\sim\lambda$ with a finitely valued $z$. Quantizing $z$ and using $\E |y|<\infty$ extends the inequality to every coupling. Choose $z$ to be a fixed point of a countable dense subset on the event that this point strictly improves the payoff, and $x$ elsewhere. Each such event is null, giving \eqref{04:eq:lf-L}.
+\end{proof}
+
+\subsection{Removing the tilt}
+
+We use continuity of the sets of laws at prescribed second moment, including at singular matrices.
+
+\begin{lemma}\label{04:lem:id-mom}
+Let $D_n\succeq0$, $\Tr D_n\le1/4$ and $D_n\to D=D_\mu$. There are laws $\mu_n\to\mu$ with $D_{\mu_n}=D_n$.
+\end{lemma}
+
+\begin{proof}
+It suffices to do this along a further subsequence of every subsequence, since one can minimize $W_1$ distance to $\mu$ on each compact slice. These slices are nonempty by diagonalization, putting mass four times each eigenvalue at half the corresponding unit eigenvector and the remainder at zero. Choose ordered orthonormal eigenbases of $D_n$ converging to a basis of $D$. Let $O_n$ be the rotation or reflection taking the limit basis to the $n$th one. There exist $t_n\downarrow0$ with $D_n\succeq(1-t_n)O_nD O_n^{\mathsf T}$, by the ratios on the positive eigenvalues. Enlarge $t_n$ if necessary so that $\Tr D_n-\Tr D\le t_n(1/4-\Tr D)$, automatic at trace $1/4$. For positive $t_n$ the difference of the matrices divided by $t_n$ has trace at most $1/4$. Take a law with this moment at mass $t_n$ and use the image of $\mu$ under $O_n$ at mass $1-t_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{04:top}]
+Take $\theta\downarrow0$ and $\eta=\theta^2$ in Proposition~\ref{04:prop:id-tilt}. Along a subsequence the chosen laws, field laws and kernels converge to some $\nu,\lambda,C$ by compactness. The field law at the limit is a field law at $\nu$ by \eqref{04:eq:lf-real} and the diagonal argument above. Since $l_L$ tends to zero uniformly, \eqref{04:eq:lf-L} passes to \eqref{04:eq:lf-max} by continuity. Indeed its nonnegative gap from the maximum is bounded by two times the change of the payoff in uniform norm at fixed $(x,y)$, and the limiting gap is continuous. By uniform smallness of $L$, $\nu$ attains \eqref{04:value}. Comparison with any maximizer $\mu$ there gives $\theta d(\nu_0)\ge\theta d(\mu)-2\eta\|g\|_\infty$ at the tilted law, so $d(\nu)$ is maximal. Lemma~\ref{04:lem:id-mom} allows testing any law of second moment $D_\nu$ along the varying slices. Use continuity of the one-spin data at the sphere, compactness and the finite-dimensional range approximation for the integral of $T_x^*(C)$ to pass to the limit in \eqref{04:eq:id-slice-L}--\eqref{04:eq:id-strict}. The spectral radius is continuous here by self-adjointness on a finite-dimensional space. Add $b e(\nu_0)$ to the residual supporting inequality and use the variational formula at $b$, then take the same limit. This gives \eqref{04:eq:id-sub}.
+\end{proof}
+
+\subsection{The classical field and the derivative at time zero}\label{04:sec:lf-sum}
+
+The local maximizing condition in \eqref{04:eq:lf-max} determines the limiting classical field as a function of the mean. For any $x$ in the open ball, with $M_C=\int_0^1 C(u)\dd u$, the translation of the pair insertions gives
+\begin{equation}\label{04:eq:lf-shift}
+ F_x(C,h)=F_0(C,h-\beta^2 M_C x)-h\cdot x+\tfrac{\beta^2}2 x^{\mathsf T}M_C x.
+\end{equation}
+Indeed each scalar factor $-x$ in a pair leaves a linear mark after integration, or a scalar term if both factors are scalar. The two possible linear marks integrate to the same field by time reflection. Regrouping is justified by absolute convergence. At $h=h_x(C)$ the field derivative of $F_0$ on the right is $x$, so differentiating the optimized value yields $\nabla_x f_x(C)=-h_x(C)$. Furthermore $f_x(C)\ge S(x)$ by \eqref{04:eq:sz-tr-bds} and $f_x(C)=0$ at the sphere. Against any finite $y$ the gain in entropy on moving a pure mean slightly inwards dominates the linear loss. Hence the maximum in \eqref{04:eq:lf-max} is attained in the open ball. We obtain
+\begin{equation}\label{04:eq:lf-h}
+ h_x(C)=\beta y\quad\lambda\text{-almost surely},\qquad
+ \int x\cdot h_x(C)\dd\nu(x)=2\beta e(\nu),\qquad
+ \int |h_x(C)|^2\dd\nu(x)\le4\beta^2 d(\nu).
+\end{equation}
+In particular the law of $(x,\beta^{-1}h_x(C))$ under $\nu$ is realized by near maximizing classical assignments. In the uncentered one-spin variables this is the equation
+\begin{equation*}
+ x=\nabla_h F_0(C,\beta y-\beta^2 M_C x).
+\end{equation*}
+
+\begin{proposition}\label{04:prop:lf-sum}
+For the same selection as in Theorem~\ref{04:top},
+\begin{equation}\label{04:eq:lf-sum}
+ -(\Tr C)'(0+)=2\beta e(\nu)+\beta^2[C,C].
+\end{equation}
+Thus at every point of differentiability $p'(\beta)=-(\Tr C)'(0+)/(2\beta)$.
+\end{proposition}
+
+\begin{proof}
+We give the calculation at one spin. Use $\langle\cdot\rangle$ for normalized ordered marks at $(x,C,h)$ with $h=h_x(C)$. Replacing the two centered marks in $\Tr T_x^*(C)(u)$ by uncentered ones adds the constant $|x|^2$. In the resulting sum $\sum_a\langle S^a(u) S^a(0)\rangle$ move the first mark from $0+$ to $u$. Between consecutive marks of the series its derivative replaces it by $[S^a,h\cdot Y_x]_{\rm op}$, where $[A,B]_{\rm op}=AB-BA$. At a crossing of $Y_x^b$ the jump replaces the two marks by $[S^a,Y_x^b]_{\rm op}$. At $0+$ the derivative between marks therefore contributes $-h\cdot x$, by
+\begin{equation*}
+ \sum_a [S^a,S^b]_{\rm op}S^a=-S^b .
+\end{equation*}
+For a crossing at time $v\in(0,u)$ the paired mark has time $t$ and the coefficient is $C^{be}(v-t)$ when the crossed mark is the first of the pair. The second orientation gives the same contribution after exchanging the indices. In degree $k$ there are $2k$ choices, leaving $k-1$ pairs. Divide by $u$ and let $u\downarrow0$. The crossing contribution summed over the series is
+\begin{equation*}
+ -\beta^2\sum_{b,e}\int_0^1 C^{be}(-t)\langle Y_x^e(t) S^b(0)\rangle\dd t
+ =-\beta^2[C,T_x^*(C)] .
+\end{equation*}
+Here the marks at $0+$ and zero have become adjacent, $\langle Y_x^e\rangle=0$, and $C^{be}(-t)=C^{eb}(t)$.
+
+For justification, write the change of each ordered trace as the integral of its derivative on the intervals between marks plus the sum of its jumps. In each jump integral put $v=ur$. For almost all remaining times the marks have a definite order as $u\downarrow0$ and the translated kernels converge, by continuity off the integers. The normalized trace of a word in the free field is bounded by the product of the mark norms by Schatten H\"older and \eqref{04:eq:sz-tr-bds}. The majorant after division by $u$ is bounded in degree $k$ by $c(1+|h|+k)c_\beta^k/k!$ using the uniform bound on the kernel. Thus the calculation is justified by dominated convergence, also after averaging over $\nu$ by \eqref{04:eq:lf-h}. Now \eqref{04:eq:id-fixed} and \eqref{04:eq:lf-h} give \eqref{04:eq:lf-sum}. The assertion about $p'$ follows from \eqref{04:eq:id-sub}.
+\end{proof}
+
+\subsection{Bounds using only classical and one-spin data}\label{04:sec:id-bounds}
+
+The preceding argument places the value in a compact set specified without $R_\beta$. We give additional tests which restrict this set. Write $\mathsf S_\nu=\int S(x)\dd\nu(x)$. Use the physical kernel set $\mathcal K_2$ of Section~\ref{04:sec:sz-analytic}. Let $\mathcal B_\beta$ consist of all $(\nu,C)$ satisfying \eqref{04:eq:id-fixed}, the comparison
+\begin{equation}\label{04:eq:id-globaltest}
+ \mathcal J_\beta(\nu,C)\ge\mathcal J_\beta(\mu,C)\qquad(D_\mu=D_\nu),
+\end{equation}
+and the following tests. First require that there exist a probability law $\lambda$ of $(x,y)$ with first marginal $\nu$ satisfying \eqref{04:eq:lf-en}, \eqref{04:eq:lf-max} and \eqref{04:eq:lf-thin} for every coupling with $z\in K$ and every $q\in[0,1]$. We do not require realizability as a field law for this test. Existence of a witness is closed under limits of pairs. Indeed the second moment bound gives $W_1$ compactness. To pass \eqref{04:eq:lf-thin} to a limit, couple the approximating pairs to the limiting pair in $W_1$ and append $z$ conditionally on the latter as in the proof of that inequality. Equation~\eqref{04:eq:lf-h} and Proposition~\ref{04:prop:lf-sum} up to the identity \eqref{04:eq:lf-sum} apply to every such candidate by the same proofs.
+
+The entropy test at the selected slope is
+\begin{equation}\label{04:eq:id-entropy}
+ 0\le F_\nu(C)-\frac{\beta^2}2[C,C]\le \mathsf S_\nu .
+\end{equation}
+Another test uses a classical trial for each continuous function $v:K\to\R^3$ with $x\pm v(x)\in K$. Set $D_v=\int v(x)v(x)^{\mathsf T}\dd\nu(x)$ and require
+\begin{equation}\label{04:eq:id-sign}
+ F_\nu(C)\ge \int\frac{S(x+v(x))+S(x-v(x))}2\dd\nu(x)
+ +\frac{2\beta}3\sqrt{\frac2\pi}\int\sqrt{v(x)^{\mathsf T}D_v v(x)}\dd\nu(x).
+\end{equation}
+
+The last test controls the approach to the boundary. For every $t\in(0,1)$ require
+\begin{equation}\label{04:eq:id-inward}
+ \int \big(S((1-t)x)-S(x)\big)\dd\nu(x)
+ \le\beta(2t-t^2)\left(e(\nu)+\frac{\beta}2[C,C]\right).
+\end{equation}
+
+\begin{proof}[Verification of the tests]
+The proof of Theorem~\ref{04:top} gives $R_\beta(\nu)=F_\nu(C)$ and $\beta[C,C]/2\in\partial_b R_b(\nu)|_{b=\beta}$. Here the subdifferential is in the scalar variable $b$. The entropy in the constrained problem per site lies in $[0,\mathsf S_\nu]$ by subadditivity. Thus the residual lies between $b e^{\rm c}(\nu)$ and $b e^{\rm c}(\nu)+\mathsf S_\nu$ by Proposition~\ref{04:prop:sz-zero-temperature} and the same entropy argument. The support at zero gives the upper bound in \eqref{04:eq:id-entropy}. Sending $b$ to infinity bounds the slope by $e^{\rm c}(\nu)$ and gives the lower bound.
+
+For \eqref{04:eq:id-sign}, approximate $\nu$ by finite laws and apply \eqref{04:refine} to the equal split $x\pm v(x)$, using the product trial at its child. At fixed finite law first use rational weights and repeat a fixed packet of these proportions. Process the sites in order, choosing at site $i$ the sign of
+\begin{equation*}
+ \sum_{j<i}J_{ij}\varepsilon_j\,v(x_i)\cdot v(x_j)
+\end{equation*}
+as $\varepsilon_i$, using an independent fair sign in a tie. Conditionally on the previous choices and exposed edges, the sum is Gaussian with variance $N^{-1}\sum_{j<i}(v(x_i)\cdot v(x_j))^2=(i/N)v(x_i)^{\mathsf T}D_vv(x_i)+O(1/N)$ for this fixed packet. The sign is conditionally fair. The expected energy is the sum of expected absolute values times $\beta/N$, giving the stated coefficient by integration of $\sqrt{2t/\pi}$ over $[0,1]$. Along sizes with even counts, the expected fraction of signs requiring adjustment for equal counts tends to zero. The cost vanishes by \eqref{04:eq:sz-classmatch} and Cauchy--Schwarz. Passing through rational approximations and then to all laws proves \eqref{04:eq:id-sign} by continuity.
+
+To prove \eqref{04:eq:id-inward} put $\nu_t=\mathcal L((1-t)x)$ for $x\sim\nu$. Independently replace each site by the maximally mixed spin with probability $t$. The means scale by $1-t$ and the off-site covariances by $(1-t)^2$, preserving the cap. The increase of entropy is at least the sum of the individual marginal increases. Indeed the difference between the sum of the marginal entropies and the full entropy is the relative entropy to the product of the marginals, which decreases under the product channel by Lemma~\ref{03:processing}. At finite size apply this channel to the maximizing state at coefficient $b=\beta(1-t)^2$, then pass to the limit. This gives
+\begin{equation*}
+ R_\beta(\nu_t)\ge R_b(\nu)+\int (S((1-t)x)-S(x))\dd\nu(x).
+\end{equation*}
+Since $e(\nu_t)=(1-t)^2e(\nu)$, the support for $R_b(\nu)$ and optimality of $\nu$ yield \eqref{04:eq:id-inward}.
+\end{proof}
+
+In addition to \eqref{04:eq:id-entropy}--\eqref{04:eq:id-inward}, impose
+\begin{equation*}
+ \mathcal J_\beta(\nu,C)\ge\max_\mu\{\beta e(\mu)+\mathsf S_\mu\},
+\end{equation*}
+which holds for the selected pair by the product trial. All the conditions are closed by Lemma~\ref{04:lem:id-mom} and continuity. Consequently
+\begin{equation}\label{04:eq:id-bd}
+ \min_{\mathcal B_\beta}\mathcal J_\beta\le p(\beta)\le\max_{\mathcal B_\beta}\mathcal J_\beta .
+\end{equation}
+Both extrema exist and involve no constrained quantum limit.
+
+\paragraph{The second moment is determined by the centered kernel.}
+For every pair in $\mathcal B_\beta$, divide \eqref{04:eq:id-inward} by $t$ and use Fatou's lemma on the nonnegative integrand. The derivative at zero of $S((1-t)x)$ equals $2|x|\operatorname{arctanh}(2|x|)$ in the open ball and is infinite at the sphere. Thus $\nu(\partial K)=0$. At any interior $x$, the right limit at time zero of $T_x^*(C)$ is the equal-time expectation of $Y_x^aY_x^b$, by dominated convergence in the marked series. Its real part is $I/4-xx^{\mathsf T}$ by the Pauli anticommutation relations and the prescribed mean. Apply dominated convergence once more in \eqref{04:eq:id-fixed}, taking the continuous representative on $(0,1)$. We obtain
+\begin{equation}\label{04:eq:id-D}
+ D_\nu=\frac14 I-\operatorname{Re} C(0+).
+\end{equation}
+In particular if a kernel is the same for two candidate pairs, their values are equal by \eqref{04:eq:id-globaltest}. The unresolved selection can therefore be phrased solely in terms of which centered kernel supplies the value.
+
+\begin{corollary}\label{04:cor:lf-one}
+Let $\mathcal C_\beta$ be the projection of $\mathcal B_\beta$ onto its kernel coordinate. On this nonempty compact set define
+\begin{align}
+ D(C)&=I/4-\operatorname{Re} C(0+),\nonumber\\
+ \mathcal P_\beta(C)&=
+ \max_{\mu:\,D_\mu=D(C)}
+ \left\{\beta e(\mu)+\int f_x(C)\dd\mu(x)\right\}
+ -\frac{\beta^2}4[C,C].\label{04:eq:lf-value}
+\end{align}
+The maps $D$ and $\mathcal P_\beta$ are continuous there in the $L^2$ topology. The pressure belongs to $\mathcal P_\beta(\mathcal C_\beta)$. Each kernel in this set of trials satisfies
+\begin{equation}\label{04:eq:lf-chib}
+ 0\preceq\beta M_C\preceq I,\qquad
+ 0\le [C,C]\le \tfrac14\Tr M_C\le \frac{3}{4\beta}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+On the compact set of pairs the moment and score are continuous and constant on each fiber by \eqref{04:eq:id-D} and \eqref{04:eq:id-globaltest}. This gives both continuities by subsequence extraction, without assuming continuity of endpoint evaluation on all of $\mathcal K_2$. The selected pair gives the asserted membership. For a unit vector $v$, testing the stability operator on $vv^{\mathsf T}$ gives
+\begin{equation*}
+ \beta^2(v^{\mathsf T}M_Cv)^2\le
+ \beta^2\int(v^{\mathsf T}\chi_x(C)v)^2\dd\nu(x)\le1,
+\end{equation*}
+by the fixed point identity and Jensen's inequality. Each spectral mode is positive semidefinite and its real part is bounded above in matrix order by its real part at zero. Thus $0\preceq\operatorname{Re} C(u)\preceq I/4$. Pointwise, $\sum_{a,b} C^{ab}(u)^2=\Tr(C(u)C(u)^{\mathsf T})\ge0$ as the trace of a product of positive semidefinite matrices. It is at most $\Tr((\operatorname{Re} C(u))^2)$. Integration proves \eqref{04:eq:lf-chib}.
+\end{proof}
+
+For a further restriction across temperatures, every selected pair must satisfy
+\begin{equation*}
+ \mathcal J_\beta(\nu,C)+(b-\beta)\left(e(\nu)+\tfrac\beta2[C,C]\right)
+ \le\max_{(\mu,A)\in\mathcal B_b}\mathcal J_b(\mu,A)
+ \qquad(b>0)
+\end{equation*}
+by \eqref{04:eq:id-sub}. The main unresolved issue is whether the value can be selected using classical and one-spin data alone. In particular, equality of the two extrema in \eqref{04:eq:id-bd} would suffice. We have no proof of that equality.

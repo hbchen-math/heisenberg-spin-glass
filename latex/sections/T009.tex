@@ -1,0 +1,121 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\title[One vector for all polynomials]{One random vector for a whole polynomial subspace and the Heisenberg pressure}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T009}\par\smallskip
+{\raggedright\Large\bfseries One random vector for a whole polynomial subspace and the Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A random product of Haar unit vectors in $b$ blocks reproduces all tracial squared polynomial norms of a Hermitian matrix up to logarithmic error of order $b+\log(k+1)$ at degree $k$. The estimate holds for the entire subspace, including polynomials chosen after observing the vector. A partition by the polynomial evaluation kernel and bounded variation of a rational function replace a net of coefficient vectors. For the common-bond spin glass this gives an all-temperature formula from one Lanczos run with only polynomially many random coordinates in its starting vector.
+\par\endgroup\smallskip
+
+\section{Uniform comparison}
+Let $\mathcal H=\bigotimes_{i=1}^b\mathbb C^{d_i}$ and $v=\bigotimes_i v_i$ with independent uniform complex unit vectors. Let $X$ be Hermitian, independent of $v$. Write $\tau$ for normalized trace and $\mu,\mu_v$ for the spectral laws of $X$ under $\tau$ and the unit vector $v$. One can replace both laws by their symmetrizations. More generally the proof works for any finitely supported positive operator valued measure on the real line, of total mass $I$.
+
+\begin{theorem}\label{th:all}
+For each integer $k\ge0$ and $0<\delta<1$, with probability at least $1-\delta$ the following holds for all complex polynomials $q$ of degree at most $k$:
+\begin{equation}\label{eq:both}
+ \tfrac12 e^{-L}\int|q|^2\dd\mu
+ \le\int |q|^2\dd\mu_v\le
+ 2 e^L\int|q|^2\dd\mu,\qquad
+ L=b\log\pi+2\log(400(k+1)^2/\delta).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each fixed positive semidefinite $A$ of positive trace, set $Y=v^*Av/\tau A$. Then
+\[
+ \E Y=1,\qquad \E Y^{-1/2}\le\pi^{b/2}.
+\]
+In one block, convexity in the normalized eigenvalues reduces the upper bound to a rank-one projection. For complex dimension $d$ its normalized negative half moment is
+$\sqrt\pi\,\Gamma(d)/(\sqrt d\,\Gamma(d-1/2))\le\sqrt\pi$
+by the beta density and log convexity of the gamma function. Dimension one is immediate. Conditioning successively gives the product bound by taking a normalized partial trace at each step. One may first add a small multiple of $I$.
+
+
+Choose an orthonormal basis of the polynomial space in $L^2(\mu)$ by degrees, say $P_0,\dots,P_{r-1}$ with $r\le k+1$. Take real representatives. Put
+\[
+ K(t)=\sum_{j<r}P_j(t)^2,\qquad \dd\xi=K\dd\mu,\qquad
+ \dd\xi_v=K\dd\mu_v .
+\]
+Both laws are supported on the same finite set up to deleting points of zero vector mass. We have $K\ge1$ and $\xi(\R)=r$. Partition the ordered support into at most $100r^2$ consecutive cells as follows. Make each atom of $\xi$ larger than $a=1/(16r)$ a singleton. In each remaining run, end a cell when the mass first reaches $a$, leaving possibly a last shorter cell. These cells have mass at most $2a$. There are at most $r/a$ heavy atoms, at most $r/a$ completed cells, and at most $1+r/a$ shorter cells.
+
+Each ratio $\xi_v(I)/\xi(I)$ is of the above form $Y$ for the positive operator obtained by integrating $K$ on the cell $I$. Markov's inequality and a union bound put all these ratios between $e^{-L}$ and $e^L$ except on a set of probability at most $100r^2(e^{-L}+\pi^{b/2}e^{-L/2})\le\delta$.
+
+Now normalize $\int|q|^2\dd\mu=1$, replacing $q$ if necessary by its degree $<r$ representative on the support. The rational function $w=|q|^2/K$ lies between zero and one on the entire real line by Cauchy--Schwarz. It has total variation at most $4r$ since its derivative either vanishes identically or has numerator of degree at most $4r-5$ when $r\ge2$. Hence
+\[
+ \sum_I\xi(I)\operatorname{osc}_I w\le 2a\cdot4r\le1/2,
+ \qquad \int w\dd\xi=1 .
+\]
+Singletons cause no error. The lower and upper sums against $\xi_v$ now give \eqref{eq:both} simultaneously. Zero tracial norm is immediate.
+\end{proof}
+
+The block cost is meaningful. At fixed dimension $d\ge2$ in all blocks use a product rank-one projection for $X$ and $q(t)=t$. The log ratio is a sum of independent copies of $\log(d|v_{1,1}|^2)$ with strictly negative finite mean by strict Jensen. Thus one cannot drop an error linear in $b$ in general. This example concerns the uniform matrix statement.
+
+
+\section{One spectrum for the glass}
+For independent real standard Gaussian bonds let
+\[
+ X_n=n^{-3/2}\sum_{i<j}G_{ij}\sigma_i\cdot\sigma_j,\qquad g=\beta/4.
+\]
+For $n\ge2$ use blocks of $\lceil\log_2 n\rceil$ spins, with a smaller last block allowed. This takes $O(n^2)$ complex Gaussian coordinates to generate the unit factors. Form the Jacobi matrix $J^v_k$ for the symmetrized spectral law of $X_n$ under $v$ by ordinary Lanczos on $X_n\oplus(-X_n)$ starting at $(v,v)/\sqrt2$.
+
+\begin{corollary}
+Under the tracial inputs of \textup{[\BookPlace{T004}{T004}, \BookPlace{T005}{T005}]}, let $k/n\to t$ with finite $t>\sqrt{2gE\log2}/\pi$ with the limiting spectral edge $E$ or its upper bound $3\sqrt{\log2}$. Write $\lambda_j$ for the eigenvalues of $J^v_k$. Almost surely, for the physical pressure with ordinary trace,
+\[
+ P(g)=\log2+\lim_n\frac1n
+ \log\frac{\sum_{j=1}^k a_j e^{ng\lambda_j}}{\sum_{j=1}^k a_j},
+ \qquad a_j=\prod_{i\ne j}|\lambda_i-\lambda_j|^{-2}.
+\]
+Also $\log2+n^{-1}\log(e^{ngJ^v_k})_{11}\to P(g)$.
+\end{corollary}
+\begin{proof}
+With $\delta=n^{-3}$ the preceding theorem and Borel--Cantelli give an $e^{o(n)}$ comparison on every polynomial space of degree at most a fixed multiple of $n$, simultaneously by a countable intersection. On this same event the tracial and vector measures have the same interval rates along any subsequence as used in \textup{[\BookPlace{T005-s2}{T005}, Section 2]}. Indeed apply the single positive operator estimate to the mass of each rational open interval, again with summable error probability and then a countable intersection. Zero tracial probabilities are automatically zero. Each eigenspace has positive vector mass almost surely by the negative moment estimate, including after symmetrization.
+
+Consequently the compact support, the subsequential rate $J$, the exponential bounds on open and closed sets and the polynomial evaluation inequality of \textup{[\BookPlace{T005-s2}{T005}, Section 2]} all hold unchanged. In particular the latter follows from \eqref{eq:both} and the corresponding estimate on the actual trace of \textup{[\BookPlace{T004}{T004}]}. The deterministic weighted polynomial arguments of \textup{[\BookPlace{T005-s3}{T005}, Sections 3 onward]} use precisely these inputs and apply to the vector laws, including the node separation and barycentric weight estimates. This gives the assertions. It is important here that the polynomial comparison holds also for the orthogonal polynomials produced by the vector itself.
+\end{proof}
+
+
+\section{An explicit check at finite size}
+For computation at one temperature, use instead the original unsymmetrized $X$ with any known bound $R\ge\|X\|_{\op}$. Let $\widetilde J_k$ be the Jacobi compression for the vector law, stopping at exact termination if necessary. Take $2k\ge4ngR$ and $k\ge1$. Then with probability at least $1-\delta$,
+\[
+ \left|\frac1n\log\Tr e^{ngX}
+ -\frac1n\log\dim\mathcal H-\frac1n\log(e^{ng\widetilde J_k})_{11}\right|
+ \le\frac{b\log\pi+2\log(2/\delta)+\log2}{n}.
+\]
+Indeed, the single-operator estimate applies to $e^{ngX}$. On $[-R,R]$ approximate $e^{ngx}$ by
+\[e^{-ngR}\sum_{j=0}^{2k-1}(ng(x+R))^j/j!.\]
+Its relative error is a Poisson upper tail at $2k$ with mean at most $k$, hence at most $1/2$ by Markov. Its integral is identical for the vector and compressed measures by quadrature, so the two exponential integrals differ by a factor at most two. At termination they agree exactly. For the spin glass one may use $R=3\|W\|_{\op}/2$ with $W_{ij}=G_{ij}/\sqrt n$ off the diagonal and $W_{ii}=0$, by the spin Gram bound.
+
+This estimate concerns one finite-volume trace. In exact arithmetic each exchange uses $\sigma_i\cdot\sigma_j=2\,\mathrm{Swap}_{ij}-I$, hence a direct matrix-vector product costs $O(n^2 2^n)$ with $O(2^n)$ working memory. The number of random parameters in the initial vector is polynomial but a propagated vector may require exponential storage. Neither the estimates nor the barycentric formula imply numerical stability in floating point. The accompanying script uses reorthogonalization for small tests.
+
+
+\end{document}

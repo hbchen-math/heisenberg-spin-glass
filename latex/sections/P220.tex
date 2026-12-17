@@ -1,0 +1,258 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{I_3}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\wh}{\widehat}
+\newcommand{\hnote}[1]{\texttt{Heisenberg\_#1.tex}}
+\title[Rotations of a one-spin trace]{Continuous rotation symmetries of the static Pauli trace determine the same symmetries of its thermal kernel}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P220}\par\smallskip
+{\raggedright\Large\bfseries Continuous rotation symmetries of the static Pauli trace determine the same symmetries of its thermal kernel\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a spin one-half in a constant field with an ordered pair interaction, we prove that each one-parameter group of rotations preserving the partition function on all fields preserves the interaction at every time separation. In particular, a radial terminal log trace implies that the full thermal kernel is real and scalar, even for complex Hermitian kernels. We use large real fields and moments in the field direction. The leading terms at a given angular degree are sums over cycles of the Fourier coefficients of the symmetric part of the kernel. After recovering its symmetry we use azimuthal Fourier coefficients to treat the skew part. The proof requires no stationary equations.
+\par\endgroup\smallskip
+
+
+\section{Statement and application}\label{sec:statement}
+
+Write $\T=\R/\Z$ with normalized Lebesgue measure. Let $K$ be a bounded Hermitian $3\times3$ matrix function on $0<t<1$, continuous there with one-sided limits at both endpoints and satisfying $K(1-t)=K(t)\tp$. We identify it with a kernel on the circle up to values at zero. Write
+\begin{equation}\label{eq:decomp}
+ K(t)=A(t)+\ii [b(t)]_\times,\qquad [b]_\times v=b\times v,
+\end{equation}
+where $A$ is real symmetric and even and $b$ is a real odd vector function. The periodic extension of $A$ is continuous. We allow a jump of $b$ at zero. This includes physical kernels of the form
+\begin{equation*}
+ K(t)=\int_\R e^{t\omega}\mu(\mathrm d\omega)\quad\text{with}\quad \mu(-\mathrm d\omega)=e^\omega\mu(\mathrm d\omega)\tp
+\end{equation*}
+for a finite positive Hermitian matrix measure $\mu$. Indeed the symmetry gives finite integrals with weights $1$ and $e^\omega$, which dominate all the integrals on the closed interval.
+
+Let $\s=(\sigma^1,\sigma^2,\sigma^3)$ be the Pauli matrices, with $\sigma^3=\operatorname{diag}(1,-1)$ and $\sigma^1+\ii\sigma^2$ twice the upper off-diagonal matrix unit. Fix $s=g^2>0$. We denote the ordinary one-spin trace by $\cZ_K(h)=2Z_g(K,h)$ for $h\in\R^3$. In the ordered exponential its field is $h\cdot\s$ and its pair term is
+\begin{equation}\label{eq:pair}
+ \frac{s}{2}\int_{\T^2}\sum_{a,c=1}^3 K^{ac}(t-u)\sigma^a(t)\sigma^c(u)\dd t\dd u .
+\end{equation}
+Precisely, at order $l$ in the pair term integrate $l$ copies of \eqref{eq:pair} with factor $1/l!$. For each integrand put all $2l$ marks in decreasing time order, insert $e^{v h\cdot\s}$ in every gap of length $v$, and take the trace. The order zero term is $2\cosh|h|$. The absolute sum is bounded by $2e^{|h|}\exp(9s\|K\|_\infty/2)$, with the maximum entry norm in this bound. In all complex products below, the transpose and the dot product are bilinear.
+
+\begin{theorem}\label{th:rotation}
+Let $(R_\theta)_{\theta\in\R}$ be the rotations about a fixed unit vector in $\R^3$. Then
+\begin{equation}\label{eq:invariance}
+ \cZ_K(R_\theta h)=\cZ_K(h)\quad\text{for all }h\in\R^3,\ \theta\in\R
+\end{equation}
+if and only if $R_\theta K(t)R_\theta\tp=K(t)$ for all $0<t<1$ and $\theta\in\R$. In particular, $\cZ_K$ is radial if and only if $K(t)=k(t)\Id$ for a real even scalar function $k$.
+\end{theorem}
+
+The forward implication in \eqref{eq:invariance} from a symmetry of the kernel to a symmetry of the trace follows by a simultaneous unitary conjugation of all Pauli matrices. The inverse implication determines the symmetry from the dependence on a static field. We prove it in Sections~\ref{sec:real} and~\ref{sec:skew} after giving the expansion and the cycle identities. One obtains additional information even in the absence of a symmetry. For every $\zeta\in\CC^3$ with $\zeta\cdot\zeta=0$, the trace determines the multiset of nonzero values of $\zeta\tp\wh A_j\zeta$ for $j\in\Z$, where $\wh A_j=\int_\T e^{-2\pi\ii jt}A(t)\dd t$.
+
+\begin{corollary}\label{cor:radial}
+Suppose $C-d\Id$ is a physical kernel and the function $h\mapsto\log(2Z_g(C-d\Id,h))$ is real and radial. Then $C$ is a real scalar kernel. Under the assumptions of \textup{[\BookPlace{P141-t1.1}{P141}, Theorem 1.1]}, if one original label satisfies the radial criterion there, all the thermal kernels in its sample are real scalar kernels almost surely.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:rotation} to $K=C-d\Id$ for every axis. For the second assertion, the cited result gives the radial criterion simultaneously on every label if it holds on one of them, with a physical kernel $C_i-d_i\Id$ and radial terminal log trace for each $i$. Apply the first assertion on that event.
+\end{proof}
+
+This strengthens the thermal conclusion on the regular event of \textup{[\BookPlace{P151-t1.1}{P151}, Theorem 1.1]} as well. Different scalar functions $k$ have the same rotation group. The argument below does not identify a scalar kernel from the radial values of its trace.
+
+\section{The field expansion}\label{sec:expansion}
+
+\subsection{Reduction to scalar integral}\label{sec:integral}
+
+Put $\bar A=\int_\T A(t)\dd t$. For every real unit vector $n$,
+\begin{equation}\label{eq:tail}
+ \lim_{r\to\infty}e^{-r}\cZ_K(rn)=\exp\big(s n\tp\bar A n/2\big).
+\end{equation}
+Indeed in an eigenbasis of $n\cdot\s$ each normalized gap propagator $e^{-rv}e^{rvn\cdot\s}$ converges for $v>0$ to the projection onto the positive eigenvector. All gap lengths are positive almost everywhere at each fixed order. The resulting expectation of a mark $\sigma^a$ in that vector is $n_a$. The absolute sum bound after normalization permits dominated convergence, which gives \eqref{eq:tail}.
+
+Consequently $\bar A$ is determined by the trace, and \eqref{eq:invariance} implies $R_\theta\bar A R_\theta\tp=\bar A$. Choose $c$ such that $G=c\Id-\bar A\succeq0$. With $Y$ centered real Gaussian of covariance $sG$ we have
+\begin{equation}\label{eq:constant}
+ \cZ_{K+G}(h)=\E\cZ_K(h+Y).
+\end{equation}
+To see this, expand the constant field $Y\cdot\s$ by time-ordered insertions. Pairing its marks by the Gaussian moment formula gives precisely the additional constant kernel $G$ in \eqref{eq:pair}. The series with field insertions is integrable in absolute value by the bound in Section~\ref{sec:statement} multiplied by $\exp(\sum_a|Y_a|)$. Thus the trace of $K+G$ is known and has the same specified rotation symmetry. Subtracting $G$ preserves this symmetry of the kernel. We may henceforth assume
+\begin{equation}\label{eq:scalar}
+ \int_\T K(t)\dd t=\bar A=c\Id .
+\end{equation}
+Only the zeroth Fourier coefficient has changed under this reduction.
+
+\subsection{Down intervals}\label{sec:arcs}
+
+Choose an oriented orthonormal basis $(e,f,n)$ and put $y_+=e-\ii f$ and $y_-=e+\ii f$. In a suitable eigenbasis of $n\cdot\s$, the coefficient vectors of the diagonal matrix $\sigma^3$ and of the raising and lowering matrix units in $\s$ are $n,y_+,y_-$, respectively. The argument uses the same expansion into oriented flips as \textup{[\BookPlace{P014-t2.1}{P014}, Lemma 2.1]}, allowing mixed longitudinal and transverse entries of $K$.
+
+For $l\ge1$, let $\mathcal D_l$ consist of $v=(v_1,\ldots,v_l)\in\T^l$ and $z=(z_1,\ldots,z_l)\in(0,1)^l$ such that the positively oriented arcs $[v_i,v_i+z_i]$ are disjoint on the circle. Discarding coincidences at endpoints does not affect any integral. Write $D$ for their union and $x=\sum_i z_i$. The endpoints are indexed by $\alpha=(i,\pm)$, with
+\begin{equation*}
+ t_{i,-}=v_i,\qquad t_{i,+}=v_i+z_i,\qquad\text{and}\qquad y_{i,\pm}=y_\pm.
+\end{equation*}
+For a partial matching $P$ of these $2l$ endpoints let $U(P)$ be the set of unmatched endpoints. Define
+\begin{align}
+ L(n,D)&=2s\int_{D^2} n\tp A(t-u)n\dd t\dd u,\notag\\
+ W(n,v,z)&=\sum_P\prod_{\{\alpha,\gamma\}\in P}s\,y_\alpha\tp K(t_\alpha-t_\gamma)y_\gamma
+ \prod_{\alpha\in U(P)}\left(-2s\int_D y_\alpha\tp K(t_\alpha-u)n\dd u\right).
+ \label{eq:weight}
+\end{align}
+The pair factor is independent of its ordering by the transpose condition. Each endpoint vector occurs once, so changing $(e,f)$ by a rotation in their plane does not affect a summand.
+
+\begin{lemma}\label{le:expansion}
+Under \eqref{eq:scalar}, for $r\ge0$ we have
+\begin{equation}\label{eq:expansion}
+ e^{-r-sc/2}\cZ_K(rn)=1+e^{-2r}+\sum_{l\ge1}\frac1{l!}\int_{\mathcal D_l} e^{-2rx-2scx+L(n,D)} W(n,v,z)\dd v\dd z .
+\end{equation}
+For fixed $m\ge1$ the sum over $l>m$ is $O(r^{-m-1})$ as $r\to\infty$, uniformly in $n$ and the frame.
+\end{lemma}
+
+\begin{proof}
+In the expansion of the trace, every nonzero cyclic word of matrix units alternates between raising and lowering. In increasing time the spin is down on the intervals starting at a lowering and ending at the next raising. Between the flips its diagonal value is $a(t)=1-2\mathbf1_D(t)$, and the field exponent is $r(1-2x)$. If there are no flips both constant configurations are present.
+
+To count the terms, one may write the order-$j$ integral over $2j$ labelled marks as the sum over their perfect matchings with weight $1/(2j)!$ and factor $sK$ per pair. The number of matchings is $(2j)!/(2^j j!)$, and the symmetry of the integrated variables recovers \eqref{eq:pair}. Keeping the $2l$ transverse marks, pair some of them with one another. Each remaining transverse mark is paired with a diagonal mark, giving the factor
+\begin{equation*}
+ s\int_\T y_\alpha\tp K(t_\alpha-u)n\,a(u)\dd u=-2s\int_D y_\alpha\tp K(t_\alpha-u)n\dd u
+\end{equation*}
+by \eqref{eq:scalar} and $y_\alpha\tp n=0$. All pairs of remaining diagonal marks sum to the exponential with exponent
+\begin{equation*}
+ \frac{s}{2}\int_{\T^2}a(t)a(u)n\tp A(t-u)n\dd t\dd u=\frac{sc}{2}-2scx+L(n,D).
+\end{equation*}
+In detail, with $q$ unmatched transverse marks and $j'$ diagonal pairs there are $(q+2j')!/(2^{j'}j'!)$ ways to match the diagonal marks to the prescribed singles and to one another. Their factorial cancels, leaving the exponential series. The $2l$ transverse marks have factor $1/(2l)!$. Choosing which $l$ are lowerings gives factor $1/(l!)^2$. Each lowering has a unique next raising, and summing over the $l!$ assignments of raising labels leaves $1/l!$. Passing from the times of these raisings to the lengths $z_i$ preserves Lebesgue measure on each ordering region. This proves \eqref{eq:expansion} by absolute convergence of the expanded ordered series.
+
+The pair factors and the absolute longitudinal exponent are bounded by constants, and each unmatched factor is bounded by $C x$. Here and below constants may depend on $K,s$. The number of partial matchings of $2l$ marks is bounded by $C^l l!$. Indeed it is
+\begin{equation*}
+ (2l)![w^{2l}]e^{w+w^2/2}\le (2l)!(2l)^{-l}e^{\sqrt{2l}+l}\le C^l l!,
+\end{equation*}
+where the last inequality uses $(2l)!/l!\le(2l)^l$. Extending the domain of the lengths to the full positive orthant when bounding the integral gives an absolute bound $C^l(2r)^{-l}$ for the $l$-th term at $r>0$. This proves the tail estimate.
+\end{proof}
+
+For fixed $l$ and each nonnegative integer $q$ we will also use
+\begin{equation}\label{eq:scale}
+ \int_{\mathcal D_l} x^q e^{-2rx}\dd v\dd z=O_{l,q}(r^{-l-q}).
+\end{equation}
+This follows by the substitution $w_i=2rz_i$. For almost every $v$ the starting times are distinct. With fixed positive $w_i$, the disjointness condition then holds for all sufficiently large $r$, and each pair of different arcs has a nonzero limiting time separation. The two endpoints of a single arc approach each other from a prescribed side. Thus bounded integrands built from the pair factors admit the corresponding limits by dominated convergence with integrable weight $e^{-\sum_i w_i}$. In particular the integral of this weight over the positive orthant is one.
+
+\section{Cycle integrals}\label{sec:cycles}
+
+For a bounded complex function $a$ on $\T$, continuous away from zero with one-sided limits, set $p_1(a)=a(0+)$ and
+\begin{equation}\label{eq:cycles}
+ p_j(a)=\int_{\T^j}\prod_{k=1}^j a(v_k-v_{k+1})\dd v=\sum_{u\in\Z}\wh a_u^j,\qquad v_{j+1}=v_1,\quad j\ge2,
+\end{equation}
+where $\wh a_u=\int_\T e^{-2\pi\ii ut}a(t)\dd t$. To check the equality, use the Fej\'er sums of $a$. They are uniformly bounded, converge at every nonzero separation, and for each polynomial the identity is obtained by integrating the characters. The series on the right converges absolutely since $(\wh a_u)_u\in\ell^2$. Dominated convergence on both sides gives \eqref{eq:cycles}.
+
+For $m\ge1$, let $\cP_m$ denote the partitions of $\{1,\ldots,m\}$ into nonempty blocks. We use two formulas. If $a$ is even and continuous on $\T$, then
+\begin{equation}\label{eq:matching}
+ \int_{\T^m}\sum_{P}\prod_{\{(i,\epsilon),(j,\delta)\}\in P}a(v_i-v_j)\dd v
+ =\sum_{\pi\in\cP_m}\prod_{B\in\pi}2^{|B|-1}(|B|-1)!\,p_{|B|}(a),
+\end{equation}
+where $P$ runs over the perfect matchings of $\{1,\ldots,m\}\times\{+,-\}$. Indeed, identifying the two marks at each vertex gives a graph of degree two with loops and double edges allowed. A connected component on $k$ specified vertices is a cycle and integrates to $p_k(a)$. There is one matching for a loop and two for a double edge. For $k\ge3$ the number is $(k-1)!/2$ choices of undirected cycle times $2^k$ assignments of the two marks at each vertex. This gives the factor in \eqref{eq:matching} for all $k$.
+
+For general $a$ assign $a(0)=a(0+)$. Taking permutations $\pi$ of $\{1,\ldots,m\}$ gives
+\begin{equation}\label{eq:permutation}
+ \int_{\T^m}\sum_{\pi\in S_m}\prod_{i=1}^m a(v_i-v_{\pi(i)})\dd v
+ =\sum_{\pi\in\cP_m}\prod_{B\in\pi}(|B|-1)!\,p_{|B|}(a),
+\end{equation}
+by the decomposition into directed cycles. Each of \eqref{eq:matching} and \eqref{eq:permutation}, known for all $m$, determines the sequence $(p_j(a))_{j\ge1}$ by induction. The single-block term has a nonzero coefficient and all other terms involve lower indices only.
+
+\begin{lemma}\label{le:moment}
+For a square summable complex sequence $(\lambda_j)_{j\in\Z}$, the numbers $\sum_j\lambda_j^m$ for $m\ge2$ determine the multiset of nonzero $\lambda_j$, including their multiplicities.
+\end{lemma}
+\begin{proof}
+The function $\sum_j\lambda_j^2/(1-w\lambda_j)$ is meromorphic on $\CC$. Indeed only finitely many $\lambda_j$ have modulus above any fixed positive threshold, and the remainder converges normally on each compact set after discarding sufficiently many terms. At $w=1/\lambda$, a value $\lambda\ne0$ of multiplicity $d$ gives a pole with residue $-d\lambda$. The given sums determine the Taylor series near zero and hence the meromorphic function and all its residues.
+\end{proof}
+
+\section{The real symmetric part}\label{sec:real}
+
+Let $\nu$ be uniform probability measure on the real unit sphere $\mathbb S^2$. For a polynomial $P$ in three variables of degree at most $d$, let $P_d$ denote its homogeneous part of degree $d$. We use the identity
+\begin{equation}\label{eq:null}
+ \int_{\mathbb S^2}(\zeta\cdot n)^d P(n)\nu(\mathrm d n)
+ =\frac{d!}{(2d+1)!!}P_d(\zeta),\qquad \zeta\in\CC^3,\quad \zeta\cdot\zeta=0 .
+\end{equation}
+To verify it, write a standard real Gaussian vector as its length times an independent uniform unit vector. In the Gaussian moment of a monomial of $P$ multiplied by $(\zeta\cdot n)^d$, any pairing of two $\zeta$ factors vanishes. Thus only degree $d$ can contribute, via the $d!$ bijections between factors. The Gaussian radial moment of order $2d$ is $(2d+1)!!$, proving \eqref{eq:null}.
+
+\begin{proposition}\label{pr:angular}
+For $\zeta\cdot\zeta=0$, the function $\cZ_K$ on $\R^3$ determines the multiset of nonzero values of $\zeta\tp\wh A_j\zeta$, $j\in\Z$.
+\end{proposition}
+
+\begin{proof}
+The reduction \eqref{eq:constant} permits us to work under \eqref{eq:scalar}, since the original zeroth mode is already determined by \eqref{eq:tail}. Put $a(t)=\zeta\tp A(t)\zeta$. For each $m\ge1$ consider
+\begin{equation}\label{eq:realmoment}
+ (2r)^m\int_{\mathbb S^2}(\zeta\cdot n)^{2m} e^{-r-sc/2}\cZ_K(rn)\nu(\mathrm d n).
+\end{equation}
+We calculate its limit by \eqref{eq:expansion}. The two constant terms disappear by \eqref{eq:null} and all $l>m$ terms tend to zero by Lemma~\ref{le:expansion}.
+
+For $l\le m$, take a partial matching with $q$ unmatched marks and take the $k$-th term in the expansion of $e^{L(n,D)}$. The dependence on the frame in that term occurs through the $l$ tensors
+\begin{equation}\label{eq:frame}
+ y_-y_+\tp=\Id-nn\tp+\ii[n]_\times .
+\end{equation}
+Indeed at each arc one endpoint contributes $y_-$ and the other $y_+$, each linearly. Each unmatched endpoint also contributes one longitudinal vector $n$, and each factor of $L$ contributes two. The term is thus a polynomial of degree at most $2l+q+2k$ in $n$. Its size for unit $n$ apart from $e^{-2rx-2scx}$ is bounded by $C_l C^k x^{q+2k}/k!$. When $l<m$, any nonvanishing term after the angular integral must satisfy $q+2k\ge2(m-l)$ by \eqref{eq:null}. Summing these bounds at $0<x\le1$ and using \eqref{eq:scale}, the contribution to \eqref{eq:realmoment} is
+\begin{equation*}
+ O\big(r^{m-l-2(m-l)}\big)=O(r^{l-m}).
+\end{equation*}
+When $l=m$, the same estimate \eqref{eq:scale} makes every term with $q+2k>0$ negligible, including their sum.
+
+It remains to take $l=m$, a perfect matching and $k=0$. At degree $2m$ each tensor in \eqref{eq:frame} contributes $-nn\tp$. By \eqref{eq:null} it is then evaluated at $n=\zeta$. Each pair gives the contraction $\zeta\tp K(t-u)\zeta=a(t-u)$, since the skew part vanishes in this quadratic form. On letting the arc lengths tend to zero after the substitution in \eqref{eq:scale}, the two endpoints of vertex $i$ are both at $v_i$ and $a$ is continuous. The limit of \eqref{eq:realmoment} is therefore
+\begin{equation*}
+ \frac{(-s)^m(2m)!}{m!(4m+1)!!}
+ \int_{\T^m}\sum_P \prod_{\{(i,\epsilon),(j,\delta)\}\in P}a(v_i-v_j)\dd v .
+\end{equation*}
+The prefactor is nonzero. Equation \eqref{eq:matching} now recovers $p_m(a)$ for all $m$ and \eqref{eq:cycles} and Lemma~\ref{le:moment} give the stated multiset.
+\end{proof}
+
+\begin{corollary}\label{cor:real}
+Under \eqref{eq:invariance}, we have $R_\theta A(t)R_\theta\tp=A(t)$ for every $t,\theta$.
+\end{corollary}
+\begin{proof}
+Unitary conjugation gives $\cZ_{R_\theta K R_\theta\tp}(h)=\cZ_K(R_\theta\tp h)$. By \eqref{eq:invariance} and Proposition~\ref{pr:angular}, for fixed $\zeta\cdot\zeta=0$ and $j$ the continuous function
+\begin{equation*}
+ \theta\longmapsto\zeta\tp R_\theta\wh A_jR_\theta\tp\zeta
+\end{equation*}
+takes values in a fixed countable set, including zero. Hence it is constant, since a nonconstant connected subset of the plane has an interval of positive length as a projection. The symmetric matrix $R_\theta\wh A_jR_\theta\tp-\wh A_j$ is thus zero as a quadratic form on all such $\zeta$. Testing $e_a\pm\ii e_c$ for distinct coordinate vectors gives equal diagonal entries and zero off-diagonal entries. Its trace is zero, so the matrix vanishes. Fourier uniqueness and the continuity of $A$ give the conclusion.
+\end{proof}
+
+\section{The imaginary skew part}\label{sec:skew}
+
+\begin{proof}[Proof of Theorem~\ref{th:rotation}]
+Assume \eqref{eq:invariance}. By \eqref{eq:constant} we may impose \eqref{eq:scalar} and by Corollary~\ref{cor:real} the real part has the asserted symmetry. Choose coordinates so that the rotations are about $e_3$. Use the field direction $n_\theta=R_\theta e_1=(\cos\theta,\sin\theta,0)$ and take the frame $(R_\theta e_2,R_\theta e_3,n_\theta)$. We show that the first two coordinates of $b(t)$ are zero.
+
+For each $m\ge1$, the expression
+\begin{equation}\label{eq:azimuth}
+ (2r)^m\int_0^{2\pi}e^{-\ii m\theta} e^{-r-sc/2}\cZ_K(rn_\theta)\frac{\dd\theta}{2\pi}
+\end{equation}
+vanishes by invariance. Every contraction with $A(t)$ in \eqref{eq:weight} is independent of $\theta$, since all vectors rotate together. This applies also to $L$. In the rotating frame the skew vector is $R_\theta\tp b(t)$, whose coordinates are trigonometric polynomials of degree at most one. Thus each matched pair or unmatched endpoint in \eqref{eq:weight} contributes degree at most one in $\theta$. When $l<m$ and there are $q$ unmatched endpoints the degree is at most $l+q/2$, so a nonzero coefficient in \eqref{eq:azimuth} requires $q\ge2(m-l)$. The factor $x^q$ in the bound on those endpoints and \eqref{eq:scale} then give $O(r^{l-m})$. Lemma~\ref{le:expansion} handles $l>m$. When $l=m$ all terms with an unmatched endpoint vanish in the limit.
+
+To obtain Fourier frequency $m$ from $m$ pairs we must take the positive frequency one of every skew pair. A skew pair of like signs vanishes identically. For opposite signs orient the pair from its lowering time $u$ to its raising time $t$. The skew contraction is
+\begin{equation*}
+ y_+\tp\ii[b(t-u)]_\times y_-=2 b(t-u)\cdot n_\theta .
+\end{equation*}
+Its coefficient of $e^{\ii\theta}$ is $a(t-u)$ for $a=b_1-\ii b_2$. A matching of opposite signs is a permutation matching raising $i$ with lowering $\pi(i)$. With $z_i\downarrow0$, a fixed point of $\pi$ uses the one-sided value $a(0+)$ because $t_{i,+}-t_{i,-}=z_i$. All other factors converge for almost every $v$ by continuity at nonzero separations. The exponential of $-2scx+L$ tends to one. Applying the substitution and dominated convergence in \eqref{eq:scale} to \eqref{eq:azimuth} gives
+\begin{equation*}
+ 0=\frac{s^m}{m!}\int_{\T^m}\sum_{\pi\in S_m}\prod_{i=1}^m a(v_i-v_{\pi(i)})\dd v ,
+\end{equation*}
+with $a(0)=a(0+)$. Equations \eqref{eq:permutation} and \eqref{eq:cycles} imply that $\sum_j\wh a_j^m=0$ for every $m\ge2$. Lemma~\ref{le:moment} applied also to the zero sequence gives $\wh a_j=0$ for every $j$. Since $b$ is real, Fourier uniqueness and continuity on the open interval give $b_1=b_2=0$ there. Thus $R_\theta b(t)=b(t)$ and \eqref{eq:decomp} proves the desired symmetry of $K$.
+
+For completeness, if $K$ has this symmetry, rotation of the field is implemented by the unitary $e^{-\ii\theta v\cdot\s/2}$ for the corresponding unit axis $v$. This conjugation preserves the trace and rotates the pair coefficients by $R_\theta K R_\theta\tp$, proving \eqref{eq:invariance}. Taking all axes, the only invariant real symmetric matrices are scalar and the only invariant real vector is zero. This proves the radial assertion.
+\end{proof}
+
+
+\end{document}
+

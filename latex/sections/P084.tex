@@ -1,0 +1,565 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\up}{\sigma^+}
+\newcommand{\dn}{\sigma^-}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\obsr}[1]{\langle #1\rangle_r}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ttt}{\mathbb T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Hup}{\mathbb H}
+\newcommand{\bF}{\mathsf F}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\yy}{\mathsf Y}
+\newcommand{\zz}{\mathsf Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\aat}{\mathsf a}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\Pxy}{P}
+\newcommand{\Pz}{P_3}
+\newcommand{\Lt}{\mathcal L}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+
+\title[Static atoms with one common largest direction]{Exclusion of a static atom with one common largest direction}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P084}\par\smallskip
+{\raggedright\Large\bfseries Exclusion of a static atom with one common largest direction\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Consider a real thermal bath of the quantum Heisenberg glass with a unit vector $e$ attaining its largest eigenvalue at every lag. Suppose the terminal fields are perpendicular to $e$. We show that the centered static atom vanishes under the static identity and the terminal stability test in direction $e$, both at the same field law. There is no rank constraint on the atom or ordering requirement on the residual bath. In the underlying Gaussian comparison we charge all three spin components, with weight $3/2$ on $e$. The proof uses a weighted Hermite estimate, a stopped susceptibility bound and adaptive removal of covariance in the perpendicular plane. Two finite inequalities in this proof chain use exact integer verification.
+\par\endgroup\smallskip
+
+
+\section{Statement and hypotheses}\label{sec:main}
+
+Use the Pauli matrices $\s$ and the coupling $\la=(\beta/4)^2>0$ for spins $\bS=\s/2$. Let $B$ be a real physical bath, meaning
+\begin{equation}\label{eq:kernel}
+ B(t)=\int_{[0,\infty)}\frac{\cosh((1/2-t)r)}{\cosh(r/2)}\,\mu(\mathrm dr)
+ \quad(0\le t\le1),\qquad J(B)=\mu(\{0\})
+\end{equation}
+for a finite real positive semidefinite matrix measure $\mu$. In the one-spin ordered trace $\cZ(B,h)$ the field multiplies $\s$ and the pair coefficient for $\sigma^i(t),\sigma^j(s)$ is $\la B^{ij}(t-s)/2$. We take the exponential series in pairs, integrating over both times on the circle with decreasing time order and the field exponentials in the intervening gaps. Write $\phi_B=\log\cZ(B,\cdot)$, $m_B=\nabla\phi_B$ and $C_B=\nabla^2\phi_B$.
+
+Fix a unit vector $e$ which is an eigenvector of $B(t)$ for its largest eigenvalue at each $t$. Put $E=e^\perp$, $P=\Id-ee\topT$ and
+\begin{equation*}
+ \theta=3/2,\qquad M=P+\theta ee\topT,\qquad w_B(h)=e\topT C_B(h)e\quad(h\in E).
+\end{equation*}
+For a constant matrix $0\preceq U\preceq J(B)$ define
+\begin{align}
+ \pi_h(\mathrm dz)&=\frac{\cZ(B-U,h+z)}{\cZ(B,h)}\,\mathcal N(0,\la U)(\mathrm dz),\nonumber\\
+ R_h(U)&=\int (m_{B-U}(h+z)-m_B(h))^{\otimes2}\,\pi_h(\mathrm dz).
+ \label{eq:split}
+\end{align}
+The normalization follows by Gaussian pairing. Field differentiation gives the mean $m_B(h)$ and the identity
+\begin{equation}\label{eq:Csplit}
+ C_B(h)=R_h(U)+\int C_{B-U}(h+z)\,\pi_h(\mathrm dz).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Assume $U\ne0$ and $Ue\in\R e$. For every $h\in E$,
+\begin{equation}\label{eq:main}
+ \tr(M R_h(U))<\la\tr(M U)\,w_B(h)^2 .
+\end{equation}
+The largest eigenvalue condition on $B$ need not hold for $B-U$.
+\end{theorem}
+
+\begin{corollary}\label{cor:atom}
+Let $\gamma$ be a probability law on $E$. Suppose
+\begin{equation}\label{eq:inputs}
+ \int R_h(J(B))\,\gamma(\mathrm dh)=J(B),
+ \qquad \la\int w_B(h)^2\,\gamma(\mathrm dh)\le1 .
+\end{equation}
+Then $J(B)=0$.
+\end{corollary}
+\begin{proof}
+For $a\in E$ the cross measure $a\topT\mu e$ vanishes. Indeed divide it by $\cosh(r/2)$ and symmetrize on the line. Its bilateral Laplace transform is analytic for $|\operatorname{Re}z|<1/2$ and vanishes on the real interval by \eqref{eq:kernel}. Its Fourier transform therefore vanishes. Uniqueness gives the claim, in particular $J(B)e\in\R e$. If $J(B)\ne0$, integrate \eqref{eq:main} with $U=J(B)$. By \eqref{eq:inputs} the left side equals $\tr(MJ(B))$ and the right side is at most this number.
+\end{proof}
+
+For the centered equation the two inputs are the static identity of \textup{[\BookPlace{O099-s1}{O099}, Section~1]} and the terminal stability inequality of \textup{[\BookPlace{O014-s1}{O014}, Section~1]} tested at $L=ee\topT$. The conversion is $B=4 B_{\rm spin}$, $h=h_{\rm spin}/2$, $m_B=2m_{\rm spin}$ and $C_B=4C_{\rm spin}$. Both inputs must refer to the same bath and law. The field support assumption follows if the terminal second moment $D=\int m_B(h)m_B(h)\topT\,\gamma(\mathrm dh)$ is singular and $B(0)=\Id-D$. Indeed then $De=0$, and $e\cdot m_B(h)=0$ forces $h\in E$ by evenness and strict convexity along $e$. We do not deduce that a general selection has a common largest direction or that $D$ is singular.
+
+\subsection{Proof strategy}
+For $\alpha=\la e\topT Ue>0$ we first prove \eqref{eq:main} for an $e$-only observation. The stronger weighting of the perpendicular components compared with \textup{[\BookPlace{P222}{P222}]} requires control of their full trace even when the observation is one-dimensional. We obtain it by pairing adjacent Hermite coefficients. For an increment of rank one in $E$ followed by the $e$ observation, we use a stopped comparison with an extra negative square in the remaining cost. The third derivative of a logarithm with real zeros supplies the variation of this square. At the stopping boundary we use a finite family of entropy inequalities. Finally we reduce general perpendicular covariance to rank one by taking small steps orthogonal to the current susceptibility gradient. During these steps its expected square increases by a quantity tending to zero with the mesh.
+
+\section{One-spin bounds}\label{sec:input}
+
+The estimates here use the common direction comparison \textup{[\BookPlace{P035}{P035}]}, the scalar observation bound \textup{[\BookPlace{P103}{P103}]} and the motion of zeros in \textup{[\BookPlace{P222}{P222}]}. All positive-order real field derivatives of the log trace are bounded uniformly over the subtractions in \eqref{eq:split}. Indeed the ordered series and its field derivatives are bounded in modulus by constants times $e^{|h|}$, while $\cZ(B,h)\ge2\cosh |h|$ by \textup{[\BookPlace{P011-s3}{P011}, Section 3]}. The same reference gives the Bessis--Moussa--Villani representation of a trace ratio on any real line as a moment generating function of a probability on $[-1,1]$. The real growth at both ends of the line excludes point masses. In particular $0\prec C_B(h)\preceq\Id$ and $|m_B(h)|\le1$, also after the allowed subtractions.
+
+Take $h\in E$, put $w=w_B(h)$ and let $K$ be the restriction of $C_B(h)$ to $E$. Evenness in the $e$ coordinate implies $m_B(h)\in E$ and $C_B(h)=K\oplus w$. By \textup{[\BookPlace{P035-t1.1}{P035}, Theorem 1.1]},
+\begin{equation}\label{eq:tangent}
+ C_B(h)\preceq w\Id,\qquad
+ \phi_B(h+z)\le\phi_B(h)+m_B(h)\cdot z+w|z|^2/2\quad(z\in\R^3).
+\end{equation}
+Use the imaginary zeros $\pm\ii r_i$ in the entire function of exponential type
+\begin{equation}\label{eq:zeros}
+ F(t)=\frac{\cZ(B,h+te)}{\cZ(B,h)}
+ =\prod_i(1+w\lambda_i t^2/2),
+ \qquad \lambda_i=\frac2{wr_i^2},\qquad \sum_i\lambda_i=1 .
+\end{equation}
+Here $0<r_1\le r_2\le\cdots$ with multiplicities and each $r_i$ is one-Lipschitz in $h\in E$ by \textup{[\BookPlace{P222-t2.1}{P222}, Lemma 2.1]}. Set $b=\sum_i\lambda_i^2$. The fourth moment from \eqref{eq:zeros} is $3w^2(1-b)$, at least $w^2$. Thus $0<b\le 2/3$.
+
+\begin{lemma}\label{lem:diff}
+For a unit vector $a\in E$ put $K_a=a\topT K a$. Then
+\begin{equation}\label{eq:diff}
+ (\partial_a w)^2\le b w^2(w-K_a),\qquad
+ |\partial_a K_a-3\partial_a w|\le2(w-K_a)^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\phi_B(y+ze)=f(y,z^2/2)$, analytic near $(h,0)$ by evenness. At $(h,0)$ one has $f_u=w$, $f_{uu}=-bw^2$ by \eqref{eq:zeros}. The concavity of $f(y,p-|y|^2/2)$ from \textup{[\BookPlace{P035-t1.1}{P035}, Theorem 1.1]} gives the first bound by the two-dimensional Hessian test in the coordinates $(\delta y,\delta p-h\cdot\delta y)$.
+
+For $\varepsilon>0$ the entire function $s\mapsto \cZ(B,h+sa+ze)$ with $z^2=\varepsilon^2-s^2$ has only real zeros and exponential type, as proved in \textup{[\BookPlace{P035-s2}{P035}, Section 2]}. At $s=0$ the second and third derivatives of its logarithm are $-\sum_j s_j^{-2}$ and $-2\sum_j s_j^{-3}$ over the zeros by Hadamard factorization. The modulus of the latter is at most twice the $3/2$ power of the negative of the former. Let $\varepsilon\downarrow0$ and use the derivatives of $f(h+sa,-s^2/2)$ at zero. They are $K_a-w$ and $\partial_a K_a-3\partial_a w$ at orders two and three.
+\end{proof}
+
+For the rest of the proof $\alpha>0$ unless specified otherwise. When $\la U=\alpha ee\topT$, the scalar observation comparison \textup{[\BookPlace{P103-t1.3}{P103}, Proposition 1.3 and equation (1.7)]} yields
+\begin{equation}\label{eq:line}
+ e\topT R_h(U)e<\frac{\alpha w^2}{1+2\alpha w/3}.
+\end{equation}
+The hypotheses of that comparison hold by the product \eqref{eq:zeros} and the one-dimensional moment representation. It uses the finite integer checks in \textup{[\BookPlace{P103}{P103}]}. All the estimates through \eqref{eq:line} also hold at a bath obtained by any allowed subtraction supported in $E$ and any updated field in $E$, since $e$ remains a largest direction.
+
+\subsection{Entropy and regression}\label{sec:entropy}
+Take $\la U=v aa\topT+\alpha ee\topT$ with $v\ge0$ and $a$ as in Lemma~\ref{lem:diff}. Define
+\begin{equation}\label{eq:parameters}
+ c=vw,\quad u=\alpha w,\quad x=K_a/w,\quad
+ T=\frac{\tr(PR_h(U))}w,\quad l=\frac{a\topT R_h(U)a}w,\quad r=\frac{e\topT R_h(U)e}w .
+\end{equation}
+We have
+\begin{align}
+ l&\ge\frac{cx^2}{1+cx},\qquad r\ge\frac{u}{1+u},\label{eq:reg}\\
+ T+cl+(1+u)r &\le cx+\log(1+cx)+u+\log(1+u).\label{eq:ent}
+\end{align}
+To see this, let $A:\R^2\to\R^3$ have columns $\sqrt v\,a,\sqrt\alpha\,e$. Put $m=m_B(h)$, $m'=m_{B-U}(h+Ay)$,
+\begin{equation*}
+ L(y)=\frac{\cZ(B-U,h+Ay)}{\cZ(B,h)},\qquad
+ \nu(\mathrm dy)=L(y)\gamma_2(\mathrm dy)
+\end{equation*}
+for standard Gaussian measure $\gamma_2$. Gaussian translation gives $\E_\nu e^{t\cdot y-|t|^2/2}=\cZ(B,h+At)/\cZ(B,h)$. Thus $y$ has mean $A\topT m$ and covariance $I_2+Q$ with $Q=A\topT C_B(h)A=\diag(cx,u)$. Field differentiation gives $\Cov_\nu(m',y)=C_B(h)A$, proving \eqref{eq:reg} by Cauchy--Schwarz.
+
+Integrate the tangent lower bound to the residual log trace at $h+Ay$ over a fresh Gaussian argument. This gives, for each $y$ and $z\in\R^3$,
+\begin{equation*}
+ \phi_B(h+z)-\phi_B(h)\ge
+ \log L(y)+m'\cdot(z-Ay)+|A\topT m'|^2/2 .
+\end{equation*}
+Compare with \eqref{eq:tangent} at $z=(m'-m)/w$ and average over $\nu$. Since $\E_\nu m'\cdot Ay=|A\topT m|^2+\tr Q$, one obtains
+\begin{equation*}
+ T+cl+(1+u)r
+ \le |A\topT m|^2+2\tr Q-2\Ent(\nu\mid\gamma_2).
+\end{equation*}
+Comparing relative entropy with the Gaussian of the same mean and covariance yields \eqref{eq:ent}.
+
+\section{The observation in the largest direction}\label{sec:terminal}
+\begin{proposition}\label{prop:terminal}
+For $\la U=\alpha ee\topT$ and $h\in E$, one has
+\begin{equation}\label{eq:terminal}
+ T+\theta r<\theta u .
+\end{equation}
+\end{proposition}
+
+For $u\ge91/100$, by \eqref{eq:ent} and \eqref{eq:reg} with $c=0$,
+\begin{equation*}
+ T+\theta r\le\log(1+u)+\theta u/(1+u)<\theta u .
+\end{equation*}
+Indeed $\log(1+u)/u$ decreases and $\theta u/(1+u)$ increases. At $u=91/100$, $\log(1+u)<\theta u^2/(1+u)$ follows by keeping terms through degree five in the exponential series. Henceforth $0<u\le91/100$ in this section.
+
+\subsection{Differentiating the product}
+
+For $k\ge1$ let $p_k$ be $k!$ times the elementary symmetric sum of degree $k$ in the $\lambda_i$ of \eqref{eq:zeros}. Equivalently $p_k$ is the probability that $k$ independent draws with probabilities $\lambda_i$ have distinct indices. Write $p_k^{(i)}$ for the probability that all indices are distinct and avoid $i$, and $p_0=p_0^{(i)}=1$. Then
+\begin{equation}\label{eq:sampling}
+ p_k=\sum_i\lambda_i p_{k-1}^{(i)},\qquad
+ p_k-p_{k+1}=k\sum_i\lambda_i^2p_{k-1}^{(i)},\qquad
+ p_k\le(1-b)^{k-1}.
+\end{equation}
+The middle identity counts which earlier draw repeats at the next step. The last follows from $p_1=1$, $p_2=1-b$ and log concavity by Newton's inequalities on finite lists followed by passage to the limit.
+
+At almost every $h\in E$ all the functions $r_i$ are differentiable, with $s_i=-\nabla_E r_i$ of norm at most one. Fix such a point and put
+\begin{equation*}
+ A_k=\sum_i \lambda_i^{3/2}s_i p_{k-1}^{(i)} \qquad(k\ge1).
+\end{equation*}
+By continuity of the two sides of \eqref{eq:terminal}, estimates with a uniform strict margin in the normalized variables extend to all $h$. We will only need the corresponding non-strict bound for $T$, since \eqref{eq:line} is strict everywhere.
+
+Let $M_j$ denote the $j$th moment from $F$ in \eqref{eq:zeros}. Differentiating the product coefficients gives
+\begin{equation}\label{eq:Mder}
+ \nabla_E M_{2k}=\sqrt{2w}\,w^k k(2k-1)!! A_k .
+\end{equation}
+Indeed $\nabla_E(2/r_i^2)=\sqrt{2}\,w^{3/2}\lambda_i^{3/2}s_i$ and the differentiated coefficient uses all remaining factors of degree $k-1$. Termwise differentiation is valid since the Lipschitz estimate on the radii bounds nearby difference quotients of $2/r_i^2$ by $32/r_i^3$, summable, while nearby values are at most $8/r_i^2$. In particular $|A_1|^2\le b/2$ by \eqref{eq:diff}. For every $k\ge1$ we also have
+\begin{equation}\label{eq:A}
+ |A_k|^2\le p_k(p_k-p_{k+1})/k,\qquad
+ |A_k-A_{k+1}|^2\le b p_k(p_k-p_{k+1}).
+\end{equation}
+The first inequality follows from Cauchy--Schwarz with weights $\lambda_i p_{k-1}^{(i)}$ and \eqref{eq:sampling}. For the second take the nonnegative weights $\lambda_i(p_{k-1}^{(i)}-p_k^{(i)})$. Their sum is $p_k-p_{k+1}$ and the weighted sum of $\lambda_i$ is at most $\sum_i\lambda_i^2 p_{k-1}^{(i)}\le b p_k$. This last inequality holds because $p_{k-1}^{(i)}$ is oppositely ordered to $\lambda_i$, by comparing the lists omitting $i$ and omitting $j$.
+
+\subsection{Weighted Hermite estimate}
+Let $L(y)=\cZ(B-U,h+\sqrt\alpha\,y e)/\cZ(B,h)$ with scalar $y$. Use standard Gaussian measure $\gamma_1$ and the orthonormal Hermite polynomials $\psi_n$ specified by $e^{ty-t^2/2}=\sum_n\psi_n(y)t^n/\sqrt{n!}$. Set
+\begin{equation*}
+ D(y)=\frac{\nabla_E L(y)}{u\sqrt w}
+ =\frac{L(y)}{u\sqrt w}P\big(m_{B-U}(h+\sqrt\alpha\,y e)-m_B(h)\big).
+\end{equation*}
+The Gaussian translation identity gives $\int L(y)e^{ty-t^2/2}\dd\gamma_1=F(\sqrt\alpha\,t)$. Thus $D$ has only even Hermite coefficients and zero constant coefficient. In view of \eqref{eq:Mder},
+\begin{equation}\label{eq:d}
+ d_k=\int D\psi_{2k}\dd\gamma_1=\sqrt{f_k}\,A_k,\qquad
+ f_k=2k^2\binom{2k}k4^{-k}u^{2k-2}\quad(k\ge1),\qquad d_0=0 .
+\end{equation}
+The derivative and integrability assertions follow from the exponential bounds on the trace and its derivatives.
+
+Use the symmetric law of $X$ with generating function $F(\sqrt\alpha\,t)$. As in \textup{[\BookPlace{P222-s3}{P222}, Section 3]}, multiplying the residual moment law by $e^{X^2/2}$ and normalizing gives that of $X$, so $L(y)=\E e^{Xy-X^2/2}$. Since $\E X^2=u$ and $\E X^4\le3u^2$, Jensen's inequality, also under the law weighted by $X^2/u$, gives
+\begin{equation*}
+ L(y)\ge e^{-u/2}+\tfrac12 y^2 u e^{-3u/2}
+ \ge e^{-u/2}(1+\rho y^2),\qquad \rho=u/5 ,
+\end{equation*}
+where $e^{91/100}<5/2$. Therefore
+\begin{equation}\label{eq:H}
+ \frac{T}{u^2}=\int \frac{|D|^2}{L}\dd\gamma_1
+ \le e^{u/2}\left(
+ \sum_{k\ge1}|d_k|^2-\rho\sum_{k\ge1}
+ \frac{|\sqrt{2k-1}\,d_{k-1}+\sqrt{2k}\,d_k|^2}{1+(8k-2)\rho}
+ \right).
+\end{equation}
+Indeed use $(1+\rho y^2)^{-1}=1-\rho y^2/(1+\rho y^2)$. For any finite $G=\sum_{k\ge1} g_k\psi_{2k-1}$ with vector coefficients,
+\begin{equation*}
+ \int(1+\rho y^2)|G|^2\dd\gamma_1
+ \le\sum_{k\ge1}(1+(8k-2)\rho)|g_k|^2 .
+\end{equation*}
+To see this use $y\psi_n=\sqrt{n+1}\,\psi_{n+1}+\sqrt n\,\psi_{n-1}$ and bound each squared norm of a sum by twice the sum of squared norms. Test $\int |yD|^2/(1+\rho y^2)\dd\gamma_1$ against $G$ by completing the square and optimize each $g_k$. This proves \eqref{eq:H}.
+
+Define the coefficients
+\begin{align}
+ R_k&=1-\frac{2ku+2(k-1)}{5+(8k-2)u}
+       -\frac{(2k+1)u(1+(k+1)u/k)}{5+(8k+6)u},\nonumber\\
+ H_k&=f_k\max(0,R_k),\qquad
+ B_k=f_k\frac{(2k+1)(k+1)u^2}{k(5+(8k+6)u)} .
+ \label{eq:coeff}
+\end{align}
+The parentheses in \eqref{eq:H} are at most
+\begin{equation}\label{eq:sum}
+ \sum_{k\ge1}\big(H_k|A_k|^2+B_k|A_k-A_{k+1}|^2\big)
+ \le b(H_1/2+B_1 b)
+ +\sup_{k\ge2}(1-b)^k(H_k/k+B_k b).
+\end{equation}
+For the first bound, expand the squared norms using
+\begin{equation*}
+ |s A+t A'|^2=s(s+t)|A|^2+t(s+t)|A'|^2-st|A-A'|^2 .
+\end{equation*}
+The ratio $\sqrt{2(k+1) f_{k+1}}/\sqrt{(2k+1)f_k}$ is $(k+1)u/k$. Collecting terms and replacing negative diagonal coefficients by zero gives \eqref{eq:coeff}. The series converge absolutely since $u<1$. For the second bound in \eqref{eq:sum} use \eqref{eq:A} with $|A_1|^2\le b/2$ and \eqref{eq:sampling}. In the terms $k\ge2$ use $p_k\le (1-b)^{k-1}$ and $\sum_{k\ge2}(p_k-p_{k+1})\le1-b$.
+
+\begin{lemma}\label{lem:bounds}
+For all $k\ge2$ the following rational bounds hold.
+\begin{equation*}
+\begin{array}{c|cc}
+ \text{range}& H_1/2+B_1 b & \max(H_k/k,B_k/k)\\ \hline
+ 0<u\le7/10& 1/2 &1/4\\
+ 7/10\le u\le91/100& 26/100+(29/100)b&8/25
+\end{array}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For the first column use $b\le2/3$, $R_1$ decreasing and positive, and $B_1=6u^2/(5+14u)$ increasing. In particular $R_1/2+(2/3)B_1=1/2-u/(5+6u)+(u^2-3u/2)/(5+14u)$.
+
+For $k\ge2$ the coefficient $R_k$ decreases with $k$. Both fractions in its definition increase. For the second one the derivative in real $k$ has numerator, over the squared denominator,
+\begin{equation*}
+ 10u+14u^2-12u^3-16u^3/k-(5u^2+6u^3)/k^2>0
+\end{equation*}
+for $k\ge2$ and $0<u\le1$. The ratio of $f_{k+1}/(k+1)$ to $f_k/k$ is $(2k+1)u^2/(2k)$, less than one for $k\ge3$ and $u\le91/100$. So it suffices to bound $H_2/2,H_3/3$. Both increase in $u$ up to $91/100$. Differentiating $u^{2k-2}R_k$ for $k=2,3$ gives positive factors times, respectively,
+\begin{align*}
+ &750+9525u+44010u^2+75653u^3-6300u^4-97020u^5 ,\\
+ &100+2655u+25300u^2+95140u^3+83424u^4-135520u^5 .
+\end{align*}
+Both are positive for $0<u\le1$ by grouping higher powers with lower ones.
+
+Finally $B_k/k$ increases with $u$, and the ratio of consecutive terms in $k$ is
+\begin{equation*}
+ \frac{(2k+3)(k+2)u^2(5+(8k+6)u)}{2(k+1)^2(5+(8k+14)u)} .
+\end{equation*}
+This is increasing in $u$ and less than one at $u=91/100$ for $k\ge2$. Indeed subtract the numerator from the denominator there and expand in $k-2$. All four coefficients are positive. The table follows by substitution of $7/10$ and $91/100$ in $H_2/2,H_3/3,B_2/2$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:terminal}]
+Since $(1-b)^k(1+kb)$ decreases in $k$, \eqref{eq:sum} is at most
+\begin{equation*}
+ \begin{cases}
+ b/2+(1-b)^2(1+2b)/4<2/5, & u\le7/10,\\
+ (26 b+29 b^2)/100+8(1-b)^2(1+2b)/25<39/100, & u\ge7/10 .
+ \end{cases}
+\end{equation*}
+The two cubic polynomials are increasing on $[0,2/3]$. Using $e^{7/20}<3/2$ and $e^{91/200}<79/50$ in \eqref{eq:H} gives $T\le\theta u^2/(3/2+u)$ throughout $0<u\le91/100$. The inequalities for the exponentials here and in the lower bound on $L$ follow by summing through degree six and bounding the remaining terms geometrically. Combining with $r<u/(1+2u/3)$ from \eqref{eq:line} gives \eqref{eq:terminal}.
+\end{proof}
+
+\section{One perpendicular direction}\label{sec:stop}
+Assume $\la U=vaa\topT+\alpha ee\topT$ as in Section~\ref{sec:entropy}, now with $v>0$. First expose the variance in direction $a$, followed by the variance in direction $e$. The normalizing trace ratios telescope, giving the same law as \eqref{eq:split}. The first observation preserves the common largest direction and keeps the field in $E$.
+
+\subsection{A bound for the future observation in direction \texorpdfstring{$e$}{e}}
+Start Brownian motion $H_s$ at $h$ with covariance rate $vaa\topT$, $0\le s\le1$, and put $B_s=B-svaa\topT/\la$. Change the law by density $\cZ(B_1,H_1)/\cZ(B,h)$. Write $W_s=w_{B_s}(H_s)$, $K_{a,s}=a\topT C_{B_s}(H_s)a$ and $m_s=m_{B_s}(H_s)$. Under the new law, the field has noise coefficient $\sqrt v\,a$ and drift $vaa\topT m_s$ by the Gaussian pairing identity. The mean $m_s$ and susceptibility $W_s$ are martingales. The drift of $K_{a,s}$ is $-v K_{a,s}^2$. Indeed \eqref{eq:Csplit} applies at all intermediate times and $e\cdot m_s=0$. The mean has bracket matrix rate $v C_{B_s}(H_s)aa\topT C_{B_s}(H_s)$. These formulas also follow from the log heat equation in \textup{[\BookPlace{P035-s4}{P035}, Section 4]}. In particular
+\begin{equation}\label{eq:W}
+ \frac{\dd\langle W\rangle_s}{\dd s}
+ \le\tfrac23 v W_s^2(W_s-K_{a,s})
+\end{equation}
+by \eqref{eq:diff}.
+
+\begin{lemma}\label{lem:future}
+In the notation \eqref{eq:parameters} the normalized gain $r$ satisfies
+\begin{equation}\label{eq:r}
+ \frac{u}{1+u}\le r\le
+ \min\left\{1,\frac{12(c+2u)}{7(c+2u+3)},\
+ \frac{3u}{3+2u}+\frac{2}{9u}\left(c(1-x)+\frac{c^2x}2\right)\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The lower bound is \eqref{eq:reg} and the upper bound by one follows from \eqref{eq:Csplit}. Since the first observation has zero $e$ mean, by \eqref{eq:line}
+\begin{equation}\label{eq:payoff}
+ wr\le \E F_\alpha(W_1),\qquad F_\alpha(z)=\frac{\alpha z^2}{1+2\alpha z/3}.
+\end{equation}
+We recall the argument of \textup{[\BookPlace{P222-t4.1}{P222}, Lemma 4.1]}. For $p>0$ let $Q(s,z)=\exp(-pz/(1+(1-s)vp/3))$. It satisfies $\partial_s Q+(v/3)z\partial_z^2 Q=0$ and is convex in $z$. Since $\partial_l^2(l Q(s,1/l))=l^{-3}\partial_z^2 Q(s,1/l)$, the process $W_s Q(s,1/W_s)$ has nonpositive drift by \eqref{eq:W}. It is bounded by one. Integrating the expectation bound against $\alpha e^{-2\alpha p/3}\dd p$ and substituting $y=2\alpha p/3$ gives
+\begin{equation*}
+ \frac{\E F_\alpha(W_1)}w
+ \le \frac32\int_0^\infty e^{-y-3y/(2u+cy)}\dd y
+ \le\frac32\,\frac{z+3e^{-1-3/z}}{z+3}
+ \le\frac{12z}{7(z+3)},\qquad z=c+2u .
+\end{equation*}
+Here $2u+cy\le z\max(1,y)$ and $(3/z)e^{-3/z}\le e^{-1}$, with $e^2>7$ in the numerical bound.
+
+For the last estimate in \eqref{eq:r}, apply It\^o's formula to $F_\alpha(W_s)$, with $F_\alpha''(l)=2\alpha/(1+2\alpha l/3)^3$. Its drift is at most
+\begin{equation*}
+ \frac{2v}{3\alpha}\frac{(\alpha W_s)^2}{(1+2\alpha W_s/3)^3}(W_s-K_{a,s})
+ \le \frac{2v}{9\alpha}(W_s-K_{a,s}) .
+\end{equation*}
+The maximum of $z^2/(1+2z/3)^3$ is $1/3$. By \eqref{eq:Csplit} and the scalar information inequality \textup{[\BookPlace{P011-t4.1}{P011}, Proposition 4.1]}, the drop of the expected $a$ susceptibility by time $s$ is at most $w\log(1+svK_a)\le wscx$. Its hypothesis is \eqref{eq:tangent}. Hence
+\begin{equation*}
+ \E(W_s-K_{a,s})\le w(1-x+scx).
+\end{equation*}
+Integrating the drift estimate in \eqref{eq:payoff} proves the remaining bound.
+\end{proof}
+
+\subsection{Entropy with a matrix constraint}
+Let $a'$ be a unit vector perpendicular to $a$ in $E$. In the basis $(a,a')$ write
+\begin{equation*}
+ \frac K w=\begin{pmatrix}x&z\\z&y\end{pmatrix},\qquad
+ \xi=x-\frac{z^2}{1-x}\quad (x<1),\qquad \xi=1\quad (x=1).
+\end{equation*}
+For $x<1$ the bounds $0\preceq K/w\preceq I_2$ give $0\le\xi\le x$ and $y\le 1+\xi-x$. In fact $z^2\le xy$ and $z^2\le(1-x)(1-y)$ give $z^2\le x(1-x)$. If $x=1$ then $z=0$. In both cases replacing $y$ by $1+\xi-x$ gives a matrix $\overline K\succeq K/w$ with eigenvalues $1,\xi$.
+
+By \eqref{eq:Csplit} the normalized perpendicular gain matrix is bounded above by $\overline K$. Therefore $T\le1+\xi$. More precisely, for $0\le j\le1$,
+\begin{align}
+ jT-l&\le P_j(x,\xi),\nonumber\\
+ P_j(x,\xi)&=\tfrac12\left(L_j+\sqrt{L_j^2+4j(1-j)\xi}\right),
+ \qquad L_j=j(1+\xi)-x .
+ \label{eq:matrix}
+\end{align}
+Indeed maximize the trace against $\diag(j-1,j)$ over matrices between zero and $\overline K$. Factoring by $\overline K^{1/2}$ shows the maximum is the sum of positive eigenvalues of $\overline K^{1/2}\diag(j-1,j)\overline K^{1/2}$. Its trace is $L_j$ and its determinant is $-j(1-j)\xi$, proving the formula also when the matrix is singular.
+
+We isolate the numerical part of the stopping argument. It uses $\eta=2/25$ and the functions
+\begin{align}
+ m(x)&=x^2+2(x-3/16)_+^2,\nonumber\\
+ t&=c(1-\eta(1-x)^2)+\theta u,\qquad
+ q=\tfrac23(c+\theta u)-1+\eta(1-x)-2\eta c\,m(x).
+ \label{eq:tq}
+\end{align}
+
+\begin{lemma}\label{lem:cert}
+Suppose $c\ge0$, $u>0$, $0\le\xi\le x\le1$ and $\xi\le q$. Let $T,l,r$ satisfy $T\le1+\xi$, \eqref{eq:reg}, \eqref{eq:ent}, \eqref{eq:r} and \eqref{eq:matrix}. Then $T+\theta r<t$.
+\end{lemma}
+
+The proof by rational interval bounds is given in Section~\ref{sec:cert}.
+
+\subsection{The stopped process}
+\begin{proposition}\label{prop:one}
+Theorem~\ref{thm:main} holds when $\la U=vaa\topT+\alpha ee\topT$ for a unit $a\in E$, $v\ge0$ and $\alpha>0$.
+\end{proposition}
+\begin{proof}
+If $v=0$ use Proposition~\ref{prop:terminal}. Otherwise run the first observation above. At time $s$ use the parameters $w=W_s$, $K_a=K_{a,s}$, $c=(1-s)vW_s$, $u=\alpha W_s$ and $x=K_{a,s}/W_s$. Define $z,\xi$ from the current perpendicular Hessian block as in \eqref{eq:matrix} and $t,q$ by \eqref{eq:tq}. The remaining cost used here is
+\begin{equation}\label{eq:cost}
+ V_s=W_s t=\big((1-s)v+\theta\alpha\big)W_s^2
+       -\eta(1-s)v(W_s-K_{a,s})^2 .
+\end{equation}
+At each time let $d=\partial_a w/w^{3/2}$ and $k=\partial_a K_a/w^{3/2}$, with field derivatives at the current bath and field. The drift of
+\begin{equation}\label{eq:stopproc}
+ V_s+\int_0^s v\,|P C_{B_l}(H_l)a|^2\dd l
+\end{equation}
+divided by $v w^2$ is
+\begin{equation}\label{eq:drift}
+ -(1-x)(1+\xi)+(c+\theta u)d^2+
+ \eta(1-x)^2-2\eta c(1-x)x^2-\eta c(d-k)^2 .
+\end{equation}
+Indeed $x^2+z^2-1=-(1-x)(1+\xi)$, and $W_s-K_{a,s}$ has drift $v K_{a,s}^2$ and bracket rate $v w^3(d-k)^2$.
+
+For $x=1$ the drift is zero by \eqref{eq:diff}. For $x<1$, set $p=|d|/\sqrt{1-x}$. By \eqref{eq:diff},
+\begin{equation*}
+ 0\le p\le\sqrt{2/3},\qquad
+ (d-k)^2\ge4(1-x)(p-(1-x))_+^2 .
+\end{equation*}
+Since $4\eta<1$, the function $(c+\theta u)p^2-4\eta c(p-(1-x))_+^2$ increases with $p\ge0$. At the upper endpoint use $1-\sqrt{2/3}<3/16$. Thus \eqref{eq:drift} is at most $(1-x)(q-\xi)$.
+
+Stop at the first time $\tau$ when there exists $\xi_*\in[0,1]$ such that
+\begin{equation}\label{eq:closed}
+ \xi_*\le\min(x,q),\qquad z^2=(1-x)(x-\xi_*),\qquad y\le 1+\xi_*-x .
+\end{equation}
+Set $\tau=1$ if this does not occur. This is a closed condition on the continuous state $(x,y,z,q)$ by compactness of $[0,1]$. It is convenient when $x=1$ since it avoids any discontinuity of the quotient defining $\xi$. Before $\tau$ the drift is nonpositive, because positive drift requires $x<1$ and $\xi<q$, implying \eqref{eq:closed} with $\xi_*=\xi$. The processes in \eqref{eq:stopproc} are bounded, so optional sampling gives
+\begin{equation}\label{eq:opt}
+ \E\left[V_\tau+\int_0^\tau v|P C_{B_l}(H_l)a|^2\dd l\right]\le V_0
+ \le (v+\theta\alpha)w_B(h)^2 .
+\end{equation}
+On $\{\tau<1\}$ the replacement of $y$ by $1+\xi_*-x$ dominates the normalized perpendicular Hessian and has eigenvalues $1,\xi_*$. Consequently \eqref{eq:matrix} and $T\le1+\xi_*$ hold with $\xi_*$ even if $x=1$. Lemma~\ref{lem:cert} applies at $\tau$ with remaining variances $(1-\tau)v,\alpha$.
+
+The conditional gain after $\tau$ is the gain from \eqref{eq:split} at $B_\tau,H_\tau$ with the remaining covariance. This follows by the strong Markov property under the original Brownian law and the telescoping density. Its $M$-weighted trace is strictly less than $V_\tau$ on $\{\tau<1\}$ by the preceding paragraph. On $\{\tau=1\}$ the same strict bound is Proposition~\ref{prop:terminal}. The gain up to $\tau$ with this weight is the expectation of the integral in \eqref{eq:opt}, since the $e$ mean is zero until that time. Martingale orthogonality adds the two gains. This proves \eqref{eq:main}.
+\end{proof}
+
+\section{Verification of the stopping inequality}\label{sec:cert}
+\begin{proof}[Proof of Lemma~\ref{lem:cert}]
+Set $z=cx$ and $h_0=\log(1+z)+u+\log(1+u)$. Let $r_-$ and $r_+$ be the lower and upper bounds in \eqref{eq:r}. For $s\in\R$ put $B(s)=\max(sr_-,sr_+)$. From the hypotheses,
+\begin{align}
+ T+\theta r&\le1+\xi+\theta r_+,\label{eq:test1}\\
+ T+\theta r&\le h_0+z/(1+z)+B(\theta-1-u),\label{eq:test2}\\
+ (1+cj)(T+\theta r)&\le
+ z+h_0+B(\theta(1+cj)-1-u)+cP_j(x,\xi)\quad(0\le j\le1).\label{eq:test3}
+\end{align}
+The second inequality uses the regression lower bound for $l$ in \eqref{eq:ent}. The third adds $c(jT-l)\le cP_j$ to \eqref{eq:ent}. It suffices that any one test give a strict bound below its corresponding multiple of $t$.
+
+By \eqref{eq:test1} there is nothing to check when $t>7/2$. Otherwise $t\ge(1-\eta)(c+\theta u)$, so $c\le4$ and $0\le q\le2$ by \eqref{eq:tq}. We cover the box
+\begin{equation}\label{eq:box}
+ 0\le x\le1,\qquad 0\le c\le4,\qquad 0\le q\le2 .
+\end{equation}
+In these coordinates use
+\begin{align}
+ u&=1-2c/3-\eta(1-x)+2\eta c\,m(x)+q,\nonumber\\
+ t&=\theta(1-\eta(1-x)+q)+\eta c(3m(x)-(1-x)^2),\qquad
+ \xi\le\min(x,q).
+ \label{eq:eliminate}
+\end{align}
+The dependence of $t$ on $u$ has been removed in the second formula. Either that formula or \eqref{eq:tq} gives a valid lower bound. For the logarithms use
+\begin{equation}\label{eq:log}
+ \log(1+p)\le 2y\left(1+y^2/3+\frac{y^4}{5(1-y^2)}\right),
+ \qquad y=\frac{p}{2+p}\quad(p\ge0)
+\end{equation}
+by the series of $\operatorname{arctanh}y$.
+
+Here is the finite interval calculation. A subscript $+$ on a variable denotes an upper bound over the current box and $-$ a lower bound.
+\begin{enumerate}
+ \item Bound $u$ by \eqref{eq:eliminate}, discarding boxes with $u_+<0$ and replacing $u_-$ by $\max(0,u_-)$. Use the larger of the lower bounds for $t$ and set $\xi_+=\min(x_+,q_+)$. Discard boxes with $t_->7/2$.
+ \item Bound the interval for $r$ using \eqref{eq:r}. Use the upper endpoint of $c+2u$ for the second term in the minimum. Use the last term only if $u_->0$. Bound $z,h_0$ above by monotonicity and \eqref{eq:log}. Test \eqref{eq:test1} and \eqref{eq:test2} against $t_-$, using the upper endpoint of the coefficient of $r$ and the appropriate endpoint of the interval for $r$ according to its sign.
+ \item Test \eqref{eq:test3} at $j=i/8$ for $i=8,6,4,2,7,5,3,1$. Put
+ \begin{equation*}
+ D=(1+cj)t-z-h_0-B(\theta(1+cj)-1-u),\qquad
+ L_+=j(1+\xi_+)-x_- .
+ \end{equation*}
+ Compute a lower bound $D_-$ by interval operations. It suffices to check
+ \begin{equation}\label{eq:square}
+ D_->0,\qquad
+ D_-^2-c_+ D_-L_+-c_+^2j(1-j)\xi_+>0.
+ \end{equation}
+ Indeed $P_j$ increases in $L_j$ and $\xi$ separately in \eqref{eq:matrix}. The nonnegative root of the quadratic in \eqref{eq:square} bounds $cP_j$ from above.
+ \item If no test succeeds, bisect a longest side, breaking ties in the order $x,c,q$, and continue on both closed subboxes.
+\end{enumerate}
+
+The table reports the results of two integer implementations. Either suffices. Both started at \eqref{eq:box}. They use outward rounding to multiples of $1/N$.
+\begin{center}
+\begin{tabular}{lrrr}
+implementation & $N$ & boxes tested & terminal boxes\\ \hline
+\texttt{verify\_full.py} & $2^{22}$ & $976151$ & $488076$\\
+\texttt{verify\_full.cpp} & $2^{32}$ & $975931$ & $487966$
+\end{tabular}
+\end{center}
+The minimum side length reached in either check was $2^{-10}$. No unresolved box remains. The Python version uses unbounded integer arithmetic. For instance if $d,w,a$ are the numerators of $c_+,\xi_+,x_-$ and $D'$ is the positive numerator of $D_-$, its last comparison is
+\begin{equation*}
+ 64N(D')^2>8dD'\big(i(N+w)-8a\big)+d^2 i(8-i)w,
+\end{equation*}
+which is \eqref{eq:square} with denominators cleared. The separate C++ version uses interval arithmetic with signed 128-bit integers, checking that stored numerators have modulus at most $2^{59}$. Thus products of two stored numerators and the adjustments for rounding are within range. The tests cover every point of \eqref{eq:box}, proving the lemma.
+\end{proof}
+
+\section{Reduction of general covariance}\label{sec:general}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\alpha=\la e\topT Ue=0$, subtracting $U$ preserves $e$ as a largest direction, and all fields remain in $E$. The $e$ component of both spin means is zero. The result follows from \textup{[\BookPlace{P035-t1.2}{P035}, Theorem 1.2]}, whose weight on $e$ has no effect in this case.
+
+For $\alpha>0$ write $\la U=Q_0+\alpha ee\topT$ with $Q_0$ supported on $E$. If $\operatorname{rank}Q_0\le1$ use Proposition~\ref{prop:one}. Otherwise we successively reduce $Q_0$ until the remaining rank is at most one. We give the construction since choosing directions adaptively must preserve the final tilted law.
+
+Let $\delta>0$. At a stage with remaining perpendicular covariance $Q$ positive definite on $E$, the current bath is $\widetilde B=B-(Q_0-Q)/\la$ and the current field is $H\in E$. Choose a unit vector $a\in E$ orthogonal to $\nabla_E w_{\widetilde B}(H)$, measurably by a fixed quarter turn of the normalized gradient with a fixed choice when it vanishes. Put
+\begin{equation*}
+ l=\min\big\{\delta,(a\topT Q^{-1}a)^{-1}\big\},
+\end{equation*}
+where the inverse acts on $E$. Update the bath and field by \eqref{eq:split} with field covariance $l aa\topT$ and replace $Q$ by $Q-l aa\topT$. The new matrix is positive semidefinite. If $l<\delta$ its rank drops to one by conjugation with $Q^{-1/2}$. Hence there are at most $1+\lfloor\tr Q_0/\delta\rfloor$ steps. Denote the final remaining covariance by $Q_*$ and complete the observation with field covariance $Q_*+\alpha ee\topT$. Every intermediate subtraction is allowed by the positive semidefinite ordering.
+
+Under the corresponding untilted law, at each step the increment has conditional centered Gaussian law with its chosen covariance. The sum of all covariance matrices, including the last, is the deterministic matrix $\la U$. Therefore the sum of increments is distributed as $\mathcal N(0,\la U)$. Indeed, for any real test vector $d$ the exponential of $\ii d$ applied to the partial sum plus half the accumulated quadratic form on $d$ is a bounded martingale, by the conditional characteristic functions. The number of steps is bounded, with zero steps appended if needed. Under the tilted law the likelihood ratios telescope to the final ratio $\cZ(B-U,H_{\rm final})/\cZ(B,h)$, proving the desired final law. At each step the new mean has conditional expectation equal to the old mean. Thus the total gain is the expectation of the sum of conditional gains.
+
+Consider just the steps in $E$ up to $Q_*$. During one of length $l$, run the tilted Brownian observation with covariance rate $aa\topT$ over $[0,l]$. Write $W_s$ for the current $e$ susceptibility and $W_0$ for its initial value at this step. It is a martingale with noise coefficient $\partial_a w$ initially zero. The bounded field derivatives and the heat equation for the static subtraction give
+\begin{equation}\label{eq:mesh}
+ \E\left[(W_s-W_0)^2\mid\text{past}\right]\le C s^2\qquad(0\le s\le l,\ \delta\le1).
+\end{equation}
+For detail, the field displacement has conditional second moment at most $2s+2s^2$ by the norm bound on the drift. The change in $\partial_a w$ is bounded by a constant times the field displacement in norm plus $Cs$, using the first time derivative from the log heat equation. Its square has conditional expectation at most $Cs$. Integration of this bracket rate proves \eqref{eq:mesh}, uniformly in the step, field and chosen direction.
+
+The gain during a step has zero $e$ component. Its conditional $M$-weighted trace is at most
+\begin{equation*}
+ \E\left[\left.\int_0^l W_s^2\dd s\,\right|\,\text{past}\right]
+ \le l W_0^2+C l^3
+\end{equation*}
+since $|C a|\le W_s$ for the current field Hessian $C$. To sum the bounds, keep the remaining cost $(\tr Q+\theta\alpha) W_0^2$ at the start of each step. By \eqref{eq:mesh} the conditional expectation of the gain plus the next remaining cost exceeds the current cost by at most $C'l^2$, where $C'$ can depend on $Q_0,\alpha$. The total error in expectation is at most $C'\delta\tr Q_0$.
+
+There is a uniform positive saving at the final observation. Indeed the possible matrices $0\preceq Q_*\preceq Q_0$ of rank at most one form a compact set. The field there has bounded second moment uniformly in $\delta$. This follows by adding the tilted Brownian noises with total trace of quadratic variation at most $\tr Q_0$ and the drifts of total norm at most $\tr Q_0$. Hence this field belongs to a fixed closed ball with probability at least $1/2$. On the product of the two compact sets the difference between the remaining cost and the final conditional gain with weight $M$ is continuous in the matrix and the field. This follows in \eqref{eq:split} by using a common standard Gaussian and the continuous positive square root, with the exponential trace bounds for domination. The difference is strictly positive everywhere by Proposition~\ref{prop:one}, since $\alpha>0$. Its minimum there is positive, and it is nonnegative outside the ball. Choosing $\delta$ so the accumulated error is less than half this minimum proves the strict inequality \eqref{eq:main}.
+\end{proof}
+
+
+\end{document}

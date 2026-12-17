@@ -1,0 +1,391 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.88in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Vector spin bounds for the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\scm}{\mu_{\mathrm{sc}}}
+\newcommand{\ve}{\mathrm{vec}}
+\newcommand{\ev}{e_{\ve}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bfs}{\boldsymbol\sigma}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O113}\par\smallskip
+{\raggedright\Large\bfseries Vector spin bounds for the fully connected quantum Heisenberg spin glass\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+For spin $\tfrac12$ and one Gaussian coupling per pair, we show that allowing entanglement lowers the expected ground state energy by at least $1/300$ per site in the large system limit, compared with optimization over product states. The proof applies a family of commuting two-site unitaries to a classical maximizing configuration. We also obtain a sum of squares upper bound on the magnitude of the ground state energy and compare the quantum pressure with the classical vector spin Parisi formula. The bounds hold without assuming convergence of the quantum pressure.
+\par\endgroup\smallskip
+
+\section{Model and statements}
+
+Let $G$ be a symmetric $N\times N$ matrix with $G_{ii}=0$ and $G_{ij}=g_{ij}/\sqrt N$ for $i<j$, where the $g_{ij}$ are independent standard real Gaussians. Write $\bfs_i=(\sigma_i^1,\sigma_i^2,\sigma_i^3)$ for the Pauli matrices acting at site $i$ of $(\mathbb C^2)^{\otimes N}$ and set $\mathbf S_i:=\bfs_i/2$. We use the physical Hamiltonian and the ordinary trace
+\begin{equation*}
+ H_N:=-\sum_{i<j}G_{ij}\,\mathbf S_i\cdot\mathbf S_j,\qquad Z_N:=\Tr e^{-\beta H_N}
+ \quad\text{and}\quad p_N(\beta):=\frac1N\E\log Z_N.
+\end{equation*}
+For $\beta>0$ the free energy per spin equals $-p_N(\beta)/\beta$. For the calculations it is convenient to set
+\begin{equation}
+ B_{ij}:=\bfs_i\cdot\bfs_j,\qquad \cH(G):=\sum_{i<j}G_{ij}B_{ij}=-4H_N
+ \quad\text{and}\quad a:=\frac{\beta}{4}.
+ \label{eq:pauli}
+\end{equation}
+Let $\mu$ be uniform probability measure on the unit sphere $\mathbb S^2\subset\R^3$. For $z\in(\mathbb S^2)^N$ and $b\geq0$ write
+\begin{equation}
+ V_G(z):=\sum_{i<j}G_{ij}z_i\cdot z_j
+ \quad\text{and}\quad
+ P_N(b):=\frac1N\E\log\int e^{bV_G(z)}\,\mu^{\otimes N}(\dd z).
+ \label{eq:vector}
+\end{equation}
+We denote by $P(b)$ the limit of $P_N(b)$ and put $\ev:=\lim_{b\to\infty}P(b)/b$. The vector spin Parisi formula of Panchenko identifies $P(b)$. Section~\ref{sec:classical} verifies the normalization and the identity $\ev=\lim_{N\to\infty}N^{-1}\E\max_z V_G(z)$.
+
+For $r\in[0,1]$, let $h(r):=-\sum_{\pm}\frac{1\pm r}2\log\frac{1\pm r}2$ with $0\log 0=0$. Set
+\begin{equation*}
+ m:=\frac{64}{15\pi}
+ \quad\text{and}\quad U:=3-m^2=1.155504\ldots\,.
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+Let $e_N:=-N^{-1}\E\lambda_{\min}(H_N)$. We have
+\begin{equation}
+ \frac{\ev}{4}+\frac1{300}\leq\liminf_{N\to\infty}e_N\leq\limsup_{N\to\infty}e_N\leq\frac U4=0.288876\ldots\,.
+ \label{eq:ground}
+\end{equation}
+For every $\beta\geq0$, we have
+\begin{align}
+ \liminf_{N\to\infty}p_N(\beta)&\geq\sup_{0\leq r\leq1}\left\{h(r)+a r^2\left(\ev+\frac1{75}\right)\right\},\label{eq:plower}\\
+ \limsup_{N\to\infty}p_N(\beta)&\leq\log 2+aU-\inf_{y>0}\left\{\frac{9a}2\left(y-\frac{2m}3\right)^2+\left(\frac14-\log y\right)_+\right\}.\label{eq:pupper}
+\end{align}
+In addition, for every $N$ and $\beta\geq0$,
+\begin{equation}
+ \frac13P_N(3a)\leq p_N(\beta)-\log 2\leq 3P_N(3a).
+ \label{eq:coherent}
+\end{equation}
+\end{theorem}
+
+The largest expectation of $\cH(G)$ over pure product states is $\max_z V_G(z)$, since the Bloch vectors of pure one-spin states range over $\mathbb S^2$. Convex mixtures of product states have the same maximum. Consequently, the left side of \eqref{eq:ground} gives a strict improvement over all such states. In particular, \eqref{eq:plower} with $r=1$ shows that the classical pressure $\log 2+P(\beta/4)$ is strictly smaller than the quantum lower limit whenever $\beta>300\log 2$. For the quantum limit and its polynomial characterization see \BookPlace{Ch04}{Chapter~4} and \BookPlace{Ch11}{Chapter~11}.
+
+\section{The classical value and matrix estimates}\label{sec:classical}
+
+We record the random matrix estimates used below. Write $\|\cdot\|$ for operator norm and $\|\cdot\|_{\HS}$ for Hilbert--Schmidt norm. We use the semicircle and Bai--Yin theorems in \cite[Theorems 2.4.2 and 2.3.24]{tao}. For a real Wigner matrix with centered independent identically distributed upper off-diagonal entries of variance one and finite fourth moment, scaled by $1/\sqrt N$, with zero diagonal, the empirical spectral measure converges weakly in probability to
+\begin{equation*}
+ \scm(\dd x):=\frac1{2\pi}\sqrt{4-x^2}\,\mathbf 1_{\{|x|\leq2\}}\,\dd x,
+\end{equation*}
+and the norm converges in probability to $2$. These conclusions also hold with an independent Gaussian diagonal of variance $2/N$, since the maximum absolute diagonal entry tends to zero in probability. In either Gaussian model the norms have uniformly bounded moments of every fixed order. Indeed a $1/4$-net of the unit sphere of size at most $9^N$ bounds the norm by twice the maximum of $|v^\top Gv|$ on the net, and each quadratic form has variance at most $2/N$. The resulting bound $2\cdot9^N e^{-Nu^2/16}$ on the probability of norm greater than $u$ suffices for $u$ large.
+
+Let $R_i:=\sum_j G_{ij}^2$ and $W:=(G_{ij}^2)_{ij}$. We use
+\begin{equation}
+ \max_i|R_i-1|+\max_{i,j}|G_{ij}|+\|W-\one\one^\top/N\|\ \longrightarrow\ 0
+ \quad\text{in probability}.
+ \label{eq:matrix}
+\end{equation}
+The first two claims follow by a union bound from the exponential tails of $\chi^2_{N-1}/N$ away from $1$ and the Gaussian tail, respectively. For instance, the former follows by applying Chernoff's bound with moment generating function $(1-2s)^{-(N-1)/2}$ at a fixed sufficiently small $s$ of each sign. For the last claim, $\sqrt{N}(W-\E W)$ is a Wigner matrix with unscaled entries $g_{ij}^2-1$ of variance $2$ and finite fourth moment. Its norm is bounded in probability, and $\E W=(\one\one^\top-I)/N$.
+
+For each $b\geq0$, \cite[Theorem 1, equations (8) and (32)]{pan} gives existence of $P(b)$ and its value as the supremum over self-overlaps of the infimum of the vector spin Parisi functional. The theorem allows a compactly supported single-site probability law, even interactions, and the same Gaussian disorder in all coordinates. Here one takes $\kappa=3$, law $\mu$, $\beta_2(k)=b/\sqrt 2$ for each coordinate $k$ and all other coefficients zero. The two ordered terms for $i\ne j$ combine to give exactly the variance in \eqref{eq:vector}. The diagonal is a centered Gaussian constant in $z$ and hence gives zero contribution to the expected log partition function.
+
+The bound $|V_G(z)|\leq N\|G\|/2$ and convexity of $P$ with $P(0)=0$ give existence of $\ev$. To check the zero temperature interpretation, restrict each $z_i$ to a cap of Euclidean radius $\eta\in(0,1)$ around a maximizer. The cap has mass $\eta^2/4$ and the change of $V_G$ on this product of caps is at most $N\eta\|G\|$ by the quadratic form representation. Thus, for $b>0$,
+\begin{equation*}
+ 0\leq \frac1N\E\max_z V_G(z)-\frac{P_N(b)}b
+ \leq\eta\E\|G\|+\frac1b\log\frac4{\eta^2}.
+\end{equation*}
+Sending $N$, then $b$ to infinity and finally $\eta$ to zero proves the claimed identity.
+
+\section{A strict gain from entanglement}\label{sec:lower}
+
+We first work with a fixed symmetric zero-diagonal matrix $J$ and a maximizer $z$ of $V_J$. Write $\lambda_i:=\sum_j J_{ij}z_i\cdot z_j$. Maximizing over just $z_i$ gives $\lambda_i=|\sum_j J_{ij}z_j|\geq0$, and $\sum_i\lambda_i=2V_J(z)\leq N\|J\|$.
+
+\smallskip
+\noindent\textbf{Step 1. Trial states and correlations.}
+Choose a positively oriented orthonormal frame $(x_i,y_i,z_i)$ at each site. Denote the Pauli matrices in these directions by $X_i=x_i\cdot\bfs_i$, $Y_i=y_i\cdot\bfs_i$ and $Z_i=z_i\cdot\bfs_i$. Define
+\begin{equation*}
+ b_{ij}:=x_i\cdot y_j+y_i\cdot x_j,\qquad C_{ij}:=J_{ij} b_{ij}
+ \quad\text{and}\quad T_i:=\sum_j C_{ij}^2 .
+\end{equation*}
+For $0\leq r\leq1$ and $t>0$, put
+\begin{equation}
+ \rho_0:=\bigotimes_i\frac{I+rZ_i}{2},\qquad
+ U_t:=\exp\left(\mathrm i t\sum_{i<j}C_{ij}X_iX_j\right)
+ \quad\text{and}\quad \rho_t:=U_t\rho_0 U_t^* .
+ \label{eq:trial}
+\end{equation}
+The entropy $S(\rho_t):=-\Tr\rho_t\log\rho_t$ is $Nh(r)$. All two-site generators commute. Write $\langle D\rangle_t:=\Tr(\rho_t D)$ and $\theta_{ij}:=2t C_{ij}$. For independent uniform signs $s_j$ set
+\begin{equation*}
+ u_i:=\cos\left(\sum_k\theta_{ik}s_k\right)
+ \quad\text{and}\quad v_i:=\sin\left(\sum_k\theta_{ik}s_k\right).
+\end{equation*}
+For $i\ne j$ we claim
+\begin{align}
+ \langle X_iY_j\rangle_t&=r\sin\theta_{ij}\prod_{k\ne i,j}\cos\theta_{jk},\label{eq:xy}\\
+ \cos^2\theta_{ij}\langle Z_iZ_j\rangle_t&=r^2\E_s u_i u_j
+ \quad\text{and}\quad \cos^2\theta_{ij}\langle Y_iY_j\rangle_t=r^2\E_s v_i v_j.\label{eq:zz}
+\end{align}
+The expectation of $X_iX_j$ is zero since it commutes with $U_t$ and has zero initial expectation. All terms with one longitudinal and one transverse Pauli matrix vanish by conjugation with $\prod_i Z_i$, which fixes $\rho_t$.
+
+Indeed, if $A_j:=\sum_k\theta_{jk}X_k$, Pauli multiplication gives
+\begin{equation*}
+ U_t^*Y_j U_t=Y_j\cos A_j+Z_j\sin A_j
+ \quad\text{and}\quad U_t^*Z_j U_t=Z_j\cos A_j-Y_j\sin A_j .
+\end{equation*}
+The joint law of the $X_k$ in $\rho_0$ is that of the $s_k$. Hence $\langle X_iY_j\rangle_t=r\E_s s_i\sin(\sum_k\theta_{jk}s_k)$, proving \eqref{eq:xy}. For the two products in \eqref{eq:zz}, remove the gate on $\{i,j\}$ before conjugating, since it commutes with both products. The two angles then only involve the spins outside $\{i,j\}$. Taking the initial expectation at $i,j$ gives $r^2$ times the product of cosines or sines of these reduced angles. Restoring the missing independent signs $s_j,s_i$ multiplies the expectation of either product by $\cos^2\theta_{ij}$, which proves \eqref{eq:zz}.
+
+\smallskip
+\noindent\textbf{Step 2. A uniform estimate of the energy.}
+Put $R_i=\sum_j J_{ij}^2$ in this step. Since $|b_{ij}|\leq2$, replacing $\langle Z_i Z_j\rangle_t,\langle Y_iY_j\rangle_t$ by the right sides of \eqref{eq:zz} costs at most $32t^2\sum_{i<j}|J_{ij}|^3$ in the energy. This follows from $1-\cos^2\theta\leq\theta^2$ and the unit norm of Pauli products. The resulting energy from these terms is $r^2\E_s V_J(w)$, where $w_i=(u_i z_i,v_i y_i)\in\R^6$ and we use the same dot-product formula in dimension six. Expanding around $w_i^0=(z_i,0)$ gives
+\begin{equation*}
+ V_J(w)-V_J(z)\geq\sum_i\lambda_i(u_i-1)-\frac{\|J\|}2\sum_i|w_i-w_i^0|^2
+ =-\sum_i(\lambda_i+\|J\|)(1-u_i).
+\end{equation*}
+As $\E_s(1-u_i)\leq 2t^2 T_i$, the loss is controlled by the row sums $T_i$.
+
+In \eqref{eq:xy}, replacing the sine by its argument and the product by $1$ gives the following error bound for the ordered pair $(i,j)$,
+\begin{equation*}
+ |\langle X_iY_j\rangle_t-r\theta_{ij}|\leq r\left(\frac{|\theta_{ij}|^3}{6}+2t^2|\theta_{ij}|T_j\right).
+\end{equation*}
+Here we used $|1-\prod_k\cos d_k|\leq\sum_k d_k^2/2$. The linear terms from both orientations sum to $2rt\sum_{i<j}J_{ij}^2 b_{ij}^2$. Combining the estimates yields
+\begin{align}
+ \langle\cH(J)\rangle_t
+ &\geq r^2 V_J(z)+2rt\sum_{i<j}J_{ij}^2 b_{ij}^2-2r^2t^2\sum_i(\lambda_i+\|J\|)T_i \notag\\
+ &\hspace{1em}{}-8rt^3\sum_i R_iT_i-32t^2\sum_{i<j}|J_{ij}|^3-\frac{64t^3}{3}\sum_{i<j}|J_{ij}|^4 .
+ \label{eq:detlower}
+\end{align}
+In particular, the $t^3$ term with $R_iT_i$ uses $|\theta_{ij}|\leq4t|J_{ij}|$ and sums over ordered pairs.
+
+\smallskip
+\noindent\textbf{Step 3. Averaging over the frames and the disorder.}
+Let $z^*$ maximize $V_G$, and take independent uniform signs $\eps_i$, independent of $G$. Use
+\begin{equation*}
+ J_{ij}:=\eps_i\eps_j G_{ij}
+ \quad\text{and}\quad z_i:=\eps_i z_i^* .
+\end{equation*}
+Then $J$ has the same law as $G$, $\|J\|=\|G\|$ and $V_J(z)=\max V_G$. The $\lambda_i$ are unchanged by these sign changes. We use this symmetry only for the classical optimization and the disorder law. At fixed $G$, the ensuing inequalities hold for any choice of maximizer, and the final lower bounds depend only on $G$ and $\max V_G$.
+
+Choose the tangent frames independently and uniformly given $G,\eps$. For $q=z_i\cdot z_j$, one can choose reference frames with $x_i\cdot x_j=q$, $y_i=y_j$ and $x_i\cdot y_j=y_i\cdot x_j=0$, by taking a common unit normal to both $z_i$ and $z_j$. This also works for parallel axes. Under rotations of the frames by independent uniform angles $\alpha_i,\alpha_j$, the new $b_{ij}$ is $(1-q)\sin(\alpha_i+\alpha_j)$. Thus, averaging first the angles and then the signs, we get
+\begin{equation}
+ \E_{\alpha,\eps} b_{ij}^2=\frac{1+(z_i^*\cdot z_j^*)^2}{2}
+ \quad\text{and}\quad \E_{\alpha,\eps}T_i\leq R_i .
+ \label{eq:frames}
+\end{equation}
+The Gram matrix $M_{ij}:=(z_i^*\cdot z_j^*)^2$ is positive semidefinite with trace $N$. Moreover, $\sum_{ij}M_{ij}=\|\sum_i z_i^*(z_i^*)^\top\|_{\HS}^2\geq N^2/3$. Consequently, with $W$ as in \eqref{eq:matrix},
+\begin{equation*}
+ \frac2N\sum_{i<j}G_{ij}^2\E_{\alpha,\eps} b_{ij}^2
+ =\frac1{2N}\Tr\big(W(\one\one^\top+M)\big)
+ \geq\frac23-\|W-\one\one^\top/N\|.
+\end{equation*}
+By \eqref{eq:frames}, the averaged sums $\sum_i(\lambda_i+\|J\|)T_i$ and $\sum_i R_iT_i$ are bounded above by $2N\|G\|\max_i R_i$ and $N(\max_i R_i)^2$, respectively. Both remaining sums in \eqref{eq:detlower} are $o(N)$ in probability by \eqref{eq:matrix}. All these errors after division by $N$ are uniformly integrable, since $\max R_i\leq\|G\|^2$, $\|W\|\leq\max R_i$ and $\sum_{i,j}|G_{ij}|^k\leq N\|G\|^k$ for $k\geq2$.
+
+For any density matrix $\rho$, the Gibbs variational inequality gives $\log\Tr e^{a\cH(J)}\geq S(\rho)+a\Tr(\rho\cH(J))$, by nonnegativity of the relative entropy to the Gibbs state. Apply this to \eqref{eq:trial}, average \eqref{eq:detlower} and send $N$ to infinity. We obtain
+\begin{equation*}
+ \liminf_{N\to\infty}p_N(\beta)\geq h(r)+a\left(r^2\ev+r\left(\frac{2t}3-8t^3\right)-8r^2t^2\right).
+\end{equation*}
+This gives a lower bound that can be optimized jointly over $r$ and $t$. For $t=1/25$, we have $2t/3-8t^3-8t^2=1/75+1/46875$. Since $r\geq r^2$, this proves \eqref{eq:plower}. The same argument with $r=1$ and $\lambda_{\max}(\cH(J))\geq\langle\cH(J)\rangle_t$ proves the lower bound in \eqref{eq:ground}.
+
+\section{A sum of squares and its entropy refinement}\label{sec:upper}
+
+Let $M$ be $G$ with independent diagonal entries of law $\mathcal N(0,2/N)$. Its density on real symmetric matrices is proportional to $\exp(-N\Tr M^2/4)$, hence orthogonally invariant. Adding this diagonal leaves $\cH(G)$ unchanged since \eqref{eq:pauli} uses $i<j$. Fix $L>2$. On the event $\|M\|\leq(L+2)/2$, of probability tending to one, define
+\begin{equation*}
+ A:=(LI-M)^{1/2},\qquad d_i:=A_{ii}
+ \quad\text{and}\quad K_i:=\sum_{j\ne i}A_{ij}B_{ij}.
+\end{equation*}
+We will use the operator identity
+\begin{equation}
+ \cH(G)=\left(\frac{3LN}2-\frac32\Tr M-\sum_i d_i^2\right)I
+ -\frac12\sum_i(K_i+d_i I)^2-\sum_{i\ne j} A_{ij}^2 B_{ij}.
+ \label{eq:sos}
+\end{equation}
+To verify it, set $h_i^b:=\sum_{j\ne i} A_{ij}\sigma_j^b$ for $b=1,2,3$. Since $\sigma^b\sigma^c=\delta_{bc}I+\mathrm i\sum_d\epsilon_{bcd}\sigma^d$ with the alternating tensor $\epsilon$, we get
+\begin{equation*}
+ K_i^2=\sum_b(h_i^b)^2+\frac{\mathrm i}2\sum_{b,c,d}\epsilon_{bcd}\sigma_i^d[h_i^b,h_i^c]
+ =\sum_b(h_i^b)^2-2\sum_{j\ne i} A_{ij}^2 B_{ij}.
+\end{equation*}
+Here $[h_i^b,h_i^c]=2\mathrm i\sum_{j\ne i,d}A_{ij}^2\epsilon_{bcd}\sigma_j^d$. It follows that
+\begin{equation*}
+ \sum_b\left(\sum_j A_{ij}\sigma_j^b\right)^2
+ =(K_i+d_i I)^2+2d_i^2 I+2\sum_{j\ne i}A_{ij}^2B_{ij}.
+\end{equation*}
+Summing the left side over $i$ gives $(3LN-3\Tr M)I-2\cH(G)$, proving \eqref{eq:sos}.
+
+\begin{lemma}\label{lem:error}
+For each fixed $L>2$, with probability tending to one,
+\begin{equation*}
+ \sum_{i\ne j} A_{ij}^2 B_{ij}\ \geq\ -o(N)I.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Choose a bounded Lipschitz function $f:\R\to\R$ agreeing with $\sqrt{L-x}$ on $[-(L+2)/2,(L+2)/2]$, extended constantly on both sides. Let $F$ be $f(M)$ with its diagonal set to zero. For $s\in\{-1,1\}^N$ put $D_s:=\operatorname{diag}(s)$ and
+\begin{equation*}
+ X_s:=N^{-1}\Tr(D_s F D_s F)=N^{-1}\sum_{i\ne j} F_{ij}^2s_i s_j .
+\end{equation*}
+By permutation invariance, $\E X_s\geq-\E F_{12}^2\geq-\|f\|_\infty^2/(N-1)$ for $N\geq2$. The last inequality follows by bounding $\|F\|_{\HS}^2$ by $N\|f\|_\infty^2$. For two real symmetric matrices $M,M'$,
+\begin{equation*}
+ \|f(M)-f(M')\|_{\HS}^2
+ =\sum_{k,l}|f(\lambda_k)-f(\lambda'_l)|^2|u_k\cdot u'_l|^2
+ \leq\operatorname{Lip}(f)^2\|M-M'\|_{\HS}^2,
+\end{equation*}
+where $(\lambda_k,u_k)$ and $(\lambda'_l,u'_l)$ are orthonormal eigensystems. The same bound holds after deleting the diagonals. Thus $X_s$ is $2\|f\|_\infty\operatorname{Lip}(f)/\sqrt N$-Lipschitz in $M$ for the Hilbert--Schmidt norm and $O_L(N^{-1})$-Lipschitz in the independent standard Gaussian entries, since the map to $M$ has Lipschitz constant $\sqrt{2/N}$.
+
+For a $K$-Lipschitz function of a standard Gaussian vector, the probability of a deviation from its mean greater than $u>0$ is at most $C\exp(-cu^2/K^2)$, with absolute constants \cite[Theorem 2.1.12]{tao}. Taking $u=N^{-1/4}$ and a union bound over the $2^N$ signs gives $\min_s X_s\geq-o(1)$ with probability tending to one. For each fixed $b$, the operators $(\sigma_i^b)_i$ are simultaneously diagonalizable with eigenvalue lists $s$. This proves the claim for each of the three components, and adding the operator inequalities proves the lemma.
+\end{proof}
+
+Let $m_L:=\int\sqrt{L-x}\,\scm(\dd x)$. Since $\sum_i d_i^2/N\geq(\Tr A/N)^2$, \eqref{eq:sos} and Lemma~\ref{lem:error} give
+\begin{equation*}
+ N^{-1}\lambda_{\max}(\cH(G))\leq 3L/2-m_L^2+o(1)
+\end{equation*}
+with probability tending to one by the semicircle law. The bound $\|\cH(G)\|\leq 3N\|G\|/2$ follows by diagonalizing one Pauli direction at a time and using the triangle inequality. Thus the bound passes to expectations by uniform integrability. Finally,
+\begin{equation*}
+ \lim_{L\downarrow2}m_L=\frac1{2\pi}\int_{-2}^2(2-x)\sqrt{2+x}\,\dd x=\frac{64}{15\pi}=m .
+\end{equation*}
+This proves the upper bound in \eqref{eq:ground}.
+
+\subsection{Retaining the square at positive temperature}
+
+For density matrices $\rho,\omega$ in finite dimension, write $D(\rho\|\omega):=\Tr\rho(\log\rho-\log\omega)$, taken as $+\infty$ unless $\operatorname{supp}\rho\subseteq\operatorname{supp}\omega$. We use the same notation for classical relative entropy. We use data processing \cite[Theorem 5.35]{watrous}, which asserts $D(\Phi(\rho)\|\Phi(\omega))\leq D(\rho\|\omega)$ for each completely positive trace-preserving map $\Phi$. Changing the logarithm base multiplies both sides by the same constant.
+
+Take $\rho:=e^{a\cH(G)}/Z_N$. This state is invariant under simultaneous spin rotations since each $B_{ij}$ is. Measuring all spins along any one of the three coordinate axes gives the same probability law $\nu$ on the sign vectors. If $u$ is uniform on these vectors, then
+\begin{equation}
+ N\log 2-S(\rho)\geq 2 D(\nu\|u).
+ \label{eq:uncertainty}
+\end{equation}
+Indeed, denote by $\Delta_b$ dephasing in the product basis of $(\sigma_i^b)_i$, which sets all off-diagonal entries in that basis to zero. We have $\Delta_1\Delta_3\rho=2^{-N}I$ because each pair of basis vectors from the two bases has squared inner product $2^{-N}$. Applying data processing to $\Delta_1$ gives
+\begin{equation*}
+ S(\Delta_3\rho)-S(\rho)=D(\rho\|\Delta_3\rho)
+ \geq D(\Delta_1\rho\|2^{-N}I)=N\log 2-S(\Delta_1\rho),
+\end{equation*}
+which implies \eqref{eq:uncertainty}.
+
+Put $y:=\int N^{-1}s^\top As\,\nu(\dd s)$, so that $y>0$. In \eqref{eq:sos} retain the nonnegative square using
+\begin{equation*}
+ \frac1N\sum_i \Tr\rho(K_i+d_i I)^2\geq
+ \left(\frac1N\sum_i\Tr\rho(K_i+d_i I)\right)^2
+ =\left(3y-\frac{2\Tr A}N\right)^2.
+\end{equation*}
+In fact $\Tr(\rho B_{ij})=3\int s_i s_j\,\nu(\dd s)$. Thus with probability tending to one,
+\begin{equation}
+ \frac1N\Tr(\rho\cH(G))\leq\frac{3L}2-m_L^2-\frac92(y-2m_L/3)^2+o(1).
+ \label{eq:eupper}
+\end{equation}
+The error is uniform in $y$ on the event under consideration because $y\leq\|A\|$ is bounded there.
+
+On the spectral event $\|M\|\leq (L+2)/2$, condition only on the eigenvalues of $M$, before imposing the event of Lemma~\ref{lem:error}. Orthogonal invariance gives
+\begin{equation*}
+ \E\left[\int\left(\frac{s^\top A s}N\right)^{-N/2}u(\dd s)\,\middle|\,\operatorname{spec}(M)\right]
+ =(\det A)^{-1/2}.
+\end{equation*}
+Indeed, rotating any fixed $s/\sqrt N$ by an independent Haar orthogonal matrix produces the uniform law on the unit sphere in $\R^N$. In polar coordinates the average of $(v^\top A v)^{-N/2}$ on that sphere is the ratio of the integrals of $e^{-x^\top Ax/2}$ and $e^{-|x|^2/2}$ on $\R^N$. Markov's inequality bounds the random integral by $e^{\sqrt N}(\det A)^{-1/2}$ except on an event of probability at most $e^{-\sqrt N}$. Applying the classical entropy inequality with test function $-(N/2)\log(s^\top A s/N)$ and then Jensen's inequality yields
+\begin{equation*}
+ \frac2N D(\nu\|u)\geq \frac{\Tr\log A}N-\int\log(s^\top A s/N)\,\nu(\dd s)-\frac2{\sqrt N}
+ \geq\frac{\Tr\log A}N-\log y-\frac2{\sqrt N}.
+\end{equation*}
+By the semicircle law, $\Tr(\log A)/N$ tends in probability to $\ell_L:=\frac12\int\log(L-x)\,\scm(\dd x)$. Since $\log Z_N=a\Tr(\rho\cH(G))+S(\rho)$, \eqref{eq:uncertainty} and \eqref{eq:eupper} bound the upper limit of $p_N(\beta)$ by
+\begin{equation*}
+ \log 2+a(3L/2-m_L^2)-\inf_{y>0}\left\{\frac{9a}2(y-2m_L/3)^2+(\ell_L-\log y)_+\right\}.
+\end{equation*}
+Here the bound by $\log 2+3a\|G\|/2$ permits passage to expectations. We have $\lim_{L\downarrow2}\ell_L=1/4$. For example, differentiating the integral and substituting $x=2\cos\theta$ gives $\ell'_L=(L-\sqrt{L^2-4})/4$, hence
+\begin{equation*}
+ \ell_L=\frac{L^2-L\sqrt{L^2-4}}8+\frac12\log\frac{L+\sqrt{L^2-4}}2-\frac14,
+\end{equation*}
+where the constant follows from $\ell_L-\frac12\log L\to0$ as $L\to\infty$. For $a>0$, the infimum is over a common compact subinterval of $(0,\infty)$ for $2<L\leq3$, by divergence at both ends uniformly in $L$. For $a=0$ the infimum is zero. Letting $L\downarrow2$ proves \eqref{eq:pupper}.
+
+\section{Comparison with the classical Parisi pressure}
+
+We prove \eqref{eq:coherent} by accounting for the entropy lost when converting a unit vector into a spin state, or a spin state into a unit vector. We keep $G$ fixed until the last step. For $x\in\mathbb S^2$, let $\rho_x:=(I+x\cdot\bfs)/2$ be the corresponding pure qubit state. The preparation map $\mathcal P$ and the measurement map $\mathcal M$ are given on one site by
+\begin{equation*}
+ \mathcal P q:=\int \rho_x\,q(\dd x)
+ \quad\text{and}\quad
+ (\mathcal M\rho)(\dd x):=\Tr\big(\rho(I+x\cdot\bfs)\big)\,\mu(\dd x).
+\end{equation*}
+Here $q$ is a probability law on the sphere and $\rho$ is a density matrix. The product versions apply these maps independently at every site. In particular, the measurement of a possibly entangled state has density $\Tr(\rho\bigotimes_i(I+x_i\cdot\bfs_i))$ with respect to $\mu^{\otimes N}$.
+
+\begin{lemma}\label{lem:entropy}
+With $\omega:=I/2$ on a single spin, we have
+\begin{align}
+ D(\mathcal P^{\otimes N}q\|\omega^{\otimes N})&\leq\tfrac13D(q\|\mu^{\otimes N}),\label{eq:prep}\\
+ D(\mathcal M^{\otimes N}\rho\|\mu^{\otimes N})&\leq\tfrac13D(\rho\|\omega^{\otimes N}).\label{eq:measure}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $d(r):=\log 2-h(r)$ for $0\leq r\leq1$. For $\rho=(I+b\cdot\bfs)/2$, with $r=|b|\leq1$, the eigenvalues give $D(\rho\|\omega)=d(r)$. If $b=\int x\,q(\dd x)$, the entropy inequality applied along $b$ gives
+\begin{equation*}
+ D(q\|\mu)\geq\sup_{s\geq0}\{sr-\log(\sinh(s)/s)\}
+ \geq 3\sup_{u\geq0}\{ur-\log\cosh u\}=3d(r).
+\end{equation*}
+The ratio at zero is interpreted by continuity. For the second inequality we used $\log(\sinh(s)/s)\leq3\log\cosh(s/3)$. To see this, compare derivatives for $s>0$. The desired $\coth s-1/s\leq\tanh(s/3)$ is equivalent, for $u=s/3$, to
+\begin{equation*}
+ \sinh(4u)+\sinh(2u)\geq6u\cosh(2u).
+\end{equation*}
+This holds coefficientwise since $2^{2k+1}+1\geq3(2k+1)$ for every integer $k\geq0$. The final supremum is evaluated at $u=\operatorname{arctanh}r$ for $r<1$ and by a limit for $r=1$. This proves the one-site preparation bound. For measurement we have
+\begin{equation*}
+ D(\mathcal M\rho\|\mu)=\frac12\int_{-1}^1(1+ru)\log(1+ru)\,\dd u
+ =\sum_{k\geq1}\frac{r^{2k}}{(2k)(2k-1)(2k+1)}
+ \leq \frac{d(r)}3 .
+\end{equation*}
+Indeed $d(r)=\sum_{k\geq1}r^{2k}/((2k)(2k-1))$ by the logarithmic series, with the endpoints obtained by continuity.
+
+To pass to $N$ sites, use the entropy chain rule. For a state $\tau$ of $N$ spins, let $\tau_{\leq i}$ and $\tau_{<i}$ be its reduced states on the first $i$ and first $i-1$ sites, respectively. Telescoping the entropies gives
+\begin{equation*}
+ D(\tau\|\omega^{\otimes N})=\sum_{i=1}^N D(\tau_{\leq i}\|\tau_{<i}\otimes\omega).
+\end{equation*}
+If $\tau=\mathcal P^{\otimes N}q$, each summand is at most $\E_q D(\mathcal P q_i(\cdot\mid x_{<i})\|\omega)$ by joint convexity of relative entropy. Indeed, the two arguments are mixtures with the same weights of the previous pure states tensored with $\mathcal P q_i(\cdot\mid x_{<i})$ and $\omega$, respectively. Joint convexity follows by discarding a classical label in data processing, with arbitrary mixtures obtained by approximation and lower semicontinuity. Using the one-site bound and the classical chain rule gives \eqref{eq:prep}.
+
+For \eqref{eq:measure}, measure the previous $i-1$ sites of $\rho_{\leq i}$ and denote the conditional state of spin $i$ by $\rho_{i\mid x_{<i}}$. Data processing gives
+\begin{equation*}
+ \E_{\mathcal M^{\otimes N}\rho}D(\rho_{i\mid x_{<i}}\|\omega)
+ \leq D(\rho_{\leq i}\|\rho_{<i}\otimes\omega).
+\end{equation*}
+For precision, first record only a finite partition of the previous measurement outcomes. The relative entropy of these block diagonal states equals the mean relative entropy of the conditional states since the two classical marginals agree. For refining partitions generating the Borel sets, conditional averages of the matrix entries converge almost surely by martingale convergence. The function $D(\cdot\|\omega)$ on qubit states is continuous and bounded by $\log 2$, giving the displayed inequality by dominated convergence. The next classical conditional law is $\mathcal M\rho_{i\mid x_{<i}}$. Its one-site bound and the two chain rules prove \eqref{eq:measure}.
+\end{proof}
+
+For the energy terms, the product structure and $\int x x^\top\mu(\dd x)=I_3/3$ yield
+\begin{equation*}
+ \Tr\big(\cH(G)\mathcal P^{\otimes N}q\big)=\int V_G\,\dd q
+ \quad\text{and}\quad
+ \int V_G\,\dd(\mathcal M^{\otimes N}\rho)=\frac19\Tr\big(\rho\cH(G)\big).
+\end{equation*}
+Using the quantum Gibbs variational principle and restricting the trial states to prepared ones gives
+\begin{equation*}
+ \log(2^{-N}Z_N)\stackrel{\eqref{eq:prep}}{\geq}
+ \sup_q\left\{a\int V_G\,\dd q-\tfrac13 D(q\|\mu^{\otimes N})\right\}
+ =\tfrac13\log\int e^{3aV_G}\,\dd\mu^{\otimes N}.
+\end{equation*}
+Conversely, taking $q=\mathcal M^{\otimes N}\rho$ for each trial state gives
+\begin{equation*}
+ \log(2^{-N}Z_N)\stackrel{\eqref{eq:measure}}{\leq}
+ \sup_q\left\{9a\int V_G\,\dd q-3D(q\|\mu^{\otimes N})\right\}
+ =3\log\int e^{3aV_G}\,\dd\mu^{\otimes N}.
+\end{equation*}
+Taking expectations and dividing by $N$ proves \eqref{eq:coherent} and completes the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{pan}
+D.~Panchenko. \emph{Free energy in the mixed $p$-spin models with vector spins}. Ann.\ Probab.\ \textbf{46} (2018), 865--896. \href{https://arxiv.org/abs/1512.04441}{arXiv:1512.04441}.
+\bibitem{tao}
+T.~Tao. \emph{Topics in Random Matrix Theory}. Graduate Studies in Mathematics \textbf{132}, American Mathematical Society, 2012. Theorem numbers refer to the \href{https://terrytao.wordpress.com/wp-content/uploads/2011/08/matrix-book.pdf}{author's manuscript}.
+\bibitem{watrous}
+J.~Watrous. \emph{The Theory of Quantum Information}. Cambridge University Press, 2018. \href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.5.pdf}{Chapter 5}.
+\end{thebibliography}
+\end{document}

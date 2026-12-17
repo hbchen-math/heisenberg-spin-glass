@@ -1,0 +1,280 @@
+\chapter{What the matrix history determines}\label{ch:17}
+
+Imagine that an experimenter is given the law of the entire matrix $R_{12}$ and, after any finite list of replicas, can predict the conditional mean of $R_{i,r+1}R_{i,r+1}^{\mathsf T}$ by the rule of Chapter~\ref{ch:16}. Could the experimenter decide whether the overlap sizes form a tree? We shall construct two experiments which give identical answers to these tests and disagree on this question. Even the condition that the experiments arise from rotationally invariant qubit states can be met.
+
+A different prediction problem has a positive answer. Suppose the full conditional law of a new \emph{size} is available given the old \emph{matrices}. If the sizes form a tree, how far can the matrices themselves be placed on that tree? The argument will have to include singular matrices, for which a polar factor need not determine a unique rotation.
+
+\section{Ordering and simultaneous alignment}
+
+Consider a weakly exchangeable array of real matrices $R_{ij}=R_{ji}^{\mathsf T}$ of size three, indexed by distinct positive integers. Assume that all finite restrictions have positive semidefinite block completions with diagonals bounded by $D I_3$, for one constant $D>0$. Adding positive diagonal blocks lets us take the diagonals equal to $D I_3$. \symdef{17:polar}Write
+\begin{equation*}
+ x_{ij}=\frac{\|R_{ij}\|_F}{\sqrt3},\qquad
+ H_{ij}=(R_{ij}R_{ij}^{\mathsf T})^{1/2},\qquad
+ \xi=\operatorname{Law}(x_{12}),\qquad
+ \mathcal F_r=\sigma(R_{ij}:1\le i<j\le r).
+\end{equation*}
+Here and below $Z_{ij}=x_{ij}^2$. The following two assumptions concern the same array.
+\begin{align}
+ x_{ij}&\ge\min(x_{ik},x_{jk})\qquad(i,j,k\ \text{distinct}),\label{17:um}\\
+ r\,\operatorname{Law}(x_{i,r+1}\mid\mathcal F_r)
+ &=\xi+\sum_{j\le r,\ j\ne i}\delta_{x_{ij}}\qquad(i\le r).\label{17:gg}
+\end{align}
+
+\begin{theorem}[Alignment]\label{17:alignment}
+Under \eqref{17:um} and \eqref{17:gg}, almost surely $x_{ij}\ge x_{ik}$ implies $H_{ij}\succeq H_{ik}$. Simultaneously there are orthogonal matrices $O_i$ such that every $C_{ij}=O_i^{\mathsf T}R_{ij}O_j$ is symmetric positive semidefinite, and
+\begin{equation*}
+ x_{ij}\ge x_{ik}=x_{jk}\quad\Longrightarrow\quad
+ C_{ij}\succeq C_{ik}=C_{jk}.
+\end{equation*}
+\symdef{17:anisotropy}If in addition
+\begin{equation}\label{17:anisotropy}
+ \mathscr A=\E\tr\big((R_{12}R_{12}^{\mathsf T}-x_{12}^2 I_3)^2\big)=0,
+\end{equation}
+then $R_{ij}=x_{ij}O_iO_j^{\mathsf T}$. Under independent orthogonal invariance of the array the latter representation can be taken in law with independent Haar frames independent of the sizes.
+\end{theorem}
+
+This conclusion allows different matrices at unrelated vertices of the tree and does not require matrices on a branch to commute. The hypotheses were obtained in Chapter~\ref{ch:15} before the computation of the product around a triangle. Here the role of the off-diagonal chain calculation will be taken by a finite-dimensional approximation.
+
+\section{Compressing a large family of Gram maps}
+
+For a finite completion write $R_{ij}=X_i^*X_j$, $X_i^*X_i=D I_3$, and $S_i=X_iX_i^*$. Thus $\tr S_i=3D$, $\|S_i\|_{\rm HS}=\sqrt3D$ and
+\begin{equation*}
+ \langle S_i,S_j\rangle_{\rm HS}=3x_{ij}^2\qquad (i\ne j).
+\end{equation*}
+Consider $n$ groups of $n$ labels each. Suppose intergroup sizes are at most $t$ and intragroup sizes are at most $v$. Put $L=\lfloor(\log n)^{1/3}\rfloor$. \symdef{17:projection}Let $P$ be the projection on the leading $L$ eigenvectors of the average $S$ of all $S_i$. Enlarge its range by the leading $L$ eigenvectors of the group average $S_g$ to obtain $P_g$ for group $g$. Use fewer eigenvectors when the whole space is exhausted.
+
+\begin{lemma}\label{17:compression}
+Choose a uniform group $g$, distinct uniform members $i,j$ of that group, and a uniform member $k$ of another uniform group. Uniformly over the allowed Gram families, in probability as $n\to\infty$,
+\begin{align*}
+ \|X_l^*P X_l\|_F&\le\sqrt3 t+o(1)\quad(l=i,k),&
+ \|X_l^*P_g X_l\|_F&\le\sqrt3 v+o(1)\quad(l=i,j),\\
+ X_i^*P X_k&=R_{ik}+o(1),&
+ X_i^*P_g X_j&=R_{ij}+o(1).
+\end{align*}
+For one collection of $n$ labels with sizes at most $t$, the corresponding diagonal and pair estimates for its leading projection hold simultaneously on any fixed number of uniformly sampled distinct labels.
+\end{lemma}
+
+\begin{proof}
+For two independent uniform indices the mean squared error of the global projected cross block is
+\begin{equation*}
+ \tr\big(((I-P)S(I-P))^2\big)\le\frac{9D^2}{L+1}.
+\end{equation*}
+Indeed the residual has trace at most $3D$ and operator norm at most $3D/(L+1)$. Conditioning on different groups costs a factor $n/(n-1)$. The same bounds hold within a group with $P_g$, since its range includes the leading subspace there.
+
+For the diagonal bound project in Hilbert--Schmidt space by $S_l\mapsto PS_lP$. The projected norm equals $\|X_l^*PX_l\|_F$. Fix $\delta>0$ and cover the ball of radius $\sqrt3D$ in the projected space by balls of radius $\delta/4$. The volume packing bound gives at most
+\begin{equation*}
+ (1+8\sqrt3D/\delta)^{4L^2}=o(n)
+\end{equation*}
+balls, even with $P_g$. Two projected points in the same ball with both norms exceeding $\sqrt3t+\delta$ have inner product greater than $3t^2+\delta^2/2$ by the squared distance formula. If the indices come from distinct groups, the two residuals have inner product below $-\delta^2/2$. Choose one such point per represented group. For $h$ points the squared norm of the sum of residuals is bounded by $3D^2h-h(h-1)\delta^2/2$. Nonnegativity gives $h\le1+6D^2/\delta^2$. Even counting all $n$ members of each represented group, the proportion of bad points is $o(1)$. Within a group apply the same reasoning using threshold $v$, projection $P_g$ and one representative per label. The single collection assertion follows by this argument and a union bound.
+\end{proof}
+
+\section{Prescribing the size bands}
+
+\begin{proof}[Proof of Theorem~\ref{17:alignment}]
+Let $A_m(t)$ say that all sizes among the first $m$ labels are less than $t$. On $A_m(t)$ the events $x_{i,m+1}\ge t$ are disjoint by \eqref{17:um}. Summing \eqref{17:gg} gives
+\begin{equation*}
+ \P(A_{m+1}(t)\mid\mathcal F_m)=\xi([0,t))\quad\text{on } A_m(t).
+\end{equation*}
+Whenever $A_r(t)$ has positive probability for $r\ge2$, conditioning on $A_m(t)$ for any $m\ge r$ therefore preserves the full first $r$ matrix law conditioned on $A_r(t)$.
+
+Under this conditional law the first $r$ labels admit a Gram completion with every diagonal block of Frobenius norm at most $\sqrt3t$. Indeed in the extension to $m$ labels we may use $r$ uniformly sampled distinct indices by exchangeability. Lemma~\ref{17:compression} for one collection makes the projected blocks asymptotically feasible with errors tending to zero in probability. These blocks live in a fixed compact set for fixed $r$. Taking a joint weak limit with the original restriction proves the assertion by closedness of positivity and the norm bounds. One can take the positive matrix square root and break spectral ties in coordinate order throughout. Intersecting over rational $t$ and finite restrictions, then decreasing $t$ to the largest edge size, yields a completion with diagonal norms bounded by $\sqrt3\max_{i\ne j}x_{ij}$.
+
+Write $Y_i$ for its Gram maps, $B_i=Y_i^*Y_i$. If $ij$ is a largest edge of size $b$, then
+\begin{equation}\label{17:equal}
+ 3b^2=\langle Y_iY_i^*,Y_jY_j^*\rangle_{\rm HS}
+ \le\|B_i\|_F\|B_j\|_F\le3b^2 .
+\end{equation}
+Equality implies $Y_iY_i^*=Y_jY_j^*$, including at zero. Singular value decomposition, extending the isometry on the null spaces, gives an orthogonal $U$ with $Y_j=Y_i U$. Thus
+\begin{equation}\label{17:align}
+ B_i=H_{ij},\qquad R_{ij}=H_{ij}U,\qquad
+ R_{ik}=U R_{jk}\quad(k\ne i,j).
+\end{equation}
+Suppose $x_{ij}=x_{ik}$. Here the largest edge may be the \emph{third} edge. In fact \eqref{17:um} gives $x_{jk}\ge x_{ij}$, so applying \eqref{17:equal} to $jk$ in the three-label restriction gives $Y_jY_j^*=Y_kY_k^*$. Consequently
+\begin{equation*}
+ H_{ij}^2=Y_i^*Y_jY_j^*Y_i=Y_i^*Y_kY_k^*Y_i=H_{ik}^2 .
+\end{equation*}
+Uniqueness of the positive square root gives $H_{ij}=H_{ik}$.
+
+For unequal sizes, take two bands $I=[a_0,a_1)$ and $J=[b_0,b_1)$ with $0\le a_0<a_1<b_0<b_1$. Condition on $x_{12}\in J$ and $x_{13},x_{23}\in I$, assuming positive probability. Extend to $n$ groups of size $n$, with $1,2$ in the first group and $3$ in the second. Require all intragroup sizes in $J$ and all intergroup sizes in $I$. We verify that this conditioning preserves the old triangle law including its orientations.
+
+With $m$ old labels in $h$ groups, to join a specified group of size $s$ require an overlap at least $b_0$ with its first member, excluding overlaps at least $b_1$ with any member. The exclusions are disjoint and imply the first condition. All other size constraints then follow from ultrametricity. By \eqref{17:gg} the probability is
+\begin{equation*}
+ \frac{s-1+\xi([b_0,\infty))-s\xi([b_1,\infty))}{m}
+ =\frac{\xi(J)+(s-1)\xi([0,b_1))}{m}.
+\end{equation*}
+To start a new group require overlap at least $a_0$ with label one, excluding overlaps at least $a_1$ with each group representative. The same calculation gives
+\begin{equation*}
+ \frac{m-1+\xi([a_0,\infty))-(m-h)-h\xi([a_1,\infty))}{m}
+ =\frac{\xi(I)+(h-1)\xi([0,a_1))}{m}.
+\end{equation*}
+Both probabilities are positive because the initial event has positive probability and hence $\xi(I),\xi(J)>0$. They depend only on the prescribed counts. Their product along any fixed extension is constant on the old event, as required.
+
+The extended law is invariant under permutations of groups and within groups. Apply Lemma~\ref{17:compression} and the compactness argument to obtain completions on $13$ and $12$ with diagonal norms at most $\sqrt3a_1$ and $\sqrt3 b_1$, respectively. Their diagonal blocks at label one satisfy $B_1^{13}\preceq B_1^{12}$ by $P\preceq P_g$. Shrink rational bands to the two observed sizes. All null band events can be discarded simultaneously by countability. At the limit both pairs saturate \eqref{17:equal}, giving $H_{13}\preceq H_{12}$.
+
+For a finite array choose a largest edge $ij$, drop $j$ and align the remaining labels by induction. Set $O_j=U^{\mathsf T}O_i$ with the $U$ from \eqref{17:align} on the entire restriction. The edge $ij$ becomes positive semidefinite and $C_{jk}=C_{ik}$ for every remaining $k\ne i$. Compactness of the product of orthogonal groups gives simultaneous frames. Now $C_{ij}=O_i^{\mathsf T}H_{ij}O_i$, and the order and equality assertions follow by comparison at the common vertex. The nonnegative integrand in \eqref{17:anisotropy} vanishes almost surely when its mean is zero, making every aligned block scalar. Averaging each finite restriction by independent Haar transformations yields the claimed distribution in this case. For each bounded continuous test the Haar average depends only on the sizes by transitivity, so one needs no measurable choice of an infinite family of aligning frames.
+\end{proof}
+
+\section{Why the history matters}
+
+We shall use a family of exchangeable random partitions several times. \symdef{17:partition}For $0<\alpha<1$ and $\theta>-\alpha$ start with a singleton. From $r$ labels in $h$ blocks, join a given block of size $s$ with probability $(s-\alpha)/(r+\theta)$, or start a new block with probability $(\theta+h\alpha)/(r+\theta)$. Call this the $(\alpha,\theta)$ rule. The probability of any specified partition with sizes $s_1,\ldots,s_h$ is
+\begin{equation*}
+ \frac{\prod_{l=1}^{h-1}(\theta+l\alpha)
+          \prod_{i=1}^h\prod_{l=1}^{s_i-1}(l-\alpha)}
+      {\prod_{l=1}^{r-1}(l+\theta)} .
+\end{equation*}
+This follows by multiplying the transition probabilities. It proves exchangeability and permits the rule to be applied in order of discovery to the blocks of another partition.
+
+\begin{example}[A sign seen only by triangles]\label{17:sign}
+Use $(\alpha,0)$ and assign size $b=3a>0$ within blocks and $a$ between blocks. The scalar array is ultrametric and satisfies \eqref{17:gg} given its scalar history, with $\xi=\alpha\delta_a+(1-\alpha)\delta_b$. Call a block heavy if its limiting frequency exceeds $1/3$. After the creation of a block, $(s-\alpha)/r$ is a bounded martingale and its limit is that frequency. At most two blocks are heavy.
+
+With positive probability the first three labels are distinct in the partition and the first two blocks are heavy. To see this, reach proportions $2/5,2/5,1/5$ at a large deterministic multiple $r$ of five by a finite sequence of possible draws. The conditional future variance of each of the first two martingales is bounded by $\sum_{j\ge r}(j+1)^{-2}\le1/r$. Chebyshev's inequality gives the claim.
+
+On the block set take the scalar kernel with diagonal $b$ and off-diagonal $a$, changing just the symmetric pair between two heavy blocks, when present, to $-a$. This preserves positivity since the unmodified kernel dominates $(b-a)I$ and the change has norm $2a$. Pull back to labels, tensor with $I_3$ and conjugate by independent Haar frames. The law is exchangeable and invariant under independent changes of frame. Every pair has equal singular values and the same marginal matrix law as with no sign change. On the event above,
+\begin{equation*}
+ R_{12}R_{23}R_{31}=-a^3 I_3.
+\end{equation*}
+Thus no consistent scalar frames exist. The sign uses information on limiting frequencies, and the scalar prediction given only old sizes cannot be substituted for \eqref{17:gg}.
+\end{example}
+
+\begin{example}[Anisotropy on one tree]
+Use the same partition with diagonal block $bI_3$ and common off-diagonal block $A$ on the block set. Take $A$ to be $\diag(1,1,2)$ scaled to have Frobenius norm $\sqrt3a$. Since $0\preceq A\preceq bI_3$, the common part $A$ and separate parts $bI_3-A$ give positivity. Pull back and rotate as before. The matrices observed so far depend only on current partition information and independent frames, so \eqref{17:gg} holds given them. The interblock singular values are unequal, showing why \eqref{17:anisotropy} has its own role.
+\end{example}
+
+
+\section{Identical matrix pair laws and different triangles}
+
+The first moment obstruction can be made quantitative even with the complete pair law fixed. Throughout this construction $d$ is a chosen Gram scale.
+
+\begin{theorem}\label{17:pair}
+Fix $0<d\le1/9$. There are two infinite weakly exchangeable positive semidefinite block arrays with diagonal $dI_3$, invariant under independent orthogonal changes of frame, with identical laws of $R_{12}$. Both have simultaneous frames in which every block is diagonal and nonnegative. Both satisfy, for every $i\le r$,
+\begin{equation}\label{17:quadratic}
+ r\,\E[R_{i,r+1}R_{i,r+1}^{\mathsf T}\mid\mathcal F_r]
+ =\frac{d^2}{2}I_3+\sum_{j\le r,\ j\ne i}R_{ij}R_{ij}^{\mathsf T}.
+\end{equation}
+The first is ultrametric in size and the second satisfies
+\begin{equation*}
+ \P\big\{\min(Z_{12},Z_{13})-Z_{23}\ge d^2/6\big\}\ge1/2700.
+\end{equation*}
+Each off-diagonal array is a limit of six-outcome readouts from independent replicas of a common random rotationally invariant separable qubit state.
+\end{theorem}
+
+\begin{proof}
+\emph{The common levels.} Put $a=1/4$, $b=3/4$. Generate fine blocks using $(b,0)$. Partition the fine blocks into parents using $(a/b,0)$. To insert intermediate levels $a<\gamma_1<\cdots<\gamma_j<b$, use the following refinement inside each group of the preceding level $\gamma_{h-1}$, where $\gamma_0=a$. Partition its fine blocks by the independent rule $(\gamma_h/b,-\gamma_{h-1}/b)$. In one component we shall also use two refinements of the same parent drawn independently conditional on the parent and its fine blocks. We call this the crossing component. The partition formula ensures consistency and exchangeability in both constructions.
+
+For a class at level $\gamma$ containing $s$ of the $r$ current labels, the probability of receiving the next label is
+\begin{equation}\label{17:level}
+ \frac{s-\gamma}{r}
+\end{equation}
+conditional on all current partitions, even in the crossing component. Indeed if it contains $l$ fine blocks, joining one of these contributes $(s-bl)/r$. Creating a fresh fine block inside the class contributes $(bl-\gamma)/r$. For a parent the latter contribution is the product of $bk/r$ and $(l-a/b)/k$ when there are $k$ fine blocks. At an intermediate step with $l_0$ fine blocks in the preceding class the corresponding product is
+\begin{equation*}
+ \frac{bl_0-\gamma_{h-1}}{r}
+ \frac{l-\gamma_h/b}{l_0-\gamma_{h-1}/b}
+ =\frac{bl-\gamma_h}{r}.
+\end{equation*}
+Conditional independence of the two refinements leaves each marginal prediction unchanged.
+
+\emph{The coordinates.} \symdef{17:lists}Use four lists of two numbers
+\begin{equation*}
+ A=(-2,1),\qquad B=(-2,2),\qquad C=(-1,1),\qquad D=(-1,2).
+\end{equation*}
+For $X=(x_-,x_+)$ set $p_X=x_+/(x_+-x_-)$ and $\gamma_X=a+(b-a)p_X$. Let $v_X$ for a pair equal zero in different parents and six within a fine block. In the remaining case, called the middle, put $v_X=3+x_+$ if the labels share their $\gamma_X$ class and $v_X=3+x_-$ otherwise. Use also $v_0$ with the same extremes and constant middle value three. In component $(X,Y)$ put
+\begin{equation}\label{17:mixture}
+ R_{ij}=d\,O_i\diag\big(\sqrt{v_X/6},\sqrt{v_Y/6},\sqrt{v_0/6}\big)
+ O_j^{\mathsf T},
+\end{equation}
+using independent Haar frames independent of the partitions. Both coordinates have the same parents and fine blocks. Intermediate levels are nested, with equal levels identified, except in the indicated crossing component. Each scalar kernel inside the frames is a nonnegative combination of equivalence indicators, by taking successive increments of the square roots. This proves block positivity, with the stated diagonal, even when the two refinements cross.
+
+Choose the component once for the entire array. The table gives the weights in twentieths.
+\begin{equation*}
+ \begin{array}{c|rrrrrr}
+ & (A,B)&(A,C)&(A,A)_{\rm cross}&(A,A)&(A,D)&(B,C)\\ \hline
+ \text{first law}&8&12&0&0&0&0\\
+ \text{second law}&0&0&3&7&6&4
+ \end{array}
+\end{equation*}
+For a pair in the middle the probability of a split at level $\gamma$ is $(\gamma-a)/(b-a)$ by \eqref{17:level}. Thus an individual centered coordinate is $x_-$ with probability $p_X$, $x_+$ otherwise. In a nested component obtain both coordinates from the same uniform number, taking the lower value below the respective cut. In the crossing component the two numbers are independent. Since $p_A=1/3$, $p_B=p_C=1/2$, $p_D=2/3$, the unordered pair of centered coordinates has the following conditional distribution in both mixtures.
+\begin{equation*}
+ \begin{array}{c|rrrrrr}
+ &(-2,-2)&(-2,-1)&(-2,1)&(-1,1)&(1,1)&(1,2)\\ \hline
+ \text{probability}&2/15&1/5&1/15&1/10&3/10&1/5
+ \end{array}
+\end{equation*}
+For example, in the first mixture the mass at $(-2,1)$ is $(8/20)(1/2-1/3)=1/15$ from the interval between the cuts of $(A,B)$. In the second it is $(3/20)2(1/3)(2/3)=1/15$ from the two possible orders in the crossing component. Haar invariance removes the ordering of the diagonal entries in the law of one pair. Since the extremes have the same probabilities in both arrays, the full pair laws agree.
+
+\emph{Prediction.} Every $v$ has mean $6(1-b)+3(b-a)=3$ in every component. For the equivalence indicator at level $\gamma$, \eqref{17:level} says that $r$ times its conditional prediction equals its mean $1-\gamma$ plus the sum of the old indicators for the other $r-1$ labels. By linearity the same formula holds for each $v$. Conjugating the three diagonal predictions in \eqref{17:mixture} by $O_i$ gives \eqref{17:quadratic} conditional on the component, current partitions and current frames. Conditioning down to the matrices proves the displayed identity.
+
+\emph{Triangles.} In a nested component all coordinates are nondecreasing functions along a common tree. In the crossing component take three distinct fine blocks inside one parent. Require the first refinement to join just labels $1,2$ and the second to join just $1,3$. The sums of the three $v$ coordinates are $8,8,5$ on the edges $12,13,23$, respectively. Since $Z$ is the sum times $d^2/18$, this gives the stated gap. Writing $u=a/b$, $v=\gamma_A/b$, the probability of this event, including the component choice, is
+\begin{equation*}
+ \frac3{20} b^2\frac{(1-u)(2-u)}{2}
+ \left(\frac{(1-v)(v-u)}{(1-u)(2-u)}\right)^2
+ =\frac1{2700}.
+\end{equation*}
+Here $b^2$ is the probability that all three fine blocks are distinct. The next factor is the probability that they share their parent, and the squared factor specifies the two refinements.
+
+\emph{Qubit realization.} Generate the partitions on $m$ labels. In the common diagonal frames coordinate $k$ of their matrix kernel is a sum of at most three class indicators with coefficients $c_{kh}\ge0$ of sum $d$. Independently at each site $p$, assign an independent fair sign to every coordinate, level and class. For label $i$ form the Bloch vector $z_{p,i}$ with entries
+\begin{equation*}
+ z_{p,i}^k=\sum_h\sqrt{c_{kh}}\,\epsilon_{p,k,h,\mathrm{class}_h(i)} .
+\end{equation*}
+Cauchy--Schwarz gives $|z_{p,i}|^2\le9d\le1$ and the site expectation of $z_{p,i}z_{p,j}^{\mathsf T}$ is the desired diagonal block.
+
+For each label take the product of the qubit densities $(I+(O z_{p,i})\cdot\sigma)/2$ and average over a common Haar orthogonal $O$ for all its sites. Every transformed Bloch vector is valid, including for improper frames. Mix the $m$ averaged products with weights $1/m$. Each copy independently chooses a label and a frame in this mixture. The measurement mean is the Bloch vector, so the empirical cross overlap converges to the rotated covariance by the law of large numbers at fixed $m$. The probability of any label collision among a fixed number of copies tends to zero as $m\to\infty$. On distinct indices exchangeability gives the prescribed partition restriction. Taking a diagonal sequence proves the last assertion. The block $dI_3$ completes the limiting cross overlaps and has no interpretation as the squared readout on a single copy.
+\end{proof}
+
+
+\section{All the static chains can miss the obstruction}
+
+One might hope that the entire family of conditional chain recursions would give the missing scalar identities. The following example separates the static recursion from the grouped one-site equations used in Chapter~\ref{ch:15}.
+
+\begin{proposition}\label{17:product}
+For $0<\theta<1$, $0<d<M$ and $g>0$ there is an exchangeable positive semidefinite block array with diagonal $dI_3$, invariant under independent changes of frame, satisfying the quadratic prediction with offset $(1-\theta)d^2 I_3$. It admits chain marks satisfying all the static recursions for the scalar coefficients of $q(u)=d\1_{\{u\ge\theta\}}$ and integrated kernel $M$, even with arbitrary group sizes. Its scalar array $Z$ violates ultrametricity and the scalar conditional identity for the test $Z^2$.
+\end{proposition}
+
+\begin{proof}
+\symdef{17:product}Take three independent $(\theta,0)$ partitions. Write $D_{ij}$ for the diagonal matrix of their three common-block indicators, and use independent Haar frames to define
+\begin{equation*}
+ R_{ij}=d\,O_iD_{ij}O_j^{\mathsf T}.
+\end{equation*}
+Before rotation the Gram vectors are $\sqrt d$ times orthonormal basis vectors indexed by axis and block. Also $Z_{ij}=d^2\tr(D_{ij})/3$ is a scalar Gram array, by summing the three partition kernels. The conditional prediction follows axis by axis from the partition rule.
+
+Put $\chi=M-(1-\theta)d$, $b=M-d$ and
+\begin{equation*}
+ p_n=\frac{\chi^{n+1}-b^{n+1}}{\theta},\qquad
+ \alpha_n=\chi^{n+1}+(1-\theta)p_n .
+\end{equation*}
+These are $P_n(d)$ and the diagonal coefficients of Lemma~\ref{15:scalar} for the specified path, since $L(v)=\chi-\theta v$ on $[0,d]$. Use $S_{ii}=M I_3$, $S_{ij}=R_{ij}$ for $i\ne j$, and set
+\begin{equation*}
+ T_{n,ii}=\alpha_n I_3,\qquad
+ T_{n,ij}=p_n R_{ij}/d,\qquad V_{n,ij}=g^n T_{n,ij}\quad(i\ne j).
+\end{equation*}
+Thus $T_0=S$ and all off-diagonal marks are functions of the corresponding overlaps.
+
+With $r$ groups of $m$ slots set $h=rm$, and let $\mathcal H_h$ record the partitions and frames so far. The grouped recursion in individual slots is
+\begin{equation*}
+ T_{n+1,ij}=\sum_{a\le h} S_{ia}T_{n,aj}
+ -r\,\E\left[\sum_{h<a\le h+m} S_{ia}T_{n,aj}
+                          \,\middle|\,\mathcal H_h\right],\qquad i,j\le h .
+\end{equation*}
+The new slots have identical conditional marginal laws. In the endpoint frames the intermediate frames cancel. On one axis, distinct endpoint blocks make both terms vanish. In a common block of size $s$ the subtraction is $(s-\theta)dp_n$. For $i=j$ the first sum is $M\alpha_n+(s-1)dp_n$. For distinct endpoints it is $d\alpha_n+Mp_n+(s-2)dp_n$. The two required equations are therefore
+\begin{align*}
+ \alpha_{n+1}&=M\alpha_n-(1-\theta)dp_n,\\
+ p_{n+1}&=d\alpha_n+(M-(2-\theta)d)p_n .
+\end{align*}
+Both follow on substituting the powers of $\chi,b$. Conditioning down gives the recursion whether extra marks are observed only inside groups or on every pair.
+
+On the first three labels take the respective partitions $12|3$, $13|2$ and $1|2|3$. This positive probability event gives $Z_{12}=Z_{13}=d^2/3>Z_{23}=0$. To see failure of the second-power test put $K_{ij}=3Z_{ij}/d^2$. Conditional on $K_{12}=3$, $K_{13}$ is binomial with three trials of parameter $p'=1-\theta/2$. Unconditionally the parameter is $p=1-\theta$. Consequently
+\begin{align*}
+ \E[K_{13}^2\mid K_{12}=3]-\tfrac12(\E K_{12}^2+9)
+ &=3p'+6(p')^2-\tfrac12(3p+6p^2+9)\\
+ &=-\tfrac32\theta^2 .
+\end{align*}
+Thus the conditional prediction already fails on an event observed from sizes alone.
+\end{proof}
+
+The polynomial in \eqref{17:anisotropy} detects this last obstruction. Its integrand is $d^4 K_{12}(1-K_{12}/3)$ with positive expectation. A single chain contracts one intermediate axis at each multiplication, whereas the square of a trace can compare different axes. The grouped thermal response and prescribed support transfer in Proposition~\ref{15:planes} impose additional conditions which the static algebra by itself does not supply.
+
+\section{Tests on the optimizing states}
+
+For a physical measured array the maps with rows $y_{p,i}^{\mathsf T}/\sqrt N$ give a finite block completion with diagonals bounded by $9I_3$. The bound passes to joint limits, and Theorem~\ref{24:uniform} gives a stronger trace constraint for the states treated there. Orthogonal invariance in the limit follows from rotation and time reversal on the distinct-site terms, exactly as in Chapter~\ref{ch:15}. These arguments also apply to normalized real polynomial densities in the exchange Hamiltonian.
+
+On any one limiting array represented by the tests of Chapter~\ref{ch:13}, \eqref{17:anisotropy} is a fourth-degree test of a single pair. To test \eqref{17:gg}, take powers of $Z_{i,r+1}$ against polynomials of the observed matrix entries. On the bounded domains these tests determine the conditional laws by polynomial approximation. In fact \eqref{17:gg} then also gives \eqref{17:um} by applying the scalar array theorem to the Gram array of squares with diagonal $D^2$, as in Chapter~\ref{ch:15}. This gives a precise sufficient family of identities for scalar frames. At general temperature the conditional mean \eqref{16:matrix} does not establish this family. The counterexamples separate hypotheses of an inference about arrays. They make no assertion about equilibrium of the Gaussian Hamiltonian.
+

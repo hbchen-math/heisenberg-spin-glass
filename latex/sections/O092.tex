@@ -1,0 +1,314 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks\raggedbottom
+\hypersetup{pdftitle={One-sided finite-size bounds by exclusion of a pressure drop}}
+\numberwithin{equation}{section}
+\title[One-sided bounds by size]{One-sided finite-size bounds by exclusion of a pressure drop}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O092}\par\smallskip
+{\raggedright\Large\bfseries One-sided finite-size bounds by exclusion of a pressure drop\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a finite version of the comparison in the size variable in the earlier convergence section. A logarithmic cost on the earlier size permits comparison with every intervening system that occurs in the cavity argument. A compact search over single-spin data replaces any need for an effective analytic gradient exponent. Conditional on the specified related inputs, this gives a computable one-sided estimate, hence a supremum of certified finite lower approximations to the pressure. It gives no stopping test for the opposite error.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Put $J_{ij}=J_{ji}=g_{ij}/\sqrt N$ for $i<j$ with independent standard Gaussians, $J_{ii}=0$, and $\Sop_i=\boldsymbol\sigma_i/2$. Write
+\[
+ p_N(\beta)=N^{-1}\E\log\Tr\exp\left(\beta\sum_{i<j} J_{ij}\Sop_i\cdot\Sop_j\right).
+\]
+We use the finite-volume estimates and the single-spin analytic gradient theorem of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Sections 4.2--4.9]}, and the prescribed-table classical ground energy formula of \textup{[\BookPlace{O096-t2.1}{O096}, Theorem 2.1]} at zero annealed variance. Details of how the finite estimates are used, including the order of precision choices, are given below. All effectiveness assertions are conditional on these inputs. We do not use a rate in the convergence theorem of \textup{[\BookPlace{Ch04}{Chapter~4}]}.
+
+\begin{theorem}\label{th:one}
+For rational $B>0$ and rational $0<\epsilon<1$, one can find an integer $H_0(B,\epsilon)$ such that
+\[
+ L\ge H\ge H_0,\quad 0\le\beta\le B
+ \quad\Longrightarrow\quad p_L(\beta)\ge p_H(\beta)-\epsilon.
+\]
+The search uses finite-dimensional estimates and uniformly approximable single-spin functions. It terminates without knowing the limiting pressure. The same assertion holds for the centered hard values $r_N(\beta,\nu)$ defined below, uniformly over $\nu$.
+\end{theorem}
+
+In particular the pressure exists, by taking first the lower limit in $L$ and then the upper limit in $H$. With $h_j=\max\{j,3,H_0(B,2^{-j})\}$,
+\begin{equation}\label{eq:sup}
+ p(\beta)=\sup_{j\ge1}\{p_{h_j}(\beta)-2^{-j}\}.
+\end{equation}
+The formula gives lower semicomputability at computable $\beta$. Finite Gaussian integrals here are computable by truncating the disorder, using the linear growth bound and integrating a Lipschitz function on the box. With ordinary trace, the ground energy per site is also the supremum of $(p_{h_j}(m)-2^{-j}-\log 2)/m$ over positive integers $j,m$, taking $B=m$ in the choice of $h_j$. These consequences concern pressure or maximal energy, with the inequalities reversed for free energy $-p/\beta$. Neither the size threshold nor the single-spin search is intended as a practical numerical method.
+
+\section{Finite comparisons used in the proof}
+Let $K$ be the ball of radius $1/2$ in $\R^3$. For fixed site means $x_i$ put $Y_i=\Sop_i-x_i I$, $L_x=N^{-1}\sum_i\delta_{x_i}$ and $A_x=\beta\sum_{i<j}J_{ij}Y_i\cdot Y_j$. The quantity $r_N(\beta,L_x)$ is the expected normalized maximum of the entropy plus $\Tr\rho A_x$ over states $\rho$ with these exact means and with
+\[
+ \sum_{i\ne j}\sum_{a,b}|\Tr\rho Y_i^aY_j^b|^2\le N^2/\log^2 N,\qquad N\ge3.
+\]
+Extend to laws by the infimum extension for the modulus $C_B W_1^{1/2}$ of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]}. Clip the result to $[0,C_B]$, enlarging $C_B$ as needed. We suppress $\beta$ when fixed. Constants may be increased effectively, and all comparisons here are uniform for $0\le\beta\le B$. By the product trial and entropy subadditivity
+\begin{equation}\label{eq:bounded}
+ S(\nu)-o(1)\le r_N(\nu)\le S(\nu)+C_B\beta+o(1),\qquad
+ S(\nu)=\int h_2(1/2+|x|)\,d\nu(x),
+\end{equation}
+where $h_2$ is binary entropy. Here and below, an effective error $o(1)$ means one can choose a size threshold for any rational tolerance, with the auxiliary finite data fixed. The empirical rounding error in \eqref{eq:bounded} is effective by a finite net in $K$. The uniform Lipschitz constant in $\beta$ follows from the Gram bound using $\E\|J\|_{\op}$.
+
+For a finite law $\nu$ with rational weights $p_j$ use the repeated lists of \textup{[\BookPlace{Ch04-s4.9}{Chapter~4}, Section 4.9]}, with packet length $D$ and classes $I_j$ of labels $x_j$. Write
+\[
+ S_{N,\kappa}(\nu)=N^{-1}\E\log\Tr e^{A_x-\kappa B_x/N},\qquad
+ B_x=\sum_j\left|\sum_{i\in I_j}Y_i\right|^2.
+\]
+We record three finite comparisons. When applied to finite lists we may take rational representatives in the interior and algebraic representatives on the sphere.
+
+\smallskip
+\noindent\emph{1. Hard and soft values.} At fixed finite targets, for any tolerance $b>0$ one can first take $\kappa$ large and then $N$ large at this $\kappa$ so that
+\begin{equation}\label{eq:soft}
+ |r_N(\nu)-S_{N,\kappa}(\nu)|\le b.
+\end{equation}
+For clarity, the reservoir estimate of \textup{[\BookPlace{Ch04-s4.3}{Chapter~4}, Section 4.3]} gives a cost bounded by a constant times
+\[
+ \sqrt{\eta}+q^{1/4}+\sqrt{q+1/N}/\eta+N^{-1}\log N+N^{-1/2},
+ \quad q\le C_B/\kappa+C/N.
+\]
+Take $\eta$ small first. The constant uses the minimum positive class weight and the minimum distance of an interior target to the sphere, both fixed. For smoothing one may take the Hermite degree $d=\lfloor\sqrt{\log N}\rfloor$ and correlation $1-32\log(d)/d$ for $N$ sufficiently large. In the graph estimate of that section the low-degree bound is
+$C d^2(Cd)^{Cd}N^{-1/2}$, and the high-degree contribution is $O(d^{-64})$. Both are effective after multiplication by $\log^2 N$. The graph constants involve only class counts, falling factorial lower bounds, finite counts of identification patterns and Gaussian moments as in that proof. The independent replacement and exceptional-state bounds thus give the required tolerance. The reverse test costs $C\kappa(1/\log N+1/N)$. At $\beta=0$ use the same bounds by continuity, or the entropy estimate directly. Replacing the class counts by bounded rounding errors does not affect these conclusions.
+
+\smallskip
+\noindent\emph{2. Classical tables and pinning.} A table $\pi$ prescribes a law of $z$ in each class $x_j$. Write
+\[
+ \mu=\mathcal L(z),\quad b(\pi)=\sum_jp_j^2|\E[z-x_j\mid j]|^2,\quad
+ v(\pi)=\E|z-x|^2,
+\]
+and let $E(\pi)$ be the limiting classical energy of $z-x$ with its coefficient $\beta$. At fixed $\kappa$ and fixed finite parent, uniformly in tables,
+\begin{equation}\label{eq:trial}
+ S_{N,\kappa}(\nu)\ge r_N(\mu)+E(\pi)-\kappa b(\pi)-o(1).
+\end{equation}
+There is also the unpenalized consequence
+\begin{equation}\label{eq:phys}
+ p_N=\max_{\mu}\{r_N(\mu)+\beta e(\mu)\}+o(1)
+\end{equation}
+for one class centered at zero, where $e$ is the ground energy at prescribed classical law without the coefficient.
+
+Here is why the classical convergence needed in these comparisons has an effective modulus. For each fixed rational table the augmented Gaussian maxima in \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]} give increasing lower bounds by running maxima over compatible sizes, by superadditivity. Upper bounds decreasing to the same number are running minima over rational step paths and rational one-site tilts in \textup{[\BookPlace{O096-t2.1}{O096}, Theorem 2.1]}. Use paths of the form $D_0^{1/2}bD_0^{1/2}$ for the displacement second moment $D_0$, with $0\preceq b\preceq I$ increasing and ending at $I$. Rational approximations follow by first mixing in a strictly increasing scalar path on each fixed grid. At finitely many levels the Gaussian log averages are computable by exponential integrability and truncation. Matching upper and lower bounds to a given precision terminates. Once a good compatible size is found, tiling with that size and padding a remainder gives the lower estimate at all larger sizes up to a controlled rounding cost, while superadditivity already bounds every compatible size from above by the limiting value. The matching estimate in \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]} and a finite net give uniformity over all tables. The same argument handles the bounded rounding of proportions. It suffices to work at unit coefficient and rescale.
+
+In the proof of \textup{[\BookPlace{Ch04-s4.4}{Chapter~4}, Section 4.4]}, use $r_N$ in place of its subsequential limit. The uniform random errors tend to zero in $L^2$, by the displayed net and Gaussian bounds there. In more detail, on an $a$-net of $K$ with $M$ elements, the hard maximum deviation is $O_B(\sqrt{\log(2M)}/\log N)$ in $L^2$, the classical one is $O_{B,M,\nu}(\sqrt{\log(N+1)/N})$ in addition to its deterministic error, and removing the net costs $O_B(\sqrt a)$ in $L^2$. Test the hard optimizer of the maximizing assignment to obtain \eqref{eq:trial}. Conversely, at fixed bonds pin the Gibbs state by the random measurements used there and let $\E_*$ denote the conditional average. The resulting random table $\pi$ satisfies
+\begin{equation}\label{eq:pin}
+ S_{N,\kappa}(\nu)\le\E_*[r_N(\mu)+E(\pi)-\kappa b(\pi)]+Z_N,
+ \qquad \|Z_N\|_{L^2}=o(1).
+\end{equation}
+The statement holds for the tables of a perturbed Gibbs state as well, adding $O(d_0)$ to the error if the probes after subtraction of free traces have interaction norm at most $Nd_0$. Indeed entropy subadditivity gives loss at most $2d_0$ on reduction. For the remaining errors apply the proof there conditionally on disorder, using the uniform cap failure probability $C\log^2 N/l$ with $l=\lceil\sqrt N\log N\rceil$, the Gram bound, and Gaussian concentration for the random pressure on the left. The exceptional event may be kept by bounding the objective by $C_{B,\kappa}(1+\|J\|_{\op})$. The same argument allows the bulk denominator $N+1$ at cost $O_B(1/N)$ in $L^2$. The two independent measurement records and the overlap approximation there give
+\begin{equation}\label{eq:over}
+ \E|R_{12}^N|^2\le \E(\E_* v(\pi))^2+o(1),
+\end{equation}
+by the matrix Cauchy--Schwarz inequality and conditional independence. This argument needs no rate for the approach to the set of maximizing tables.
+
+\smallskip
+\noindent\emph{3. Deletion.} For a designated group of classes of total weight $1-u$ and remaining conditional law $\mu$, for each fixed finite list one has
+\begin{align}
+ r_N(\beta,\nu)
+ &=u r_{\lfloor u N\rfloor}(\beta\sqrt u,\mu)+\int_{\rm des} h_2(1/2+|x|)\,d\nu(x)+e_N,\nonumber\\
+ |e_N|&\le C_B\int_{\rm des} w(1/4-|x|^2)\,d\nu(x)+o(1),\label{eq:delete}
+\end{align}
+omitting the first term at $u=0$. Here $w(b)=b+|x|/\operatorname{arctanh}(2|x|)$, with continuous endpoint conventions. To obtain this, use the proof in \textup{[\BookPlace{Ch04-s4.5}{Chapter~4}, Section 4.5]} for each size separately. Turn off the bonds incident on the designated sites in the soft pressure. By compression the derivative in the variance fraction is bounded by $3B^2/2$ times the site average of the three Duhamel squares at the designated endpoints. For a class of size $n_j$, its averaged spin mean is within $(N/n_j)\sqrt{C_B/\kappa+C/N}$ of its target by the class penalty. The compressed bound is uniformly continuous in this mean, by the explicit qubit logarithmic mean. Thus the derivative bound uses the displayed $w$ up to an arbitrarily small error at sufficiently large penalty and then size. At zero incident variance use factorization and \eqref{eq:soft}, with effective penalty $\kappa\lfloor uN\rfloor/N$ on the retained sites. The change in denominators costs $O_{B,\nu,\kappa}(1/N)$ with the shown rounding. This proves \eqref{eq:delete}. Importantly, $C_B$ in the leading term does not depend on the law. The size threshold for the last error is needed only on finite lists.
+
+\section{A finite crossing and the analytic test}
+
+Use a compact inverse temperature interval $[b_0,B]$, $b_0>0$, and a closed ball $X$ of radius $1/2-\tau$ with $0<\tau<1/2$. Use the single-spin functions of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]}. In detail, put $a=\beta^2/2$ and let $\mathcal K_2$ be the kernels of mass at most two given by positive mixtures of
+\[
+ \frac{e^{\omega(1/2-u)}vv^*+e^{-\omega(1/2-u)}\bar v v^{\mathsf T}}
+ {2\cosh(\omega/2)},\qquad \omega\ge0,\quad v\in\mathbb C^3,\quad |v|=1.
+\]
+Write $F_x(C,h)$ for the one-spin log trace with triple $\Sop-xI$, field $h$ and ordered pair coefficient $aC$. Let $T_x(C,h)$ denote its normalized two-mark kernel. With $h_x(C)$ the minimizer in $h$ write
+\[
+ F_{\beta,\nu}(C)=\int F_x(C,h_x(C))\,d\nu(x)-\tfrac a2[C,C],\qquad
+ [C,C]=\int_0^1\sum_{ij}C^{ij}(u)^2\,du .
+\]
+The pairing is bilinear even for complex kernels. The real Hilbert gradient satisfies
+\[
+ \|\nabla F_{\beta,\nu}(C)\|_2=a\left\|\int T_x(C,h_x(C))\,d\nu(x)-C\right\|_2.
+\]
+
+\begin{lemma}[Finite crossing]\label{l:cross}
+There are effective $A<\infty$, $v_0>0$ depending only on $b_0,B,\tau$ with the following property. Fix a finite packet law $\nu$ in $X$, a margin $\zeta>0$, $0<v<v_0$ and tolerance $d>0$. Use $|\lambda|\le C_B+1$. Take $\kappa$ sufficiently large, and then $n$ sufficiently large depending also on $\kappa$, all effectively. Suppose $m>n$ and
+\[
+ S_{n,\kappa}(\nu)>\lambda+\zeta,\qquad
+ S_{m,\kappa}(\nu)<\lambda-\zeta .
+\]
+For the two packets at a selected intermediate size the ordinary and bulk systems have sizes $k$ in $[c n,m]$ and
+$S_{k,\kappa}(\nu)\ge\lambda-d$. Here $c>0$ is effective in $B,\zeta$ and independent of $\kappa$. The probe cost per site can be taken smaller than $d$. If for these bulk systems $(\E|R_{12}^k|^2)^{1/2}\le v$, then some $C\in\mathcal K_2$ satisfies
+\begin{equation}\label{eq:crit}
+ |F_{\beta,\nu}(C)-\lambda|\le A v^2+d,
+ \qquad \|\nabla F_{\beta,\nu}(C)\|_2\le A v+d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We explain the finite choices in the crossing and cavity estimates of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Sections 4.7--4.9]}. We use those estimates before any extraction of limiting kernels. All error budgets below can be made arbitrarily small using just the stated finite parameters.
+
+\smallskip
+\noindent\emph{Step 1. Bracketing.}
+Round $n,m$ down to multiples of $D$. This costs $O_{B,D,\kappa}(1/n)$ in pressure by the single-site change bound in Section 9 there. Use margin $\zeta/2$. Set $a_i=i S_{iD,\kappa}(\nu)$ and take $T$ maximizing $a_i-\lambda i$ up to $\lfloor m/D\rfloor$. Then
+\[
+ a_T-\lambda T\ge\tfrac{\zeta}2\lfloor n/D\rfloor .
+\]
+Since dropping the penalty bounds $a_T/T$ from above by $C_B$, this forces $TD\ge c_1 n$ with $c_1>0$ independent of $\kappa$. The distance of $T$ to the final index is at least a positive fraction of $T$, using the final margin and the bounded increments. This fraction can depend on $\kappa,D$.
+
+Use $l$ probes, amplitude $l^{-2}$ and the maximization with barrier and localization cost $\gamma_l=l^{-1/2}$ in the crossing lemma of \textup{[\BookPlace{Ch04-s4.9}{Chapter~4}, Section 4.9]}. There the perturbation size $e_l$ is $O(1/l)$, and the new maximizing index $i$ obeys
+\[
+ |i-T|/T\le(3e_l+4/l)/\gamma_l .
+\]
+Choose $l$ large enough that both neighbors lie in the allowed interval for all sufficiently large $n$. This gives the required lower bound on sizes, for example with $c=c_1/4$. The forward and backward expected log trace increments per added site, at the same probe parameters, are respectively at most $\lambda+d'$ and at least $\lambda-d'$, for arbitrary $d'>0$. Indeed the errors are bounded by $O(\gamma_l+e_l+l^{-1})+O_{l,\kappa,D,B}(i^{-1/3})$ by the barrier argument. Its height bound gives $S_{k,\kappa}\ge\lambda-d$ at all the indicated sizes. The constants at fixed $l$ come from the first two derivatives of the barrier a positive distance from the ends, with that distance bounded below by $1/(2l^2(3e_l+4/l))$ using the displayed barrier estimate there.
+
+For each ordinary and bulk system in these packets the normalized pressure is within $O_{B,D,\kappa}(1/i)$ of the selected one at common probes. On the cube of coordinate radius $i^{-2/3}$ the expected slopes agree within $O_{l,\kappa,D,B}(i^{-1/4})$ by the convex secants of length $i^{-1/4}$. Gaussian concentration bounds the random secant errors in $L^2$ by $O_B(i^{-1/4})$. The averaged second derivative in each coordinate is $O_{l,\kappa,D,B}(i^{2/3})$. Dividing by the size and the fourth power of the probe amplitude, and using the double commutator bound there, gives an effective vanishing error for the averaged ordinary variance of each probe. By summing over the finite list one can make all variances and derivative differences at a common point as small as required at fixed $l$.
+
+\smallskip
+\noindent\emph{Step 2. Finite accuracy for words.}
+We spell out the use of the word estimates since a purely qualitative subsequential assertion here would not imply the claimed size bound. At fixed $\kappa,D$, truncate the first two moments of the plus and minus cavity ratios, including one and two tagged marks, at a finite total degree. A majorant for $j$ Gaussian pairs and $k$ deterministic terms in these expansions is
+$4C^{j+k}/(j!k!)$ with, for instance, $C=10^3(1+B^2+\kappa)$ by the variance and norm sums of \textup{[\BookPlace{Ch04-s4.8}{Chapter~4}, Section 4.8]}. Thus truncation is effective. For the surviving terms, collisions of old indices belonging to different pairs or deterministic factors cost $O(1/n)$ by the finite count of tuples. Impose a small positive gap between distinct integration times and the endpoints, at a cost bounded by the discarded volume times the finite majorants. Marks tied by the formula are kept together. For tagged two-time kernels one may also discard the endpoint intervals in $L^2$ by boundedness.
+
+For these finite words the conclusions of the word lemma hold to any prescribed accuracy with the \emph{current} class kernels and means, and the current overlap moments in each bulk. The following give explicit precision choices.
+\begin{enumerate}
+\item On a fixed free gap, the interpolation estimate in Section 7 of \textup{[\BookPlace{Ch04}{Chapter~4}]} gives a modulus $C_c |h|^{2c}$ for moving a physical mark by $h$ with a gap of length $c\le1/2$ on the available side. The incident variance sums bounding $C_c$ are fixed once the word, $B$ and $\kappa$ are fixed. The bound is independent of $l$ since the total probe interaction at a site is bounded and the free probe terms commute with the physical marks.
+\item In the pair removal proof use a normalized interval average of width $w$ in the chosen gap, small enough for this modulus, in place of a point value. The test must be approximated in $L^1$ as a function of the time difference on the circle. Approximate interval indicators by linear ramps and then by polynomials in $e^u$ on $0\le u\le1$, using Bernstein approximation on $[1,e]$. A Lipschitz function of constant $L$ incurs error at most $L(e-1)/(2\sqrt j)$ at degree $j$. One may use a finite translation net of intervals, since a translation of size $s$ changes their normalized indicators in $L^1$ by at most $2|s|/w$. The resulting finite polynomial list is in the complex span of the free qubit factors at integer frequencies. Its coefficients are computable. Ties use one-sided averages as in that proof.
+\item Include these probes and the linear ones in all classes. With probe amplitude $u_0=l^{-2}$ the errors per tested identity are bounded by a constant times
+\[
+ u_0+(n u_0)^{-1}+u_0^{-1}\sigma^c,
+\]
+where $\sigma$ bounds the total probe variances and $c>0$ uses the chosen gaps. This is the centered insertion inequality there followed by the first-order expansion in the test qubit interaction. At a tie the finite number of commutators costs $O(1/n)$ before dividing by $u_0$. For comparing class kernels in neighboring systems one adds the derivative discrepancy divided by $u_0^3$ and the bounded count rounding errors. The same polynomial test procedure and the continuity estimate on the class kernels give agreement in $L^2$. Choose $l$ large for the first errors after accounting for the coefficient sums, and $n$ large at that $l$ by Step 1. Iteration removes the finitely many single marks and pairs in the same replica.
+\item For distinct replicas, cut inside a gap so that the span of each of the remaining words is at most $1-c'$ for a fixed $c'>0$. In the static lemma of Section 7, truncate real times at a large $R$ using the Gaussian factor $e^{z^2}$ in the strip. On $[-R,R]$ the mean squared change of each doubled site average is $O_R(n^{-1/2})$, and the mean trace norm of its commutator with the doubled state is $O(n^{-1/4})$ by the square-root estimate there. The constants are bounded by the double commutator estimate and bounds on the two scalar spectral ratios in that proof, obtained near zero by Taylor expansion and away from zero by compactness and the elementary tail bounds. Cauchy--Schwarz and the finite word length thus give an effective real-time error. Use the three-lines estimate with right boundary $1+c'/2$. The equal-time measurement replacement now costs only a collision error. No convergence rate of overlap distributions is involved.
+\end{enumerate}
+All finite approximations are uniform at the stated fixed parameters. In particular, for any desired precision first choose the truncations and gaps, then the test list and $l$, and then the size. The loss in replacing a bulk kernel by one common kernel in the truncated expressions can be estimated in $L^1$ for integrated times and in $L^2$ for the tagged kernel by the bounded products. Select $C$ to be the actual averaged kernel in one bulk. It belongs to $\mathcal K_2$ by its finite spectral representation.
+
+\smallskip
+\noindent\emph{Step 3. Two moments.}
+With these tolerances, the first and second moment identities of \textup{[\BookPlace{Ch04-s4.8}{Chapter~4}, Section 4.8]} hold up to arbitrarily small additive errors for the actual $C$, class means $m_j$ normalized per total site, $h_j=-2\kappa m_j$, and the measured overlaps in each bulk separately. In particular the relative variance bounds are, up to an arbitrary error,
+\[
+ C_B v^2,\qquad C_B\left(v^2+v|\nabla_h F_{x_j}(C,h_j)|^2\right)
+\]
+for the minus and plus ratios respectively. The coefficient of the linear overlap term is the square of the centered one-spin mean. The bound on the remaining terms is effective by the exponential series with bounded overlap and normalized marks. At fixed $\kappa$ division by the first moments is harmless by the one-spin lower bound and the exponential formula for the minus ratio.
+
+Apply the normalized tagged comparison there. For $v$ small enough, absorbing the term $C_B\sqrt v$ gives
+\[
+ |\nabla_h F_{x_j}(C,h_j)-m_j/p_j|
+ +\|T_{x_j}(C,h_j)-C_j\|_2
+ \le C_B(v+\sqrt v|m_j|/p_j)+d''
+\]
+with arbitrarily small $d''$. The coercive field bound $F_x(C,h)\ge\tau|h|$ and $h_j\cdot m_j\le0$ now bound $|h_j|$ in terms of $B,\tau$ for small $v,d''$, since $|m_j|/p_j\le1+o(1)$. This also bounds $\kappa\sum_j|m_j|^2$ independently of the list. The logarithm estimates in Step 3 of that section have the same finite form. The plus ratio is at least $e^{-3\kappa/(k+1)}$ in a bulk of size $k$. In the exceptional lower tail of the minus ratio the second moment of the linear Gaussian trial is at most $a v^2+O_B(1/k)$ by the measured-overlap identity. Thus either packet increment differs from
+\[
+ \sum_jp_jF_{x_j}(C,h_j)-\tfrac a2[C,C]+\kappa\sum_j|m_j|^2
+\]
+by at most $C_{B,\tau}(v^2+v\sum_j |m_j|^2/p_j)$ plus an arbitrary tolerance. This uses the same center for both increments by Step 2.
+
+Since $m_j=-h_j/(2\kappa)$, choose $\kappa$ large at fixed list to absorb all errors from the $m_j$ and the last penalty into the tolerance. The stability estimate for field minimization in Section 6 of \textup{[\BookPlace{Ch04}{Chapter~4}]} changes the value by $O_{B,\tau}(v^2)$ and the kernel by $O_{B,\tau}(v)$, plus arbitrarily small errors. The two brackets now give \eqref{eq:crit}. The field bound, the required smallness of $v$, and the leading constants are uniform in the list. To find bounds for the field Hessian inverse one can use the compact search described next, since its minimum eigenvalue on the bounded field ball is strictly positive. No effective modulus is required for convergence of the original pressures.
+\end{proof}
+
+\begin{lemma}[Finite exclusion]\label{l:exclude}
+Fix $b_0,B,X$ as above, $A_1<\infty$ and $\delta_0>0$ with rational bounds. One can find finitely many rational $0<\delta_j<\delta_0$ such that, for every $\beta\in[b_0,B]$, $\nu\in\mathcal P(X)$ and $0\le y\le C_B$, at least one $j$ admits no $C\in\mathcal K_2$ satisfying
+\[
+ |F_{\beta,\nu}(C)-y+\delta_j|\le A_1\delta_j^2,
+ \qquad \|\nabla F_{\beta,\nu}(C)\|_2\le A_1\delta_j.
+\]
+\end{lemma}
+
+\begin{proof}
+For any fixed triple $(\beta,\nu,y)$, solutions for a sequence $\delta_j\downarrow0$ would contradict the analytic gradient result of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]}. Indeed, along a convergent kernel subsequence its limiting value is $y$, so the distance of the values from $y$ must be $o(\delta_j)$. The complement of solvability at each positive $\delta_j$ is open by compactness. A finite cover therefore suffices using the dyadics below $\delta_0$.
+
+For effectiveness enumerate finite initial pieces of this dyadic list, searching in parallel for a positive lower bound on
+\[
+ \min_{\beta,\nu,y}\max_j\min_{C\in\mathcal K_2}
+ \max\big\{|F_{\beta,\nu}(C)-y+\delta_j|-A_1\delta_j^2,
+ \ \|\nabla F_{\beta,\nu}(C)\|_2-A_1\delta_j\big\}.
+\]
+The optimization domains have computable finite nets. For the kernel space truncate frequencies using the $O(\omega^{-1/2})$ norm of a unit mode, discretize bounded frequencies and directions, and round the weights of the resulting finite measures. Probability laws on $X$ are treated by the same weight rounding. On bounded fields the one-spin series and derivatives have computable exponential majorants, and telescoping the products gives uniform moduli using $L^1$ for pair coefficients. Finite terms on the nets can be integrated by partitioning by time order and using ordinary quadrature on each simplex. The log denominators are bounded below before taking logarithms by the coercive bound. Coercivity restricts the minimization in $h$ to a known bounded ball. The Hessian on the larger ball containing all near-critical fields has strictly positive minimum eigenvalue by \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]}. Search on finite nets with the derivative moduli for a rational positive lower bound. This gives a modulus for the minimizing field, hence for the objective and gradient used in the search. In particular no numerical gradient exponent from the analytic theorem enters this procedure.
+\end{proof}
+
+\section{An earlier large size and a later small value}
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+We prove the result for $r_N$ with tolerance $0<\epsilon<1$. By \eqref{eq:phys} this implies the result for $p_N$, applying the argument with $\epsilon/2$ and making the two approximation errors smaller than $\epsilon/4$.
+
+\smallskip
+\noindent\emph{Step 1. Maximizing over ordered pairs.}
+Suppose $L\ge H$ and a drop of more than $\epsilon$ occurs between these sizes. For $b_x=1/4-|x|^2$ put
+\[
+ g(b)=(\log(e^2/b))^{-1/2}\quad(b>0),\qquad g(0)=0,
+ \quad
+ Q(\nu)=\int(\theta |x|^2-\eta g(b_x))\,d\nu(x).
+\]
+Fix positive $\theta,\eta$ small enough that $|Q|\le\epsilon/16$ and $\theta/4\le\epsilon/16$. The function $g$ is increasing and concave. Choose a rational $\tau>0$ so small that for $|x|>1/2-\tau$,
+\begin{equation}\label{eq:absorb}
+ 2 C_B w(b_x)\le\eta g(b_x)
+\end{equation}
+with the deletion constant in \eqref{eq:delete}. This is effective since $w(b)=O(1/\log(1/b))$ by its explicit formula. Use the corresponding $X$ for the rest of the proof. For a parameter $0<\gamma\le1$ put
+\[
+ P(n)=\gamma(\log(H/n))_+,\qquad
+ M=\max_{\substack{3\le n\le m\le L,\,0\le\beta\le B\\\nu\in\mathcal P(K)}}
+ \{r_n(\beta,\nu)-r_m(\beta,\nu)+Q(\nu)-P(n)\},
+\]
+where $(\log(H/n))_+$ denotes $\max\{0,\log(H/n)\}$. Then $M\ge15\epsilon/16$ by testing the given pair. Any witness within $\epsilon/8$ has $n\ge H\exp(-C'_B/\gamma)$ by boundedness. For all sufficiently large $H$ it also has $\beta\ge b_0$ with an effective $b_0>0$ depending only on $B,\epsilon$, by \eqref{eq:bounded}. We can decrease $b_0$ to ensure $b_0<B$.
+
+\smallskip
+\noindent\emph{Step 2. A finite list of interior witnesses.}
+Given $0<\xi<\epsilon/16$, we can restrict to a fixed finite list of rational packet laws on $X$ with loss at most $\xi$, provided $\gamma$ is sufficiently small and then $H$ sufficiently large. First round an optimizer to a finite net of packet laws on $K$, losing at most $\xi/8$ by the uniform moduli. The net can have rational coordinates strictly inside the ball. Designate all atoms outside $X$ and let $u$ be the retained mass. Apply \eqref{eq:delete} separately at $n,m$, with total rounding and finite error at most $\xi/8$. The entropy terms cancel. By \eqref{eq:absorb} the result is
+\[
+ M-\xi/4\le u\{r_{n'}(\beta',\mu)-r_{m'}(\beta',\mu)+Q(\mu)\}
+        +(1-u)\theta/4-P(n),
+\]
+with $n'=\lfloor un\rfloor$, $m'=\lfloor um\rfloor$, $\beta'=\beta\sqrt u$ and $\mu$ the retained law. The case $u=0$ is impossible, and boundedness forces $u\ge c_0(B,\epsilon)>0$. We can take all sizes sufficiently large before this calculation, since the initial net is finite. Now $P(n')\le P(n)+\gamma\log(2/c_0)$. Choose $\gamma$ such that the last increment is at most $\xi/4$. Since $M-\xi/2>\theta/4$, the retained witness has objective at least $M-\xi/2$. The finitely many resulting laws are as required.
+
+Rename a retained witness $(n,m,\beta,\nu)$ and put $y=r_n(\beta,\nu)$. In particular $r_m(\nu)\le y-\epsilon/2$. For any fixed $0<c<1$, by taking $\gamma\log(1/c)\le\xi$ we have
+\begin{equation}\label{eq:common}
+ r_k(\mu)-r_m(\mu)+Q(\mu)
+ \le y-r_m(\nu)+Q(\nu)+2\xi
+ \qquad (cn\le k\le m,\quad \mu\in\mathcal P(K)).
+\end{equation}
+This is the key use of the order of the sizes. The logarithmic cost rules out escape to small sizes without obstructing the comparison at every bulk in the two neighboring packets.
+
+\smallskip
+\noindent\emph{Step 3. Overlap bound for this comparison.}
+Use a number $0<\delta<\epsilon/8$ and set $\lambda=y-\delta$. Take $\xi$ small compared with $\delta$. Apply \eqref{eq:soft} with error at most $\xi$ at sizes $n,m$. These give the two crossing hypotheses with margin $\zeta=\delta/2$. For the bulk systems in Lemma~\ref{l:cross} take the $c$ there in \eqref{eq:common} and require the height loss and probe cost at most $\xi$. We show that after further increasing the penalty and then the sizes,
+\begin{equation}\label{eq:small}
+ (\E|R_{12}^k|^2)^{1/2}\le 2\delta/\theta .
+\end{equation}
+
+Indeed, evaluate \eqref{eq:trial} at size $m$ on exactly the table from \eqref{eq:pin} at $k$. The two classical gains and the two mean penalties cancel. By \eqref{eq:common},
+\[
+ \lambda-\xi\le S_{k,\kappa}(\nu)
+ \le y+Q(\nu)-\E_*Q(\mu)+Z'_k,\qquad
+ \|Z'_k\|_{L^2}\le C\xi ,
+\]
+where we have made the finite errors at most $\xi$, and the constant can be chosen independent of the finite list. The desired estimate on the tilt is
+\[
+ Q(\mu)-Q(\nu)\ge\theta v(\pi)-\omega_\nu(b(\pi)),
+\]
+with a bounded effective modulus tending to zero at zero. In fact put $x'_j=\E[z\mid j]$. Jensen at the conditional means for the convex function $-g(1/4-|x|^2)$ gives the estimate for the parent $x'_j$ with the exact quadratic gain. Replacing $x'_j$ by $x_j$ uses $\sum_jp_j|x_j-x'_j|^2\le b(\pi)/\min_jp_j$ and uniform continuity. From \eqref{eq:pin}, $\E\E_* b(\pi)\le C_B/\kappa$ for sufficiently large sizes by boundedness of $r_k,E$ and the product trial. Thus $\|\E_*\omega_\nu(b(\pi))\|_{L^2}\le\xi$ by splitting at a small threshold and increasing $\kappa$. This yields
+\[
+ \theta\|\E_* v(\pi)\|_{L^2}\le\delta+C'\xi .
+\]
+Equation \eqref{eq:over} gives \eqref{eq:small} for sufficiently small $\xi$ and large sizes.
+
+\smallskip
+\noindent\emph{Step 4. Order of the search.}
+First fix $\theta,\eta,\tau,b_0$ as above. Obtain $A,v_0$ from Lemma~\ref{l:cross}. Use Lemma~\ref{l:exclude} with $A_1>1+4A/\theta^2+2A/\theta$ and $\delta_0<\min\{1,\epsilon/8,\theta v_0/2\}$. Take $\xi$ sufficiently small for Step 3 simultaneously at all the resulting $\delta_j$, also requiring $\xi<\min_j\delta_j^2$. The finite net and the retained packet lists in Step 2 are now fixed. Use $c$ equal to the minimum of the crossing fractions for $\zeta=\delta_j/2$ and choose $\gamma$ sufficiently small for Steps 2 and 3. For the finitely many laws and levels take the penalties and then the size thresholds described above, applying Lemma~\ref{l:cross} with $d=\xi$ and $v=2\delta_j/\theta$. All thresholds are independent of $L/H$. Increase $H$ so the lower bound $H\exp(-C'_B/\gamma)$, also multiplied by $c$ when necessary, meets all these thresholds. The witness selected in Step 2 is common to every test level, although the penalty and crossing size can depend on the level.
+
+Lemma~\ref{l:cross} and \eqref{eq:small} now give a solution of the two inequalities in Lemma~\ref{l:exclude} at each $\delta_j$, for the same $(\beta,\nu,y)$. This contradiction proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The supremum in \eqref{eq:sup} uses growing finite quantum systems. It does not select a one-spin critical value. The proof controls a downward crossing because a maximum of the expected log trace minus a linear function of size retains a lower bound on pressure and permits concentration of weak probes. Reversing the crossing changes that maximum to a minimum, for which the same convex secant control is unavailable. An effective two-sided approximation requires a further argument.
+
+
+\end{document}

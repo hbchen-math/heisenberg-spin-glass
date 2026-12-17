@@ -1,0 +1,142 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\title{A deterministic rank-one witness for entropy-optimal lower deviations}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T016}\par\smallskip
+{\raggedright\Large\bfseries A deterministic rank-one witness for entropy-optimal lower deviations\par}\medskip
+
+
+Use the GOE convention $W=\sqrt{2/n}\,Y$ with $Y$ standard Gaussian on real symmetric matrices in the Frobenius inner product. Its law in $Y$ coordinates is $\gamma$. Write $u=\mathbf1/\sqrt n$ and
+\[
+ p(W)=\frac1n\log\Tr\exp\left\{\frac g2\sum_{i,j=1}^n W_{ij}
+ \sum_{a=1}^3\sigma_i^a\sigma_j^a\right\},\qquad P=\lim_n\E_\gamma p(W),
+ \qquad g=\beta/4>0.
+\]
+We use the one-color variance estimate of \textup{[\BookPlace{T015}{T015}]}. The elementary Gram identity makes $p$ convex, nondecreasing in the positive semidefinite order, and $L=3g/2$ Lipschitz in operator norm.
+
+\begin{theorem}\label{th:main}
+Fix $a,B>0$. Along any sequence tending to infinity, let $E_n=\{p(W)\le P-a\}$ have probability at least $e^{-Bn}$. Then there exists $c=c(a,B,g)>0$ such that
+\[
+ \liminf_n -\E_{\gamma(\cdot\mid E_n)}u^\top W u\ge c.
+\]
+Every $\xi_n$ supported on $E_n$ with
+$D(\xi_n\Vert\gamma)\le-\log\gamma(E_n)+o(n)$ satisfies
+$\xi_n\{u^\top Wu\le -c/2\}\to1$.
+The same holds for the event after deleting the GOE diagonal from the Hamiltonian. In particular at exponential rate there is a strictly positive extra cost for keeping this one statistic typical. This is a necessary witness. It does not give the rate by optimizing over Gaussian translations.
+\end{theorem}
+
+\section*{One averaged row at every temperature}
+Put $R=I-uu^\top$ and define the function of the complementary Gaussian block
+\[
+ h(W)=\E_{W'} p\big(RWR+ W'-RW'R\big),
+\]
+where the prime denotes an independent GOE. This averages the log trace inside the exponential below.
+
+\begin{theorem}\label{th:one}
+For every $b,s>0$,
+\[
+ \lim_n\frac1n\log\gamma\{h\le P-b\}=-\infty,\qquad
+ \lim_n-\frac1{sn}\log\E_\gamma e^{-sn h}=P.
+\]
+\end{theorem}
+\begin{proof}
+In the coordinates $W=(G+G^\top)/\sqrt{2n}$ with $G$ entrywise independent standard Gaussian, the gradient of $nh$ is
+\[
+ \frac{g}{\sqrt{2n}}R\,\E_{W'} f_{\rm spin}(RWR+W'-RW'R)\,R,
+\]
+where $f_{\rm spin}$ is the spin Gram matrix with entries $\sum_a\langle \sigma_i^a\sigma_j^a\rangle$. The matrix after the prefactor is positive semidefinite of trace at most $3n$ and annihilates $u$. The function $nh$ is permutation invariant since $Ru=0$, $R$ commutes with permutations and $W'$ is invariant in law. The variance lemma of \textup{[\BookPlace{T015}{T015}]} with just one color gives
+$\limsup_n\operatorname{Var}(nh)/n\le9g^2/(2(m+1))$ for each fixed integer $m\ge1$, hence zero. As $nh$ is convex, the Gaussian convex lower-tail inequality of \textup{[\BookPlace{T015}{T015}]} gives
+\[
+ \E_\gamma h-\frac{s}{2n}\operatorname{Var}(nh)
+ \le -\frac1{sn}\log \E_\gamma e^{-sn h}\le \E_\gamma h=\E_\gamma p.
+\]
+This proves the moment formula and exponential Markov with arbitrary fixed $s$ proves the tail. In particular every $\mu$ of entropy at most $Bn$ satisfies $\liminf_n \E_\mu h\ge P$ by the entropy inequality and then $s\to\infty$.
+\end{proof}
+
+\section*{The cost of resetting for decreasing densities}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $\nu=\gamma(\cdot\mid E_n)$ and write $m=-\E_\nu u^\top W u$. Let $\mu=f\gamma$ be its Gaussian smoothing, the law of
+$Y_t=e^{-t}Y+\sqrt{1-e^{-2t}}Y'$ with $Y$ from $\nu$ and $Y'$ standard independent. For fixed $0<t<1$, the entropy remains at most $Bn$ and
+$\E_\mu\|\nabla\log f\|_\F^2\le Bn/t$ by Gaussian entropy dissipation. Indeed for the Ornstein--Uhlenbeck semigroup the entropy derivative is minus the Fisher information by integration by parts and that information decreases by gradient commutation and Jensen. One may first add a positive constant to the bounded initial density and normalize, then let the constant decrease to zero.
+
+A fixed mesh net of the sphere and scalar Gaussian tails give $\E_\gamma e^{c_0 n\|W\|_{\op}^2}\le e^{C_0n}$ for positive numerical constants. The entropy inequality bounds $\E_\nu\|W\|_{\op}^2$ uniformly. Thus
+\[
+ \E\|\sqrt{2/n}(Y_t-Y)\|_{\op}\le K_B\sqrt t
+\]
+for some $K_B$. The function $f$ is decreasing in positive semidefinite order since the original density is and the smoothing preserves this order. Thus $A=-\nabla\log f\succeq0$ and Gaussian integration by parts gives
+\[
+ \E_\mu u^\top A u=\sqrt{n/2}\,e^{-t}m.
+\]
+In particular $m\ge0$. With $\mathcal D_0 H=H-RHR$,
+\begin{align*}
+ \E_\mu\|\mathcal D_0 A\|_\F
+ &\le\sqrt{2}\,\E_\mu\sqrt{\|A\|_{\op}\,u^\top A u}\\
+ &\le\sqrt{2}(Bn/t)^{1/4}\big(\sqrt{n/2}\,e^{-t}m\big)^{1/2}.
+\end{align*}
+For any Lipschitz test $\phi(Y)$ the change in expectation on replacing $Y$ by $RYR+Y'-RY'R$ under $\mu$ with independent standard $Y'$ is at most
+$\operatorname{Lip}(\phi)\E_\mu\|\mathcal D_0 A\|_\F$. Indeed evolve $\phi$ by the Ornstein--Uhlenbeck semigroup acting only on $\mathcal D_0 Y$, integrate the expectation derivative by parts against $f\gamma$, and use the gradient bound $e^{-r}\operatorname{Lip}(\phi)$ at time $r\ge0$. Integrating to infinity proves the estimate. For $\phi(Y)=p(\sqrt{2/n}Y)$ the Lipschitz constant is at most $L\sqrt{2/n}$. Consequently
+\[
+ \E_\mu h
+ \le P-a + LK_B\sqrt{t}
+       +2L(B/t)^{1/4}\sqrt{m}.
+\]
+Apply Theorem~\ref{th:one} and fix $t$ so $LK_B\sqrt t\le a/2$. This proves the first assertion, for instance with $c=a^2\sqrt{t/B}/(16L^2)$.
+
+Finally $E_n$ is convex. Under its Gaussian conditioning, every linear statistic has centered moment generating function bounded by the Gaussian one. Indeed for a vector $v$ in matrix space, $\log\gamma(E_n-rv)$ is concave in $r$ by Pr\'ekopa's theorem. Completing the square and using its supporting line at zero proves the bound. Applied to $u^\top W u$ of original variance $2/n$, this gives $\nu\{u^\top W u>-c/2\}\le e^{-nc^2/64}$ eventually. Since $D(\xi_n\Vert\nu)=o(n)$, binary entropy proves the second assertion.
+\end{proof}
+
+\section*{Deletion of the diagonal}
+Write $p_0=p-L\Tr W/n$. Its gradient in $Y$ is a positive semidefinite matrix minus $\ell I$, where $\ell=L\sqrt2/n^{3/2}$. The averaged function $h_0$ differs from $h$ by $-L\Tr(RWR)/n$ whose expectation is $o(1)$ uniformly at entropy cost $Bn$ by the scalar Gaussian entropy bound. Thus the lower estimate for $\E_\mu h$ holds also for $h_0$. The Lipschitz constant of $p_0$ is at most $2L$.
+
+To handle the loss of monotonicity set $z=P-a$. Only $z>\log 2$ matters since $p_0>\log 2$ almost surely by strict trace Jensen and linear independence of the off-diagonal Pauli words. Replace the indicator by a smooth decreasing function $\psi(p_0)$ valued in $[0,1]$, equal to one up to $z$ and zero above $z+\delta_n$. Use its normalized density with respect to $\gamma$ as $\nu$, of entropy at most $Bn$. For each $n$ choose $0<\delta_n<1/n$ so its mean of $u^\top W u$ differs from the hard conditional mean by less than $1/n$, possible by dominated convergence. Write $q=\E_\gamma\psi(p_0)$.
+
+Convexity gives $\langle Y,\nabla p_0\rangle\ge p_0-\log 2$. Gaussian integration by parts in dimension $d=n(n+1)/2$ yields
+\[
+ (z-\log 2)\frac{\E_\gamma[-\psi'(p_0)]}{q}
+ \le\frac{\E_\gamma[-\psi'(p_0)\langle Y,\nabla p_0\rangle]}q
+ =\E_\nu[d-\|Y\|_\F^2]=O_B(n^{3/2}).
+\]
+For the upper bound use the entropy inequality with parameter $1/\sqrt n$ and the chi-square moment generating function. The absolute value has the same order by the opposite parameter for large $n$.
+
+Writing $T_t$ for full Gaussian smoothing, the score $A$ in the preceding proof now satisfies
+\[
+ C=A+\lambda I\succeq0,\qquad
+ \lambda=e^{-t}\ell\frac{T_t[-\psi'(p_0)]}{T_t[\psi(p_0)]}\ge0,\qquad
+ \E_\mu\lambda=O_{B,g,z}(1).
+\]
+Indeed differentiation of the smoothing averages the matrix $\nabla p_0+\ell I$ with nonnegative weights. The previous row estimate therefore becomes
+\[
+ \E_\mu\|\mathcal D_0 A\|_\F
+ \le\sqrt2\left((Bn/t)^{1/2}+\E_\mu\lambda\right)^{1/2}
+ \left(\sqrt{n/2}\,e^{-t}m+\E_\mu\lambda\right)^{1/2}
+ +\E_\mu\lambda.
+\]
+Here $\|\mathcal D_0 I\|_\F=1$. After division by $\sqrt n$, the extra terms vanish along every subsequence on which $m$ converges, and its limits are nonnegative by positivity of $C$. Boundedness of $m$ follows from the entropy bound. The proof now goes through with $2L$ and a vanishing $\delta_n$. The final concentration argument again uses the hard convex event.
+
+\section*{Meaning of the witness}
+For either event let $\gamma_b$ denote the law of $W-buu^\top$. The exact derivative
+\[
+ \left.\frac{d}{db}\frac1n\log\gamma_b(E_n)\right|_{b=0}
+ =-\tfrac12\E_{\gamma(\cdot\mid E_n)}u^\top W u
+\]
+is eventually bounded below by $c/4$. In fact the relative probability gain at fixed $b>0$ is at least $\exp(n(bc/4-b^2/4))$ by Jensen, positive in the exponent for $0<b<c$. This is a deterministic perturbation of the GOE. For the zero-diagonal Hamiltonian its diagonal has no effect.
+
+
+\end{document}

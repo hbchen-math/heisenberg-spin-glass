@@ -1,0 +1,123 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T_g}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\title{A fifth cumulant estimate and a time derivative of the connected scalar response}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A059}\par\smallskip
+{\raggedright\Large\bfseries A fifth cumulant estimate and a time derivative of the connected scalar response\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+For a real stable multiaffine polynomial the fifth multilinear cumulant is bounded by the sum of the five-cycle products of square roots of its pair deficits, up to a numerical constant. Applied to the Heisenberg impurity this gives a uniform first-derivative bound for the integrated connected four-mark kernel in Hilbert--Schmidt norm. In particular the high-frequency output decays at least inversely with frequency.
+\par\endgroup\smallskip
+
+\section{Five variables}
+
+For a real stable multiaffine polynomial $P$ with $P(0)=1$ write
+$\kappa_I=(\prod_{i\in I}\partial_i)\log P(0)$ for the multilinear cumulants, and $q_{ij}=-\kappa_{\{i,j\}}\ge0$. Stability means nonvanishing when every argument has strictly positive imaginary part. Below, a cycle on a vertex set is a simple undirected cycle visiting every vertex once.
+
+\begin{theorem}\label{th:five}
+On five distinct indices,
+\[
+ |\kappa_{\{1,2,3,4,5\}}|
+ \le C\sum_{\Gamma}\prod_{\{i,j\}\in\Gamma}\sqrt{q_{ij}}
+\]
+with a numerical constant $C$.
+\end{theorem}
+\begin{proof}
+As in \textup{[\BookPlace{A061-t2.1}{A061}, Theorem 2.1]} make the fractional linear centering substitution for every variable. This gives vanishing linear coefficients and leaves all mixed derivatives in distinct indices unchanged. Set the fifth variable to a real $t$. The resulting four-variable polynomial is stable with constant coefficient one. Its fourth cumulant $K(t)$ is a polynomial of degree at most four, since each of its nonconstant moments is affine in $t$. It satisfies $K'(0)=\kappa_{\{1,2,3,4,5\}}$. For $1\le i<j\le4$ the new pair deficit is
+\[
+ q_{ij}(t)=q_{ij}-t\kappa_{\{i,j,5\}}+t^2 q_{i5}q_{j5}.
+\]
+The triple bound in \textup{[\BookPlace{A061}{A061}, proof of Theorem 2.1]} gives
+$\sqrt{q_{ij}(t)}\le\sqrt{q_{ij}}+|t|\sqrt{q_{i5}q_{j5}}$. Thus the four-variable result gives
+\begin{equation}\label{eq:poly}
+ |K(t)|\le 2\sum_{\Gamma_4}\prod_{\{i,j\}\in\Gamma_4}
+       \left(b_{ij}+|t|r_i r_j\right),\qquad
+ b_{ij}=\sqrt{q_{ij}},\quad r_i=\sqrt{q_{i5}},
+\end{equation}
+with $\Gamma_4$ running over the three cycles on the first four vertices. We may increase every $b_{ij}$ and $r_i$ by a positive $\epsilon$ and take the limit at the end. We work with these positive weights.
+
+Put $w_{ij}=b_{ij}/(r_i r_j)$ and let $H$ be the maximum product of three edge weights $w$ along a Hamilton path on the four vertices. Let $A$ be the maximum product along a four-cycle, $B$ the maximum product of two distinct edges and $D$ the maximum single edge weight. We claim
+\begin{equation}\label{eq:comb}
+ A B\le H^2,\qquad A^2D\le H^3,\qquad A^3\le H^4 .
+\end{equation}
+For the first, take a four-cycle and add two distinct edges, allowing repetitions of cycle edges. If both are in the cycle, divide the multiset into two copies of the cycle each missing a different one of the two edges that were not added. If exactly one is a diagonal, take the diagonal together with the added cycle edge and the edge opposite it. These form a path, leaving the cycle without the opposite edge. If both are diagonals we have the complete four-vertex graph, the disjoint union of the paths $1,2,3,4$ and $3,1,4,2$. This proves the first inequality. For the second, in two copies of a cycle with one added cycle edge, take the three paths each omitting one of the other three edges. If the added edge is a diagonal, combine it with any opposite pair to form a path, leaving two copies of the cycle each missing one of the opposite pair. For the last inequality use the four paths each omitting one edge from the cycle.
+
+Factor $\prod_i r_i^2$ out of \eqref{eq:poly}. For $|t|\le s$ each remaining product is bounded by
+\[
+ A+4Hs+6Bs^2+4Ds^3+s^4 .
+\]
+Take $s=A/H$. By \eqref{eq:comb} the displayed expression divided by $s$ is at most $16H$. The polynomial derivative bound $|K'(0)|\le16s^{-1}\max_{[-s,s]}|K|$ follows from Markov's inequality for degree four. Finally $H\prod_i r_i^2$ is exactly the maximum product on the five-cycles with the chosen weights. Indeed the two endpoints of the four-vertex path are joined to vertex five. Passing to the limit in the increased weights proves the theorem.
+\end{proof}
+
+\section{The integrated kernel}
+
+Use the Pauli ordered trace, conditional two-point functions and physical circle of \textup{[\BookPlace{A061}{A061}]}. The bath is a nonnegative physical scalar kernel $b$ on $\T=\R/(g\mathbb Z)$ with $g>0$. At field $y$, write $r=|y|$, $P=P_y$ for the transverse autocorrelation and $u=\int_{\T}P=\chi_\perp(y)$. In particular $0\le P\le1$. Let
+\[
+ K_y(s,t)=\frac16\int_{\T}\sum_{i,j=1}^3
+ \kappa\big(\sigma_i(s),\sigma_i(0),\sigma_j(v+t),\sigma_j(v)\big)\dd v ,
+\]
+where $\kappa$ is the joint ordered cumulant. Use real parts if necessary. Compression of this kernel to the even functions is $\mathcal R_y$ of \textup{[\BookPlace{A061-t1.1}{A061}, Theorem 1.1]}. We use the weak derivative on the circle.
+\begin{theorem}\label{th:time}
+The first derivatives satisfy
+\[
+ \|\partial_s K_y\|_{L^2(\T^2)}+\|\partial_t K_y\|_{L^2(\T^2)}
+ \le C\left[u+(r+\|b\|_1)u^2\right].
+\]
+For the zero-source scalar candidates of \textup{[\BookPlace{A011}{A011}]}, with $R_g=\E\mathcal R_{Y_d}$, the averaged bound is uniform in $g$. In particular, with $Q_{\ge L}$ the Fourier projection onto $|2\pi n/g|\ge L$ for $L>0$,
+\begin{equation}\label{eq:high}
+ \|Q_{\ge L}R_g\|_{\HS}+\|R_g Q_{\ge L}\|_{\HS}\le C/L .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any $k=3,4,5$, the cumulant of $k$ Pauli marks at distinct times $t_i$ in arbitrary unit directions has absolute value at most
+\begin{equation}\label{eq:marks}
+ C\sum_{\Gamma_k}\prod_{\{i,j\}\in\Gamma_k}\sqrt{P(t_i-t_j)} .
+\end{equation}
+Indeed, in the field frame, the stable marks of \textup{[\BookPlace{A061-t3.1}{A061}, Lemma 3.1]} include
+$N_{\pm x}=(\pm\sigma_1+\mathrm i\sigma_2)/2$ and
+$N_{\pm z}=(\pm\sigma_3+\mathrm i\sigma_2)/2$.
+These span the Pauli matrices with bounded coefficients. The pair deficits for any list of these marks are at most $C P(t_i-t_j)$ by the formula there and $|O|,L\le P$ in that notation. Apply the triple and four-cycle estimates in \textup{[\BookPlace{A061-t2.1}{A061}, Theorem 2.1 and its proof]}, or Theorem~\ref{th:five}, and multilinearity. For two marks the bound is $CP(t_i-t_j)$ and for one mark it is one.
+
+We detail the time differentiation. In a region of fixed ordering of the four given marks, a derivative in $s$ produces a commutator of the first mark with $y\cdot\sigma$, and a sum over $k$ of terms integrated against $b(s-z)\dd z$. In the latter the first mark is replaced by a commutator with $\sigma_k$ at $s$ times an additional $\sigma_k$ at $z$, regarded as a single composite observable when taking the joint cumulant with the other three positions. The commutator sign depends on the ordering convention and does not affect the estimate. To verify the formula, differentiate each ordered moment. The two adjacent propagators produce the field commutator. The integrated boundaries where a bath endpoint passes the moving mark give the other commutator, with two choices of endpoint canceling the factor $1/2$ of the bath insertion. Summing the remaining pairs restores the original normalized trace. This is justified by the absolutely convergent series as in \textup{[\BookPlace{A011-s3}{A011}, Section 3]}. Differentiating the moment-cumulant polynomial then gives the composite cumulant just described.
+
+Expanding the composite cumulant gives the full five-point cumulant and the products of two cumulants in which the two factors of the composite are in different blocks, each of the other three positions assigned to either block. This follows directly by keeping the other three marks as generating variables and using the mixed derivative formula for an exponential, whose second derivative consists of its log second derivative and the product of its two log first derivatives after division by the exponential. In this argument the composite insertion at first order is the mixed coefficient of the two split marks, and each of the other variables is differentiated once.
+
+There are also jumps when the moving mark passes one of the three fixed marks. For a crossing the jump of the fourth cumulant is the third cumulant of the commutator mark and the remaining two marks. This follows by subtracting the two orders in the moment-cumulant formula, since terms placing the two marks in different blocks cancel. For the second mark the commutator is zero. At either other crossing the delta function integrates out $v$ and \eqref{eq:marks} gives a bound by $C\sqrt{P(s)P(t)}$ after discarding the third edge, hence $L^2$ norm at most $C u$. Joint coincidences on null sets of the other variables do not contribute. Equivalently these derivatives follow by testing in $s$ and integrating by parts on the intervals of fixed order before integration in $v$.
+
+The field commutator costs $C r u^2$ by the integrated four-cycle bound \textup{[\BookPlace{A061-t4.1}{A061}, Lemma 4.1]}. For the bath integral set $z=s+\delta$ and keep $\delta$ fixed. We show that the $L^2$ norm of every resulting integrated diagram is at most $C u^2$ uniformly in $\delta$. In the five-cycle bound, if the two split sites share an edge, discard that factor of size at most one. Identifying the split sites then gives a four-cycle with some arguments translated by constants. The proof of \textup{[\BookPlace{A061-t4.1}{A061}, Lemma 4.1]} is unchanged under these translations, or one may use \textup{[\BookPlace{A012-t3.1}{A012}, Lemma 3.1]} with pair differences as the two linear forms, using the identical independence argument. A product of a one-point and a four-point cumulant has the same bound.
+
+When the two split sites are nonadjacent the identification produces a triangle and a double edge sharing the distinguished vertex. The same pattern bounds the product of a two-point and a three-point cumulant. The double-edge factor, as a function of the relevant time difference $l$, is a product of two translates of $\sqrt P$ or a translate of $P$. Denote it by $D(l)$, with $\|D\|_1\le u$ and $\|D\|_2\le\sqrt u$ by Cauchy--Schwarz and $P\le1$. If the double edge joins the first two vertices, integrate the two triangle factors depending on $v$ by Cauchy--Schwarz at cost $u$. The remaining two factors are $D(s)$ and a translate of $\sqrt{P(t)}$, giving at most $u^2$ in $L^2$. Otherwise interchange the last two vertices if needed so the double edge joins the first and third. Up to translations and reversal of signs, the integrated bound now has the form
+\[
+ \sqrt{P(s+c)}\int_{\T} D(s-v-t)
+      \sqrt{P(v+c')P(v-s+c'')}\dd v .
+\]
+For each $s$, Young's inequality gives $L^2$ norm in $t$ for the integral at most $\sqrt u\,u$. Multiplying by the first factor and taking the $L^2$ norm in $s$ gives $u^2$. This proves the uniform bound on the diagrams. Integrate against $b(-\delta)\dd\delta$ and use the triangle inequality. The result for $t$ follows by symmetry.
+
+At a scalar candidate $\|b\|_1\le1$, $\E u^2\le3/2$ and $r u\le1$ by terminal stability and radiality. Thus the averaged derivative norm is bounded independently of $g$. Compression to even functions preserves the derivative bound by reflection. Parseval gives \eqref{eq:high}.
+\end{proof}
+
+
+\end{document}

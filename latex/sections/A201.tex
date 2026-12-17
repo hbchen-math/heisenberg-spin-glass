@@ -1,0 +1,416 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\rank}{\operatorname{rank}}
+\title[Uniform product formula]{A product formula uniform in volume for the pressure of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A201}\par\smallskip
+{\raggedright\Large\bfseries A product formula uniform in volume for the pressure of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give an $O(L^{-1/3})$ estimate, uniform in the number of spins,
+for the expected absolute pressure error of the symmetric product
+formula with $L$ steps. The couplings may be shared by all factors
+on a bond, as in the isotropic quantum Heisenberg glass. We bound a
+high trace moment of the error relative to the exact exponential.
+In each factor every nonzero Taylor coefficient has no isolated
+bond occurrence. Gaussian pairing reduces the required high moment
+estimate to a probability bound for random colors on an edge list
+with repetitions. We obtain a finite history representation as a
+positive quadratic form, with an additional regularization by local
+positive definite matrices. The formula reduces a question about
+noncommuting evolution to one about a family of finite alphabets.
+It leaves a thermodynamic problem on each alphabet.
+\par\endgroup\smallskip
+
+
+\section{Uniform comparison}
+
+Let $d\ge2$, let $\mathcal H=(\mathbb C^d)^{\otimes N}$ and take
+independent standard normals $G_e$ indexed by unordered pairs of
+distinct sites. Suppose
+\[
+ H_j=\frac1{\sqrt N}\sum_e G_e A_{j,e},\qquad
+ H=\sum_{j=1}^b H_j,\qquad
+ a=\sum_{j=1}^b\sup_e\|A_{j,e}\|_{\op} .
+\]
+The $A_{j,e}$ are deterministic Hermitian operators acting only
+at the two ends of $e$. No commutation condition within one $H_j$
+is imposed. Write
+\[
+ T(u)= e^{u H_1/2}\cdots e^{u H_b/2}
+       e^{u H_b/2}\cdots e^{u H_1/2}, \qquad u>0 .
+\]
+
+\begin{theorem}\label{main}
+There is a numerical constant $C$ such that, for every $L,N\ge1$,
+\[
+ \frac1N\E\big|\log\Tr e^H-\log\Tr T(1/L)^L\big|
+ \ \le\ C(1+\log d)\,a^{4/3} L^{-1/3} .
+\]
+In fact one can replace the absolute value on the left by
+$\max_j|\log\lambda_j(e^H)-\log\lambda_j(T(1/L)^L)|$,
+where the eigenvalues on each side are in decreasing order.
+\end{theorem}
+
+For the model of interest take $d=2$, $b=3$,
+$A_{j,\{i,l\}}=g\sigma_i^j\sigma_l^j$, where $\sigma^1,\sigma^2,\sigma^3$
+are the Pauli matrices. Then $a=3|g|$ and $g=\beta/4$ in spin units.
+In particular the limit in $L$ can be taken after upper and lower
+limits in $N$. No bound on the sum of absolute coupling strengths
+at a site is needed.
+
+\section{Counting colors}
+A list of $k$ independent uniform unordered edges of the complete graph
+on $N\ge2$ vertices is sampled with replacement. Each edge gives two
+distinct occurrences. Color all $2k$ occurrences independently and
+uniformly with $m$ colors. Two occurrences are neighbors if their edges
+have at least one common vertex. This includes the two occurrences of
+the same edge.
+
+\begin{lemma}\label{colors}
+The probability that every occurrence has another neighbor of its
+own color is at most
+\[
+              \left(\frac{C_0(1+k/N)}{\sqrt m}\right)^k
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+
+\begin{proof}
+Condition on the edges. If occurrence $l$ has $n_l$ neighbors,
+take any subset $I$ of occurrences and specify one neighbor of each
+$l\in I$. The probability of all specified color equalities is at
+most $m^{-|I|/2}$. Indeed a connected component of $v\ge2$ vertices
+in the graph of specified relations has probability $m^{1-v}$
+and accounts for at most $v$ specifications. Sum over the choices
+of neighbors. Choosing $I$ to consist of occurrences with
+$n_l\le\sqrt m$ bounds the conditional probability by
+\[
+               \prod_{l=1}^{2k}\min\{1,n_l/\sqrt m\}.
+\]
+Write $D_i$ for the degree of vertex $i$ in the original list of
+$k$ edges, counting parallel edges. For an edge with ends $i,j$ the
+two corresponding factors have product at most
+$\min\{1,2(D_i+D_j)/\sqrt m\}^2\le 2(D_i+D_j)/\sqrt m$.
+
+It remains to bound the expectation of $\prod_{e=\{i,j\}}(D_i+D_j)$,
+with a factor for every entry in the list. We may sample the $2k$
+ends independently, and then condition the two ends on each edge
+to be distinct, at cost at most $2^k$ for a nonnegative average.
+Expand the product by choosing one end on each edge. For a fixed
+choice let $L_i$ count the selected ends at $i$. Each term is at most
+\[
+ \prod_i D_i^{L_i}\le \exp(2k)\prod_i L_i!,
+\]
+by using one term of the exponential series at each vertex.
+For independent uniform ends the expectation of $\prod_i L_i!$
+is
+\[
+    \frac{k!}{N^k}\binom{N+k-1}{k}
+       =\prod_{j=0}^{k-1}(1+j/N)\le (1+k/N)^k .
+\]
+The expansion has $2^k$ terms, proving the lemma, for example with
+$C_0=8\exp(2)$.
+\end{proof}
+
+\section{The relative error}
+
+Put $R=e^{-uH}T(u)$ and consider any of $R,R^*,R^{-1},(R^{-1})^*$.
+All four are products of exponentials with total linear term zero.
+For any one of these products $B$ we use its expansion in the
+scalar variables $G_e$.
+
+\begin{lemma}\label{moment}
+If $2e C_0 (au)^2 m^{3/2}\le1/2$, with $e=\exp(1)$ in this
+condition, then for every even $m\ge2$
+\[
+    \E\Tr (B^* B)^{m/2}\ \le\ d^N
+      \left(\exp\{2 C_0 (au)^2 m^{3/2}N\}+1\right).
+\]
+\end{lemma}
+\begin{proof}
+In one product $B$, any monomial that has an isolated edge occurrence
+has matrix coefficient zero. In fact set all variables absent from
+the monomial equal to zero. If an edge occurs once and is disjoint
+from all the other occurrences, the product splits exactly into the
+tensor factors on its two ends and on the other sites. The linear
+term in the first factor vanishes. The argument also applies to $B^*$.
+
+The norms of all coefficients in each of the $m$ factors are bounded
+coefficient by coefficient by the nonnegative scalar series
+\[
+          \exp\left(\frac{2au}{\sqrt N}\sum_e G_e\right)
+\]
+with the monomials having isolated occurrences removed. Indeed
+expand each exponential in order, bound products by products of
+norms and use the definition of $a$. For this majorization the $G_e$
+are formal variables. Termwise integration in the matrix expansion
+is justified by the product of the unrestricted scalar series evaluated
+at $|G_e|$, integrable for fixed parameters and $N$.
+
+Take the trace, bound its absolute value coefficientwise by $d^N$
+times the norm bound and apply Gaussian pairing. In the scalar
+majorant, at total degree $2k$ one can order all $2k$ positions
+and assign each a color specifying its factor. Division by $(2k)!$
+gives precisely the individual factorials when the assignments are
+summed. For each of the $(2k-1)!!$ pairings, assign independently
+one of the $\binom N2$ edges to every pair. A term remains only if
+every occurrence has a neighbor of the same color. Thus after
+division by $d^N$ the bound is
+\begin{align*}
+ \sum_{k\ge0}
+ \frac{(2k-1)!!}{(2k)!}
+ \left(\frac{2aum}{\sqrt N}\right)^{2k}
+ \binom N2^{\!k}\,\Pp(\text{color event})
+ &\le
+ \sum_{k\ge0}\frac{1}{k!}
+ \left(C_0(au)^2 m^{3/2}(N+k)\right)^k .
+\end{align*}
+The constant term is one. The terms for $k\le N$ give at most
+the exponential in the lemma. For $k>N$ use
+$k!\ge(k/\exp(1))^k$ and sum the geometric series of ratio $1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+The assertions are immediate for $N=1$ or $a=0$.
+For small $au$ choose the largest even $m$ satisfying the hypothesis
+of Lemma \ref{moment}, so $m\ge c(au)^{-4/3}$ for a numerical $c>0$.
+Set $D=\max\{\|R\|_{\op},\|R^{-1}\|_{\op}\}\ge1$. By the moment
+bound for $R$ and its inverse and Jensen's inequality,
+\[
+      \E\log D\le C N (1+\log d)(au)^{4/3}.
+\]
+
+For $au$ above that numerical threshold, instead use the elementary
+coefficient estimate in Lemma \ref{moment} at $m=2$, keeping all
+monomials. It gives $\E\log D\le C N(1+\log d+(au)^2)$, which
+suffices on any bounded interval away from zero. For arbitrarily
+large $au$ use $\log D\le2u\sum_j\|H_j\|_{\op}$. If
+$a_j=\sup_e\|A_{j,e}\|_{\op}>0$, expansion and Gaussian pairing as
+above give
+\[
+ \E\Tr\exp(\pm H_j/a_j)
+ \le d^N\exp\left(\binom N2/(2N)\right).
+\]
+Consequently $\E\|H_j\|_{\op}\le C a_j N(1+\log d)$, proving the
+same required bound for $au\ge1$ as well.
+
+The positive matrix $e^{-uH/2} T(u)e^{-uH/2}$ is similar to $R$.
+Its spectrum and that of its inverse are bounded above by $D$.
+Hence
+\[
+           D^{-1}e^{uH}\preceq T(u)\preceq D e^{uH}.
+\]
+Use the min--max theorem to compare the ordered eigenvalues, then
+raise those numbers to the $L$th power with $u=1/L$. The maximum
+logarithmic error is at most $L\log D$, as is the error for the
+logarithm of the sum. Taking expectations proves the theorem.
+\end{proof}
+
+\section{A positive quadratic form on a finite history space}
+
+Use the Pauli specialization and an even integer $L$. Expand
+$T(1/L)^{L/2}$ in its $l=3L$ elementary factors, keeping the
+two repeated factors at the center of each step separate. Let $a_r$
+be the axis of factor $r$, reading from left to right, and denote
+an orthonormal eigenbasis of $\sigma^a$ by $|a,\pm1\rangle$.
+A local history is $x\in\mathcal X=\{-1,1\}^{l}$. Define
+\begin{align*}
+  M_x&=\prod_{r=1}^l |a_r,x_r\rangle\langle a_r,x_r|,\qquad
+  K_{xy}=\Tr M_x^*M_y,\qquad D=|\mathcal X|=2^{3L},\\
+  v_G(x_1,\ldots,x_N)
+     &=\exp\left\{\frac{g}{2L\sqrt N}
+           \sum_{i<j}G_{ij}\sum_{r=1}^{l}x_{i,r}x_{j,r}\right\}.
+\end{align*}
+Here $M_x$ is an ordered matrix product and some $M_x$ vanish.
+The Gram matrix $K$ is positive semidefinite of rank at most four.
+For any positive semidefinite $D$ by $D$ matrix $A$ set
+\[
+       Z_N(A)=v_G^* A^{\otimes N} v_G .
+\]
+The spectral resolution in each factor gives exactly
+\begin{equation}\label{identity}
+ T(1/L)^{L/2}=\sum_{\boldsymbol x}
+       v_G(\boldsymbol x)\bigotimes_{i=1}^N M_{x_i},\qquad
+ Z_N(K)=\Tr T(1/L)^L .
+\end{equation}
+Taking the squared Hilbert--Schmidt norm gives the second identity.
+The matrix entries of $K$ need not be nonnegative or even real.
+
+\begin{theorem}\label{regular}
+For $A_L=K+D^{-1}e^{-L}I_D$ and $g$ in any fixed bounded set,
+\[
+       \sup_{N\ge1}\frac1N\E\big|\log Z_N(A_L)-\log\Tr e^H\big|
+                  \le C L^{-1/3}.
+\]
+In particular the sequence of finite alphabets can use strictly
+positive definite local matrices.
+\end{theorem}
+\begin{proof}
+Set $u=1/L$. Replacing $K$ at sites of $I\subset\{1,\ldots,N\}$
+by $I_D$ in \eqref{identity} gives a sum over $D^{|I|}$ fixed
+history choices on $I$. For each choice the summand is the square
+of the Hilbert--Schmidt norm of an ordered product on $I^c$.
+In each elementary factor the spins on $I$ along the current axis
+are replaced by the prescribed signs at that time. This follows by
+identifying the two histories at each site of $I$ and summing on
+$I^c$ first. No $M_x$ coefficients are used on $I$.
+
+Group the product into $L/2$ steps, each of six elementary factors.
+For one such step write $T_\xi$ for its product, $H_\xi$ for the sum
+of its exponents divided by $u$. The label $\xi$ records the set $I$
+and its six signs per site. We can regard the matrices as acting on
+all sites by tensoring with the identity on $I$. There are at most
+$65^N$ such labels. In general $T_\xi$ need not be Hermitian.
+Nevertheless the proof of Lemma \ref{moment} applies to
+$R_\xi=e^{-uH_\xi}T_\xi$ with the same $a=3|g|$. Indeed the six
+coefficient families have sum of norm bounds at most $a$. All are
+supported on the original edges and the linear term of $R_\xi$
+vanishes.
+
+Let $b_N=\max_\xi\log^+\|R_\xi\|_{\op}$. For all large $L$ use the
+same even $m$ as in Theorem \ref{main}, with a fixed positive upper
+bound on $a$ in place of $a$. Summing the moment estimate over labels
+at a further logarithmic cost $N\log 65$ gives
+\begin{equation}\label{max}
+                     \E b_N\le C N L^{-4/3}.
+\end{equation}
+For the finitely many remaining $L$ this follows with a larger
+constant using the unrestricted bound at $m=2$.
+
+Let $J$ be the symmetric matrix with entries $G_{ij}/\sqrt N$ above the diagonal and zero diagonal.
+For each elementary term, in the common eigenbasis for that axis
+its energy is a quadratic form on signs, and changing the signs on
+$I$ changes that form by at most $C |g|\|J\|_{\op}\sqrt{N|I|}$.
+Consequently
+\[
+          \|H_\xi-H\|_{\op}
+            \le C |g|\|J\|_{\op}\sqrt{N|I|}.
+\]
+Thus, with Schatten norms on $I^c$,
+\[
+   \|T_\xi\|_L
+       \le e^{b_N}\|e^{uH_\xi}\|_L
+       =e^{b_N}\big(2^{-|I|}\Tr_{\mathcal H} e^{H_\xi}\big)^{1/L}.
+\]
+The Schatten inequality for the product of the $L/2$ steps now
+bounds the log of its squared Hilbert--Schmidt norm by
+\[
+         \log\Tr e^H+ L b_N + C |g|\|J\|_{\op}\sqrt{N|I|}.
+\]
+
+Expand $A_L^{\otimes N}$ over $I$. Each term is nonnegative by positivity of the local matrices.
+The inequality
+\[
+ C|g|\|J\|_{\op}\sqrt{N|I|}\le L|I|/2+C' g^2\|J\|_{\op}^2 N/L
+\]
+and the binomial theorem give
+\[
+ \log Z_N(K)\le \log Z_N(A_L)
+ \le \log\Tr e^H+Lb_N+C' g^2\|J\|_{\op}^2N/L
+                         +N\log(1+e^{-L/2}).
+\]
+The expected squared matrix norm is uniformly bounded. Indeed a
+$1/4$-net of size at most $9^N$ bounds the norm by twice the maximum
+absolute quadratic form on the net, each form being Gaussian of
+variance at most $2/N$. Apply \eqref{max} and Theorem \ref{main}.
+\end{proof}
+
+Theorem \ref{regular} permits taking an upper or lower limit over
+$N$ for a fixed even $L$ and then sending $L$ to infinity. All
+Gaussian interactions inside $v_G$ are diagonal in the history
+indices. An identification of the pressure for the quadratic forms
+still has to address the off-diagonal entries of $A_L$. Replacing
+them by their absolute values would change the model.
+
+\end{document}

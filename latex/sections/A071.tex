@@ -1,0 +1,552 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\title[Counting positive history outcomes]{Positive local measurements and a pressure equation on the space of history counts}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A071}\par\smallskip
+{\raggedright\Large\bfseries Positive local measurements and a pressure equation on the space of history counts\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Consider a finite history space with diagonal Gaussian interactions
+and a positive definite local matrix. We expand the local matrix in
+a basis of positive definite effects and condition on the counts of
+the outcomes. At a spatial upper contact of a subsequential pressure
+limit, we express every bounded local insertion by a function of the
+measured outcomes and the pressure gradient. We prove the requisite
+ratios for finite changes of counts using a strictly positive
+observation channel and a uniform local central limit estimate.
+The Gaussian derivative of the pressure becomes a sum of an explicit
+term and an ordinary overlap of two outcome sequences. A separate
+dephasing parameter has a closed equation at these contacts. We
+specify what these equations leave undetermined.
+\par\endgroup\smallskip
+
+
+\section{The histories and their measurements}
+
+Fix $D\ge2$ and let $\cX$ be a set of cardinality $D$. Identify
+$\mathbb C^D$ with functions on $\cX$. Let $v_0\in\mathbb C^D$
+be nonzero, $B$ a complex symmetric function on $\cX^2$ and
+$W$ a real symmetric function on $\cX^2$. All the spaces in the
+argument are finite for fixed $N$. Take two independent families
+$G_{ij},J_{ij}$ of independent standard normal variables for $i<j$.
+For $t,r\ge0$ put
+\begin{align}
+ v_{G,J}(\bm x)
+  &=\prod_i v_0(x_i)
+   \exp\left\{\frac1{\sqrt N}\sum_{i<j}
+   \big(\sqrt t G_{ij} B(x_i,x_j)+
+     \ii\sqrt r J_{ij} W(x_i,x_j)\big)\right\},\label{amplitude}\\
+ \rho_G&=\E_J v_{G,J}v_{G,J}^* . \nonumber
+\end{align}
+All results also apply to a finite sum of independent dephasing
+terms. The phases are averaged before the logarithm. The disorder
+$G$ is averaged after the logarithm. For the regularized Heisenberg
+history problem of \BookPlace{A201-s4}{A201, Section~4}, take even $L$,
+$\cX=\{-1,1\}^{3L}$, $v_0=1$, $B(x,y)=x\cdot y/(2L)$,
+$t=\beta^2/16$, $r=0$ and $A=A_L$ below.
+
+Fix a positive definite Hermitian $D$ by $D$ matrix $A$.
+Write $s=D^2$ and choose a real basis $(A_a)_{a=1}^s$ of the
+Hermitian matrices, all positive definite, with $\sum_a A_a=A$.
+For example choose a centered regular simplex in the trace-zero
+space, scale its vertices to have operator norm less than one,
+add $I$ to each and apply congruence by $A^{1/2}/\sqrt{s}$.
+For an outcome sequence $\eta\in\{1,\ldots,s\}^N$ with counts
+$\#\eta$, put
+\begin{align*}
+ w_G(\eta)&=\Tr\left(\rho_G\bigotimes_i A_{\eta_i}\right)>0,\qquad
+ Z_G(k)=\sum_{\#\eta=k}w_G(\eta),\\
+ f_N(t,r,k/N)&=\frac1N\E_G\log Z_G(k).
+\end{align*}
+Let $\mu_{G,k}$ denote the law with weights $w_G$ restricted
+to these counts. Write $\Delta$ for the simplex with coordinates
+$p_a$. The gradient $z$ in $p$ is defined modulo constant vectors.
+We use the representative $z_s=0$.
+
+\begin{proposition}\label{compact}
+The functions $f_N$ have subsequences converging locally uniformly
+on the grids of $[0,\infty)^2\times\Delta$ to continuous limits $f$.
+The limits are Lipschitz in $t,r$, and $f-H$ is Lipschitz in $p$
+where $H(p)=-\sum_a p_a\log p_a$. Moreover along each such subsequence
+\begin{equation}\label{uncond}
+ \lim_{N\to\infty}\frac1N \E_G\log\Tr(\rho_G A^{\otimes N})
+              =\max_{p\in\Delta} f(t,r,p).
+\end{equation}
+Every maximizer is interior. The initial condition is
+\[
+          f(0,0,p)=H(p)+\sum_a p_a\log(v_0^* A_a v_0).
+\]
+\end{proposition}
+\begin{proof}
+The weights of two sequences differing at one site have ratio
+between $C^{-1}$ and $C$, by positive definite comparison. Couple
+uniform sequences of two adjacent types by changing one uniformly
+chosen site of the prescribed old color to the new one. The log of
+$Z_G(k)/\binom{N}{k}$ changes by at most $\log C$. Now
+$N^{-1}\log\binom{N}{k}=H(k/N)+O_s(\log(N+1)/N)$ uniformly.
+
+For a two-site matrix $Y$, replacing $A_a\otimes A_b$ by $Y$
+in a weight changes its absolute value to at most $C\|Y\|_{\op}$
+times the old weight. This follows by congruence with the inverse
+square root of the old local matrix and positivity of the state.
+The same argument applies with the $J$ variables fixed. In
+particular the first two derivatives in the scalar amplitude
+parameter $\sqrt{t/N}\,G_{ij}$ are bounded by $C Z_G(k)$ in
+absolute value. Gaussian differentiation of the averaged log
+therefore bounds $|\partial_t f_N|$ by a constant. For $r$ the
+second derivative is taken under the $J$ average before taking the
+log derivative, giving the same bound. The formulas extend by
+continuity to zero from the right. The Gaussian Lipschitz constant
+of $N^{-1}\log Z_G(k)$ in $G$ is at most $C\sqrt{t/N}$.
+
+At the origin the weights are products. These estimates give
+compactness by a diagonal argument on finite nets. Gaussian
+concentration and the polynomial number of counts give
+\begin{equation}\label{conc}
+  \E_G\max_k\left|N^{-1}\log Z_G(k)- f_N(t,r,k/N)\right|
+                  \le C\sqrt{t\log(N+1)/N}.
+\end{equation}
+Summing the $Z_G(k)$ proves \eqref{uncond}. The inward increase
+of $H$ at a zero coordinate dominates every Lipschitz error.
+\end{proof}
+
+\section{The law near a prescribed count}
+
+Write $P_{ab}=(1-\eps)\ind_{a=b}+\eps/s$ with $\eps>0$ small
+enough that $D_b=(A_b-\eps A/s)/(1-\eps)$ is positive definite
+for every $b$. Then
+\[
+  A_a=\sum_b P_{ab}D_b,\qquad
+  w_G(\eta)=\sum_{\bm b} d_G(\bm b)\prod_i P_{\eta_i b_i},
+  \qquad d_G(\bm b)=\Tr\left(\rho_G\bigotimes_i D_{b_i}\right)>0 .
+\]
+Given the latent sequence $\bm b$, write $\Pp_{\bm b}$ for the
+independent outcome law indicated by the product, $\pi=\#\bm b/N$
+and $K=\#\eta$. For $p\in\Delta^\circ$ let
+\begin{align*}
+ \Lambda_\pi(\theta)&=\sum_b\pi_b\log\sum_a P_{ab}e^{\theta_a},
+ & I_\pi(p)&=\max_{\theta_s=0}
+          \big\{\theta\cdot p-\Lambda_\pi(\theta)\big\}.
+\end{align*}
+The maximizing parameter $\theta(\pi,p)$ is unique. Indeed the
+Hessian of $\Lambda_\pi$ in the first $s-1$ coordinates is an
+average of strictly positive covariance matrices. Also
+$\Lambda_\pi(\theta)\ge\max_a\theta_a+\log\min_{ab}P_{ab}$,
+giving uniform coercivity on compact subsets of the open simplex.
+Thus on such subsets the optimizer is uniformly bounded, the
+tilted probabilities
+\[
+   P^\theta_{ab}=P_{ab}e^{\theta_a}
+                     \Big/\sum_l P_{lb}e^{\theta_l}
+\]
+are bounded below and the Hessians are uniformly positive definite.
+In particular $\nabla I_\pi(p)=\theta(\pi,p)$ in our coordinates
+and its derivative in $p$ is uniformly bounded.
+
+\begin{lemma}\label{lclt}
+Fix a compact subset of $\Delta^\circ$ and put $p=k/N$ in this
+subset. For bounded integral $\delta$ of coordinate sum zero and
+any bounded number of distinct tagged sites $i_1,\ldots,i_h$,
+uniformly in $\bm b$, the sites and their prescribed labels $c_j$,
+\begin{align}
+ \Pp_{\bm b}(K=k)
+ &= e^{-N I_\pi(p)}(2\pi N)^{-(s-1)/2}
+    \big(\det\nabla^2\Lambda_\pi(\theta)\big)^{-1/2}(1+o(1)),
+                       \label{lclt1}\\
+ \frac{\Pp_{\bm b}(K=k+\delta,\ \eta_{i_j}=c_j,\ 1\le j\le h)}
+      {\Pp_{\bm b}(K=k)}
+ &= e^{-\theta\cdot\delta}
+       \prod_{j=1}^h P^\theta_{c_j b_{i_j}}+o(1).
+                       \label{lclt2}
+\end{align}
+Here $\theta=\theta(\pi,p)$ and the determinant uses the first
+$s-1$ coordinates.
+\end{lemma}
+\begin{proof}
+Exponential tilt to $P^\theta$ makes the mean count exactly $k$.
+The likelihood ratio on the specified count event is
+$\exp(-N I_\pi(p)-\theta\cdot\delta)$. Under the tilted law
+the tagged labels have product probabilities, and the remaining
+sum is evaluated at a bounded distance from its mean.
+
+For completeness, after discarding the last coordinate the
+summands have values $0,e_1,\ldots,e_{s-1}$ with probabilities
+bounded below. On $[-\pi,\pi]^{s-1}$ the modulus of each
+characteristic function is bounded by $\exp(-c|u|^2)$ by squaring
+it and retaining the differences from the zero outcome. Near zero
+its centered logarithm is $-u\topT V_i u/2+O(|u|^3)$ uniformly,
+where $V_i$ is its covariance. In Fourier inversion set
+$u=y/\sqrt N$. On each fixed ball the centered product differs by
+$o(1)$ uniformly from
+$\exp(-y\topT\nabla^2\Lambda_\pi(\theta)y/2)$, including after
+deleting the tagged sites and including the bounded displacement
+of the target. The integrable Gaussian bound gives a uniform
+$o(1)$ error in the rescaled integral. Its main term is uniformly
+bounded away from zero. This proves both formulas.
+\end{proof}
+
+A spatial upper differential of $f$ at $(t,r,p)$ means a vector
+$z$ satisfying
+\[
+ f(t,r,p')\le f(t,r,p)+z\cdot(p'-p)+o(|p'-p|).
+\]
+The next result is local in this spatial variable, with no
+differentiability hypothesis on $t,r$.
+
+\begin{theorem}\label{ratios}
+Suppose $f_N\to f$ as in Proposition \ref{compact} and $p$ is
+interior with spatial upper differential $z$ at $(t,r,p)$.
+Along any sequence $(t_N,r_N,k/N)\to(t,r,p)$ in this subsequence,
+\begin{equation}\label{ratio}
+ \frac{\sum_{\#\eta=k+\delta,\ \eta_{i_j}=c_j} w_G(\eta)}
+      {Z_G(k)}
+ =e^{z\cdot\delta}\mu_{G,k}(\eta_{i_j}=c_j,\ 1\le j\le h)+o(1).
+\end{equation}
+The maximum absolute error over all choices in Lemma \ref{lclt}
+tends to zero in $L^1(\Pp_G)$. Also $f$ is locally semiconvex in
+$p$, with constants uniform in $t,r$, and is differentiable in
+$p$ at every such upper contact.
+\end{theorem}
+\begin{proof}
+By \eqref{lclt1}, up to $O_s(\log(N+1)/N)$ on compact subsets,
+the sample log pressure on its grid equals
+\[
+ \frac1N\log\sum_{\bm b} d_G(\bm b)\exp\{-N I_\pi(p)\}.
+\]
+Each function $-I_\pi$ has a uniform lower Hessian bound and
+a common local Lipschitz bound. The displayed function inherits
+both bounds, as can be seen by adding the same quadratic to all
+exponents before taking the normalized log of the sum. Passing to
+the limit in expectation proves semiconvexity and the asserted
+differentiability at upper contacts.
+
+Use the latent posterior at $k$ with masses
+$d_G(\bm b)\Pp_{\bm b}(K=k)/Z_G(k)$. Under this posterior,
+$-\theta(\pi,k/N)$ tends to $z$ in probability jointly with $G$.
+To see this, fix $\gamma>0$ and a coordinate direction
+$u=\pm(e_a-e_s)$, $a<s$. For all sequences with
+$(-\theta-z)\cdot u\ge\gamma$ compare the count $k$ with
+$k'=k+\lfloor Nh\rfloor u$ for small fixed $h>0$.
+By \eqref{lclt1} and Taylor's theorem their likelihood ratios are
+at least
+\[
+      \exp\{N(h z\cdot u+h\gamma-C h^2-o(1))\}.
+\]
+By \eqref{conc}, convergence on grids and the spatial upper
+differential, with probability tending to one the full ratio
+$Z_G(k')/Z_G(k)$ is at most $\exp\{N(h z\cdot u+h\gamma/2)\}$
+if $h$ is sufficiently small. The posterior mass in question
+is then exponentially small. The finitely many signed directions
+suffice. Finally average \eqref{lclt2} in this same posterior,
+once with $\delta$ and once with zero. Uniform boundedness of the
+parameters proves the $L^1$ conclusion including the maximum.
+\end{proof}
+
+\section{Local insertions}
+
+Write $M=M_z=\sum_a e^{-z_a}A_a$ and let $\ell=\ell_{p,z}$
+be the real linear functional on Hermitian matrices given by
+$\ell(A_c)=p_c e^{z_c}$. It has $\ell(M)=1$.
+For a real linear map $\cL$ of Hermitian matrices on $h$ sites
+expand
+\[
+   \cL(A_{a_1}\otimes\cdots\otimes A_{a_h})
+         =\sum_{\bm c} L_{\bm a}^{\bm c}
+                   A_{c_1}\otimes\cdots\otimes A_{c_h},
+ \qquad
+ T_{\cL,z}(\bm c)=\sum_{\bm a} L_{\bm a}^{\bm c}
+                    \exp\left\{\sum_{j=1}^h(z_{c_j}-z_{a_j})\right\}.
+\]
+These are real coefficients since tensor products of the local
+basis are a real basis of the Hermitian matrices on $h$ sites.
+For distinct sites $\bm i$, let $U_{\bm i}(\cL)$ be the sum
+defining $Z_G(k)$ with $\cL$ applied to the measurement tensor
+at those sites, divided by the original $Z_G(k)$.
+
+\begin{corollary}\label{insert}
+Under the hypotheses of Theorem \ref{ratios},
+\begin{equation}\label{ins}
+  U_{\bm i}(\cL)=\mu_{G,k}
+             \big[T_{\cL,z}(\eta_{i_1},\ldots,\eta_{i_h})\big]+o(1),
+\end{equation}
+with maximum error over $\bm i$ tending to zero in $L^1$. The
+average over ordered choices of distinct sites tends in $L^1$ to
+\[
+                 \ell^{\otimes h}\big(\cL(M^{\otimes h})\big).
+\]
+The functional $\ell$ is positive.
+\end{corollary}
+\begin{proof}
+For original labels $\bm a$ at $\bm i$, replacing their matrices
+by those of $\bm c$ gives the numerator of \eqref{ratio} with
+$\delta=\sum_j(e_{c_j}-e_{a_j})$. This proves \eqref{ins}.
+Sampling the labels at a uniformly chosen list of distinct sites
+amounts to sampling without replacement from $k$. Its limit is
+$p^{\otimes h}$, giving the formula. For $h=1$ use the positive
+map $X\mapsto \Tr(X)Y/\Tr(M)$ for arbitrary $Y\succeq0$.
+The left side is nonnegative, so $\ell(Y)\ge0$.
+\end{proof}
+
+We give a stronger consequence for multiple replicas. Conditional
+on $G$, draw independent sequences $\eta^\alpha$ from $\mu_{G,k}$.
+The random infinite-column array of their labels has exchangeable
+columns and, after averaging $G$, exchangeable rows. By a limiting
+array we mean any subsequential limit on finite rectangles as
+$N\to\infty$.
+
+\begin{theorem}\label{states}
+Under the hypotheses of Theorem \ref{ratios}, each limiting array
+admits the following representation. There are independent
+uniform variables $U,(S_i)_i,(V_\alpha)_\alpha$ on $[0,1]$ and
+a measurable family of positive linear functionals
+$\ell_{u,s',v}$ on Hermitian matrices with $\ell_{u,s',v}(M)=1$.
+Conditional on the uniforms the cells are independent with
+\begin{equation}\label{localrep}
+    \Pp(\eta_i^\alpha=c\mid U,(S_i),(V_\alpha))
+             =e^{-z_c}\ell_{U,S_i,V_\alpha}(A_c).
+\end{equation}
+For almost every $(u,v)$ one has
+$\int_0^1\ell_{u,s',v}\dd s'=\ell$.
+\end{theorem}
+\begin{proof}
+Use the separately exchangeable array representation theorem
+of Aldous and Hoover, with independent cell noise, to obtain
+conditional probabilities $P_c(U,S_i,V_\alpha)$. Since each
+column has fixed counts converging to $p$, sampling finitely many
+uniformly chosen rows shows that the limiting column frequencies
+are $p$ almost surely. This gives $\int P_c(u,s',v)\dd s'=p_c$.
+It remains to prove positivity for the functional with coordinates
+$e^{z_c}P_c(u,s',v)$.
+
+First, for any nonnegative bounded function $F$ of a finite set
+of cells other than $(1,1)$ and $Y=\sum_c y_c A_c\succeq0$, we claim
+\begin{equation}\label{test}
+ \E\left[F\sum_c y_c e^{z_c}\ind_{\eta_1^1=c}\right]\ge0 .
+\end{equation}
+In column one replace the local matrix at site one by
+$b_aY$ when its original outcome is $a$, with
+$b_a=1/\sum_j e^{-z_j}$. Restrict the other tagged cells as
+prescribed by a cylinder indicator $F$. For every finite $N$
+this gives a nonnegative expectation after dividing by the
+original partition functions. Apply \eqref{ratio} in column one
+with all its specified cells tagged, changing only the first
+outcome. Conditional on $G$, the other columns supply a factor
+between zero and one. The coefficient of the new first outcome
+$c$ is now $\sum_a b_a y_c e^{z_c-z_a}=y_c e^{z_c}$. Taking
+limits proves \eqref{test} for indicators, and linearity suffices.
+The inequality extends to every bounded nonnegative function of
+the other cells by conditional expectation approximation.
+
+Next we show that $P_c(U,S_1,V_1)$ is measurable up to completion
+with respect to the other cells. For fixed $u$ view $P_c(u,\cdot,\cdot)$
+as the kernel of a Hilbert--Schmidt operator $T$ from column variables
+to row variables. Its norm is at most one. For every $m\ge1$ the
+kernel of $T(T^*T)^m$ at $(S_1,V_1)$ is the conditional probability
+given $(U,S_1,V_1)$ that all edges of a path of length $2m+1$
+from row one to column one have label $c$. Use distinct new internal
+rows and columns. Averaging over infinitely many paths with disjoint
+internal vertices recovers that kernel by the conditional strong law,
+without using cell $(1,1)$. Now
+\[
+             T\big[I-(I-T^*T)^n\big]\longrightarrow T
+                     \quad\text{in Hilbert--Schmidt norm}.
+\]
+Indeed the squared error is the sum of
+$\sigma^2(1-\sigma^2)^{2n}$ over singular values, bounded in total
+by one and tending to zero. The left side is a linear combination
+of the recovered kernels, with coefficients independent of $u$.
+Integrating over $u$ proves the claimed measurability by $L^2$
+convergence.
+
+The conditional law of the first cell given all other cells is
+therefore $P_c(U,S_1,V_1)$, by conditional independence given
+the uniforms. Apply \eqref{test} and take a countable dense set
+of positive semidefinite $Y$. This proves almost sure positivity.
+Normalization is the sum of the cell probabilities, completing
+the proof.
+\end{proof}
+
+\section{The equations}
+
+For any complex symmetric $B$ let $D_B$ be the diagonal matrix
+with entries $B(x,y)$ and let
+\[
+ \cL_B(X)=D_B^*X+X D_B,\quad
+ H_B(p,z)=\tfrac14\ell^{\otimes2}
+              \big(\cL_B^2(M^{\otimes2})\big),\quad
+ T=T_{\cL_B,z}.
+\]
+With $R_{cd}=N^{-1}\sum_i\ind_{\eta_i^1=c,\eta_i^2=d}$ put
+\[
+        \mathcal{Q}_{B,z}(R)=\sum_{c,d,e,h} R_{cd}R_{eh} T(c,e) T(d,h).
+\]
+The matrix $T$ is symmetric, with no imposed sign condition.
+Expectation over the conditional outcome laws and the disorder
+is denoted by $\E\ang{\cdot}$.
+
+\begin{theorem}\label{eq}
+Fix any upper contact and converging sequence as in
+Theorem \ref{ratios}. Then
+\begin{align}
+  \partial_r f_N(t_N,r_N,k/N)&=H_{\ii W}(p,z)+o(1), \label{re}\\
+  \partial_t f_N(t_N,r_N,k/N)&=H_B(p,z)
+                   -\tfrac14\E\ang{\mathcal{Q}_{B,z}(R)}+o(1).\label{te}
+\end{align}
+Use right derivatives at zero. At the contact, $\partial_r f$
+exists and equals $H_{\ii W}(p,z)$. Every limit of difference
+quotients in $t$ at the contact is $H_B(p,z)-q/4$ for a
+subsequential limit $q$ of the overlap term $\E\ang{\mathcal{Q}_{B,z}(R)}$
+along some sequence approaching that contact. Always $q\ge0$.
+More precisely it admits the representation
+\begin{align}
+ q&=\int_{[0,1]^3}
+        \left(\int_0^1 L(u,a,b,v)\dd v\right)^2\dd u\dd a\dd b,
+                 \label{qform}\\
+ L(u,a,b,v)&=(\ell_{u,a,v}\otimes\ell_{u,b,v})
+                         \big(\cL_B(M^{\otimes2})\big) .\nonumber
+\end{align}
+In particular $q\ge[\ell^{\otimes2}(\cL_B(M^{\otimes2}))]^2$.
+\end{theorem}
+\begin{proof}
+Gaussian differentiation gives the exact formulas
+\begin{align*}
+ \partial_r f_N&=\frac1{2N^2}\sum_{i<j}\E_G
+                     U_{ij}(\cL_{\ii W}^2),\\
+ \partial_t f_N&=\frac1{2N^2}\sum_{i<j}\E_G
+           \left[U_{ij}(\cL_B^2)-U_{ij}(\cL_B)^2\right].
+\end{align*}
+Indeed differentiation of the two diagonal multipliers on the
+amplitude and its conjugate applies $\cL_B$ to the local tensor,
+and the second derivative applies $\cL_B^2$. The log derivative
+in $r$ has no square correction since $J$ has already been integrated.
+All derivatives used here are justified by the bounds in
+Proposition \ref{compact} and Gaussian integrability at fixed $N$.
+Apply \eqref{ins} to the three expressions. In the square term
+use two conditionally independent copies and replace the average
+over distinct pairs by sampling with replacement, at cost $O(1/N)$.
+This proves \eqref{re} and \eqref{te}.
+
+To take a difference quotient of $f$, approximate its endpoints
+at the same grid count by $f_N$ with errors smaller than the square
+of the time increment, choosing $N$ along the subsequence. The
+ordinary mean value theorem applies between these endpoints.
+Equation \eqref{re} gives the asserted derivative. In \eqref{te}
+pass to a further subsequence giving a limiting array. The
+expectation of $\mathcal{Q}_{B,z}(R)$ differs by $O(1/N)$ from the
+expectation of $T(\eta_1^1,\eta_2^1)T(\eta_1^2,\eta_2^2)$
+by exchangeability. Use Theorem \ref{states} and the definition
+of $T$ to obtain \eqref{qform}. The final inequality follows by
+Jensen and the integral identity of that theorem.
+\end{proof}
+
+For example, with $B(x,y)=\sum_a b_a(x)b_a(y)$ for real $b_a$
+and $D_a=\diag b_a$, extend the local functionals by complex
+linearity and set $m_a(u,s',v)=\ell_{u,s',v}(M D_a)$. Then
+\[
+       L(u,s',s'',v)=2\Rea\sum_a m_a(u,s',v)m_a(u,s'',v).
+\]
+These local quantities may have nonzero imaginary parts even
+though the functionals are positive. Dropping those imaginary
+parts changes the square in \eqref{qform}.
+
+\section{Scope}
+For fixed history length the two terms $H_B$ and $H_{\ii W}$
+are explicit functions of the type and its gradient. The
+unconditional pressure uses $z=0$ at every maximizing type.
+The formulas retain all phases of the local matrix. They do
+not prescribe the law in \eqref{qform} from the type alone.
+There is also a distinction between the equation at a spatial
+upper contact and an equation at a general lower contact, where
+the spatial derivative may not be unique. An identification by
+a Hamilton--Jacobi argument would need to address both issues.
+\end{document}

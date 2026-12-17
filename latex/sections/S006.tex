@@ -1,0 +1,177 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.92in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\1}{\mathbf1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\raggedbottom
+\title[A spherical integral on the balanced slice]{A spherical integral on the balanced slice for the common-bond Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{S006}\par\smallskip
+{\raggedright\Large\bfseries A spherical integral on the balanced slice for the common-bond Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+On two copies of the same disorder, the singlet trace has an error at most $O(\log n)$ in twice the unrestricted log partition function. It is the heat trace of a classical diagonal energy compressed by an explicit projection on the balanced slice. We evaluate the associated inverse-power spherical integral by a polynomial with determinantal weights. Randomly permuting the diagonal or replacing the projection by a Haar projection of the same rank gives only the free-spin pressure. A separate example shows that even delocalized finite-rank exchange matrices of identical spectrum can have different pressures.
+\par\endgroup\smallskip
+
+
+\section{A compression on the balanced slice}\label{sec:compression}
+
+Let $G_{ij}$ be independent standard real Gaussians for $1\le i<j\le n$, set $\boldsymbol S_i=\boldsymbol\sigma_i/2$ and write
+\begin{equation*}
+ H_n=\frac1{\sqrt n}\sum_{i<j}G_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,
+ \qquad Z_n=\Tr e^{\beta H_n},\qquad p_n(\beta)=\frac1n\E\log Z_n.
+\end{equation*}
+For each $n$-subset $A$ of $\{1,\ldots,2n\}$ put $s_l(A)=2\1_{\{l\in A\}}-1$. On these $M=\binom{2n}n$ subsets, form the diagonal matrix $D$ and the real symmetric matrix $P$ given by
+\begin{align}
+ D_A&=\frac{3}{4\sqrt n}\sum_{i<j\le n}G_{ij}
+      \big(s_i(A)s_j(A)+s_{n+i}(A)s_{n+j}(A)\big),\label{eq:D}\\
+ P_{AB}&=\frac{(-1)^{k}}{(n+1)\binom nk},\qquad k=|A\setminus B|.\label{eq:P}
+\end{align}
+The common bond in \eqref{eq:D} appears twice with exactly the same value.
+
+\begin{theorem}\label{thm:compression}
+The matrix $P$ is an orthogonal projection of rank $r=M/(n+1)$. With $K=PDP$ acting on $\operatorname{ran}P$, for all real bond values and $\beta\ge0$,
+\begin{equation}\label{eq:pressure}
+ 0\le\frac1n\log Z_n-\frac1{2n}\log\Tr_{\operatorname{ran}P} e^{\beta K}
+       \le\frac{3\log(n+1)}{2n}.
+\end{equation}
+Moreover $\lambda_{\max}(K)=2\lambda_{\max}(H_n)$.
+\end{theorem}
+
+The kernel \eqref{eq:P} is a spherical projection for the action of the symmetric group on the balanced slice, also called the Johnson scheme. For the spherical functions and Schur--Weyl methods in deterministic Heisenberg models see \cite{Dunkl,BRR}. Here we compute the projection directly.
+
+\begin{proof}
+Use the common spin rotation on $2n$ qubits. Its singlet projection, the projection onto the invariant vectors, is the normalized group average of $U^{\otimes 2n}$ over $SU(2)$. Invariance under the diagonal subgroup confines its range to the subspace with $n$ spins up, with basis indexed by $A$. Write
+\begin{equation*}
+ U=\begin{pmatrix}a&b\\-\bar b&\bar a\end{pmatrix},
+ \qquad |a|^2+|b|^2=1 .
+\end{equation*}
+The Haar pair $(a,b)$ is uniform on the unit sphere of $\C^2$, since multiplication preserves its surface measure. Thus $|a|^2$ is uniform on $[0,1]$, for instance by normalizing two independent complex Gaussians. The matrix element from $B$ to $A$ integrates to $(-1)^k\int_0^1 t^{n-k}(1-t)^k\,\mathrm dt$, precisely \eqref{eq:P}. Taking the trace gives $r$.
+
+Between singlets, the three operators $S_i^a S_j^a$ have identical matrix elements by common rotations. Hence $K$ is the restriction of $H_n\otimes I+I\otimes H_n$ to the singlets. Decompose the $n$-spin space as $\bigoplus_j V_j\otimes W_j$ where $V_j$ carries spin $j$ and $W_j$ is its multiplicity space. The rotation-invariant Hamiltonian acts as $I\otimes H_{n,j}$ on this summand. By the spin addition rule $V_j\otimes V_l$ contains a unique singlet when $j=l$ and none otherwise. With $z_j=\Tr_{W_j}\exp(\beta H_{n,j})$ this gives
+\begin{equation*}
+ Z_n=\sum_j(2j+1)z_j\qquad\text{and}\qquad
+ \Tr_{\operatorname{ran}P} e^{\beta K}=\sum_j z_j^2.
+\end{equation*}
+Now use nonnegativity, Cauchy--Schwarz and $\sum_j(2j+1)^2\le(n+1)^3$. The largest eigenvalue identity follows by the same decomposition.
+\end{proof}
+
+The doubled construction avoids an assumption about the optimizing total spin of one sample. In \textup{[\BookPlace{P105-t1.1}{P105}, Theorem 1.1]} the single-copy singlet pressure on even sizes is identified with the unrestricted one up to $o(1)$ for $\beta\le8.62$. Theorem~\ref{thm:compression} applies at every temperature. The shared sample yields the sum of squares without having to compare independent maximizing sectors. This differs from interpolating a disconnected system to a connected one as discussed in \textup{[\BookPlace{O079-s1}{O079}, Section 1]}.
+
+\section{Exact evaluation of a spherical integral}\label{sec:sphere}
+
+Let $\mu_P$ be uniform measure on the complex unit sphere of $\operatorname{ran}P$. The entire input to the following polynomial consists of classical energies and explicit minors. For $T$ a set of $r$ indices of the balanced slice, write $P_{T,T}$ for the corresponding principal submatrix.
+\begin{proposition}\label{prop:det}
+For real $z>\max_A D_A$,
+\begin{equation}\label{eq:sphere}
+ \int\left(z-\sum_A D_A|u_A|^2\right)^{-r}\mu_P(\mathrm du)
+ =\frac1{F(z)},\qquad F(z)=\sum_{|T|=r}\det(P_{T,T})\prod_{A\in T}(z-D_A).
+\end{equation}
+The weights are nonnegative and sum to one. With $\Gamma$ any positively oriented circle enclosing the interval $[\min_A D_A,\max_A D_A]$ in its interior,
+\begin{equation}\label{eq:contour}
+ \Tr_{\operatorname{ran}P}e^{\beta K}
+ =\frac{1}{2\pi\ii}\int_\Gamma e^{\beta z}\frac{F'(z)}{F(z)}\,\mathrm dz .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take an isometry $W:\C^r\to\C^M$ with $WW^*=P$. In the Gaussian integral of $\exp(-v^*W^*(zI-D)Wv)$ against $\pi^{-r}$ times Lebesgue measure on $\C^r$, diagonalization gives $\det(W^*(zI-D)W)^{-1}$. Polar coordinates give the left side of \eqref{eq:sphere}, by scaling the radial variable and dividing by the same integral for the identity matrix. By Cauchy--Binet the determinant is exactly $F(z)$, since $|\det W_{T,:}|^2=\det(P_{T,T})$. Taking $D=0$ gives the normalization. The zeros are the eigenvalues of $K$ with their multiplicities. The residue formula gives \eqref{eq:contour}.
+\end{proof}
+
+In particular, the positive polynomial average in \eqref{eq:sphere} keeps the association of the diagonal entries with the rows of $P$. Its degree is exponential. The following calculation shows that averaging out this association at the level of the compressed Hamiltonian changes the thermodynamic answer.
+
+\section{A permutation or a Haar projection}\label{sec:scrambling}
+
+\begin{theorem}\label{thm:scramble}
+Let $\widetilde K$ be the compression of $D$ to a uniform coordinate permutation of $\operatorname{ran}P$, or to an independent Haar subspace of dimension $r$ over $\R$ or $\C$. The permutation is also independent of the disorder. Then $\E\|\widetilde K\|_{\op}\le C\sqrt n$ for a numerical constant, and for each fixed finite $B$,
+\begin{equation*}
+ \lim_{n\to\infty}\E\sup_{0\le\beta\le B}
+  \left|\frac1{2n}\log\Tr e^{\beta\widetilde K}-\log2\right|=0 .
+\end{equation*}
+In contrast $\liminf_n p_n(\beta)>\log2$ for every $\beta>0$.
+\end{theorem}
+\begin{proof}
+For $T_y=\{A:|D_A|>y\sqrt n\}$ put $q_y=|T_y|/M$. The variance of each $D_A$ is at most $9(n-1)/8$, so $\E q_y\le2 e^{-cy^2}$ for an absolute $c>0$. Also $\E\|D\|_{\op}^2\le C n^2$ by a union bound. Write $W$ for an isometry onto the selected subspace and let $S_y=W^*\1_{T_y}W$, with the indicator acting by diagonal multiplication. Then
+\begin{equation}\label{eq:layer}
+ \|\widetilde K\|_{\op}\le\|W^*|D|W\|_{\op}\le\sqrt n\int_0^\infty\|S_y\|_{\op}\,\mathrm dy .
+\end{equation}
+For $y\ge L\sqrt n$ with $L$ sufficiently large, the expected integral in \eqref{eq:layer} over this region before the prefactor is bounded by $\int_{L\sqrt n}^\infty 2M e^{-cy^2}\,\mathrm dy=o(1)$. Below $L\sqrt n$, the event $q_y> e^{-cy^2/2}$ contributes at most the integrable bound $2 e^{-cy^2/2}$. It remains to treat the complementary event conditionally on the diagonal, for $1\le y\le L\sqrt n$.
+
+In the permutation case $S_y$ has the law of the sum of outer products of $|T_y|$ distinct rows chosen uniformly from a fixed isometry for $P$. Every row has squared norm $b=1/(n+1)$ and their outer products sum to $I$. By the trace exponential estimate in Lemma~2.1 of \textup{[\BookPlace{S007}{S007}]}, for $u>0$,
+\begin{equation*}
+ \PP(\|S_y\|_{\op}\ge x\mid D)
+ \le r\exp(-ux+q_y(e^{ub}-1)/b).
+\end{equation*}
+Take $ub=cy^2/4$ and $x=C_1/y^2$. Since $r\le4^n$, the bound is at most $e^{-n}$ for a sufficiently large constant $C_1$. Thus $\E[\|S_y\|_{\op}\mid D]\le C_1/y^2+e^{-n}$, integrable with a bounded total over the indicated interval.
+
+In the Haar case the two-net estimate of Lemma~2.2 of \textup{[\BookPlace{S007}{S007}]} now has domain dimension $r$ and target dimension $|T_y|$. More precisely,
+\begin{equation*}
+ \PP(\|\1_{T_y}W\|_{\op}>2t\mid D)
+ \le 4\cdot 9^{2(r+|T_y|)}e^{-c_0Mt^2},\qquad 0<t<1 ,
+\end{equation*}
+by the same normalized Gaussian tail and $1/4$-nets. Hence $\E[\|S_y\|_{\op}\mid D]\le C_2(1/(n+1)+q_y)+4e^{-c_0r}$, choosing $t^2$ a sufficiently large multiple of $1/(n+1)+q_y$ and using the bound one if $2t\ge1$. This also has bounded integral over the stated range. This proves the norm bound.
+
+Since $(2n)^{-1}\log r\to\log2$, the conclusion follows from $|\log\Tr e^{\beta\widetilde K}-\log r|\le B\|\widetilde K\|_{\op}$. For the true matrix the trace dominates the Ising partition function at $g=\beta/4$ by scalar Jensen on every diagonal vector in the $Z$ basis. Averaging away interactions within two halves and summing over one half, as in Section~3 of \textup{[\BookPlace{S007}{S007}]}, gives a pressure above $\log2$ by at least $\frac12\E\log\cosh(\beta Z_0/(4\sqrt2))$ in the lower limit, with $Z_0$ standard Gaussian.
+\end{proof}
+
+\section{An isospectral example in site space}\label{sec:site}
+
+Consider general symmetric zero-diagonal couplings, with the factor $n^{-1/2}$ now included in the coupling matrix. This is a separate test of reducing the model to the ordinary eigenvalues of that matrix. On $2m$ sites choose $1\le k\le m$ and take
+\begin{equation*}
+ J^{(k)}=\begin{pmatrix}0&v_kv_k^\top\\v_kv_k^\top&0\end{pmatrix},
+ \qquad v_k=k^{-1/2}\1_{\{1,\ldots,k\}}\in\R^m .
+\end{equation*}
+The spectrum is $1,-1$ and $2m-2$ zeros. For $k/m\to\rho\in(0,1]$ the entries are $O(1/m)$ and both nonzero eigenvectors normalized to length one have maximum entry $O(m^{-1/2})$. Write $h(x)=-x\log x-(1-x)\log(1-x)$ with $0\log0=0$.
+
+\begin{proposition}\label{prop:site}
+For the Hamiltonian $H(J)=\sum_{i<j}J_{ij}\boldsymbol S_i\cdot\boldsymbol S_j$ one has
+\begin{equation*}
+ \lim_{m\to\infty}\frac1{2m}\log\Tr e^{\beta H(J^{(k)})}
+ =(1-\rho)\log2+\rho\max_{0\le x\le1/2}\left\{h(1/2-x)+\frac\beta2 x^2\right\}.
+\end{equation*}
+For every $\beta>4$ this value varies strictly with $\rho$.
+\end{proposition}
+\begin{proof}
+There are $2(m-k)$ free spins, and the active term is the dot product of the two total spins divided by $k$. At spins $j,l$ of the two groups of $k$ sites its largest eigenvalue is $jl/k$ by coupling to total spin $j+l$. The multiplicity of spin $j$ in $k$ qubits is $\binom{k}{k/2-j}-\binom{k}{k/2-j-1}$, by subtracting the counts of consecutive weights. It is between $(k+1)^{-1}\binom{k}{k/2-j}$ and $\binom{k}{k/2-j}$. The spin space dimensions and the number of terms in the sector sum are polynomial in $k$. Hence bounding below by the largest sector term and above by the same term times a polynomial, and applying Stirling's estimate, gives the limiting active pressure
+\begin{equation*}
+ \frac12\max_{0\le x,y\le1/2}
+ \{h(1/2-x)+h(1/2-y)+\beta xy\}.
+\end{equation*}
+Use $2xy\le x^2+y^2$ with equality on the diagonal. Finally the quadratic coefficient at zero of the one-variable objective is $\beta/2-2$, positive for $\beta>4$.
+\end{proof}
+
+This last example excludes a general deterministic rule depending solely on the site spectrum. It does not address a typical eigenbasis conditional on the spectrum of a Gaussian ensemble. The randomizations in Theorem~\ref{thm:scramble} act on the exponentially larger space of the balanced slice.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BRR} J. Bj\"ornberg, H. Rosengren and K. Ryan, \emph{Heisenberg models and Schur--Weyl duality}, Adv. Appl. Math. \textbf{151} (2023), 102572, \href{https://arxiv.org/abs/2201.10209}{arXiv:2201.10209}.
+\bibitem{Dunkl} C. F. Dunkl, \emph{An addition theorem for Hahn polynomials: the spherical functions}, \href{https://doi.org/10.1137/0509043}{DOI 10.1137/0509043}.
+
+
+
+\end{thebibliography}
+\end{document}

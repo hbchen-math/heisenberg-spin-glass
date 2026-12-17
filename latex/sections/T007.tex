@@ -1,0 +1,154 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\arcosh}{arcosh}
+\title{One deterministic Lanczos start for the full common-bond spin trace}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T007}\par\smallskip
+{\raggedright\Large\bfseries One deterministic Lanczos start for the full common-bond spin trace\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The deterministic vector constructed for high effective rank in a related section suffices for all adaptive polynomials of linear degree on the original normalized Heisenberg spectrum. The comparison is exponential in a quantity sublinear in the number of spins. We first obtain relative errors tending to zero on each fixed interior truncation. Polynomial extrapolation to the edge costs a vanishing exponential rate as the truncation expands. This avoids a rank assumption on the full polynomial tests and uses no auxiliary qubits, no independent random variables and no deletion of physical bonds.
+\par\endgroup\smallskip
+
+
+\section{Statement and inputs}
+Let $G_{ij}$ be independent standard real Gaussians on unordered pairs, $\boldsymbol\sigma$ the Pauli triple, $g=\beta/4$, and
+\[
+ X_n=n^{-3/2}\sum_{i<j}G_{ij}\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j.
+\]
+Write $\mu_n$ for the symmetrized normalized spectral counting law and $\mu_n^v$ for the symmetrized spectral law of the deterministic unit vector $v_n$ in \textup{[\BookPlace{T006}{T006}]}. Thus for any bounded Borel function $f$ and $f_e(x)=(f(x)+f(-x))/2$ the integrals are $\tau f_e(X_n)$ and $\langle v_n,f_e(X_n)v_n\rangle$ respectively, with $\tau=2^{-n}\Tr$.
+
+\begin{theorem}\label{th:main}
+Almost surely, for every fixed $A>0$ and all complex polynomials $q$ of degree at most $An$,
+\begin{equation}\label{eq:all}
+ e^{-o(n)}\int |q|^2\dd\mu_n
+ \le\int|q|^2\dd\mu_n^v
+ \le e^{o(n)}\int |q|^2\dd\mu_n ,
+\end{equation}
+uniformly, including polynomials selected after observing both laws. On each fixed rational interval $[-r,r]$ with $0<r<E$ the analogous bounds for the two restricted integrals have factors $1+o(1)$. Here $E$ is the limiting positive edge.
+\end{theorem}
+
+The only probe input is Theorem 1.1 of \textup{[\BookPlace{T006}{T006}]}. For any random $B\succeq0$ on the $n$ spins whose law is invariant under site permutations, it yields
+\begin{equation}\label{eq:input}
+ \E\left[\mathbf1_{\{B\ne0,\;\Tr B/\|B\|_{\op}\ge e^{n\delta_n}\}}
+ \left|\frac{\langle v_n,Bv_n\rangle}{\tau B}-1\right|^2\right]
+ \le e^{-c(\log n)^{13/10}},\qquad \delta_n=(\log n)^{-1/20}.
+\end{equation}
+At $B=0$ the integrand means zero. In particular, polynomially many admissible tests may be compared with error $n^{-4}$ eventually almost surely. This works with the indicator even if admissibility is known only eventually along a subsequence.
+
+The spectral inputs are the tracial ones of \textup{[\BookPlace{T005}{T005}]} and the interpolation argument of \textup{[\BookPlace{T004}{T004}]}. Fix their probability-one event. The edges converge to $\pm E$, $0<E\le3\sqrt{\log2}$. Every subsequence has a further subsequence on which the interval construction of \textup{[\BookPlace{T005-s2}{T005}, Section 2]} gives a lower semicontinuous even rate $J$ on $[-E,E]$, nondecreasing on $[0,E]$, with $J(0)=0$ and $J(E)\le\log2$. The measures have the large-deviation upper bound on closed sets and lower bound on open sets along this subsequence. The following argument uses $J$ itself, with no assumption that it agrees everywhere with the convex rate from the pressure.
+
+\section{A strict interior rank margin}
+\begin{lemma}\label{lem:interior}
+On every such subsequence, for each $0<r<E$,
+\[
+ J(r)\le\log(1+\sqrt{r/E})<\log 2.
+\]
+Put $\mu_{n,r}=\mathbf1_{[-r,r]}\mu_n$ without renormalizing. Then
+\begin{equation}\label{eq:kernel}
+ \limsup_n\frac1n\log\sup_{|z|\le r}
+ \ \sup_{\deg q\le An,\ q\ne0}
+ \frac{|q(z)|^2}{\int |q|^2\dd\mu_{n,r}}
+ \le J(r).
+\end{equation}
+A zero denominator for a nonzero polynomial is counted as an infinite bound.
+\end{lemma}
+\begin{proof}
+Take an extremal eigenvector whose signed energy converges to $E$ and apply the tensor product of the qubit channel
+\[
+ \rho\longmapsto a\rho+(1-a)\Tr(\rho) I/2,\qquad a=\sqrt{r/E}.
+\]
+The output density has operator norm at most $((1+a)/2)^n$. Indeed the term replacing a subset of $k$ spins by maximally mixed ones is a reduced state tensored with $I/2^k$, of norm at most $2^{-k}$. Sum the binomial expansion. By the product-channel variance bound in \textup{[\BookPlace{T004-t3.2}{T004}, Lemma 3.2]}, as used in \textup{[\BookPlace{T005-s2}{T005}, Section 2]}, the signed output energy is within $o(1)$ in root mean square of $r$. The mean is multiplied by $a^2$, and the additional variance is $O(1/n)$ for the almost surely eventually bounded site matrix norm. Hence every fixed closed neighborhood of $r$ has normalized tracial mass at least $(1-o(1))(1+a)^{-n}/2$. The closed-set upper bound and lower semicontinuity give the first claim.
+
+For \eqref{eq:kernel} consider $z_n\to x$ in $[-r,r]$. If $0<x\le r$, take a shrinking window about $x$ with full tracial mass $p_n\ge \exp(-nJ(x)-o(n))$ by the open-set lower bound and slow diagonal selection. Use precisely the proof of the window estimate of \textup{[\BookPlace{T004-s4}{T004}, Section 4]}. We detail the restriction needed here. The nodes are chosen from residual sector windows centered in
+$[x-\eta,x-\eta^2]$ for arbitrarily small fixed $\eta>0$. Their widths are $n^{-1/200}$ and the scalar translations are $O(n^{-1/2}\log n)$. Thus they are all in $[-r,r]$ eventually, even if $x=r$. Each of their probability laws is dominated by
+\[
+ 2 p_n^{-1}\exp(C\eta^2 n+o(n))\,\mu_{n,r},
+\]
+since it was dominated by the same multiple of the full measure and is supported inside the restriction. The initial count still uses the full window. This is the only change to the good-node selection. Restrict each law to
+$|q|^2\le 4p_n^{-1}\exp(C\eta^2n+o(n))\int|q|^2\dd\mu_{n,r}$, retaining at least half its probability. The sector spacing estimate and the arcsine allocation in that proof therefore give the identical Lagrange bound
+\[
+ \limsup_n \frac1n\log\sup_{\deg q\le An,\ q\ne0}
+ \frac{|q(z_n)|^2}{\int |q|^2\dd\mu_{n,r}}
+ \le J(x)+C\eta^2+
+ 2A\arcosh\left(1+\frac{2\eta^2}{\eta-\eta^2}\right).
+\]
+The distinct nodes also preclude any nonzero null polynomial. Send $\eta$ to zero and use reflection for $x<0$.
+
+At zero take a fixed small $0<\eta<r$. On $[\eta^2,\eta]$ the preceding bound is uniform with right side $J(\eta)$ by subsequence extraction. Chebyshev extrapolation from this interval to $z_n\to0$ adds at most $2A\arcosh(1+2\eta^2/(\eta-\eta^2))$ to the upper rate. By the first claim $J(\eta)\to0$. For complex polynomials take a real part after a phase rotation at the evaluation point. This proves the bound there too. Compactness and monotonicity give \eqref{eq:kernel}.
+\end{proof}
+
+\section{Transfer to all polynomials}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $r$ rational in $(0,E)$ and $A$ a positive integer. For a polynomial $q$ let $B(q,r)$ be $f_e(X_n)$ with $f(x)=\mathbf1_{[-r,r]}(x)|q(x)|^2$. By Lemma~\ref{lem:interior}, whenever $\int |q|^2\dd\mu_{n,r}=1$ and $\deg q\le An$,
+\[
+ \frac{\Tr B(q,r)}{\|B(q,r)\|_{\op}}
+ \ge \exp\{n(\log2-J(r)-o(1))\}.
+\]
+This holds uniformly along any subsequence with the tracial inputs above. The strict gap is bounded below in terms of $r/E$ alone, hence the admissibility threshold in \eqref{eq:input} holds eventually on the full sequence by extracting a further subsequence from any violation.
+
+Use the real tracially orthonormal polynomials $q_i$ for $\mu_{n,r}$ through degree $\lfloor An\rfloor$, with positive leading coefficients. Apply \eqref{eq:input} to $B(q,r)$ for $q=q_i$ and $q=(q_i\pm q_j)/\sqrt2$ for $i\ne j$. If the polynomial space terminates early use zero matrices for the missing indices. These test laws are invariant under permutations because the tracial choice of polynomials depends only on spectral data. By polarization, a union bound and Borel--Cantelli, the Gram matrix for the vector restriction differs from the identity by $O_A(n^{-3})$ in operator norm eventually almost surely. This proves the relative comparisons on every fixed rational truncation, simultaneously by countable intersection.
+
+Write $E_n=\|X_n\|_{\op}$. On a further subsequence with rate $J$, the outer tracial mass satisfies
+\[
+ \mu_n\{|x|>r\}\le\exp(-nJ(r)+o(n))
+\]
+by the closed-set upper bound for $|x|\ge r$. For $q$ of degree at most $An$, Chebyshev extrapolation and \eqref{eq:kernel} yield
+\[
+ \sup_{|x|\le E_n}|q(x)|^2
+ \le \exp\{2An\arcosh(E_n/r)+nJ(r)+o(n)\}
+       \int|q|^2\dd\mu_{n,r}
+\]
+eventually. Multiplication cancels $J(r)$ exactly at the exponential scale. Adding the inside integral and using the restricted comparison gives
+\[
+ \limsup_n\frac1n\log\sup_{\deg q\le An,\ q\ne0}
+ \frac{\int |q|^2\dd\mu_n}{\int |q|^2\dd\mu_n^v}
+ \le 2A\arcosh(E/r).
+\]
+Send $r\uparrow E$ through rationals. This proves the lower inequality in \eqref{eq:all} along a further subsequence of every subsequence.
+
+For the upper inequality, let $Q_i$ be the full tracial orthonormal basis through the same degree. Write $B_i=(|Q_i|^2)_e(X_n)$ so $\tau B_i=1$ and $\|B_i\|_{\op}\le2^n$. Apply \eqref{eq:input} to $B_i+2e^{n\delta_n}I$. Its rank parameter is at least $e^{n\delta_n}$ for all sufficiently large $n$ since $2^n\ge2e^{n\delta_n}$. Consequently
+\[
+ \int |Q_i|^2\dd\mu_n^v\le(1+n^{-4})(1+2e^{n\delta_n})
+\]
+eventually almost surely for all $i$. The vector Gram matrix is positive semidefinite, so its norm is bounded by its trace, at most $\exp(o(n))$. This proves the other direction.
+\end{proof}
+
+\section{Recovering the rate and the pressure}
+We verify the tracial input to the Jacobi argument for this vector. The upper bound on every rational open interval transfers with a subexponential factor. In fact if its symmetrized spectral matrix $B$ is nonzero, apply the same scalar addition to $B/(\tau B)$. A zero matrix needs no comparison. For the lower bound on fixed open neighborhoods, along any further subsequence with rate $J$, each rational open interval $U$ intersecting $(-E,E)$ has tracial mass at least $\exp(-nJ(x)-o(n))$ for any fixed $x\in U\cap(-E,E)$ by the open-set bound. Since $J(x)<\log 2$ by Lemma~\ref{lem:interior} and symmetry, its actual symmetrized spectral matrix has rank parameter exceeding $e^{n\delta_n}$ eventually. Thus \eqref{eq:input} and Borel--Cantelli on the rational intervals give relative error $o(1)$ there. Even at each endpoint the open-set lower rate follows by interior approximation and left continuity of $J$ on the positive half-axis, as proved in \textup{[\BookPlace{T005-s2}{T005}, Section 2]}. The closed-set upper rate follows by a finite cover with rational intervals inside a slightly enlarged closed neighborhood and the tracial upper rate, then shrinking that neighborhood. All comparisons are on the same probability-one event.
+
+The support is contained in the tracial support, and the edges are approached by the preceding lower bounds. The evaluation inequality of \textup{[\BookPlace{T005-s2}{T005}, Section 2]} holds for the vector by \eqref{eq:all}. These are the deterministic inputs used there. We therefore obtain the following conclusion with no regularity assumption on the limiting pressure.
+
+\begin{corollary}
+Let $\lambda_1,\ldots,\lambda_k$ be the nodes of the Jacobi compression built from $\mu_n^v$. Let $p(\beta)$ be the ordinary-trace quenched pressure, $\Lambda(g)=p(4|g|)-\log2$, and $D$ the depth function in \textup{[\BookPlace{T005-s1}{T005}, Section 1]}. Almost surely, for every $g>0$ and $k/n\to t>D(\Lambda'_-(g))$,
+\[
+ p(4g)=\log2+\lim_n\frac1n\log
+ \frac{\sum_j e^{ng\lambda_j}\prod_{i\ne j}|\lambda_i-\lambda_j|^{-2}}
+      {\sum_j \prod_{i\ne j}|\lambda_i-\lambda_j|^{-2}}.
+\]
+It suffices to choose $t>\sqrt{2gE\log2}/\pi$, optionally replacing $E$ by $3\sqrt{\log2}$. The regularized logarithmic formula and exponential accuracy of the normalized squared barycentric weights in \textup{[\BookPlace{T005}{T005}]} also hold.
+\end{corollary}
+
+The probe construction is explicit and costs $\exp(O((\log n)^2\log\log n))$ bit operations by \textup{[\BookPlace{T006}{T006}]}. The cost of applying $X_n$ to a vector can still be exponential. There is no claim of a stable inverse moment algorithm or a finite-volume convergence modulus.
+
+\end{document}

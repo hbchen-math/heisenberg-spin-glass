@@ -1,0 +1,253 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\raggedbottom
+\title[Large deviations at all temperatures]{Negative moments and a full large-deviation principle for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O029}\par\smallskip
+{\raggedright\Large\bfseries Negative moments and a full large-deviation principle for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Assuming the uniform convergence of the centered constrained pressures in an earlier section, we prove a speed-$N$ large-deviation principle for the pressure at every fixed temperature and for the ground energy. We give a formula for every negative moment by optimizing a probability distribution over classical spin laws. The classical term is a supremum of finite Gaussian integrals on rational data. Its existence follows by comparing products of negative powers of classical partition functions. A strong log-concavity estimate justifies the optimization over distributions. Together with a separate comparison for positive moments and upper deviations this yields both sides of the large-deviation principle. The lower endpoint is the minimum-spin pressure.
+\par\endgroup\smallskip
+
+
+\section{Definitions and results}
+With $\Sop=\boldsymbol\sigma/2$ and independent standard normal $g_{ij}$, $i<j$, let
+\begin{equation*}
+ H_N=\frac1{\sqrt N}\sum_{i<j}g_{ij}\Sop_i\cdot\Sop_j,\qquad
+ P_N(T)=\frac TN\log\Tr e^{H_N/T},\qquad
+ P_N(0)=\lambda_{\max}(H_N)/N .
+\end{equation*}
+Here $T>0$ in the middle definition and the trace is ordinary. Thus the usual dimensionless pressure is $\beta P_N(1/\beta)$ and the physical free energy per site is $-P_N(T)$. Fix $T\ge0$. We use the following input throughout the quantum results. For each temperature the expectation of the variational pressure at exact site spin means $x_i\in K=\{|x|\le1/2\}\subset\R^3$, with the bond observables centered at these means and the off-site connected correlation tensor bounded by $N/\log N$ in Frobenius norm, converges uniformly to a continuous function $r_T(L_x)$ of the empirical law. This is precisely \textup{[\BookPlace{O111}{O111}, (1.1)--(1.2)]}, from the constrained convergence argument of \textup{[\BookPlace{Ch04}{Chapter~4}]}. The extension to $T=0$ follows from the uniform entropy bound. The results concerning the classical Gaussian optimization and the log-concavity estimate require no such input.
+
+For a symmetric Gaussian matrix $W$ with independent upper entries of variance $1/N$ off the diagonal and $2/N$ on it, put
+\begin{equation*}
+ h_W(x)=\frac12\sum_{i,j}W_{ij}x_i\cdot x_j,\qquad
+ M_N(\nu)=\frac1N\max_{L_x=\nu} h_W(x).
+\end{equation*}
+For a finite list of laws $\nu_1,\ldots,\nu_l$ on $K$ and a nonnegative vector $a$, define
+\begin{equation}\label{eq:class}
+ \cB(a;\nu_1,\ldots,\nu_l)=
+ \lim_{N\to\infty}-\frac1N\log\E\exp\left(-N\sum_{i=1}^l a_iM_N(\nu_{i,N})\right),
+\end{equation}
+with arbitrary empirical approximations $\nu_{i,N}\to\nu_i$ of size $N$. The same $W$ is used in all coordinates. Write $\Delta_l$ for the probability simplex.
+
+\begin{theorem}\label{th:negative}
+The limit in \eqref{eq:class} exists independently of the approximations and is continuous in the laws and coefficients for fixed $l$. For laws of finite support with rational weights it is the supremum over common multiples of a denominator, using the exact laws. Under the stated constrained convergence input, for every $s\ge0$,
+\begin{align}
+ L_T(s)&=\lim_{N\to\infty}-\frac1N\log\E e^{-sN P_N(T)}\nonumber\\
+ &=\boxed{\displaystyle
+ \sup_{\substack{l\ge1,\ w\in\Delta_l\\\nu_1,\ldots,\nu_l\in\cP(K)}}
+    \left\{s\sum_i w_i r_T(\nu_i)+\cB(sw;\nu_1,\ldots,\nu_l)\right\}.}
+ \label{eq:negative}
+\end{align}
+The supremum may be restricted to finite laws with rational weights. One has $L_T'(0+)=p(T)=\lim_N\E P_N(T)$, and
+\begin{equation}\label{eq:bottom}
+ b(T)=\lim_{s\to\infty} L_T(s)/s
+     =\lim_{N\to\infty}\E P_{N,*}(T),
+\end{equation}
+where the star means restriction to the total-spin sector of spin zero for even sizes and spin $1/2$ for odd sizes.
+\end{theorem}
+
+For a single law $\nu$ use the classical upper cost of \textup{[\BookPlace{O111}{O111}]},
+\begin{equation*}
+ I_\nu(z)=\sup_{\theta\ge0}\{\theta z-\Lambda_\nu(\theta)\},\qquad
+ \Lambda_\nu(\theta)=\lim_{N\to\infty}N^{-1}\log\E e^{\theta N M_N(\nu_N)}.
+\end{equation*}
+For $\nu=\delta_0$ this gives zero on $z\le0$ and infinity on $z>0$.
+
+\begin{theorem}\label{th:ldp}
+Under the same input $P_N(T)$ satisfies a large-deviation principle with speed $N$ and good rate function
+\begin{equation}\label{eq:rate}
+ \boxed{\displaystyle
+ \cJ_T(y)=
+ \begin{cases}
+  \sup_{s\ge0}\{L_T(s)-sy\},&y<p(T),\\
+  0,&y=p(T),\\
+  \min_{\nu\in\cP(K)} I_\nu(y-r_T(\nu)),&y>p(T).
+ \end{cases}}
+\end{equation}
+The lower rate is infinite for $y<b(T)$ and finite for $b(T)<y<p(T)$. In particular all macroscopic lower deviations are superexponentially small at speed $N$ if and only if $b(T)=p(T)$. For the upper rate the optimization over $\nu$ is outside the convex dual. We make no assertion of global convexity.
+\end{theorem}
+
+\section{Classical negative moments}
+Write $B_N$ for the expression on the right of \eqref{eq:class} before taking the limit. Let $A=\sum_i a_i$. Each maximum per site is bounded in absolute value by $\|W\|_{\op}/8$ and is $C/\sqrt N$-Lipschitz in the independent standard Gaussian entries. The operator norm has tail at most $2e^{-cNL^2}$ above $L\ge C$ by a net of the sphere. By Jensen and the same tail, one may restrict the expectation in $B_N$ to $\{\|W\|_{\op}\le L_A\}$ at cost $o(1)$ in $B_N$, uniformly over laws, number of terms and coefficients with sum at most $A$. Indeed the full expectation is at least $e^{-CAN}$, while the absolute contribution above $L$ is at most $e^{-cNL^2/2}$ for large $L$ depending only on $A$.
+
+If $\nu,\nu'$ are empirical laws of size $N$, match the lists by a permutation realizing their quadratic transport distance. By Cauchy--Schwarz, uniformly in the permutation used for the energy,
+\begin{equation}\label{eq:match}
+ |M_N(\nu)-M_N(\nu')|\le\|W\|_{\op} W_2(\nu,\nu').
+\end{equation}
+Thus on bounded sets of $A$ the finite $B_N$ are equicontinuous up to $o(1)$ in the maximum of the law distances and the $\ell^1$ coefficient distance. This uses no nonsingularity condition on the laws.
+
+Fix rational weights for the laws, with common denominator $d$. Use sizes $n,m$ divisible by $d$. In size $N=n+m$ restrict each orbit to assignments realizing its own law separately on each block. This decreases the maxima and hence decreases the negative log of the expectation. Compare the full Gaussian energy on these restricted sets with the sum of two independent block energies with their own normalizations. For any two candidates $x,y$, possibly from different orbits, the full covariance
+\begin{equation*}
+ \frac N2\left|\frac1N\sum_i x_i y_i^{\mathsf T}\right|_{\rm F}^2
+\end{equation*}
+is at most the corresponding sum of block covariances by convexity. For each individual variance equality holds, because each candidate has the same empirical law in each block.
+
+For clarity, soften each unnormalized maximum by $f_i=\lambda^{-1}\log\sum_x e^{\lambda H_{i,x}}$ over the restricted orbit and put $Y=\exp(-\sum_i a_i f_i)$. If $p_{i,x}$ denotes the corresponding normalized weight, then for different indices $(i,x)\ne(j,y)$,
+\begin{equation*}
+ \partial_{i,x}\partial_{j,y}Y
+ =Y p_{i,x}p_{j,y}\big(a_i a_j+\one_{\{i=j\}}\lambda a_i\big)\ge0 .
+\end{equation*}
+Gaussian covariance interpolation makes the expectation nonincreasing from the block energies to the full energies. Sending $\lambda$ to infinity is justified by Gaussian integrability at each size. In the split case each maximum is a sum of two independent block maxima with the same disorder shared among the orbits within each block. Hence
+\begin{equation*}
+ (n+m)B_{n+m}\ge nB_n+mB_m .
+\end{equation*}
+The limit along multiples equals the supremum by superadditivity and the uniform upper bound.
+
+For arbitrary $N$ put $n=d\lfloor N/d\rfloor$, pad the exact lists at size $n$ by zeros and first require the zeros to occupy the last $N-n$ sites. The restricted maxima per site have joint law $(n/N)^{3/2}$ times the size-$n$ maxima, so the negative log moment per site is $(n/N)B_n(\sqrt{n/N}\,a)$, with laws suppressed. Releasing those positions changes each maximum by at most $C\|W\|_{\op}\sqrt{d/N}$ since the zeros can be restored by at most $d$ exchanges. The norm cutoff now proves convergence for padded laws, and \eqref{eq:match} gives it for any approximations to the same rational laws. Approximate arbitrary laws by rational ones and use the uniform modulus again. This proves the classical part of Theorem~\ref{th:negative}.
+
+\section{Optimization under a negative tilt}
+We record the estimate that permits a finite max to be replaced by a distribution. For a density on Euclidean space proportional to $e^{-V}$ with $V(x)-|x|^2/2$ convex and finite, if $f$ is $c$-Lipschitz, then
+\begin{equation}\label{eq:con}
+ \E e^{t(f-\E f)}\le e^{t^2 c^2},\qquad t\in\R .
+\end{equation}
+Here is a short proof for the continuous potentials and functions in this section. With $p$ the normalized density, the geometric mean of $p(x)e^{tf(x)}$ and $p(y)e^{-tf(y)}$ is at most
+\begin{equation*}
+ p((x+y)/2)\exp\{-|x-y|^2/8+|t|c|x-y|/2\}
+ \le p((x+y)/2)e^{t^2c^2/2}.
+\end{equation*}
+The integral of a midpoint majorant is at least the geometric mean of the two integrals. Indeed in one dimension transport one normalized positive density to the other by increasing quantile matching $y=T(x)$, then change variables to $(x+T(x))/2$ and use $(1+T')/2\ge\sqrt{T'}$. In higher dimension apply the one-dimensional statement to the last coordinate with the others fixed and iterate. The functions here have integrable Gaussian envelopes. Thus $\E e^{tf}\E e^{-tf}\le e^{t^2c^2}$, proving \eqref{eq:con} by Jensen.
+
+\begin{lemma}\label{le:max}
+Let $X_i$ be convex $C/\sqrt N$-Lipschitz functions of a standard Gaussian vector, $1\le i\le l$. Write $\mathcal L_s(X)=-N^{-1}\log\E e^{-sNX}$. Then for $s\ge0$,
+\begin{equation}\label{eq:max}
+ 0\le\mathcal L_s(\max_i X_i)-\max_{w\in\Delta_l}
+            \mathcal L_s\left(\sum_i w_iX_i\right)
+ \le C' s\sqrt{\log(2l)/N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first inequality follows by monotonicity. For $s>0$ take a maximizing $w$, set $Y=\sum_i w_iX_i$, and tilt by $e^{-sNY}$, using a hat for the new expectation. Differentiating toward each simplex vertex gives $\widehat\E X_i\le\widehat\E Y$. The tilted potential still satisfies the convexity condition in \eqref{eq:con}. Thus
+\begin{equation*}
+ 0\le\widehat\E(\max_i X_i-Y)\le
+ \widehat\E\max_i(X_i-\widehat\E X_i)\le C'\sqrt{\log(2l)/N}.
+\end{equation*}
+Jensen applied to $\widehat\E\exp(-sN(\max_i X_i-Y))$ proves \eqref{eq:max}.
+\end{proof}
+
+\section{The negative transform and the lower edge}
+\begin{proof}[Proof of Theorem~\ref{th:negative}, continued]
+Let $\cA_N$ be the coarse nets of \textup{[\BookPlace{O111-s3}{O111}, Section 3]}. The samplewise comparison there says that for every fixed $\eps>0$ the probability of
+\begin{equation*}
+ \left|P_N(T)-\max_{\nu\ {\rm on}\ \cA_N,\ {\rm empirical}}
+                 \{r_T(\nu)+M_N(\nu)\}\right|>\eps
+\end{equation*}
+is superexponentially small at speed $N$. Here $W$ is coupled using the same off-diagonal disorder. This transfers the negative log moment at fixed $s$ with $o(1)$ error by Cauchy--Schwarz on the exceptional set, since both absolute values are bounded by $C_T+C\|W\|_{\op}$ and the expectations in the transforms are at least $e^{-C_{s,T}N}$ by Jensen. The norm estimate uses the spin Gram matrix, whose trace is $3N/4$, and $\|W-\diag W\|_{\op}\le2\|W\|_{\op}$.
+
+For fixed $\delta>0$ take a finite $\delta$-net $\nu_1,\ldots,\nu_l$ of $\cP(K)$ for $W_2$ and approximate it by empirical laws on $\cA_N$. On $\|W\|_{\op}\le L$ replacing the maximum by the maximum over these $l$ laws costs at most $\omega_T(2\delta)+2L\delta$ for large $N$, with $\omega_T$ the continuity modulus of $r_T$, by \eqref{eq:match}. Take $L$ sufficiently large in terms of $s,T$ to discard the rest in log moment. Apply Lemma~\ref{le:max} with $X_i=r_T(\nu_{i,N})+M_N(\nu_{i,N})$. For each fixed list the result converges to
+\begin{equation*}
+ \max_{w\in\Delta_l}\left\{s\sum_i w_i r_T(\nu_i)+\cB(sw;\nu_1,\ldots,\nu_l)\right\}
+\end{equation*}
+by the coefficient modulus of Section 2. Every fixed list gives a lower bound on the lower limit by testing those laws. The nets give the reverse bound on the upper limit as $\delta\downarrow0$. This proves \eqref{eq:negative}. Continuity gives the assertion about rational data.
+
+Let $L_{N,T}(s)=-N^{-1}\log\E e^{-NsP_N(T)}$. The function $P_N(T)$ is convex in the standard normals, also at zero temperature by the variational principle. It is $C/\sqrt N$-Lipschitz uniformly in $T$ by the operator bound on each bond. Thus the probability tilted by $e^{-NsP_N(T)}$ satisfies \eqref{eq:con}, and
+\begin{equation}\label{eq:hess}
+ L_{N,T}'(s)=\E_s P_N(T),\qquad
+ -C\le L_{N,T}''(s)=-N\Var_s(P_N(T))\le0 .
+\end{equation}
+The mean at zero tends to $p(T)$ by \textup{[\BookPlace{O111}{O111}]}. Compactness of these equi-Lipschitz derivatives and integration prove locally uniform convergence of the derivatives on $[0,\infty)$, hence $L_T$ is concave and $C^{1,1}$ with the asserted right derivative at zero.
+
+For $T>0$, the finite-volume minimum-sector estimate of \textup{[\BookPlace{O053-t1.1}{O053}, Theorem 1.1]}, in energy units, gives at every fixed $s$ with $sT\ge1$,
+\begin{equation*}
+ \E P_{N,*}(T)-o_{N,s,T}(1)
+ \le L_{N,T}(s)/s
+ \le \E P_{N,*}(T)+C_Ts^{-1/3}+o_{N,s,T}(1).
+\end{equation*}
+The lower bound there comes from smoothing the minimum-sector supporting planes and the upper bound from shifting all bonds by the same negative constant divided by $N$. Neither assumes pressure convergence. Since $L_T(s)/s$ decreases to a finite limit by concavity and $P_N(T)\ge0$, sending $N$ and then $s$ to infinity proves \eqref{eq:bottom}. For $T=0$ both $L_{N,T}(s)/s$ and the mean sector pressures differ from their zero-temperature versions by at most $T\log2$, uniformly in $s>0,N$. This proves the assertion also there.
+\end{proof}
+
+One can express the entire lower rate as a supremum with no thermodynamic limit in its classical input. For $y<p(T)$, \eqref{eq:negative} gives
+\begin{equation}\label{eq:finitesup}
+ \cJ_T(y)=\sup\left\{\sum_i a_i(r_T(\nu_i)-y)
+      -\frac1n\log\E\exp\left(-n\sum_i a_i M_n(\nu_i)\right)\right\},
+\end{equation}
+where the supremum is over $n,l\ge1$, $a_i\ge0$ and empirical laws $\nu_i$ of size $n$. Indeed take $s=\sum_i a_i$ and apply the classical supremum statement to the tuple. By continuity, coefficients and atom coordinates may be taken rational. The term $r_T$ remains a quantum input.
+
+\section{Proof of the large-deviation principle}
+For brevity put $p=p(T)$ and $b=b(T)$. The lower rate $J_-(y)=\sup_{s\ge0}(L_T(s)-sy)$ is convex, nonincreasing and lower semicontinuous on the whole line. It vanishes on $[p,\infty)$ by the derivative at zero. For $y<p$ it is positive, infinite when $y<b$, and finite and continuous on $(b,\infty)$ by \eqref{eq:bottom}. Exponential Markov gives the corresponding upper bound on the probability of $\{P_N(T)\le y\}$.
+
+Suppose $b<y<p$. Take $S$ with $L_T(S)/S<y$. For all large sizes,
+\begin{equation*}
+ L_{N,T}'(S)\le L_{N,T}(S)/S<y<L_{N,T}'(0).
+\end{equation*}
+Choose $s_N\in[0,S]$ with $L_{N,T}'(s_N)=y$. By \eqref{eq:hess} the $s_N$-tilted measure gives probability tending to one to $|P_N(T)-y|<\delta$. Undo the change of measure there to get
+\begin{equation*}
+ \liminf_N N^{-1}\log\Pp\{|P_N(T)-y|<\delta\}
+ \ge -J_-(y)-S\delta .
+\end{equation*}
+We used uniform convergence on $[0,S]$. Take arbitrarily small $\delta$ within any given neighborhood. If $b<p$ and $J_-(b)<\infty$, the same local lower bound at $b$ follows by approximation from above since $J_-$ is lower semicontinuous and nonincreasing. At the typical point the probability of any neighborhood tends to one by concentration.
+
+For $y>p$ write $J_+(y)=\min_\nu I_\nu(y-r_T(\nu))$. By \textup{[\BookPlace{O111-t1.1}{O111}, Theorem 1.1]} this is the continuous positive rate of the upper survival probability. It is strictly increasing. Indeed $I_\nu(p-r_T(\nu))=0$ for every $\nu$ since $p\ge r_T(\nu)+e(\nu)$ and $\Lambda_\nu(\theta)\ge\theta e(\nu)$ by Jensen, with $e$ the limiting mean classical maximum. By convexity at each fixed law, if $p<y<z$ then
+\begin{equation*}
+ J_+(z)\ge\frac{z-p}{y-p}J_+(y)>J_+(y).
+\end{equation*}
+Subtracting the upper survival probabilities at $y$ and $y+\delta$ now gives the lower bound for any open interval containing $y$. The matching local upper bound follows by taking the threshold just below $y$. On the lower side use the Markov bound just above each point and right continuity of $J_-$. This also handles infinite values. Finally the Lipschitz estimate on $P_N(T)$ and bounded means give exponential tightness with quadratic tails. A finite cover on compact sets and the open-set local bounds prove the full large-deviation principle \eqref{eq:rate}, with compact rate sublevel sets.
+
+\section{Joint lower orthants}
+There is a multivariate version which does not require any differentiability assumption. For finitely many temperatures $T_a\ge0$ put $P_a=P_N(T_a)$ and
+\begin{equation*}
+ L_N(s)=-N^{-1}\log\E e^{-N\sum_a s_a P_a},\qquad s_a\ge0.
+\end{equation*}
+Then $L_N$ converges locally uniformly to $L$. In \eqref{eq:negative} use one list of laws and one weight simplex for each temperature, with weights multiplied by the respective $s_a$, and use a single $\cB$ for the combined list. Indeed apply the same finite-net proof to the maximum over the product set of witnesses. A law on the product enters the weighted sum only through its marginals and these are arbitrary. Bound \eqref{eq:hess} extends to a uniform Hessian bound depending on the number of temperatures, by \eqref{eq:con} applied to linear combinations.
+
+For $y_a>b(T_a)$ for every $a$, one has
+\begin{equation}\label{eq:joint}
+ \lim_N-\frac1N\log\Pp\{P_a\le y_a\ \text{for every }a\}
+ =\sup_{s\ge0}\{L(s)-s\cdot y\}.
+\end{equation}
+Here is a justification that the optimizing tilts remain bounded. A common disorder shift $g_{ij}\mapsto g_{ij}-t/\sqrt N$ has entropy $(N-1)t^2/4$. In each total spin $j$ it shifts the energy per site by $-tj(j+1)/(2N^2)+3t/(8N)$. The deterministic sector comparison of \textup{[\BookPlace{O053-t3.1}{O053}, Lemma 3.1]}, in energy units, is
+\begin{equation*}
+ P_{N,j}(T_a)\le P_{N,*}(T_a)+ C(T_a+\|J\|_{\op})(j+1)/N .
+\end{equation*}
+Here $J$ is the zero-diagonal interaction matrix. This estimate holds at zero by continuity. Completing the square in $j$ and allowing $T_a\log(N+1)/N$ for summing the sectors gives
+\begin{equation*}
+ L_N(s)\le t^2/4+\sum_a s_a\big(\E P_{N,*}(T_a)
+           +C/t+C(t+\log(N+1))/N\big)
+\end{equation*}
+by the change of measure inequality. Fix $t$ large enough and then $N$ large. This forces the maximizers of $L_N(s)-s\cdot(y-\delta\one)$ into a common compact set for all sufficiently small $\delta>0$.
+
+The Markov bound gives one side of \eqref{eq:joint}. For the other, at a maximizing $s_N$ the tilted means are at most $y_a-\delta$, with equality whenever $(s_N)_a>0$. Under this tilt all coordinates lie within $\delta/2$ of their means with probability tending to one. This event is contained in the required lower orthant, and undoing the tilt there costs at most $\sup_{s\ge0}(L(s)-s\cdot y)+O(\delta)+o(1)$ per site by compactness and uniform convergence. Send $\delta$ to zero. The same proof permits strict inequalities. No claim about arbitrary mixtures of upper and lower joint deviations is needed for the scalar large-deviation principle.
+
+
+\end{document}

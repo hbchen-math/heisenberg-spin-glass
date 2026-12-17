@@ -1,0 +1,304 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{I_3}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\wh}{\widehat}
+\newcommand{\hnote}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\la}{\Lambda}
+\newcommand{\av}[1]{\langle#1\rangle}
+\title[Large fields in the Gaussian recursion]{A second-order large-field identity and equality of the matrix covariances at a contact}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P094}\par\smallskip
+{\raggedright\Large\bfseries A second-order large-field identity and equality of the matrix covariances at a contact\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We compute the second-order large-field expansion of a real one-spin log trace after a Gaussian recursion with matrix covariances. The expansion separates the two quadratic forms in the thermal kernel and the overlap path. At common initial field functions, if a distinguished pair of spatial slopes is a barycenter of the other pairs, the integrated covariance tensors of the two slopes coincide on the full space of symmetric matrices. With one-sided thermal comparisons we prove equality of the variance slopes when the data have a common eigenbasis. We allow singular first derivatives of a fixed physical thermal source at zero.
+\par\endgroup\smallskip
+
+
+\section{The initial field function}\label{sec:setup}
+
+We use real symmetric kernels in Pauli units as in \textup{[\BookPlace{P093-s1}{P093}, Section 1]}. A real physical kernel on the circle $\T=\R/\Z$ is a mixture of $\cosh(\omega(v-1/2))/\cosh(\omega/2)$, $0\le v\le1$, with a finite positive semidefinite real matrix measure on $[0,\infty)$. It is even and continuous, including at zero. For such a kernel $W$, let $\phi(W,h)$ be the log of the ordinary ordered Pauli trace in the static field $h\in\R^3$, with pair term
+\begin{equation*}
+ \frac12\int_{\T^2}\sum_{a,c=1}^3 W^{ac}(v-w)\sigma^a(v)\sigma^c(w)\dd v\dd w .
+\end{equation*}
+This is the convention of \textup{[\BookPlace{P220-s1}{P220}, Section 1]} with its multiplier $s=1$. The exponential series is integrated in time order with field propagators in the gaps. In particular $\phi(0,h)=\log(2\cosh|h|)$.
+
+Let $A$ be a bounded nondecreasing right-continuous path of positive semidefinite matrices on $[0,1)$, with $A(0-)=0$ and $A_e=A(1-)$. Define
+\begin{equation}\label{eq:data}
+ U=W+A_e,\qquad \la=\bar U-\int_0^1 A(u)\dd u,\qquad F=\cR_A\phi(W,\cdot),
+\end{equation}
+where $\bar U=\int_0^1 U(v)\dd v$. The Gaussian recursion $\cR_A$ acts backwards in mass $u$. A covariance increment $J$ at $u>0$ sends $f$ to $u^{-1}\log\E e^{u f(h+Y)}$, with $Y$ centered Gaussian of covariance $J$. At $u=0$ it acts by expectation. Arbitrary paths use grid limits, equivalently the equation in covariance trace time. The forward tilted walk starts at zero and at each step uses the Gaussian law times $e^{u(f_+(h+Y)-f_-(h))}$, with $f_\pm$ the functions on the two sides of that step. We use the usual grid limits for this walk as well.
+
+For a unit vector $n$, put $P=\Id-nn\tp$. For a real symmetric matrix $J$ define
+\begin{equation*}
+ B_n(J)=\tr(PJPJ).
+\end{equation*}
+For a continuous even real symmetric kernel $U$, write
+\begin{equation}\label{eq:sing}
+ E_U(r,n)=\int_0^1 e^{-2rv}\tr\big(P(U(v)-U(0))\big)\dd v .
+\end{equation}
+This quantity is $o(r^{-1})$ uniformly in $n$. If $U'(0+)$ exists then $(2r)^2 E_U(r,n)\to\tr(PU'(0+))$ by the change of variables $w=2rv$ and dominated convergence. Keeping \eqref{eq:sing} avoids a derivative assumption on $U$.
+
+\begin{theorem}\label{th:expansion}
+For the data in \eqref{eq:data}, as $r\to\infty$ uniformly on the unit sphere,
+\begin{align}
+ F(rn-\la n)={}&r-\tfrac12 n\tp\la n+\frac{\tr(PU(0))}{2r}+E_U(r,n)\notag\\
+ &+\frac{1}{(2r)^2}\left(\int_0^1 B_n(U(v))\dd v-\int_0^1 B_n(A(u))\dd u\right)+o(r^{-2}).
+ \label{eq:expansion}
+\end{align}
+Moreover $F(rn)-r\to n\tp\la n/2$.
+\end{theorem}
+
+The coefficient of order two sees the full two-dimensional compression to the plane perpendicular to the field. We will use it together with the equation for two ordered spin marks to compare candidates. In particular, simultaneous equality of the thermal and path slopes in barycenter gives substantially more than equality of their Hilbert space variances. We first prove the expansion.
+
+\section{Proof of the expansion}\label{sec:expansion}
+
+\subsection{The terminal function}\label{sec:terminal}
+
+We use the facts that $\phi(W,h)$ has field Lipschitz constant one and differs from $|h|$ by a bounded amount, with constants depending only on the mass of $W$. For the first fact one may approximate each real rank-one mode by the normalized sum of independent auxiliary Pauli spins as in \textup{[\BookPlace{P005-s2}{P005}, Section 2]}. In the finite trace the directional field derivative is the mean of a Pauli matrix of norm one. The convergence of the normalized partition functions follows by pairing the auxiliary indices, since terms with any index used more than twice vanish in the limit and the order-$2k$ terms are bounded by $2e^{|h|}C^k(2k-1)!!/(2k)!$. Finite-mode approximation then gives the assertion by the ordered series. The same realization gives the lower bound $2\cosh|h|$ for the ordinary trace by convexity in the common coupling amplitude and its zero derivative at zero. The absolute ordered sum gives the upper bound $2e^{|h|+C}$. The Lipschitz bound passes through each recursion step. The spatial differentiability needed below follows at the terminal point by inserting a fixed number of additional Pauli marks in the absolute expansion and using the lower bound for normalization.
+
+Take first $A=0$ and let $\Lambda_0=\bar W$. We apply the interval expansion of \textup{[\BookPlace{P220-t2.1}{P220}, Lemma 2.1]} to the field $rn-\Lambda_0 n$, explaining the changes without assuming $\bar W$ scalar. In the eigenbasis in direction $n$ let $y_\pm=e\mp\ii f$ with $(e,f,n)$ an oriented orthonormal basis. A configuration of $l$ disjoint down intervals with starting times $v_i$ and lengths $z_i$ has union $D$ and total length $x=\sum_i z_i$. There is a lowering mark at $v_i$ and a raising mark at $v_i+z_i$. Divide the trace by $\exp(r-n\tp\Lambda_0 n/2)$. All longitudinal terms in the expansion now give
+\begin{equation*}
+ \exp\left(-2rx+2\int_{D^2} n\tp W(v-w)n\dd v\dd w\right).
+\end{equation*}
+Indeed the linear contributions in $x$ from $-\Lambda_0 n$ and the longitudinal pairs cancel. Each unmatched transverse mark at $v$ has factor $-2\int_D y_\pm\tp W(v-w)n\dd w$ since the corresponding constant term is canceled by the transverse component of $-\Lambda_0 n$. Each matched pair at $v,w$ has factor $y_\pm\tp W(v-w)y_{\pm'}$. The integration measure is $\prod_i\dd v_i\dd z_i/l!$ on the set of disjoint intervals. The configurations with no flips contribute $1+e^{-2r+2n\tp\Lambda_0 n}$.
+
+By the matching bound in the cited lemma the sum over $l\ge3$ is $O(r^{-3})$. For fixed $l$, each unmatched endpoint provides a factor $O(x)$, and they occur in even numbers. Replacing the exponential of the integral over $D^2$ by one costs $O(x^2)$. Since $\int e^{-2rx}x^q\prod_i\dd v_i\dd z_i=O(r^{-l-q})$, only perfect matchings with $l=1,2$ remain up to $o(r^{-2})$.
+
+For $l=1$ the matched factor is $y_+\tp W(z_1)y_-=\tr(PW(z_1))$. Its integral is $\tr(PW(0))/(2r)+E_W(r,n)+O(e^{-2r}/r)$. For $l=2$ rescale both lengths by $2r$. Almost every pair of starting points is distinct and disjointness holds eventually for fixed rescaled lengths. The two within-interval pairs give $\tr(PW(0))^2$ in the limit, where the square is on the scalar trace. For the other two matchings, with $J=W(v_1-v_2)$, the sum is
+\begin{equation*}
+ (y_+\tp J y_+)(y_-\tp J y_-)+(y_+\tp J y_-)(y_-\tp J y_+)=2B_n(J).
+\end{equation*}
+This follows by expanding the symmetric two by two compression in the basis $(e,f)$. By boundedness, uniform continuity and the exponential weight, the contribution of $l=2$ is uniformly
+\begin{equation*}
+ \frac{1}{2(2r)^2}\left((\tr(PW(0)))^2+2\int_0^1 B_n(W(v))\dd v\right)+o(r^{-2}).
+\end{equation*}
+Taking the logarithm cancels the square of the first-order coefficient since $E_W=o(r^{-1})$. This proves \eqref{eq:expansion} at the terminal point.
+
+\subsection{Shifts and propagation}\label{sec:propagation}
+
+We give a uniform argument through all covariance increments. Use the clock $0\le v\le L=\tr A_e$ running from the terminal function towards the initial one. Write $D(v)$ for the nonnegative matrix rate of trace one and $u(v)$ for the corresponding nonincreasing mass. Thus $D(v)\dd v$ at mass $u(v)$ pushes forward to $\mathrm d A(u)$, using linear filling of jumps. For a step path the remaining function $F_v$ satisfies
+\begin{equation}\label{eq:heat}
+ \partial_v F_v=\tfrac12 D(v):(\nabla^2 F_v+u(v)\nabla F_v\nabla F_v\tp),
+ \qquad F_{v=0}=\phi(W,\cdot),\quad F_L=F.
+\end{equation}
+Here $:$ denotes the Frobenius pairing. The equation on each step follows by differentiating the Gaussian integral after exponentiation, or by ordinary heat evolution at zero mass. We prove a bound independent of the step partition and then pass to the limit. Define
+\begin{align*}
+ S_v&=W(0)+\int_0^v D(w)\dd w\quad\text{and}\quad \la_v=\bar W+\int_0^v u(w)D(w)\dd w,\\
+ a_v&=\tr(P S_v)\quad\text{and}\quad
+ c_v=\int_0^1 B_n(W(w))\dd w+2\int_0^v\tr(P\la_w P D(w))\dd w .
+\end{align*}
+For $y\in\R^3$ let $z=Py$ and $\ell=n\cdot y$. Set
+\begin{align}
+ G_v(y)&=F_v(rn-\la_v n+y)-r+\tfrac12 n\tp\la_v n-\ell,\notag\\
+ p_v(y)&=E_W(r,n)+\frac{a_v+|z|^2}{2r}
+ +\frac{c_v+2z\tp\la_v z-2\ell|z|^2-4z\tp S_v n-2\ell a_v}{(2r)^2}.
+ \label{eq:polynomial}
+\end{align}
+By cancellation of the drift terms from $\la_v'=u(v)D(v)$, $G_v$ solves the same equation \eqref{eq:heat} in $y$.
+
+We first check that for some $\epsilon_r\to0$, uniformly for $|y|\le r/4$ and all $n$,
+\begin{equation}\label{eq:initial}
+ |G_0(y)-p_0(y)|\le \epsilon_r r^{-2}(1+|y|^4).
+\end{equation}
+Choose $m$ of unit length and $R>0$ so that $Rm=rn+y+\la_0(m-n)$. For large $r$ this is possible by the contraction mapping theorem applied to the normalization of the right side on the sphere. Indeed its norm is at least $r/2$, and the Lipschitz constant of the normalized map is at most $4|\la_0|/r$. We have $|m-n|\le C|y|/r$, $m-n=z/r+O((|y|+|y|^2)/r^2)$ and $R=r+\ell+O((|y|+|y|^2)/r)$ by Taylor expansion of the normalization. In the leading term of the terminal formula, put $\delta=m-n$ and use $n\cdot\delta=-|\delta|^2/2$. We obtain
+\begin{align*}
+ R-\tfrac12 m\tp\la_0m
+ &=r-\tfrac12 n\tp\la_0 n+\ell+z\cdot\delta-\tfrac r2|\delta|^2+\tfrac12\delta\tp(\la_0-\ell\Id)\delta\\
+ &=r-\tfrac12 n\tp\la_0 n+\ell+\frac{|z|^2}{2r}+\frac{z\tp\la_0 z-\ell|z|^2}{2r^2}
+ +O\left(\frac{1+|y|^4}{r^3}\right).
+\end{align*}
+The second equality uses $z\cdot\delta-r|\delta|^2/2=|z|^2/(2r)-r|\delta-z/r|^2/2$. In the next term one has
+\begin{equation*}
+ \frac{\tr((\Id-mm\tp)S_0)}{2R}=\frac{a_0}{2r}+\frac{-2z\tp S_0 n-\ell a_0}{2r^2}+O\left(\frac{1+|y|^2}{r^3}\right).
+\end{equation*}
+The angular derivatives of $E_W(R,m)$ are $o(R^{-1})$ and the radial derivative is $o(R^{-2})$ by continuity of $W$ at zero and the integral \eqref{eq:sing}. Thus replacing $(R,m)$ by $(r,n)$ there costs $o(r^{-2})|y|$. The coefficient $c_0$ changes by $O(|m-n|)$ as the direction changes. Substitution into the terminal expansion proves \eqref{eq:initial}.
+
+Write $D=D(v)$ and $u=u(v)$ in the next computation. Direct differentiation gives
+\begin{equation*}
+ \partial_v p_v-\tfrac12 D:\nabla^2 p_v=\frac{2u z\tp D z}{(2r)^2}\quad\text{and}\quad
+ \nabla p_v=\frac{z}{r}+O\big((1+|y|^2)/r^2\big).
+\end{equation*}
+For the first identity, the Hessian of the cubic term $-2\ell|z|^2$ contributes $-4 z\tp Dn-2\ell\tr(PD)$ after contraction with $D/2$. All other second-order contributions apart from the one displayed cancel since $c_v'=2\tr(P\la_v P D)$. The error of $p_v$ in \eqref{eq:heat} is therefore bounded by $C(1+|y|^4)r^{-3}$ on $|y|\le r/4$.
+
+Subtract the equations for $G_v$ and $p_v$. Their difference satisfies a linear equation with diffusion matrix $D$, drift $uD(\nabla G_v+\nabla p_v)/2$, and the indicated error. The drift is bounded on $|y|\le r/4$ uniformly in the partition by the Lipschitz bound on $F_v$ and \eqref{eq:polynomial}. Run this diffusion from zero with the coefficients at times $L-w$, $0\le w\le L$, stopped at the first exit from the ball or at $L$. Its stopped fourth moments are bounded uniformly. The exit probability is $O(e^{-c r^2})$ for some $c>0$ by the bounded drift and the exponential martingale bound on each coordinate of the noise, whose quadratic variation is at most $L$. On the lateral boundary $|G_v-p_v|\le C(1+r)$. Indeed the lower bound $F_v(h)\ge |h|-C$ propagates by Jensen. For the upper bound each step is dominated by the mass-one recursion, hence $F_v(h)\le \log\E e^{|h+Y|}+C\le |h|+C'$ for a Gaussian $Y$ of covariance trace at most $L$. Applying It\^o's formula up to the stopping time, piece by piece, gives
+\begin{equation*}
+ |G_L(0)-p_L(0)|\le C\epsilon_r r^{-2}+Cr^{-3}+C(1+r)e^{-c r^2}.
+\end{equation*}
+The same estimate, with constants depending on the starting bound, holds at any bounded initial $y$.
+
+It remains to evaluate the coefficients at $L$. We have $S_L=U(0)$, $\la_L=\la$ by integration by parts, and $E_W=E_U$. To compute $c_L$, use the order of the mass variable and symmetry of the bilinear form $\tr(PJPJ')$. This gives
+\begin{align*}
+ c_L={}&\int_0^1 B_n(W(w))\dd w+2\tr(P\bar W P A_e)\\
+ &+\int_{[0,1)^2}\max(u,u')\tr(P\,\mathrm d A(u)P\,\mathrm d A(u')).
+\end{align*}
+At equal masses the two ordered half-squares combine to the full square. Since $\int_0^1\mathbf1_{\{u,u'\le v\}}\dd v=1-\max(u,u')$, the last term is $B_n(A_e)-\int_0^1 B_n(A(v))\dd v$. This proves \eqref{eq:expansion} for steps. Approximate an arbitrary path by steps preserving the endpoint and converging at every continuity mass. One can take the same trace clock and rate $D$ and round its mass function uniformly on a refining grid, allowing the rate to vary within each rounded step. The Gaussian operators at the same mass compose by addition of covariances, so the calculation is unchanged. The limiting recursion follows by the uniform bound on the change of its terminal-to-initial value when changing the mass by at most $\epsilon$, which is $L\epsilon/2$ by \eqref{eq:heat}, the gradient bound and the same linear difference equation. All displayed coefficients converge by dominated convergence. Finally the formula for bounded $y$ with $y=\la n$ gives the unshifted limit. This proves Theorem~\ref{th:expansion}.
+
+\section{The matrix identity at zero separation}\label{sec:ward}
+
+Fix $t>0$, a real physical thermal input $X$ and a bounded nondecreasing positive semidefinite path $b$. For a pair $(C,Q)$ set
+\begin{equation}\label{eq:candidate}
+ U=X+tC,\qquad A=b+tQ,\qquad W=U-A_e .
+\end{equation}
+We assume $C,W$ real physical and $Q$ a bounded nondecreasing right-continuous positive semidefinite path. We take $b$ right continuous and use $Q(0-)=b(0-)=0$. In this section we use the following moment equations of the real lifted candidates of \textup{[\BookPlace{P093-s1}{P093}, Section 1]}. At a mass $u$ let $H_u$ denote the tilted forward field after that mass, and $m_u,L_u$ the gradient and Hessian of the remaining function there, evaluated at $H_u$. The subscript $e$ refers to the terminal field and the function $\phi(W,\cdot)$. For ordered marks write $\av{\cdot}_{W,h}$ for the marked ordered trace divided by the unmarked one. We assume
+\begin{equation}\label{eq:tag}
+ Q(u)=\E m_u m_u\tp\quad\text{and}\quad C^{ac}(v)=\E\av{\sigma^a(v)\sigma^c(0)}_{W,H_e}.
+\end{equation}
+The first equality includes the endpoint by a left limit. The second is the derivative of the recursion in its thermal kernel, with $A$ fixed. Indeed the derivative is the tilted expectation of the terminal derivative. The averaged two-mark function is real symmetric and even. Spin reversal conjugates the ordered two-mark function on sending $h$ to $-h$, and taking adjoints reverses the order, transposing the indices by cyclicity and evenness of $W$. The terminal field law is even since the remaining functions are even and the starting field is zero. Thus a derivative equality on real even symmetric kernel directions gives the stated two-mark equation. In particular $C(0)=\Id$ by the Pauli product rule. We use the usual continuous trace-time path and walk, as specified in \textup{[\BookPlace{P093-s1}{P093}, Sections 1 and 2]}, with bounded spatial derivatives of fixed positive orders, so that the differentiated field equations and the tilted moment formulas hold. These properties also follow by step approximation of the differentiated recursions.
+
+\begin{lemma}\label{le:ward}
+Under \eqref{eq:candidate}--\eqref{eq:tag}, the matrix
+\begin{equation}\label{eq:matrix}
+ M=\int_0^1 U(v)C(v)\dd v-\int_0^1 A(u)Q(u)\dd u
+\end{equation}
+is symmetric and the right derivative of $C$ at zero exists with
+\begin{equation}\label{eq:ward}
+ C'(0+)=-2\big((\tr M)\Id-M\big).
+\end{equation}
+For candidates at the same fixed inputs, the difference quotients $(C(v)-C(0))/v$ are bounded uniformly for $0<v\le1$.
+\end{lemma}
+\begin{proof}
+This is the matrix version of the trace identity in \textup{[\BookPlace{P049-s6}{P049}, Section 6]}. We include the computation to cover kernels with no derivative assumption at zero. For fixed $h$ let $R_h^{ac}(v)=\av{\sigma^a(v)\sigma^c(0)}_{W,h}$ and $m(h)=\nabla\phi(W,h)$. Move the first mark from $0+$ to $v$ and expand all field and pair marks. A mark $\sigma^j$ crossed in this move changes the product by $[\sigma^a,\sigma^j]\sigma^c$. The contributions with precisely one crossed mark, after division by $v$ and passage to zero, give
+\begin{align*}
+ (R_h^{ac})'(0+)={}&\sum_j h_j\av{[\sigma^a,\sigma^j]\sigma^c}_{W,h}\\
+ &+\sum_{j,k}\int_0^1 W^{jk}(-w)\av{\sigma^k(w)[\sigma^a,\sigma^j]\sigma^c}_{W,h}\dd w .
+\end{align*}
+Here either end of a pair can be crossed, canceling its factor $1/2$. Indeed terms with at least two marks in the interval have bound $O(v^2)$ times the absolutely convergent majorant with two marked positions counted. With one crossed mark, its time divided by $v$ lies in $[0,1]$ and the ordered integrand converges for almost every other time. The first difference quotient in absolute value is bounded by $C(1+|h|)e^{C(1+|h|)}$ by the same majorant counting one mark. These bounds are uniform at fixed inputs. To see this, $|m_u|\le1$ gives $\tr Q(u)\le1$, $C(0)=\Id$ gives a uniform bound on $W(0)$, and $H_e$ is a Gaussian displacement of covariance $A_e$ plus a drift bounded in norm by $\tr A_e$. Thus the exponential majorant is uniformly integrable.
+
+Since
+\begin{equation*}
+ [\sigma^a,\sigma^j]\sigma^c=2\ii\epsilon_{ajc}I_2-2(\delta_{ac}\sigma^j-\delta_{jc}\sigma^a),
+\end{equation*}
+the terms with a single alternating tensor vanish after the field average by evenness and oddness of the spin mean. The two other terms give $C'(0+)=-2((\tr M')\Id-(M')\tp)$ for
+\begin{equation*}
+ M'=\int_0^1 W(w)C(w)\dd w+\E H_e m_e\tp .
+\end{equation*}
+In particular $M'$ is symmetric by the symmetry of $C$.
+
+We check the mixed term with the matrix order fixed. On the forward trace clock, write $D$ for the covariance rate and $u$ for the mass. With $m,L$ evaluated along the walk, the equations are
+\begin{equation*}
+ \mathrm d H=D^{1/2}\mathrm d B+u Dm\dd v\quad\text{and}\quad \mathrm d m=L D^{1/2}\mathrm d B,
+\end{equation*}
+where $B$ is standard Brownian motion and $v$ increases from the start to the terminal field. The drift of $L$ is $-u L D L$. These follow by differentiating the backward equation and applying It\^o's formula. In particular $\mathrm d\E L=-u\,\mathrm d\E mm\tp$. At the endpoint $\E L_e=\bar C-Q_e$ by the constant-field Hessian and \eqref{eq:tag}. Consequently at mass $u$, including any interpolation inside its jump,
+\begin{equation*}
+ \E L+u\E mm\tp=\bar C-\int_u^1 Q(w)\dd w .
+\end{equation*}
+Indeed the left side is constant across a filled jump and the equality follows by integration by parts in the mass variable at the cuts. Applying the product rule to $Hm\tp$ and integrating gives
+\begin{equation*}
+ \E H_e m_e\tp=\int_{[0,1)}\mathrm d A(u)\left(\bar C-\int_u^1 Q(w)\dd w\right)=A_e\bar C-\int_0^1 A(w)Q(w)\dd w .
+\end{equation*}
+Thus $M'=M$ by \eqref{eq:candidate}. This proves the lemma.
+\end{proof}
+
+\section{Consequences of a common initial function}\label{sec:consequences}
+
+Use fixed inputs $X,b,t$ as above. Let $(C_*,Q_*)$ and a probability $\pi$ on pairs $(C,Q)$ satisfy the hypotheses of Lemma~\ref{le:ward}. For each pair define $F$ by \eqref{eq:data} and \eqref{eq:candidate}. We impose
+\begin{equation}\label{eq:same}
+ F(h)=F_*(h)\quad\text{for every }h\in\R^3,\quad\pi\text{-almost surely}.
+\end{equation}
+This is the conclusion available under the additional jump tests of \textup{[\BookPlace{P093-t1.1}{P093}, Theorem 1.1]}. The arguments here need only \eqref{eq:same}. For a quantity $Y$ depending on the pair write $\delta Y=Y_*-\E_\pi Y$. Define
+\begin{equation}\label{eq:slopes}
+ \mathcal E=[C,C]-\av{Q,Q},\qquad h(C,Q)=\tfrac14\mathcal E,\qquad v(C,Q)=F(0)-t h(C,Q),
+\end{equation}
+where $[C,C]=\int_0^1\tr(C(v)^2)\dd v$ and $\av{Q,Q}=\int_0^1\tr(Q(u)^2)\dd u$. Mixed pairings are defined by polarization.
+
+By Theorem~\ref{th:expansion} the matrix $\la$ is common, and $U(0)=X(0)+t\Id$ is fixed. In \eqref{eq:expansion} the term $E_X$ cancels before taking a limit, and $E_C$ is covered by Lemma~\ref{le:ward}. Thus on comparing each pair with the distinguished one and then averaging, we obtain
+\begin{equation}\label{eq:master}
+ 0=t\tr(P\delta C'(0+))+\delta\left(\int_0^1 B_n(U(v))\dd v-\int_0^1 B_n(A(u))\dd u\right)
+\end{equation}
+for every unit $n$. All limiting coefficients after cancellation are bounded uniformly at the fixed inputs.
+
+\begin{theorem}\label{th:covariance}
+Assume \eqref{eq:same} and $\delta C=\delta Q=0$ in $L^2$. For every $J,J'\in\Sym_3(\R)$ we have
+\begin{align}
+ &\E_\pi\int_0^1 (J:(C-C_*))(J':(C-C_*))\dd v\notag\\
+ &\hspace{24mm}=\E_\pi\int_0^1 (J:(Q-Q_*))(J':(Q-Q_*))\dd u .
+ \label{eq:cov}
+\end{align}
+In particular $\delta\mathcal E=\delta v=0$. If either $C$ or $Q$ is fixed $\pi$-almost surely then both are fixed and agree with the distinguished pair.
+\end{theorem}
+\begin{proof}
+The thermal equality holds pointwise by continuity and dominated convergence. The uniform quotient bound of Lemma~\ref{le:ward} gives $\delta C'(0+)=0$. The map $M\mapsto(\tr M)\Id-M$ is invertible on symmetric matrices, so \eqref{eq:ward} gives $\delta M=0$. By \eqref{eq:matrix} and the two barycenter equalities, this implies
+\begin{equation}\label{eq:square}
+ \E_\pi\int_0^1(C-C_*)^2\dd v=\E_\pi\int_0^1(Q-Q_*)^2\dd u
+\end{equation}
+as a matrix identity. Taking traces gives $\delta\mathcal E=0$ and hence $\delta v=0$.
+
+Let $T_{ij,kl}$ denote the difference between the left and right sides of \eqref{eq:cov} for the entries $(ij),(kl)$. This tensor is symmetric within and between pairs. By \eqref{eq:square}, $\sum_j T_{ij,jk}=0$. Since $B_n(J)=\tr(J^2)-2n\tp J^2 n+(n\tp Jn)^2$, expanding \eqref{eq:master} and using \eqref{eq:square} gives
+\begin{equation*}
+ \sum_{i,j,k,l}T_{ij,kl}n_i n_j n_k n_l=0\qquad(n\in\R^3).
+\end{equation*}
+We check that both tensor conditions force $T=0$ in dimension three. The coefficients of $n_i^4$ and $n_i^3 n_j$ give $T_{ii,ii}=T_{ii,ij}=0$. For $i\ne j$, the coefficient of $n_i^2 n_j^2$ gives $T_{ii,jj}=-2T_{ij,ij}$. The three diagonal contractions give $\sum_{j\ne i}T_{ij,ij}=0$ for each $i$, forcing all three unknowns to vanish. For distinct $i,j,k$ the off-diagonal contraction leaves $T_{ij,jk}=0$ and the coefficient of $n_i n_j^2 n_k$ then gives $T_{jj,ik}=0$. These exhaust the entries. This proves \eqref{eq:cov}. The last assertion follows by taking the trace in \eqref{eq:square}.
+\end{proof}
+
+\begin{theorem}\label{th:diagonal}
+Assume \eqref{eq:same}. Suppose there is a common orthonormal basis in which $C_*,Q_*$ and $\pi$-almost every $C,Q$ are diagonal at every argument. The external matrices $X,b$ may be arbitrary as in Section~\ref{sec:ward}. Then
+\begin{equation}\label{eq:diag}
+ 3t\,\delta\mathcal E+2\big([X,\delta C]-\av{b,\delta Q}\big)=0.
+\end{equation}
+In particular at $X=b=0$ the common initial function fixes the variance slope and score among these candidates. More generally, assume $\delta Q=0$ and that either $[J,\delta C]\ge0$ for every real physical $J$ or $[J,\delta C]\le0$ for every such $J$. Then
+\begin{equation*}
+ [X,\delta C]=\delta\mathcal E=\delta v=0 .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Sum \eqref{eq:master} over the three coordinate unit vectors in the common basis. Each diagonal square in $B_n$ occurs twice and each off-diagonal square once. The off-diagonal contributions cancel because the off-diagonal entries of $U,A$ are fixed. Consequently the sum is
+\begin{equation*}
+ 0=2t\,\tr(\delta C'(0+))+4t\big([X,\delta C]-\av{b,\delta Q}\big)+2t^2\delta\mathcal E .
+\end{equation*}
+By \eqref{eq:ward} we have $-\tr(\delta C'(0+))/4=[X,\delta C]-\av{b,\delta Q}+t\delta\mathcal E$. Substitution proves \eqref{eq:diag}.
+
+For the one-sided assertion take first the nonnegative sign. Since $\delta C(0)=0$, testing with $J(v)=\Id\cosh(\omega(v-1/2))/\cosh(\omega/2)$ gives $\tr(\delta C'(0+))\ge0$. Indeed after multiplication by $\omega^2/2$ the pairing tends to that derivative by evenness and the representation of the scalar kernel as $(e^{-\omega v}+e^{-\omega(1-v)})/(1+e^{-\omega})$. On the other hand, $[X,\delta C]\ge0$ since $X$ is physical, and \eqref{eq:diag} with \eqref{eq:ward} gives
+\begin{equation*}
+ -\tfrac14\tr(\delta C'(0+))=\tfrac13[X,\delta C].
+\end{equation*}
+Both sides therefore vanish. The reversed sign gives the same conclusion by reversing both inequalities. Now \eqref{eq:diag}, \eqref{eq:same} and \eqref{eq:slopes} give the result.
+\end{proof}
+
+One can weaken the diagonal hypothesis of Theorem~\ref{th:diagonal} to equality of the off-diagonal contributions in the sum of \eqref{eq:master} after the corresponding linear terms are accounted for. For general real matrix data a direction-free relation follows by averaging \eqref{eq:master} over the sphere. Put
+\begin{align*}
+ \mathcal E_{\tr}&=\int_0^1(\tr C)^2\dd v-\int_0^1(\tr Q)^2\dd u,\\
+ N&=[X,C]-\av{b,Q}\quad\text{and}\quad N_{\tr}=\int_0^1\tr X\tr C\dd v-\int_0^1\tr b\tr Q\dd u .
+\end{align*}
+The second and fourth moments of a uniform unit vector give $\E_n B_n(J)=(7\tr(J^2)+(\tr J)^2)/15$. Thus \eqref{eq:ward} yields
+\begin{equation*}
+ t\,\delta(\mathcal E_{\tr}-33\mathcal E)+2\delta(N_{\tr}-13 N)=0 .
+\end{equation*}
+The trace-square correction is independent of the squared Hilbert norm in general. This last identity alone does not establish a one-sided comparison for arbitrary matrix data.
+
+
+\end{document}
+

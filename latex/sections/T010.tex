@@ -1,0 +1,141 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\title[Deterministic trace probes]{A deterministic starting state for the Heisenberg glass by permutation of a short list of local vectors}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T010}\par\smallskip
+{\raggedright\Large\bfseries A deterministic starting state for the Heisenberg glass by permutation of a short list of local vectors\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For any random positive operator whose law is invariant under permutations of spins, a deterministic density matrix of quasipolynomial rank gives its normalized trace to subexponential relative precision, with summable failure probability. The state is the same for all operator laws. A stronger simultaneous assertion for spectral polynomials applies to the Lanczos representation of the Heisenberg pressure. The construction uses a finite list of local vectors and allows a small number of blocks to be traced out. There is no auxiliary randomness in the resulting formula.
+\par\endgroup\smallskip
+
+
+\section{A universal trace comparison in probability}
+Write $\tau=2^{-n}\Tr$ on $n$ qubits. For large $n$ take
+\[
+ h=\lfloor\log_2 n\rfloor+1,\qquad \ell=\lfloor\log_2 h\rfloor,\qquad d=2^\ell,\qquad
+ b=\lfloor n/\ell\rfloor.
+\]
+Partition the first $b\ell$ spins into consecutive blocks of $\ell$ spins. Use the normalized trace on any remaining spins. Permutations below need only permute whole blocks, preserving the internal ordering.
+
+\begin{theorem}\label{t:probe}
+There is an explicit deterministic density matrix $\rho_n$ of rank at most
+$\exp(C\log^5 n)$, a mixture of projectors onto block product vectors, with the following property. For every random positive semidefinite $A$ invariant in law under block permutations,
+\[
+ \Prob\left(e^{-Cb}\tau A\le\Tr(\rho_n A)\le e^{Cb}\tau A\right)
+ \ge 1-\exp(-c\log^4 n).
+\]
+The constants are universal and the state depends only on $n$. A polynomial number of such tests can be made on the same realization. No independence among them is needed.
+\end{theorem}
+
+The conclusion concerns a scalar test. Neither low rank approximation of $A$ nor efficient preparation of a Gibbs state is required. In particular, the cost lower bound in \textup{[\BookPlace{T069}{T069}]} does not apply to this operation.
+
+\subsection{A finite list}
+Let $R=\lfloor b/(dh)\rfloor$. We use only large $n$, so $R\ge d$. Choose unit vectors $v_1,\ldots,v_b$ in $\mathbb C^d$ such that, for all positive semidefinite matrices $D$ of trace one and $y_i=d\, v_i^*Dv_i$,
+\begin{equation}\label{e:list}
+ b^{-1}\sum_i y_i\le C,\qquad
+ b^{-1}\sum_i (R^{-2}+y_i)^{-1/2}\le C .
+\end{equation}
+Here and below constants are independent of dimension. We give an elementary deterministic construction, including a rule to resolve ties. Convexity in $D$ reduces both tests to $D=uu^*$ for unit $u$. For Haar $v$ on the complex unit sphere, $y=d|u^*v|^2$ has mean one and $\E y^{-1/2}\le\sqrt\pi$ by the beta integral as in \textup{[\BookPlace{T009}{T009}]}.
+
+Let $\mathcal N$ consist of unit vectors obtained by normalizing nonzero lattice points of mesh $n^{-8}$ in the real cube $[-1,1]^{2d}$, identifying $\mathbb C^d$ with $\R^{2d}$. Keep the associated integer coordinates in lexicographic order. This is an $O(\sqrt d\,n^{-8})$ net with $\log|\mathcal N|=O(d\log n)$. Rounding either argument to the net changes either test function by $o(1)$, since the Lipschitz constants before rounding the scores are at most $2d(1+R^3)$. For each $u\in\mathcal N$ use the two scores, given by the ceilings of the two functions in \eqref{e:list} for $D=uu^*$. Each score is in $[0,R]$ and has mean at most four for a rounded Haar vector.
+
+Starting at zero cumulative scores, choose the next vector from $\mathcal N$ to minimize
+\[
+ \sum_{a}(1+1/R)^{S_a},
+\]
+where $a$ ranges over all net tests and $S_a$ is the cumulative integer score including this choice. Use the earliest minimizer. By convexity $(1+1/R)^x\le1+(e-1)x/R$ for $0\le x\le R$. Comparison with a rounded Haar vector shows the potential increases by a factor at most $1+4(e-1)/R$ per step. Thus at step $b$ all scores satisfy
+\[
+ S_a/b\le 2R\log(2|\mathcal N|)/b+8(e-1)=O(1).
+\]
+The net estimate and convexity give \eqref{e:list}. Squared inner products are rational and all comparisons, including the ceilings, use integer arithmetic. The construction costs $\exp(O(\log^2 n))$ bit operations using direct enumeration. For the finitely many sizes where the construction is inapplicable one may simply use the tracial state.
+
+
+\subsection{Tracing a sparse set of blocks}
+Set $s=h^4$, reducing to $b$ if needed. For $F\subset\{1,\dots,b\}$ let $\rho_F$ be the tensor product of $I/d$ at positions in $F$ and $v_i v_i^*$ elsewhere, with the normalized identity on any remaining spins. Set
+\[
+ L=\sum_{j=0}^s\binom bj,\qquad
+ \rho_n=L^{-1}\sum_{|F|\le s}\rho_F .
+\]
+Both $\log L$ and $\log\operatorname{rank}\rho_n$ are $O(\log^5 n)$, since each summand has rank at most $d^{s+1}$.
+
+\begin{proof}[Proof of Theorem~\ref{t:probe}]
+Fix any nonzero $A\ge0$. Assign the labels of the vectors by a uniform random permutation $\pi$ of the $b$ blocks. We use a position set $F$ for tracing blocks. Averaging over all such sets of size at most $s$ gives exactly the permuted state. Start from $\tau A$, replacing the trace on successive blocks by vector evaluation or retaining it. At each step with positive current value, the ratio for vector label $i$ is of the form $y_i$ in \eqref{e:list}, by taking the normalized positive functional on this block with all later blocks traced. The matrix $D$ may depend on the past, including every earlier decision. With $m$ labels left, either conditional expectation in \eqref{e:list} is bounded by $Cb/m$ by dropping nonnegative terms.
+
+For fixed $F$ the ratio is one on traced blocks. Thus for the permuted mixture the expectation of the ratio to $\tau A$ is at most $(Cb)^b/b!\le(Ce)^b$, allowing also a zero value from which all further values are zero. Markov gives the upper bound with probability of failure at most $e^{-b}$ after increasing the constant.
+
+For the lower bound retain the trace exactly when $y_i<R^{-2}$. The actual ratio $z$ is then one, otherwise it is $y_i$, so
+\[
+ z^{-1/2}\le\sqrt2(R^{-2}+y_i)^{-1/2}.
+\]
+The final value divided by $\tau A$ has negative half moment at most $(\sqrt2 Ce)^b$, by successive conditioning. It is therefore at least $e^{-C'b}$ outside an event of probability $e^{-b}$.
+The conditional probability of retaining a trace is at most $\sqrt2 Cb/(mR)$. If $N$ traces were retained then
+\[
+ \E_\pi e^N\le \exp\left((e-1)\sqrt2 C (b/R)\sum_{m\le b}1/m\right)
+ =\exp(O(\log^3 n)).
+\]
+Thus $N\le s$ except with probability at most $e^{-s/2}$ for large $n$. The realized set is one of the sets in the mixture, so its contribution gives the desired lower bound at the additional cost $\log L=o(b)$. In particular, no choice of set depending on $A$ occurs in the test itself. For $A=0$ both inequalities hold exactly. Finally average over $A$. By its invariance the auxiliary random permutation can be dropped, proving the claim.
+\end{proof}
+
+\subsection{Why the sparse traces appear}
+For a deterministic pure product $v_1\otimes\cdots\otimes v_b$ choose $u_i\perp v_i$ of norm one. Randomly permute the factors of the product of the rank-one projections onto the $u_i$. This defines a positive operator with block permutation invariant law and nonzero trace. Each fixed point of the permutation forces the vector measurement to vanish. The probability of at least one fixed point tends to $1-1/e$ by inclusion-exclusion. This rules out a pure block product version of Theorem~\ref{t:probe} based on the stated invariance alone. It does not rule out additional cancellations or regularity for the actual Gaussian Hamiltonian.
+
+There is also a rank obstruction even for entangled probes. The subspace symmetric in the $b$ whole blocks has dimension $\binom{b+d-1}{d-1}$ by counting occupation numbers. If a density matrix has rank below this number, a unit vector in the subspace (tensored with a fixed vector on any remaining spins) is orthogonal to its range. The projector onto that vector is invariant under the block permutations. Thus this rank is necessary for the uniform theorem, and for $d$ comparable to $\log n$ its logarithm is of order $\log^2 n$. Neither obstruction applies to the full site action on high-rank tests used in T/pure\_probe.
+
+\section{The one-spectrum formula}
+Let
+\[
+ X_n=n^{-3/2}\sum_{i<j}G_{ij}\sigma_i\cdot\sigma_j,\qquad g=\beta/4
+\]
+for independent real standard Gaussian bonds and Pauli matrices. Write $P(g)$ for the limiting ordinary log trace per spin with exponent $ngX_n$. Use the symmetrized spectral probability of $X_n$ in the state $\rho_n$ above. Equivalently purify the displayed mixture by placing an orthogonal auxiliary label on each product vector, weighted by the square root of its probability. This gives a deterministic unit vector $w_n$ using at most $O(\log^5 n)$ extra qubits. Use the operator $(X_n\oplus(-X_n))\otimes I$ and initial vector $(w_n,w_n)/\sqrt2$, with the natural ordering of factors. There are no random variables in the procedure other than the physical bonds.
+
+\begin{corollary}
+Under the tracial inputs of \textup{[\BookPlace{T004}{T004}, \BookPlace{T005}{T005}]}, take $g>0$ and $k/n\to t$ finite with $t>\sqrt{2gE\log2}/\pi$, where $E=3\sqrt{\log2}$ is permissible. If $\lambda_1,\ldots,\lambda_k$ are the eigenvalues of the resulting Lanczos matrix, almost surely
+\[
+ P(g)=\log2+\lim_n\frac1n\log
+ \frac{\sum_j a_j e^{ng\lambda_j}}{\sum_j a_j},\qquad
+ a_j=\prod_{l\ne j}|\lambda_j-\lambda_l|^{-2}.
+\]
+\end{corollary}
+\begin{proof}
+For a fixed degree cutoff $\lfloor C_0 n\rfloor$ use the tracial evaluation kernel $K$ and ordered cells in \textup{[\BookPlace{T009-t1.1}{T009}, Theorem 1.1]}. Each cell test is the positive operator obtained by integrating $K$ on that cell against the symmetrized projection valued data. All its scalar parameters and endpoints are functions of the tracial spectrum, so its law is invariant under block permutations. Pad with zero tests to a deterministic list size $O_{C_0}(n^2)$. Theorem~\ref{t:probe}, a union bound and the upper and lower sums of \textup{[\BookPlace{T009}{T009}]} give, almost surely eventually, simultaneously for every polynomial $q$ of the indicated degree,
+\[
+ e^{-O(b)}\int |q|^2\dd\mu_n
+ \le \int |q|^2\dd\mu_n^{\rho}
+ \le e^{O(b)}\int |q|^2\dd\mu_n ,
+\]
+where $\mu_n$ and $\mu_n^{\rho}$ are the symmetrized tracial and deterministic probe laws. The error is $o(n)$ on the log scale. This holds for every positive integer $C_0$ on one event. For each fixed rational open interval, applying Theorem~\ref{t:probe} to its spectral test also transfers the exponential mass on that same event by countable intersection. The support of the probe law is contained in the tracial support. The interval comparison preserves the subsequential rate, including at the edges. The uniform polynomial comparison transfers the evaluation inequality from \textup{[\BookPlace{T004}{T004}]}, including nondegeneracy through each linear degree. The deterministic arguments of \textup{[\BookPlace{T005-s2}{T005}, Sections 2--6]} now apply as in \textup{[\BookPlace{T009}{T009}]}.
+\end{proof}
+
+This yields a scalar prescription with $2^{n+O(\log^5 n)}$ vector coordinates, allowing the extra factors. The asymptotic comparison has no thermodynamic error estimate. It is possible to avoid Lanczos for a single temperature by applying Theorem~\ref{t:probe} directly to $e^{ngX_n}$.
+
+\end{document}

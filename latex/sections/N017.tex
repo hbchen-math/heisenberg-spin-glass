@@ -1,0 +1,328 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bi}{\boldsymbol\sigma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Om}{\Omega}
+\newcommand{\J}{\mathcal I}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ep}{\epsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\title[Entropy from a Pauli flip]{A variational formula for the Heisenberg pressure from the information in a Pauli flip}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N017}\par\smallskip
+{\raggedright\Large\bfseries A variational formula for the Heisenberg pressure from the information in a Pauli flip\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We express the limiting quenched pressure as the maximum of the exchange energy minus a convex information cost, plus $\log 2$. The cost measures the distinguishability of a flip at a uniformly marked spin after independent depolarization of every spin. Its integral recovers the full relaxed entropy deficit, including information invisible to all fixed-size marginals. The trial states satisfy linear constraints on a fixed separable algebra of bounded operator rules. We prove a uniform quadrature estimate and a uniform operator norm bound for the optimizing tests in finite volume. These estimates make it possible to pass to the dual problem without assuming continuity of entropy in local observables. The algebra still allows collective tests on arbitrarily many spins.
+\par\endgroup\smallskip
+
+
+\section{The formula}\label{sec:main}
+Let $b:=\log 2$, $A_{ij}:=\bi_i\cdot\bi_j$ for the Pauli matrices $\bi$, and put
+\begin{equation*}
+ P_n(g):=\frac1n\E\log\Tr\exp\left(\frac{g}{\sqrt n}\sum_{i<j}G_{ij}A_{ij}\right),\qquad g=\beta/4 .
+\end{equation*}
+The trace is ordinary and $G_{ij}$ are independent standard real Gaussians, one per unordered pair. The change of variable corresponds to $\boldsymbol S=\bi/2$. We start with the upper limit, so the representation can be verified independently of the thermodynamic limit theorem.
+
+The finite inputs to our observables are complete graphs with signs $\ep_{ij}=\ep_{ji}\in\{-1,1\}$ on their edges and a marked vertex $i$. An operator rule $X$ assigns to every such input a matrix $X(\ep,i)$ on the qubits at all vertices. Require equivariance under relabeling, with the same permutation on tensor factors, and boundedness in the supremum operator norm over inputs. A rule is computable if one algorithm, given the finite input and a positive rational tolerance, outputs a rational complex matrix approximating the value within that tolerance in operator norm. There is no complexity restriction. Use the norm closure $\A$ of these bounded computable rules. This is a separable unital $C^*$-algebra under pointwise operations. It contains the marked Pauli rules $U_a(\ep,i):=\sigma_i^a$ for $a=1,2,3$. A state is a positive linear functional $\omega$ on $\A$ with $\omega(I)=1$. Equivalently one can give its values on a countable dense family and require consistency, positivity and normalization.
+
+Use the following maps, all independent of the temperature.
+\begin{itemize}
+\item $\Pp X$ averages over the marked vertex, holding the signing fixed.
+\item On scalar rules $fI$, abbreviated to $f$, let $\B f$ average the signing with independent fair signs. The result depends only on the size by equivariance. Write $\Z$ for the algebra of rules depending only on the size and taking scalar values.
+\item For positive rational $t$, $\Q_t$ acts on each matrix by the tensor product of the single-qubit maps $B\mapsto e^{-t}B+(1-e^{-t})\Tr(B)I/2$.
+\end{itemize}
+These contractions preserve the specified algebras. For computable rules the averages are finite sums, and the channels use computable coefficients. Scalar parts of rules, obtained by taking the normalized matrix trace, again belong to $\A$. Require
+\begin{equation}\label{eq:omega}
+ \Om:=\{\omega\text{ a state on }\A:
+ \ \omega\Pp=\omega,\quad \omega(f)=\omega(\B f)\ \text{for all scalar }f,\quad
+ \omega(\mathbf1_{\{n\le k\}})=0\ \text{for every }k\}.
+\end{equation}
+Here $n$ denotes the number of vertices of the input. Thus the mark is uniform, the signs are fair on scalar tests, and the state gives zero weight to each bounded range of sizes. The spin state may depend on all the signs. These are closed affine constraints, so $\Om$ is compact and metrizable in the weak star topology. Taking limit points of the averaged normalized trace shows nonemptiness.
+
+We use a bounded energy observable. On a signed graph write $J_{ij}=\ep_{ij}/\sqrt n$ off the diagonal and $J_{ii}=0$. Define
+\begin{equation}\label{eq:energy}
+ W(\ep,i):=\frac{\sum_{j<k}J_{jk} A_{jk}}{n\max(1,\|J\|_{\op}/16)} .
+\end{equation}
+The cutoff only removes a negligible tail, as proved in Section~\ref{sec:model}. There is also a representation using the field at the mark alone.
+
+For two states $\eta,\nu$ define the divergence
+\begin{align}
+ F_u(\eta,\nu;X)&:=2\Re(\eta-\nu)(X)-u\eta(XX^*)-(1-u)\nu(X^*X),\nonumber\\
+ D(\eta\Vert\nu)&:=\int_0^1 (1-u)\sup_{X\in\A} F_u(\eta,\nu;X)\dd u.\label{eq:D}
+\end{align}
+The supremum is nonnegative and measurable, being a supremum over a countable dense set. Section~\ref{sec:finite} verifies that on full matrix algebras this is ordinary quantum relative entropy for faithful densities. On $\A$ we use \eqref{eq:D} as the definition. For $t>0$ rational write
+\begin{equation}\label{eq:I}
+ \eta_t:=\omega\Q_t,\qquad
+ \nu_{t,a}(X):=\eta_t(U_a X U_a),\qquad
+ \J(\omega):=\frac14\sum_{a=1}^3\int_0^\infty D(\eta_t\Vert\nu_{t,a})\dd t .
+\end{equation}
+The integrands are nonincreasing on the positive rationals, so any monotone extension to real times gives the same integral. This convention avoids any norm continuity requirement on an infinite family of channels.
+
+\begin{theorem}\label{thm:main}
+For every $g\ge0$,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \limsup_{n\to\infty}P_n(g)
+ =b+\max_{\omega\in\Om}\{g\omega(W)-\J(\omega)\}.}
+\end{equation}
+Given convergence of the pressure, the maximum has the same value after fixing \emph{any} state on $\Z$ vanishing on finitely supported sequences as the restriction of $\omega$. Without assuming convergence, taking the minimum of those restricted maxima and adding $b$ gives $\liminf_n P_n(g)$.
+\end{theorem}
+
+Thus using the existence result in \textup{[\BookPlace{Ch04}{Chapter~4}, \BookPlace{P185-t1.1}{P185}, Theorem 1.1]} the formula gives the limiting pressure at every finite temperature, and the free energy per spin is $-P(\beta/4)/\beta$ for $\beta>0$. The only model-specific terms in the maximization are $W$ and the law of the signs. Theorem~\ref{thm:epi} gives the meaning of $\J$ for \emph{every} admissible state. In particular, the cost is independent of the energy observable.
+
+The distinction between one marked spin and a one-spin reduction matters. The comparison in \eqref{eq:I} changes just one spin, but a test $X$ in \eqref{eq:D} can read the whole system. The formula has a fixed state space and no entropy or Gibbs hypothesis on the trials. Describing the order of its operator rules still involves arbitrary finite graphs and many-body matrices. There is no assertion of a finite-dimensional computation or an effective enumeration of all total algorithms. The restriction to computable rules gives separability and can be dropped if one uses the full algebra of bounded equivariant rules.
+
+\section{Information production in finite volume}\label{sec:finite}
+We first justify the entropy cost and its approximation. Let $\rho$ be any density matrix on $n$ qubits and $\rho_t=\Q_t(\rho)$, here for arbitrary real $t>0$ in finite dimension. This matrix is faithful, since the tensor channel has a positive tracial component. Use
+\begin{equation*}
+ R_n(\rho):=b+\frac1n\Tr\rho\log\rho,\qquad
+ c(t):=\frac{1+3e^{-t}}{1-e^{-t}}=1+\frac4{e^t-1}.
+\end{equation*}
+
+\begin{lemma}\label{lem:flow}
+For every $\rho$,
+\begin{equation}\label{eq:flow}
+ R_n(\rho)=\frac1{4n}\sum_{i=1}^n\sum_{a=1}^3
+ \int_0^\infty D(\rho_t\Vert \sigma_i^a\rho_t\sigma_i^a)\dd t .
+\end{equation}
+Each integrand is nonincreasing and lies in $[0,\log c(t)]$.
+\end{lemma}
+
+\begin{proof}
+For faithful densities $A,B$ write $F_u(A,B;X)$ using their trace states. Completing the square in Hilbert--Schmidt norm yields
+\begin{equation}\label{eq:syl}
+ f(u):=\sup_X F_u(A,B;X)
+ =\Tr (A-B)X_u,\qquad u A X_u+(1-u)X_u B=A-B .
+\end{equation}
+In eigenbases of $A$ and $B$ this is the sum of $(p-q)^2/(up+(1-u)q)$ over their eigenvalue pairs, weighted by the squared inner products of the corresponding eigenvectors. Since
+\begin{equation*}
+ (p-q)^2\int_0^1\frac{1-u}{up+(1-u)q}\dd u=p\log(p/q)-p+q,
+\end{equation*}
+integration gives $D(A\Vert B)=\Tr A(\log A-\log B)$. This is the same quadratic representation used in \textup{[\BookPlace{P062-s2}{P062}, Section 2]} for erased subsystems.
+
+The infinitesimal generator of $\Q_t$ is $\frac14\sum_{i,a}(\operatorname{Ad}\sigma_i^a-I)$, where $\operatorname{Ad}U$ denotes conjugation. Consequently the derivative of $-R_n(\rho_t)$ is the sum on the right of \eqref{eq:flow} before integration, by cyclicity and functional calculus under conjugation. The limits of $R_n(\rho_t)$ are $R_n(\rho)$ at zero and zero at infinity.
+
+A one-site channel is a mixture of the identity and Pauli conjugations with weights $(1+3e^{-t})/4$ and $(1-e^{-t})/4$ for each nonidentity Pauli. Conjugation on this site permutes the four terms. Thus $A=\rho_t$ and $B=\sigma_i^a\rho_t\sigma_i^a$ satisfy $A\le c(t)B$ and $B\le c(t)A$. The upper bound follows by operator monotonicity of the logarithm. For monotonicity in time, both states undergo the same further channel. Its adjoint $Q$ is unital and satisfies $Q(X^*X)\ge Q(X)^*Q(X)$ and the counterpart for $XX^*$, directly by convexity for a mixture of conjugations. Applying this in \eqref{eq:D} proves the desired contraction.
+\end{proof}
+
+\begin{lemma}\label{lem:bound}
+For $A,B$ as in \eqref{eq:syl} with $A\le cB$ and $B\le cA$, one has
+\begin{equation}\label{eq:bound}
+ 0\le f(u)\le c-1\quad(0\le u\le1),\qquad
+ \|X_u\|_{\op}\le \sqrt{\frac{c}{u(1-u)}}\quad(0<u<1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $f$ is convex as a supremum of affine functions. At zero it equals $\Tr AB^{-1}A-1\le c-1$ by $A\le cB$, and at one use the reversed comparison. For the operator norm set $Y:=A^{1/2}B^{-1/2}-A^{-1/2}B^{1/2}$. Both terms have norm at most $\sqrt c$. The Sylvester equation gives
+\begin{equation*}
+ X_u=\int_0^\infty e^{-suA}A^{1/2}YB^{1/2}e^{-s(1-u)B}\dd s .
+\end{equation*}
+Indeed $A^{1/2}YB^{1/2}=A-B$ and one can integrate the derivative in $s$. Pair this integral with two unit vectors. The integral of $\|A^{1/2}e^{-suA}v\|^2$ is $1/(2u)$ for a unit vector $v$, and the analogous integral on the other side is $1/(2(1-u))$. Cauchy--Schwarz proves \eqref{eq:bound}.
+\end{proof}
+
+\section{Uniform tests and quadrature}\label{sec:tests}
+For a marked input define the self-adjoint rule
+\begin{equation}\label{eq:test}
+ B_{t,a,u}(X):=\Q_t\left(X+X^*-U_a(X+X^*)U_a-uXX^*-(1-u)U_a X^*XU_a\right).
+\end{equation}
+Its expectation in $\omega$ is $F_u(\eta_t,\nu_{t,a};X)$. The same formula applies on a single finite input, where $\Q_t$ is trace self-adjoint. The map $X\mapsto B_{t,a,u}(X)$ is concave for the matrix order by convexity of the two squares.
+
+We record an elementary selection fact used to assemble tests simultaneously for all inputs. Suppose the allowed variables are a fixed finite tuple of matrices on a given input, each in an operator norm ball of a prescribed positive rational radius. Suppose a computable self-adjoint matrix $C(X)$ depending continuously on this tuple is concave in the matrix order, and every density matrix $\rho$ admits some such $X$ with $\Tr\rho C(X)\ge0$. There is then a \emph{single} tuple with $C(X)\ge0$. Indeed the downward closure of the image is closed and convex by compactness and concavity. If it excluded zero, strict separation from zero would give a nonzero positive separating matrix, by downward closure. Normalizing its trace to one contradicts the hypothesis.
+
+Moreover, for any fixed rational $\delta>0$ a tuple satisfying $C(X)\ge-\delta I$ can be chosen by one algorithm over all inputs, provided $C$ can be computed uniformly on rational tuples. Enumerate rational matrices strictly inside the balls, testing the strict eigenvalue inequality $\lambda_{\min}(C(X))>-\delta$ by successive numerical enclosures in parallel. Such a tuple exists by density and continuity, so the search terminates on each finite input. If the problem is equivariant, average the answers over relabelings after transporting them back. Concavity preserves the inequality. The same argument works with a computable scalar target subtracted from $C$.
+
+\begin{proposition}\label{prop:quad}
+For any state $\omega$ on $\A$, the integrands in \eqref{eq:I} are nonincreasing and bounded above by $\log c(t)$. For each positive integer $m$, use times $t_j=j/m$ for $1\le j\le m^2$. Divide $[0,1]$ into $k=m^3$ equal intervals $I_l$, and put
+\begin{equation*}
+ w_l:=\int_{I_l}(1-u)\dd u,\qquad
+ u_l:=w_l^{-1}\int_{I_l}u(1-u)\dd u .
+\end{equation*}
+For a tuple $\mathbf X=(X_{jal})$ define
+\begin{equation*}
+ \Lambda_m(\mathbf X):=\frac1{4m}\sum_{j,a,l}w_l B_{t_j,a,u_l}(X_{jal}),\qquad
+ \J_m(\omega):=\sup_{\|X_{jal}\|\le 6m^2}\omega(\Lambda_m(\mathbf X)).
+\end{equation*}
+Here $\|\cdot\|$ is the supremum operator norm in $\A$. Then
+\begin{equation}\label{eq:uniform}
+ 0\le\J(\omega)-\J_m(\omega)
+ \le d_m:=\frac34\left(\frac{\log(5m)+9}{m}
+                       +\frac4{e^m-1}\right).
+\end{equation}
+In finite volume the same bound compares $R_n(\rho)$ with the maximum of $\Tr\rho\,\Pp\Lambda_m(\mathbf X)$ over the matrix balls at the $n$ marks. In particular $\J$ is a convex lower semicontinuous function on the state space of $\A$.
+\end{proposition}
+
+\begin{proof}
+The contraction proof of Lemma~\ref{lem:flow} applies to $\omega$ since the Schwarz inequalities hold as pointwise matrix inequalities. Fix a positive rational time and an axis. Test \eqref{eq:test} against every density matrix. Lemma~\ref{lem:bound} gives $B_{t,a,u}(X)\le(c(t)-1)I$ pointwise. The function $f_\omega(u):=\sup_X\omega(B_{t,a,u}(X))$ is convex with range in $[0,c(t)-1]$. Replacing its integral against $(1-u)\dd u$ by the sum at interval barycenters is a lower bound by Jensen. The error is at most $2(c(t)-1)/k$, since a convex function in this range has total variation at most $2(c(t)-1)$ and $w_l\le 1/k$.
+
+For any tuple of tests on this subdivision, $\sum_l w_l B_{t,a,u_l}(X_l)\le(\log c(t))I$ pointwise. Indeed at every finite input and every density the associated sum is bounded by the relative entropy in Lemma~\ref{lem:flow}, by the same Jensen estimate. Applying $\omega$, taking the independent suprema and then $k\to\infty$ proves the claimed logarithmic bound. A monotone extension from the rationals exists and all such extensions agree almost everywhere.
+
+At the nodes $t_j,u_l$ one has $c(t_j)\le1+4m$ and $u_l(1-u_l)\ge1/(6k)$, since the barycenter lies between one third and one half of the way across its interval. The optimizer in Lemma~\ref{lem:bound} therefore has norm at most $6m^2$. To justify the norm constraint also for arbitrary $\omega$, fix any computable competitor $X$ for a given node. At each input apply the selection fact to
+\begin{equation*}
+ C(Y)=B_{t_j,a,u_l}(Y)-B_{t_j,a,u_l}(X)
+\end{equation*}
+in that same ball. For every density a bounded optimizer exists by the lemma. Thus for any $\delta>0$ rational there is a bounded computable rule $Y$ with $C(Y)\ge-\delta I$ uniformly. Take its expectation, send $\delta$ to zero and use density of the computable competitors. The norm bound does not change the supremum. This step allows singular states on the algebra.
+
+The right endpoint sum in time up to $m$ is a lower bound. For a decreasing nonnegative integrand the error up to $m$ is bounded by the integral on $[0,1/m]$, here at most $(\log(5m)+1)/m$ using $c(t)\le5/t$ on $0<t\le1$. The tail beyond $m$ is bounded by $\int_m^\infty4/(e^t-1)\dd t\le4/(e^m-1)$. The barycenter errors in the time sum are bounded by $2m(4m)/k=8/m$. This proves \eqref{eq:uniform}, including the factor $3/4$. In finite volume all the optimizers for different marks and nodes can be chosen separately, giving the same conclusion directly. Finally $\J=\sup_m \J_m$ is a supremum of continuous affine functionals.
+\end{proof}
+
+\section{A support formula on the algebra}\label{sec:support}
+Fix a state $\mu$ on $\Z$ vanishing on finitely supported sequences. Such states exist, for example by taking cluster points of evaluation at sizes tending to infinity. Put $\Om_\mu:=\{\omega\in\Om:\omega|_{\Z}=\mu\}$. For $Y=Y^*\in\A$ define the scalar sequence
+\begin{equation*}
+ L_n(Y):=\E_\ep\frac1n\log\left(2^{-n}\Tr\exp(n(\Pp Y)(\ep))\right).
+\end{equation*}
+The expectation is over independent signs on the labeled graph of size $n$. The sequence belongs to $\Z$, since it is computable and bounded for computable $Y$, and changes by at most $\|Y-Y'\|$ under replacement by $Y'$ by the Gibbs inequality.
+
+\begin{theorem}\label{thm:support}
+For every self-adjoint $Y\in\A$ and every such $\mu$,
+\begin{equation}\label{eq:support}
+ \max_{\omega\in\Om_\mu}\{\omega(Y)-\J(\omega)\}
+   =\mu\big((L_n(Y))_n\big) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The lower bound.}
+First suppose $Y$ is computable. For every signing let $\rho_\ep$ be the density proportional to $\exp(n(\Pp Y)(\ep))$. For a rule $X$ put
+\begin{equation*}
+ \eta_n(X):=\E_\ep\Tr\rho_\ep(\Pp X)(\ep),\qquad
+ r_n:=\E_\ep R_n(\rho_\ep).
+\end{equation*}
+Both $(\eta_n(X))_n$ and $(r_n)_n$ belong to $\Z$. Indeed on computable inputs they are computable by finite matrix operations, with $r_n=\eta_n(Y)-L_n(Y)$, and the first assertion extends to $X\in\A$ by contraction. The functional $\omega(X):=\mu((\eta_n(X))_n)$ belongs to $\Om_\mu$. For every tuple in Proposition~\ref{prop:quad} we have $\eta_n(\Lambda_m(\mathbf X))\le r_n$. Positivity of $\mu$ and the supremum over all tuples and $m$ give $\J(\omega)\le \mu((r_n)_n)$. The finite Gibbs identity proves the lower bound.
+
+\smallskip
+\noindent\emph{The upper bound.}
+Keep $Y$ computable and fix $m$. At a particular signed graph, the tuple variables at its $n$ marks are independent matrix variables in the balls in Proposition~\ref{prop:quad}. For every density $\rho$ on this graph,
+\begin{align*}
+ \min_{\mathbf X}\Tr\rho(\Pp Y-\Pp\Lambda_m(\mathbf X))
+ &\le \Tr\rho(\Pp Y)-R_n(\rho)+d_m\\
+ &\le \frac1n\log\left(2^{-n}\Tr e^{n\Pp Y}\right)+d_m
+ =: a(\ep) .
+\end{align*}
+Apply the selection fact in Section~\ref{sec:tests} with $C(\mathbf X)=a(\ep)I-\Pp Y+\Pp\Lambda_m(\mathbf X)$. Thus a single tuple works for all densities, and to any fixed rational tolerance $\delta>0$ one can select the tuple as bounded computable equivariant rules simultaneously on all graphs. The scalar rule $a$ is bounded and computable. This gives
+\begin{equation*}
+ \Pp Y-\Pp\Lambda_m(\mathbf X)\le (a+\delta)I
+\end{equation*}
+as an inequality in $\A$. For any $\omega\in\Om_\mu$, \eqref{eq:omega} now implies
+\begin{equation*}
+ \omega(Y)-\J(\omega)\le\omega(Y-\Lambda_m(\mathbf X))
+ \le \mu((L_n(Y))_n)+d_m+\delta .
+\end{equation*}
+Send $\delta\downarrow0$ and $m\to\infty$. Both sides of \eqref{eq:support} are Lipschitz in $Y$, so density proves the general case. Compactness and lower semicontinuity give attainment.
+\end{proof}
+
+For a real sequence $z$ in $\Z$, the largest value of $\mu(z)$ over the allowed $\mu$ is $\limsup z_n$, and the smallest is $\liminf z_n$. The upper and lower bounds follow by ignoring any finite prefix. They are attained by cluster points of evaluations along subsequences tending to the corresponding extremes.
+
+\section{The exact entropy cost of a state}\label{sec:epi}
+For an arbitrary ensemble $\rho=(\rho_\ep)$ of density matrices at size $n$, set
+\begin{equation*}
+ \omega_{n,\rho}(X):=\E_\ep\Tr\rho_\ep(\Pp X)(\ep),\qquad
+ r_{n,\rho}:=\E_\ep R_n(\rho_\ep).
+\end{equation*}
+Define $\mathcal K_N$ as the closed convex hull of all pairs $(\omega_{n,\rho},r)$ with $n\ge N$ and $r_{n,\rho}\le r\le b$, using weak star convergence in the first coordinate.
+
+\begin{theorem}\label{thm:epi}
+The following equality holds without any pressure convergence assumption.
+\begin{equation}\label{eq:epi}
+ \bigcap_{N\ge1}\mathcal K_N
+   =\{(\omega,r):\omega\in\Om,\ \J(\omega)\le r\le b\}.
+\end{equation}
+In particular every admissible $\omega$ has $0\le\J(\omega)\le b$. Its information cost is the least limiting average entropy deficit over convex mixtures of finite ensembles approaching $\omega$ with the minimum participating size tending to infinity.
+\end{theorem}
+
+\begin{proof}
+For every tuple, $\Pp\Lambda_m\le bI$ pointwise by the finite estimate tested against every density. Therefore $\J\le b$ on $\Om$. Every pair in the intersection satisfies \eqref{eq:omega}, including escape from finite sizes since $N$ is arbitrary. For each ensemble, $\J(\omega_{n,\rho})\le r_{n,\rho}$ by the finite tuple estimate. Convexity and lower semicontinuity prove inclusion in the right side of \eqref{eq:epi}.
+
+Conversely it suffices to compare upper supports in all directions $\omega(Y)+c r$, for $Y=Y^*\in\A$ and $c\in\R$. Indeed these are the continuous real linear tests for separation in the given topology. The support of the decreasing intersection equals the limit of the supports by compactness. For $c<0$ this limit is
+\begin{equation*}
+ (-c)\limsup_n L_n(Y/(-c))
+\end{equation*}
+by the finite Gibbs formula, and it equals the support on the right by Theorem~\ref{thm:support}. For $c\ge0$, use $r=b$ and the scalar rule $f(\ep)=\lambda_{\max}((\Pp Y)(\ep))$. It belongs to $\A$ by approximation. Then for each admissible state,
+\begin{equation*}
+ \omega(Y)\le\omega(f)=\omega(\B f)\le\limsup_n\E_\ep f(\ep).
+\end{equation*}
+The last expression is the limiting upper support for the first coordinate on the finite ensembles, by taking a top eigenstate at each signing. This proves the other inclusion. To obtain the final assertion approximate $(\omega,\J(\omega))$ by finite convex combinations using metrizability. Replacing the second coordinate in each summand by its actual deficit can only decrease the average, and the lower limit is at least $\J(\omega)$ by lower semicontinuity and convexity.
+\end{proof}
+
+The mixtures in Theorem~\ref{thm:epi} may involve different sizes. The theorem makes no single-size recovery assertion at an arbitrary prescribed state. It also does not assert that entropy deficits converge for every approximating sequence.
+
+\section{The exchange observable and the disorder}\label{sec:model}
+For the signing model let $H_\ep=\sum_{j<k}J_{jk}A_{jk}$. In each fixed Pauli direction the spin matrices commute at different sites, so diagonalizing them gives
+\begin{equation*}
+ \|H_\ep/n\|_{\op}\le \tfrac32\|J\|_{\op}.
+\end{equation*}
+Thus $W$ in \eqref{eq:energy} is a bounded computable rule. For each real unit vector $v$, the random quadratic form $v^{\mathsf T}Jv$ is a sum of independent signs with squared coefficients summing to at most $2/n$. A $1/4$-net of the sphere of size at most $9^n$ exists by the volume bound, and approximating a maximizing eigenvector by a net point costs at most half the operator norm. Consequently
+\begin{equation*}
+ \Pr(\|J\|_{\op}>x)\le 2\cdot 9^n \exp(-nx^2/16).
+\end{equation*}
+In particular $\sup_n\E\|J\|_{\op}^2<\infty$ and the mean norm on $\{\|J\|_{\op}>16\}$ tends to zero. The clipping error in expected normalized pressure at fixed $g$ tends to zero by the Gibbs inequality.
+
+One can also read $\omega(W)$ from the exchange field
+\begin{equation*}
+ h(\ep,i):=\tfrac12\sum_{j\ne i}J_{ij}A_{ij},\qquad
+ h^{(K)}:=\max(-K,\min(h,K))
+\end{equation*}
+with clipping by spectral calculus. For integer $K$ the clipped rule belongs to $\A$, and on all of $\Om$ one has uniformly
+\begin{equation}\label{eq:field}
+ \omega(W)=\lim_{K\to\infty}\omega(h^{(K)}).
+\end{equation}
+Indeed $\Pp h=H_\ep/n$ in each finite graph. The matrix inequality $(\sum_{a=1}^3 B_a)^2\le3\sum_a B_a^2$ for self-adjoint $B_a$ gives
+\begin{equation*}
+ \Pp h^2\le\frac3{4n}\sum_{i,a}\left(\sum_{j\ne i}J_{ij}\sigma_j^a\right)^2
+ \le\tfrac94\|J\|_{\op}^2 I ,
+\end{equation*}
+where the last inequality again uses commutation within an axis. The pointwise difference in norm between $\Pp h^{(K)}$ and $\Pp h$ is at most $9\|J\|_{\op}^2/(4K)$. Use \eqref{eq:omega} on the bounded scalar norm of $\Pp h^{(K)}-W$ and take the upper limit of its sign means. The clipping error for $W$ vanishes and the field error is $O(1/K)$, proving \eqref{eq:field}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to check replacement of signs by standard Gaussians in the uncut model. With all other variables fixed consider the normalized log trace as a function of one bond. The coefficient of that bond in the exponent has norm at most $3g/\sqrt n$. The $j$-th derivative of the trace of the exponential divided by the trace itself is at most $(3g/\sqrt n)^j$ in absolute value, by the ordered simplex integral for the derivative and trace H\"older. Differentiating its logarithm therefore bounds the absolute third derivative of the normalized log trace by $6(3g/\sqrt n)^3/n$. Taylor expansion at zero and equality of the first two moments give an expected replacement cost $O(g^3 n^{-5/2})$ per bond. Summing over bonds and using the clipping estimate gives
+\begin{equation*}
+ P_n(g)=b+L_n(gW)+o(1).
+\end{equation*}
+Apply Theorem~\ref{thm:support} and the characterization of the extremal scalar states following its proof. This proves all claims.
+\end{proof}
+
+\section{What remains collective}\label{sec:scope}
+The cost uses a channel on all spins. Its finite tests control the entropy without support restrictions on a random retained set. This avoids the difficulty with the Bernoulli expansion in \textup{[\BookPlace{P062-s4}{P062}, Section 4]}. The two-sided comparison of the noisy state and its single-site flip supplies the operator norm bound in Lemma~\ref{lem:bound}, and the selection argument makes the tests simultaneous for all states of a given finite system. A parity constraint, for example, can drastically change a local modular correlation at zero noise. The uniformly integrable bound $\log c(t)$ permits discarding a short initial time interval in the entropy integral. No continuity of the zero-noise correlation is used.
+
+For clarity one can express \eqref{eq:main} as a linear optimization. Its variables are a state $\omega$ obeying \eqref{eq:omega} and a number $r\in[0,b]$. Maximize $b+g\omega(W)-r$ subject to
+\begin{equation*}
+ r\ge\omega(\Lambda_m(\mathbf X))
+\end{equation*}
+for every $m$ and every computable tuple in the indicated balls. Density and Proposition~\ref{prop:quad} give precisely the original value. Keeping a single $m$ and \emph{all} its tuple constraints overestimates this value by at most $d_m$.
+
+A precise question for a smaller algebra is the following. Let $\A_0\subset\A$ be a unital subalgebra containing $W,U_a$, closed under the displayed maps. Can one obtain, for each $g,m$ and $\delta>0$, a tuple in its norm closure with the stated norm bounds for which
+\begin{equation*}
+ \limsup_n \E_\ep \lambda_{\max}
+   \left(gW-\Pp\Lambda_m(\mathbf X)\right)
+ \ \le\ \limsup_n L_n(gW)+d_m+\delta\ ?
+\end{equation*}
+The selection argument proves this for the full algebra. For a smaller choice with accessible operator order, such a bound would retain the pressure when the cost in the maximization over $\Om$ is tested only on that choice. Proving it requires control of a global witness to distinguishability. Small marginals alone cannot supply that control.
+
+
+\end{document}

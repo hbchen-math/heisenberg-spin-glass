@@ -1,0 +1,167 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\title[Angular degree for the quantum Heisenberg glass]{How much eigenvector information does the spectral formula need?}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{S001}\par\smallskip
+{\raggedright\Large\bfseries How much eigenvector information does the spectral formula need?\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give an all-temperature version of the reflected matrix formula at a single deterministic spectrum. Every entry is obtained by finite real spherical moments. Tests of angular degree $o(N)$ give the angular annealed pressure, even if arbitrary information about the eigenvalues is supplied. Degrees with $d/N\to\infty$ give the quenched pressure. The obstruction is a polynomial interpolation bound on the orthogonal group obtained from a factorization into four involutions. At sufficiently low temperature these two answers differ by a positive amount per spin. The fixed positive ratio regime remains open.
+\par\endgroup\smallskip
+
+
+\section{A deterministic angular matrix}
+
+Let $q_N$ be the $N$ decreasing midpoint quantiles of the semicircle on $[-2,2]$. One can also use the rational list $Q_i=\lfloor N(q_N)_i\rfloor/N$. In this section $Q$ denotes either list. For $N\ge3$ and $O$ Haar in $\SO(N)$, put
+\[
+ W_Q(O)=O\diag(Q)O^\top,\qquad
+ K(W)=g\sum_{i<j}W_{ij}\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j,\qquad
+ g=\beta/4,\qquad Z(W)=\Tr e^{K(W)} .
+\]
+Here $\boldsymbol\sigma$ denotes the Pauli matrices. Using $\SO(N)$ removes orientation redundancy. Multiplication of the final column by $-1$ does not affect $W_Q$. Write
+\[
+ a_N(Q)=N^{-1}\log\E_O Z(W_Q(O)),\qquad
+ p_N=N^{-1}\E_J\log Z(J),
+\]
+where $J$ is a GOE matrix at off-diagonal variance $1/N$, diagonal variance $2/N$. Only the off-diagonal entries are used. By \BookPlace{Ch04-t4.1.1}{Theorem~4.1.1}, $p_N\to p$.
+
+Let $\mathcal V_d$ consist of restrictions to $\SO(N)$ of real polynomials in its entries of total degree at most $d$, modulo equality in Haar $L^2$. Let $C$ be compression of multiplication by $Z(W_Q)$ to $\mathcal V_d$ and let $\mathcal R=2|1\rangle\langle1|-\Id$, with $\Id$ the identity. Write $\lambda_{N,d}(Q)$ for the unique positive eigenvalue of $\mathcal R C$. We use the unnormalized spin trace throughout.
+
+\begin{theorem}\label{t:degree}
+At each finite $\beta\ge0$,
+\begin{align}
+ N^{-1}\log\lambda_{N,d}(Q)&=a_N(Q)+o(1) &&(d/N\to0),\label{e:small}\\
+ N^{-1}\log\lambda_{N,d}(Q)&=p_N+o(1) &&(d/N\to\infty).\label{e:large}
+\end{align}
+In \eqref{e:small} the absolute error is bounded by $C_\beta(d/N)\log(eN/d)$ for $1\le d\le N$. By \textup{[\BookPlace{S004-t1.1}{S004}, Theorem 1.1]}, $\liminf_N(a_N(Q)-p_N)>0$ at $\beta\ge500000$ under the hypotheses stated there. Consequently for each such $\beta$ there is a $c_\beta>0$ such that no degree sequence with $d\le c_\beta N$ recovers $p$. For $\beta\le\beta_c$, degree zero suffices.
+
+One may replace $Z(W)$ in both conclusions by the polynomial
+\begin{equation}\label{e:poly}
+ Z^{[m]}(W)=\Tr\sum_{l=0}^m\frac{K(W)^l}{l!},
+ \qquad m=2\lceil 10(1+g)N\rceil.
+\end{equation}
+For rational $Q$ this gives a polynomial matrix in $\beta$ with rational coefficients in an appropriate basis.
+\end{theorem}
+The size of this deterministic matrix can grow quickly. The theorem concerns the degree needed for an exponential rate, without a claim of computational efficiency.
+
+\section{A small-degree estimate on the rotation group}
+All matrix norms below are operator norms. The following estimate holds without any spin assumption.
+
+\begin{lemma}\label{l:angles}
+For $N\ge3$, let $F$ be a real $L$-Lipschitz function on $\SO(N)$ in operator norm, and $P\in\mathcal V_d$. For $0<h\le1$,
+\begin{equation}\label{e:compare}
+ \E_O[e^{F(O)}P(O)^2]\ \ge\
+ \exp(-4\pi L h)(h/C)^{16d}\,
+       \E_O e^{F(O)}\,\E_O P(O)^2
+\end{equation}
+with a universal $C$.
+\end{lemma}
+\begin{proof}
+Fix $U\in\SO(N)$. It is a product of at most four real symmetric orthogonal involutions of determinant one. To see this, reduce to planar rotation blocks and identity directions by orthogonal conjugation, pairing the $-1$ eigenvalues. On each of an even number of rotation planes, write the rotation as the product of two line reflections. Taking direct sums gives two factors of determinant one. If a single plane remains, express its rotation as two reflections, changing the sign on one common orthogonal line in both factors. This gives two more factors of determinant one, also when the extra line comes from an already treated plane.
+
+For an involution $S$ the negative space has even dimension. Write $\Pi$ for projection onto that space and take a skew-symmetric orthogonal complex structure there, extended by zero and denoted by $J_0$. Then
+\[
+ S(t)=I+(\cos(\pi t)-1)\Pi+\sin(\pi t)J_0
+\]
+joins $I$ to $S$ in $\SO(N)$. Multiplying the at most four paths gives $U(0)=I$, $U(1)=U$, $\|U(t)-I\|\le4\pi t$ for $0\le t\le1$. Each entry is a trigonometric polynomial of degree at most four in $\pi t$.
+
+Consider
+\[
+ b(t)=\int e^{F(O)}P(O U(t))^2\dd O.
+\]
+This nonnegative function is a trigonometric polynomial of degree at most $8d$. Right invariance and Lipschitz continuity give $b(t)\le e^{4\pi Lh}b(0)$ for $0\le t\le h$. Multiplication by $e^{8d\pi i t}$ gives an ordinary polynomial in $z=e^{\pi i t}$ of degree at most $k=16d$. When $k>0$, interpolate at $z_j=e^{\pi i jh/k}$ for $0\le j\le k$. Since $|z_j-z_l|\ge 2h|j-l|/k$, the absolute sum of the Lagrange coefficients at $-1$ is bounded by
+\[
+ \sum_{j=0}^k\frac{(k/h)^k}{j!(k-j)!}\le(2e/h)^k .
+\]
+Hence $b(1)\le (2e/h)^{16d}e^{4\pi Lh}b(0)$, also trivially for $d=0$. The inequality holds separately for each $U$. Average its endpoints in Haar $U$ to obtain \eqref{e:compare}.
+\end{proof}
+
+For any symmetric $B$, commuting the spins on a single axis gives $\|K(B)\|\le3gN\|B\|$, including the subtraction of the diagonal. Thus $\log Z(W_Q)$ has Lipschitz constant at most $6gN\|\diag Q\|\le12gN$ in $O$. For any positive weight $H$, the elementary inertia argument in \textup{[\BookPlace{N019-t2.1}{N019}, Lemma 2.1]} yields a unique simple positive eigenvalue and
+\begin{equation}\label{e:quotient}
+ \lambda(H)=
+ \inf_{\substack{P\in\mathcal V_d\\2(\E P)^2>\E P^2}}
+   \frac{\E[H P^2]}{2(\E P)^2-\E P^2}.
+\end{equation}
+Indeed $C^{1/2}\mathcal R C^{1/2}$ has the inertia of $\mathcal R$, and the reciprocal positive eigenvalue is the maximum eigenvalue of $C^{-1/2}\mathcal R C^{-1/2}$. The denominator is at most $\E P^2$. Apply Lemma~\ref{l:angles} with $h=d/N$ for $1\le d\le N$ and use the constant test above. This proves \eqref{e:small}. At $d=0$ the value is the integral itself.
+
+
+\section{Transfer of localized tests to a fixed spectrum}
+
+\begin{proof}[Proof of \eqref{e:large}]
+Couple $J=O\diag(D)O^\top$ with $W_Q(O)$ by taking its decreasing eigenvalues $D$ independent of Haar $O$. The semicircle law, GOE edge convergence and a Gaussian norm tail give $\|D-Q\|_\infty\to0$ in $L^1$. This follows by uniform convergence of the distribution functions and continuity of the semicircle quantile function including its endpoints. Thus
+\begin{equation}\label{e:typ}
+ N^{-1}\log Z(W_Q(O))-p_N\longrightarrow0\quad\text{in probability}
+\end{equation}
+by the operator norm comparison and Gaussian concentration of $N^{-1}\log Z(J)$. For any admissible $P$ in \eqref{e:quotient} with $\E P^2=1$, $|\E P|>1/\sqrt2$. The $L^2$ norm on the event where the left side of \eqref{e:typ} is at least $-\eps$ therefore exceeds $1/2$ for large $N$, by Cauchy--Schwarz. This gives $\lambda\ge e^{N(p_N-\eps)}/4$ at every degree.
+
+For the upper bound put $k=\lfloor d/2\rfloor$ and $F=\log Z(J)$. It has Gaussian Lipschitz constant bounded by $L=\max(1,3g\sqrt{N/2})$. Use polynomial localization from \textup{[\BookPlace{N004-s3}{N004}, Section 3]}, as stated in \textup{[\BookPlace{N019-s2}{N019}, Section 2]}. For every fixed positive integer $j$, for $g>0$ and $N$ sufficiently large, $2^j\le L^2$ and $k\ge[16L(2j+13)]^2$. At threshold $Np_N+4L$ the cited test $f$ of degree at most $k$ in the independent standard normals satisfies
+\[
+ \E f\ge15/16,\quad \E f^2\le1,\quad
+ \E[Z(J) f(J)^2]\le10^5(j+2)^2 e^{Np_N+4L+L^2 2^{-j}}.
+\]
+The first bound uses Gaussian Poincar\'e. The test can ignore the diagonal. Let $E_\eps=\{\|D-Q\|_\infty\le\eps\}$ and form the polynomial in rotation entries
+\[
+ P(O)=\E_{D}\left[\mathbf 1_{E_\eps} f(O\diag(D)O^\top)\right].
+\]
+It has degree at most $2k$, $\E P^2\le1$, and $\E P\ge15/16-o(1)$ by Cauchy--Schwarz, since $\Pr(E_\eps)\to1$. The pointwise comparison of weights on $E_\eps$ gives
+\[
+ \E_O[Z(W_Q) P(O)^2]
+ \le e^{3gN\eps}\E_J[Z(J)f(J)^2].
+\]
+The denominator in \eqref{e:quotient} stays above $1/2$. Divide the log by $N$, take the upper limit, let $j\to\infty$ and then $\eps\downarrow0$. At $g=0$ the weight is constant. This proves \eqref{e:large}.
+\end{proof}
+
+\begin{proof}[Polynomial entries and completion of Theorem~\ref{t:degree}]
+Since $\|K(W_Q)\|\le6gN$, the absolute trace error in \eqref{e:poly} is at most $2^N 2^{-m}e^{12gN}$ by summing the exponential series at twice the absolute argument. As $Z\ge2^N$, its relative error is at most $e^{-N}$ by the given choice of $m$. The same relative comparison passes through \eqref{e:quotient}. This step is independent of the degree of the test.
+
+For completeness, take the monomials in rotation entries through degree $d$ and discard linear dependencies by elimination of their Haar Gram matrix. For the integrations expose columns successively. Conditional on the first $j-1$ columns, column $j<N$ is uniform on the sphere of dimension $l-1$, $l=N-j+1$, in the orthogonal complement with projection $B=I-\sum_{i<j}v_i v_i^\top$. Its odd moments vanish, and its conditional moment at indices $a_1,\ldots,a_{2s}$ equals
+\[
+ \frac{\sum_{\pi\ {\rm pairing}}\prod_{\{b,c\}\in\pi} B_{a_ba_c}}
+ {l(l+2)\cdots(l+2s-2)} .
+\]
+This follows by normalizing a standard Gaussian in that space and taking the radial moment. First eliminate the final oriented column by its signed cofactor formula. Then integrate columns in reverse order by this rule. Spin traces are rational since $\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j=2\,{\rm Swap}_{ij}-I$ and the trace of a permutation is two to its number of cycles. A rational list therefore gives rational coefficients for the Gram matrix, the weight matrix and the reflection in the resulting basis. No continuous integration remains. The pressure comparisons follow from \textup{[\BookPlace{S004}{S004}]} by Lipschitz comparison of the lists and monotonicity in degree.
+\end{proof}
+
+\section{Free access to the radial variables}
+A further consequence clarifies which degree is obstructed. Give an observer the entire spectrum $D$ of the unweighted GOE. Allow the coefficients of each polynomial in $O$ to be arbitrary measurable functions of $D$. Denote the infimum in \eqref{e:quotient} for the weight $Z(J)$ on this enlarged space by $\lambda^*_{N,d}$, with all expectations joint, and tests restricted to finite second and weighted second moments.
+
+\begin{corollary}\label{c:radial}
+If $d=o(N)$ then $N^{-1}\log\lambda^*_{N,d}=a_N(Q)+o(1)$. If $d/N\to\infty$ this quantity is $p_N+o(1)$.
+\end{corollary}
+\begin{proof}
+Normalize the second moment to one. On $E_\eps$ the $L^2$ norm is at least $1/2$ for every admissible test and large $N$, by the same mean argument. Compare $Z(J)$ there with $Z(W_Q)$ from below by the factor $e^{-3gN\eps}$. In the sublinear case apply \eqref{e:compare} on every such fiber to $P_D$ with $h=\max(1,d)/N$. After integration the numerator is at least
+\[
+ \tfrac14\exp\{N a_N(Q)-3gN\eps-o(N)\}.
+\]
+For the reverse inequality take the test $\mathbf 1_{E_\eps}$, which has denominator tending to one, and compare from above. Let $\eps\downarrow0$. In the superlinear case the lower proof of \eqref{e:large} applies to $J$ itself. For the upper bound the unaveraged Gaussian polynomial $f(J)$ from that proof is allowed.
+\end{proof}
+
+The estimate for small degrees survives arbitrary dependence of the coefficients on $D$, even dependence that is discontinuous or of unbounded radial degree. The proof used short rotation paths and one-variable interpolation. A Gaussian polynomial degree bound alone would have restricted the radial dependence as well.
+
+
+\end{document}

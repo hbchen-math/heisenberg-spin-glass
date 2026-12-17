@@ -1,0 +1,521 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\title[Computing the scalar crossing]{Computing the scalar annealing transition of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P024}\par\smallskip
+{\raggedright\Large\bfseries Computing the scalar annealing transition of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a certified interval of length $10^{-7}$ for the scalar susceptibility crossing in the spin-$1/2$ Heisenberg glass with one Gaussian per bond. The scalar derivative estimate also yields a contraction and an algorithm for arbitrary precision. For the numerical bounds we use a test direction for the inverse linearized equation. This reduces the effect of the error in the nonconstant part of the kernel. We estimate both the ordered trace and its marked version by finite oscillator matrices, with an explicit bound on the omitted occupation paths. The same computation gives the pressure and its first derivative at the transition and bounds two coefficients in the local scalar variational formula.
+\par\endgroup\smallskip
+
+
+\section{Definitions and results}\label{sec:results}
+Write $\s$ for the Pauli matrices, $\bS=\s/2$, $g=\beta/4$ and $\la=g^2$. Let $g_{ij}$ be independent standard real Gaussian random variables for $i<j$. The pressure and annealed pressure are
+\begin{equation*}
+ Z_N=\Tr\exp\left(\frac\beta{\sqrt N}\sum_{i<j}g_{ij}\bS_i\cdot\bS_j\right),\qquad
+ p_N(\beta)=\frac1N\E\log Z_N,\qquad
+ A(\beta)=\lim_{N\to\infty}\frac1N\log\E Z_N .
+\end{equation*}
+All traces are ordinary traces. In the one-spin formulas use the Pauli matrices themselves. The space $\cH$ is the real even $L^2$ space on the unit time circle. Write $\bar v=\int_0^1 v(t)\dd t$ and $Pv=v-\bar v$.
+
+For $q\in\cH$, form $Z(q)$ by integrating $j$ pairs of marks on the time square with weight $q(t-u)/2$ per pair. The marks in a pair are the same Pauli matrix, summed over the three choices. Take the trace of the product in decreasing time order, divide by $j!$ and sum over $j\ge0$. Let $T(q)(t)$ be the trace with two additional marks at $t,0$ on a common fixed axis, divided by $Z(q)$. Rotation symmetry makes the answer independent of the axis. For $0<g\le7/4$ we use the notation
+\begin{equation}
+ q_g=\la T(q_g),\qquad r_g=q_g/\la,\qquad
+ \eps(\beta)=g\bar r_g-1=\bar q_g/g-1,\qquad
+ \Phi_g(q)=\log Z(q)-\frac{3}{4\la}\|q\|^2 .
+ \label{eq:definitions}
+\end{equation}
+The solution in \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]} has $r_g$ a probability mixture of $\cosh((1/2-t)w)/\cosh(w/2)$ for $w\ge0$. It is analytic in $g$. The function $\eps$ has one zero $\beta_c=4g_c$ on this interval and is negative before that zero and positive afterwards. Our derivative of $\eps$ is with respect to $\beta$.
+
+\begin{theorem}\label{thm:main}
+The crossing and the slope there satisfy
+\begin{equation}
+ 6.7883596<\beta_c<6.7883597,\qquad
+ .08349<\eps'(\beta_c)<.08369 .
+ \label{eq:cross}
+\end{equation}
+Put $V(\beta)=\Phi_g(q_g)$. Then
+\begin{equation}
+ 1.83099151<V(\beta_c)<1.83099154,\qquad
+ .2340769<V'(\beta_c)<.2340771 .
+ \label{eq:pressure}
+\end{equation}
+With the pressure inputs of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}, $p_N(\beta_c)\to V(\beta_c)$ and $p_N'(\beta_c)\to V'(\beta_c)$.
+\end{theorem}
+
+For the coefficients of \textup{[\BookPlace{P117-t1.1}{P117}, Theorem 1.1]}, write $\phi(q,h)$ for the logarithm of the ordered trace in which $\exp(lh\cdot\s)$ is used in every gap of length $l$. Put
+\begin{equation*}
+ \rho=\frac{g_c^5}{6}|\nabla_h^4 \phi(q_{g_c},0)|^2 ,
+ \qquad L=\tfrac12\eps'(\beta_c)^3 .
+\end{equation*}
+The norm here sums squares over all ordered tensor entries. The numerical bounds below also give
+\begin{equation}
+ 3.4619<\rho<3.4624,\qquad .000291<L<.000294 .
+ \label{eq:onset}
+\end{equation}
+Thus $L$ multiplies $(\beta-\beta_c)^3$ in the difference between the annealed and the local scalar variational values on the glass side. The interpretation for the quantum pressure on that side requires the representation in \textup{[\BookPlace{P117-t1.3}{P117}, Corollary 1.3]}. The crossing calculation uses no such representation.
+
+All terminating decimals are exact rationals. Sections~\ref{sec:contract}--\ref{sec:dual} use the scalar results in \textup{[\BookPlace{P221-s2}{P221}, Sections 2--6]}. Sections~\ref{sec:fock}--\ref{sec:finite} give a finite calculation with the two files \checker\texttt{.py} and \checker\texttt{.cpp}. The estimates hold for the full time interval, including the endpoints.
+
+\section{Residual estimates and arbitrary precision}\label{sec:contract}
+
+For $q\ge0$ in $\cH$, let $B_q=\mathrm DT(q)$. We use pointwise nonnegativity almost everywhere. In particular we allow inputs outside the class of spectral probability mixtures.
+
+\begin{lemma}\label{lem:derivatives}
+For $q\ge0$, $Z(q)>0$, $0\le T(q)\le1$ and
+\begin{align}
+ -\id\preceq B_q\preceq .326\,\id,\qquad
+ PB_qP\preceq .272\,\id \quad\text{on }P\cH ,\label{eq:B}\\
+ \|\mathrm D^2 T(q)\|\le 13.5,\qquad
+ \|\mathrm D^3 T(q)\|\le87.75 .\label{eq:derivs}
+\end{align}
+The first inequality in \eqref{eq:B} acts on all of $\cH$. Derivative norms are operator norms of multilinear maps with values in $\cH$.
+\end{lemma}
+\begin{proof}
+In the positive interchange expansion of \textup{[\BookPlace{P221-s2}{P221}, Section 2]}, $T(q)(t)$ is the probability that two times at separation $t$ lie on the same loop. The two upper bounds and self-adjointness are \textup{[\BookPlace{P221-t1.2}{P221}, Theorem 1.2]}. For the lower bound use the exact Hessian of \textup{[\BookPlace{P221-t2.1}{P221}, Lemma 2.1]}. Its only possibly negative term at $f$ is $-2\E\sum_i\ip{f_i}{C_i f_i}$, where $f_i$ restricts $f(t-u)$ to pairs on loop $i$ and $C_i$ integrates over pairs that alternate with a prescribed pair on that loop. On a loop of length $x$, a chord cutting lengths $l$ and $x-l$ has row integral $2l(x-l)\le x^2/2$. By symmetry the operator norm is at most $x^2/2\le1/2$, and $\sum_i\|f_i\|^2\le\|f\|^2$.
+
+For either $Z$ or the numerator defining $T$, the $j$th derivative at $q$, divided by $Z(q)$, has modulus at most $(3/2)^j\prod_i\|f_i\|$ for directions $f_i\in\cH$. Each derivative inserts one more pair. In the interchange expansion of the remaining pairs the normalized trace on each loop is bounded by one, since the inserted matrices are unitary. Integrating the absolute values of the inserted kernels gives the assertion by $\|f_i\|_1\le\|f_i\|$. The estimate is uniform in the external times. Writing $N$ for the marked numerator, the product rule applied to $N=ZT$ bounds the $j$th derivative of $T$ by $(3/2)^j M_j$ where $M_0=1$ and
+\begin{equation*}
+ M_j=1+\sum_{k=1}^j\binom jk M_{j-k}.
+\end{equation*}
+This gives $M_1=2$, $M_2=6$ and $M_3=26$. All these differentiations are justified by the locally convergent ordered series in \textup{[\BookPlace{P221-s2}{P221}, Section 2]}.
+\end{proof}
+
+Write
+\begin{equation*}
+ c_g=1-.326\la,\qquad d_g=1-.272\la,\qquad D_g(q)=\la T(q)-q .
+\end{equation*}
+For $0<g\le7/4$ both constants are positive.
+
+\begin{proposition}\label{prop:residual}
+On the closed nonnegative cone in $\cH$, the map
+\begin{equation}
+ q\longmapsto q+\tfrac25 D_g(q)
+ \label{eq:iteration}
+\end{equation}
+is a contraction with constant $1-2c_g/5$. There is a unique fixed point there and it is $q_g$. For every $q$ in that cone,
+\begin{equation}
+ \|q_g-q\|\le\frac{\|D_g(q)\|}{c_g},\qquad
+ 0\le V(4g)-\Phi_g(q)\le\frac{3\|D_g(q)\|^2}{4\la c_g}.
+ \label{eq:residual}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The derivative in \eqref{eq:iteration} lies between $(1-2(1+\la)/5)\id$ and $(1-2c_g/5)\id$. The upper endpoint dominates the absolute value of the lower one through $g=7/4$. Integrating along segments proves contraction. Nonnegativity follows from the formula for $T$. The fixed point in \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]} belongs to this cone. For a trial $q$ put $e=q_g-q$ and
+\begin{equation}
+ \cA=\id-\la\int_0^1 B_{q+t e}\dd t .
+ \label{eq:averaged}
+\end{equation}
+Then $D_g(q)=\cA e$ and $\cA\succeq c_g\id$. Also $\nabla\Phi_g(q)=3D_g(q)/(2\la)$ by the trace derivative, so $\nabla^2\Phi_g\preceq-3c_g\id/(2\la)$. Taylor's inequality at the stationary point gives the lower bound on the value difference. At $q$, maximize the upper quadratic in the displacement to get the other bound.
+\end{proof}
+
+\subsection{A terminating scheme for any prescribed accuracy}\label{sec:algorithm}
+For rational $g$ all iterates may be approximated uniformly by even rational polynomials on $[0,1]$. Start from zero. At a nonnegative polynomial input take a rational bound $R$ on its supremum, for instance the sum of absolute monomial coefficients. Through order $J$ both the numerator and denominator of $T$ are computable by rational arithmetic. At fixed ordering of all the integrated times and $0,t$, each time difference modulo one is affine. Integrate polynomials by successive integration over the two ordered simplexes on either side of $t$. The omitted terms of either series have absolute value bounded by
+\begin{equation*}
+ 2\sum_{j>J}\frac{(3R/2)^j}{j!}.
+\end{equation*}
+After the ratio of consecutive terms is below one a geometric bound suffices. The denominator is at least $2\exp(-\bar q/2)$ by the configuration with no swaps in the interchange expansion. This proves that one can approximate one step to any prescribed uniform error. Average the approximation at $t,1-t$ and add its error bound to preserve nonnegativity. The extra error is at most the same bound.
+
+For a total per-step error at most $a$, the distance to $q_g$ after $n$ steps is at most $\la(1-2c_g/5)^n+5a/(2c_g)$, since $\|q_g\|\le\la$. This gives arbitrary precision for $\bar q_g-g$ and for $V(4g)$ by \eqref{eq:residual}. To enclose $g_c$, start with the crossing interval of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. At the two trisection points refine both enclosures until at least one sign is decided. At most one point can be a zero. Update the interval using a decided sign. Each step terminates and reduces the length by at least one third. Even if the crossing is rational, there is no comparison with zero that must be resolved at equality.
+
+The same procedure computes $V(\beta_c)$ by continuity with an explicit modulus. At a stationary point the derivative of \eqref{eq:definitions} is
+\begin{equation}
+ V'(\beta)=\frac{3\|q_g\|^2}{8g^3}\le\frac{3g}8 .
+ \label{eq:Vprime}
+\end{equation}
+The formula follows by differentiating $\Phi_g$ at fixed $q_g$ and multiplying by $1/4$. In what follows we use a faster calculation at just three nearby inputs.
+
+\section{A test direction for the scalar mean}\label{sec:dual}
+
+Fix nonnegative $q$, a direction $u$ with $\bar u=1$ and $h>0$ such that $q\pm hu\ge0$. Put $M=\bar q$. Tildes denote polynomials supplied by the finite calculation. For the five quantities $q,u,T(q),T(q+hu),T(q-hu)$ use approximations $\widetilde q,\widetilde u,\widetilde T,\widetilde T_+,\widetilde T_-$ with respective norm errors bounded by $a_q,a_u,a_T,a_+,a_-$. Write
+\begin{align}
+ \widetilde D_g&=\la\widetilde T-\widetilde q,\qquad
+ \widetilde C_g=\widetilde u-\la\frac{\widetilde T_+-\widetilde T_-}{2h},\qquad U=\|\widetilde u\|+a_u,\nonumber\\
+ a_D&=\la a_T+a_q,\qquad
+ R=\|\widetilde D_g\|+a_D,\qquad E=R/c_g,\nonumber\\
+ a_C&=a_u+\la\left(\frac{a_++a_-}{2h}+\frac{87.75}{6}h^2 U^3+\frac{13.5}2 E U\right).
+ \label{eq:approxs}
+\end{align}
+Upper bounds on norms may be used throughout.
+
+\begin{lemma}\label{lem:sign}
+Let $m_C=\overline{\widetilde C_g}$. Then
+\begin{align}
+ \left|m_C(\bar q_g-g)-N_g\right|&\le J_g,\nonumber\\
+ N_g&=\ip{\widetilde u}{\widetilde D_g}-m_C(g-M),\qquad
+ J_g=U a_D+a_u R+(\|P\widetilde C_g\|+a_C)E .
+ \label{eq:sign}
+\end{align}
+Consequently $m_C>0$ and $|N_g|>J_g$ certify the sign of $\eps(4g)$.
+\end{lemma}
+\begin{proof}
+The centered difference for $B_q u$ has error at most $87.75h^2U^3/6$ by \eqref{eq:derivs}. The distance from $q$ to $q_g$ is at most $E$ by \eqref{eq:residual}, and averaging the bound $13.5tEU$ on the segment in \eqref{eq:averaged} costs $13.5 EU/2$. Therefore $\|\cA u-\widetilde C_g\|\le a_C$. Use self-adjointness to write $\ip{u}{D_g(q)}=\ip{\cA u}e$. The error in replacing the left side by $\ip{\widetilde u}{\widetilde D_g}$ is at most $U a_D+a_uR$. On the right, replacing $\cA u$ by the constant $m_C$ costs at most $(a_C+\|P\widetilde C_g\|)E$. Since $\bar e=\bar q_g-M$, this proves \eqref{eq:sign}.
+\end{proof}
+
+\subsection{Estimates at the crossing}\label{sec:slope}
+Suppose $a<g_c<b$ and $a<M<b$. In this subsection write $q_*=q_{g_c}$, $l=a^2$, $l'=b^2$ and $l_0=M^2$. Put
+\begin{align*}
+ R_*&=\max_{g=a,b}\|\widetilde D_g\|+l'a_T+a_q,
+ & R_P&=\max_{g=a,b}\|P\widetilde D_g\|+l'a_T+a_q,\\
+ j&=\max(M-a,b-M),
+ & E_P&=(R_P+l'j)/d_b,\qquad E_*=E_P+j .
+\end{align*}
+By convexity in $g^2$, $R_*,R_P$ bound the full and projected residuals at $g_c$. The equation $\bar q_*=g_c$ gives $|\overline{q_*-q}|\le j$. Apply $P$ to $D_{g_c}(q)=\cA(q_*-q)$ with \eqref{eq:averaged}. The operator $P\cA P$ on $P\cH$ is bounded below by $d_b\id$, and $\|P\cA 1\|\le l'$ since $\|B_q\|\le1$. Thus $\|P(q_*-q)\|\le E_P$ and $\|q_*-q\|\le E_*$. In particular
+\begin{equation}
+ \log Z(q)-\frac{3\|q\|^2}{4l}\le V(\beta_c)\le
+ \log Z(q)-\frac{3\|q\|^2}{4l'}+\frac{3 R_*^2}{4l c_b}
+ \label{eq:value}
+\end{equation}
+by \eqref{eq:residual}. In \eqref{eq:Vprime} use $\|q_*\|^2=g_c^2+\|P q_*\|^2$ and $|\|Pq_*\|-\|P\widetilde q\||\le E_P+a_q$.
+
+For the susceptibility slope set $A_*=\id-g_c^2 B_{q_*}$, $v=P A_*u$ and $R_0=(P A_*P)^{-1}$ on $P\cH$. Then
+\begin{align}
+ y&:=\ip1{A_*^{-1}q_*}
+   =\frac{\ip u{q_*}-\ip v{R_0Pq_*}}{\ip u{A_*u}-\ip v{R_0v}},\nonumber\\
+ \eps'(\beta_c)&=\frac{2y/g_c-1}{4g_c}.
+ \label{eq:slope}
+\end{align}
+Indeed $A_*^{-1}q_*=yu+R_0(Pq_*-yv)$ since $\bar u=1$. Pair its equation with $u$. The denominator is the quadratic form of $A_*$ at $u-R_0v$, of mean one, so it is positive. Differentiation in $g$ of $q_g=g^2T(q_g)$ gives $A_*q'_{g_c}=2q_*/g_c$, proving the last equality.
+
+For use in \eqref{eq:slope} let $C=\widetilde C_M$. By the proof of Lemma~\ref{lem:sign},
+\begin{equation*}
+ \|A_*u-C\|\le a_*:=a_u+\max(l'-l_0,l_0-l)U+
+ l_0\left(\frac{a_++a_-}{2h}+\frac{87.75}{6}h^2U^3+13.5E_*U\right) .
+\end{equation*}
+Here $B_{q_*}$ is evaluated at an endpoint of the segment, which removes the factor $1/2$ in its error. Since $\|R_0\|\le 1/d_b$, write $w=\|P C\|+a_*$ and bound the numerator $Y$ and denominator $H$ of $y$ in \eqref{eq:slope} by
+\begin{align}
+ |Y-\ip{\widetilde u}{\widetilde q}|
+ &\le a_u\|\widetilde q\|+U(a_q+E_*)+w(\|P\widetilde q\|+a_q+E_P)/d_b ,\nonumber\\
+ -w^2/d_b-\Delta_H\le H-\ip{\widetilde u}C&\le\Delta_H,\qquad
+ \Delta_H=a_u\|C\|+Ua_* .
+ \label{eq:slopeerr}
+\end{align}
+These estimates only require positive definiteness on the zero-mean space and the sign of the resulting lower bound on the denominator.
+
+Finally put $B_{00}(q)=\ip1{B_q1}$. The loop representation of \textup{[\BookPlace{P221-s2}{P221}, Section 2]} gives $\phi(q,h)-\phi(q,0)=\log\E\exp(|h|X)$ for a random signed sum $X$ of loop lengths, with
+\begin{equation*}
+ \E X^2=\overline{T(q)},\qquad B_{00}(q)=\tfrac56\E X^4-\tfrac32(\E X^2)^2 .
+\end{equation*}
+Indeed each loop in a constant field has its trace multiplied by the hyperbolic cosine of the field magnitude times its length. The fourth directional cumulant on any unit axis is $K=\frac65(B_{00}(q)-(\E X^2)^2)$. Isotropy gives the fourth derivative tensor as $K/3$ times the sum of the three Kronecker pairings. The squared norm of this sum is $45$. Therefore
+\begin{equation}
+ \rho=\tfrac65g_c^5(g_c^{-2}-B_{00}(q_*))^2,\qquad
+ |B_{00}(q_*)-B_{00}(q)|\le13.5 E_* .
+ \label{eq:rho}
+\end{equation}
+
+\section{A finite oscillator approximation with explicit tails}\label{sec:fock}
+
+\subsection{The ordered trace}
+We compute the inputs to Section~\ref{sec:dual} for kernels of the form
+\begin{equation}
+ q(t)=s+\sum_{j=1}^m b_j C_{\omega_j}(t),\qquad
+ C_\omega(t)=\frac{\cosh((1/2-t)\omega)}{\sinh(\omega/2)},\qquad
+ s>0,\quad b_j,\omega_j>0 .
+ \label{eq:trial}
+\end{equation}
+The mean is $s+2\sum_j b_j/\omega_j$. The oscillator expansion is the real version of the construction in \textup{[\BookPlace{O062-s2}{O062}, Section 2]}. We need bounds on both the partition function and the marked trace, including the derivative in $s$.
+
+Take one oscillator for each pair $j,\alpha$, where $1\le\alpha\le3$. In a single number basis indexed by $n\ge0$ let $a|n\rangle=\sqrt n\,|n-1\rangle$, zero at $n=0$, and $N=a^*a$. Use $N_j=\sum_\alpha N_{j\alpha}$. A finite downward closed set $D\subset\N_0^m$ restricts the vector of occupations $(N_1,\ldots,N_m)$, with all three individual occupations allowed at each given total. On the spin and oscillator space take the compression $H_D(z)$ of
+\begin{equation}
+ H(z)=-\sum_j\omega_j N_j+z\sigma^3+
+       \sum_{j,\alpha}\sqrt{b_j}\sigma^\alpha(a_{j\alpha}+a_{j\alpha}^*) .
+ \label{eq:matrix}
+\end{equation}
+Put
+\begin{equation*}
+ Z_D(z)=\Tr e^{H_D(z)},\qquad
+ K_D(z,t)=\tfrac13\sum_{\alpha=1}^3
+ \Tr e^{(1-t)H_D(z)}\sigma^\alpha e^{tH_D(z)}\sigma^\alpha .
+\end{equation*}
+Let $z=\sqrt{s}|G|$ with $G$ a standard Gaussian vector in $\R^3$. A common rotation of spin axes and oscillator coordinates preserves the restriction to $D$. On each oscillator triplet this follows by taking the symmetric tensor powers of the coordinate rotation on the eigenspaces of $N_j$. A spin rotation acts by conjugation on Pauli matrices. Consequently $Z_D,K_D$ are even in $z$ and their averages are the traces with vector field $\sqrt{s}G$, using the average over the three external axes for $K_D$.
+
+We state the limiting identities in unnormalized oscillator coordinates. Write
+\begin{equation}
+ Z_0=\prod_j(1-e^{-\omega_j})^{-3},\qquad
+ Z_{\rm abs}=Z_0\exp\Big(3\sum_j b_j/\omega_j\Big),\qquad
+ \cZ=Z_0Z(q),\quad \cK(t)=\cZ T(q)(t).
+ \label{eq:normalization}
+\end{equation}
+Expand each finite trace by Duhamel's formula around the diagonal oscillator term and the field. Words in the oscillator coordinates are sums over paths of occupation increments and decrements. The scalar weights in the Cartesian number basis are nonnegative. If the Pauli matrices are dropped and the field removed, the full sum on unrestricted closed paths is $Z_{\rm abs}$. In the spin trace the absolute value of the spin factor is at most $2\cosh z$, even with the two extra marks, by Schatten H\"older with the reciprocal gap lengths as exponents. Zero gaps use operator norm.
+
+For completeness, before summing over interaction words, a fixed free oscillator word has absolutely convergent number sums since its weights are bounded by a polynomial in the initial number times a geometric sequence. The free normalized trace of $aY$ equals that of $[a,Y]$ divided by $1-e^{-\omega}$ by cyclicity, and for $a^*Y$ the denominator is $1-e^\omega$. Commuting the first letter of an ordered product of $e^{-\omega t}a+e^{\omega t}a^*$ through the others therefore pairs it with each later letter with covariance $C_\omega(t-u)$ for $t\ge u$. Different oscillators have zero mixed contraction. Induction gives the pairing rule. For the scalar sum this gives $Z_{\rm abs}$ because $\int C_\omega=2/\omega$. In particular the majorant above is summable, justifying the full path expansion by finite cutoffs. For the vector field, expand its propagators as ordered insertions and use the ordinary Gaussian pairing rule. This rearrangement is absolutely convergent after bounding the field expansion by $\exp(\sqrt{s}\sum_\alpha |G_\alpha|)$ and the oscillator sum by $Z_{\rm abs}$. The two types of pairs give the kernel in \eqref{eq:trial}. The number of listings of $j$ unordered pairs is $2^j j!$, producing exactly the ordered series defining $Z(q)$ with weight $q/2$ per pair and factor $1/j!$. Rotation invariance before taking the trace average over axes gives the asserted marked numerator. Thus the unrestricted Gaussian averages equal $\cZ,\cK(t)$.
+
+\subsection{Paths that leave the occupation set}\label{sec:tail}
+
+For each group $j$ set $r=e^{-\omega_j}$, $A=3 b_j(1-r)/\omega_j^2$ and define numbers $p_{j,n}$ and $a_{j,n}$ by
+\begin{align}
+ p_j(x)&=\sum_{n\ge0}p_{j,n}x^n
+   =\left(\frac{1-r}{1-rx}\right)^3
+    \exp\left(A\frac{x-1}{1-rx}\right),\nonumber\\
+ \sum_{n\ge0} a_{j,n}x^n&=\frac{\omega_j A}{1-rx}p_j(x).
+ \label{eq:paths}
+\end{align}
+For a coordinate vector $e_j$ put
+\begin{equation}
+ \theta=1-\sum_{n\in D}\prod_j p_{j,n_j}
+    +\sum_{\substack{n\in D,\ j\\ n+e_j\notin D}}
+          a_{j,n_j}\prod_{i\ne j}p_{i,n_i}.
+ \label{eq:theta}
+\end{equation}
+
+\begin{lemma}\label{lem:cut}
+For either trace $\cZ$ or $\cK(t)$ the error of the Gaussian average restricted to $D$ is bounded by
+\begin{equation}
+ E_D=2(1+s)e^{s/2} Z_{\rm abs}\theta .
+ \label{eq:cut}
+\end{equation}
+For its derivative in $s$, the bound is $E_D((3+s)/(2(1+s))+3/s)$.
+\end{lemma}
+\begin{proof}
+Normalize the scalar closed path weights by $Z_{\rm abs}$. Independent oscillator groups give independent occupation paths on this circle. This follows either by factoring the time-ordered integrals over groups, or by summing all interlacings of their separate ordered words. The first series in \eqref{eq:paths} gives the generating function for the group occupation at a fixed time. The second gives the expected number of upward jumps with a specified group occupation immediately before the jump.
+
+To check these facts, take a single scalar mode, abbreviate $\omega=\omega_j$, $\xi=\sqrt{b_j}$ and write $H=-\omega N+\xi(a+a^*)$. For $0\le t\le1$ put $r_t=e^{-\omega t}$, $u_t=\xi(1-r_t)/\omega$ and $v_t=\xi^2(\omega t-1+r_t)/\omega^2$. Then
+\begin{equation*}
+ e^{tH}=e^{v_t} e^{u_t a^*} r_t^N e^{u_t a}.
+\end{equation*}
+This identity holds coefficient by coefficient in $\xi$ in the number basis. Differentiate the right side using $[a,a^*]=1$, $u_t'+\omega u_t=\xi$, $u_t'=r_t\xi$ and $v_t'=\xi u_t$. The initial condition is the identity and the derivative is left multiplication by $H$. The resulting coefficient recursion is the ordered expansion. For $0\le x\le1$, summing the diagonal elements at $t=1$ gives
+\begin{equation*}
+ \Tr x^N e^H
+ =e^{v_1}\sum_{n\ge k\ge0} x^n\binom nk\frac{u_1^{2k}}{k!}r^{n-k}
+ =\frac{e^{v_1}}{1-rx}\exp\left(\frac{u_1^2 x}{1-rx}\right).
+\end{equation*}
+The diagonal sums have nonnegative terms, and this formula gives convergence at $x=1$. Normalize at one and cube for the triplet to obtain $p_j(x)$.
+
+Marking an upward jump of one mode contributes $\xi\Tr x^N e^H a^*$, with unit total time for the marked jump by cyclicity. Indeed the contribution starting immediately before the marked jump at number $n$ is $x^n\xi\sqrt{n+1}\langle n|e^H|n+1\rangle$. The factored formula gives $e^H a^*=(r a^*+u_1)e^H$. In the trace the first term gains the factor $x$ on cycling $a^*$, so the ratio to the unmarked trace is $\xi u_1/(1-rx)$. The calculation holds first coefficient by coefficient in $x$ and extends to $x=1$ by nonnegativity. Summing over the three choices proves the second formula in \eqref{eq:paths}. At a marked jump the other groups have their ordinary fixed-time laws by independence and time translation invariance.
+
+A discarded path either starts outside $D$ or has a first exit from $D$. Since $D$ is downward closed, this exit is an upward jump. The probability of a discarded path is therefore at most \eqref{eq:theta}. Average the spin bound $2\cosh z$ using $\E\cosh z=(1+s)e^{s/2}$ to prove \eqref{eq:cut}. To differentiate the field integral in $s$ use the score
+\begin{equation}
+ W_s(z)=\frac{z^2/s-3}{2s}.
+ \label{eq:score}
+\end{equation}
+This is justified by the Gaussian tail and the same $2\cosh z$ bound locally uniformly for $s>0$. Since $|W_s(z)|\le W_s(z)+3/s$, averaging with the extra absolute factor costs at most the factor in the statement.
+\end{proof}
+
+The coefficients in \eqref{eq:paths} require no numerical transform. With the group subscript suppressed, $p_0=(1-r)^3 e^{-A}$, $a_0=\omega_j A p_0$, and logarithmic differentiation gives
+\begin{equation*}
+ n p_n=\sum_{i=1}^n p_{n-i}\big(3r^i+A(1-r)i r^{i-1}\big),
+ \qquad a_n=\omega_j A p_n+r a_{n-1}.
+\end{equation*}
+Every term on the right is nonnegative. Use lower endpoints of the $p_n$ in the subtracted term of \eqref{eq:theta} and upper endpoints in the added terms.
+
+\section{Certification of the finite traces}\label{sec:finite}
+
+\subsection{Gaussian averaging}\label{sec:quadrature}
+Use nine nonnegative proposed field magnitudes $z_i$ and positive weights $w_i$. The proposals come from generalized Gauss--Laguerre quadrature with parameter $1/2$ in $z^2/(2s)$. Round the magnitudes in units of $2^{-44}$ and the weights in units of $2^{-64}$. The proof uses only the resulting rational numbers and checks them directly.
+
+For either $Z_D$ or $K_D$ at a fixed $t$, the coefficient of $z^j$ in the Taylor series at zero has modulus at most $Z_D(0)/j!\le2Z_{\rm abs}/j!$. Indeed Duhamel differentiation inserts $j$ Pauli matrices of norm one. The ordered simplex has volume $1/j!$ even when split by the fixed marks. Schatten H\"older bounds every integrand by $Z_D(0)$. Odd coefficients vanish by rotation. Thus, for $W=1$ or $W=W_s$, a bound on the quadrature error is $2Z_{\rm abs}\Gamma(W)$ with
+\begin{equation}
+ \Gamma(W)=\sum_{k\ge0}\left|m_k(W)-\sum_i w_i W(z_i)\frac{z_i^{2k}}{(2k)!}\right|,
+ \qquad m_k(1)=(2k+1)\frac{(s/2)^k}{k!},\quad
+ m_k(W_s)=\frac{k}{s}m_k(1).
+ \label{eq:quad}
+\end{equation}
+The moment formulas follow from the radial Gaussian law and its derivative. For $K=30$ use rational arithmetic through $k=K$. Bound the rest by the sum of the two tails taken separately, with absolute values of the nodal weights including $W$. Each tail is bounded by its first term divided by one minus the respective ratio bound
+\begin{equation*}
+ r_0=\frac{s(2K+5)}{2(K+2)(2K+3)},\qquad
+ r_1=r_0\frac{K+2}{K+1},\qquad
+ r_2=\frac{\max_i z_i^2}{(2K+3)(2K+4)} .
+\end{equation*}
+Here $r_0,r_1$ refer to the true moments at $1,W_s$ and $r_2$ to the proposed nodes. The script checks that all three are strictly below one.
+
+\subsection{Real symmetric blocks}\label{sec:blocks}
+Use $a_0=a_3$ and $a_\pm=(a_1\mp\ii a_2)/\sqrt2$ within each triplet, suppressing the group index. With $\sigma_\pm=(\sigma^1\pm\ii\sigma^2)/2$, the interaction for that group divided by $\sqrt{b_j}$ becomes
+\begin{equation*}
+ \sigma^3(a_0+a_0^*)+
+ \sqrt2\big(\sigma_+(a_++a_-^*)+\sigma_-(a_-+a_+^*)\big).
+\end{equation*}
+The basis now has spin sign $a\in\{-1,1\}$ and occupations $n_{j0},n_{j+},n_{j-}$. The integer
+\begin{equation*}
+ k=a+2\sum_j(n_{j+}-n_{j-})
+\end{equation*}
+is preserved. Each real block has diagonal $az-\sum_j \omega_j N_j$, where $N_j$ denotes the sum of its three occupation numbers. The transitions increasing the longitudinal occupation by one have entries $a\sqrt{b_j(n_{j0}+1)}$. When $a=1$ the spin may flip while increasing $n_{j+}$ with entry $\sqrt{2b_j(n_{j+}+1)}$. When $a=-1$ the analogous transition increases $n_{j-}$. Use each edge and its transpose when the new occupations stay in $D$. The row degree off the diagonal is at most $4m=12$ in our calculation. Within each block the spin sign is sorted first, followed by the occupation list. The raising operator $\sigma_+$ maps the spin-minus part of block $k$ onto the spin-plus part of block $k+2$ in the same order, as checked in the script.
+
+\subsection{Residual tests for the eigensystems}\label{sec:eigen}
+Let $Q=2^{44}$. The field and frequencies are multiples of $1/Q$. Replace each square root in the off-diagonal entries by its lower multiple of $1/Q$ using an integer square root before multiplication by its sign. Write $H'$ for the resulting matrix. Its error in operator norm is at most $12/Q$ by the row sums. For each block propose a matrix $U$ of eigenvectors in units of $2^{-52}$ and a diagonal $E$ of eigenvalues in units of $1/Q$. The following tests use exact integer products:
+\begin{align}
+ \|U\topT U-\id\|_{\rm F}&\le\delta=2^{-42},\qquad
+ \|H'U-UE\|_{\rm F}\le\gamma=2^{-35},\nonumber\\
+ \max_i\sum_j |H'_{ij}|&\le128,\qquad \|E\|_{\op}\le128 .
+ \label{eq:tests}
+\end{align}
+In particular the bounds with operator norm on the left also hold for the direct sum over blocks. Use the direct sums below.
+
+Let $O$ be the orthogonal factor in the polar decomposition of $U$. The singular values of $U$ give $\|U-O\|_{\op}\le\delta$. Consequently
+\begin{equation}
+ \|H_D(z)-OEO\topT\|_{\op}\le\eta:=12/Q+\gamma+256\delta<2^{-33}.
+ \label{eq:eta}
+\end{equation}
+For either trace the error of replacing $H_D(z)$ by $OEO\topT$ is at most $2\eta Z_E$, where $Z_E=\sum_i e^{E_i}$. In fact along the segment the derivative in this replacement is bounded by $\eta$ times the unmarked trace by Duhamel insertion and Schatten H\"older. The unmarked trace is at most $e^\eta Z_E$ by the eigenvalue perturbation bound. In the marked trace in the diagonal basis also replace each $O\topT\sigma^\alpha O$ by $U\topT\sigma^\alpha U$. This costs at most $5\delta Z_E$ in total, since the change of each mark has norm at most $\delta(1+\sqrt{1+\delta})$ and the two norms before and after are bounded by $1$ and $1+\delta$.
+
+\subsection{Positive coefficients of the marked trace}\label{sec:positive}
+Use $x=1-2t$. Let $G_E(x)$ be the resulting marked trace with the proposed $U$. Set $S=U\topT\sigma^3 U$ and $X=U\topT\sigma_+ U$. All matrices in these products are real. The contribution to $3G_E(x)$ from the third axis is
+\begin{equation}
+ \sum_i S_{ii}^2 e^{E_i}+
+ 2\sum_{i<j}S_{ij}^2 e^{(E_i+E_j)/2}
+      \cosh\left(\frac{E_i-E_j}2 x\right).
+ \label{eq:spectral}
+\end{equation}
+The first two axes together contribute
+\begin{equation*}
+ 4\sum_{i,j} X_{ij}^2 e^{(E_i+E_j)/2}\cosh\left(\frac{E_i-E_j}2 x\right).
+\end{equation*}
+Indeed the cross terms between $X$ and $X\topT$ cancel in the sum over the two axes. Only the same blocks enter $S$, and $X$ uses the adjacent blocks described in Section~\ref{sec:blocks}.
+
+Suppose $L_i\le Z_E\le H_i$ at a quadrature node $i$. Take any polynomial $P_i(x)$ with nonnegative coefficients bounded term by term by those of $G_E$ in the powers $x^{2k}$. Then for $|x|\le1$,
+\begin{equation}
+ 0\le G_E(x)-P_i(x)\le M_i:=(1+\delta)^2 H_i-P_i(1).
+ \label{eq:massgap}
+\end{equation}
+Indeed the difference is a nonnegative series in $x^2$. At $x=1$ the bound $G_E(1)\le(1+\delta)^2 Z_E$ follows from the norms of the marks. Thus a single endpoint evaluation accounts for every omission and every downward rounding in the marked series.
+
+\subsection{Integer operations}\label{sec:integers}
+We specify the arithmetic producing $L_i,H_i,P_i$. The C++ checker uses signed and unsigned $128$-bit integers. It reads the block entries and proposed eigensystems as signed $64$-bit words from the Python script. The floating point eigensystem proposals are used only after \eqref{eq:tests}. In particular no lower bound on a gap between eigenvalues is required.
+
+In these tests the block size is checked to be at most $4096$ and the proposed vector entries at most two in absolute value. On the integer scales the absolute sums for any vector dot product are at most $2^{118}$. For a residual entry the absolute sum is at most $2^{105}$ by the row and diagonal bounds in \eqref{eq:tests}. The Gram and matrix residual entries have scales $2^{104}$ and $2^{96}$. Before squaring require their absolute integer numerators to be at most $2^{62}$ and $2^{61}$, respectively. The sums of squares are tested after each addition against $2^{124}$ and $2^{122}$, counting off-diagonal Gram entries twice. These tests leave room for each next addition.
+
+For nonnegative lower bounds, represent a positive number by $m 2^e$ with $2^{62}\le m<2^{63}$ and $e$ integral. Allow zero separately. Normalize by shifting the leading bit and discarding lower bits if necessary. A normalization loses at most the fraction $u=2^{-62}$ of a positive exact input. A product uses the integer product of mantissas, less than $2^{126}$, and another normalization.
+
+For an eigenvalue $E_i\in[-128,128]$ use
+\begin{equation*}
+ e^{E_i/2}=\left(e^{(E_i+128)/512}\,e^{-1/4}\right)^{256}.
+\end{equation*}
+At $y=(E_i+128)/512\in[0,1/2]$ take terms $0$ through $18$ of the exponential, starting with one. After each multiplication by $y/j$ round the new term down to a multiple of $u$. The integer product for this recurrence is at most $2^{114}$ before division. Each term loses at most $2u$ in absolute value by induction. The tail is at most $2^{-19}/(19!(1-1/40))$. For $e^{-1/4}$ the checker uses $3591584682430698960\,u$ as the lower multiple of $u$, verified by the alternating sums through degrees $19$ and $20$. The relative loss there is at most $2u$. The product of the two factors uses the normalization above. Each succeeding squaring replaces a relative loss bound $l$ by $2l+u$. The script checks that after nine squarings, giving $e^{E_i}$, the total relative loss is below $10^{-12}$. Round each resulting term down in units of $2^{-76}$ and sum for $L_i$. With total dimension $n$ take
+\begin{equation*}
+ H_i=(L_i+n 2^{-76})/(1-10^{-12}).
+\end{equation*}
+
+Compute $S_{ij}$ and $X_{ij}$ by exact dot products on the indicated spin subspaces, then normalize their absolute values downward. In \eqref{eq:spectral} and the other two axes all multiplications use the lower arithmetic just described. For the series of each hyperbolic cosine use the square of the half difference of the eigenvalues and the reciprocals of $(2k-1)(2k)$ rounded down in units of $2^{-110}$ before normalization. Keep powers through $x^{100}$ at most. Terms of a series may also be dropped once they are below $2^{-76}$ and decreasing. Accumulate each contribution to each coefficient in units of $2^{-76}$ by rounding down, and divide the resulting coefficients by three to give $P_i$. Both here and in $L_i$ a nonnegative shift of a normalized mantissa is checked to be at most $62$, and after addition each sum must be below $2^{125}$. Thus the next addition fits in $128$ bits. The fixed number of normalizations and products keeps all signed exponents within $32$ bits. For example the initial exponents have modulus below $200$, one multiplication increases the sum of the two absolute bounds by at most $63$, and at most nine successive squarings are followed by at most $110$ further products with the stated factors. Formula \eqref{eq:massgap} applies to the computed polynomial.
+
+\subsection{Final enclosures}\label{sec:aggregation}
+Let $W$ stand for either $1$ or $W_s$ and use $\cZ_W,\cK_W$ for the exact quantities, with the score denoting differentiation in $s$. Form the rational number and polynomial
+\begin{equation*}
+ L_W=\sum_i w_iW(z_i)L_i,\qquad P_W=\sum_i w_iW(z_i)P_i .
+\end{equation*}
+Let $E_D(W)$ be the bound of Lemma~\ref{lem:cut} for the corresponding case and put $E(W)=E_D(W)+2Z_{\rm abs}\Gamma(W)$. The preceding estimates prove
+\begin{align}
+ |\cZ_W-L_W|&\le e_Z(W):=E(W)+\sum_i w_i|W(z_i)|(H_i-L_i+2\eta H_i),\nonumber\\
+ |\cK_W-P_W|&\le e_K(W):=E(W)+\sum_i w_i|W(z_i)|\big(M_i+(2\eta+5\delta)H_i\big).
+ \label{eq:combined}
+\end{align}
+For the ordinary case $W=1$ write $L_1,P_1$. Use $L_1>e_Z(1)$, $\cK=\cZ T(q)$ and $|T(q)|\le1$. Then
+\begin{equation*}
+ \left|T(q)-P_1/L_1\right|\le(e_Z(1)+e_K(1))/L_1 .
+\end{equation*}
+The program further rounds each coefficient down in units of $2^{-136}$, adding $51\cdot2^{-136}$ to the error, to give $\widetilde T$ and $a_T$. From $Z(q)=\cZ/Z_0$ we also get an interval for $Z(q)$. To evaluate $B_{00}(q)$, use
+\begin{equation}
+ \left|B_{00}(q)-\frac{\overline{P_{W_s}}-\overline{\widetilde T}\,L_{W_s}}{L_1}\right|
+ \le \frac{e_K(W_s)+e_Z(W_s)+a_T|L_{W_s}|+e_Z(1)}{L_1}.
+ \label{eq:B00}
+\end{equation}
+Indeed differentiate $\overline{\cK}=\cZ\,\overline{T(q)}$ in $s$, noting that $\partial_s q=1$. Use $|B_{00}(q)|\le1$ from Lemma~\ref{lem:derivatives} when replacing $\cZ$ by $L_1$.
+
+For $q$ and $u$ approximate each $C_\omega$ by its first $51$ coefficients in $x^{2k}$ with lower rounding to multiples of $2^{-136}$. The omitted and rounded terms are bounded by the difference at $x=1$, as in \eqref{eq:massgap}. Multiply these errors by absolute coefficients of the modes, and include rounding of the final polynomial. The constant coefficients of $q$ and $u$ before expanding the modes are specified by their means. For all polynomials the mean of $x^{2k}$ is $1/(2k+1)$, so inner products and mean subtraction are rational operations. The upper bound on a norm is the next multiple of $2^{-136}$ after flooring the square root in these units. Subtracting one unit gives a lower bound.
+
+Other exponential bounds in the Python script use reduction to $0\le x\le1/2$ by halving, the Taylor sum through degree $40$ with a geometric bound on the positive tail beginning at degree $41$, and repeated squaring. Use reciprocals at negative arguments. The endpoints are rounded outwards on the same $2^{-136}$ grid. For the logarithm of a number in $(1,e^8)$ use $50$ bisections on $[0,8]$ by these exponential bounds. If the comparison is undecided because the exponential interval contains the argument, both endpoints exceed one in the tested case, and its width already bounds the error of the proposed logarithm.
+
+\section{Data and conclusions}\label{sec:data}
+
+Set $M=6.78835963/4$ and $h=1/1000$. For the three rows below choose $b_j=B_j/Q$, $\omega_j=F_j/Q$ and $h u_j=J_j/Q$, with $Q=2^{44}$. Take $q$ as in \eqref{eq:trial} with $s=M-2\sum_j b_j/\omega_j$ and set
+\begin{equation*}
+ u(t)=1+\sum_j u_j\big(C_{\omega_j}(t)-2/\omega_j\big).
+\end{equation*}
+\begin{center}
+\begin{tabular}{rrr}
+$B_j$ & $F_j$ & $J_j$\\ \hline
+20130876043247&75632519221099&$-4665984923$\\
+10863025883586&180784535646711&8872815318\\
+824492143490&352293712105019&784277951
+\end{tabular}
+\end{center}
+The inputs $q\pm hu$ have the same frequencies, coefficients $(B_j\pm J_j)/Q$ and means $M\pm h$. The static and mode coefficients of all three inputs are positive. The trial data were obtained by fitting a three-mode approximation to the scalar equation near a crossing, then choosing $u$ to reduce the zero-mean part of the linearized residual. The optimization is used only to supply trial numbers.
+
+The maximal occupation vectors for $q$ are
+\begin{align*}
+ &(0,1,3),\ (0,4,1),\ (1,0,3),\ (1,2,2),\ (1,5,0),\ (2,3,1),\ (3,1,2),\ (3,4,0),\\
+ &(4,2,1),\ (5,0,2),\ (5,3,0),\ (6,1,1),\ (7,0,1),\ (7,2,0),\ (8,1,0),\ (10,0,0).
+\end{align*}
+For each of $q\pm hu$ use
+\begin{align*}
+ &(0,0,3),\ (0,2,2),\ (0,5,0),\ (1,3,1),\ (2,1,2),\ (2,4,0),\ (3,0,2),\\
+ &(3,2,1),\ (4,3,0),\ (5,1,1),\ (6,0,1),\ (6,2,0),\ (7,1,0),\ (9,0,0).
+\end{align*}
+For each list take its downward closure, including all the indicated vectors. Run \texttt{python3 verify\_scalar\_fock.py} with assertions enabled, NumPy, SciPy and a C++17 compiler supporting \texttt{\_\_int128}. The Python script invokes \texttt{g++} on the adjacent C++ file. The following bounds are checked before passing to the sign and value tests.
+\begin{center}
+\begin{tabular}{lrrrrr}
+Input&$|D|$&Dimension&Largest block&Upper bound on $E_D$&Error in $T$\\ \hline
+$q$&79&10892&1580&$5.45\cdot10^{-9}$&$1.12\cdot10^{-9}$\\
+$q+hu$&62&6374&989&$8.24\cdot10^{-8}$&$1.18\cdot10^{-8}$\\
+$q-hu$&62&6374&989&$8.24\cdot10^{-8}$&$1.18\cdot10^{-8}$
+\end{tabular}
+\end{center}
+For each input $2Z_{\rm abs}\Gamma(1)<2\cdot10^{-13}$ and $\sum_i w_i M_i<2.2\cdot10^{-11}$. Also $a_q,a_u<2\cdot10^{-39}$. The central input satisfies
+\begin{equation*}
+ 13.81135333<Z(q)<13.81135336,\qquad
+ -.10550131<B_{00}(q)<-.10550129 .
+\end{equation*}
+The script carries the rational enclosures before rounding to the displayed bounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and \eqref{eq:onset}]
+In \eqref{eq:approxs} and \eqref{eq:sign}, both endpoints of the proposed interval for $\beta_c$ satisfy
+\begin{equation*}
+ m_C>1.29,\qquad R<1.66\cdot10^{-7},\qquad E<2.72\cdot10^{-6},
+ \qquad \|P\widetilde C_g\|+a_C<.000302 .
+\end{equation*}
+The rational comparisons for the sign are
+\begin{center}
+\begin{tabular}{crrr}
+$4g$&Sign $s_0$&Lower bound on $10^{12}s_0N_g$&Upper bound on $10^{12}J_g$\\ \hline
+$6.7883596$&$-1$&5840&4040\\
+$6.7883597$&$1$&12550&4040
+\end{tabular}
+\end{center}
+Lemma~\ref{lem:sign} gives strict opposite signs. Uniqueness in \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]} proves the bracket. Now take $a=6.7883596/4$ and $b=6.7883597/4$. The script applies \eqref{eq:value}, \eqref{eq:Vprime}, \eqref{eq:slope}--\eqref{eq:slopeerr} and \eqref{eq:rho} with outward rounding as above, checking \eqref{eq:cross}--\eqref{eq:onset} by strict rational comparisons.
+
+For the last claim of Theorem~\ref{thm:main}, the pressure inputs of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1 and Section 6]} give $p_N\to V$ on $[0,\beta_c]$ and $A=V$ on a neighborhood of $\beta_c$. Each $p_N$ is convex and differentiable since the exponent is linear in $\beta$ and the random matrix has integrable norm. For $x>0$ small, its derivative at $\beta_c$ lies between the left and right difference quotients at distance $x$. The left quotient tends to the one for $V$. On the right use $\limsup_N p_N(\beta_c+x)\le A(\beta_c+x)=V(\beta_c+x)$ by Jensen's inequality. Letting $x\downarrow0$ proves convergence of the derivatives without requiring convergence of the pressure above $\beta_c$.
+\end{proof}
+
+
+\end{document}

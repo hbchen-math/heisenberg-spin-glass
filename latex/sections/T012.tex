@@ -1,0 +1,155 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\title[A deterministic matrix product probe]{A polynomial-size deterministic matrix product probe for permutation-invariant trace tests}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T012}\par\smallskip
+{\raggedright\Large\bfseries A polynomial-size deterministic matrix product probe for permutation-invariant trace tests\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a deterministic polynomial-time construction of a density matrix of polynomial rank on $n$ qubits. Against any positive operator with permutation-invariant law it computes normalized trace with relative mean square error $O(n^{-20})$. The probe is specified by a matrix product state with logarithmically many idle qubits. It applies simultaneously to all squared polynomial norms of linear degree for the common-bond Heisenberg glass. The construction repeatedly compresses the probe as sites are appended, preserving the one- and two-copy permutation averages. The cost claim concerns construction of the probe alone.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Let $\tau=2^{-n}\Tr$, and let $P_\pi$ permute $n$ qubits. Set
+\[
+ u=2\lceil 40\log_2 n\rceil,\qquad r=2^u .
+\]
+A matrix product representation below gives a matrix $F_n$ with $2^n$ rows and $r$ columns. The state and its purification are
+\[
+ \rho_n=\frac{F_nF_n^*}{\Tr F_nF_n^*},\qquad
+ v_n=\frac{\sum_{a=1}^r (F_n e_a)\otimes |a\rangle}
+                 {\sqrt{\Tr F_nF_n^*}}.
+\]
+
+\begin{theorem}\label{th:probe}
+The tensors specifying $F_n$ of bond dimension at most $r$ and its normalization can be computed deterministically in polynomial bit complexity in $n$. For all sufficiently large $n$ and every nonzero positive semidefinite $A$ on the active qubits,
+\[
+ \E_\pi\left|\frac{\Tr(\rho_n P_\pi^* A P_\pi)}{\tau A}-1\right|^2
+       \le C n^{-20}
+\]
+for a uniform permutation. If the law of $A$ is permutation invariant, the same estimate holds without applying any permutation, in expectation over $A$. The relative error at $A=0$ means zero.
+\end{theorem}
+
+The state is independent of the test. In the notation of \textup{[\BookPlace{T011}{T011}]}, the essential change is to compress after appending a single site, keeping only $r$ columns at every step. Uniform bounds on the moments of these compressions follow from the previous permutation averages even though the operator norms before averaging can be exponentially large.
+
+\section{An approximate compression preserving the averages}
+For a current length $j\le n$ and $h=1,2$ let $\mathcal T_h$ average conjugation by $P_\pi^{\otimes h}$ over all permutations of those $j$ qubits. The range $\mathcal A_h$ is the commutant algebra. Its dimension is at most $(j+1)^{4^h}$. Indeed the matrix units are indexed by pairs of strings, each site carrying a pair of $h$-bit symbols. The orbit is specified by the histogram of these pairs. Let $B_i$ be the orthonormal basis of sums of matrix units in each orbit, normalized in ordinary Hilbert--Schmidt norm.
+
+For a Hermitian $T$ in this algebra we have
+\begin{equation}\label{eq:left}
+ \|T\|_{\op}^2\le \sum_{i,k}|\Tr B_i^* T B_k|^2 .
+\end{equation}
+The right side is the squared Hilbert--Schmidt norm of left multiplication by $T$ on $\mathcal A_h$. A spectral projection for an eigenvalue of largest absolute value belongs to the algebra and is an eigenvector of that action. Also $\|B_k B_i^*\|_1\le 1$ by Hilbert--Schmidt Cauchy--Schwarz.
+
+Let $L$ map a column space $\C^s$ into the $j$-qubit space, put $P=LL^*$ and assume
+\begin{equation}\label{eq:hyp}
+ \|\mathcal T_h(P^{\otimes h})\|_{\op}\le 2\qquad(h=1,2).
+\end{equation}
+Choose $Z$ of size $s\times r$ with independent entries uniform on the eighth roots of unity, columns $z_a$, and put
+\[
+ F=LZ/\sqrt r,\qquad D=FF^* .
+\]
+Writing $\mathsf S$ for swap on the two column spaces, the expectations are
+\[
+ \E D=P,\qquad
+ \E D^{\otimes2}=P^{\otimes2}+\frac1r L^{\otimes2}
+  \left(\mathsf S-\sum_i |ii\rangle\langle ii|\right)(L^*)^{\otimes2}.
+\]
+This follows by the two phase pairings for a repeated column, subtracting their overlap. The operator in parentheses has norm one or less. Thus the twirled bias has norm at most $2/r$ by \eqref{eq:hyp} and positivity of the averaging map.
+
+\begin{lemma}\label{lem:variance}
+For $h=1,2$ and every matrix $H$ of trace norm at most one,
+\[
+ \operatorname{Var}\Tr H\mathcal T_h(D^{\otimes h})\le C/r.
+\]
+Variance denotes mean squared modulus about the mean.
+\end{lemma}
+\begin{proof}
+Expand the tensor power as an average over ordered $h$-tuples of column labels. For each tuple let $z$ be the tensor product of its columns, allowing repetitions. For every vector $w$,
+\[
+ \E |w^*z|^4\le (2h)!\|w\|^4 .
+\]
+Indeed in the expansion of $(w^*z)^2$ each ordered monomial contains $2h$ phase variables. A contributing term against its conjugate must match phase multisets exactly since $2h<8$. There are at most $(2h)!$ matches, and the squared coefficients sum to $\|w\|^4$ before grouping. Apply Cauchy--Schwarz within each group.
+
+For unit vectors $x,y$, and $U=P_\pi^{\otimes h}$, write $V=L^{\otimes h}$. The $L^2$ norm over $Z$ of
+$x^*U Vzz^* V^*U^* y$ is bounded by
+\[
+ \sqrt{(2h)!}\,\|V^*U^*x\|\,\|V^*U^*y\|
+\]
+by the fourth moment estimate. Average over $\pi$ using the triangle inequality in $L^2$, then apply Cauchy--Schwarz over $\pi$. Since
+$\E_\pi\|V^*U^*x\|^2=x^*\mathcal T_h(P^{\otimes h})x\le2$
+and likewise for $y$, the averaged coefficient has bounded second moment. Singular value decomposition extends this to every $H$ of trace norm at most one. For disjoint label sets the averaged coefficients are independent. At most a fraction $h^2/r$ of ordered pairs of tuples share an index, proving the claim.
+\end{proof}
+
+Apply the lemma to $H=B_k B_i^*$ and set
+\[
+ T_h=\mathcal T_h(D^{\otimes h}-\E D^{\otimes h}),\qquad
+ \mathcal D=\sum_{h=1}^2\sum_{i,k}|\Tr B_i^* T_h B_k|^2 .
+\]
+We obtain $\E\mathcal D\le C(n+1)^{32}/r$. Choose the phase entries successively, taking the first of the eight possibilities minimizing the conditional expectation of $\mathcal D$, in a fixed order. The final value is at most the initial expectation. By \eqref{eq:left} and the bias bound, for both $h$ the resulting $F$ satisfies
+\begin{equation}\label{eq:step}
+ \|\mathcal T_h((FF^*)^{\otimes h}-P^{\otimes h})\|_{\op}
+     \le C(n+1)^{16}/\sqrt r +2/r\le C' n^{-24}.
+\end{equation}
+
+\section{Iteration and exact implementation}
+Start with the empty string and $F_0=[1]$. At step $j$ set $L=F_{j-1}\otimes I_2$ and apply the preceding selection, so
+\[
+ F_j=(F_{j-1}\otimes I_2)Z_j/\sqrt r.
+\]
+The first column space has $s=2$, and thereafter $s=2r$. This is a matrix product representation by reading the two rows within each previous column index as the new site tensor.
+
+Let $e_j$ be the maximum over $h=1,2$ of the operator norm deviation of the permutation average of $(F_j F_j^*)^{\otimes h}$ from identity. In the average of $P^{\otimes h}$ at length $j$, first average over permutations fixing the last site. After regrouping tensor factors this gives the previous average tensored with identity. The full average is contractive in operator norm, hence the deviation for the input $P$ is at most $e_{j-1}$. Starting with $e_0=0$, \eqref{eq:hyp} and \eqref{eq:step} therefore hold inductively for sufficiently large $n$, with
+\[
+ e_j\le C' j n^{-24}\qquad (j\le n).
+\]
+In particular $|\tau F_n F_n^*-1|\le e_n$. Normalization shows the first and second permutation averages of $2^n\rho_n$ differ from the corresponding identities by $O(n^{-23})$ in operator norm. For $h=1,2$ test these averages against the positive trace-one matrix $(A/\Tr A)^{\otimes h}$. Both moments of the ratio in Theorem~\ref{th:probe} are then $1+O(n^{-23})$, proving the asserted bound. Averaging in a permutation-invariant law removes the extra permutation. Finitely many small sizes can use any fixed unit vector, and one may use this fallback whenever the final normalizer is zero.
+
+\subsection*{Computing the conditional expectations}
+We give details to avoid an implicit exponential step. Denote the unnormalized orbit matrix of histogram $\alpha$ by $C_\alpha^{(j,h)}$. Its squared Hilbert--Schmidt norm is the integer orbit size. The number of histograms is polynomial since $h\le2$. At the end of each step store only the tensors and the compressed matrices
+\[
+ H_{j,\alpha,h}=(F_j^*)^{\otimes h}C_\alpha^{(j,h)} F_j^{\otimes h}.
+\]
+For $L=F_{j-1}\otimes I_2$ the analogous matrices with $L$ in place of $F_j$ are sums of
+\[
+ H_{j-1,\alpha-e_{xy},h}\otimes |x\rangle\langle y|,
+\]
+over pairs of $h$-bit symbols $x,y$ with $\alpha_{xy}>0$, with the natural regrouping of copies. This is the decomposition by the last letter of the pair of strings. Updating to $F_j$ uses the column matrices $(Z_j/\sqrt r)^{\otimes h}$ on the two sides, all of polynomial dimension.
+
+In the objective $\mathcal D$, the average $\mathcal T_h$ drops out when tested against $B_k B_i^*$, since the latter is invariant. To express this product, the structure constants of $C_\alpha C_\beta^*$ in the orbit basis count intermediate strings. For a representative pair $(x,z)$ of the output histogram, count all strings $y$ with pair histograms $(x,y)$ and $(z,y)$ equal to $\alpha,\beta$. These counts are computable by scanning the sites, retaining as counters the two partial histograms and adding over at most $2^h$ possible next letters. There are polynomially many counter values. Divide by the square roots of the two orbit sizes for normalized inputs. These roots enter squared in each summand of $\mathcal D$.
+
+Consequently each summand can be expanded from the compressed matrices of $L$ as a polynomial of degree at most eight in entries of $Z_j$ and their conjugates, with polynomially many terms. The centering expectation is obtained using the same independent phase averages as the conditional expectations. A phase with exponent difference divisible by eight averages to one, and otherwise averages to zero. At each assignment all eight choices are thus compared with polynomially many arithmetic operations.
+
+For the bit bound, the entries of $Z_j$ lie in a fixed cyclotomic field. Each entry of $F_j$ has the common scale $r^{-j/2}$ times a sum of at most $(2r)^j$ products of roots of unity. Hence compressed entries, sums over at most $2^{2hj}$ matrix positions, have polynomial bit length on this scale. Orbit sizes and counts have $O(n)$ bits, and sums of polynomially many objective terms with these denominators have polynomial bit length even using their product as a common denominator. Real comparisons in $\mathbb Q(\sqrt2)$ use rational arithmetic and squaring with known signs. The final normalization uses one positive square root of a computed real algebraic number. This proves the complexity statement of Theorem~\ref{th:probe}.
+
+\section{Consequence for Lanczos polynomials}
+Let $X_n$ be any Hermitian matrix with permutation-invariant law on the active spins. Write $\mu_n$ and $\mu_n^v$ for its spectral laws under $\tau$ and $\rho_n$ respectively, optionally both symmetrized. For each fixed $A>0$, almost surely
+\[
+ \int |q|^2\dd\mu_n^v=(1+o(1))\int |q|^2\dd\mu_n
+\]
+uniformly for all complex polynomials of degree at most $An$. Indeed take the real tracial orthonormal polynomial basis $q_i$ through degree $\lfloor An\rfloor$, stopping at termination. Its coefficients depend on spectral data alone. Test $q_i^2$ and $(q_i\pm q_j)^2/2$ for $i\ne j$ by functional calculus, averaging with the reflected test in the symmetrized case. Missing tests are treated as zero. These matrices have invariant laws, so Theorem~\ref{th:probe}, a union bound and Borel--Cantelli give simultaneous absolute errors at most $n^{-4}$ eventually. Polarization bounds the operator norm of the Gram error by $O_A(n^{-3})$. Tracially null polynomials vanish on the vector support too. The same theorem gives relative error tending to zero for each rational open interval spectral projection, simultaneously by a countable intersection.
+
+For the common-bond Heisenberg glass the deterministic conclusions of \textup{[\BookPlace{T005}{T005}]} therefore apply to the symmetrized law from this single starting vector, by exactly the transfer in \textup{[\BookPlace{T011}{T011}]}. There are only $u=O(\log n)$ idle qubits and the propagated matrix is $X_n\otimes I$. A direct application of the Hamiltonian can still require exponential time. Neither the deterministic construction nor permutation averaging replaces the quantum dynamics by matrix product dynamics.
+
+\end{document}

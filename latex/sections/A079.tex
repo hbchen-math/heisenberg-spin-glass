@@ -1,0 +1,275 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.97in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Id}{I_3}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\D}{\mathrm D}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\lip}{\mathrm{Lip}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pair}[2]{\mathfrak b(#1,#2)}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\nbar}{\overline n}
+\newcommand{\eav}{\overline E}
+\newcommand{\ipm}[2]{#1:#2}
+\DeclareMathOperator{\ran}{ran}
+\title[Inverse susceptibility at an intermediate variance]{An inverse susceptibility estimate with a fixed total variance\\ for the Heisenberg one-spin equations}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A079}\par\smallskip
+{\raggedright\Large\bfseries An inverse susceptibility estimate with a fixed total variance for the Heisenberg one-spin equations\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove a susceptibility bound for a one-spin solution throughout a variance interpolation. The hypothesis is an upper bound on the initial averaged Hessian by the desired threshold plus a covariance correction depending on the trial path alone. We prove the estimate by revealing a final Gaussian field, including the feedback from the active bonds, and integrating a matrix differential inequality for the inverse of the averaged Hessian. We give the resulting sign of the interpolation derivative under first-order conditions for a constrained maximum and minimum. These conditions include a single simultaneous response and either a strictly positive definite covariance budget or a compatibility condition on its null space.
+\par\endgroup\smallskip
+
+
+\section{Total coordinates and the bound}
+
+Use the Pauli matrices $\bs$, the ordered one-spin trace and the total coordinates of \textup{[\BookPlace{P086-s1}{P086}, Sections 1--2]}. A physical kernel is a positive mixture of finite mass of the modes
+\begin{equation*}
+ l\longmapsto\frac{e^{-\omega l}vv^*+e^{-\omega(1-l)}\bar v v\topT}{1+e^{-\omega}},
+ \qquad 0<l<1,\quad \omega\ge0,\quad v\in\mathbb C^3,\quad |v|=1 .
+\end{equation*}
+We identify a real positive semidefinite matrix with the constant kernel having that value. A covariance path is a bounded nondecreasing right-continuous real positive semidefinite matrix function on $[0,1)$ with endpoint denoted by a subscript $e$ for the left limit at one. Additional final increments at mass one will be specified separately. Bars denote integration over the unit interval, in the lag or in the mass variable according to the argument.
+
+For total kernel $U$ and covariance path $V$ with $U-V_e$ physical, let $\Psi(U,V)$ be the log recursion at starting field zero with terminal payoff $\phi(U-V_e,x)$. This payoff is the log of the ordered trace in field $x\cdot\bs$ with pair coefficient $(U-V_e)/2$. For an increment $J$ at mass $u$ the backward update on functions of the field is
+\begin{equation*}
+ f_-(x)=u^{-1}\log \E\exp\big(u f_+(x+G_J)\big)
+\end{equation*}
+with $G_J$ centered Gaussian of covariance $J$, and expectation at zero mass. The forward transition uses the tilt $\exp(u(f_+(x+G_J)-f_-(x)))$. General paths use common step approximations. Write $(C,Q)=\cT(U,V)$ for the averaged normalized two-mark function and the path of second moments of the conditional terminal spin mean under these transitions. The latter mean equals $\nabla_x\phi$ at the terminal field. Its conditional version at any cut is the gradient of the remaining recursion at the current field. If a final increment is specified, use the full endpoint instead of $V_e$ in the terminal kernel. The increment is integrated inside the trace. Below mass one both responses are unchanged by this operation, by Gaussian pairing and differentiation of the paired identity.
+
+Fix $T=s+k$ with $s\ge0$ and $k>0$. We write
+\begin{equation*}
+ h=T^{-1/2}.
+\end{equation*}
+Take a real physical kernel $B$, a covariance path $P$ and a matrix $D\succeq P_e$. Let
+\begin{equation}\label{eq:tag}
+ (C,Q)=\cT(U,V),\qquad U=k(B+D)+s C,\qquad V=kP+sQ ,
+\end{equation}
+where $Q$ is a covariance path, $C-Q_e$ is physical and $C=X+\ii Y$ with $X,Y$ real. Put
+\begin{equation}\label{eq:initial}
+    A=D-\bar P,\qquad H_0=\bar X-\bar Q .
+\end{equation}
+The matrix $A$ is positive semidefinite. The subscript in $H_0$ refers to the Hessian \emph{before} any initial increment. It is unaffected by splitting the first mass-zero Gaussian step.
+
+\begin{theorem}\label{thm:inverse}
+For every solution \eqref{eq:tag} there is $Q^+\succeq Q_e$ such that $C-Q^+$ is physical, $\tr Q^+\le1$, and adding at mass one the increment
+\begin{equation}\label{eq:last}
+       k(D-P_e)+s(Q^+-Q_e)
+\end{equation}
+gives $Q^+$ as the terminal spin mean second moment. Set $H^+=\bar X-Q^+$. Then $H_0\succeq H^+\succ0$ and
+\begin{equation}\label{eq:inverse}
+       (H^+)^{-1}\succeq H_0^{-1}+kA+s(H_0-H^+).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:cap}
+       H_0\preceq h\Id+A\qquad\Longrightarrow\qquad
+       H^+\preceq h\Id .
+\end{equation}
+No commutation of the matrices is assumed.
+\end{theorem}
+
+The contribution $s(H_0-H^+)$ in \eqref{eq:inverse} comes from the second term of $V$ in \eqref{eq:tag}, including the corresponding part of the last increment. Keeping this contribution is what gives the threshold $T^{-1/2}$ throughout the interpolation.
+
+\section{Revealing the last covariance}
+
+\begin{lemma}\label{lem:reveal}
+Let $W$ be a real symmetric matrix with $W\succeq Q_e$ and $C-W$ physical. Add the mass-one covariance $J(W)=k(D-P_e)+s(W-Q_e)$ and use terminal kernel $kB+s(C-W)$. Let $\cQ(W)$ be the terminal spin mean second moment. Then $C-\cQ(W)$ is physical, $\tr\cQ(W)\le1$ and $\cQ(W)\succeq Q_e$. This map is order preserving on its domain and continuous along bounded increasing sequences there.
+\end{lemma}
+\begin{proof}
+At a fixed field $x$ just before the last increment, let $Z(L,x)=\exp(\phi(L,x))$. The Gaussian pairing identity is
+\begin{equation}\label{eq:pair}
+   \E Z(L,x+G_J)=Z(L+J,x).
+\end{equation}
+It follows by inserting the Gaussian field in the ordered exponential and pairing its occurrences. The pairing carries coefficient $J/2$ on the full time square. The ordered bounds on compact kernel sets and Gaussian exponential moments justify the expansion. This identity holds with any prescribed finite set of spin marks inserted. Hence at $L=kB+s(C-W)$ and $J=J(W)$ the entering field law and the averaged two-mark kernel are unchanged. The conditional expectation of the new terminal mean given the previous field is the old one by the same identity with one mark. This proves $\cQ(W)\succeq Q_e$.
+
+For a fixed terminal field the normalized ordered two-mark kernel minus the square of the spin mean is physical. In a finite auxiliary realization, center each spin matrix by its expectation in the joint Gibbs state. Inserting an eigenbasis gives the stated positive spectral representation of their two-mark function, grouping pairs of eigenvalues by their absolute gap. The bound on the mass is three by the Pauli identities. Passing to the physical realization uses the normalized word estimates of \textup{[\BookPlace{A041-s2.1}{A041}, Section 2.1]} and compactness of bounded positive mixtures in $L^2$, allowing a vanishing mode at infinite frequency. Averaging under the final field law preserves physicality. This gives $C-\cQ(W)$ physical. The norm of each spin mean is at most one by the single-spin Bloch ball, giving the trace assertion.
+
+For $W'\succeq W$ in the domain, reveal first $J(W)$ and then $s(W'-W)$, with both masses one. Identity \eqref{eq:pair} for the latter increment and the tower property give $\cQ(W')\succeq\cQ(W)$. For continuity along an increasing sequence, the field law before the last increment stays fixed. At each value of that field, positive covariance square roots converge, the terminal kernels converge in $L^2$, and the unmarked and marked traces converge by their ordered expansions with an integrable Gaussian exponential majorant. The denominator in the final tilt is positive by \eqref{eq:pair}. The conditional second moments are bounded by the spin norm bound, so dominated convergence gives the claim.
+\end{proof}
+
+Start at $W_0=Q_e$ and iterate $W_{j+1}=\cQ(W_j)$. Lemma~\ref{lem:reveal} gives a nondecreasing sequence of matrices bounded by the identity. Its limit is in the domain by closedness of physical kernels with bounded mass. Continuity gives a fixed point $Q^+$, proving the existence assertion in Theorem~\ref{thm:inverse}. The construction only needs the original equations on $[0,1)$.
+
+\section{The inverse inequality}
+
+At a fixed field the Hessian of the one-spin log trace is the integrated two-mark kernel minus the square of the mean, by differentiating two field components and using cyclicity. This matrix is real positive definite. To justify strictness, at a finite realization the scalar log trace in the direction $v\cdot\bs$, $v\ne0$, has a moment generating function representation on $[-|v|,|v|]$ by the Bessis--Moussa--Villani theorem as used in \textup{[\BookPlace{P011-s3}{P011}, Section 3]}. A shift of the mark by a scalar identity gives the positive semidefinite mark required by that theorem. Compactness gives the representation after passage to the physical trace. The representing probability is nonconstant, since the trace at $x+t v$ dominates $2\cosh|x+t v|$ in both real tails by convexity in the auxiliary coupling from zero. The variance is therefore strictly positive. Equivalently one can use the lower Hessian estimate of \textup{[\BookPlace{P185-t4.1}{P185}, Lemma 4.1]}. The Hessian after Gaussian recursions remains positive definite by the differentiated updates.
+
+\begin{lemma}\label{lem:flow}
+For a single-site recursion with full covariance path $\widehat V$ including an optional final increment at one, let $Q_{\rm fin}$ be the terminal spin mean second moment and $Q$ the path up to one. Let $H_{\rm fin}$ be the expectation of the terminal field Hessian and $H_{\rm in}$ the Hessian at the starting field. Then
+\begin{align}
+ H_{\rm fin}&=\bar X-Q_{\rm fin},\qquad
+ H_{\rm in}=\bar X-\bar Q , \label{eq:H}\\
+ H_{\rm fin}^{-1}&\succeq H_{\rm in}^{-1}
+            +\widehat V(1)-\int_0^1\widehat V(v)\dd v .\label{eq:general}
+\end{align}
+Here $X$ is the real part of the two-mark output.
+\end{lemma}
+\begin{proof}
+First take a finite grid. The terminal identity follows from the field Hessian formula. For a jump of covariance $J$ at mass $u$, split the increment continuously at that same mass. If $r$ goes from zero to one, the remaining part has covariance $(1-r)J$. Its remaining function $f_r$ solves
+\begin{equation*}
+  \partial_r f_r=-\tfrac12 J:
+       \big(\nabla^2 f_r+u\,\nabla f_r\nabla f_r\topT\big)
+\end{equation*}
+with the mass-zero convention. The forward field $Z_r$ has diffusion coefficient $J^{1/2}$ and drift $u J\nabla f_r(Z_r)$, by the Gaussian exponential tilt. One can see this by differentiating the transition density on a short interval, or by applying the heat equation to $e^{u f_r}$ when $u>0$. Write $m_r=\nabla f_r(Z_r)$, $L_r=\nabla^2 f_r(Z_r)$ and $H_r=\E L_r$, averaging also the prefix. Differentiating the equation once and using It\^o's formula gives
+\begin{equation*}
+    \dd m_r=L_r J^{1/2}\dd W_r,\qquad
+    \frac{\dd}{\dd r}\E m_rm_r\topT=\E L_r J L_r .
+\end{equation*}
+The differentiated recursion conserves $H_r+u\E m_rm_r\topT$ on this increment. Thus
+\begin{equation*}
+   -H_r'=u\E L_r J L_r\succeq u H_r J H_r,\qquad
+   (H_r^{-1})'\succeq u J .
+\end{equation*}
+The inequality uses $\E(L_r-H_r)J(L_r-H_r)\succeq0$. Derivatives and expectations are justified by the bounded derivatives on finite grids from the normalized word bounds and the Gaussian updates. Singular $J$ is allowed, since the same calculation uses only its positive square root and directional derivatives.
+
+Integrate across all increments in order. The total decrease of $H$ is the sum of the mass times the change of the spin mean second moment, giving $Q_{\rm fin}-\bar Q$ by summation by parts. This proves \eqref{eq:H}. The total lower bound for the change of inverse is the corresponding weighted sum of the covariance increments, giving \eqref{eq:general}. A general path follows by common step approximations keeping the full endpoint. The marked convergence on bounded horizons of \textup{[\BookPlace{P086-s2}{P086}, Section 2]} gives convergence of the two-mark function and integrated path and also of the expected terminal marked ratios and products with the last jump retained. Alternatively round the masses on the trace-time walk as in \textup{[\BookPlace{P102-s1}{P102}, Section 1]}. The terminal Hessian of the limit is positive definite by the preceding field argument, so both limiting inverses exist. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse}]
+Use the final covariance of Lemma~\ref{lem:reveal} at the fixed point. The full endpoint is $kD+sQ^+$. Formula \eqref{eq:general} gives \eqref{eq:inverse} since $Q^+-\bar Q=H_0-H^+$. For \eqref{eq:cap}, let $v$ be a unit eigenvector of $H^+$ of eigenvalue $a$ and put $b=v\topT H_0v\ge a$. The assumption gives $v\topT A v\ge b-h$, and $v\topT H_0^{-1}v\ge1/b$ by Cauchy--Schwarz. Therefore
+\begin{equation*}
+    \frac{b-a}{ab}\ge k(b-h)+s(b-a)=T(b-a)+k(a-h).
+\end{equation*}
+If $a>h$, the left side is at most $T(b-a)$ and the last summand on the right is positive. This contradiction gives \eqref{eq:cap}.
+\end{proof}
+
+A localized version is useful when some directions have no covariance increments available.
+\begin{lemma}\label{lem:block}
+Under \eqref{eq:cap}, let $\mathcal N$ be a subspace on which $A$ vanishes and which is invariant under $H_0$. Then
+\begin{equation}\label{eq:block}
+ H^+\preceq W,\qquad W=H_0|_{\mathcal N}\oplus h I_{\mathcal N^\perp}
+\end{equation}
+in the orthogonal splitting $\mathcal N\oplus\mathcal N^\perp$.
+\end{lemma}
+\begin{proof}
+The matrices $H_0,A$ are block diagonal. On $\mathcal N^\perp$ the assumption gives
+\begin{equation*}
+ H_0^{-1}+sH_0+kA\succeq H_0^{-1}+T H_0-khI
+   \succeq (h^{-1}+s h)I ,
+\end{equation*}
+since $t^{-1}+Tt\ge2\sqrt T$ for $t>0$. On $\mathcal N$ the left side is exactly $W^{-1}+sW$. It follows from \eqref{eq:inverse} that
+\begin{equation*}
+      (H^+)^{-1}+sH^+\succeq W^{-1}+sW .
+\end{equation*}
+Both $H^+$ and $W$ are bounded above by $h\Id$ and $s h^2<1$. Start with $Y_0=h\Id$ and iterate $Y_{j+1}=(W^{-1}+sW-sY_j)^{-1}$. The inverse exists and $H^+\preceq Y_{j+1}\preceq Y_j$ by order reversal of inversion, starting with $W^{-1}+sW\succeq (h^{-1}+s h)\Id$. In the eigenbasis of $W$ the limit is $W$, since $t\mapsto t^{-1}+st$ is strictly decreasing on $(0,h]$. This proves the claim.
+\end{proof}
+
+\section{First-order conditions for a path minimization}
+
+We describe a consequence of the estimate for one set of simultaneous responses. Let
+\begin{equation*}
+ P=R+p,\qquad D=R+d,\qquad R,d\succeq0,\qquad p_e\preceq d
+\end{equation*}
+with $p$ a covariance path. Thus $R$ is a constant contribution starting at mass zero. Write
+\begin{align}
+ b&=\bar B,\qquad b\preceq h\Id,\qquad
+ n=X-B-D,\quad E=Q-P,\quad e=\bar E . \label{eq:residual}
+\end{align}
+A matrix added to a function means its constant embedding. Norms are Frobenius norms and their $L^2$ versions. Denote the pointwise real Frobenius product by $:$ and the integrated one by $\langle\cdot,\cdot\rangle$.
+
+Here are the precise conditions. Let $\lambda,M,Z,W_0$ be positive semidefinite matrices satisfying
+\begin{align}
+ &\lambda:(h\Id-b)=0,\qquad
+  \ip{n-\lambda}{B'-B}\le0
+       &&\text{for every real physical } B', \label{eq:Bnormal}\\
+ &\nbar=e-Z,\qquad Z:R=0, \label{eq:root}\\
+ &\nbar=M-W_0,\qquad W_0:d=0, \label{eq:end}\\
+ &M\succeq\int_u^1 E(v)\dd v
+       &&(0\le u\le1). \label{eq:mult}
+\end{align}
+In \eqref{eq:Bnormal} the testing cone is the cone of all finite real physical mixtures, without a separate matrix mass cap. These are the relevant normal conditions for maximizing in $B,R,d$ and minimizing in $p$ under $p_e\preceq d$ with a common first-order response. More explicitly the differential of the action in such a calculation, in units of $k/2$, would be
+\begin{equation*}
+    \ip n{\dd B}+\nbar:\dd d+(\nbar-e):\dd R-\ip E{\dd p}.
+\end{equation*}
+For an increment of $p$ at $u$ the coefficient in the minimum is $-\int_u^1 E(v)\dd v$. With cap multiplier $M$ this gives \eqref{eq:mult}, and varying $d$ in the maximum gives \eqref{eq:end}. We use the displayed conditions as assumptions. They do not presume uniqueness of any optimizer.
+
+\begin{proposition}\label{pr:sign}
+Suppose \eqref{eq:tag} and \eqref{eq:residual}--\eqref{eq:mult} hold. The matrices $Z$ and $M-e$ are supported on $\mathcal N=\ker d$, and $Z$ is supported on $\ker D$. In particular
+\begin{equation*}
+    H_0=b+A-Z\preceq h\Id+A,\qquad H^+\preceq h\Id .
+\end{equation*}
+If $b$ preserves $\mathcal N$, then
+\begin{equation}\label{eq:sign}
+ \|n\|^2-\|E\|^2
+     \le -\|E-e\|^2-(\bar Q+\lambda):Z\le0 .
+\end{equation}
+In particular the result holds when $d\succ0$, when $d=0$ or when $b$ is a multiple of the identity.
+\end{proposition}
+\begin{proof}
+From \eqref{eq:mult} at zero, $M-e\succeq0$. By \eqref{eq:root} and \eqref{eq:end},
+\begin{equation*}
+     W_0=M-e+Z .
+\end{equation*}
+Since $W_0:d=0$, both positive terms on the right annihilate $d$. Also $Z:R=0$, so $Z$ annihilates $D$. The formula for $H_0$ follows from \eqref{eq:residual} and \eqref{eq:root}, and Theorem~\ref{thm:inverse} gives the bound on $H^+$ without an invariance assumption.
+
+Put $K=\lambda-\nbar$. Testing \eqref{eq:Bnormal} with $B$ plus any constant positive semidefinite matrix gives $K\succeq0$. Since $K=\lambda+W_0-M$ with $M\succeq0$, we have
+\begin{equation*}
+        \ran K\subset\ran\lambda+\mathcal N .
+\end{equation*}
+Now assume $b$ preserves $\mathcal N$. The matrices $A=d-\bar p$ and $Z$ are supported on $\mathcal N^\perp$ and $\mathcal N$, respectively. Thus $H_0$ preserves $\mathcal N$ and Lemma~\ref{lem:block} applies. On $\mathcal N$ the matrix $W-b$ of that lemma equals $-Z$. On $\mathcal N^\perp$ it equals $h I-b$. Every vector of $\ran\lambda$ belongs to the $h$ eigenspace of $b$, and its projection onto $\mathcal N^\perp$ still belongs to that eigenspace. We obtain
+\begin{equation}\label{eq:blocksign}
+         K:(H^+-b)\le K:(W-b)=-K:Z .
+\end{equation}
+
+Use $B'=X-Q^+$ in \eqref{eq:Bnormal}, allowed since the real part of a physical kernel is real physical. Its difference from $B$ has mean $H^+-b$ and mean-zero part $n-\nbar$. Therefore
+\begin{equation*}
+      \|n-\nbar\|^2\le K:(H^+-b)\le-K:Z .
+\end{equation*}
+Both outer quantities have opposite signs. In particular, adding $|\nbar|^2=|e-Z|^2$ and substituting $K=\lambda-e+Z$ gives
+\begin{equation*}
+  \|n\|^2\le |e|^2-(e+\lambda):Z .
+\end{equation*}
+Since $0\preceq\bar P\preceq D$ and $DZ=0$, we have $e:Z=\bar Q:Z\ge0$. This proves \eqref{eq:sign}.
+\end{proof}
+
+The proposition is a deterministic implication at a single tagged solution. In particular a probability of minimizing paths or of optimizing responses does not give its hypotheses by simple averaging. The proof also leaves open the singular case where $b$ fails to preserve $\ker d$, and the passage to the simultaneous first-order conditions in a proposed interpolation.
+
+
+\end{document}

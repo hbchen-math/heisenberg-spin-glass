@@ -1,0 +1,329 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Id}{\mathrm{Id}_3}
+\newcommand{\D}{\mathrm D}
+\newcommand{\la}{\lambda}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Idm}{\mathrm{Id}}
+\newcommand{\splus}{\mathsf{+}}
+\title[Matrix onset in the one-spin equations]{The matrix cubic law at the onset of the Heisenberg glass with a pair source}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P109}\par\smallskip
+{\raggedright\Large\bfseries The matrix cubic law at the onset of the Heisenberg glass with a pair source\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Near the zero-source transition we describe real one-spin candidates in the presence of a small physical matrix source. The leading correction to the annealed variational value is the sum of the cubes of the positive excess susceptibility eigenvalues, divided by forty-eight. The estimate is relative, including when only one eigenvalue is positive and arbitrarily close to zero. A cut argument shows that every increment of the overlap path occurs at mass at most a constant times its terminal trace. We allow noncommuting increments and do not assume continuous replica symmetry breaking. We prove local existence for axial sources by projecting a displaced fixed point map onto a small ball. For general sources the expansion applies to every near-maximal real candidate that exists. Identification with a quantum pressure would require a representation by such a candidate.
+\par\endgroup\smallskip
+
+
+\section{The result}\label{sec:main}
+
+The spins are $\s/2$ with $\s$ the Pauli matrices, and the random exponent is $\beta N^{-1/2}\sum_{i<j}g_{ij}(\s_i/2)\cdot(\s_j/2)$ with independent standard Gaussian coefficients. Write $g:=\beta/4$, $\la:=g^2$. All kernels, overlaps and fields in this section are in Pauli units. Use the real Hilbert space $\cH$ of even symmetric matrix kernels on the unit circle with $L^2$ norm $\|\cdot\|$ formed from the Frobenius norm $|\cdot|$. Write $X:Y=\tr(XY)$ for symmetric matrices. A physical kernel has the form
+\begin{equation}\label{eq:physical}
+ C(\tau)=\int_{[0,\infty)}\frac{\cosh((1/2-\tau)\omega)}{\cosh(\omega/2)}\,\mu(\dd\omega)
+\end{equation}
+for a finite positive semidefinite matrix measure $\mu$. Its static spectral atom is $J(C)=\mu(\{0\})$. A constant matrix means also the corresponding constant kernel.
+
+Use the one-spin log trace $\phi_{g,K}(h)$ at field $h\cdot\s$ and pair coefficient $\la K/2$ as in \textup{[\BookPlace{P012-s1}{P012}, Section 1]}. Sum over $k$ pairs of marks, with factor $1/k!$ and each pair $\sigma^i,\sigma^j$ at times $u,v$ summed and integrated with coefficient $\la K^{ij}(u-v)/2$. Take the ordinary trace in decreasing time order with $e^{l h\cdot\s}$ in each gap of length $l$. The logarithm is taken after summing. For a physical pair source $S$, define the annealed functional and its variational value by
+\begin{equation}\label{eq:anneal}
+ \cA_{g,S}(C):=\phi_{g,C+S}(0)-\tfrac\la4\|C\|^2,\qquad
+ A(g,S):=\max_{C\ \mathrm{physical},\,C(0)\preceq\Id}\cA_{g,S}(C).
+\end{equation}
+The source convention for a static pair coefficient on $\s/2$ is $2\la S$.
+
+A path $Q$ is a right-continuous increasing symmetric matrix function on $[0,1]$ in positive semidefinite order with $Q(0-)=0$ and $Q(1)=D$. Define
+\begin{equation}\label{eq:trial}
+ \PP_{g,S}(C,Q):=\mathsf R_{g,Q}\phi_{g,C+S-D}
+     -\tfrac\la4\left(\|C\|^2-\int_0^1 |Q(a)|^2\dd a\right).
+\end{equation}
+Here $\mathsf R_{g,Q}$ is the recursion at field zero. An increment $U$ at mass $a$ acts by $a^{-1}\log\E\exp(a f(h+gU^{1/2}Z))$ for standard Gaussian $Z$, with ordinary expectation at mass zero. The smaller masses are outside in the recursion. Parametrize by trace $t\in[0,T]$, $T:=\tr D$, filling jumps linearly. Write $X_t$ for the covariance path, $V_t=X_t'$ for its velocity and $u_t$ for its nondecreasing mass. Then $\tr V_t=1$, $V_t\succeq0$ almost everywhere and $Q(a)=\int_{\{u_t\le a\}}V_t\dd t$. The remaining functions and forward field satisfy
+\begin{align}
+ -\partial_t F_t&=\tfrac\la2 V_t:(\nabla^2F_t+u_t\nabla F_t\nabla F_t\topT),
+      \qquad F_T=\phi_{g,C+S-D},\label{eq:pde}\\
+ \dd H_t&=g V_t^{1/2}\dd W_t+\la u_t V_t m_t\dd t,\qquad H_0=0,\label{eq:field}\\
+ m_t&:=\nabla F_t(H_t),\qquad L_t:=\nabla^2 F_t(H_t),\qquad P_t:=\E m_t m_t\topT .\label{eq:mom}
+\end{align}
+Thus $F_0(0)=\mathsf R_{g,Q}F_T$. Write $\cC$ for the closure of $\{0\}\cup\{\tr Q(a):0\le a\le1\}$, the set of cuts. We use the following definition from \textup{[\BookPlace{P161-t1.1}{P161}, Definition 1.1]}.
+
+\begin{definition}\label{def:real}
+A real candidate at $(g,S)$ is a pair $(C,Q)$ with $C(0)=\Id$, $C-D$ physical, $\D_C\PP_{g,S}(C,Q)=0$ on $\cH$ and $Q$ minimizing \eqref{eq:trial} at this $C,D$ among all matrix paths. Require also the moment and stability tests
+\begin{equation}\label{eq:cuts}
+ P_t=X_t,\qquad \la\E\tr(YL_tYL_t)\le|Y|^2
+ \qquad (t\in\cC,\ Y=Y\topT).
+\end{equation}
+\end{definition}
+
+Let $g_c\in(3/2,7/4)$ be the crossing in \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]} at zero source. For $g$ near $g_c$, let $r_g$ be its scalar zero-field solution and $m(g)=\int_0^1r_g(\tau)\dd\tau$. Thus $g_cm(g_c)=1$. Put $C_*:=r_{g_c}\Id$ and $\eta:=|g-g_c|+\|S\|$. A kernel or path is axial about a given unit vector if invariant under all rotations around that axis acting on matrices by conjugation.
+
+\begin{theorem}\label{thm:main}
+For $\eta$ sufficiently small, the maximizer $C^{\rm a}$ in \eqref{eq:anneal} is unique, satisfies $C^{\rm a}(0)=\Id$ and is stationary on $\cH$. Define
+\begin{equation}\label{eq:R}
+ \cL:=\nabla^2\phi_{g,C^{\rm a}+S}(0),\qquad R:=\la\cL^2-\Id,\qquad b:=|R_+|,
+\end{equation}
+where $R_+$ is the positive spectral part. We have $|R|=O(\eta)$.
+
+There are constants $\zeta>0$ and $K<\infty$ such that every real candidate with $\PP_{g,S}(C,Q)\ge A(g,S)-\zeta$ has the following properties. Its endpoint is zero if and only if $R\preceq0$, in which case $C=C^{\rm a}$. In all cases
+\begin{align}
+ \tr D&\le Kb,\qquad Q(a)=D\quad\text{if }a\ge K\tr D,\label{eq:mass}\\
+ \|C-C^{\rm a}\|&\le K b^2,\qquad
+ \left|D-\frac{R_+}{2g_c}\right|\le K\sqrt\eta\, b,\label{eq:location}\\
+ A(g,S)-\PP_{g,S}(C,Q)&=\tfrac1{48}\tr(R_+^3)+O(\eta b^3).\label{eq:gap}
+\end{align}
+The constants are uniform, including at eigenvalue crossings. The conclusions also hold under the local condition $\|C-C_*\|+\tr D$ sufficiently small in place of the value bound.
+
+If $S$ is axial, a candidate satisfying the value bound exists, and can be chosen axial. In particular the maximum over all real candidates exists in this case and satisfies \eqref{eq:gap}.
+\end{theorem}
+
+The leading gap is positive whenever $R_+\ne0$, since $\tr(R_+^3)\ge b^3/\sqrt3$. At $S=0$ the positive eigenvalues are three copies of $(gm(g))^2-1$ on the glass side. Thus \eqref{eq:gap} recovers the cubic coefficient $1/2$ in the variable $gm(g)-1$ of \textup{[\BookPlace{P117-t1.1}{P117}, Theorem 1.1]}. The argument below only uses cut equations, stationarity and localization for the expansion. It does not specify the density of overlap values. Existence for arbitrary sources without axial symmetry and the relation of these deterministic values to the quenched quantum pressure remain separate questions.
+
+\section{Localization and regularity}\label{sec:local}
+
+The physical domain of \eqref{eq:anneal} is compact in $\cH$, by adjoining the zero function at infinite frequency to the mode curve in \eqref{eq:physical}. Integration of this continuous curve against matrix measures of bounded mass on the compactified interval is continuous from weak convergence to norm convergence, by uniform finite-rank approximation. Mass at infinity can be discarded. At any maximum $C$ the uncentered real even symmetric two-mark response $M$ at zero field is physical with $M(0)=\Id$ and
+\begin{equation}\label{eq:gradient}
+ \nabla_C\cA_{g,S}(C)=\tfrac\la2(M-C)
+\end{equation}
+by \textup{[\BookPlace{P161-t6.1}{P161}, Lemma 6.1]} and evenness in the field. Varying toward $M$ gives $C=M$. At zero source and $g_c$, every maximum is $C_*$ by \textup{[\BookPlace{P163-t1.1}{P163}, Theorem 1.1]} and \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}.
+
+We use \textup{[\BookPlace{P104-s4.3}{P104}, Section 4.3]} for the strict thermal curvature
+\begin{equation}\label{eq:curvature}
+ \D_C^2\cA_{g_c,0}(C_*)[A,A]\le-2\kappa\|A\|^2\qquad(A\in\cH)
+\end{equation}
+for some $\kappa>0$. The scalar part follows from \textup{[\BookPlace{P221-s6}{P221}, Section 6]}, and the traceless estimate may also be obtained from the appendix of \textup{[\BookPlace{P132}{P132}]}. By the ordered series bounds of \textup{[\BookPlace{P104-s2}{P104}, Section 2]} and \textup{[\BookPlace{P161-t6.1}{P161}, Lemma 6.1]}, the log traces at physical kernels are smooth on a common real neighborhood for bounded $g$ and bounded kernel norm. Their derivatives of positive order in the field and kernel are bounded uniformly in the field, including mixed derivatives. The same holds for variation of $g$ in the trace by absorbing its square into the kernel coefficient. Thus \eqref{eq:curvature} persists with constant $\kappa$ for small $\eta$ and $\|C-C_*\|$. By compactness every maximizer lies in this neighborhood for small $\eta$. We have proved uniqueness and stationarity. Comparing the two stationary equations at $C^{\rm a}$ and $C_*$ by the curvature bound gives
+\begin{equation}\label{eq:near}
+ \|C^{\rm a}-C_*\|+|\cL-g_c^{-1}\Id|+|R|\le K\eta ,
+\end{equation}
+using $\nabla^2\phi_{g_c,C_*}(0)=m(g_c)\Id$ from the two-mark equation. We allow $K$ to increase in the proof.
+
+\begin{lemma}\label{lem:local}
+For any fixed neighborhood of $(C_*,0)$ in the variables $(C,D)$, every real candidate satisfying the value condition of Theorem~\ref{thm:main} lies in that neighborhood if $\eta$ and $\zeta$ are sufficiently small.
+\end{lemma}
+\begin{proof}
+The single jump to $D$ at mass one is an admissible trial at the given endpoint, with value $\cA_{g,S}(C)$ by Gaussian pairing. If $\eta,\zeta\to0$, the candidate value therefore tends to $A(g_c,0)$ and $C\to C_*$ by compactness and uniqueness. By Helly selection, a subsequence of paths converges at continuity masses and at the endpoint. The limit is a zero-source real candidate at $g_c$. Indeed physicality of $C-D$ is closed on bounded-mass sets, and the recursion, terminal derivatives and cut laws pass by \textup{[\BookPlace{P161-s2.2}{P161}, Section 2.2 and Lemma 8.1]}, since the terminal kernels converge in norm. These arguments allow varying $g$ by replacing the covariance $Q$ in the recursion by $(g/g_c)^2Q$, and $S\to0$ by the derivative bounds. Matrix competitors at the limiting endpoint lift to approximating endpoints $D_i$ by writing the competitor as $D^{1/2}V D^{1/2}$ with $V(1)=\Id$ and using $D_i^{1/2}V D_i^{1/2}$. The inverse is taken on the range of $D$, with a final jump on its complement. By \textup{[\BookPlace{P161-t1.2}{P161}, Theorem 1.2]}, the only such candidate attaining $A(g_c,0)$ has endpoint zero. This proves the claim.
+\end{proof}
+
+In the remainder we work in a sufficiently small fixed neighborhood of $(g_c,0,C_*,0)$ in $(g,S,C,D)$. We frequently use the following estimates from \textup{[\BookPlace{P104-s2}{P104}, Section 2]} and \textup{[\BookPlace{P161-s2.2}{P161}, Section 2.2]}. For arbitrary nondecreasing $0\le u_t\le1$ and any velocity $V_t\succeq0$ of trace one, the spatial derivatives of positive order of $F_t$ are bounded, as are their thermal derivatives, uniformly in $t$ and field. For the thermal derivative without spatial differentiation this follows by conditional averaging of the terminal derivative. All $F_t$ are even. The equations and the bounds give
+\begin{align}
+ \E |H_t|^j&\le K t^{j/2}\quad (1\le j\le4),\qquad
+ \E|\nabla^3 F_t(H_t)|^2\le Kt ,\label{eq:smallfield}\\
+ \left(\E\left|L_t-\nabla^2\phi_{g,C+S}(0)\right|^2\right)^{1/2}&\le KT .
+ \label{eq:LH}
+\end{align}
+Indeed the drift is bounded, and the noise has covariance $\la X_t$. The third derivative vanishes at zero. The Hessian differs from its value at zero by at most $K|H_t|^2$, its value there changes by at most $KT$ over the recursion by \eqref{eq:pde}, and the terminal subtraction of $D$ changes it by at most $KT$. Along the forward field,
+\begin{align}
+ \dd m_t&=g L_t V_t^{1/2}\dd W_t,\qquad
+ \dd L_t=g\nabla^3F_t(H_t)[V_t^{1/2}\dd W_t]-\la u_t L_tV_tL_t\dd t,\label{eq:ito}\\
+ P_t&=\la\int_0^t \E L_rV_rL_r\dd r .\label{eq:quadratic}
+\end{align}
+Here $m_0=0$ by parity. These equations follow by the spatial derivatives of \eqref{eq:pde} and It\^o's formula, with the time derivatives interpreted almost everywhere.
+
+\section{The masses and the thermal displacement}\label{sec:mass}
+
+\begin{lemma}\label{lem:mass}
+If \eqref{eq:cuts} holds, then $u_t\le KT$ for almost every $t$.
+\end{lemma}
+\begin{proof}
+For a fixed symmetric $Y$ let
+\begin{equation*}
+ \Gamma_t(Y):=\la\E L_t Y L_t,\qquad A_t(Y):=Y:\Gamma_t(Y).
+\end{equation*}
+By \eqref{eq:ito}, $\Gamma_t$ is absolutely continuous as a linear operator. Its derivative, evaluated with both arguments equal to the velocity at that time, satisfies
+\begin{align}
+ V_t:\Gamma'_t(V_t)=\la^2\E\left(
+   |(V_t^{1/2})^{\otimes3}\nabla^3F_t(H_t)|^2
+   -2u_t\tr\big((V_t^{1/2}L_tV_t^{1/2})^3\big)\right)
+ \le K T-c u_t .\label{eq:decay}
+\end{align}
+Here $c>0$ is uniform. The first term uses \eqref{eq:smallfield}. For the other, \eqref{eq:LH} and bounded Hessians give uniform closeness of the expected trace to $g_c^{-3}\tr(V_t^3)$ in our neighborhood, and $\tr(V_t^3)\ge1/9$. The identity differentiates only $\Gamma_t$, with no differentiation of $V_t$.
+
+On a component $(l,r)$ of $[0,T]\setminus\cC$ the velocity is a fixed matrix $V$ and the mass is a constant $a$. The function $G(t)=V:(P_t-X_t)$ vanishes at both endpoints, with $G'(l)=A_l(V)-|V|^2\le0$ from the right by \eqref{eq:cuts}. On the interval $G''(t)=V:\Gamma'_t(V)$ almost everywhere. Thus $a>KT/c$ is impossible, by \eqref{eq:decay}.
+
+At almost every point $t$ of $\cC$, \eqref{eq:quadratic} and the cut moment give $\Gamma_t(V_t)=V_t$ by differentiation on the set of agreement. At such a point of two-sided accumulation where $\Gamma$ is differentiable, fix $Y=V_t$. The function $r\mapsto A_r(Y)$ equals $|Y|^2$ at $t$ and is bounded above by $|Y|^2$ on $\cC$. Its derivative at $t$ vanishes. Equation \eqref{eq:decay} again gives the bound. This treats the complement of the jump intervals without any smoothness assumption on the path.
+\end{proof}
+
+In particular all the covariance is accumulated by mass $KT$. This also rules out a terminal jump. We next compare \eqref{eq:trial} with \eqref{eq:anneal} by varying the mass while keeping $X_t$ fixed. Let
+\begin{equation*}
+ u_t^\theta:=u_t+\theta(1-u_t),\qquad 0\le\theta\le1 ,
+\end{equation*}
+and denote the corresponding path by $Q^\theta$, the moments by $P_t^\theta$. Gaussian pairing at mass one gives $\PP_{g,S}(C,Q^1)=\cA_{g,S}(C)$. The first variation is
+\begin{equation}\label{eq:first}
+ \frac{\dd}{\dd\theta}\PP_{g,S}(C,Q^\theta)
+   =\tfrac\la2\int_0^T (1-u_t)(P_t^\theta-X_t):V_t\dd t .
+\end{equation}
+For the recursion this follows by differentiating \eqref{eq:pde} and transporting by \eqref{eq:field}. The penalty uses $\int_0^1|Q(a)|^2\dd a=2\int_0^T(1-u_t)X_t:V_t\dd t$, by Fubini. These identities remain valid when equal masses are subdivided along a varying velocity, since a fixed-mass recursion then uses only the sum of the covariances. See also \textup{[\BookPlace{P161}{P161}, Equation (3.7)]}.
+
+\begin{lemma}\label{lem:thermal}
+For any path in the neighborhood,
+\begin{equation}\label{eq:bound}
+ |\PP_{g,S}(C,Q)-\cA_{g,S}(C)|
+   +\|\nabla_C\PP_{g,S}(C,Q)-\nabla_C\cA_{g,S}(C)\|\le KT^2.
+\end{equation}
+If $\nabla_C\PP_{g,S}(C,Q)=0$, then $\|C-C^{\rm a}\|\le KT^2$.
+\end{lemma}
+\begin{proof}
+Uniformly in $\theta$, the moments are bounded by $Kt$ by \eqref{eq:quadratic}. Their thermal derivatives in any unit direction satisfy the same bound. In fact in \eqref{eq:field} the derivative of the field satisfies an integral equation with bounded forcing and bounded linear coefficient, so it is bounded by $Kt$ by Gronwall's inequality. The Hessian derivative along that field is therefore bounded, giving the assertion by \eqref{eq:quadratic}. This also justifies differentiation in \eqref{eq:first} by domination. Integrating in $\theta$ proves \eqref{eq:bound}. Use \eqref{eq:curvature} in its neighborhood and stationarity at $C^{\rm a}$ to conclude.
+\end{proof}
+
+\section{The endpoint and the value}\label{sec:expansion}
+
+We first estimate the field Hessian to first order in the terminal trace. This estimate will also be used in the existence proof, where the mass bound from Lemma~\ref{lem:mass} is unavailable.
+
+\begin{lemma}\label{lem:H}
+Suppose $\|C-C^{\rm a}\|\le KT^2$. For any path with velocity $V$ and mass $w$, put $Z_t:=D-\int_t^T w_r V_r\dd r$. Then uniformly in $t$ and in symmetric matrices $Y$,
+\begin{align}
+ \E L_t&=\cL-\la\cL Z_t\cL+O(T^2),\label{eq:L}\\
+ \la\E L_t Y L_t&=\la\cL Y\cL-g_c(Z_tY+YZ_t)+O((\eta+T)T|Y|).\label{eq:Gamma}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $f=\phi_{g,C+S-D}$ and $p=\phi_{g,C+S}$. By pairing, $e^{p(h)}=\E e^{f(h+gD^{1/2}Z)}$ with $Z$ standard Gaussian. Denote by $Y_0=gD^{1/2}Z$ the Gaussian field. Differentiating twice at zero gives
+\begin{equation*}
+ \nabla^2p(0)=
+ \frac{\E e^{f(Y_0)-f(0)}\left(\nabla^2 f(Y_0)+\nabla f(Y_0)\nabla f(Y_0)\topT\right)}
+      {\E e^{f(Y_0)-f(0)}} .
+\end{equation*}
+The weight differs from one in $L^2$ by $O(T)$, by parity, bounded Hessian and the unit slope bound. The numerator's matrix factor differs from $\nabla^2 f(0)$ by $O(T)$ in $L^2$, so removing the normalized tilt costs $O(T^2)$. Also $\nabla f(Y_0)=\nabla^2 f(0)Y_0+O(|Y_0|^3)$ and $\nabla^2 f(0)=\cL+O(T)$. Thus
+\begin{equation*}
+ \E\nabla^2 f(Y_0)=\cL-\la\cL D\cL+O(T^2).
+\end{equation*}
+Couple $Y_0$ to $H_T$ by the noise in \eqref{eq:field}. The drift integral has $L^2$ norm $O(T^{3/2})$ by \eqref{eq:quadratic}. As $|\nabla^3 f(h)|\le K|h|$, the expected Hessians differ by $O(T^2)$. This proves \eqref{eq:L} at $T$. Integrate \eqref{eq:ito} backwards in expectation and use \eqref{eq:LH} to replace $\E L_r V_r L_r$ by $\cL V_r\cL+O(T)$. This yields \eqref{eq:L} throughout. By \eqref{eq:LH} the centered covariance term in $\E L_tY L_t$ is $O(T^2|Y|)$. Expand the product of the means using \eqref{eq:L} and use \eqref{eq:near} in the terms linear in $Z_t$, obtaining \eqref{eq:Gamma}.
+\end{proof}
+
+\subsection{Projection onto the positive cone}
+
+Assume the candidate conditions. By Lemma~\ref{lem:mass}, $Z_t=D+O(T^2)$ at the candidate. Take the trace in \eqref{eq:quadratic}, use $P_T=D$ and \eqref{eq:Gamma} with $Y=V_t$, and integrate to get
+\begin{equation}\label{eq:trace}
+ 0=R:D-2g_c|D|^2+O((\eta+T)T^2).
+\end{equation}
+Since $R:D\le b|D|$ and $T^2\le3|D|^2$, for sufficiently small $\eta,T$ we obtain $T\le K b$. This proves \eqref{eq:mass} and the thermal estimate in \eqref{eq:location}. If $b=0$, then $D=0$, $C=C^{\rm a}$ and the gap is zero. Conversely $D=0$ gives $C=C^{\rm a}$ and $g\cL\preceq\Id$ by the cut test with $Y=vv\topT$ and Jensen's inequality, so $b=0$.
+
+For positive $b$, the same test at $T$ gives $0\preceq g\E L_T\preceq\Id$, hence $\la(\E L_T)^2\preceq\Id$ by spectral calculus. From \eqref{eq:L} at $T$ we conclude
+\begin{equation}\label{eq:dual}
+ R-2g_cD\preceq K\eta b\Id,\qquad
+ |(R-2g_cD):D|\le K\eta b^2 ,
+\end{equation}
+using \eqref{eq:near}, $b=O(\eta)$ and \eqref{eq:trace}. Put $D_0:=R_+/(2g_c)$ and $R_-:=(-R)_+$. Pair the first inequality with $D_0$ and subtract the second pairing. This gives
+\begin{equation}\label{eq:projection}
+ 2g_c|D_0-D|^2+R_-:D
+  =(R-2g_cD):(D_0-D)\le K\eta b^2 .
+\end{equation}
+Both terms on the left are nonnegative. This proves the second estimate in \eqref{eq:location} and will control the negative eigenspaces even if $b$ is very small compared with $\eta$.
+
+\subsection{Integration over the masses}
+
+For the interpolation in \eqref{eq:first} one has, uniformly in $t,\theta$,
+\begin{equation*}
+ Z_t^\theta=(1-\theta)D+\theta X_t+O(T^2).
+\end{equation*}
+Indeed the omitted term is $-(1-\theta)\int_t^T u_rV_r\dd r$ and Lemma~\ref{lem:mass} applies to $u$. Therefore, putting $\cT(Y):=\la\cL Y\cL-Y$, integration of \eqref{eq:Gamma} in \eqref{eq:quadratic} yields
+\begin{equation}\label{eq:Ptheta}
+ P_t^\theta-X_t
+ =\cT(X_t)-g_c\left((1-\theta)(DX_t+X_tD)+\theta X_t^2\right)+O(\eta T^2).
+\end{equation}
+The square uses $(X_t^2)'=X_tV_t+V_tX_t$. The right side is $O(\eta T)$ by \eqref{eq:near}, so replacing $1-u_t$ by one in \eqref{eq:first} costs $O(\eta T^3)$. Since $\cT$ is self-adjoint, the integrals against $V_t$ of the three matrix expressions $\cT(X_t)$, $DX_t+X_tD$, $X_t^2$ are respectively $D:\cT(D)/2$, $\tr D^3$, $\tr D^3/3$. This follows by differentiating $X_t:\cT(X_t)$, $\tr(DX_t^2)$ and $\tr X_t^3$. Integrating also in $\theta$ proves
+\begin{equation}\label{eq:cubic}
+ \cA_{g,S}(C)-\PP_{g,S}(C,Q)
+ =\tfrac\la2\left(\tfrac12 D:\cT(D)-\tfrac{2g_c}3\tr D^3\right)+O(\eta b^3).
+\end{equation}
+By stationarity at $C^{\rm a}$ and the bounded second derivative, replacing $\cA_{g,S}(C)$ by $A(g,S)$ costs $O(b^4)$.
+
+To evaluate the right side of \eqref{eq:cubic}, use
+\begin{equation*}
+ D:\cT(D)=R:D^2-\tfrac\la2|\cL D-D\cL|^2 .
+\end{equation*}
+We have $R_-:D^2\le |D|\,R_-:D=O(\eta b^3)$ by \eqref{eq:projection}. Also $(g\cL-\Id)^2\preceq R^2$ since $\cL\succeq0$. Consequently
+\begin{equation*}
+ |\cL D-D\cL|^2\le K R^2:D^2\le K(b^4+\eta R_-:D^2)=O(\eta b^3).
+\end{equation*}
+We can thus use $R_+:D^2$ for $D:\cT(D)$. The polynomial
+\begin{equation*}
+ Y\longmapsto\tfrac12 R_+:Y^2-\tfrac{2g_c}3\tr Y^3
+\end{equation*}
+has vanishing derivative at $D_0$ and Hessian of norm $O(b)$ on the segment to $D$. Replacing $D$ by $D_0$ costs $O(\eta b^3)$ by \eqref{eq:projection}. At $D_0$ the polynomial equals $\tr R_+^3/(24g_c^2)$. Using $\la=g_c^2+O(\eta)$ in \eqref{eq:cubic} proves \eqref{eq:gap}.
+
+\section{Local existence with an axial source}\label{sec:existence}
+
+We prove the remaining existence assertion by a local version of \textup{[\BookPlace{P012-s4}{P012}, Section 4]}. The localization requires a boundary estimate for a fixed point that may fail both cut tests. We give the details.
+
+Let $S$ be axial about $n$. On the compact convex set of pairs $(B,E)$, with $B$ physical axial, $B(0)\preceq\Id$ and $0\preceq E\preceq 2\Id$ axial, use the unique minimizing axial path $Q$ at endpoint $E$ and terminal function $\phi_{g,B+S}$. This is the minimum of the recursion plus the path penalty, given by \textup{[\BookPlace{P012-t1.3}{P012}, Theorem 1.3 and Remark 2.2]} also for singular $E$. Write $P=P_T$ for the terminal moment matrix at $T=\tr E$ and $M$ for the tilted terminal average of the real symmetric even uncentered two-mark function. For $0<\rho<1$ the map
+\begin{equation}\label{eq:map}
+ (B,E)\longmapsto(M-P,P+\rho\Id)
+\end{equation}
+is a continuous self-map by \textup{[\BookPlace{P012-t4.1}{P012}, Lemma 4.1]}. The continuity includes $g\to g_c$ and $S\to0$ by the same proof and the mixed derivative bounds, with the covariance rescaling of Lemma~\ref{lem:local}. In these variables $C=B+E$, so $\nabla_C\PP_{g,S}(C,Q)=\la(M-C)/2$.
+
+Fix a small radius $r>0$ and intersect the set of pairs with the closed ball
+\begin{equation*}
+ \|B-C_*\|+|E|\le r .
+\end{equation*}
+Compose \eqref{eq:map} with radial projection onto this ball from its center $(C_*,0)$. This projection remains in the original convex set. The composite has a fixed point by Schauder's theorem. We claim that for fixed sufficiently small $r$ and then sufficiently small $\eta,\rho$, no fixed point lies on the boundary.
+
+If the claim failed there would be a convergent subsequence of boundary fixed points with $\eta,\rho\to0$. At the limit, for some $0\le\theta\le1$,
+\begin{equation}\label{eq:radial}
+ E=\theta P,\qquad C=(1-\theta)C_*+\theta M,\qquad C=B+E .
+\end{equation}
+All quantities are now evaluated at $g_c,0$. The second equation gives $(M-C):(C-C_*)\ge0$ with the Hilbert pairing understood for kernels. By \eqref{eq:curvature}, \eqref{eq:bound} and $\nabla_C\cA_{g_c,0}(C_*)=0$ we have $\|C-C_*\|\le KT^2$. In particular Lemma~\ref{lem:H} applies with endpoint $E$, $\cL=g_c^{-1}\Id$ and $\eta=0$. Here no bound on the mass is required. Since $0\le w_t\le1$, the matrix $Z_t=E-\int_t^T w_rV_r\dd r$ is at least $X_t$. Taking traces in \eqref{eq:Gamma} with $Y=V_t$ gives
+\begin{align*}
+ \tr P
+ &=T-2g_c\int_0^T Z_t:V_t\dd t+O(T^3)\\
+ &\le T-g_c|E|^2+O(T^3).
+\end{align*}
+For small $r$, this contradicts $E=\theta P$ if $E\ne0$. If $E=0$, the thermal estimate gives $C=C_*$, also impossible on the boundary. This proves the claim.
+
+Thus the fixed point of the projected map is a fixed point of \eqref{eq:map} itself. Take a subsequential limit as $\rho\downarrow0$. By the proof of \textup{[\BookPlace{P012-t1.2}{P012}, Theorem 1.2, Section 4]} with its displacement $U=0$, the limit gives an axial real candidate after removing any terminal jump at one. Specifically $E_\rho=P_\rho+\rho\Id$ allows the rotation comparison for displaced endpoints, giving the full matrix minimum and both tests through the left cut. These pass to the limit even if $E$ loses rank. Removing a possible jump preserves the value and thermal derivative by Gaussian pairing, and every matrix competitor at the reduced endpoint lifts by this jump. In particular the resulting $C=B+E$ satisfies $\|C-C_*\|\le K r$ and its endpoint is bounded by $E$. We may choose $r$ so these are within the neighborhood for the local expansion. Then \eqref{eq:gap} implies the value bound after decreasing the size allowed for $\eta$. Finally the compactness argument of \textup{[\BookPlace{P161-t8.1}{P161}, Lemma 8.1]} gives attainment of the largest real candidate value. This proves Theorem~\ref{thm:main}.
+
+\begin{remark}
+If $R\preceq0$, no symmetry hypothesis on $S$ is needed for existence. The pair $(C^{\rm a},0)$ satisfies the thermal equation and the endpoint minimum. The cut moment is zero and the stability test follows from $g\cL\preceq\Id$. The theorem then gives uniqueness of this pair among the candidates in the value range.
+\end{remark}
+
+
+\end{document}

@@ -1,0 +1,258 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\op}{op}
+\numberwithin{equation}{section}
+\title[A replica resolvent for the Heisenberg glass]{The quenched pressure of the Heisenberg glass as the constant term of a replica resolvent}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N020}\par\smallskip
+{\raggedright\Large\bfseries The quenched pressure of the Heisenberg glass as the constant term of a replica resolvent\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give an all-temperature formula in terms of one table of ordered Pauli traces and a compact moment problem. The first term at the spectral boundary is explicit. The constant term is the quenched pressure up to an affine change. We prove a finite-scale comparison with an explicit error uniform in temperature after normalization. The same formula gives the ground energy. The table is independent of temperature, volume and replica number. Its degree is unbounded. The comparison uses existence of the thermodynamic limit only at the last step and supplies no rate for that input.
+\par\endgroup\smallskip
+
+
+\section{The formula}\label{sec:formula}
+
+On $n$ qubits let $\sigma$ be the Pauli triple and put $A_{ij}=\sum_{\alpha=1}^3\sigma_i^\alpha\sigma_j^\alpha$. The $G_{ij}$ for $i<j$ are independent standard real Gaussians. We use
+\begin{equation}\label{eq:model}
+ H_n=n^{-1/2}\sum_{i<j}G_{ij}A_{ij}
+ \qquad\text{and}\qquad
+ p_n(\beta)=n^{-1}\E\log\Tr e^{g H_n},\qquad g=\beta/4 .
+\end{equation}
+Thus the physical spins are $\sigma/2$, and the three axes on a bond see the same Gaussian. We write $\tr_n=2^{-n}\Tr$. The only thermodynamic input is $p_n(\beta)\to p(\beta)$ at every finite $\beta\ge0$, as in \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}. The free energy per spin is $-p(\beta)/\beta$ for $\beta>0$.
+
+An integer power of the partition function couples several copies of the spin. Taking a thermodynamic limit separately at each positive integer loses control of small powers. We first make the whole moment problem compact, pooling all sizes with a fixed weight. The deterministic part of a damping factor has order $n^{3/2}$. On the scale $s=\sqrt n$ the term of order $n$ in the log partition function shifts a threshold by order one. The proof identifies this shift without evaluating any noninteger power.
+
+\subsection{One universal table}\label{sec:table}
+Write $(x)_d=x(x-1)\cdots(x-d+1)$, with $(x)_0=1$. For $k\ge1$ define the integer $C_{k,v,b}$ by the following finite sum.
+\begin{enumerate}
+\item Pair the $2k$ ordered occurrences $1,\ldots,2k$. Each of the $k$ pairs has two ordered endpoint slots. Partition these $2k$ slots into $v$ unlabeled vertices. The two slots of each pair must be in different vertices. Both occurrences of a pair use the same endpoints.
+\item Partition the occurrences into $b$ unlabeled blocks of size at least two, called replicas. Choose an axis from $\{1,2,3\}$ for each occurrence separately. Use its axis at both endpoints.
+\item For each vertex and replica multiply the incident Pauli matrices of that replica in order of occurrence, and take half the trace of the resulting $2$ by $2$ matrix. The empty word has value one. Multiply over vertices and replicas, then sum over all preceding choices.
+\end{enumerate}
+Set $C_{0,0,0}=1$ and regard missing entries as zero. Each product is real. In fact the trace of a word is zero or, after normalization, a power of $i$ with exponent of the same parity as the length, by the Pauli multiplication rule. The total length is $4k$. For example $C_{1,2,1}=3$. The two occurrences of a pair need not have the same axis in a general diagram.
+
+\subsection{Scalar weights and positive matrices}\label{sec:weights}
+Put $c=3g/2$, $a=1+c$, $w_n=\sqrt n-\sqrt{n-1}$ and $d_n=n(n-1)/2$. For each positive integer $j$ form
+\begin{align}
+ B_{j,k,v}&=\sum_{n\ge1}
+ \frac{w_n(n)_v \exp\{-j(1+c/2)n^{3/2}\}}
+ {(1+2jc/\sqrt n)^{d_n/2}(n+2jc\sqrt n)^k},\label{eq:weights}\\
+ M_j&=\sum_{k\ge0}\frac{g^{2k}}{2^k(2k)!}
+ \sum_{v=0}^{2k}\sum_{b=0}^k C_{k,v,b}(j)_b B_{j,k,v}.\label{eq:moment}
+\end{align}
+Only the scalar weights in \eqref{eq:weights} have a size index. Define $h_D=(M_{r+1})_{r=0}^D$ and
+\begin{equation*}
+ K_D(t)=(M_{r+s+2}+t M_{r+s+1})_{r,s=0}^D
+ \quad\text{and}\quad
+ R(t)=\sup_{D\ge0}h_D^{\mathsf T}K_D(t)^{-1}h_D,\qquad t>0.
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+The series \eqref{eq:moment} converge absolutely, the matrices $K_D(t)$ are positive definite and $R(t)$ is finite. For every finite $\beta\ge0$,
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle p(\beta)=\log 2+3a\lim_{y\to\infty}
+ \left\{ R(e^{-a y^3})-y\right\}.}
+\end{equation}
+One may replace $R(e^{-a y^3})$ by either of the following quantities, with the displayed relation between $m$ and $y$ in the second case,
+\begin{equation}\label{eq:alternatives}
+ \int_{[e^{-a y^3},1]}x^{-1}\mu(\mathrm d x)
+ \qquad\text{or}\qquad
+ D_m=\sum_{j=1}^m(-1)^{j-1}\binom mj M_j,\quad y=(a^{-1}\log m)^{1/3}.
+\end{equation}
+Here $\mu$ is the unique finite positive measure on $[0,1]$ with moments $\int x^r\mu(\mathrm d x)=M_{r+1}$ for $r\ge0$. If $T(y)$ denotes any of these three quantities and $N=\lceil y^2\rceil$, then without the thermodynamic input, for $y\ge12$,
+\begin{equation}\label{eq:finite}
+ \left|T(y)-y-\frac{p_N(\beta)-\log 2}{3a}\right|\le \frac{400}{y}.
+\end{equation}
+In \eqref{eq:answer} the convergence after division by $a$ is uniform for $\beta\ge0$.
+\end{theorem}
+
+The constant in \eqref{eq:finite} is deliberately loose. In particular this is a comparison with $p_N$, and the error for $p$ also contains $|p_N-p|$. The degree of the table needed for the limit can be very large. Formula \eqref{eq:answer} specifies the value using scalar arithmetic and a universal one-qubit trace table. It does not select a thermal kernel or an overlap path.
+
+\section{Integer moments before the thermodynamic limit}\label{sec:integer}
+
+\begin{lemma}\label{lem:compact}
+Write $|G|^2=\sum_{i<j}G_{ij}^2$ and define
+\begin{equation}\label{eq:compact}
+ X_n=\tr_n e^{gH_n}\exp\{- (1+c/2)n^{3/2}-c|G|^2/\sqrt n\}.
+\end{equation}
+Then $0<X_n\le e^{-n^{3/2}}$ and $M_j=\sum_{n\ge1}w_n\E X_n^j$. The absolute sum of the individual diagrams at size $n$, including the scalar weight, is bounded by $w_n e^{-j n^{3/2}}$.
+\end{lemma}
+\begin{proof}
+The exchange $A_{ij}$ equals twice the transposition of the two qubits minus the identity, so $\|A_{ij}\|_{\op}=3$. The inequality $3g|G_{ij}|\le c(1+G_{ij}^2)$ gives the bound on $X_n$.
+
+At power $j$, Gaussian integration against $\exp\{-jc|G|^2/\sqrt n\}$ gives the factor $(1+2jc/\sqrt n)^{-d_n/2}$ and changes the variance of each bond to $(1+2jc/\sqrt n)^{-1}$. Combine $j$ normalized traces into the normalized trace of an exponential on $j$ replicas. Its exponent is the sum of the corresponding exponents with shared Gaussian variables. Expand in ordered occurrences. At each fixed $n,j$, the scalar Gaussian exponential moment of a constant times $\sum_{i<j}|G_{ij}|$ justifies termwise expectation.
+
+Only even orders $2k$ survive. The Gaussian moment formula pairs occurrences and requires equality of the unordered edges within each pair. Give each pair an orientation and divide by $2^k$. This is exact even when several pairs choose the same edge. Group equal endpoint labels and equal replica indices into their respective partitions. The numbers of injections are $(n)_v$ and $(j)_b$. A singleton replica has zero trace. Traces on distinct tensor factors separate and preserve the original order on each factor. These are exactly the terms of \eqref{eq:moment}.
+
+For fixed $k$, before the scalar damping and Gaussian prefactor, the absolute sum is at most
+\begin{equation}\label{eq:factorial}
+ \frac{L_{n,j}^k}{k!}\quad\text{with}\quad
+ L_{n,j}=\frac{9g^2j^2 n(n-1)}{4(n+2jc\sqrt n)}\le\frac{jc}{2}n^{3/2}.
+\end{equation}
+Indeed there are $(2k)!/(2^k k!)$ pairings, $[n(n-1)]^k$ oriented edge assignments and at most $(3j)^{2k}$ choices of axes and replicas, with each normalized trace bounded by one. Summing \eqref{eq:factorial} proves the last assertion and permits all rearrangements.
+\end{proof}
+
+\begin{proof}[Construction of the measure and the resolvent]
+Set $\mu=\sum_{n\ge1}w_n\E[X_n\delta_{X_n}]$. Lemma~\ref{lem:compact} gives its moments and finiteness. Polynomial approximation on $[0,1]$ gives uniqueness. Every interval $(0,\epsilon)$ has positive mass and there is no atom at zero, so the support is infinite. This gives strict positivity of each quadratic form $K_D(t)$. Completing a square gives
+\begin{equation}\label{eq:var}
+ h_D^{\mathsf T}K_D(t)^{-1}h_D
+ =\max_{\deg P\le D}\int \big(2P(x)-(t+x)P(x)^2\big)\mu(\mathrm d x).
+\end{equation}
+The missing amount from $\int(t+x)^{-1}\mu(\mathrm d x)$ is the minimum of $\int(1-(t+x)P(x))^2/(t+x)\,\mu(\mathrm d x)$. The polynomial
+\begin{equation*}
+ P(x)=\frac1{1+t}\sum_{r=0}^D\left(\frac{1-x}{1+t}\right)^r
+\end{equation*}
+bounds this minimum by $M_1 t^{-1}(1+t)^{-2D-2}$. In particular
+\begin{equation}\label{eq:res}
+ R(t)=\int\frac{\mu(\mathrm d x)}{t+x}
+ =\sum_{n\ge1}w_n\E\frac{X_n}{t+X_n}.
+\end{equation}
+Similarly $D_m=\sum_{n\ge1}w_n\E[1-(1-X_n)^m]$ by the finite binomial identity. The hard threshold in \eqref{eq:alternatives} equals $\sum_{n\ge1}w_n\PP(X_n\ge e^{-a y^3})$.
+\end{proof}
+
+\section{Uniform control in size and temperature}\label{sec:uniform}
+
+Put $u_n=(p_n(\beta)-\log 2)/a$. The quantities used to locate the threshold have the following elementary bounds.
+\begin{lemma}\label{lem:delete}
+For all $\beta\ge0$ and $n\ge1$,
+\begin{equation}\label{eq:delete}
+ 0\le u_n\le2\qquad\text{and}\qquad |(n+1)u_{n+1}-nu_n|\le4 .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:log}
+ \frac{\E\log X_n}{a}=-n^{3/2}+nu_n+\frac{c\sqrt n}{2a}
+ \qquad\text{and}\qquad
+ \Var(a^{-1}\log X_n)\le6n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On each axis the terms commute and the eigenvalues are indexed by $2^n$ sign strings. Each is centered Gaussian of variance $(n-1)/2$. The exponential moment bound for the maximum of their absolute values gives
+$\E\|H_n\|_{\op}\le3\sqrt{(n^2-1)\log 2}\le3n$, by summing over axes. Since $\tr_n H_n=0$, Jensen's inequality gives $0\le an u_n\le3gn$.
+
+Write $D(\rho)=n\log 2-S(\rho)$ for the relative entropy of an $n$-qubit state from the tracial state, with $S$ the von Neumann entropy. The variational identity
+$\log\tr_n e^{gH_n}=\max_\rho\{g\Tr(H_n\rho)-D(\rho)\}$ follows by subtracting the relative entropy from the Gibbs state. Set $l=n+1$. Adding an independent tracial spin to the $n$-site optimizer keeps its deficit and multiplies its energy by $\sqrt{n/l}$. The resulting loss in expectation is at most $3gn(1-\sqrt{n/l})\le3g$.
+
+In the other direction, delete one uniformly chosen site from the $l$-site Gibbs state. Subadditivity and the one-site entropy bound imply that the deficit cannot increase. Use as test Hamiltonian the surviving bonds normalized at size $n$, which have the correct marginal law. Each bond survives with probability $(l-2)/l$, so the mean test energy conditional on the full disorder equals the original energy times $\alpha=(n-1)/\sqrt{nl}$. Consequently
+\begin{equation*}
+ an u_n\ge al u_l-3gl(1-\alpha)\ge al u_l-6g ,
+\end{equation*}
+where $\alpha\ge(n-1)/l$. Division by $a$ proves \eqref{eq:delete}.
+
+The mean in \eqref{eq:log} follows from $\E|G|^2=d_n$. The derivative of $\log\tr_n e^{g H_n}$ in one bond has absolute value at most $3g/\sqrt n$ by cyclicity. The Gaussian Poincar\'e inequality and $\Var(|G|^2)=2d_n$ bound the standard deviation of $a^{-1}\log X_n$ by
+$(3g/\sqrt2+c)\sqrt n/a\le(1+\sqrt2)\sqrt n$. This proves \eqref{eq:log}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to prove the threshold estimate and uniform convergence. For each test introduce an auxiliary random variable $V$, independent of the bonds, such that
+\begin{equation}\label{eq:test}
+ T(y)=\int_0^\infty \PP\{Z(x)\ge0\}\dd x,\qquad
+ Z(x)=y^3+a^{-1}(\log X_{\lceil x^2\rceil}+V).
+\end{equation}
+The integration weights equal $w_n$. For the hard threshold take $V=0$. For the resolvent take a centered logistic variable with distribution function $(1+e^{-z})^{-1}$. For $D_m$ use $V=-\log\min_{i\le m} U_i-\log m$ with independent uniforms on $(0,1)$. Indeed the test in the latter case is $\min_{i\le m}U_i\le X_n$. All three choices satisfy $\PP(|V|>s)\le 2e^{-s}$ for $s\ge0$, hence $\|V\|_{L^2}\le2$. For the minimum this follows by a union bound on one side and $(1-e^s/m)_+^m\le \exp(-e^s)$ on the other.
+
+With $n=\lceil x^2\rceil$ let $M(x)=y^3-n^{3/2}+nu_n+c\sqrt n/(2a)$. By Lemma~\ref{lem:delete},
+\begin{equation}\label{eq:noise}
+ \|Z(x)-M(x)\|_{L^2}\le\sqrt{6n}+2\le5\sqrt{1+x^2}.
+\end{equation}
+Outside $|x-y|\le6$, the sign of $M(x)$ is that of $y-x$ and $|M(x)|\ge |y-x|(y^2+x^2)/2$. Indeed $0\le n^{3/2}-x^3\le 3(x+1)/2$, $0\le nu_n+c\sqrt n/(2a)\le 2(x^2+1)+(x+1)/2$, and $y\ge12$. Thus the integral of the absolute error against the step $\1_{\{x\le y+u_N/3\}}$ on this region is at most
+\begin{equation*}
+ \int_{|x-y|>6,\, x>0}\frac{100\dd x}{(x-y)^2(y^2+x^2)}
+ \le\frac{100}{3y^2}.
+\end{equation*}
+
+In the remaining interval put $z=y+u_N/3$. Then
+\begin{equation*}
+ \|Z(x)-3y^2(z-x)\|_{L^2}\le240y.
+\end{equation*}
+Indeed the cubic remainder $|x^3-y^3-3y^2(x-y)|$ is at most $126y$, the rounding of $x^3$ costs at most $3y$, and $|nu_n-y^2u_N|\le 4|n-N|+2\le 62y$. The remaining mean correction is at most $y$ and \eqref{eq:noise} costs at most $8y$. The integral of the absolute error on the interval is therefore bounded by
+\begin{equation*}
+ \int_{\R}\min\left(1,\frac{80^2}{y^2(x-z)^2}\right)\dd x=\frac{320}{y}.
+\end{equation*}
+The step has integral $z$. Combining both regions proves \eqref{eq:finite}.
+
+To see uniformity let $e_n=\E\lambda_{\max}(H_n)/n$. For $g>0$ one has $0\le p_n(4g)-g e_n\le\log 2$. Pointwise convergence of $p_n$ therefore implies that $e_n$ is Cauchy, by first fixing a large $g$. The same inequalities give uniform control of $u_n$ for large $g$ by approximating it by $ge_n/a$. On compact intervals, $\E\|H_n\|_{\op}/n\le3$ gives equicontinuity. This proves uniform convergence of $u_n$, and \eqref{eq:finite} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:ground}
+Write $R_\beta$ for the resolvent at temperature parameter $\beta$ and take any $\beta_y\to\infty$. With $a_y=1+3\beta_y/8$, the physical ground energy per spin equals
+\begin{equation*}
+ -\lim_{\beta\to\infty}\frac{p(\beta)}{\beta}
+ =-\frac98\lim_{y\to\infty}\big\{R_{\beta_y}(e^{-a_y y^3})-y\big\}.
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Apply the uniform statement of Theorem~\ref{thm:main} and use $3a_y/\beta_y\to9/8$.
+\end{proof}
+
+\section{A finite sequence and the small-power limit}\label{sec:finite}
+
+\subsection{A single finite sum at each step}\label{sec:diagonal}
+The variational formula \eqref{eq:var} gives certified control of a finite section at fixed $t$. The following alternative needs no inversion of moment matrices.
+\begin{proposition}\label{prop:finite}
+For $m\ge2$ truncate $D_m$ by keeping only $n\le J$ and $k\le K$ in \eqref{eq:weights}--\eqref{eq:moment}, where
+\begin{equation*}
+ J=\left\lceil(3\log m)^{2/3}\right\rceil
+ \qquad\text{and}\qquad K=\left\lceil e c m J^{3/2}+4m\right\rceil .
+\end{equation*}
+The resulting finite number $\widehat D_m$ satisfies
+\begin{equation}\label{eq:diag}
+ |\widehat D_m-D_m|\le\frac{m^{-2}}{1-e^{-1}}+\sqrt J\,2^{-3m}.
+\end{equation}
+Hence $p(\beta)=\log 2+3a\lim_{m\to\infty}\{\widehat D_m-(\log m/a)^{1/3}\}$ at every fixed $\beta\ge0$.
+\end{proposition}
+\begin{proof}
+First perform the binomial sum exactly on the omitted sizes. Its contribution is at most $m\sum_{n>J}w_ne^{-n^{3/2}}$ by $1-(1-x)^m\le mx$. Successive values of $n^{3/2}$ differ by at least one, giving the first term. For retained sizes and $j\le m$, the bound \eqref{eq:factorial} has $2eL_{n,j}\le K$. Thus $L_{n,j}^k/k!\le2^{-k}$ for $k>K$. The binomial coefficients sum to at most $2^m$ and the retained weights sum to $\sqrt J$. This proves \eqref{eq:diag}.
+\end{proof}
+
+The estimate concerns exact arithmetic. Cancellation can be severe. For instance, an absolute error $\epsilon$ in each $M_j$ costs up to $(2^m-1)\epsilon$ in $D_m$. The two explicit errors in \eqref{eq:finite} and \eqref{eq:diag} still leave the thermodynamic error at $N=\lceil(\log m/a)^{2/3}\rceil$.
+
+\subsection{Replica number near zero}\label{sec:mellin}
+For $q>0$ put $F(q)=\int x^{q-1}\mu(\mathrm d x)$. This integral is finite by Lemma~\ref{lem:compact}. For $0<q<1$ it is determined by the positive expansion
+\begin{equation*}
+ F(q)=\sum_{k\ge0}\frac{\prod_{i=1}^k(i-q)}{k!}
+ \int (1-x)^k\mu(\mathrm d x).
+\end{equation*}
+Indeed the binomial series increases to $x^{q-1}$ on $(0,1]$. Each integral is a finite linear combination of the integer moments. The hard threshold in Theorem~\ref{thm:main} gives
+\begin{equation}\label{eq:mellin}
+ F(q)=\frac{\Gamma(4/3)}{(a q)^{1/3}}+
+ \frac{p(\beta)-\log 2}{3a}+o(1)\qquad(q\downarrow0).
+\end{equation}
+To prove this, write $F(q)=q\int_0^\infty e^{-qL}\int_{[e^{-L},1]}x^{-1}\mu(\mathrm d x)\dd L$ by Tonelli's theorem. The inner integral minus $(L/a)^{1/3}$ is bounded on compact intervals, and converges at infinity by \eqref{eq:alternatives}. Its exponential average has the same limit. The leading term integrates exactly.
+
+\section{Scope}\label{sec:scope}
+The physical motivation is the replica description of an impurity coupled to spin-glass order \cite{KMGP}. Integral transforms of random partition functions and the role of determinacy in replica calculations have been studied, for example, in \cite{Ok,JM}. Here the measures contain a bond-dependent Gaussian factor and an explicit size weight. Dropping the factor or taking limiting logarithmic moments first would change the problem. The factor can be removed at the level of the log by \eqref{eq:log}. All the moment data are computed before the limit. No stationarity equation, replica symmetry assumption or interpolation in replica number is required.
+
+One can use \eqref{eq:answer} to test a proposed pressure value $P$ by asking whether $R(e^{-a y^3})=y+(P-\log 2)/(3a)+o(1)$. This is an equivalent asymptotic problem. To obtain a two-sided stopping rule it would suffice, for instance, to bound $|R(e^{-8a y^3})-R(e^{-a y^3})-y|$ by $C y^{-\eta}$ with explicit $C,\eta>0$ for all sufficiently large $y$ with an explicit cutoff. Summing over dyadic scales would give $C y^{-\eta}/(1-2^{-\eta})$ for the remaining error in the constant term. We have no such estimate.
+
+\begin{thebibliography}{9}
+
+\bibitem{KMGP} N. Kavokine, M. M\"uller, A. Georges and O. Parcollet, \emph{Exact numerical solution of the fully connected classical and quantum Heisenberg spin glass}, Phys. Rev. Lett. \textbf{133} (2024), 016501.
+\bibitem{Ok} K. Okuyama, \emph{Quenched free energy from spacetime D-branes}, J. High Energy Phys. \textbf{03} (2021), 073.
+\bibitem{JM} O. Janssen, M. Mirbabayi and P. Zograf, \emph{Gravity as an ensemble and the moment problem}, J. High Energy Phys. \textbf{06} (2021), 184.
+\end{thebibliography}
+\end{document}

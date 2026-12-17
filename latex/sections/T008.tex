@@ -1,0 +1,115 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\title[Entropy in a prescribed spin sector]{Entropy from disjoint swaps and a common deterministic probe for all nonsaturated spin sectors}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T008}\par\smallskip
+{\raggedright\Large\bfseries Entropy from disjoint swaps and a common deterministic probe for all nonsaturated spin sectors\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For any bounded site matrix we prove an extensive finite-temperature pressure gap above the maximal eigenvalue within each spin sector away from saturation. This includes the singlet. The local channel uses only swaps and hence preserves total spin exactly. Together with the deterministic trace theorem, it permits simultaneous relative approximation of all these sector traces by the same vector, with one sample of the bonds. No assumption on the maximizing sector is needed.
+\par\endgroup\smallskip
+
+Let $W$ be a real symmetric matrix with zero diagonal and $\|W\|_{\op}\le K$. Set
+\[
+ H_W=\sum_{i<j}W_{ij}\sigma_i\cdot\sigma_j,\qquad
+ Z_{j}(g)=\Tr\Pi_j e^{g H_W},
+\]
+where $\Pi_j$ projects to total spin $j$ on $n$ qubits. Here $\sigma$ is the Pauli triple and $g=\beta/4$. Write $\lambda_j(g)$ for the largest eigenvalue of $gH_W$ on this sector. The spin fraction in this section is $2j/n$.
+
+\begin{theorem}\label{t:gap}
+For $n\ge3$, $|g|\le G$ and $0<a\le1/4$,
+\begin{equation}\label{e:gap}
+ \log Z_j(g)-\lambda_j(g)
+ \ge n a \left\{\frac{1-(2j/n)^2}{32}\log(1/a)-12 GK\right\}.
+\end{equation}
+In particular for every fixed $\eta>0$ the gap is at least $c(\eta,G,K)n$ on $2j/n\le1-\eta$. The same inequality holds for the log trace in any single magnetic level of this spin sector, with the same top eigenvalue.
+\end{theorem}
+
+The statement is about the entropy available inside one sector. It does not compare its pressure with that of any other sector. The single-site phase channel of \textup{[\BookPlace{T006}{T006}]} generally changes total spin. We use the incompatible swaps of three sites to obtain entropy without changing it.
+
+\section{Measurement entropy of swaps}
+Write $U_{rs}$ for the transposition of spins $r,s$ and $Q_T$ for the orthogonal projection off the symmetric subspace on a triple $T$. For a state $\omega$ on the triple, measure a uniformly chosen one of its three swaps, with $q_e$ the probability of the negative sign for edge $e$. Then
+\begin{equation}\label{e:local}
+ \frac13\sum_{e\subset T}q_e(1-q_e)\ \ge\ \frac18\Tr(\omega Q_T).
+\end{equation}
+Indeed the permutation representation is trivial on the symmetric component and two copies of the two-dimensional standard representation on its complement. This follows directly by decomposing the spans of binary strings with a fixed number of ones. On the latter representation the three swaps are reflections, traceless Hermitian involutions summing to zero, with directions having pairwise dot product $-1/2$ in Pauli coordinates. Thus for any state there the mean square of the three expectations is at most $1/2$, since the sum of the three direction projectors is $3/2$ times the plane projection. Use $q_e(1-q_e)=(1-\omega(U_e)^2)/4$ and concavity upon mixing the two components. This also gives
+$Q_T=I-\frac13\sum_{e\subset T}U_e$.
+
+
+Take a unit vector $\psi$ in total spin $j$. Choose a uniform ordered partition into $b=\lfloor n/3\rfloor$ triples and at most two unused sites. In each triple choose one uniform swap independently. Their commuting signs in the state $\psi$ define a binary random string. For fixed choices let $q_l$ be the conditional probability of a negative sign at step $l$ given earlier outcomes. Write $\E_{\rm signs}$ for the history average. There is a choice of triples and swaps such that
+\begin{equation}\label{e:signs}
+ \sum_{l=1}^b \E_{\rm signs} q_l(1-q_l)
+ \ge \frac b8\frac{n(n+2)/4-j(j+1)}{\binom n2}
+ \ge \frac n{80}(1-(2j/n)^2).
+\end{equation}
+Indeed at fixed earlier history apply \eqref{e:local} to the conditional state on the next triple. After averaging the history its marginal is the original one since the previous measurements act on disjoint triples. A uniform triple followed by a uniform edge gives a uniform pair of sites. The Casimir identity and $U_{rs}=(I+\sigma_r\cdot\sigma_s)/2$ give
+\[
+ \sum_{r<s}(I-U_{rs})=\left(\frac{n(n+2)}4-j(j+1)\right)I
+\]
+on this sector. Use $b\ge n/5$ for the last inequality.
+
+\section{A channel within the sector}
+\begin{proof}[Proof of Theorem~\ref{t:gap}]
+Take a unit top eigenvector within the specified sector or magnetic level. The top eigenvalue is independent of the magnetic level by rotation invariance. Choose the disjoint swaps by \eqref{e:signs}. Apply each independently with probability $a$ and let $\rho$ be the resulting mixture. All swaps commute with the full spin vector, so the state stays in the specified subspace. For each swap use the isometry with two components $\sqrt{1-a}\,I$ and $\sqrt a\,U$. The joint output is pure. The reduced environment is a mixture over the joint signs $x_l\in\{-1,1\}$ of products of the states with vectors $\sqrt{1-a}|0\rangle+x_l\sqrt a|1\rangle$. This follows by decomposing the input in joint eigenspaces. As in \textup{[\BookPlace{T006}{T006}]}, the entropy of the output equals that of the environment. By the chain rule and data processing,
+\[
+ S(\rho)=\sum_l S(E_l\mid E_{<l})\ge\sum_l S(E_l\mid x_{<l}).
+\]
+Given the earlier signs, the next environment density has determinant $4a(1-a)q_l(1-q_l)$. Its smaller eigenvalue is between its determinant and $a$, the latter by a diagonal entry. Its entropy is at least this determinant times $\log(1/a)$. Thus \eqref{e:signs} yields
+\[
+ S(\rho)\ge n(1-(2j/n)^2)a\log(1/a)/32 .
+\]
+
+Let $P$ be the random site permutation matrix in this trial and $T=\E P$. Its diagonal blocks on matched pairs are $(1-a)I+aP_{\rm swap}$, with identity elsewhere. Thus $\|T-I\|_{\op}\le2a$, $\|T\|_{\op}\le1$ and
+\[
+ \| \E P^\top W P-W\|_{\op}
+ \le \|T^\top WT-W\|_{\op}
+    +K\|I-T^\top T\|_{\op}\le8Ka.
+\]
+For the second term use $-KI\le W\le KI$ on $P-T$. The interaction is linear in the off-diagonal site matrix. In a unit state the Gram matrix of the vectors $\sigma_i^c\psi$ has trace $3n$. Pairing with the matrix change tensored with $I_3$ and dividing by two for unordered pairs bounds the energy loss by $12GKan$. The Gibbs variational principle in the same subspace proves \eqref{e:gap}. Choose a sufficiently small fixed $a$ depending on the compact range for its final assertion.
+\end{proof}
+
+
+\section{One vector for all these traces}
+\begin{corollary}
+Let $W_{rs}=G_{rs}/\sqrt n$ for $r<s$ with one independent real standard Gaussian per unordered pair. Use the deterministic vector $v_n$ from \textup{[\BookPlace{T006-t1.1}{T006}, Theorem 1.1]}. Almost surely for every fixed $G<\infty$, uniformly in $|g|\le G$ and over $2j/n\le1-(\log\log n)^{-1/2}$,
+\[
+ \frac{2^n\langle v_n,\Pi_j e^{gH_W} v_n\rangle}{Z_j(g)}=1+o(1).
+\]
+The assertion includes simultaneous restriction to any single magnetic level in each sector, using its projector and its trace in the ratio.
+\end{corollary}
+\begin{proof}
+The event $\|W\|_{\op}\le K$ for a sufficiently large fixed $K$ is permutation invariant and its complement has summable probability by the Gaussian net bound of \textup{[\BookPlace{T006}{T006}]}. For large $n$ put $a=(\log n)^{-1/40}$ in \eqref{e:gap}. On this event the right side divided by $n$ is at least $(\log n)^{-1/20}$ for every indicated sector. The left side is the log ratio of trace to operator norm of the positive matrix in the test. Its law is invariant under site permutations since the sector and magnetic projectors are invariant. Thus the relative mean square estimate in \textup{[\BookPlace{T006}{T006}]} applies with this indicator. Its bound decays faster than any power of $n$, hence we can take all $O(n^2)$ tests on a mesh of spacing $n^{-3}$ in $[-G,G]$ with error at most $n^{-2}$ eventually almost surely. The logarithm of the ratio is Lipschitz in $g$ with constant at most $2\|H_W\|_{\op}\le3nK$, by the positive spectral sums and the Gram bound. The mesh gives the conclusion, taking countably many integer $G$.
+\end{proof}
+
+At saturation the entire spin sector has dimension $n+1$ and the magnetic levels have dimension one. The rank argument then fails. The preceding theorem is consistent with the possibility of coexistence of distinct maximizing spin fractions. The missing sector comparison for the pressure in \textup{[\BookPlace{T017}{T017}]} still concerns the order of their log traces on the scale $n$.
+
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Column reduction in the Pauli quartic formula}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{U003}\par\smallskip
+{\raggedright\Large\bfseries Column reduction in the Pauli quartic formula\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At sufficiently high temperature one random vector suffices for the auxiliary optimization in the quartic formula. The estimate is uniform over all competing Pauli amplitudes, including amplitudes chosen after the vector is known. We give the precise tradeoff at arbitrary temperature.
+\par\endgroup\smallskip
+
+Use the model, normalization and notation of \textup{[\BookPlace{U001}{U001}]}. Let $d=2^n$, $\tau=d^{-1}\Tr$, $k=\lfloor s(g)n\rfloor$,
+$D=\sum_{\ell=0}^k\binom n\ell3^\ell$, and $C_g=2+48g$.
+In the formula of \textup{[\BookPlace{U001}{U001}]} keep only scales $t=n2^j$ with
+\[
+ 0\le j\le n,\qquad j\log 2\le n\big(3g^2/2+\sqrt{\eta}\big),
+ \qquad \eta=(\log^2(2n)/n)^{1/6}.
+\]
+Let $T$ be the largest retained scale. Take $m$ independent complex Gaussian vectors $v_i$ with covariance $I/d$ and circular law, independent of the bonds. Replace the minimum of the cost over the auxiliary array at each $B,t$ by
+\begin{equation}\label{eq:v}
+ 1-\max_{z_1,\ldots,z_m\in\mathbb C^d}
+ \frac1m\sum_{i=1}^m
+ \left(2\Re\langle Bv_i,z_i\rangle-\|z_i\|^2-t^{-1}\|Bz_i\|^2\right).
+\end{equation}
+This is still a joint real polynomial maximization after taking real and imaginary coordinates and respecting the minus sign on the cost. Write $\widehat{\mathcal Q}$ for the resulting value with the same constant $\log2$ included.
+\begin{theorem}
+Take $m=\lceil n^5 D\min(T,D)/d\rceil$. For each fixed $g>0$, almost surely
+\[
+                  |\widehat{\mathcal Q}-f_n(g)|=O_g(\eta).
+\]
+The same bound holds in mean. In particular $m=1$ eventually whenever
+\[
+ L(s)+\min(3g^2/2,L(s))<\log2,\qquad
+ L(s)=-s\log s-(1-s)\log(1-s)+s\log3,\quad s=s(g).
+\]
+In that range the array $b$ has $D$ real coordinates and the auxiliary vector has $2d$ real coordinates. If $m\ge d$, one may instead use all $d$ coordinate vectors without randomness, with the average in \eqref{eq:v} taken over the $d$ terms. 
+\end{theorem}
+\begin{proof}
+In the rate proof of \textup{[\BookPlace{U001}{U001}]} the trial scale obeys
+$j\log2/n\le \delta+O_g(\eta)$ with
+$\delta=\log 2+a f_n'(a)-f_n(a)$, $g-2\eta\le a\le g-\eta$.
+Since $f_n(a)\ge\log2$ and $f_n'(a)\le3a/2+O_g(\eta^{3/2})$ there on the same event, the restricted list contains the trial scale for large $n$. This preserves the same-volume error. The restricted optimization likewise has bounded second moment by taking $j=0$, $B=I$ for a lower bound.
+
+The optimum subtracted from one in \eqref{eq:v} is
+$m^{-1}\sum_i\langle v_i,W v_i\rangle$, $W=B^2(1+B^2/t)^{-1}$. We show uniform approximation of $\tau W$. Since $B$ is a unit vector in the Pauli basis of dimension $D$, $\|B\|_{\op}\le\sqrt D$. Thus $0\preceq W\preceq R I$, $R=\min(T,D)$, and $\tau W^2\le R\tau W\le R$. For fixed $B,t$ and $0<\epsilon<1$, diagonalization gives
+\[
+ \mathbb P\left(\left|m^{-1}\sum_i\langle v_i,Wv_i\rangle-\tau W\right|>\epsilon\right)
+ \le 2\exp(-c m d\epsilon^2/R).
+\]
+Indeed the centered variable is a sum of independent centered mean-one exponential variables with weights the eigenvalues divided by $md$. Use $-u-\log(1-u)\le u^2$ for $|u|\le1/2$ and exponential Markov bounds.
+
+The resolvent identity for $W=tI-t^2(tI+B^2)^{-1}$ gives
+$\|W(B)-W(B')\|_{\op}\le 2D\|b-b'\|_{\ell^2}$. On the event $m^{-1}\sum_i\|v_i\|^2\le2$, use a net of mesh $1/(12nD)$ on the real unit sphere. The log cardinality is at most $D\log(1+24nD)=O(nD)$. The same concentration bound for $W=I$ controls the exceptional event. At tolerance $1/n$ the exponent is at least $c n^3D$. Take a union over the net and $n+1$ scales and extend by the Lipschitz bound. The resulting error is at most $2/n$ except on a set of probability $\le C\exp(-c'n^3D)$ for large $n$. Even on that set it is bounded by $1+D m^{-1}\sum_i\|v_i\|^2$, which has second moment $O(D^2)$. This proves both convergence claims. Finally $\log D/n\to L(s)$, giving the stated sufficient condition.
+\end{proof}
+
+The rank bound and the uniform net are essential here. Individual probes as in the issues R127 and R134 cannot be applied pointwise at a random optimizer. This estimate uses the cap on $W$ before selecting any trial. It does not give the one-vector conclusion at all $g$.
+
+\end{document}

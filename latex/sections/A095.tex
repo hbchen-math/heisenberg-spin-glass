@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{{\mathbb T_g}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cE}{\mathcal E}
+\title{The optimal elementary Gaussian field cost and a static bound for a marked three-point function}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A095}\par\smallskip
+{\raggedright\Large\bfseries The optimal elementary Gaussian field cost and a static bound for a marked three-point function\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+The two elementary Gaussian bounds for the one-spin trace can be used simultaneously. Optimizing gives the real inverse-response denominator at every Fourier frequency, even with arbitrarily many fixed marks. A different argument by stable flips removes the logarithmic loss in the static estimate for a three-mark form. We give a combined inequality, with an improved low-frequency range.
+\par\endgroup\smallskip
+
+\section{Statement}
+Use the notation of \textup{[\BookPlace{A094-s1}{A094}, Section 1]}. We take a Pauli spin at constant field $R e_3$, $R>0$, on a circle of length $g>0$, and the scalar physical bath
+\[
+ J(s)=\int_{[0,\infty)}j_x(s)\nu(\dd x),\qquad
+ j_x(s)=\frac{x(e^{-xs}+e^{-x(g-s)})}{2(1-e^{-gx})},\quad j_0=1/g ,
+\]
+with $\nu\ge0$, $\int(1+x)\nu(\dd x)<\infty$. Let $m=\obs{\sigma_3}$ be the magnetization, $u=m/R$, $\eta=\s-m e_3$ the centered mark, $w_n=2\pi n/g$, $\widehat f_n=\int_\T f(s)e^{-\ii w_n s}\dd s$. Use the deficit
+\[
+ q_n=\int_{[0,\infty)}\frac{w_n^2}{x^2+w_n^2}\nu(\dd x)
+ \quad(n\ne0),\qquad q_0=0 .
+\]
+In particular the zero in the definition is the actual static Fourier convention, even in the presence of a zero atom.
+For scalar $f\in L^2(\T,\R)$ use insertion notation $\eta_i[f]=\int_\T\eta_i(s)f(s)\dd s$, and set
+\begin{align*}
+ C(f)&=\obs{\sigma_3(0)\eta_3[f]^2}
+     -2\obs{\sigma_1(0)\sigma_1[f]\eta_3[f]},\\
+ Q(f)&=\obs{\sigma_3(0)\sigma_1[f]^2}.
+\end{align*}
+All insertions and exponentials are time-ordered inside the normalized trace.
+
+\begin{theorem}\label{th:main}
+For any finite list of spin marks $M_j$ of operator norm at most one at arbitrary fixed times, and real vector fields $f,h\in L^2(\T,\R^3)$,
+\begin{equation}\label{eq:mgf}
+ \left|\obs{\prod_j M_j\exp\left(\int_\T(f+\ii h)\cdot\eta\right)}\right|
+ \le \exp\left(\frac1{2g}\sum_n
+               \frac{|\widehat f_n|^2}{u^{-1}+q_n}\right).
+\end{equation}
+For each real scalar $f$ one has $C(f),Q(f)\ge0$ and
+\begin{align}
+ C(f)+Q(f)&\le 14\,m u\|f\|_2^2,\label{eq:static}\\
+ C(f)+Q(f)&\le \frac{c m}g \sum_n
+      \frac{|\widehat f_n|^2}{u^{-1}+q_n/\log(e/m)}\label{eq:joint}
+\end{align}
+for a numerical constant $c$.
+\end{theorem}
+
+\section{Joint use of the two field bounds}
+At a constant field $y=R e_3$, let $\Psi(y)$ be the log trace per unit length. Radial concavity in squared radius gives
+\[
+ \Psi(y+v)-\Psi(y)-m v_3\le u |v|^2/2,\qquad v\in\R^3,
+\]
+as used in \textup{[\BookPlace{A094-s3}{A094}, Section 3]}.
+Suppose first $\nu\ne0$. For $f=f^{(1)}+f^{(2)}$ with $\int f^{(2)}=0$ we claim that the left side of \eqref{eq:mgf} is at most
+\[
+ \exp\left(\tfrac12 u\|f^{(1)}\|_2^2+
+   \frac1{2g}\sum_{n\ne0}\frac{|\widehat f^{(2)}_n|^2}{q_n}\right).
+\]
+Indeed use the auxiliary qubits and the anti-Hermitian time-dependent momentum perturbation of \textup{[\BookPlace{A094-s2}{A094}, Section 2]} to realize $f^{(2)}$, with the physical imaginary field $\ii h$ included. Add $f^{(1)}$ directly to the real spin field in those traces. For finite auxiliary approximations, Schatten H\"older now bounds the modulus of the ordered trace by
+\[
+ \exp\int_\T \log\Tr\exp(H_N(y+f^{(1)}(s)))\dd s
+\]
+before division by the free auxiliary trace and before centering. Here $H_N(v)$ denotes the constant Hermitian exponent per unit length with physical spin field $v$. This follows first for step fields by the product formula, keeping unitary factors and all fixed marks at operator norm one. The continuity in the integrated field gives the estimate for continuous fields as well.
+
+For finite positive modes and trigonometric polynomial fields the ordered expansion and uniform pairing majorant of \textup{[\BookPlace{A094-s2}{A094}, Section 2]} apply. In the limit the momentum drives give $f^{(2)}$ and the scalar factor $\exp(-\sum_{n\ne0}|\widehat f^{(2)}_n|^2/(2gq_n))$, including in the presence of $f^{(1)}$. The right side, after division by the free auxiliary trace, converges to $\exp\int_\T\Psi(y+f^{(1)}(s))\dd s$ by uniform convergence on the bounded field range. Centering, dividing by the reference trace and applying the static concavity inequality proves the claim.
+Approximate arbitrary $\nu$ in the kernel $L^1$ norm at fixed $g$ and then the fields in $L^2$, as in that reference. This is valid since $q_n\ge q_1>0$ for $n\ne0$ and the ordered expansion is continuous in the field $L^1$ norm. Optimizing gives $\widehat f^{(1)}_n=\widehat f_n/(1+u q_n)$ at all frequencies and proves \eqref{eq:mgf}. When $\nu=0$, the proof uses only the first field with the same final bound.
+
+\section{Three marks}
+Positivity of $C,Q$ and the identity
+\begin{equation}\label{eq:tilt}
+ C(f)+Q(f)=2\sqrt2\,\obs{\sigma_{n'}(0)\eta_n[f]^2},\qquad
+ n=(e_1+e_3)/\sqrt2,\quad n'=(e_3-e_1)/\sqrt2 ,
+\end{equation}
+are proved in \textup{[\BookPlace{A094-s3}{A094}, Section 3]}. Here $\sigma_v=v\cdot\s$ and similarly for centered marks. The unmarked two-point kernel for $\eta_n$ is $(P+L)/2$, where
+\[
+ P(s)=\obs{\sigma_1(s)\sigma_1(0)},\qquad
+ L(s)=\obs{\eta_3(s)\eta_3(0)} .
+\]
+We have $0\le L\le P$, $\int_\T P=u$ by \textup{[\BookPlace{A061-s1}{A061}, Sections 1 and 3]}, and
+\[
+ 0\le P(s)-L(s)\le m^2 .
+\]
+For the upper bound one can use \textup{[\BookPlace{A048-t2.1}{A048}, Theorem 2.1]}, since $P-L$ is positive semidefinite in time and has value $m^2$ at coincidence. Equivalently, in the positive interchange representation the two longitudinal marks contribute one on a common loop and a nonnegative product on different loops, whereas the transverse marks contribute at most one on a common loop and zero on different loops.
+For the third cumulant on the right of \eqref{eq:tilt} use the real stable marks
+\[
+ N_\pm=(\pm\sigma_3+\ii\sigma_1)/2 .
+\]
+These are the two choices $a=0,\ b=\pm1$ of \textup{[\BookPlace{A061-t3.1}{A061}, Lemma 3.1]} after a rotation around the third axis. The pair coefficients $q_{ij}$ in the stable triple bound of \textup{[\BookPlace{A061-s2}{A061}, Section 2]} are $(P-L)/4$ on a like pair and $(P+L)/4$ on an unlike pair, evaluated at the corresponding lag. In each triple at least one pair is like. Its coefficient is bounded by $m^2/4$. The other two coefficients are bounded by $P/2$. Therefore the absolute value of each triple cumulant with times $0,s,t$ is bounded by $m/2$ times a product of two of
+\[
+ \sqrt{P(s)},\quad \sqrt{P(t)},\quad \sqrt{P(s-t)} .
+\]
+For any of the three choices the integral against $|f(s)f(t)|\dd s\dd t$ of that product is at most $u\|f\|_2^2$. Indeed use Cauchy--Schwarz first in a variable occurring in just one of the two factors and then in the other variable. The equal-time exceptions have measure zero.
+
+Each of $\sigma_n,\sigma_{n'}$ is a linear combination of $N_\pm$ with coefficients of modulus one. Summing eight terms and using invariance of third cumulants under centering gives
+\[
+ \left|\obs{\sigma_{n'}(0)\eta_n[f]^2}
+       -\frac{m}{\sqrt2}\obs{\eta_n[f]^2}\right|
+ \le 4m u\|f\|_2^2 .
+\]
+Since $\obs{\eta_n[f]^2}\le u\|f\|_2^2$ by the row integral bound, \eqref{eq:tilt} proves \eqref{eq:static} with constant $2+8\sqrt2<14$.
+Finally apply \eqref{eq:static} to $f^{(1)}$ and \textup{[\BookPlace{A094-t1.1}{A094}, Theorem 1.1]} to $f^{(2)}$ of mean zero. The nonnegative form $C+Q$ at $f=f^{(1)}+f^{(2)}$ costs at most twice the sum. Hence it is bounded by a numerical constant times
+\[
+ m\left(u\|f^{(1)}\|_2^2+
+  \frac{\log(e/m)}g\sum_{n\ne0}\frac{|\widehat f^{(2)}_n|^2}{q_n}\right).
+\]
+Optimizing as before proves \eqref{eq:joint}. For the zero bath \eqref{eq:static} suffices.
+
+In particular \eqref{eq:joint} has no logarithmic loss at the static frequency. It remains open here whether the logarithm can be removed at every nonzero frequency for the scalar physical baths.
+
+\end{document}

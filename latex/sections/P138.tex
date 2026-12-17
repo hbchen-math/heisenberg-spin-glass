@@ -1,0 +1,353 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{I_3}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\title[Quadratic reweighting]{A quadratic Gaussian change of measure for the angular test in the quantum Heisenberg glass}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P138}\par\smallskip
+{\raggedright\Large\bfseries A quadratic Gaussian change of measure for the angular test in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We add a negative quadratic function of all the cut fields to the Gaussian reference law used in the angular entropy test. The new terminal covariance differs from the original one by a positive semidefinite matrix bounded by a constant times the second overlap moment. A positive trace expression on three ordered cuts controls the entropy change for general matrix overlap paths. For a specific reweighting we bound the new entropy by a constant times the square of the second overlap moment, hence by a constant times the annealed deficit. We also control a weighted cubic overlap integral by this deficit. The comparison has no restriction on temperature or covariance rank.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+We use the conventions of \textup{[\BookPlace{P126}{P126}]}. The Pauli coupling is $g=\beta/4>0$ and $\la=g^2$. Let $(C,Q)$ be a zero-source real candidate as in \textup{[\BookPlace{P161-t1.1}{P161}, Definition 1.1]}. In particular $Q_a=Q(a)$ is a bounded right-continuous increasing positive semidefinite matrix path in the mass $0\le a\le1$. Write $D=Q_1$, $B=C-D$ and let $Z_B(h)$ be the ordered one-spin trace at field $h$ with physical pair kernel $\la B/2$. Write
+\begin{align*}
+ \cA(U)&=\log Z_U(0)-\tfrac{\la}{4}\|U\|^2,\qquad
+ \cP=\mathsf R_Q\log Z_B-\tfrac{\la}{4}(\|C\|^2-I),\\
+ I&=\int_0^1 |Q_a|^2\dd a,\qquad
+ \Delta=\max_{U}\cA(U)-\cP .
+\end{align*}
+Here the maximum is over physical kernels of trace mass at most three, $\mathsf R_Q$ is the backward recursion at field zero, $|\cdot|$ is the Frobenius norm on real matrices and $\|\cdot\|$ the corresponding $L^2$ norm. Matrix contraction on symmetric matrices is $A:F=\tr(AF)$. Bars denote means. Define
+\begin{align*}
+ \chi&=\bar C-\bar Q,\qquad x=g|\bar Q|,\qquad
+ b=\|\bar C\|_{\op},\qquad d=\|D\|_{\op},\\
+ \cJ&=\la\int_0^1(1-a)Q_a^2\dd a,\qquad J=\tr\cJ,\qquad
+ \cT=\int_{0<a<c<1}\tr(Q_a^2 Q_c)\dd a\dd c.
+\end{align*}
+The initial susceptibility satisfies $0\preceq g\chi\preceq\Id$ by \textup{[\BookPlace{P126-s1}{P126}, Section 1]}. We will use
+\begin{equation}\label{eq:basic}
+ J\le x^2/2,\quad \cT\le xI/g,\quad
+ gb\le 1+x,\quad D\preceq\bar C,\quad \tr D\le1 .
+\end{equation}
+The first inequality follows by $Q_a:Q_c\ge|Q_a|^2$ for $a\le c$, and the second by $\int_a^1 Q_c\dd c\preceq\bar Q\preceq(x/g)\Id$. The remaining bounds use the initial and terminal equations as in \textup{[\BookPlace{P126}{P126}, \BookPlace{P043}{P043}]}.
+
+Use trace time $0\le t\le T=\tr D$ and $t_a=\tr Q_a$. Write $P(t)$ for the covariance path, with jumps filled by line segments, so that $P(t_a)=Q_a$ and $V=P'\succeq0$ has trace one almost everywhere. Denote by $\mathbb G$ the law of the centered Gaussian walk $H_t$ starting at zero with independent increments and covariance $\la P(t)$. The tilted forward law of the recursion is $\Pi$. For any $\theta\ge0$ define a new reference law on the same paths by
+\begin{equation}\label{eq:ref}
+ \frac{\dd\Pi_{*,\theta}}{\dd\mathbb G}
+ =\frac1{N_\theta} Z_B(H_T)
+       \exp\left(-\frac\theta2\int_0^1 |H_{t_a}|^2\dd a\right).
+\end{equation}
+Thus $\Pi_{*,0}=\Pi_*$ of \textup{[\BookPlace{P126}{P126}]}. In the following theorem the matrix $E$ depends on $\theta$.
+
+\begin{theorem}\label{thm:main}
+Under $\Pi_{*,\theta}$ the terminal field has the law of a centered Gaussian of covariance $\la(D-E)$ reweighted by $Z_B$, where
+\begin{equation}\label{eq:E}
+ 0\preceq E\preceq D,\qquad E\preceq\theta\la\int_0^1 Q_a^2\dd a.
+\end{equation}
+Put $C'=C-E$. Then $C'$ is physical of trace mass at most three. For any $0\le r\le1$,
+\begin{align}
+ \Ent(\Pi\mid\Pi_{*,\theta})\ \le{}&
+ \cA(C')-\cP+
+ \tfrac12(1+\la\theta^2)J-\theta\la(\bar C-r\bar Q):\cJ\label{eq:main}\\
+ &+\theta\la^2(\theta\la b-r)\cT+\tfrac\la4|E|^2.\nonumber
+\end{align}
+In particular, if $\alpha=\theta\la(b+d/2)\le1$ then
+\begin{equation}\label{eq:clean}
+ \Ent(\Pi\mid\Pi_{*,\theta})\le
+ \cA(C')-\cP+\frac J2
+ \left(1+\la\theta^2-2\theta\la\,\lambda_{\min}(\bar C-\alpha\bar Q)\right).
+\end{equation}
+For $\theta=1/g$ without any additional condition,
+\begin{equation}\label{eq:matched}
+ \Ent(\Pi\mid\Pi_{*,1/g})\le \cA(C')-\cP+
+ (\Id-g\chi):\cJ+\la x^2 I+\la^2 I^2/4.
+\end{equation}
+\end{theorem}
+The term $\cA(C')-\cP$ is at most $\Delta$. The shifted reference preserves direct evaluation of the angular numerator. For every admissible real pair direction $U$,
+\begin{equation}\label{eq:pair}
+ \E_{\Pi_{*,\theta}}\!\left[\frac{\mathrm D_B^2 Z_B(H_T)[U,U]}{Z_B(H_T)}\right]
+   =\frac{\mathrm D_{C'}^2 Z_{C'}(0)[U,U]}{Z_{C'}(0)}
+\end{equation}
+by Gaussian pairing. In using the angular test of \textup{[\BookPlace{P171}{P171}, \BookPlace{P184}{P184}]} it is important that the directions on the right of \eqref{eq:pair} are still the rotations of $C$, even if $E$ has a traceless part.
+
+\section{The quadratic change of law}
+The case $T=0$ is immediate. Otherwise use $\cH=L^2([0,T],\R^3)$ and the linear maps to $\R^3$
+\[
+ L_t f=g\int_0^t V(s)^{1/2} f(s)\dd s,\quad L=L_T,\quad
+ K=\theta\int_0^1 L_{t_a}^* L_{t_a}\dd a .
+\]
+The operator $K$ is positive trace class since its integrand is positive and $\|L_t\|_{\rm HS}^2=\la t$. On $\cH$ use $\Tr$ and the Fredholm determinant. One has $L_s L_t^*=\la P(s\wedge t)$. Consequently
+\begin{align}
+ \Tr K&=\theta\la\int_0^1\tr Q_a\dd a,\qquad
+ \Tr K^2=2\theta^2\la J,\nonumber\\
+ LK L^*&=\theta\la^2\int_0^1 Q_a^2\dd a,\qquad
+ \tr(L K^2 L^*)=2\theta^2\la^3\cT .\label{eq:traces}
+\end{align}
+In the last identity the matrix inside the double integral before taking trace is $Q_a Q_{a\wedge c} Q_c$. The two triangles give the same trace without requiring commutativity.
+
+The negative quadratic exponential in \eqref{eq:ref} has $\mathbb G$-mean $\det(1+K)^{-1/2}$. Reweighting just by this exponential gives terminal covariance $L(1+K)^{-1}L^*$. Indeed in a Gaussian realization over $\cH$ diagonalize $K$ and apply the scalar Gaussian integral on each coordinate. For clarity, orthogonal projection onto the first $n$ basis vectors of that eigenbasis approximates the cut fields in $L^2(\mathbb G\times \dd a)$ and the terminal field in $L^2(\mathbb G)$ by the Hilbert--Schmidt bounds. Thus the integrals of the quadratic functions converge in $L^1$, and the bounded exponential and terminal characteristic functions pass to the limit. It follows by Gaussian pairing that
+\begin{align}
+ N_\theta&=\det(1+K)^{-1/2} Z_{C'}(0),\nonumber\\
+ E&=\la^{-1}LK(1+K)^{-1}L^*,\qquad C'=C-E . \label{eq:cov}
+\end{align}
+The inequalities $0\preceq K(1+K)^{-1}\preceq 1,K$ and \eqref{eq:traces} give \eqref{eq:E}. Physicality follows by $C'=B+(D-E)$.
+
+By the entropy identity in the proof of \textup{[\BookPlace{P126-t1.1}{P126}, Theorem 1.1]},
+\[
+ \Ent(\Pi\mid\Pi_{*,0})=\cA(C)-\cP+J/2.
+\]
+Write $S=\int_0^1 |H_{t_a}|^2\dd a$. From the density ratio and \eqref{eq:cov},
+\begin{align}
+ \Ent(\Pi\mid\Pi_{*,\theta})
+  ={}&\cA(C')-\cP+J/2+\tfrac\theta2\E_\Pi S
+       -\tfrac12\log\det(1+K)\label{eq:identity}\\
+    &-\tfrac\la2\bar C:E+\tfrac\la4|E|^2 .\nonumber
+\end{align}
+The finiteness of the second moment follows from the bounded drift of the forward walk. We use
+\begin{align}
+ -\tfrac12\log\det(1+K)&\le -\tfrac12\Tr K+\theta^2\la J/2,\label{eq:det}\\
+ -\tfrac\la2\bar C:E&\le
+ -\tfrac{\theta\la^2}2\int_0^1\tr(\bar C Q_a^2)\dd a
+       +\theta^2\la^3 b\cT .\label{eq:linear}
+\end{align}
+These follow from $\log(1+t)\ge t-t^2/2$ and $t/(1+t)\ge t-t^2$ on $t\ge0$, using \eqref{eq:traces}.
+
+\section{The forward second moment}
+Use the first mass $u(t)$ reaching trace time $t$ and $w=1-u$. Up to null sets $\boldsymbol1_{\{u(t)\le a\}}=\boldsymbol1_{\{t\le t_a\}}$. Write $F_t$ for the backward payoff, $m_t=\nabla F_t(H_t)$, $M(t)=\E_\Pi m_t m_t\T$ and $N(t)=\E_\Pi\nabla^2 F_t(H_t)$. By \textup{[\BookPlace{P043-s2}{P043}, Section 2]} one has under $\Pi$
+\begin{align*}
+ \dd H_t&=g V(t)^{1/2}\dd W_t+\la u(t)V(t)m_t\dd t,\qquad
+ \dd m_t=g\nabla^2F_t(H_t)V(t)^{1/2}\dd W_t,\\
+ N'&=-uM',\qquad N(T)=\bar C-D,\qquad M(t_a)=Q_a ,
+\end{align*}
+where $W$ is standard Brownian motion. In particular $M,N$ are absolutely continuous. Put
+\[
+ F(s)=\int_{u(s)}^1 Q_a\dd a .
+\]
+Here $F(s)$ denotes a deterministic matrix and $F_t$ the scalar backward function. Integrating $N'$ and using the cut moments gives, almost everywhere,
+\begin{equation}\label{eq:G}
+ N(s)+u(s)M(s)=\bar C-F(s).
+\end{equation}
+Indeed $\int_s^T w M'\dd t=F(s)-w(s)M(s)$. This uses no moment equality in the interior of a jump.
+
+It\^o's formula for $H_t m_t\T$ and \eqref{eq:G} give
+\[
+ \E_\Pi H_t m_t\T=\la\int_0^t V(s)(\bar C-F(s))\dd s .
+\]
+Applying the same formula to $|H_t|^2$ and integrating over the cuts yields
+\begin{align}
+ \tfrac\theta2\E_\Pi S-\tfrac12\Tr K
+  &=\theta\la^2\int_{0<s<t<T} w(t)u(t)
+       \tr(V(s)(\bar C-F(s))V(t))\dd s\dd t .\label{eq:second}
+\end{align}
+The integral of $\tr(V(s)\bar C V(t))$ against $w(t)$ on this triangle equals $\tfrac12\int_0^1\tr(\bar C Q_a^2)\dd a$. Against $w(t)^2$ it equals $\la^{-1}\bar C:\cJ$, since $w^2=\int_{u(t)}^1 2(1-a)\dd a$. These equalities follow by symmetry on the time square. Thus $wu=w-w^2$ gives
+\begin{align}
+ \tfrac\theta2\E_\Pi S-\tfrac12\Tr K
+       -\tfrac{\theta\la^2}2\int_0^1\tr(\bar C Q_a^2)\dd a
+   &=-\theta\la\,\bar C:\cJ-\theta\la^2 T_2,\label{eq:T}\\
+ T_2&=\int_{0<s<t<T}w(t)u(t)
+     \tr(V(s)F(s)V(t))\dd s\dd t .\nonumber
+\end{align}
+
+\section{Three ordered cuts}
+\begin{lemma}\label{lem:three}
+One has $T_2\ge r(\cT-\la^{-1}\bar Q:\cJ)$ for all $0\le r\le1$.
+\end{lemma}
+\begin{proof}
+For each mass $c$ put
+\[
+ G_c(t)=
+ \begin{cases}
+ \tfrac12\tr(P(t)^2 Q_c),& t\le t_c,\\
+ \tr(Q_c^2 P(t))-\tfrac12\tr Q_c^3,& t\ge t_c .
+ \end{cases}
+\]
+The formulas agree at $t_c$. The integral in $s$ of the trace in \eqref{eq:T} is $\int_0^1 G_c'(t)\dd c$. Indeed the contribution of $Q_c$ to $\int_0^t V(s)F(s)\dd s$ is $P(t\wedge t_c)Q_c$. Use $wu=\int_{u(t)}^1(2a-1)\dd a$ to obtain
+\begin{align*}
+ T_2
+ &=\int_0^1\int_0^1 (2a-1)G_c(t_a)\dd a\dd c\\
+ &=\int_{a<c}\left(a+2c-\tfrac32\right)\tr(Q_a^2Q_c)\dd a\dd c
+      -\tfrac12\int_0^1 a(1-a)\tr Q_a^3\dd a .
+\end{align*}
+Now order a third uniform mass together with the previous two. On the simplex $0<a<b'<c<1$ write $A=Q_a$, $B_0=Q_{b'}$, $C_0=Q_c$. Then $T_2$ is the integral of
+\[
+ \tfrac32\tr(B_0^2 C_0)-\tfrac12\tr B_0^3+
+ \tfrac12\tr(A^2 C_0)-\tfrac32\tr(A^2 B_0).
+\]
+For the first double integral the coefficients for the third mass below, between and above the fixed pair are $3/2,1/2,-3/2$. The second integral uses the middle mass. On the same simplex $\cT-\la^{-1}\bar Q:\cJ$ is the integral of $\tr(B_0^2(C_0-A))$, by expanding the means and ordering all three variables.
+
+After subtraction of $r$ times this latter integrand the result is
+\begin{align*}
+ &(\tfrac32-r)\tr(B_0^2(C_0-B_0))
+ +\tfrac12\tr(A^2(C_0-B_0))\\
+ &\hspace{12mm}+(1-r)\tr B_0^3+r\tr(B_0^2A)-\tr(A^2B_0).
+\end{align*}
+This is nonnegative. For the last line use $\tr(A^2B_0)\le\tr(B_0^2 A)\le\tr B_0^3$. For the first of these two inequalities set $X=B_0-A\succeq0$. The difference equals $\tr(A^2 X)+\tr(A X^2)\ge0$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \eqref{eq:det}, \eqref{eq:linear} and \eqref{eq:T} in \eqref{eq:identity}. Applying Lemma~\ref{lem:three} gives \eqref{eq:main}. By \eqref{eq:E} and monotonicity of the Frobenius norm on the positive cone,
+\[
+ |E|^2\le\theta^2\la^2\int_0^1\int_0^1\tr(Q_a^2 Q_c^2)\dd a\dd c
+     \le 2d\,\theta^2\la^2\cT ,
+\]
+since $Q_c^2\preceq d Q_c$. For $r=\alpha$ this cancels the remaining term with $\cT$, proving \eqref{eq:clean}. For $\theta=1/g$ take instead $r=1$ and use $\tr E\le g I$. The coefficient of $\cT$ in \eqref{eq:main} is $g^3(gb-1)\le g^3x$. Applying \eqref{eq:basic} gives \eqref{eq:matched}.
+\end{proof}
+
+\section{A bound by the squared second overlap moment}
+We now allow the matrix $Q$ to have large jumps on a small set of masses. No closeness to a particular scalar solution is assumed. In this section constants may depend on a fixed compact interval of couplings $g$ in $(0,\infty)$ and are uniform over real candidates on that interval.
+
+\begin{theorem}\label{thm:sharp}
+For $\theta=1/g$ in \eqref{eq:ref} one has
+\begin{align}
+ |E|&\le gI,\qquad
+ \Ent(\Pi\mid\Pi_{*,1/g})\le K_0 I^2\le 24 K_0\Delta/\la .\label{eq:sharp}
+\end{align}
+The entropy bound also holds if $\theta |H_{t_a}|^2$ in \eqref{eq:ref} is replaced by $H_{t_a}\T\chi H_{t_a}$ or by $H_{t_a}\T\nabla^2F_{t_a}(0) H_{t_a}$. These alternatives give a positive covariance subtraction with norm $O(I)$ and the same pairing identity \eqref{eq:pair}.
+\end{theorem}
+In particular, for any uniformly bounded family of angular observables the difference of the two expectations in the new test is $O(I)$ by Pinsker's inequality. The constants in \eqref{eq:sharp} are qualitative. The explicit inequality \eqref{eq:clean} offers a different estimate for fixed numerical parameters.
+
+\begin{lemma}\label{lem:cut}
+At each cut, with $t=t_a$,
+\[
+ 0\le (\Id-g\chi):Q_a\le K_1 t^3 .
+\]
+For $a<1$ the stronger bound
+\begin{equation}\label{eq:spread}
+ (\Id-g\chi):Q_a+\tfrac g2\int_0^a |Q_a-Q_c|^2\dd c
+ \le K_1 t^3
+\end{equation}
+holds as well.
+\end{lemma}
+\begin{proof}
+Write $L_s=\nabla^2 F_s(H_s)$. The estimates in \textup{[\BookPlace{P104-s2.2}{P104}, Section 2.2]} give uniform bounds for the spatial derivatives through order four and convexity of every $F_s$. These apply uniformly because $T\le1$ and the terminal physical kernels have trace mass at most three. The field is the sum of a Gaussian integral with covariance $\la P(s)$ and a drift of norm at most $\la s$. Hence $\E_\Pi |H_s|^k\le C_k s^{k/2}$ for $k\ge1$. By evenness, the third spatial derivatives vanish at zero. Taylor's formula gives
+\begin{equation}\label{eq:hvar}
+ |L_s-\nabla^2F_s(0)|\le C|H_s|^2,\qquad
+ \E_\Pi|L_s-N(s)|^2\le C s^2 .
+\end{equation}
+Since $N'=-uM'$ and $M'=\la\E_\Pi L_s V(s)L_s\succeq0$, we have $0\preceq N(s)\preceq\chi\preceq\Id/g$. Thus
+\[
+ \E_\Pi L_s^2\preceq N(s)^2+C s^2\Id\preceq N(s)/g+C s^2\Id.
+\]
+Integrating the trace of $M'$ from $0$ to $t=t_a$ and using $M(t)=Q_a$ yields
+\begin{equation}\label{eq:tracecost}
+ (\Id-g\chi):Q_a+g\int_0^t V(s):(\chi-N(s))\dd s\le C t^3 .
+\end{equation}
+This proves the first bound.
+
+For the second, any Lipschitz function of $u$ vanishing at zero and one is a two-sided admissible variation of the inverse mass, as in \textup{[\BookPlace{P043-s4}{P043}, Section 4]}. The signed measure on masses obtained by pushing $V:(M-P)\dd s$ forward by $u$ therefore vanishes on $(0,1)$. It follows that for $0<c<a<1$,
+\[
+ \int_{t_c}^{t_a} V:(M-P)\dd s=0 .
+\]
+Now use $\chi-N(s)=\int_0^s u(v)M'(v)\dd v$. For $s\le t_a$ this equals $\int_0^a\boldsymbol1_{\{t_c<s\}}(M(s)-Q_c)\dd c$ by the definition of $u$ and the cut moments. Insert this into \eqref{eq:tracecost}, replace $M$ by $P$ after integrating against $V$ on $[t_c,t_a]$ and integrate the derivative of $|P(s)-Q_c|^2/2$. This gives \eqref{eq:spread}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Let $A_a$ be any of $\Id/g,\chi,\nabla^2F_{t_a}(0)$. The Gaussian calculation in Section 2 applies with $K=\int L_{t_a}^* A_a L_{t_a}\dd a$. It gives $0\preceq E\preceq\la\int Q_a A_a Q_a\dd a$. All three choices have bounded operator norm and for the first two $|E|\le\tr E\le g I$.
+
+Use the density formula of \textup{[\BookPlace{P130-t1.1}{P130}, Theorem 1.1]}, or telescope the step densities and pass by \textup{[\BookPlace{P104-s2.2}{P104}, Section 2.2]}. For the new reference law $\widehat\Pi$ corresponding to $A_a$, define
+\[
+ U_a=F_{t_a}(H_{t_a})-F_{t_a}(0)-\tfrac12 H_{t_a}\T A_a H_{t_a},
+ \qquad U=\int_0^1 U_a\dd a .
+\]
+Then
+\begin{equation}\label{eq:logtilt}
+ \frac{\dd\widehat\Pi}{\dd\Pi}=\frac{e^U}{\E_\Pi e^U},\qquad
+ \Ent(\Pi\mid\widehat\Pi)=\log\E_\Pi e^U-\E_\Pi U.
+\end{equation}
+Indeed the log density of $\Pi$ relative to $\mathbb G$ is
+$\log Z_B(H_T)-\int_0^1 F_{t_a}(H_{t_a})\dd a$. The constants at field zero disappear by normalization. For completeness the same density on the full trace-time walk, including bridges of filled jumps, follows by Girsanov's theorem. Under $\mathbb G$ the log density of $\Pi$ is the stochastic integral of $u\nabla F_t(H_t)$ against $H_t$ minus its half quadratic variation. The integrand is bounded. By It\^o's formula for $F_t(H_t)$ and the backward equation this log density equals
+\[
+ \int_0^T u(t)\dd(F_t(H_t))=
+ \int_0^1(F_T(H_T)-F_{t_a}(H_{t_a}))\dd a.
+\]
+The last equality follows by stochastic Fubini since $u(t)=\int_0^1\boldsymbol1_{\{t_a<t\}}\dd a$ almost everywhere, and $F_T=\log Z_B$.
+
+We show that for each $a$, $\|U_a\|_{L^4(\Pi)}\le C t_a^2$. Put $t=t_a$ and write the Taylor expansion at field zero. For $A_a=\nabla^2 F_t(0)$ the uniform fourth derivative bound and evenness give the pointwise upper bound $C|H_t|^4$ on the absolute remainder. This suffices by the field moment estimates just proved. For $A_a=\chi$ use also $|\nabla^2F_t(0)-\chi|\le Ct$ by \eqref{eq:hvar} and $N'=-uM'$ with bounded $M'$.
+
+For $A_a=\Id/g$ there is the extra positive quadratic form in $G=\Id/g-\chi$. Write $H_t=Z_t+R_t$ in the tilted equation, with $Z_t$ Gaussian of covariance $\la Q_a$ and $|R_t|\le\la t$. Then
+\[
+ H_t\T G H_t\le2 Z_t\T G Z_t+2\|G\|_{\op}\la^2 t^2,\qquad
+ \|Z_t\T G Z_t\|_{L^4(\Pi)}\le C\la\,G:Q_a\le C t^3 .
+\]
+For the Gaussian estimate diagonalize $Q_a^{1/2}G Q_a^{1/2}$ and use the triangle inequality. The last step is Lemma~\ref{lem:cut}. This proves the claimed bound for all three choices.
+
+Minkowski's inequality gives $\|U\|_{L^4(\Pi)}\le C\int t_a^2\dd a\le3CI$. By positive semidefiniteness of $A_a$ and the unit gradient bound, $U_+\le\int|H_{t_a}|\dd a$. Jensen's inequality and the Gaussian plus bounded drift representation therefore give $\E_\Pi e^{2U_+}\le C$. From \eqref{eq:logtilt},
+\[
+ \Ent(\Pi\mid\widehat\Pi)\le \E_\Pi(e^U-1-U)
+ \le\tfrac12 \E_\Pi(U^2 e^{U_+})\le C I^2.
+\]
+The last inequality in \eqref{eq:sharp} is \textup{[\BookPlace{P043-t1.1}{P043}, Theorem 1.1]}.
+\end{proof}
+
+\section{A weighted cubic overlap estimate}
+The following integral estimate follows from the transported-control argument. It controls the whole path and holds for arbitrary $g>0$.
+
+\begin{theorem}\label{thm:cubic}
+For every real candidate, let $t_a=\tr Q_a$. Then
+\begin{equation}\label{eq:cubic}
+ \Delta\ge \frac{\la}{324(b+2T)}\int_0^1(1-a)t_a^3\dd a
+\end{equation}
+when $T>0$. For $T=0$ the integral vanishes.
+\end{theorem}
+\begin{proof}
+Write $Y(s)=\int_s^T w(v)V(v)\dd v$ and $R(s)=\int_s^T w(v)M'(v)\dd v$. The cut moments give $R=Y-w(M-P)$. For a measurable $0\le h\le1$ let $E_h=\int_0^T(2h-h^2)V\dd s$. The comparison of \textup{[\BookPlace{P043-s3}{P043}, Section 3]} reads
+\begin{align*}
+ \Delta/\la\ge{}&
+ \int_0^T\left(\tfrac{w}2 V:(M-P)+h V:R-\tfrac{h^2}2 V:(\bar C-M)\right)\dd s
+     -\tfrac14|E_h|^2 .
+\end{align*}
+Substituting $R=Y-w(M-P)$ gives coefficient $(w-2hw+h^2)/2$ on $V:(M-P)$. It is nonnegative since it equals $(uw+(w-h)^2)/2$. If $h$ is a measurable function of $u$ and $h=0$ at $u=1$, this term has nonnegative integral. Indeed, as in the proof of Lemma~\ref{lem:cut}, the pushforward of $V:(M-P)\dd s$ vanishes on $(0,1)$, and its mass at zero is nonnegative by the one-sided variation $u\mapsto u+\epsilon(1-u)$ of \textup{[\BookPlace{P043-s2}{P043}, Section 2]}. The coefficient at one is zero. Consequently
+\begin{equation}\label{eq:change}
+ \Delta/\la\ge\int_0^T h V:Y\dd s-
+     (b/2+T)\int_0^T h^2\dd s ,
+\end{equation}
+where $|E_h|\le2\int_0^T h\dd s$ and $\tr V=1$.
+
+Take $h(s)=p w(s)t_{u(s)}$ with $0\le pT\le1$. Put $W=\int_0^1(1-a)t_a^3\dd a$. Since $t_{u(s)}\le t_a$ when $s\le t_a$, the identity for $w^2$ gives
+\[
+ \int_0^T h^2\dd s\le 2p^2\int_0^1(1-a)\int_0^{t_a}t_a^2\dd s\dd a=2p^2W .
+\]
+For the positive term, $t_{u(s)}\ge s$ and $V(s):V(v)\ge0$. Using two mass variables for the two factors $w$ and restricting both times to the earlier cut gives
+\begin{align*}
+ \int_0^T h V:Y\dd s
+ &\ge p\int_{0<s<v<T} s w(s)w(v)V(s):V(v)\dd s\dd v\\
+ &\ge2p\int_0^1(1-a)\int_{0<s<v<t_a}
+            s V(s):V(v)\dd s\dd v\dd a .
+\end{align*}
+For each $a$ the inner integral is $\tfrac12\int_0^{t_a}|Q_a-P(r)|^2\dd r$, by integrating the weight $s=\int_0^s\dd r$ first. As $|Q_a-P(r)|^2\ge(t_a-r)^2/3$, the integral is at least $t_a^3/18$. Thus \eqref{eq:change} gives $\Delta/\la\ge(p/9-(b+2T)p^2)W$. Take $p=1/(18(b+2T))$, which satisfies $pT\le1$, to conclude.
+\end{proof}
+
+
+\end{document}

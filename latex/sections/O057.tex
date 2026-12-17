@@ -1,0 +1,166 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\ad}{\mathop{\rm ad}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\title[Pressure from swap measurements]{The quantum Heisenberg pressure from repeated local swap measurements}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O057}\par\smallskip
+{\raggedright\Large\bfseries The quantum Heisenberg pressure from repeated local swap measurements\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We express the pressure in terms of the classical relative entropy of two outcome laws of a finite-depth experiment. One law repeats independent signs. The other is obtained by weak measurements of swaps starting in the tracial product state. At any prescribed accuracy and fixed temperature the degree and depth can be chosen independently of the number of spins. We prove a uniform second-order estimate for the effective Hamiltonian of the conditioned state. The reduction uses sparse approximation in pressure, with no claim that sparse states approximate Gibbs states of the original dense disorder realization. The records tested by the formula can be exponentially unlikely.
+\par\endgroup\smallskip
+
+
+\section{Experiment and statement}
+Fix $\beta\ge0$ and an integer $d\ge1$. Let $G$ be a $d$-regular undirected multigraph on $N$ vertices with $b=Nd/2$ edge copies. Loops count twice toward degree. At each site use a qubit. Write $U_e$ for the exchange of the two factors on edge $e$, with $U_e=I$ for a loop. For $\epsilon\in\{-1,1\}^b$ set
+\begin{equation*}
+ H'(\epsilon)=\frac1{2\sqrt d}\sum_e\epsilon_e U_e,
+ \qquad
+ p_G^\pm(\beta)=\frac1N\E_\epsilon\log\Tr e^{\beta H'(\epsilon)}
+\end{equation*}
+with independent uniform signs. This is the signed Heisenberg pressure since $U_e=2\Sop_i\cdot\Sop_j+I/2$ on nonloops, for $\Sop=\boldsymbol\sigma/2$. Scalar terms average to zero in the log trace.
+
+Partition the edge copies into $q\le 2d$ matchings, treating a loop as using its vertex. Greedy coloring suffices since at most $2d-2$ other copies meet an ordinary edge. Fix an even integer $m\ge2$ and put
+\begin{equation*}
+ h=\beta/m,\qquad \theta=h/(2\sqrt d).
+\end{equation*}
+Use a record of $m b$ binary outcomes, with edge labels in the following order. Run through the matchings in order, then in reverse order, and repeat these two passes $m/2$ times. The order within each matching is arbitrary.
+
+We compare the following classical probability laws on the same records.
+\begin{itemize}
+\item Under $P$ draw one independent fair sign $\epsilon_e$ per edge copy and repeat it on all $m$ visits to that edge.
+\item Under $Q$ start in the tracial product state $2^{-N}I$. On each visit to $e$ measure using the two Kraus operators
+\begin{equation}\label{eq:kraus}
+ M_{e,\pm}=\frac{\exp(\pm\theta U_e/2)}{\sqrt{2\cosh\theta}} .
+\end{equation}
+For current density $\rho$ the outcome has probability $\Tr M_{e,\pm}\rho M_{e,\pm}^*$ and the updated state is the normalized numerator. The operators satisfy $\sum_\pm M_{e,\pm}^*M_{e,\pm}=I$ since $U_e^2=I$.
+\end{itemize}
+In particular $Q$ uses no prescribed disorder. It assigns positive probability to every record. Write $\cD(P\Vert Q)=\sum_\omega P(\omega)\log(P(\omega)/Q(\omega))$ for ordinary relative entropy. Define
+\begin{equation}\label{eq:J}
+ \mathcal J_{G,m}(\beta)=\log 2+
+ \frac d2\left((m-1)\log 2+m\log\cosh\theta\right)
+ -\frac1N\cD(P\Vert Q).
+\end{equation}
+The large term $(m-1)b\log2$ in the relative entropy at zero coupling is the cost of insisting on the same sign in every pass.
+
+\begin{theorem}\label{th:main}
+For $m\ge8\beta\sqrt d$,
+\begin{equation}\label{eq:graph}
+ \big|p_G^\pm(\beta)-\mathcal J_{G,m}(\beta)\big|
+ \le 1000\,\beta^3 d^{3/2}/m^2 .
+\end{equation}
+Let $p_N$ be the fully connected expected log trace per spin with Gaussian coefficients of variance $1/N$ on unordered pairs. For the graphs $G=G_{N,r}$ of \textup{[\BookPlace{O095-t3.1}{O095}, Lemma 3.1]} with $d=2r$,
+\begin{equation}\label{eq:dense}
+ \boxed{\displaystyle
+ \big|p_N(\beta)-\mathcal J_{G_{N,r},m}(\beta)\big|
+ \le C_\beta r^{-\alpha_\beta/2}+
+ \frac{100\beta^4}{2r}+\frac{1000\beta^3(2r)^{3/2}}{m^2}.}
+\end{equation}
+Here $\alpha_\beta>0$ is the cut comparison exponent of \textup{[\BookPlace{O095}{O095}]}. Both bounds hold at every size. One can take the same $r,m$ for a whole compact interval of inverse temperatures at any fixed accuracy.
+\end{theorem}
+
+The depth $q m$ counts only disjoint layers of local measurements, without any dependence on $N$ at fixed $d,m$. At a given finite size computing the relative entropy still involves large sums. The theorem does not supply a sampling algorithm of depth or running time independent of $N$ for evaluating the relative entropy.
+
+\section{A uniform logarithm estimate}
+Let $H_j$ denote the part of $H'$ in matching $j$ and set
+\begin{equation*}
+ S_s=e^{sH_1/2}\cdots e^{sH_q/2}e^{sH_q/2}\cdots e^{sH_1/2}.
+\end{equation*}
+This operator is strictly positive. We claim, uniformly in the signs, that for $0\le s\le1/(8\sqrt d)$,
+\begin{equation}\label{eq:log}
+ \|\log S_s-sH'\|_{\op}\le1000 N s^3 d^{3/2}.
+\end{equation}
+A global bound on the ordinary product error growing exponentially in the system size would be insufficient here.
+
+Write $T_s=e^{-sH'/2}S_s e^{-sH'/2}=\prod_{\ell=1}^L e^{s A_\ell}$, keeping the displayed order. Each $A_\ell$ is a sum of terms on at most two sites, with $a_\ell$ the maximum over vertices of the sum of operator norms of its incident terms. For $A_\ell=-H'/2$ take $a_\ell\le\sqrt d/4$, and for $A_\ell=H_j/2$ take $a_\ell\le1/(4\sqrt d)$. Thus $a=\sum_\ell a_\ell\le 2\sqrt d$. The list is palindromic and $\sum_\ell A_\ell=0$.
+
+The right logarithmic derivative is
+\begin{equation*}
+ T_s'T_s^{-1}=\sum_{\ell=1}^L
+ \exp(s\ad_{A_1})\cdots\exp(s\ad_{A_{\ell-1}}) A_\ell .
+\end{equation*}
+The constant and linear coefficients vanish. The latter is the sum over $i<j$ of $[A_i,A_j]$, canceled by reversing the list. For any sequence $j_1,\ldots,j_n$,
+\begin{equation*}
+ \|\ad_{A_{j_1}}\cdots\ad_{A_{j_n}} A_\ell\|_{\op}
+ \le N a_\ell 2^n(n+1)!\prod_{v=1}^n a_{j_v}.
+\end{equation*}
+To see this, the sum of original term norms is at most $N a_\ell$. The first commutator must touch a support of at most two sites. It costs at most $2\cdot 2a_{j_n}$ in the sum of norms, and each subsequent commutator increases the support by at most one. This gives the factorial stated above. By the multinomial formula the terms of degree $n$ in the logarithmic derivative have norm at most $Na(n+1)(2as)^n$. Thus for $2as\le1/2$,
+\begin{equation*}
+ \|T_s'T_s^{-1}\|_{\op}\le Na\sum_{n\ge2}(n+1)(2as)^n
+ \le 32 N a^3s^2 .
+\end{equation*}
+For any fixed nonzero vector $v$ the absolute derivative of $\log\|T_s v\|$ is bounded by this quantity. Integrate from zero. Since $T_s$ is positive its spectrum lies in $[e^{-u},e^u]$ with $u=32Na^3s^3/3$. Conjugating gives
+\begin{equation*}
+ e^{-u}e^{sH'}\preceq S_s\preceq e^u e^{sH'} .
+\end{equation*}
+Apply operator monotonicity of the logarithm to obtain \eqref{eq:log}. This proof uses only the bounded incident strengths and the two-site support property.
+
+\section{The outcome probabilities and the variational value}
+For the repeated-sign record $\omega(\epsilon)$ the Kraus operators multiply to
+\begin{equation*}
+ (2\cosh\theta)^{-mb/2} S_h^{m/2}.
+\end{equation*} The palindrome makes the reversal in the operator product immaterial. Hence
+\begin{equation}\label{eq:prob}
+ Q(\omega(\epsilon))=2^{-N}(2\cosh\theta)^{-mb}\Tr S_h^m,\qquad
+ \rho_{\omega(\epsilon)}=\frac{S_h^m}{\Tr S_h^m}.
+\end{equation}
+Substitution in \eqref{eq:J} gives the exact identity
+\begin{equation*}
+ \mathcal J_{G,m}(\beta)=\frac1N\E_\epsilon\log\Tr S_h^m .
+\end{equation*}
+The difference in normalized log traces is bounded by $N^{-1}\|m\log S_h-\beta H'\|_{\op}$ by the Gibbs variational principle. This proves \eqref{eq:graph}. To prove \eqref{eq:dense}, first aggregate independent Gaussian couplings of variance $1/d$ per edge copy. Their variance matrix off the diagonal is $A_G/d$. Changing them to signs costs at most $100\beta^4/d$ in expected pressure as in \textup{[\BookPlace{O095-t3.2}{O095}, Corollary 3.2]}. Apply the cut norm estimate there to the original Gaussian model and this variance matrix. Increasing $C_\beta$ absorbs the constant in the graph discrepancy bound. At $\beta=0$ all values are $\log2$.
+
+There is also a lower trial with the actual entropy of the conditioned state in \eqref{eq:prob}. For every signing, let $\rho_\epsilon^\beta=e^{\beta H'}/\Tr e^{\beta H'}$. The relative entropy of density matrices satisfies
+\begin{align*}
+ 0\le\frac1N\Tr\rho_{\omega(\epsilon)}
+    (\log\rho_{\omega(\epsilon)}-\log\rho_\epsilon^\beta)
+ &=\frac1N\big(\log\Tr e^{\beta H'}-\cS(\rho_{\omega(\epsilon)})
+                         -\beta\Tr\rho_{\omega(\epsilon)} H'\big)\\
+ &\le 2000\,\beta^3d^{3/2}/m^2 .
+\end{align*}
+This follows by bounding the log partition functions and the two exponents separately. Thus a restricted optimization using states prepared by the measurements contains a near optimizer for every signing of the sparse graph. This addresses one limitation of entropy estimates based on deterministic unitary trajectories. The comparison with the fully connected system concerns the expected pressure only.
+
+\section{The size limit}
+For example take $r_N=\lceil\log(2+N)\rceil$, $d_N=2r_N$, and $m_N=2d_N$ for fixed $\beta$. The right side of \eqref{eq:dense} tends to zero, so under convergence of the original pressure,
+\begin{equation*}
+ p(\beta)=\lim_{N\to\infty}\mathcal J_{G_{N,r_N},m_N}(\beta).
+\end{equation*}
+The identity holds separately for upper and lower limits even without convergence. For the ground energy first divide by $\beta$ and use the error $\log2/\beta$ between the scaled pressure and the largest energy per spin. Then send $\beta$ to infinity after the degree, depth and size limits. The finite-size estimate \eqref{eq:dense} also allows the replacement of $N$ by any sequence of sizes in the one-sided threshold formula of \textup{[\BookPlace{O095}{O095}]}, subtracting the explicit comparison error there and the depth error of \eqref{eq:graph}. Taking $m=2\lceil d+4B\sqrt d\rceil$ at cutoff $B\ge\beta$ gives a countable supremum under that threshold estimate.
+
+The probability law $Q$ has finite dependence at fixed $d,m$. For two families of observations whose sets of sites have distance greater than $2qm+2$, their backward regions of influence are disjoint. Indeed summing over unobserved outcomes makes each unobserved layer a tensor product of trace preserving channels. In the adjoint recursion any channel acting outside the current support fixes the identity, and each layer extends support by at most one edge. The tracial product input then factors the expectation. This independence is for the original $Q$. Conditioning on the repeated record can produce long-range dependencies. Controlling the cost of this conditioning as the size grows is a remaining problem.
+
+
+\end{document}

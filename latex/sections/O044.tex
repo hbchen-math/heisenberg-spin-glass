@@ -1,0 +1,175 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ex}{\mathbb E_x}
+\newcommand{\Cvx}{\operatorname{Cov}_x}
+\raggedbottom
+\title[Matching the covariance of a tilted path]{Matching the covariance of a tilted path at each parent}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O044}\par\smallskip
+{\raggedright\Large\bfseries Matching the covariance of a tilted path at each parent\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We replace the tilted innovations by a joint Gaussian of the same first two moments at each parent. This gives a conditional assignment bound with the covariance of the actual final field, and a relative entropy correction. In rank one a separate initial stability estimate yields a law-only test for a jump at one mass. It rules out the algebraic mixed-slope example with actual assignment energies independently of the proposed susceptibility matrices. We also give the conditional moments for arbitrary rank-one paths.
+\par\endgroup\smallskip
+
+
+\section{A Gaussian trial on the full path}
+Fix an interior parent $x$ and amplitude $b>0$. Use a convex differentiable terminal log trace $\phi$ with bounded gradient and a field $h$ enforcing the mean $x$. At increasing masses $0\le u_1<\dots<u_n\le1$ integrate independent centered Gaussian increments of covariances $D_j$ in reverse order, with terminal payoff $\phi(h+b Z)$ for $Z=\sum_j\zeta_j$. Use $u^{-1}\log\E\exp(u\,\cdot)$ at positive masses and expectation at zero. Under the corresponding forward tilted law, write
+\[
+ y=\nabla\phi(h+bZ),\quad d=y-x,\quad \Ex d=0,\qquad
+ \mu_x=\Ex Z,\qquad \Sigma_x=\Cvx Z .
+\]
+The expectation $\Ex$ is under the tilted law at this parent. Write $\cG_x(S)$ for the maximum of $\Ex W\cdot d$ over couplings of the law of $d$ to a centered Gaussian $W$ of covariance $S$. We allow singular covariance. Let $u_*>0$ be an upper bound on the positive masses, at most one.
+
+\begin{theorem}\label{match}
+The following inequality holds for each such parent:
+\begin{equation}\label{test}
+ \boxed{\displaystyle
+ \Ex Z\cdot d\ \ge\ \cG_x(\Sigma_x)+
+ \frac{\Ent(\cL_x(Z)\mid\cN(\mu_x,\Sigma_x))}{b u_*}.}
+\end{equation}
+It passes to limits of the recursions provided the tilted laws of $(Z,d)$ and their second moments converge. The covariance in the Gaussian reward is that of the tilted terminal field, even if some of the original increments are at zero mass.
+\end{theorem}
+\begin{proof}
+Let $P$ be the joint tilted law, $Q$ the Gaussian with the same mean and full joint covariance, and $P_j,Q_j$ the successive conditional laws given past increments. Work on the product of the ranges of $D_j$, dropping zero increments. The density of $P$ is strictly positive there, so the covariance is nonsingular on this space. The law $Q$ preserves the prescribed Gaussian at mass zero, if present. At every positive mass, with $\gamma_j=\cN(0,D_j)$, one has
+\[
+ \E_P\Ent(P_j\mid\gamma_j)-\E_Q\Ent(Q_j\mid\gamma_j)
+   =\E_P\Ent(P_j\mid Q_j).
+\]
+Indeed the logarithm of $\dd Q_j/\dd\gamma_j$ is quadratic in the current and past increments, by Gaussian regression. Its integrals under $P,Q$ agree. Finite moments and entropies follow from the bounded terminal gradient and Gaussian tails for these finite recursions.
+
+The value of the recursion is the supremum over joint laws with the mass-zero rule of expected terminal payoff minus the sum of the conditional entropies with weights $1/u_j$ at each positive mass. This follows by iterating the log moment generating function variational formula, and $P$ attains the supremum. Couple the terminal sum $Z'$ of $Q$ with a $P$-sample so that $\Ex(Z'-\mu_x)\cdot d=\cG_x(\Sigma_x)$, extending the coupling to the two paths by conditional sampling. The tangent inequality for the payoff gives
+\begin{align*}
+ b\big(\Ex Z\cdot d-\cG_x(\Sigma_x)\big)
+ &\ge \E_P\phi(h+b Z)-\E_Q\phi(h+b Z')\\
+ &\ge\sum_{u_j>0}u_j^{-1}\E_P\Ent(P_j\mid Q_j)
+ \ge u_*^{-1}\Ent(P\mid Q).
+\end{align*}
+In the first line the term containing $x$ vanishes because the means agree. Projecting the joint entropy onto the sum proves \eqref{test}. For limits use lower semicontinuity of relative entropy in both arguments and continuity of the optimal Gaussian pairing by the quadratic Wasserstein formula. The latter pairing equals half the sum of the two second moments minus half the squared quadratic transport distance.
+\end{proof}
+
+\section{Scalar conditional moments and stability}
+Suppose now that the covariance is supported on one direction $v$ with $|v|=1$. We use scalar coordinates on this line for the innovations and displacement, and take directional derivatives of the terminal function. The conditional mean of the full child vector is the parent. Assume the selected path identities and the convergence of tilted recursions of \textup{[\BookPlace{O078}{O078}]}. With $\nu$ the parent law, write $p(u)$ for the scalar covariance through mass $u$, $\lambda=p(1)>0$ and
+\[
+ R_x(u)=\Ex\big(\Ex[d\mid\text{increments through }u]\big)^2,
+ \qquad \int R_x(u)\,\nu(\dd x)=p(u).
+\]
+Here $R_x(u)$ denotes the expected square of the conditional mean. Let $\chi_x$ be the initial directional field Hessian before the first innovation at the enforcing field. Define
+\[
+ k_x(u)=\chi_x+\int_0^u R_x(w)\,\dd w,\quad
+ c_x=b\chi_x,\quad
+ U_x=\frac{\Ex Zd}{\lambda},\quad
+ L_x=\frac{\Cvx Z}{\lambda},\qquad
+ g_x=\frac{\cG_x(\lambda)}{\lambda}.
+\]
+
+\begin{theorem}\label{scalar}
+The conditional moments satisfy
+\begin{align}
+ U_x&=c_x+b\int_0^1(1-p(u)/\lambda)R_x(u)\,\dd u,\label{U}\\
+ L_x&=1+\frac{b^2}{\lambda}\int_{[0,1]^2}
+       \max(u,w)\,k_x(\min(u,w))\,\dd p(u)\,\dd p(w).\label{L}
+\end{align}
+In particular $L_x\ge 1+b c_x\int u\,\dd p(u)$ and
+\begin{equation}\label{cond}
+ U_x\ge g_x\sqrt{L_x}+
+ \frac{\Ent(\cL_x(Z)\mid\cN(\mu_x,\lambda L_x))}{b\lambda u_*}.
+\end{equation}
+Suppose the terminal function has bounded first three derivatives and positive definite Hessian in the full field, and assume the minimum over paths at fixed endpoint of \textup{[\BookPlace{O078}{O078}]}. Then
+\begin{equation}\label{initial}
+ \int c_x^2\,\nu(\dd x)\le1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a finite recursion write $D_i=\delta_i$ in the active direction. Let $\chi_{\rm end}$ be the terminal directional Hessian. The Hessian recursion gives
+$\chi_x=\Ex\chi_{\rm end}+R_x(1)-\int R_x$. At the $i$th increment it adds the mass times the conditional variance of the next gradient. Gaussian integration by parts therefore gives
+\[
+ \Ex\zeta_i d=b\delta_i k_x(u_i).
+\]
+Indeed the derivative of the conditional mean gives $\Ex\chi_{\rm end}$ plus the later weighted increments of $R_x$, with factor $b$, and the derivative of the tilt adds $bu_i R_x(u_i)$. Their sum is $b k_x(u_i)$ by summation by parts. Also
+\[
+ \Cvx(\zeta_i,\zeta_j)=
+ \one_{\{i=j\}}\delta_i+
+ b^2\delta_i\delta_j\max(u_i,u_j)\,k_x(\min(u_i,u_j)).
+\]
+For $i<j$, condition on the past before $j$ and use that its conditional mean is $bu_j\delta_j$ times the conditional expected terminal gradient. The tower property gives the expression. For $i=j$, integrate by parts against $\zeta_i-\Ex\zeta_i$ under the transition density. Summing gives \eqref{L}. The first formula follows from
+$\int k_x\,\dd p=\lambda\chi_x+\int(\lambda-p)R_x$.
+In passing to general paths these identities before taking limits use the approximating recursion's actual conditional moments. Convergence of the partial fields at continuity masses and boundedness of the gradients give $L^1$ convergence of $R_x$. The Hessian formula gives convergence of $\chi_x$ by bounded continuity of the terminal Hessian. Thus $k_x$ converges uniformly, and weak convergence of the covariance measures gives the double integral with its diagonal included. The tilted terminal second moments converge under the bounded drift estimate of \textup{[\BookPlace{O078}{O078}]}. Inequality \eqref{cond} follows by homogeneity in \eqref{test}.
+
+For \eqref{initial}, first consider a jump of positive size $\ell$ at the first mass $u_0$, with no earlier variance. When $u_0=0$ the initial innovation is Gaussian without tilt. Cauchy--Schwarz gives $R_x(0)\ge b^2\ell\chi_x^2$ from its covariance pairing, and the average of $R_x(0)$ equals $\ell$. For the same pairing on general paths use finite approximations keeping the first atom and upper endpoint fixed, or integrate by parts in that first transition with the entire future already integrated.
+
+Suppose $u_0>0$. Move variance $z\in[0,\ell)$ from this mass to mass zero. Let $F_z(h)$ denote the future recursion including the remaining variance at $u_0$, before integrating the new zero mass. It satisfies
+\[
+ \partial_z F_z=-\frac{b^2}{2}\left(\partial_v^2F_z+
+ u_0(\partial_v F_z)^2\right),
+\]
+by Gaussian differentiation of that first logarithmic average. Put $f_z(h)=\E F_z(h+b\sqrt z\,Gv)$ with $G$ standard normal. The heat term cancels in the derivative of $f_z$. Let $h_z(x)$ enforce the parent for $f_z$, and let $R_{x,z}$ be the variance over $G$ of $\partial_v F_z(h_z(x)+b\sqrt z\,Gv)$. In the fixed-endpoint objective of \textup{[\BookPlace{O078}{O078}]}, the derivative of the conjugate part $-\nu(f_z^*)$ is
+$-(b^2/2)u_0\int(R_{x,z}+(v\cdot x)^2)\,\nu(\dd x)$.
+The term linear in the mean path cancels the parent square, and the path square term contributes $(b^2/2)u_0 z$. Thus the derivative of the full objective is
+\[
+ (b^2/2)u_0\left(z-\int R_{x,z}\,\nu(\dd x)\right).
+\]
+These derivatives hold at fixed interior parent by the unique enforcing field and the envelope formula, and integration is justified by bounded gradients. For each $x$, $h_z(x)\to h_0(x)$ by strict convexity and coercivity at the parent. The directional Hessian of $F_z$ is uniformly bounded by the variance recursion and the terminal derivative bounds. It converges locally uniformly as $z\downarrow0$ by the positive Gaussian variance remaining at mass $u_0$. Hence $R_{x,z}/z\to b^2\chi_x^2$, with a uniform bound from the Lipschitz estimate. If \eqref{initial} failed the objective would strictly decrease, contradicting the minimum.
+
+In the remaining case there are continuity masses with $p(u)>0$ arbitrarily small. Write $Z_u$ for the partial sum. The same moment formulas restricted to increments through $u$ yield
+\[
+ \Ex Z_u d\ge b p(u)\chi_x,\qquad
+ \Cvx Z_u\le p(u)+C p(u)^2 ,
+\]
+where $C$ is uniform by the bound on $k_x$. By conditioning $d$ through $u$ and applying Cauchy--Schwarz,
+$b^2p(u)^2\chi_x^2\le (p(u)+C p(u)^2)R_x(u)$. Integrate this inequality and let $p(u)$ decrease to zero to obtain \eqref{initial}.
+\end{proof}
+
+\section{A test using only the conditional displacement laws}
+For a single jump $p=\lambda\one_{\{u\ge\rho\}}$, put $a=b\rho\lambda$.
+Then $U_x=c_x$ and $L_x=1+a c_x$. Consequently \eqref{cond} and \eqref{initial} imply
+\begin{equation}\label{exclusion}
+ \boxed{\displaystyle
+ \int g_x^2\left(\frac{a g_x+\sqrt{4+a^2g_x^2}}{2}\right)^2
+ \,\nu(\dd x)\le1 .}
+\end{equation}
+Indeed $c_x\ge g_x\sqrt{1+a c_x}$ and $g_x\ge0$, and the positive root gives the stated expression after squaring. This test is sensitive to concentration of the displacement on a small proportion of parents.
+
+In the example of \textup{[\BookPlace{O058}{O058}]}, the active parent at zero has probability $1/400$. Before perturbation the Gaussian quantile coupling there gives $g_0=20\sqrt{3/\pi}$. The conditional root mean square perturbation at zero is at most $10^{-12}$, and the overall square root of the displacement variance changes by at most $2\cdot10^{-12}$ from $\sqrt{1/120000}$. Thus $g_0>19.4$ for the actual example. Since $a>.0153$, the contribution of this parent alone to \eqref{exclusion} is at least
+\[
+ \frac1{400}\left(19.4+\frac{.0153}{2}(19.4)^2\right)^2>1 .
+\]
+This excludes the example without using its proposed susceptibility matrices. The general mixed slope problem is still open under these stronger conditional inequalities.
+
+\end{document}

@@ -1,0 +1,141 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\DeclareMathOperator{\ran}{ran}
+\numberwithin{equation}{section}
+\raggedbottom
+\title[Stability at every cut]{Propagation of the terminal stability inequality to every cut of a matrix overlap path}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O028}\par\smallskip
+{\raggedright\Large\bfseries Propagation of the terminal stability inequality to every cut of a matrix overlap path\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a fixed-endpoint minimizing matrix path with the cut moment identities, we propagate terminal susceptibility stability to every cut. At the start of a covariance jump we test every direction on the span reached at its end by changing the order of integration inside that jump. Outside the current span the Hessian block is a martingale until a larger span is reached. These two facts handle flat mass intervals and rank changes, including singular terminal moments.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+
+Fix $\beta>0$ and $s=\beta^2/2$. The real one-spin payoff $\phi$ on $\R^n$ is even, smooth and strictly convex, with bounded spatial derivatives of positive orders, and $\phi(h)=|h|/2+O(1)$. As in \textup{[\BookPlace{O070}{O070}]}, let $q$ be an increasing positive semidefinite matrix path on the mass interval $[0,1]$, right continuous, with $q(0-)=0$ and $q(1)=D$. Assume it minimizes, at fixed endpoint $D$,
+\[
+ \mathcal R_q\phi-\frac{\beta^2}{4}
+     \int_0^1\big(|D|^2-|q(a)|^2\big)\dd a .
+\]
+Here $\mathcal R_q$ uses independent Gaussian field increments of covariance $\beta^2\dd q(a)$, averaged in decreasing mass order by $a^{-1}\log\E e^{a\,\cdot}$ and by ordinary expectation at zero. All matrix pairings are Frobenius pairings, denoted by a colon.
+
+Parametrize by trace, filling jumps by straight segments. Let $Q(t)$ be the covariance, $0\le t\le d=\tr D$, with $A(t)=\dot Q(t)$ and mass $u(t)$ the increasing generalized inverse. The cuts form the closed set $\mathcal C$ consisting of all traces of path values and their one-sided limits, including $0,d$. Write
+\begin{align*}
+ -\partial_t F_t&=s A(t):(\nabla^2F_t+u(t)\nabla F_t\nabla F_t^{\mathsf T}),\qquad F_d=\phi,\\
+ \dd H_t&=\beta A(t)^{1/2}\dd W_t+\beta^2 u(t) A(t)m_t\dd t,\qquad H_0=0,\\
+ m_t&=\nabla F_t(H_t),\qquad C_t=\nabla^2 F_t(H_t),\qquad R(t)=\E m_t m_t^{\mathsf T}.
+\end{align*}
+We use the cut identities and the span property of \textup{[\BookPlace{O070}{O070}, \BookPlace{O116}{O116}]},
+\begin{equation}\label{input}
+ R(t)=Q(t)\quad (t\in\mathcal C),\qquad
+ \ran(Q(r)-Q(t))=\ran Q(r)\quad (t<r,\ t,r\in\mathcal C).
+\end{equation}
+For symmetric matrices set $\Gamma_t(L)=\beta^2\E C_t L C_t$.
+
+\begin{theorem}\label{main}
+Suppose $L:\Gamma_d(L)\le |L|^2$ for every real symmetric $L$ on the whole space. Then
+\[
+ \boxed{\qquad \beta^2\E\tr(L C_t L C_t)\le |L|^2
+ \qquad (t\in\mathcal C,\quad L=L^{\mathsf T}).\qquad}
+\]
+In particular this holds at the covariance $q(a)$ for every mass $a$, including on flat mass intervals and on either side of any jump. More generally, terminal stability restricted to $\ran D$ yields the conclusion restricted to $\ran D$ at all cuts.
+\end{theorem}
+
+The claim concerns cuts only. It makes no stability assertion at an interior point of a segment inserted to fill a jump.
+
+\section{Two tests on the current span}
+
+The recursion identities used below are those in \textup{[\BookPlace{O070-s2}{O070}, Sections 2 and 4]}. We record the relevant formulas:
+\begin{align}
+ R'(t)&=\Gamma_t(A(t)),\label{clock}\\
+ \dd C_t&=\beta\nabla^3 F_t(H_t)[A(t)^{1/2}\dd W_t]
+      -\beta^2u(t) C_t A(t) C_t\dd t .\label{drift}
+\end{align}
+They follow by differentiating the backward equation and applying It\^o's formula. For a fixed covariance curve the directional derivative of the objective in the direction of replacing $u$ by an increasing $w$ in $[0,1]$ is
+\begin{equation}\label{var}
+ s\int_0^d(w-u)(R-Q):A\,\dd t .
+\end{equation}
+Indeed the differentiated equation for the initial value gives $s\int(w-u)R:A$ by expectation along the tilted process, and the penalty is $-s\int u Q:A$. These formulas apply also after subdividing a segment of constant mass into arbitrary increasing piecewise linear covariance increments. Their unperturbed Gaussian averages combine to the original average at that mass. The fields, derivatives and values at the two ends are unchanged in law. The formulas for nonsmooth paths follow by step approximation as in \textup{[\BookPlace{O070}{O070}]}. In brief, bounded gradient and Hessian give bounded drift and a common Lipschitz bound. Differentiated backward equations of order at least three are linear in the top order with bounded coefficients and lower order forcing, giving uniform bounds by induction. Approximation of $A,u$ in $L^1$ gives uniform value convergence by the difference equation, spatial derivative convergence by interpolation, and convergence of the fields in mean square. In particular $\Gamma_t$ is continuous. For \eqref{var} one may integrate the step derivatives along the mass interpolation before passing to the limit.
+
+There is no jump at mass zero. In fact, up to its end the field would be Gaussian with the gradient given by the conditional expectation of its bounded odd end gradient. If the jump is $J\ne0$, contract by $J^{1/2}$. The Hermite expansion gives $R(\theta\tr J):J=\sum_{k\ge1}c_k\theta^k$ with $c_k\ge0$ and $\sum c_k=|J|^2$ by \eqref{input}. A nonconstant bounded Gaussian function cannot be affine, so the sum is strictly below $\theta |J|^2$ on the interior. Raising the mass to a small positive constant there, and taking the maximum with that constant thereafter, contradicts \eqref{var} by dominated convergence.
+
+\begin{lemma}\label{jump}
+If $(t,r)$ is a component of $[0,d]\setminus\mathcal C$, then $L:\Gamma_t(L)\le |L|^2$ for all symmetric $L$ supported on $E_r=\ran Q(r)$.
+\end{lemma}
+\begin{proof}
+Let $v>0$ be the mass of this jump. For $L\succeq0$ of trace one on $E_r$, the span property permits
+\[
+ Q(r)-Q(t)=\epsilon L+\big(Q(r)-Q(t)-\epsilon L\big)
+\]
+with both pieces positive semidefinite for every sufficiently small $\epsilon>0$. Traverse the first piece with velocity $L$ and the remainder linearly, all at mass $v$. This represents the same minimum. Cap the mass through $t+\epsilon$ at $v-\delta$, leaving later masses unchanged. Apply \eqref{var}, divide by $s\delta$ and let $\delta\downarrow0$. Earlier masses are strictly below $v$ almost everywhere before $t$, and the ratios are bounded by one. Hence along the modified curve
+\[
+ \int_t^{t+\epsilon}(R-Q):L\,\dd l\le0 .
+\]
+By \eqref{clock} and the cut identity the integral equals
+$\tfrac12\epsilon^2 L:(\Gamma_t(L)-L)+o(\epsilon^2)$. For fixed $L$ the field and remaining function on the first piece, at any distance $h\le\epsilon$ from its start, depend on $h$ and on the residual covariance $Q(r)-Q(t)-h L$, independently of the subdivision of that residual piece. Thus the expansion uses continuity at the same starting cut. This proves the bound for positive semidefinite matrices. In an eigenbasis of a general $L$ replace each eigenvalue by its absolute value. The squared norm is unchanged and the quadratic form can only increase, since the coefficients multiplying pairs of eigenvalues are $\beta^2\E(C_t)_{ij}^2\ge0$.
+\end{proof}
+
+\begin{lemma}\label{secants}
+If $t>0$ is approached by other cuts of the same rank, stability holds at $t$ on $E_t=\ran Q(t)$.
+\end{lemma}
+\begin{proof}
+At a cut the field has full support on $E_t$ by the bounded Brownian change of drift, and $\nabla F_t(h)\in E_t$ there by \eqref{input} and continuity. Thus $C_t$ preserves $E_t$. A subsequential limit $P$ of secants normalized by the trace increment has trace one, is positive semidefinite on $E_t$, and satisfies $\Gamma_t(P)=P$ by \eqref{clock} and continuity. As in \textup{[\BookPlace{O070}{O070}]}, $P$ is positive definite there. Indeed a nonzero $v$ in its kernel in $E_t$ would give $v^{\mathsf T}\nabla^2F_t(h)w=0$ for all $h\in E_t$ and every $w$ in its range. Thus $v\cdot\nabla F_t(h+\lambda w)$ is constant for $\lambda\in\R$. Taking a nonzero $w$ and letting $\lambda\to\infty$ shows it vanishes, since the gradient tends to $w/(2|w|)$ by convexity and $F_t(h)=|h|/2+O(1)$. This contradicts strict convexity. The positive map $\Gamma_t$ preserves $P$ and contracts the order norm with unit ball $[-P,P]$ on that span. Self-adjointness now yields the quadratic inequality.
+\end{proof}
+
+\section{Transport across ranks}
+
+\begin{lemma}\label{outside}
+Let $b$ be a cut and $E=\ran Q(b)$. At every $0\le t\le b$, $C_t$ preserves $E$ and $E^\perp$. If stability holds on $E^\perp$ at $b$, it holds there throughout $[0,b]$.
+\end{lemma}
+\begin{proof}
+At $b$ the gradient lies in $E$ on $E$ by the support argument above. Every preceding increment is supported on $E$. Differentiating the backward Gaussian averages shows that earlier gradients on $E$ also lie in $E$, by step approximation for general paths. Hence the Hessians on $E$ preserve the two subspaces, including inside filled jumps. With $P$ the projection onto $E^\perp$, \eqref{drift} shows $P C_t P$ is a martingale up to $b$. For $L\succeq0$ supported on $E^\perp$,
+\[
+ L:\Gamma_t(L)=\beta^2\E|L^{1/2}C_t L^{1/2}|^2
+ \le \beta^2\E|L^{1/2}C_b L^{1/2}|^2 .
+\]
+The absolute eigenvalue argument of Lemma~\ref{jump} extends stability to every symmetric $L$ on $E^\perp$.
+\end{proof}
+
+Whenever $C_t$ preserves a deterministic orthogonal decomposition, stability on its two summands implies stability on the whole space. Indeed the largest eigenvalue of the self-adjoint map $\Gamma_t$ has a nonzero positive semidefinite eigenmatrix by the absolute eigenvalue argument and the Rayleigh principle. At least one diagonal block is nonzero and is an eigenmatrix with the same eigenvalue for the corresponding restriction.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proceed by decreasing rank, assuming the conclusion at every cut of strictly larger rank. For any occurring rank let $b$ be the last cut of that rank. It exists because the spans are nested, and a limit from below of cuts with a fixed span retains that span by continuity and monotonicity. If $b=d$, stability is given. If larger-rank cuts approach $b$ from the right, use continuity and the induction assumption. Otherwise the next cut $r>b$ is separated by a jump. Lemma~\ref{jump} gives stability at $b$ on $E_r$. Lemma~\ref{outside} propagates stability from $r$ to $b$ on $E_r^\perp$. Combine the blocks to get stability at $b$.
+
+For an earlier cut $t$ of the same rank, Lemma~\ref{outside} propagates stability from $b$ on $E_b^\perp$. The common span $E_b=E_t$ has stability by Lemma~\ref{secants} if same-rank cuts approach from the right, or by Lemma~\ref{jump} if there is a next cut. The rank-zero span needs no test. Combine the blocks once more. This proves the induction, including the top occurring rank. If only stability on $\ran D$ is assumed, restrict the argument to that space, which is preserved throughout by Lemma~\ref{outside}.
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\numberwithin{equation}{section}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Id}{\mathrm{Id}}
+\title[Analytic weights and Gaussian compression]{Arbitrary algebraic accuracy for the vacuum pressure and Gaussian field hierarchies}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N001}\par\smallskip
+{\raggedright\Large\bfseries Arbitrary algebraic accuracy for the vacuum pressure and Gaussian field hierarchies\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For analytic spin traces, total Gaussian polynomial degree $O(n\log^2 n)$ gives error $O(n^{-A})$ for any prescribed $A$, with a constant in the degree depending on $A$. This applies both to the vacuum logarithm after tracing out the spins and to matrix powers in fixed Gaussian hierarchies. The comparison is at the original volume. The proof uses dimension-independent weighted derivative bounds, a wave operator with a multiplier equal to one at low degrees, and resolvent tests in two different weighted spaces.
+\par\endgroup\smallskip
+
+
+\section{Statement}\label{sec:statement}
+
+Use the notation of \textup{[\BookPlace{N004}{N004}, \BookPlace{N003}{N003}, \BookPlace{N027}{N027}]}. We give the result in an abstract form so that the distinction between an approximation estimate and a thermodynamic rate is explicit. Let $\gamma$ be standard Gaussian measure in any finite dimension depending on $n\ge2$. Denote its $L^2$ norm by $\|\cdot\|$, and the polynomials of degree at most $d$ by $\cP_d$. For every real weight $w$ with finite absolute polynomial moments define $A_D(w)$ on $\cP_D$ by the quadratic form $\E wP^2$. Fix $Z\ge1$ and write $F=\log Z$. Assume for a fixed constant $C_0\ge1$, with $L=C_0\sqrt n$,
+\begin{equation}\label{eq:basic}
+ \E F\le L^2,\qquad \mathrm{Lip}(F)\le L .
+\end{equation}
+Assume further that at every real point $x$ the function $Z$ has a holomorphic extension satisfying
+\begin{equation}\label{eq:disk}
+ \left|\frac{Z(x+z)}{Z(x)}-1\right|\le\frac12
+ \quad\text{when}\quad \sum_i c_i |z_i|<1,
+ \qquad c_i>0,\quad \sum_i c_i^2\le L^2 .
+\end{equation}
+The constants $c_i$ need only be fixed at the given $n$. One can increase $C_0$ to include unused coordinates.
+
+\begin{theorem}\label{thm:approx}
+Fix $A>0$ and $C_1<\infty$. If $d\le C_1 n\log^2(2n)$, there is $C_2=C_2(A,C_0,C_1)$ such that for $D\ge C_2 n\log^2(2n)$ and all sufficiently large $n$, the inclusion $I:\cP_d\to\cP_D$ satisfies
+\begin{align}
+ 0&\preceq I^*(\log A_D(Z))I-A_d(F)\preceq n^{-A}\Id,\label{eq:log}\\
+ A_d(Z^s)&\preceq I^* A_D(Z)^s I\preceq(1+n^{-A}) A_d(Z^s),\qquad 0<s<1 .\label{eq:power}
+\end{align}
+The constant in \eqref{eq:power} can be chosen uniformly over $s$. In addition there is one linear operator $T$ into $\cP_D$, independent of $t$, such that for $P\in\cP_d$,
+\begin{equation}\label{eq:residual}
+ \sup_{t\ge0}\left\|(Z+t)T\left(\frac{P}{Z+t}\right)-P\right\|
+ \le n^{-A}\|P\| .
+\end{equation}
+\end{theorem}
+
+We prove the theorem in Sections~\ref{sec:wave}--\ref{sec:resolvent}. Section~\ref{sec:consequence} verifies the assumptions and states the implications for the physical model. Large constants in the degree are allowed throughout. In particular the theorem makes no claim of numerical efficiency.
+
+\section{Two estimates for the Gaussian wave equation}\label{sec:wave}
+
+Put $k=\lceil\log(2n)\rceil$ and $K=\lceil4\log_2(2n)\rceil$. Let $\cN=-\Delta+x\cdot\nabla$ be the Gaussian number operator on $L^2(\gamma)$ with eigenvalue $j$ at Hermite degree $j$. Write $W(t)=\cos(t\sqrt{\cN})$. The two elementary inputs of \textup{[\BookPlace{N004}{N004}, \BookPlace{N003}{N003}]} are
+\begin{align}
+ \|e^U W(t)h\|&\le e^{L|t|}\|e^U h\|,\label{eq:wave}\\
+ \|e^{pU}P\|&\le \exp(C_p(L^2+L\sqrt d))\,\|P\|,\qquad P\in\cP_d,\quad p>0,\label{eq:tilt}
+\end{align}
+for $U\ge0$ satisfying \eqref{eq:basic} in place of $F$. The first follows by integrating the finite propagation estimate over level sets of $U$. The second follows by interpolating the correlation between the Gaussian arguments of the exponential and of $P^2$, then applying concentration to the exponential. We will use these estimates for scalar functions or componentwise under an additional squared norm integral.
+
+For constants $0<\delta\le1$ and $h\ge10$ put $r_j=2^j\delta/L$, $m_j=\lceil h(k+Lr_j)\rceil$ for $0\le j\le K$, $R=r_K$ and
+\begin{equation*}
+ \Omega=\sum_{j=0}^K8m_j/r_j,\qquad M=\sqrt{d+1}+\Omega,\qquad B=M+\Omega .
+\end{equation*}
+Then $B=O_{\delta,h,C_1}(Lk)$ and $LR=\delta 2^K$. As in \textup{[\BookPlace{N003-s2}{N003}, Section 2]} take
+\begin{equation}\label{eq:filter}
+ \kappa(t)=\frac{\sin(Mt)}{\pi t}\prod_{j=0}^K\sinc(4t/r_j)^{2m_j},
+ \qquad T=\int_\R\kappa(t)W(t)\dd t,\qquad \sinc x=\sin(x)/x .
+\end{equation}
+The integral is strong and the removable values are taken at zero. The multiplier at the square root of the degree is the convolution of $\1_{[-M,M]}$ with a probability measure on $[-\Omega,\Omega]$, given by the sum of $2m_j$ independent uniforms on $[-4/r_j,4/r_j]$ at each scale. In particular $T$ is a self-adjoint contraction, is the identity on $\cP_d$ and has image of degree at most $B^2$. Since the multiplier is constant in a neighborhood of zero and the moments exist through order $2k$,
+\begin{equation}\label{eq:moments}
+ \int_\R\kappa(t)\dd t=1\qquad\text{and}\qquad
+ \int_\R t^a\kappa(t)\dd t=0\quad(1\le a\le2k).
+\end{equation}
+
+\begin{lemma}\label{lem:bern}
+For $U$ as above and $P\in\cP_d$ there is a constant $C$ depending only on $C_0,C_1$ with
+\begin{equation}\label{eq:bern}
+ \|e^U \nabla^m P\|\le C k (C L k)^m \|e^U P\|,\qquad 0\le m\le2k.
+\end{equation}
+All tensor norms inside $L^2$ are Hilbert--Schmidt norms.
+\end{lemma}
+\begin{proof}
+For this proof alone fix $\delta=1$, $h=10$. We first show
+\begin{equation}\label{eq:number}
+ \|e^U\cN^j P\|\le C k (C L k)^{2j}\|e^U P\|,\qquad 0\le j\le 2k .
+\end{equation}
+Since $TP=P$, we can replace the kernel in \eqref{eq:filter} by $(-1)^j\kappa^{(2j)}$ to obtain $\cN^j P$, by integration by parts on each of finitely many Hermite degrees. For $0\le a\le4k$, on the real axis
+\begin{equation}\label{eq:cauchy}
+ |\kappa^{(a)}(t)|\le M(e B)^a
+ \begin{cases}
+  1,&\text{for all }t,\\
+  2^{-2m_i},& |t|\ge r_i\ \text{for any chosen } i .
+ \end{cases}
+\end{equation}
+Both lines are upper bounds in their indicated ranges. For $a>0$ use Cauchy's estimate on a circle of radius $a/B\le r_0/2$. The factor $\sin(Mz)/(\pi z)$ is at most $M e^{M|\Im z|}$ in modulus, and a sinc factor is bounded by $e^{4|\Im z|/r_i}\min(1,r_i/(4|z|))$. On the second range $|z|\ge |t|/2\ge r_i/2$. Use $a!\le a^a$. The case $a=0$ follows directly. At $|t|\ge R$ one can retain the factor $(R/(2|t|))^{2m_K}$ in place of $2^{-2m_K}$.
+
+Integrate \eqref{eq:cauchy} using \eqref{eq:wave} through $R$. After removing $(eB)^a$, the part below $r_0$ is $O(M/L)$ and the shells cost at most $4M\sum_{i<K} r_i e^{2Lr_i}2^{-2m_i}=O(M/L)$. Beyond $R$ use $W(t)P\in\cP_d$ and \eqref{eq:tilt}. The remaining bound $C M R\,2^{-2m_K}\exp(C(L^2+L\sqrt d))$ tends to zero, since $LR=2^K$ dominates $n\log(2n)$. This proves \eqref{eq:number}.
+
+Write $u_{m,j}=\|e^U\nabla^m\cN^j P\|$. Gaussian integration by parts, $\nabla^m\cN=(\cN+m)\nabla^m$ and $|\nabla U|\le L$ give
+\begin{equation*}
+ u_{m+1,j}^2\le u_{m,j}u_{m,j+1}+2L u_{m,j}u_{m+1,j}.
+\end{equation*}
+One may first smooth $U$ with the same Lipschitz bound and pass by Gaussian domination. Starting with \eqref{eq:number} with base $B'=C Lk$, induction gives $u_{m,j}\le Ck(B'+2L)^m(B')^{2j}\|e^U P\|$ for $m+j\le2k$. Indeed the positive root is bounded by $2L u_{m,j}+\sqrt{u_{m,j}u_{m,j+1}}$. This proves \eqref{eq:bern}.
+\end{proof}
+
+\begin{lemma}\label{lem:analytic}
+Allow $f$ to take values in a Hilbert space. Suppose that, for a fixed $C_3\ge1$ and some $H>0$,
+\begin{equation}\label{eq:data}
+ \|e^U\nabla^m f\|\le H(C_3 L k)^m\quad(0\le m\le2k),
+ \qquad
+ \|e^{2U}f\|\le H\exp(C_3 n\log(2n)).
+\end{equation}
+For any $A'>0$ we may choose $\delta,h$ in \eqref{eq:filter} depending only on $A',C_0,C_1,C_3$ so that for all sufficiently large $n$,
+\begin{equation}\label{eq:analytic}
+ \|e^U(Tf-f)\|\le H n^{-A'}.
+\end{equation}
+The choice works for several such estimates simultaneously, including with different $U$.
+\end{lemma}
+\begin{proof}
+First transfer the derivative bounds to powers of $\cN$. For a vector field $v$, the adjoint $\nabla^*$ is the Gaussian divergence with sign convention $\nabla^*v=x\cdot v-\mathrm{div}\,v$. Two integrations by parts give
+\begin{equation*}
+ \|\nabla^*v\|^2=\|v\|^2+\E\sum_{i,j}\partial_i v_j\,\partial_j v_i
+ \le\|v\|^2+\|\nabla v\|^2 .
+\end{equation*}
+For vector-valued entries the product is an inner product. Applying this to $e^U\nabla v$ gives
+\begin{equation*}
+ \|e^U\cN v\|\le\|e^U\nabla^2 v\|+(1+2L)\|e^U\nabla v\|.
+\end{equation*}
+The same estimates extend by smooth cutoff and approximation in Gaussian Sobolev norms. In detail, the bound on the divergence makes it continuous from first-order Gaussian Sobolev space into $L^2$. The weak product rule for $e^U$ can first be used with bounded truncations of $U$ and then by the given weighted integrability. For $a_{m,j}=\|e^U\nabla^m\cN^j f\|$, the derivative commutation identity now gives
+\begin{equation*}
+ a_{m,j+1}\le a_{m+2,j}+(1+2L)a_{m+1,j}+m a_{m,j}.
+\end{equation*}
+The commutation is valid in distributions and in the Hermite expansion by the derivative identity for the basis. Thus for $m+2j\le 2k$ one has $a_{m,j}\le H (C_3 L k)^m(C_4 L k)^{2j}$ with $C_4$ depending only on $C_3$, by induction.
+
+For short times subtract the Taylor polynomial
+\begin{equation*}
+ J(t)=\sum_{j<k}\frac{(-1)^j t^{2j}}{(2j)!}\cN^j f .
+\end{equation*}
+The spectral theorem gives the integral remainder with derivative $(-1)^k W(t)\cN^k f$. By \eqref{eq:wave},
+\begin{equation*}
+ \|e^U(W(t)f-J(t))\|\le H e^{L|t|}\frac{(C_4 L k |t|)^{2k}}{(2k)!}.
+\end{equation*}
+One can first bound the integral after truncating the output weight, then pass by monotone convergence. On $|t|\le r_0$ the integrated error against $|\kappa|$ is at most $2H M r_0 e^\delta(e C_4\delta/2)^{2k}$, since $(2k)!\ge(2k/e)^{2k}$. Choose $\delta$ small enough to make the last power at most $e^{-(A'+5)k}$. Here $M r_0=O_{\delta,h,C_1}(k)$.
+
+By \eqref{eq:moments}, $\int\kappa J=f$. On $|t|>r_0$ bound $|\kappa(t)|\le M(r_0/(4|t|))^{2m_0}$. Integrating the absolute Taylor terms bounds the weighted tail for $J$ by $2H M r_0\,4^{-2m_0}\exp(C_4\delta k)$. On the shells $r_j<|t|\le2r_j$ up to $R$, the total from $W(t)f$ is at most $4H M\sum_{j<K}r_j e^{2Lr_j}4^{-2m_j}$ by \eqref{eq:wave}. Both bounds are $o(H n^{-A'})$ by increasing $h$ after fixing $\delta$. In fact the sum after removing $4^{-2hk}/L$ is bounded by a constant depending on $\delta,h$ from the geometric progression of $Lr_j$.
+
+For $|t|>R$ on the output set $U\le LR$ the bound for $W(t)f$ is $2H M R e^{LR}4^{-2m_K}$ by ordinary contraction and the last sinc factor. For $U>LR$ use the full difference $Tf-f$. In this region its weighted norm is at most
+\begin{equation*}
+ e^{-LR}\big(\|e^{2U}Tf\|+\|e^{2U}f\|\big)
+ \le H \exp(-LR+O_{\delta,h,C_0,C_1,C_3}(n\log(2n)))
+\end{equation*}
+by \eqref{eq:tilt}, the degree bound for $Tf$ and \eqref{eq:data}. Since $LR=\delta 2^K$, both errors are negligible. This proves \eqref{eq:analytic}.
+\end{proof}
+
+\section{Resolvent tests}\label{sec:resolvent}
+
+We use a pointwise consequence of \eqref{eq:disk}. For either scalar function
+\begin{equation*}
+ u_t=(Z+t)^{-1}\qquad\text{or}\qquad v_t=Z/(Z+t),\qquad t\ge0,
+\end{equation*}
+its modulus on the indicated complex neighborhood is at most three times its real value at the center. The same property holds for a nonnegative scalar multiple. Applying the Cauchy formula to the mixed derivative in directions $i_1,\ldots,i_m$, using one separate complex variable per direction of radius $1/(2mc_{i_j})$, gives the pointwise bound
+\begin{equation}\label{eq:der}
+ |\nabla^m u_t|\le 3(2mL)^m u_t,\qquad
+ |\nabla^m v_t|\le 3(2mL)^m v_t \qquad(m\ge1).
+\end{equation}
+Indeed, square the product bound and sum over the ordered indices. The same coefficient is used whether or not some directions coincide.
+
+\begin{proof}[Proof of \eqref{eq:residual} and \eqref{eq:log}]
+For $P\in\cP_d$ use Lemma~\ref{lem:analytic} first with $f=P u_t$, $U=F$ and then with $f=tP u_t$, $U=0$. In both cases $\|e^U f\|\le\|P\|$. For $m\le2k$ the product rule, \eqref{eq:der} and $\|\nabla^jP\|\le d^{j/2}\|P\|$ bound the derivative norms by $\|P\|(C L k)^m$ for $m\ge1$. The second bound in \eqref{eq:data} follows by \eqref{eq:tilt} since $e^U |f|\le |P|$. The filter is independent of the choice of weight and $t$. Adding both estimates gives \eqref{eq:residual} with any requested exponent, increasing $A'$ by one. The zero polynomial causes no difficulty.
+
+For $t>0$ the resolvent deficiency
+\begin{equation*}
+ \Delta_t=\E\frac{P^2}{Z+t}-\langle P,(A_D(Z)+t\,\Id)^{-1}P\rangle
+ =\min_{Q\in\cP_D}\E[(Z+t)|P u_t-Q|^2]
+\end{equation*}
+is nonnegative by completing the square. Use $Q=T(Pu_t)$ in \eqref{eq:residual} to bound $\Delta_t$ by $n^{-2A'}\|P\|^2/(1+t)$, changing the filter parameters as needed. For the logarithm integrate through $t=e^{n^2}$. Beyond this point the deficiency is bounded by $\E[ZP^2]/t^2$ by comparing both terms to $\|P\|^2/t$. The integral there is negligible by \eqref{eq:tilt}. Choosing $A'>A+2$ proves \eqref{eq:log}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:power}]
+For $0<s<1$ write $c_s$ for the reciprocal of $\int_0^\infty y^{s-1}/(1+y)\dd y$. The difference of the two power forms in the first inequality of \eqref{eq:power} is
+\begin{equation*}
+ c_s\int_0^\infty t^s\Delta_t\dd t,
+\end{equation*}
+by the integral representation of $x^s$. Simply integrating the preceding uniform resolvent bound would diverge. Instead take the test $Q=T(Pu_t)$ with a common filter and split the residual into two Hilbert space norms. Use the auxiliary space $L^2((0,\infty),c_s\dd t)$ and functions
+\begin{equation*}
+ f_1(t)=t^{s/2}P u_t,\qquad f_2(t)=t^{(s-1)/2}P v_t,\qquad U_1=F/2,\quad U_2=0 .
+\end{equation*}
+The operator $T$ fixes $P$, so $(\Id-T)(P v_t)=-t(\Id-T)(P u_t)$. It follows that
+\begin{equation}\label{eq:split}
+ c_s\int_0^\infty t^s\Delta_t\dd t
+ \le \|e^{U_1}(\Id-T)f_1\|^2+\|(\Id-T)f_2\|^2 .
+\end{equation}
+The pointwise sum of the two squared input norms in the auxiliary space is exactly
+\begin{equation}\label{eq:norm}
+ c_s P^2\int_0^\infty\frac{t^s Z+t^{s-1}Z^2}{(Z+t)^2}\dd t= Z^sP^2 .
+\end{equation}
+This normalization is uniform up to both endpoints in $s$.
+
+Put $H_0=\|Z^{s/2}P\|$. We verify \eqref{eq:data} with $H=C k H_0$. By \eqref{eq:der}, the product rule and \eqref{eq:norm} with $\nabla^jP$ in place of $P$, for $1\le m\le2k$ each derivative norm is at most
+\begin{equation*}
+ 3\sum_{j=0}^m\binom mj(4 L k)^{m-j}\|Z^{s/2}\nabla^jP\|
+ \le C k (C L k)^m H_0 .
+\end{equation*}
+The last estimate is precisely Lemma~\ref{lem:bern} for $U=sF/2$. For the second bound of \eqref{eq:data}, an extra weight $e^{U_i}$ on the left of \eqref{eq:norm} in each norm costs at most $\|ZP\|$ in the resulting norm. Use \eqref{eq:tilt} and $H_0\ge\|P\|$. All constants are independent of $s$. Lemma~\ref{lem:analytic} with $A'>A+2$ applied to \eqref{eq:split} proves \eqref{eq:power}. The polynomial used at each $t$ belongs to the desired space almost everywhere, since the bounded operator on the Gaussian factor acts separately at each $t$ by the tensor product construction.
+\end{proof}
+
+\section{The spin model and three consequences}\label{sec:consequence}
+
+Use spins $\sigma/2$, $g=\beta/4$ and one real Gaussian per unordered pair, so that
+\begin{equation*}
+ K(G)=\frac{g}{\sqrt n}\sum_{i<j} G_{ij}\,\sigma_i\cdot\sigma_j
+ \quad\text{and}\quad Z=2^{-n}\Tr e^{K(G)} .
+\end{equation*}
+Then $Z\ge1$, $\E\log Z\le3gn$ and $\log Z$ is $3g\sqrt{n/2}$-Lipschitz. The single-axis norm argument in \textup{[\BookPlace{N004}{N004}]} proves the expectation bound. Each coordinate has exponent direction of norm $3g/\sqrt n$. For any Hermitian $K$ and arbitrary complex perturbation $V$, the ordered exponential series and trace H\"older give
+\begin{equation*}
+ |\Tr e^{K+V}-\Tr e^K|\le (e^{\|V\|_{\op}}-1)\Tr e^K .
+\end{equation*}
+Thus taking $c_i$ to be four times the norm of each exponent direction gives \eqref{eq:disk} after omitting or assigning small positive weights to unused coordinates.
+
+\begin{corollary}\label{cor:pressure}
+Fix $\beta<\infty$ and $A>0$. For $D\ge C_{A,\beta}n\log^2(2n)$ the matrix of \textup{[\BookPlace{N004}{N004}]} satisfies
+\begin{equation*}
+ 0\le \langle\1,(\log A_D(Z))\1\rangle-\E\log Z\le n^{-A}
+\end{equation*}
+for all sufficiently large $n$. With the finite oscillator Hamiltonian of \textup{[\BookPlace{N027}{N027}]}, write
+\begin{equation*}
+ B_D=\tr_{\rm spin}\exp\left(\frac g{\sqrt n}
+ \sum_{i<j}(b_{ij}+b_{ij}^*)\otimes\sigma_i\cdot\sigma_j\right)
+\end{equation*}
+using normalized partial trace, bosonic annihilations truncated at total occupation $D$ and vacuum $\Omega_0$. At the same degree order, increasing $C_{A,\beta}$ if needed,
+\begin{equation}\label{eq:vac}
+ \left|\langle\Omega_0,(\log B_D)\Omega_0\rangle-\E\log Z\right|\le n^{-A}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first claim uses \eqref{eq:log} with $d=0$. For the second take $D$ sufficiently large for the test $Q=T((Z+t)^{-1})$ of \eqref{eq:residual} with exponent $A+4$ to have degree at most $D/2$. Under Hermite identification $\Omega_0=\1$. The buffer estimate of \textup{[\BookPlace{N027-t2.1}{N027}, Lemma 2.1]} gives $\|B_D Q-ZQ\|\le e^{-cD}\|Q\|$. Since $\|Q\|\le(1+t)^{-1}$,
+\begin{equation*}
+ \|(B_D+t\,\Id)Q-\1\|\le n^{-A-4}+e^{-cD}.
+\end{equation*}
+Use $B_D\succeq\Id$ and $\langle\1,Q\rangle=\E (Z+t)^{-1}$ to compare the two resolvents at the constant vector with error at most $(n^{-A-4}+e^{-cD})/(1+t)$. Integration up to $e^{n^2}$ and the first moment tail bound of \textup{[\BookPlace{N027}{N027}]} prove \eqref{eq:vac}.
+\end{proof}
+
+\subsection{Fixed hierarchies of fields}\label{sec:hierarchy}
+The proof covers the model with a physical thermal source that is a finite positive sum of modes and finitely many independent blocks of Gaussian site fields of bounded total covariance, as in \textup{[\BookPlace{N003-s4}{N003}, Section 4]}. The added field directions have sum of squared norms $O(n)$. The source is obtained by a limit of auxiliary spin traces, so the trace bound above holds at every stage of the auxiliary approximation, with the same constants for the original directions. The ordered series limit is locally uniform in those complex directions by absolute convergence of the ordered series, or normal families using the displayed relative bound around each real point. The real traces have the convergence and uniform bounds in \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. This verifies \eqref{eq:disk} at the terminal level. The proof of \eqref{eq:basic} is given in \textup{[\BookPlace{N003-s4}{N003}, Section 4]}.
+
+Each earlier weight is obtained by $W\mapsto \E_{\rm last} W^s$ with $0<s\le1$. If $|z|\le1/2$ then $|(1+z)^s-1|\le1-(1-|z|)^s\le |z|$ by the binomial series. Hence the relative disk in \eqref{eq:disk} is preserved under the power, with principal branch, and then under integration by positivity of the real weights. Holomorphy follows from the same domination. The bounds \eqref{eq:basic} persist by the elementary log recursion estimates in \textup{[\BookPlace{N003-s3}{N003}, Section 3]}. This is the use of source analyticity suggested by the fixed-order derivative argument in \textup{[\BookPlace{A038}{A038}]}.
+
+\begin{corollary}\label{cor:tree}
+For any fixed finite hierarchy of strictly positive masses and any fixed accuracy exponent $A$, the one-copy matrix construction in \textup{[\BookPlace{N003-s3}{N003}, Section 3]} can be taken with all degrees at most $C n\log^2(2n)$ and with absolute error at most $n^{-A}$ in the unnormalized quenched log recursion, for sufficiently large $n$. This includes truncation of the terminal matrix by the diagram rule in \textup{[\BookPlace{N003-s4}{N003}, Section 4]}.
+\end{corollary}
+\begin{proof}
+Starting at the constant test choose successive degree constants by Theorem~\ref{thm:approx} with accuracy exponent $A+2$. The number of choices is fixed. At each inner step take the power and compress onto the space independent of the last block. By \eqref{eq:power} the result starting from the exact multiplication form lies between the desired form and $1+n^{-A-2}$ times that form. A prior multiplicative error propagates with its exponent multiplied by $s$, by operator monotonicity of the power. At the outer logarithm apply \eqref{eq:log}. The total error is at most the number of steps times $n^{-A-2}$ divided by the first mass, using mass one for an empty hierarchy. The terminal error from the finite truncation is at most $2e^{-n}$ in total log units as in \textup{[\BookPlace{N003}{N003}]}, proving the claim.
+\end{proof}
+
+These estimates concern approximation at each size. Thermodynamic convergence rates are a separate issue. A different argument in \BookPlace{N026-t1.1}{N026, Theorem~1.1} removes the dependence on the number of levels.
+
+
+\end{document}

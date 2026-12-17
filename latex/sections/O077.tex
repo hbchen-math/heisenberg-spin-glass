@@ -1,0 +1,843 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.96in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Recentering the cavity functional of the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O077}\par\smallskip
+{\raggedright\Large\bfseries Recentering the cavity functional of the quantum Heisenberg spin glass\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We give a constrained variational representation of the quantum single-spin functional at every inverse temperature. The first constraint prescribes the law of a vector of spin expectations. A zero-temperature rescaling of a classical constrained convexity theorem yields concavity in the path in the positive pressure convention. An additional Gaussian average at cascade level one allows us to vary the diagonal covariance jointly with the path. A second constraint, obtained from convexity of the quantum log trace in the coupling amplitudes, yields joint concavity in the spectral measure of the dynamical bath as well. At a real solution of the cavity equations the corresponding constrained functional has a global supporting plane with the required slope. We explain the remaining comparison across constraints and give counterexamples to dropping the constraint even for isotropic kernels.
+\par\endgroup\smallskip
+
+\section{The question and the main conclusion}\label{sec:rc-start}
+
+For independent standard Gaussian variables $g_{ij}$, write
+\begin{equation*}
+ H_N=-\frac1{\sqrt N}\sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,\qquad
+ S^a=\sigma^a/2,\qquad p_N=\frac1N\E\log\Tr e^{-\beta H_N},
+\end{equation*}
+where $\sigma^a$ are the Pauli matrices and $\beta>0$. We use the ordinary trace. The aim is to understand whether the cavity values that bound the upper and lower limits of $p_N$ can be compared by convexity. We take the cavity equations and their connection to the model from \textup{[\BookPlace{O052-t11.1}{O052}, Theorem~11.1]}. Our main results on the effective single spin require neither a limit in $N$ nor a smallness assumption on $\beta$.
+
+The classical starting point is the constraint on the empirical measure in Chen, Ho and Issa \cite{CHI}, together with the convexity theorem for a prescribed average Gibbs law in \textup{[\BookPlace{C001}{C001}]}. We use the latter as a mathematical input and state the precise finite-support version below. In the quantum problem it matters which law is held fixed. In particular, a constraint on the average density matrix of one spin fixes only three first moments. We prescribe the law of its magnetization, a probability measure on the ball of radius $1/2$. These expectations are taken in states that depend on the random fields.
+
+Here is the conclusion in brief. Write $a=\beta^2/2$ and let $C$ be a real time correlation with static part $S$ and remaining spectral measure $b$, so $C=D_b+S$. For an overlap path $q$ with $q(1)\preceq S$ we prove
+\begin{equation}
+ \Psi(C-q(1),q)=\max_{\nu,\alpha} \mathcal F_{\nu,\alpha}(b,S,q).
+ \label{eq:rc-mainintro}
+\end{equation}
+Each $\mathcal F_{\nu,\alpha}$ is jointly concave. At a real solution of the cavity equations there is an attaining pair $(\nu,\alpha)$ for which
+\begin{equation}
+ \mathcal F_{\nu,\alpha}(d,T,p)-\mathcal F_{\nu,\alpha}(b,S,q)
+ \le a\langle C,D_d+T-C\rangle_2-a\langle q,p-q\rangle_2 .
+ \label{eq:rc-introsupport}
+\end{equation}
+This holds simultaneously for all comparison arguments with $p(1)\preceq T$. Theorem~\ref{thm:rc-joint} gives a stronger inequality with a remainder. The same constraint must be used on both sides. Section~\ref{sec:rc-ent} expresses the cost of changing constraints by relative entropy. Section~\ref{sec:rc-mart} eliminates the trial path at the selected law. Section~\ref{sec:rc-bound} gives a separate upper bound for nonconstant scalar paths. Sections~\ref{sec:rc-counter} and~\ref{sec:rc-scalar} show that prescribing only $C$ does not give the same convexity. The comparison by size increments in \BookPlace{Ch04}{Chapter~4} establishes convergence at every finite temperature.
+
+\subsection{The one-spin quantities}\label{sec:rc-input}
+
+For matrices use $A:D=\sum_{i,j}A_{ij}D_{ij}$ and $|A|^2=\sum_{i,j}|A_{ij}|^2$. Use $\langle A,D\rangle_2=\int_0^1 A(u):D(u)\,\dd u$ for kernels and $\|A\|_2^2=\int_0^1|A(u)|^2\,\dd u$. Matrices added to kernels are constant in time. A real bath kernel is a positive mixture of the modes
+\begin{equation*}
+ K_{\omega}(u)=k_\lambda(u)vv^{\mathsf T},\qquad
+ k_\lambda(u)=\frac{\cosh(\lambda(1/2-u))}{\cosh(\lambda/2)},\qquad
+ \omega=(\lambda,v)\in[0,\infty)\times\mathbb S^2 .
+\end{equation*}
+Thus $D_b=\int K_\omega\,b(\mathrm d\omega)$ for a finite nonnegative measure $b$. Write $\mathcal K$ for the kernels of total mass at most $3/4$. We also allow arbitrary finite mass where indicated. A complex bath uses $v\in\mathbb C^3$, $|v|=1$, and replaces $K_\omega$ by
+\begin{equation*}
+ \frac{e^{\lambda(1/2-u)}vv^*+e^{-\lambda(1/2-u)}\bar v v^{\mathsf T}}{2\cosh(\lambda/2)} .
+\end{equation*}
+The kernels are extended periodically using one-sided endpoint values. The mode at frequency zero is constant.
+
+For a Hermitian exponent $A$ let $T_A(U)$ be the ordered trace with insertions $U$ of operators $O_i$ at times $1\ge t_1\ge\cdots\ge t_l\ge0$. Thus $T_A(U)=\Tr(e^{(1-t_1)A}O_1e^{(t_1-t_2)A}\cdots O_l e^{t_l A})$. Write $U_j'$ for the additional marks $S^{a_i}(s_i),S^{b_i}(t_i)$, $1\le i\le j$, and order the combined list by time. Define
+\begin{equation*}
+ \mathcal Z(B,x;U)=\sum_{j\ge0}\frac{a^j}{j!}\sum_{\boldsymbol a,\boldsymbol b}
+ \int_{[0,1]^{2j}}T_{\beta x\cdot\boldsymbol S}(U\sqcup U_j')
+ \prod_{i=1}^j B_{a_i b_i}(s_i-t_i)\,\dd\boldsymbol s\,\dd\boldsymbol t .
+\end{equation*}
+Omit $U$ for the empty list and put $T_{B,x}^{ij}(u)=\mathcal Z(B,x;S^i(u)S^j(0))/\mathcal Z(B,x)$. We recall the following facts from \textup{[\BookPlace{O052-s2}{O052}, Section~2, in particular Lemma~2.1]}.
+
+\begin{enumerate}
+\item The series is absolutely convergent, continuous in $B$ for $L^1$ convergence, and $\mathcal Z(B,x)\ge 2\cosh(\beta|x|/2)$. A marked trace divided by $\mathcal Z(B,x)$ is bounded in modulus by the product of the operator norms. At each $u$, $T_{B,x}(u)$ is Hermitian positive semidefinite by the spectral expansion of the normalized trace.
+\item Differentiation in $B$ inserts a pair, so $\partial_E\log\mathcal Z(B,x)=a\langle T_{B,x},E\rangle_2$ on feasible segments. For $R\succeq0$ and $Y\sim\mathcal N(0,R)$, Wick contraction gives $\E_Y\mathcal Z(B,x+Y;U)=\mathcal Z(B+R,x;U)$.
+\item For a finite mixture $B=\sum_j b_j K_{\omega_j}$, the log trace is the limit of ordinary log traces with auxiliary spins, after subtracting their uncoupled log traces. In this realization the exponent depends affinely on $x$ and on the amplitudes $\sqrt{b_j}$, with coefficients independent of $b_j,x$. In particular the log trace is jointly convex in the field and those amplitudes. These statements for arbitrary finite mass follow by the same bounds with constants depending on the mass.
+\end{enumerate}
+
+The functional $\Psi(B,q)$ averages the log trace by the Gaussian cascade defined in Section~\ref{sec:rc-lift}. The cavity value in our convention is
+\begin{equation}
+ \mathcal P_\beta(C,q)=\Psi(C-q(1),q)-\frac a2\left(\int_0^1 C(u):C(u)\,\dd u-\|q\|_2^2\right).
+ \label{eq:rc-cavity}
+\end{equation}
+For complex $C$ the diagonal contraction in this formula is bilinear.
+
+\section{Fixing the law of the terminal magnetization}\label{sec:rc-lift}
+
+Write $K=\{m\in\R^3:|m|\le1/2\}$ and let $\mathcal Q$ consist of the bounded nondecreasing paths of positive semidefinite real symmetric $3$ by $3$ matrices, right-continuous on $[0,1)$ with $q(1)=q(1-)$. Use a continuous Ruelle probability cascade $G$ with overlap $U$ uniform after averaging. Conditionally on $G$, let $X_q(\alpha)$ be a centered Gaussian field of covariance $q(U(\alpha,\alpha'))$. For Lipschitz $f$ put
+\begin{equation*}
+ \mathsf R_q f=\E\log\int e^{f(X_q(\alpha))}\,G(\dd\alpha).
+\end{equation*}
+For $\beta>0$, a probability measure $\nu$ on $K$ and a real continuous function $h$ on $K$, define
+\begin{equation}\label{eq:rc-L}
+ H_h(x)=\max_{m\in K}\{\beta x\cdot m+h(m)\},\qquad
+ \mathcal L_\nu(q)=\inf_{h\in C(K)}\{\mathsf R_q H_h-\nu(h)\}.
+\end{equation}
+The constraint will fix the entire law of the vector of terminal spin means. It is stronger than fixing the average one-spin density matrix.
+
+\smallskip
+\noindent\emph{Classical input.}
+We use the finite-support case of the theorem \emph{Convexity after optimization over the tilt} in \textup{[\BookPlace{C001-s1}{C001}, Section~1]}. In the positive pressure convention its consequence for $\nu=\sum_i \nu_i\delta_{m_i}$, with $\nu_i>0$, is concavity in $p\in\mathcal Q$ of
+\begin{equation}\label{eq:rc-classical}
+ \inf_{b}\left\{\mathsf R_p\left(x\mapsto
+ \log\sum_i \nu_i e^{\sqrt2 x\cdot m_i+b_i}\right)-\sum_i\nu_i b_i\right\}.
+\end{equation}
+Indeed the diagonal correction $-p(1):m_i m_i^{\mathsf T}$ in the classical formula is absorbed into $b_i$, changing the optimized value by an affine function. Only an ordinary positive spin measure occurs in this input.
+
+\begin{theorem}\label{thm:rc-L}
+For every probability measure $\nu$ on $K$, $\mathcal L_\nu$ is finite and concave in $q$. Let $B$ be any physical bath kernel, real or complex. Put
+\begin{equation*}
+ f_B(x)=\log\mathcal Z(B,x),\quad
+ m_B(x)=\beta^{-1}\nabla f_B(x),\quad
+ I_B(m)=\sup_{x\in\R^3}\{\beta x\cdot m-f_B(x)\}.
+\end{equation*}
+For every $q\in\mathcal Q$,
+\begin{equation}\label{eq:rc-separation}
+ \Psi(B,q)=\mathsf R_q f_B
+ =\max_{\nu\in\mathcal P(K)}\{\mathcal L_\nu(q)-\nu(I_B)\}.
+\end{equation}
+A maximizing measure $\nu_{B,q}$ is given by
+\begin{equation}\label{eq:rc-nu}
+ \nu_{B,q}(h)=\E\int h(m_B(X_q(\alpha)))\,\gamma(\dd\alpha),\qquad
+ \gamma(\dd\alpha)=\frac{e^{f_B(X_q(\alpha))}G(\dd\alpha)}
+ {\int e^{f_B(X_q)}\,\dd G}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We have $\mathcal L_\nu(q)\ge0$ by testing the maximum in $H_h$ against $\nu$ and using Jensen's inequality. The choice $h=0$ gives a finite upper bound.
+
+\smallskip
+\noindent\emph{Step 1. Finite support.}
+When $\nu$ has finite support we may restrict the maximum in $H_h$ to that support and optimize over the finitely many $h_i=h(m_i)$. One inequality follows by restriction. For the other use the extensions $\max_i(h_i-L|m-m_i|)$ for $L$ large. They agree with $h_i$ at the atoms and give the restricted maximum for $\beta |x|\le L$. Gaussian tails give convergence in $\mathsf R_q$.
+
+For an integer $n\ge1$ put
+\begin{equation*}
+ H_{h,n}(x)=\frac1n\log\sum_i \nu_i e^{n(\beta x\cdot m_i+h_i)},\qquad
+ p_n(s)=\frac{n^2\beta^2}{2}q(\min(ns,1)).
+\end{equation*}
+The cascade recursion gives
+\begin{equation}\label{eq:rc-rescale}
+ \mathsf R_q H_{h,n}
+ =\frac1n\mathsf R_{p_n}\left(x\mapsto
+ \log\sum_i\nu_i e^{\sqrt2 x\cdot m_i+nh_i}\right).
+\end{equation}
+Indeed, if $q$ has jumps at $s_j\in(0,1)$, its Gaussian increments are multiplied by $n\beta/\sqrt2$, and each logarithmic Gaussian average $s_j^{-1}\log\E e^{s_j f}$ is replaced by the average of $nf$ at level $s_j/n$. This multiplies its value by $n$. The initial Gaussian expectation scales in the same way. Step approximation proves \eqref{eq:rc-rescale} for general paths. More explicitly, for uniformly bounded covariance paths converging almost everywhere and at $1$, replace the cascade integral by an average over $M$ conditionally independent labels. The mean square error is $O(1/M)$ by Gaussian exponential moments. At fixed $M$ the sampled covariance matrices converge almost surely, and Jensen's inequality bounds negative log tails by the tails of averages of $|f|$. The positive log tails are controlled by the second moment of the integral. This gives convergence of the expected logarithms.
+
+Taking $b_i=nh_i$ in \eqref{eq:rc-classical} proves concavity of the infimum using $H_{h,n}$. The error on replacing $H_{h,n}$ by the restricted maximum is at most $n^{-1}\log(1/\min_i\nu_i)$ uniformly in $h,x$. This proves concavity at finite support.
+
+\smallskip
+\noindent\emph{Step 2. Arbitrary laws.}
+If $\nu,\nu'$ admit a coupling supported on $|m-m'|\le\eps\le1$, set
+\begin{equation*}
+ h'(m')=\max_{m\in K,\ |m-m'|\le\eps} h(m).
+\end{equation*}
+This is continuous. For lower semicontinuity one can move a maximizing point slightly toward $m'$ within the convex set $K$ before varying $m'$, and upper semicontinuity follows by compactness. Then $\nu'(h')\ge\nu(h)$ and $H_{h'}(x)\le H_h(x)+\beta\eps|x|$. The latter addition costs at most $c\eps$ in $\mathsf R_q$, uniformly in $h$, with $c$ depending only on $\beta$ and a bound on $q(1)$. Indeed, interpolate the addition and subtract $H_h(0)$. All interpolands are bounded in modulus by $L|x|$ for $L=3\beta/2$. Jensen's inequality bounds the tilted expectation of $|X_q|$ by
+\begin{equation*}
+ \E\left[\left(\int |X_q|e^{L|X_q|}\,\dd G\right)
+           \left(\int e^{L|X_q|}\,\dd G\right)\right],
+\end{equation*}
+which is uniformly bounded by Cauchy--Schwarz. Reversing the measures gives $|\mathcal L_\nu(q)-\mathcal L_{\nu'}(q)|\le c\eps$. Finite quantization now proves concavity for all $\nu$.
+
+\smallskip
+\noindent\emph{Step 3. The quantum terminal function.}
+The finite auxiliary spin realization and marked trace bounds give convexity of $f_B$, $m_B(x)\in K$, and bounded field derivatives of every fixed positive order. Also $|f_B(x)-f_0(x)|$ is bounded uniformly in $x$ by integrating the marked pair derivative along the segment from zero to $B$. Since $f_0(x)=\log(2\cosh(\beta |x|/2))$, the function $I_B$ is bounded on $K$ and lower semicontinuous. The continuous functions $h_n(m)=\min_{|y|\le n}(f_B(y)-\beta y\cdot m)$ decrease to $-I_B(m)$. For $|x|\le n$ we have $H_{h_n}(x)=f_B(x)$ by taking $m=m_B(x)$, and all $H_{h_n}$ are $\beta/2$-Lipschitz. Thus \eqref{eq:rc-L} gives $\mathcal L_\nu(q)-\nu(I_B)\le \mathsf R_q f_B$.
+
+Conversely $H_h(x)\ge f_B(x)+I_B(m_B(x))+h(m_B(x))$. Apply Jensen's inequality under the reweighted measure $\gamma$ to the difference of the logarithms. This gives
+$\mathsf R_q H_h\ge \mathsf R_q f_B+\nu_{B,q}(I_B+h)$
+for every $h$, proving equality at \eqref{eq:rc-nu}.
+\end{proof}
+
+\subsection{The supporting plane provided by a cavity pair}
+
+Write $a=\beta^2/2$ and $\bar C=\int_0^1\operatorname{Re}C(u)\,\dd u$. In this section we use the two tagged equations for a pair $(C,q)$ with $B=C-q(1)$, including the polynomial tests in the second equation. More precisely, let $m_\alpha=m_B(X_q(\alpha))$ and write $\gamma^{\otimes 2}$ for two independent samples conditionally on the reweighted measure. The assumptions used below are
+\begin{align}
+ \bar C&=\beta^{-2}\E\int
+ (\nabla^2 f_B+\nabla f_B\nabla f_B^{\mathsf T})(X_q(\alpha))\,\gamma(\dd\alpha),\label{eq:rc-self}\\
+ \int_0^1 P(q(u))q(u)\,\dd u
+ &=\E\int P(q(U(\alpha,\alpha')))m_\alpha m_{\alpha'}^{\mathsf T}
+ \,\dd\gamma^{\otimes 2}(\alpha,\alpha')\label{eq:rc-cross}
+\end{align}
+for every scalar polynomial $P$ on symmetric matrices. The first identity follows by integrating the two marked spin insertions over both times, since the logarithmic Hessian plus the gradient square is the raw second derivative divided by the partition function.
+
+\begin{proposition}\label{prop:rc-plane}
+Under \eqref{eq:rc-self}--\eqref{eq:rc-cross}, put $\nu=\nu_{B,q}$. Then $\nu(mm^{\mathsf T})=q(1)$ and for every $p\in\mathcal Q$,
+\begin{equation}\label{eq:rc-plane}
+ \mathcal L_\nu(p)-\mathcal L_\nu(q)\le
+ a\left(\bar C:(p(1)-q(1))-\int_0^1 q(u):(p(u)-q(u))\,\dd u\right).
+\end{equation}
+The right side equals the directional derivative at $q$ whenever the segment extends through $q$ in $\mathcal Q$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Variation of the Gaussian covariance.}
+Define the matrix-valued measure
+\begin{equation*}
+ N_q(A)=\E\int \mathbf 1_{\{U(\alpha,\alpha')\in A\}}m_\alpha m_{\alpha'}^{\mathsf T}
+ \,\dd\gamma^{\otimes 2}(\alpha,\alpha').
+\end{equation*}
+It is absolutely continuous with respect to Lebesgue measure, since $\gamma$ is absolutely continuous with respect to $G$ conditionally on all randomness. For a covariance variation $d$ with $q+td\in\mathcal Q$ for small $t\ge0$, Gaussian differentiation gives
+\begin{equation}\label{eq:rc-variation}
+ \left.\frac{\dd}{\dd t}\right|_{0+}\Psi(B,q+td)
+ =a\left(\bar C:d(1)-\int_0^1 d(u):N_q(\dd u)\right).
+\end{equation}
+Without \eqref{eq:rc-self} replace $\bar C$ here by its right side. To justify this, use the empirical integral over $M$ labels as in Theorem~\ref{thm:rc-L}. The Hessian of the log sum has a diagonal raw second derivative and a subtracted product of gradients, giving the empirical version of the right side. Integrate this derivative in $t$ and let $M$ tend to infinity. The normalized one- and two-sample averages converge by the conditional law of large numbers for empirical means and bounded pair tests with integrable weights. Their norms are bounded uniformly because the normalized field derivatives are bounded. The expected limiting expressions are continuous in $t$ by coupling the fields along a segment as linear combinations with square-root coefficients of two independent endpoint fields conditional on $G$. Gaussian exponential moments and the lower bound $\mathcal Z\ge2$ justify convergence of the ratios. This proves \eqref{eq:rc-variation} at the endpoint as well.
+
+\smallskip
+\noindent\emph{Step 2. Identification on intervals where $q$ is constant.}
+For a step path taking values $Q_j$ on $[s_j,s_{j+1})$, $0=s_0<\cdots<s_{k+1}=1$, use independent Gaussian increments $z_j$ of covariance $Q_j-Q_{j-1}$, with $Q_{-1}=0$. Start with $f_k=f_B$ and use
+\begin{equation*}
+ f_{j-1}(x)=s_j^{-1}\log\E_{z_j}\exp(s_j f_j(x+z_j))
+\end{equation*}
+with the expectation convention at $s_0=0$. Write $\widehat\E$ for the successive conditional tilts by $\exp(s_j(f_j(x+z_j)-f_{j-1}(x)))$, where $x=\sum_{\ell<j}z_\ell$. Put $v_j=\beta^{-1}\nabla f_j(\sum_{\ell\le j}z_\ell)$, $M_j=\widehat\E v_jv_j^{\mathsf T}$, and $w_j=s_{j+1}-s_j$. Differentiating the recursion in the terminal function identifies $M_k=\nu_{B,q}(mm^{\mathsf T})$. We claim
+\begin{equation}\label{eq:rc-M}
+ N_q(\dd u)=M_j\,\dd u\qquad (s_j\le u<s_{j+1}).
+\end{equation}
+Indeed take $d=D\mathbf 1_{[s_j,1]}$ with $D\succeq0$. Varying the covariance of $z_j$ gives
+\begin{equation*}
+ \frac12 D:\widehat\E\big(\nabla^2 f_j+s_j\nabla f_j\nabla f_j^{\mathsf T}\big)
+ =aD:\left(\beta^{-2}\widehat\E(\nabla^2 f_k+\nabla f_k\nabla f_k^{\mathsf T})
+ -\sum_{\ell=j}^k w_\ell M_\ell\right)
+\end{equation*}
+where derivatives are evaluated at the corresponding partial sums. The equality follows by summing the Hessian recursion, since
+$\widehat\E\nabla^2 f_{\ell-1}=\widehat\E\nabla^2 f_\ell+s_\ell\beta^2(M_\ell-M_{\ell-1})$.
+The terminal expectation equals the raw matrix in \eqref{eq:rc-variation} after division by $\beta^2$, by the same terminal variation. Comparing and inserting arbitrary extra break points with zero Gaussian increment proves \eqref{eq:rc-M}. The matrix measure is symmetric by exchangeability.
+
+The density in \eqref{eq:rc-M} also satisfies
+\begin{equation}\label{eq:rc-M-end}
+ 0\preceq M_k-M_j,\qquad
+ \Tr(M_k-M_j)\le c\,\Tr(Q_k-Q_j),
+\end{equation}
+with $c$ uniform for bounded $Q_k$. In fact $v_j$ is a martingale, and the raw bound $\nabla^2 f_j+\nabla f_j\nabla f_j^{\mathsf T}\preceq(\beta^2/4)I$ follows from the terminal spin bound and the Hessian recursion since $s_j\le1$. Also $\nabla^2 f_j\succeq0$. Thus the conditional variance of $v_\ell$ given the previous increments is at most $(\beta/4)^2$ times the tilted conditional second moment of $|z_\ell|$. This moment is at most $c'\Tr(Q_\ell-Q_{\ell-1})$ by the uniform $\beta/2$-Lipschitz bound on $f_\ell$ and Gaussian exponential moments. Summing proves \eqref{eq:rc-M-end}.
+
+For general $q$, take uniformly bounded step approximations converging almost everywhere and at $1$. The measures $N_q$ converge against every fixed bounded measurable test under this approximation, and the terminal second moments converge as well. To see this, approximate the weighted single and double integrals by the empirical integrals as above. The errors of their unnormalized averages in mean square are $O(1/M)$ uniformly by the Gaussian fourth moment bound for the weights and the $O(1/M)$ fraction of pairs of summands sharing labels. The denominators are bounded below and the normalized ratios are bounded. At fixed $M$ the label tests are unchanged and the conditional Gaussian covariance matrices converge almost surely.
+
+On any open interval on which $q$ is constant we may choose the approximations constant there. Hence the density of $N_q$ is constant there. This proves that it is a measurable function of $q(u)$ up to a null set. Indeed $\Tr q$ is nondecreasing and has exactly the same level sets as $q$, and away from its countably many nontrivial level intervals and their endpoints one may use its generalized inverse. Equation~\eqref{eq:rc-cross} and polynomial approximation on the compact closure of the range therefore imply $N_q(\dd u)=q(u)\,\dd u$. Finally, passing \eqref{eq:rc-M-end} to the limit against nonnegative tests gives $0\preceq \nu_{B,q}(mm^{\mathsf T})-q(u)$ with trace at most $c\Tr(q(1)-q(u))$ almost everywhere. Taking $u\uparrow1$ proves the endpoint assertion.
+
+\smallskip
+\noindent\emph{Step 3. Support and two-sided derivatives.}
+By \eqref{eq:rc-separation}, $\mathcal L_\nu(p)\le\Psi(B,p)+\nu(I_B)$ with equality at $q$. Apply concavity of $\mathcal L_\nu$ on the segment from $q$ to $p$ and use \eqref{eq:rc-variation} at $q$. This gives \eqref{eq:rc-plane}.
+
+On an affine segment $q_t$ with $q_0=q$ in its interior, couple the fields $X_t$ by the square-root combination of the two independent endpoint fields as above. For every $h$ test $H_h(X_t)$ at the old $m_B(X_0)$ and use Jensen's inequality under the old $\gamma$. Taking the infimum gives
+\begin{equation*}
+ \mathcal L_\nu(q_t)-\mathcal L_\nu(q)\ge
+ \beta\E\int m_B(X_0)\cdot(X_t-X_0)\,\dd\gamma .
+\end{equation*}
+The derivative of this right side at zero equals that of $\Psi(B,q_t)$ by the chain rule. The square-root coefficients have bounded derivatives near this interior point, so Gaussian integrability justifies the differentiation. The matching upper bound proves the derivative assertion.
+\end{proof}
+
+In particular $p\mapsto-\mathcal L_\nu(p)+a\bar C:p(1)$ is convex with supporting slope $a q$ in the $L^2$ pairing at $q$. Equivalently, writing $\langle r,p\rangle_2=\int_0^1r:p$, we obtain the exact identity
+\begin{equation}\label{eq:rc-contact}
+ \mathcal P_\beta(C,q)=
+ -\nu(I_B)-\frac a2\int_0^1 C:C
+ +\sup_{p\in\mathcal Q}\left\{\mathcal L_\nu(p)-a\bar C:(p(1)-q(1))
+ +a\langle q,p\rangle_2-\frac a2\|q\|_2^2\right\}.
+\end{equation}
+The supremum is attained at $p=q$. One can also fix $p(1)=\nu(mm^{\mathsf T})$, in which case the endpoint term drops out. This support is specific to the selected law and bath. Taking the maximum over $\nu$ in \eqref{eq:rc-separation} need not preserve concavity.
+
+\section{A joint constraint for the time correlation and the overlap path}\label{sec:rc-joint}
+
+\subsection{A last Gaussian average at level one}
+
+Let $\mathcal D$ be the convex set of pairs $(S,q)$ with $q\in\mathcal Q$ and $q(1)\preceq S$. For $R\succeq0$ write $P_R g(x)=\E g(x+Y)$ for $Y\sim\mathcal N(0,R)$. Set
+\begin{equation}
+ \mathcal L_\nu(S,q)=
+ \inf_{h\in C(K)}\left\{\mathsf R_q\left(\log P_{S-q(1)}e^{H_h}\right)-\nu(h)\right\}.
+ \label{eq:rc-last}
+\end{equation}
+At $S=q(1)$ this is precisely $\mathcal L_\nu(q)$ in Section~\ref{sec:rc-lift}.
+
+\begin{proposition}\label{prop:rc-last}
+The function $\mathcal L_\nu(S,q)$ is jointly concave on $\mathcal D$. For every physical kernel $D$ of finite mass,
+\begin{equation}
+ \Psi(D+S-q(1),q)=\max_\nu\{\mathcal L_\nu(S,q)-\nu(I_D)\}.
+ \label{eq:rc-last-max}
+\end{equation}
+For a solution of the tagged equations with $C=D+S$ and $B=C-q(1)$, the maximizing law $\nu$ specified below satisfies
+\begin{equation}
+ \mathcal L_\nu(T,p)-\mathcal L_\nu(S,q)
+ \le a\bar C:(T-S)-a\langle q,p-q\rangle_2,\qquad (T,p)\in\mathcal D .
+ \label{eq:rc-last-support}
+\end{equation}
+In particular, at fixed $S$, $-\mathcal L_\nu(S,\cdot)$ has the $L^2$ supporting slope $a q$ with no term at the endpoint.
+\end{proposition}
+
+\begin{proof}
+For finite $\nu$ and step paths, repeat the proof of \eqref{eq:rc-rescale} with a last Gaussian increment of covariance $S-q(1)$ at level one. For integers $n\ge2$ the rescaled classical covariance is
+\begin{equation*}
+ p_n(s)=\frac{n^2\beta^2}2
+ \begin{cases}q(ns),&0\le s<1/n,\\ S,&1/n\le s\le1.\end{cases}
+\end{equation*}
+In particular the new jump occurs at the allowed level $1/n$. This path depends linearly on $(S,q)$ and the uniform approximation error for $H_{h,n}$ is unchanged. For general $q$ the rescaling identity for each $n$ follows by approximating $q$ as in Section~\ref{sec:rc-lift}, with $S$ fixed. For general $\nu$ the quantization argument applies with $X_q$ replaced by $X_q+Y$ and $G$ by $G\otimes\mathcal N(0,S-q(1))$. Only a bound on $S$ is needed on each segment. This proves joint concavity.
+
+Let $\Gamma$ be the random probability measure on $(\alpha,y)$ proportional to
+\begin{equation*}
+ \exp(f_D(X_q(\alpha)+y))\, G(\mathrm d\alpha)\,\mathcal N(0,S-q(1))(\mathrm dy).
+\end{equation*}
+Define $\nu$ as the averaged law under $\Gamma$ of $m_D(X_q(\alpha)+y)$. The Gaussian addition formula of Section~\ref{sec:rc-input} identifies the logarithm of the normalizing constant after expectation with the left side of \eqref{eq:rc-last-max}. Testing the maximum in $H_h$ at this magnetization and using $h_n\downarrow-I_D$ as in Theorem~\ref{thm:rc-L} proves \eqref{eq:rc-last-max} with this maximizing law. For $S\ne q(1)$ this law can differ from $\nu_{B,q}$.
+
+For \eqref{eq:rc-last-support} vary $(S,q)$ linearly toward $(T,p)$ in the left side of \eqref{eq:rc-last-max}. At the starting point the field derivative from \eqref{eq:rc-variation} is $a\bar C:(p(1)-q(1))-a\langle q,p-q\rangle_2$. Differentiating the constant part of the kernel contributes $a\bar C:(T-S-p(1)+q(1))$. These calculations hold along a joint feasible segment, even if holding one coordinate fixed would leave the domain. Indeed the kernel $D+S-q(1)$ varies on a segment of physical kernels and one may separate the two changes by first changing that kernel and then the Gaussian path in $\Psi$. Continuity of the marked derivatives justifies the limit. Concavity and upper contact with $\Psi+\nu(I_D)$ now give \eqref{eq:rc-last-support}.
+\end{proof}
+
+\subsection{A constraint on the coupling amplitudes}
+
+Let $\Omega$ be the space of real modes of Section~\ref{sec:rc-input}, with the option of allowing complex modes. For finite nonnegative measures $\alpha,b$ on $\Omega$ define their affinity by
+\begin{equation*}
+ \mathcal A(\alpha,b)=\int_\Omega
+ \sqrt{\frac{\mathrm d\alpha}{\mathrm d\lambda}\frac{\mathrm db}{\mathrm d\lambda}}\,\mathrm d\lambda ,
+\end{equation*}
+where any common dominating finite measure $\lambda$ gives the same value. This function is concave in $b$ at fixed $\alpha$ by taking a common dominating measure. Put
+\begin{align}
+ E(\nu,\alpha)&=\inf_{d\ge0}\{-\nu(I_{D_d})-2a\mathcal A(\alpha,d)\},\label{eq:rc-E}\\
+ \mathcal F_{\nu,\alpha}(b,S,q)&=\mathcal L_\nu(S,q)+2a\mathcal A(\alpha,b)+E(\nu,\alpha).
+ \label{eq:rc-F}
+\end{align}
+The infimum ranges over all finite nonnegative mode measures. Pairs with $E=-\infty$ can be discarded. We require the full self-correlation equation in the following form, with $B=D_b+S-q(1)$,
+\begin{equation}
+ C=D_b+S=\E\int T_{B,X_q(\alpha')}\,\gamma(\mathrm d\alpha').
+ \label{eq:rc-full-self}
+\end{equation}
+Here $\gamma$ is as in \eqref{eq:rc-nu}. For a physical kernel $C$ define the bounded function $w_C(\omega)=\langle C,K_\omega\rangle_2$. It is real and nonnegative since $C(u):K_\omega(u)=\Tr(C(u)\overline{K_\omega(u)})\ge0$.
+
+\begin{theorem}\label{thm:rc-joint}
+For every $b$ and $(S,q)\in\mathcal D$ the representation \eqref{eq:rc-mainintro} holds with $C=D_b+S$. It holds also for complex modes. Every finite branch in \eqref{eq:rc-F} is jointly concave in $(b,S,q)$.
+
+Suppose \eqref{eq:rc-full-self} and \eqref{eq:rc-cross} hold. Take $\nu$ from Proposition~\ref{prop:rc-last} and $\alpha=w_C^2 b$. This pair attains \eqref{eq:rc-mainintro}. For every $d$ and $(T,p)\in\mathcal D$, put $C'=D_d+T$, $\lambda=b+d$, $u=\sqrt{\mathrm db/\mathrm d\lambda}$ and $v=\sqrt{\mathrm dd/\mathrm d\lambda}$. Then
+\begin{equation}
+ \mathcal F_{\nu,\alpha}(d,T,p)-\mathcal F_{\nu,\alpha}(b,S,q)
+ \le a\langle C,C'-C\rangle_2-a\langle q,p-q\rangle_2
+ -a\int_\Omega w_C(v-u)^2\,\mathrm d\lambda .
+ \label{eq:rc-full-support}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Concavity is immediate from Proposition~\ref{prop:rc-last} and \eqref{eq:rc-F}. Taking $d=b$ in \eqref{eq:rc-E} and applying \eqref{eq:rc-last-max} gives the inequality $\mathcal F_{\nu,\alpha}\le\Psi$ for every choice of the constraints. It remains to construct equality.
+
+\smallskip
+\noindent\emph{Step 1. Convexity in amplitudes.}
+Set $b_t=((1-t)u+tv)^2\lambda$. For any $x,z\in\R^3$, the function
+\begin{equation*}
+ t\mapsto f_{D_{b_t}}((1-t)x+tz),\qquad 0\le t\le1,
+\end{equation*}
+is convex. For finite modes this is the affine dependence of the auxiliary exponent on the amplitudes from Section~\ref{sec:rc-input}. For general measures approximate the mode map $\omega\mapsto K_\omega$ in $L^1(\lambda;L^2)$ by simple functions with values in the same mode set, and approximate $u,v$ in $L^2(\lambda)$ by nonnegative simple functions bounded by one. Use a common partition and give separate copies of a mode to distinct cells if their representatives coincide. The kernels then converge in $L^1$ for each $t$ by the uniform bounds and Cauchy--Schwarz. Thus convexity passes to the limit.
+
+The right derivative at zero yields, with $m=m_{D_b}(x)$,
+\begin{equation*}
+ f_{D_d}(z)-\beta z\cdot m\ge
+ -I_{D_b}(m)+2a\int_\Omega w_{T_{D_b,x}}\,u(v-u)\,\mathrm d\lambda .
+\end{equation*}
+Indeed the derivative of $D_{b_t}$ at zero is $2\int K_\omega u(v-u)\,\mathrm d\lambda$ and $f_{D_b}(x)-\beta x\cdot m=-I_{D_b}(m)$. Taking the infimum over $z$ gives $-I_{D_d}(m)$ on the left.
+
+\smallskip
+\noindent\emph{Step 2. Average the supporting inequality.}
+Use $x=X_q(\alpha')+y$ and average with $\Gamma$ from Proposition~\ref{prop:rc-last} and over the randomness. Write $\widehat C=\E\int T_{D_b,x}\,\mathrm d\Gamma$. The Gaussian addition identity with marks gives $\widehat C=\E\int T_{B,X_q(\alpha')}\,\gamma(\mathrm d\alpha')$. For $\alpha=w_{\widehat C}^2 b$, the preceding inequality becomes
+\begin{equation}
+ -\nu(I_{D_d})\ge -\nu(I_{D_b})+
+ 2a\big(\mathcal A(\alpha,d)-\mathcal A(\alpha,b)\big).
+ \label{eq:rc-contact-bath}
+\end{equation}
+Thus the infimum in \eqref{eq:rc-E} is attained at $b$. Equality in \eqref{eq:rc-last-max} proves \eqref{eq:rc-mainintro}, without any cavity assumption.
+
+\smallskip
+\noindent\emph{Step 3. The joint supporting plane.}
+Under \eqref{eq:rc-full-self} we have $\widehat C=C$. Use
+\begin{equation*}
+ 2\big(\mathcal A(\alpha,d)-\mathcal A(\alpha,b)\big)
+ =\langle C,D_d-D_b\rangle_2-\int_\Omega w_C(v-u)^2\,\mathrm d\lambda .
+\end{equation*}
+This is $2u(v-u)=v^2-u^2-(v-u)^2$ integrated against $w_C\,\mathrm d\lambda$. Adding \eqref{eq:rc-last-support} gives \eqref{eq:rc-full-support} since the integral of the imaginary part of $C$ is zero.
+\end{proof}
+
+\subsection{What the maximizing property gives for the pressure}\label{sec:rc-compare}
+
+For real kernels define the functional with an independent path $r$ by
+\begin{equation}
+ \mathcal J_{\nu,\alpha,r}(d,T,p)
+ =\mathcal F_{\nu,\alpha}(d,T,p)-\frac a2\|D_d+T\|_2^2+
+ a\langle r,p\rangle_2-\frac a2\|r\|_2^2 .
+ \label{eq:rc-j}
+\end{equation}
+Fix a real cavity solution $(C,q)$ and decompose it as above. One may take $S=q(1)$ and $D_b=C-q(1)$, or take $S$ equal to the entire static spectral mass. For the corresponding constraints, \eqref{eq:rc-full-support} yields
+\begin{equation}
+ \mathcal J_{\nu,\alpha,q}(d,T,p)\le
+ \mathcal P_\beta(C,q)-\frac a2\|D_d+T-C\|_2^2
+ -a\int_\Omega w_C(v-u)^2\,\mathrm d\lambda .
+ \label{eq:rc-strong}
+\end{equation}
+Equality holds at $(b,S,q)$. Thus the constrained maximum equals the cavity value. For a complex solution the same calculation uses the bilinear square and yields the additional positive term $a\|\operatorname{Im}(C'-C)\|_2^2/2$ in place of the negative contribution from that component. The maximum assertion therefore applies also on the slice $\operatorname{Im}C'=\operatorname{Im}C$ with the bilinear penalty.
+
+Two differences between this assertion and a pressure formula are important. First, at the same constraints, replacing $r=q$ in \eqref{eq:rc-j} by $r=p$ increases the objective by $a\|p-q\|_2^2/2$. Second, \eqref{eq:rc-mainintro} takes a maximum over constraints. A bound for the selected branch controls the full objective only if one can bound the gain from changing constraints.
+
+For example, for a real lower pair, restrict to $T=S$ and $p=q$ and write
+\begin{equation*}
+ \Delta(d)=\Psi(D_d+S-q(1),q)-\mathcal F_{\nu,\alpha}(d,S,q)\ge0.
+\end{equation*}
+The desired comparison in the bath variable is equivalent, for these competitors, to
+\begin{equation}
+ \Delta(d)\le \mathcal P_\beta(C,q)-\mathcal J_{\nu,\alpha,q}(d,S,q).
+ \label{eq:rc-gap}
+\end{equation}
+At $S=q(1)$ this ranges over every physical real trial bath. In that case the right side is exactly the sum of the two nonnegative costs in \eqref{eq:rc-strong}, since the path and static covariance have stayed fixed. In particular a bath scaling in all the existing modes has to be compared with a weighted squared difference of amplitudes, as well as with the squared change of the time correlation. The interpolation error in \textup{[\BookPlace{O011-t10.1}{O011}, Proposition~10.1]} for a nonconstant path is a separate issue.
+
+Finally, \eqref{eq:rc-strong} applies to every real cavity solution, including the zero-overlap solutions of \textup{[\BookPlace{O011-s9.1}{O011}, Section~9.1]} whose values exceed the quenched upper bound for large $\beta$. Consequently this maximizing property alone cannot select the physical solution. A useful extra inequality must use more information about how the pair is selected, or compare the different constraints.
+
+\subsection{An entropy formulation of the missing comparison}\label{sec:rc-ent}
+
+The difference $\Delta(d)$ has a direct interpretation. For clarity take $S=q(1)$, put $B=D_b$, $B'=D_d$ and keep $q$ fixed. Given the cascade field, the change from the old to the new bath changes both the probability on labels and the state at each label. For probability measures write $D_{\rm KL}(\gamma\Vert\gamma')=\int\log(\mathrm d\gamma/\mathrm d\gamma')\,\mathrm d\gamma$, and for positive definite density matrices write $D_{\rm q}(\rho\Vert\rho')=\Tr(\rho(\log\rho-\log\rho'))$.
+
+First use a common finite list of modes, with zero coefficients allowed. Give every mode $L$ copies of the auxiliary qubit of \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. For an amplitude vector $r$ the exponent $A_{L,r}(x)$ is affine in $r$ and $x$. Its physical kernel has weights $r_i^2$. Write $Z_{L,r}(x)$ for the trace divided by the free auxiliary partition function, $\rho_{L,r}(x)$ for the normalized density matrix, and $\gamma_{L,r}$ for the reweighting of $G$ by $Z_{L,r}(X_q)$. Put $r_i=\sqrt{b_i}$ and $r'_i=\sqrt{d_i}$.
+
+\begin{proposition}\label{prop:rc-entropy}
+With the selected constraints of Theorem~\ref{thm:rc-joint}, one has
+\begin{equation}
+ \Delta(d)=\lim_{L\to\infty}\E\left[
+ D_{\rm KL}(\gamma_{L,r}\Vert\gamma_{L,r'})
+ +\int D_{\rm q}(\rho_{L,r}(X_q)\Vert\rho_{L,r'}(X_q))\,\mathrm d\gamma_{L,r}\right].
+ \label{eq:rc-entropy}
+\end{equation}
+For general $b,d$ the same formula holds by first taking this limit for common finite approximations and then refining the mode partition as described below.
+\end{proposition}
+
+\begin{proof}
+Let $r_t=(1-t)r+tr'$ and $F_L(t)=\E\log\int Z_{L,r_t}(X_q)\,\mathrm dG$. Substitution of the two densities shows that the expression in brackets after expectation equals $F_L(1)-F_L(0)-F_L'(0)$. Indeed the difference of the two log traces inside the quantum relative entropy cancels with that inside the relative entropy of the labels. The expectation of $A_{L,r'}-A_{L,r}$ in the old state and old label law is $F_L'(0)$ by the trace derivative. The normalization by the free partition function is independent of the amplitudes.
+
+The log traces converge uniformly in the field by \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. The functions $F_L$ are convex on the whole real line, with negative amplitudes allowed by sign reversal of the corresponding auxiliary spins. Their pointwise limit is $F(t)=\Psi(D_{r_t^2},q)$, where $r_t^2$ denotes the mode weights. This limit is differentiable at zero by the marked pair formula. Bounding $F_L'(0)$ by the two secants and then sending the secant length to zero proves $F_L'(0)\to F'(0)$. By \eqref{eq:rc-full-self} one has $F'(0)=2a\sum_i w_C(\omega_i)r_i(r'_i-r_i)$. Subtracting this derivative gives \eqref{eq:rc-entropy} by \eqref{eq:rc-F} and equality at the original constraints.
+
+For arbitrary $b,d$, use the simultaneous simple approximations to $u,v,K_\omega$ in the proof of Theorem~\ref{thm:rc-joint}. On each partition cell the amplitude is its constant approximate value times the square root of the cell's $\lambda$ mass. Keep different cells separate, even for identical mode representatives. For every real $t$ the interpolated kernels converge in $L^1$ to $D_{((1-t)u+tv)^2\lambda}$. Hence the same convex secant argument after the first limit gives the derivative $2a\int w_C u(v-u)\,\mathrm d\lambda$. This proves the iterated-limit formula.
+\end{proof}
+
+Consequently the exact estimate needed in \eqref{eq:rc-gap}, with this convention for the comparison bath, is
+\begin{equation}
+ \Delta(d)\le
+ a\int_\Omega w_C(v-u)^2\,\mathrm d\lambda
+ +\frac a2\|D_d-D_b\|_2^2 .
+ \label{eq:rc-entropy-target}
+\end{equation}
+The first term accounts for the change from amplitudes to their squares. The second term is the curvature supplied by the quadratic penalty. Formula~\eqref{eq:rc-entropy} gives nonnegativity of $\Delta(d)$, whereas \eqref{eq:rc-entropy-target} is an upper bound. Its validity for the selected lower pair is unresolved.
+
+\section{A martingale formula at the selected law}\label{sec:rc-mart}
+
+We can eliminate the trial path $p$ from \eqref{eq:rc-contact}. Throughout this section the pair $(C,q)$ satisfies the assumptions of Proposition~\ref{prop:rc-plane}, $B=C-q(1)$ and $\nu=\nu_{B,q}$. Let $W$ be a three-dimensional Brownian motion with its usual filtration enlarged at time zero by an independent uniform variable. Write $\mathfrak M_\nu$ for the martingales
+\begin{equation*}
+ M_t=\E[m\mid\mathcal F_t]=M_0+\int_0^t V_r\,\dd W_r,\qquad
+ m\sim\nu,\quad m\text{ is }\mathcal F_1\text{-measurable}.
+\end{equation*}
+The representation follows from Brownian martingale representation conditional on the initial variable, or by approximation by finite sums of products of functions of that variable and Brownian functionals. Put
+\begin{equation*}
+ D_M(t)=\bar C-\int_t^1 q(u)\,\dd u-t\,\E M_tM_t^{\mathsf T}.
+\end{equation*}
+Since $\E M_tM_t^{\mathsf T}\preceq\nu(mm^{\mathsf T})=q(1)$, we have $D_M(t)\succeq\bar C-q(1)\succeq0$ by \eqref{eq:rc-self} and convexity of $f_B$.
+
+\begin{theorem}\label{thm:rc-mart}
+For every such pair,
+\begin{equation}\label{eq:rc-mart}
+\begin{aligned}
+ \mathcal P_\beta(C,q)
+ &=-\nu(I_B)-\frac a2\int_0^1 C:C
+   +a\bar C:q(1)-\frac a2\|q\|_2^2\\
+ &\quad+\frac12\sup_{M\in\mathfrak M_\nu}\lim_{\eps\downarrow0}
+ \int_0^1\Tr\!\left[(\E V_t)^{\mathsf T}
+ (D_M(t)+\eps I)^{-1}\E V_t\right]\dd t.
+\end{aligned}
+\end{equation}
+The limit is increasing and the supremum is finite.
+\end{theorem}
+
+\begin{proof}
+For a deterministic real $3$ by $3$ matrix function $A\in L^2$ put
+\begin{equation*}
+ J(A,M;s)=\int_0^1\left\{\beta A_t:\E V_t+
+ a s(t) A_t A_t^{\mathsf T}:\E M_tM_t^{\mathsf T}\right\}\dd t .
+\end{equation*}
+We use the grid $t_j=j/n$ and $s_n(t)=t_j$ on $[t_j,t_{j+1})$. For $A$ constant on each interval let $p_n^A$ be the step path with jumps $\int_{t_j}^{t_{j+1}}A_tA_t^{\mathsf T}\dd t$ at $t_j$, including the initial jump from zero.
+
+\smallskip
+\noindent\emph{Step 1. A finite-depth inequality and its equality case.}
+For every $M\in\mathfrak M_\nu$,
+\begin{equation}\label{eq:rc-mart-lower}
+ \mathcal L_\nu(p_n^A)\ge J(A,M;s_n).
+\end{equation}
+Indeed for any Lipschitz terminal function $f$, the logarithmic Gaussian recursion has the control representation
+\begin{equation*}
+ \mathsf R_{p_n^A} f=\sup_v\E\left[f(X_1)
+ -\frac12\int_0^1 s_n(t)|v_t|^2\,\dd t\right],\qquad
+ \dd X_t=A_t\,\dd W_t+s_n(t) A_t v_t\,\dd t,\quad X_0=0 ,
+\end{equation*}
+where bounded adapted controls suffice. For smooth $f$ with bounded derivatives of positive order, let $u(t,x)$ be the recursion starting at $x$ with the remaining Gaussian variance from $t$ onward. Thus $u(1,x)=f(x)$ and on each interval the Gaussian heat equation gives
+\begin{equation*}
+ \partial_t u+\tfrac12 A_t A_t^{\mathsf T}:\nabla^2 u
+ +\tfrac12 s_n(t)|A_t^{\mathsf T}\nabla u|^2=0.
+\end{equation*}
+It\^o's formula subtracts the nonnegative cost
+$\frac12\E\int s_n|v-A^{\mathsf T}\nabla u(t,X_t)|^2$
+from $u(0,0)$ in the control objective. The feedback achieves equality since the gradient and Hessian are bounded by the finite recursion. Uniform smooth approximation extends the representation to Lipschitz $f$. Taking $f=H_h$, testing its maximum at $m=M_1$ and choosing $v_t=\beta A_t^{\mathsf T} M_t$ gives \eqref{eq:rc-mart-lower} by the It\^o isometry and conditional expectation, after subtracting $\nu(h)$.
+
+For $f=f_B$ use the optimal feedback, ignoring the initial uniform variable. The terminal position $X_1$ has the tilted field law in \eqref{eq:rc-nu} for $p_n^A$. In fact differentiating the control formula in a smooth bounded terminal perturbation gives its expectation at $X_1$ by testing the same control on both sides, and differentiating the cascade integral gives the stated law. Differentiating the displayed equation in $x$ shows that $\nabla u(t,X_t)$ is a martingale. Hence for $m^n=m_B(X_1)$, the associated martingale $M^n$ gives precisely the feedback $v_t=\beta A_t^{\mathsf T}M_t^n$. By the conjugacy identity at $m^n$,
+\begin{equation}\label{eq:rc-mart-eq}
+ J(A,M^n;s_n)=\Psi(B,p_n^A)+\E I_B(m^n).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Passing to the prescribed law.}
+Write
+\begin{equation*}
+ T=\sup_p\{\mathcal L_\nu(p)-a\bar C:p(1)+a\langle q,p\rangle_2\}.
+\end{equation*}
+By \eqref{eq:rc-contact} the supremum is attained at $q$. For any $M\in\mathfrak M_\nu$ and any step function $A$ on a uniform grid, refine the grid by integer multiples. Equation~\eqref{eq:rc-mart-lower} and Fubini's theorem give
+\begin{equation*}
+ T\ge J(A,M;s_n)-a\int_0^1 A_tA_t^{\mathsf T}:
+ \left(\bar C-\int_{s_n(t)}^1q(u)\,\dd u\right)\dd t .
+\end{equation*}
+Sending the mesh to zero and then using density in $L^2$ gives
+\begin{equation}\label{eq:rc-mart-sup}
+ T\ge\sup_{M\in\mathfrak M_\nu,\ A\in L^2}
+ \int_0^1\{\beta A_t:\E V_t-a A_tA_t^{\mathsf T}:D_M(t)\}\,\dd t .
+\end{equation}
+
+For the reverse inequality choose $A=A^n$ so that $p_n^{A^n}(t)=q(t_{j+1})$ on $[t_j,t_{j+1})$, taking the square roots of $n$ times the covariance increments. Then $\|A^n\|_2^2=\Tr q(1)$ and the paths converge almost everywhere and at $1$. In \eqref{eq:rc-mart-eq}, $m^n$ converges in law to $\nu$ and $\E I_B(m^n)\to\nu(I_B)$ by the sampled cascade approximation of Proposition~\ref{prop:rc-plane}, since $I_B(m_B(x))=\beta x\cdot m_B(x)-f_B(x)$ is bounded and continuous. Compactness of $K$ gives convergence in quadratic Wasserstein distance. Sample the second coordinate of an optimal coupling conditionally on $m^n$ using the independent initial uniform variable. This yields $\tilde m^n\sim\nu$ with $\E|\tilde m^n-m^n|^2\to0$. Conditional contraction and the It\^o isometry give
+\begin{equation*}
+ \sup_t \E|\tilde M_t^n-M_t^n|^2+
+ \int_0^1\E|\tilde V_t^n-V_t^n|^2\dd t\longrightarrow0 .
+\end{equation*}
+Consequently $J(A^n,\tilde M^n;s_n)-J(A^n,M^n;s_n)\to0$ by Cauchy--Schwarz, boundedness of the martingales and the uniform $L^2$ bound on $A^n$. Replacing $s_n(t)$ by $t$ in the reward and the lower limit of the integral of $q$ costs $O(1/n)$. Thus the right side of \eqref{eq:rc-mart-sup} is at least $\Psi(B,q)+\nu(I_B)-a\bar C:q(1)+a\|q\|_2^2=T$, as required.
+
+For fixed $M$ subtract $a\eps\|A\|_2^2$ in \eqref{eq:rc-mart-sup}. Completion of squares gives the optimum $A_t=\beta^{-1}(D_M(t)+\eps I)^{-1}\E V_t$. As $\eps\downarrow0$ the optimized value increases to the original supremum, by testing each fixed $A$. Substitution into \eqref{eq:rc-contact} proves \eqref{eq:rc-mart}.
+\end{proof}
+
+\section{An upper bound by recentering the bath}\label{sec:rc-bound}
+
+Here we use the interpolation of \textup{[\BookPlace{O052-s4}{O052}, Section~4]}. The recentering in this section is a change of the bath penalty. It gives an upper bound that allows a nonconstant overlap path and a time-dependent bath simultaneously. It uses no convexity assumption on the single-spin free energy.
+
+Let $\mathcal K$ be the set of real spectral kernels of trace mass at most $3/4$ as in \textup{[\BookPlace{O052-s2}{O052}, Section~2]}. Write $\bar B=\int_0^1B(u)\,\dd u$. For $0<c\le1$, a real symmetric matrix $T$ and $q\in\mathcal Q$, put
+\begin{equation}\label{eq:rc-trial}
+ \mathcal V_{c,T}(q)=
+ \max_{B\in c\mathcal K}\left\{\Psi(B,q)
+ -\frac{\beta^2}{4c}\left(\|B\|_2^2+2T:\bar B\right)\right\}.
+\end{equation}
+We also set $\mathcal V_{0,0}(q)=\Psi(0,q)$. In the next result the pressure is normalized by the number of spins, with the ordinary trace.
+
+\begin{theorem}\label{thm:rc-scalarbath}
+For every nondecreasing scalar path $\ell$ with the path conventions of $\mathcal Q$ and values in $[0,1/4]$, put $q=\ell I_3$, $\ell_*=\ell(1)$ and
+\begin{equation*}
+ c=\left(1-8\ell_*+16\int_0^1\ell(v)^2\,\dd v\right)_+ .
+\end{equation*}
+Then $0\le c\le1$ and, for every $\beta>0$,
+\begin{equation}\label{eq:rc-scalarbath}
+ \limsup_N p_N(\beta)\le\mathcal V_{c,0}(q)
+ \le\Psi(0,q)+\frac{3\beta^2}{64}c .
+\end{equation}
+The second inequality is strict when $c>0$. In particular the new bound strictly improves the scalar bound of \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1]} at each fixed step path with $c>0$.
+\end{theorem}
+
+We prove a more general criterion first. Take a finite step path with values $Q_j$, weights $w_j$ and endpoint $Q_*=Q_k$. For $0<c\le1$, a symmetric $T$ and $\kappa_j\in[0,1]$, assume that, for every $0\preceq x\preceq I_3/4$,
+\begin{equation}\label{eq:rc-test}
+ (1-c)|x|^2-2(Q_*-T):x+
+ \sum_{j=0}^k w_j \max_{0\preceq y\preceq x}
+ \left\{2(Q_j-\kappa_jT):y-(1-c\kappa_j^2)|y|^2\right\}\le0 .
+\end{equation}
+
+\begin{proposition}\label{prop:rc-generalbath}
+Under \eqref{eq:rc-test}, $\limsup_N p_N(\beta)\le\mathcal V_{c,T}(q)$. For a constant path $q=Q$ the choice $c=1$, $T=Q$, $\kappa_0=1$ recovers exactly the constant-path bound of \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1]}.
+\end{proposition}
+
+\begin{proof}
+Let $P_N(s,B,z)$ be the interpolating pressure of \textup{[\BookPlace{O052}{O052}, (4.4)]} with bath $sB$, field covariance path $s q$, original interaction multiplied by $\sqrt{1-s}$, and probe parameters $z$. In the notation of that proof let $X$ be the real part of the mean thermal correlation and let $M_j$ be the mean outer product of the conditional spin means at level $j$, averaged over sites. In particular
+\begin{equation*}
+ 0\preceq M_j\preceq X(u)\preceq I_3/4,\qquad
+ X-\kappa_j M_j\in\mathcal K .
+\end{equation*}
+The latter follows from $X-M_k\in\mathcal K$ in \textup{[\BookPlace{O052}{O052}, (4.6)]} by adding the positive constant kernel $M_k-\kappa_jM_j$, with resulting trace mass at most $3/4$.
+
+Use a finite bath list with coefficient simplex giving $\mathcal K_d\subset\mathcal K$ and maximize
+\begin{equation*}
+ U_N(s)=\max_{B\in c\mathcal K_d,z}\left\{
+ P_N(s,B,z)-D_\eps(z)
+ -\frac{s\beta^2}{4c}(\|B\|_2^2+2T:\bar B)\right\}.
+\end{equation*}
+The maximum is over coefficients if the kernel representation is nonunique. Here $D_\eps$ is the probe penalty of \textup{[\BookPlace{O052-s4}{O052}, Section~4]}. All errors below vanish in the same successive limits as in that proof, first in system size and probes, then in the number $L$ of bath copies per mode and finally in the density of the bath list. At a maximizer and $s>0$ put
+\begin{equation*}
+ J(D)=2\langle D,X\rangle_2-c^{-1}(\|D\|_2^2+2T:\bar D).
+\end{equation*}
+The variation of the bath coefficients gives
+$\langle X-(B+T)/c,D-B\rangle_2\le O_d(1/L)$
+for $D\in c\mathcal K_d$, by \textup{[\BookPlace{O052-t2.1}{O052}, Lemma~2.1]}. Expanding the square gives $J(B)\ge J(D)-o(1)$ uniformly for $D\in c\mathcal K$, by approximation. In particular we may compare with $D_j=c(X-\kappa_jM_j)$ separately at each level. Averaging yields
+\begin{align*}
+ J(B)&\ge\sum_jw_j J(D_j)-o(1)\\
+ &=c\|X\|_2^2-2T:\bar X+
+ \sum_jw_j\big(2\kappa_jT:M_j-c\kappa_j^2|M_j|^2\big)-o(1).
+\end{align*}
+By the interpolation derivative \textup{[\BookPlace{O052}{O052}, (4.7)]}, at almost every $s$,
+\begin{equation*}
+ \frac4{\beta^2}U_N'(s)\ge
+ J(B)-\|X\|_2^2+2Q_*:\bar X
+ -\sum_jw_j(2Q_j:M_j-|M_j|^2)-e_N(s),
+\end{equation*}
+with vanishing integrated error. Substitution of the preceding estimate and \eqref{eq:rc-test} with $x=X(u)$ and $y=M_j$, followed by integration in $u$, bounds this derivative from below by a vanishing error. The envelope is Lipschitz as in \textup{[\BookPlace{O052-s4}{O052}, Section~4]}. Integrating in $s$ gives the result since the initial endpoint has pressure $p_N$ up to the probe error and the final endpoint factorizes over the sites.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rc-scalarbath}]
+First suppose $\ell$ is a step path with values $\ell_j$. Since $\int\ell^2\le\ell_*^2$ and $0\le\ell_*\le1/4$, we have $c\le1$. For $c=0$ the stated bound is \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1]}. For $c>0$ use Proposition~\ref{prop:rc-generalbath} with $T=0$ and $\kappa_j=0$. For an eigenvalue $a$ of $x$, the corresponding ordered eigenvalue of $y$ is between $0$ and $a$. The maximum in \eqref{eq:rc-test} therefore splits into the three scalar maxima, attained by clipping the eigenvalues at $\ell_j$ in the eigenbasis of $x$. It suffices to show
+\begin{equation*}
+ g(a):=a^2-2\ell_* a+
+ \sum_j w_j\big(\ell_j^2-(\ell_j-a)_+^2\big)\le c a^2
+ \qquad(0\le a\le1/4).
+\end{equation*}
+This holds at zero. For $a>0$,
+\begin{equation*}
+ \frac{\dd}{\dd a}\frac{g(a)}{a^2}
+ =\frac2{a^3}\left(\ell_* a-
+ \sum_j w_j\ell_j\min\{\ell_j,a\}\right)\ge0 .
+\end{equation*}
+At $a=1/4$ the ratio is at most $c$, proving the first bound.
+
+Pass to arbitrary $\ell$ by step approximation almost everywhere and at $1$. In \eqref{eq:rc-trial} write $B=cD$, $D\in\mathcal K$, so the penalty for $T=0$ is $\beta^2c\|D\|_2^2/4$, also continuous at $c=0$. Compactness of $\mathcal K$ and joint continuity of $\Psi$ under these approximations, by \textup{[\BookPlace{O052-s9}{O052}, Section~9]}, give convergence of the maxima.
+
+Finally, for $B\in c\mathcal K$, variation along the line from zero to $B$ gives
+\begin{equation*}
+ \Psi(B,q)-\Psi(0,q)\le\frac{\beta^2}{8}\Tr\bar B .
+\end{equation*}
+Indeed the derivative is the pairing of $\beta^2 B/2$ with a tilted average of the real two-point kernel, bounded above by $I_3/4$ at each time, and $B(u)\succeq0$. Subtracting the quadratic penalty gives
+\begin{equation*}
+ \frac{\beta^2}8\Tr\bar B-\frac{\beta^2}{4c}\|B\|_2^2
+ =\frac{3\beta^2c}{64}-\frac{\beta^2}{4c}\|B-cI_3/4\|_2^2 .
+\end{equation*}
+For $c>0$, equality would require the constant kernel $B=cI_3/4$. For every positive fraction of this kernel, the one-spin trace is the Gaussian average of the ordinary spin trace in the sum of the cascade field and an independent nondegenerate isotropic Gaussian field. Conditional on their nonzero sum, an axis perpendicular to the sum has integrated correlation strictly below $1/4$, by the spectral formula with the positive energy gap. The same strict trace inequality survives the positive trace weights and the cascade average. Hence equality is impossible at the maximizing kernel.
+\end{proof}
+
+For $q=0$ the scalar theorem gives $c=1$ and the full zero-path bath maximum. For a nonzero constant path both the scalar theorem and the constant-path specialization of Proposition~\ref{prop:rc-generalbath} are available and one can take their minimum. The strict comparison in \eqref{eq:rc-scalarbath} concerns the earlier scalar estimate only. For nonconstant paths the penalty in \eqref{eq:rc-trial} generally differs from the quadratic correction in $\mathcal P_\beta$. The bound thus leaves open the comparison with the lower cavity value at a prescribed terminal magnetization law.
+
+\section{A traceless variation at fixed time correlation}\label{sec:rc-counter}
+
+Fix a real kernel $C$ and consider the constant path $q(u)=Q$. In the negative pressure convention the functional at fixed $C$ is
+\begin{equation}
+ J_C(Q)=-\Psi(C-Q,Q)
+       =-\E\log\mathcal Z(C-Q,Q^{1/2}g),\qquad g\sim\mathcal N(0,I_3).
+ \label{eq:rc-counter-J}
+\end{equation}
+We regard a matrix subtracted from $C$ as a constant kernel. We require $Q\succeq0$, $\Tr Q\le1/4$, and $C-Q\in\mathcal K$.
+
+\begin{proposition}\label{prop:rc-counter}
+For every sufficiently large $\beta$ there is an isotropic $C$ arising from a finite-dimensional Gibbs state, with $C(0)=I_3/4$, such that $J_C$ fails convexity even on a segment of constant paths of fixed trace strictly below $1/4$. More precisely, let $t=1/12$, $D=\operatorname{diag}(1,-1,0)$ and
+\begin{equation*}
+ C_\nu(u)=t(1+2k_\nu(u))I_3,\qquad Q_\eps=(t-\eps)I_3.
+\end{equation*}
+For all sufficiently large finite $\nu$ and all sufficiently small $\eps>0$,
+\begin{equation}
+ \frac{\dd^2}{\dd s^2}J_{C_\nu}(Q_\eps+sD)\Big|_{s=0}<0 .
+ \label{eq:rc-counter-neg}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Differentiation with the endpoint subtracted.}
+Write $f_Q(h)=\log\mathcal Z(C-Q,h)$, $v=\nabla_h f_Q$ and $H=\nabla_h^2 f_Q$. For a symmetric variation $D$ in the interior of the admissible matrix domain, let $\partial_D$ denote the derivative in $Q$ and put $L_D=\partial_D+\tfrac12D:\nabla_h^2$. Gaussian differentiation of the field expectation amounts to applying $L_D$ inside the expectation. On the other hand,
+\begin{equation*}
+ L_D e^{f_Q}=0,\qquad L_D f_Q=-\tfrac12 v^{\mathsf T}Dv,\qquad L_D v=-HDv .
+\end{equation*}
+The first identity follows by differentiating the ordered pair expansion in the constant kernel $-D$. The extra pair has exactly the coefficient and the two integrations of $-\tfrac12 D:\nabla_h^2$. In particular the identity holds for indefinite $D$. The field derivatives of fixed positive order of $f_Q$ are bounded uniformly in $h$ for fixed $\beta$, by the bound on normalized marked traces. The same argument handles the mixed derivatives here. The product rule now gives
+\begin{align}
+ \partial_D J_C(Q)&=\tfrac12\E v^{\mathsf T}Dv,\nonumber\\
+ \partial_D^2 J_C(Q)&=\tfrac12\E\big[\Tr(HDHD)-2v^{\mathsf T}DHDv\big],
+ \qquad h=Q^{1/2}g .
+ \label{eq:rc-counter-hessian}
+\end{align}
+The right side is continuous under $L^1$ convergence of $C-Q$ in $\mathcal K$ and ordinary convergence of $Q$, by continuity of the marked expansion and dominated convergence. We use this expression at a boundary point only as a limit from the interior.
+
+\smallskip
+\noindent\emph{Step 2. The sign of the limiting expression.}
+First evaluate the right side of \eqref{eq:rc-counter-hessian} at $C=Q=tI_3$. Write $b=\beta/2$, $r=|h|$, $n=h/r$ and $P=I_3-nn^{\mathsf T}$. For $r>0$ we have
+\begin{equation*}
+ f_Q(h)=\log(2\cosh(br)),\quad v=b\tanh(br)n,\quad
+ H=b^2\operatorname{sech}^2(br)nn^{\mathsf T}+\frac{b\tanh(br)}r P .
+\end{equation*}
+In particular $\|H\|_{\mathrm{op}}\le c b/r$, since $z\operatorname{sech}^2 z$ is bounded for $z\ge0$. The three-dimensional Gaussian law gives $\E r^{-2}<\infty$. Dividing the right side of \eqref{eq:rc-counter-hessian} by $b^3$ and sending $b\to\infty$ therefore gives
+\begin{equation}
+ \lim_{b\to\infty}\frac1{2b^3}\E\big[\Tr(HDHD)-2v^{\mathsf T}DHDv\big]
+ =-\E\frac{|PDn|^2}{r}
+ =-\frac25\sqrt{\frac{2}{\pi t}}<0 .
+ \label{eq:rc-counter-limit}
+\end{equation}
+Indeed $v/b\to n$, $H/b\to P/r$, and the term with two Hessians tends to zero after averaging. The last equality follows from $\E n_i^2=1/3$, $\E n_i^4=1/5$, $\E n_i^2n_j^2=1/15$ for $i\ne j$, and independence of $r,n$.
+
+\smallskip
+\noindent\emph{Step 3. A physical kernel and a two-sided variation.}
+On $\mathbb C^6\otimes\mathbb C^2$ take the block diagonal exponent with six blocks $\pm\nu\sigma^a/2$, $a=1,2,3$, and let $\rho$ be its normalized exponential. Use the spin operators $I_6\otimes S^i$. The correlation $\Tr(\rho^{1-u}S^i\rho^u S^j)$, suppressing $I_6$, equals $(C_\nu)_{ij}(u)$. Indeed, each axis gives longitudinal correlation $1/4$ and transverse correlations $k_\nu(u)/4$ on the diagonal. Opposite signs cancel the imaginary off-diagonal entries. All six blocks have equal weights. This is a Gibbs realization of the kernel, without any assertion that it solves the cavity equations of the original model.
+
+For $0<\eps<t$ and $|s|<\min(\eps,t-\eps)$ both $Q_\eps+sD$ and the constant weight $\eps I_3-sD$ of $C_\nu-Q_\eps-sD$ are positive definite. The trace of $Q_\eps+sD$ is $1/4-3\eps$. Finally $\int_0^1 k_\nu=2\tanh(\nu/2)/\nu$, so $C_\nu-Q_\eps\to0$ in $L^1$ as $\nu\to\infty$ and $\eps\downarrow0$. Fixing $\beta$ large enough for the negative sign in Step~2 and using Step~1 proves \eqref{eq:rc-counter-neg}.
+\end{proof}
+
+In particular, subtracting $Q$ from the time correlation produces an exact heat cancellation. The term with two Hessians in \eqref{eq:rc-counter-hessian} is nonnegative, but the term involving the gradient has the opposite sign and can be larger. Equation~\eqref{eq:rc-counter-limit} also shows that an affine term and a quadratic term of curvature $O(\beta^2)$ cannot restore convexity uniformly over these kernels.
+
+\section{Scalar variations with isotropic time correlations}\label{sec:rc-scalar}
+
+The preceding variation changed the eigenvalues of the field covariance in different directions. We next give an example in which the time correlation and every field covariance are scalar multiples of the identity.
+
+\begin{proposition}\label{prop:rc-scalar}
+Fix a sufficiently large constant $\kappa$. Put $b=\beta/2$, $\nu=\kappa b$, $q=b^{-1/2}$, $\lambda=1/4-q$ and
+\begin{equation*}
+ C(u)=(q+\lambda k_\nu(u))I_3 .
+\end{equation*}
+For every sufficiently large $b$, $C$ is the correlation of a spin in a finite-dimensional Gibbs state. For all sufficiently small $\eps>0$ one has
+\begin{equation}
+ \frac{\dd^2}{\dd s^2}J_C((q-\eps+s)I_3)\Big|_{s=0}\le -c_\kappa b^3
+ \label{eq:rc-scalar-neg}
+\end{equation}
+for some $c_\kappa>0$. Both signs of $s$ sufficiently close to zero are admissible.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. The correlation and the radial Hessian.}
+Let the exponent of two spins have eigenvalue zero on the singlet and $-\nu$ on its orthogonal complement. Acting on the first spin by a Pauli matrix interchanges the singlet with one triplet vector and interchanges the other two triplet vectors up to phases. Indeed the three triplet vectors are the images of the singlet under the three Pauli matrices. The two-point matrix for $\boldsymbol S$ on the first spin is therefore
+\begin{equation*}
+ \frac14(\tau+(1-\tau)k_\nu(u))I_3,\qquad \tau=\frac{2e^{-\nu}}{1+3e^{-\nu}} .
+\end{equation*}
+Mix this state with a free spin with probability $(4q-\tau)/(1-\tau)$, which lies in $(0,1)$ for large $b$. The mixture is a block diagonal Gibbs state giving $C$ exactly.
+
+At $Q=qI_3$ let $f(r)=\log\mathcal Z(\lambda k_\nu I_3,r e_3)$. The full field function is radial by rotation invariance. At $r=|h|>0$ its gradient $v$ and Hessian $H$ satisfy
+\begin{equation}
+ \Tr H^2=f''(r)^2+2(f'(r)/r)^2,\qquad v^{\mathsf T}Hv=f'(r)^2f''(r).
+ \label{eq:rc-scalar-hess}
+\end{equation}
+We establish the following bounds, with constants allowed to depend on $\kappa$. For some $r_0,c,c',M>0$ and $A<\infty$ independent of large $b$,
+\begin{align}
+ cb\le f''(r)&\le A b+A b^2 e^{-c' b r} &&(0\le r\le r_0),\label{eq:rc-scalar-second}\\
+ f'(r)&\ge c b &&(M/b\le r\le r_0).\label{eq:rc-scalar-first}
+\end{align}
+Globally $|f'|\le b$ and $0\le f''\le b^2$ by the one-spin derivative bounds. The crucial lower bound on $f''$ in \eqref{eq:rc-scalar-second} comes from virtual transitions out of a two-dimensional eigenspace. We give a finite matrix derivation.
+
+\smallskip
+\noindent\emph{Step 2. An oscillator approximation.}
+On the basis indexed by $m\in\{0,1,\ldots\}^3$ let $N_j|m\rangle=m_j|m\rangle$, $N=\sum_j N_j$, and $a_j|m\rangle=\sqrt{m_j}|m-e_j\rangle$, interpreted as zero when $m_j=0$. Denote by $P_n$ the projection onto $N\le n$ and put, on that space tensored with the spin,
+\begin{equation*}
+ V_n=P_n\sum_{j=1}^3 \sigma^j(a_j+a_j^*)P_n,\quad
+ T_n(z,g)=-N+z\sigma^3+gV_n,\quad
+ z=\frac r\kappa,\quad g=\frac{\sqrt{\lambda\tanh(\nu/2)}}{\kappa}.
+\end{equation*}
+Then
+\begin{equation}
+ f(r)=\lim_{n\to\infty}f_n(r),\qquad
+ f_n(r)=\log\frac{\Tr e^{\nu T_n(z,g)}}{\Tr_{\rm osc}e^{-\nu N}},
+ \label{eq:rc-scalar-osc}
+\end{equation}
+where the denominator uses all occupation numbers. The first two derivatives converge as well.
+
+To verify \eqref{eq:rc-scalar-osc}, expand in the coupling $\nu g$ by time ordering. For the free oscillators the time-dependent coordinate is $A_j(s)=e^{-\nu s}a_j+e^{\nu s}a_j^*$. Its ordered thermal moments obey the Gaussian pairing rule with covariance
+\begin{equation*}
+ \langle A_i(s)A_j(t)\rangle_0=\delta_{ij}\coth(\nu/2)\,k_\nu(s-t),\qquad 0\le t\le s\le1.
+\end{equation*}
+Indeed, in the free thermal trace, commuting the first factor through the remaining word $Y$ gives
+$\langle a_jY\rangle_0=\langle[a_j,Y]\rangle_0/(1-e^{-\nu})$ and
+$\langle a_j^*Y\rangle_0=\langle[a_j^*,Y]\rangle_0/(1-e^\nu)$.
+All such identities involve absolutely convergent sums of polynomials in square roots of occupation numbers times exponentially decaying weights. The scalar commutators give the stated covariance and induction gives the pairing rule.
+
+The truncated coordinate matrices have nonnegative entries, so the oscillator part of every fixed ordered product with the common denominator in \eqref{eq:rc-scalar-osc} increases to its untruncated value. Spin traces are bounded in modulus by $2\cosh(br)$ by Schatten H\"older. Summing over axes and integrating over ordered times bounds the absolute contribution of order $2j$ by
+\begin{equation*}
+ 2\cosh(br)\frac{(\nu g)^{2j}}{(2j)!}(2j-1)!!\big(3\coth(\nu/2)\big)^j .
+\end{equation*}
+Odd orders vanish. Since $(\nu g)^2\coth(\nu/2)=b^2\lambda$, the limiting series is precisely the marked pair expansion for the desired kernel, with $\sigma^j=2S^j$. The majorant is summable, also with any fixed number of additional field insertions by the same trace bound and integration over their times. This proves the asserted convergence.
+
+\smallskip
+\noindent\emph{Step 3. Two eigenvalues near zero.}
+We give estimates uniform in $n\ge1$. For small $|z|,|g|$, exactly two eigenvalues of $T_n(z,g)$ lie in the disk of radius $1/2$ centered at zero. The involution $\sigma^3(-1)^{N_1+N_2}$ commutes with $T_n$. Each of its two sectors contains one of these eigenvalues, denoted $E_\pm(z,g)$ according to the vacuum spin. They are analytic on a fixed complex bidisk. To see the uniformity, note
+\begin{equation*}
+ \|V_n(N+1)^{-1/2}\|_{\rm op}\le6,\qquad
+ \sup_{|w|=1/2}\|(N+1)^{1/2}(w+N)^{-1}\|_{\rm op}\le 3 .
+\end{equation*}
+The Neumann series for the resolvent thus converges on this circle for $2|z|+18|g|<1$. Contour integration in each sector preserves the rank-one spectral projection and gives the analytic eigenvalue. The bound $|E_\pm|\le1/2$ supplies uniform Cauchy estimates on smaller bidisks.
+
+The unitary $(-1)^N$ changes the sign of $g$ in either sector, and $\sigma^1(-1)^{N_2+N_3}$ exchanges the two sectors and changes the sign of $z$. In particular $E_-(z,g)=E_+(-z,g)$. The second-order perturbation formula in the positive sector gives
+\begin{equation}
+ E_+(z,g)=z+g^2\left(1+\frac2{1+2z}\right)+O(g^4)
+ \label{eq:rc-scalar-energy}
+\end{equation}
+uniformly with its first two $z$ derivatives on a smaller bidisk. Indeed the longitudinal matrix element reaches a one-quantum state with the same spin and denominator one. The other two matrix elements reach states with the opposite spin and denominator $1+2z$. Each has modulus one. Equivalently, the first-order correction to the eigenvector is obtained by applying $(z-T_n(z,0))^{-1}$ on the complement of the vacuum in its sector to the image of that vacuum under $V_n$, giving the displayed second-order coefficient.
+
+Choose $\kappa$ large enough, so $g$ is small and stays between $1/(4\kappa)$ and $1/\kappa$ for all sufficiently large $b$. For $|z|\le z_0$ with a small fixed $z_0>0$, \eqref{eq:rc-scalar-energy} yields
+\begin{equation*}
+ \partial_z E_+\ge1/2,\qquad \partial_z E_-\le-1/2,\qquad
+ c_1g^2\le \partial_z^2 E_\pm\le c_2g^2
+\end{equation*}
+with constants $c_1,c_2>0$, since the second derivative of the coefficient of $g^2$ is $16/(1+2z)^3$. In particular $E_+-E_-\ge z$ for $z\ge0$ here.
+
+\smallskip
+\noindent\emph{Step 4. Uniform control of the other eigenvalues.}
+For the real parameters under consideration one has, decreasing $z_0$ and increasing $\kappa$ if necessary,
+\begin{equation*}
+ T_n\preceq-\tfrac34N+\tfrac38 I .
+\end{equation*}
+Indeed $|\langle v,V_n v\rangle|\le6\|(N+1)^{1/2}v\|^2$ for all $v$, and $|z|\le1/8$, $|g|\le1/24$ suffice. The two largest eigenvalues are both at least $-|z|$ by testing the two-dimensional vacuum subspace. The third and subsequent eigenvalues, in decreasing order, are bounded above by those of the preceding diagonal majorant at occupation numbers $m\ge1$, with multiplicities $2\binom{m+2}2$. Thus the two local analytic branches are exactly the largest two for small parameters, by continuity from $g=0$ and the gap. The contribution of all remaining levels relative to the leading two is $O(e^{-c_3\nu})$ uniformly in $n$, by summing the resulting geometric series with polynomial weights.
+
+It follows that $f_n$ differs from
+\begin{equation*}
+ L_n(r)=\log\left(e^{\nu E_+(r/\kappa,g)}+e^{\nu E_-(r/\kappa,g)}\right)-\log\Tr_{\rm osc} e^{-\nu N}
+\end{equation*}
+by $O(e^{-c_3\nu})$ on $|r|\le\kappa z_0$. This also holds for the first two derivatives, with a possibly smaller exponent and on $|r|\le r_0=\kappa z_0/2$. Indeed the third derivatives of $f_n$ are bounded by $A b^3$ by three ordered insertions of $b\sigma^3$ and the trace norm bound. The same estimate for $L_n$ follows from the analytic eigenvalue bounds. Central first and second differences with step $e^{-c_3\nu/4}$ now give exponentially small derivative errors.
+
+Let $w_\pm$ be the two normalized exponential weights in $L_n$. For $0\le r\le r_0$ we have $w_-\le e^{-br}$ and
+\begin{equation*}
+ L_n'=b\sum_\pm w_\pm\partial_z E_\pm,\qquad
+ L_n''=\frac b\kappa\sum_\pm w_\pm\partial_z^2 E_\pm+
+ b^2w_+w_-(\partial_z E_+-\partial_z E_-)^2 .
+\end{equation*}
+The estimates of Step~3 give \eqref{eq:rc-scalar-second} and \eqref{eq:rc-scalar-first} uniformly for $f_n$, and passage to the limit proves them for $f$.
+
+\smallskip
+\noindent\emph{Step 5. The field average.}
+Let $r=b^{-1/4}|G|$ for $G$ a standard three-dimensional Gaussian. We have
+$\E r^{-2}=O(b^{1/2})$, $\E e^{-c'br}=O(b^{-9/4})$ by the radial Gaussian density, and $\mathbb P(r>r_0)\le A e^{-c_4 b^{1/2}}$. Using the global bounds outside $[0,r_0]$, equations \eqref{eq:rc-scalar-hess}--\eqref{eq:rc-scalar-first} give
+\begin{equation*}
+ \E\Tr H^2=O(b^2+b^4 b^{-9/4}+b^{5/2})=o(b^3),\qquad
+ \E v^{\mathsf T}Hv\ge c^3 b^3\,\mathbb P(M/b\le r\le r_0).
+\end{equation*}
+The probability tends to one. Apply \eqref{eq:rc-counter-hessian} with $D=I_3$ and use its continuity as the endpoint $Q=qI_3$ is approached from below. For $0<\eps<q/2$ and $|s|<\eps$ the covariance in \eqref{eq:rc-scalar-neg} has trace below $3q<1/4$ for large $b$, and the remaining constant weight of $C$ is $(\eps-s)I_3$. This proves the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa. \emph{A formula for the free energy of non-convex vector spin glasses}. \href{https://arxiv.org/abs/2610.18744}{arXiv:2610.18744}, 2026.
+
+
+
+\end{thebibliography}
+\end{document}
+

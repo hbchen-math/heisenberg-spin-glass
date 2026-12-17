@@ -1,0 +1,96 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathcal Q}
+\title[Two different polynomial norms]{An obstruction to low-degree energy filters\\ in the quartic pressure formula}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{U004}\par\smallskip
+{\raggedright\Large\bfseries An obstruction to low-degree energy filters in the quartic pressure formula\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At every positive temperature parameter strictly inside the analytic annealed interval, replacing both Pauli arrays in the quartic formula by polynomials in the exchange energy of any fixed linear degree loses a strictly positive amount of pressure. The same holds for a single polynomial amplitude charged its collision entropy. The obstruction is a corner forced by two incompatible norm requirements at one energy. The argument uses a polynomial evaluation estimate on the original Heisenberg spectrum. Arbitrary Pauli amplitudes need not obey this obstruction.
+\par\endgroup\smallskip
+
+\section{Statement}
+Write $H$ for the Pauli exchange with bonds $G_{ij}/\sqrt n$ and $X=H/n$, with a single standard Gaussian per bond. Let $\tau=2^{-n}\Tr$, $\mu_n$ be the normalized eigenvalue counting measure of $X$, and $\Lambda_n(g)=n^{-1}\log\tau e^{ngX}$. Write $\Lambda$ for its almost sure limit. Let $A>0$ be fixed. In this section $B,Y$ are real polynomials in $X$ of degree at most $An$, allowed to depend on the sample, with $\tau B^2=1$ and $\tau Y^2\le1$. No Pauli weight cutoff is imposed. Put $C_g=2+48g$.
+\begin{theorem}\label{t:no}
+Assume $g>0$ and $\Lambda$ is differentiable and strictly convex in an open interval about $g$. Almost surely each of the following two suprema has limsup strictly below $\Lambda(g)$:
+\begin{align}
+ &\sup_B\left\{g\tau(XB^2)-n^{-1}\log\tau B^4\right\},\label{eq:one}\\
+ &\sup_{\substack{B,Y\\t\ge1}}\left\{g\tau(XB^2)-n^{-1}\log t
+       -C_g\left(\tau(B-Y)^2+t^{-1}\tau B^2Y^2\right)\right\}.\label{eq:two}
+\end{align}
+In the second supremum the inequality $t\ge1$ refers only to the scale, and the polynomial restrictions above apply. The hypothesis holds throughout $0<g<g_c$ of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}.
+\end{theorem}
+Indeed on this interval the convex pressure is real analytic, and is not affine by its expansion $\Lambda(g)=3g^2/4+O(g^4)$ at the origin \textup{[\BookPlace{O022}{O022}]}. Thus its derivative is strictly increasing there. The second result includes the discrete scales of \textup{[\BookPlace{U001}{U001}]}. It does not contradict a polynomial quadrature for $\tau e^{ngX}$, which need not supply trials with both of the required norm bounds.
+
+\section{A corner test}
+\begin{lemma}\label{le:corner}
+Suppose $x$ is interior to a compact interval $J$. Let $V$ be continuous on $J$, differentiable at $x$ from either side with $V'_-(x)>V'_+(x)$. There are no nonzero complex polynomials $P_n$ of degree at most $Dn$ such that
+\[
+ n^{-1}\log |P_n(y)|\le V(y)+o(1)
+ \quad(y\in J),\qquad
+ n^{-1}\log |P_n(x_n)|\to V(x),\quad x_n\to x,\quad x_n\in\R ,
+\]
+with uniform upper error, even along a subsequence.
+\end{lemma}
+\begin{proof}
+Choose $d_n=\deg P_n$ and $a>0$ small. The polynomial
+$Q_n(z)=z^{d_n}P_n(x_n+a(z+z^{-1})/2)$ has degree at most $2d_n$. Write $K_r(t)=(1-r^2)/|1-re^{\mathrm i t}|^2$, $0<r<1$. For any polynomial $Q$ of degree $d$ with $Q(\mathrm i)\ne0$,
+\[
+ \int_{-\pi}^\pi K_r(t)\log |Q(\mathrm i e^{\mathrm i t})|\frac{dt}{2\pi}
+ \ \ge\ \log |Q(\mathrm i)|+d\log((1+r)/2).
+\]
+To see this factor $Q$ and reflect each interior root through the unit circle with the appropriate constant to preserve the boundary modulus. A zero root contributes a constant there. For a root $w$ of modulus at least one the Poisson integral of its log distance is $\log|r\mathrm i-w|$, by harmonicity and a radial limit when $|w|=1$. The ratio to $|\mathrm i-w|$ before taking logs is at least $(1+r)/2$, by minimizing the squared ratio over the argument of $w$ at fixed $|w|$. Indeed, for $R=|w|$ the squared ratio $(R^2+r^2-2rRu)/(R^2+1-2Ru)$ is nondecreasing in $u=\Re(-\mathrm i w)/R$ and its minimum is $((R+r)/(R+1))^2$.
+
+Apply this inequality to $Q_n$, divide by $n$, use the asserted upper bound, and take the limit with $r$ fixed. This gives
+\[
+ \int_{-\pi}^{\pi} K_r(t)
+       [V(x-a\sin t)-V(x)]\frac{dt}{2\pi}
+ \ \ge\ 2D\log((1+r)/2).
+\]
+For $a$ small the even part in brackets is at most $-c a|\sin t|$ with $c>0$ by the derivative jump. On $1-r\le t\le1$ the kernel is at least $(1-r)/(2t^2)$. The left side is therefore at most $-c'a(1-r)\log(1/(1-r))$, contradicting the lower bound as $r\uparrow1$.
+\end{proof}
+
+\section{Application to the physical spectrum}
+\begin{proof}[Proof of Theorem~\ref{t:no}]
+Set $x=\Lambda'(g)$, $I=\Lambda^*$ and $\delta=I(x)=gx-\Lambda(g)$. There is a compact interval $J$ containing $x$ in its interior and contained in the image of the strictly increasing continuous derivative. Hence $I$ is differentiable there with $I'(x)=g$. We use the simultaneous original-spectrum estimate of \textup{[\BookPlace{T004-s1}{T004}, Section 1, equation on polynomial evaluation]}. For each fixed $D$ and all polynomials $P$ of degree at most $Dn$,
+\begin{equation}\label{eq:eval}
+ |P(y)|^2\le e^{n(I(y)+o(1))}\int |P|^2\,d\mu_n
+ \qquad(y\in J)
+\end{equation}
+with uniform error. The input applies because every $y\in J$ is a canonical derivative. Tilt by the corresponding inverse temperature, concentrate by the two exponential Markov bounds and untilt on shrinking neighborhoods for the required window mass. The sector interpolation theorem then gives \eqref{eq:eval} on a common event for both $D=A,2A$. The use of the raw trace law matters here.
+
+For \eqref{eq:one}, the relative entropy inequality with respect to the tilt $d\gamma_n=e^{n(gy-\Lambda_n(g))}\,d\mu_n$ and Jensen give
+\[
+ n^{-1}D(B^2\mu_n\Vert\gamma_n)
+ =\Lambda_n(g)-g\tau(XB^2)+n^{-1}\tau(B^2\log B^2)
+ \le \Lambda_n(g)-g\tau(XB^2)+n^{-1}\log\tau B^4.
+\]
+If the supremum approaches the pressure along a subsequence, then $B^2\mu_n$ concentrates at $x$ by the binary relative entropy inequality since $\gamma_n$ has exponential tails outside every neighborhood. The spectra are almost surely bounded. Thus $\tau(XB^2)\to x$ and $n^{-1}\log\tau B^4\to\delta$. Set $P_n=B^2$ as a polynomial in the energy.
+
+For \eqref{eq:two} use the same-sample cap bound of \textup{[\BookPlace{U001-s2}{U001}, Section 2]}. Almost surely $\|X\|\le 12$ eventually by the site matrix net estimate (take $\|J_{\rm site}\|\le8$). If the objective tends to $\Lambda(g)$, the cost $L=\tau(B-Y)^2+t^{-1}\tau B^2Y^2$ tends to zero. Indeed the bound there holds with the smaller coefficient $2+24g$ so the slack is at least $24gL$. Applying the same bound at $g\pm v$ with the original coefficient $C_g$, for $0<v<g$, and using differentiability gives $\tau(XB^2)\to x$. Hence $n^{-1}\log t\to\delta$. The completed square of \textup{[\BookPlace{U001}{U001}]} gives $1-r\le L$ with $r=\tau(B^2/(1+B^2/t))$. The capped normalized density has energy tending to $x$ and entropy deficit per spin at most $(\log t-\log r)/n$. Therefore its relative entropy per spin to the tilt tends to zero. As above it concentrates at $x$, and so does $B^2\mu_n$ since their total variation distance tends to zero. Put $P_n=BY$. Cauchy--Schwarz gives $\int |P_n-B^2|\,d\mu_n=o(1)$ and $\int|P_n|^2\,d\mu_n\le tL$.
+
+In either case $\int |P_n|^2\,d\mu_n\le e^{n(\delta+o(1))}$. Applying \eqref{eq:eval} to each factor separately and also to the product gives
+\[
+ n^{-1}\log|P_n(y)|\le
+ V(y)+o(1),\qquad V(y)=\min\{I(y),(I(y)+\delta)/2\},\quad y\in J.
+\]
+But $\int_{|y-x|\le h_n}|P_n|\,d\mu_n\ge1-o(1)$ for some $h_n\downarrow0$. The original mass there is at most $\exp(n(\Lambda_n(g)-g(x-h_n)))$ by the canonical exponential moment. Thus some $x_n\to x$ realizes log amplitude per spin tending to $\delta=V(x)$. The left and right derivatives of $V$ at $x$ are $g$ and $g/2$. Lemma~\ref{le:corner} proves the contradiction.
+\end{proof}
+
+
+\end{document}

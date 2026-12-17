@@ -1,0 +1,281 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\title[Propagation of reality]{Propagation of real thermal responses by changing the Gaussian covariance in the Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A115}\par\smallskip
+{\raggedright\Large\bfseries Propagation of real thermal responses by changing the Gaussian covariance in the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove a pressure comparison on an interval of matrix disorder covariances, at every positive temperature. Only the action on the skew matrices varies along the interval. One zero pressure slope in its interior suffices for constancy to its right if the real source includes a finite set of positive modes. The proof projects the imaginary part of the response onto a fixed finite-dimensional space, uses a one-sided Hamilton--Jacobi inequality there, and compares a power strictly below two with a quadratic error at the starting point. We deduce an all-temperature result for a region of the covariance cone, including zero external source by approximation. The corner giving a single Gaussian times the Pauli dot product is outside the region reached at low temperature.
+\par\endgroup\smallskip
+
+
+\section{The covariance family}
+
+Let $g=\beta/4>0$. Use the pressure
+\[
+ P_N(g,s,a)=\frac1N\E\log\Tr \exp\left\{
+   \frac{g}{\sqrt N}\sum_{i<j}\sum_{k,l=1}^3 J_{ij}^{kl}\sigma_i^k\sigma_j^l\right\}
+\]
+with ordinary trace and independent centered real Gaussian matrices $J_{ij}$.
+On the real $3$ by $3$ matrices write $P_0,P_2,P_1$ for the mutually orthogonal projections onto scalar, traceless symmetric and skew matrices in Frobenius norm. Specify the covariance by
+\[
+      \E J_{ij} M J_{ij}^\top =\cA_{s,a} M=(P_0+sP_2+aP_1)M .
+\]
+
+Indeed the covariance of $J_{ij}^{kl}$ and $J_{ij}^{mn}$ is
+\[
+ \tfrac{1-s}{3}\delta_{km}\delta_{ln}
+ +\tfrac{s+a}{2}\delta_{kl}\delta_{mn}
+ +\tfrac{s-a}{2}\delta_{kn}\delta_{lm}.
+\]
+The eigenvalues of this covariance matrix on the three spaces in the order $0,2,1$ are $(1+5s+3a)/3,(2+s-3a)/6,(2-5s+3a)/6$. In particular at $(s,a)=(1,1)$ we recover $J_{ij}=G_{ij} I_3$ with $G_{ij}$ standard normal. For $0\le s<1$ and $a\ge0$ the open region we use is
+\begin{equation}\label{eq:interval}
+      a_-(s)<a<a_+(s),\qquad
+      a_-(s)=\max\{0,(5s-2)/3\},\quad a_+(s)=(2+s)/3.
+\end{equation}
+Throughout this section the skew parameter $a$ specifies the action on \emph{spin matrices} in the covariance map. It does not equal the variance on the space of skew \emph{edge matrices}.
+
+Allow an additional physical thermal kernel $B$, with coefficient $B/2$ separately at each site in the ordered trace, as in \textup{[\BookPlace{A041-t1.1}{A041}, Theorem 1.1]}. That is, $B$ is a finite positive mixture of
+\[
+ L_{\omega,v}(u)=
+ \frac{e^{(1/2-u)\omega}vv^*+e^{-(1/2-u)\omega}\bar v v^\top}
+ {2\cosh(\omega/2)},\qquad
+        \omega\ge0,\quad v\in\mathbb C^3,\quad |v|=1 .
+\]
+Write $\cY$ for the real Hilbert space of real skew matrix-valued square integrable functions $Y$ on the time circle with $Y(1-u)=-Y(u)$.
+
+Its norm and inner product use the integrated Frobenius norm. For Hermitian kernels with transpose reflection the pairing $[C,B]$ is the integral of the entrywise product without conjugation. Thus $[C,\ii Y]=-\ip{\Ima C}Y$. Write $P_N(g,s,a;B)$ for the pressure with this source.
+
+\begin{theorem}\label{th:pressure}
+Use the covariance support input \textup{[\BookPlace{A041-t1.1}{A041}, Theorem 1.1]}. Let $B$ be any real physical source, including zero. Suppose
+\begin{equation}\label{eq:range}
+     0\le s<1,\qquad 0.2152\,g^2 a_-(s)<1 .
+\end{equation}
+Then for the whole closed interval in \eqref{eq:interval},
+\[
+ \lim_{N\to\infty}\sup_{a,a'\in[a_-(s),a_+(s)]}
+   |P_N(g,s,a;B)-P_N(g,s,a';B)|=0 .
+\]
+For each interior $a$, the simultaneous selections of that input for any subsequential limit have real thermal response. In particular this applies at every finite temperature if $0\le s\le2/5$. The constant $0.2152$ uses \textup{[\BookPlace{P105-s4}{P105}, Section 4, four-mark estimate]}. A qualitative version with $s\le2/5$ needs only the uniform derivative bound proved below.
+\end{theorem}
+
+The conclusion compares pressures at the same temperature and $s$. Convergence at one $a$ would suffice for convergence at all the others. The interval shrinks to a point at $s=1$ and its lower endpoint tends to one. Thus \eqref{eq:range} alone does not extend the original scalar pressure formula to all temperatures.
+
+\section{The simultaneous input and a compactness estimate}
+
+Here and below we fix $g,s$ and take locally uniform subsequential limits $P(a;B)$ on the sections under discussion, including any additional finitely many mode directions. The Lipschitz bounds and extraction are those in \textup{[\BookPlace{A041}{A041}]}. We recall the precise properties used from that result.
+
+
+At each interior point there is a physical two-mark kernel $C$ with real part $I_3$ at zero lag, and a real symmetric nonnegative nondecreasing path $Q$ ending at $D$, with $C-D$ physical. Put $\cA=\cA_{s,a}$. We use the equation
+\begin{equation}\label{eq:tag}
+ C=\mathcal T(B+g^2\cA(C-D)),\quad
+ \mathcal T(K)^{ij}(u)=\E\frac{\int \cZ(K,h;\sigma^i(u)\sigma^j(0))\,\Gamma(\dd h)}
+                                     {\int \cZ(K,h)\,\Gamma(\dd h)}.
+\end{equation}
+Here $\cZ$ is the ordered single Pauli spin trace at field $h$, with pair coefficient $K/2$. In each pair one sums the axes and integrates the two times from zero to one. One includes the reciprocal factorial of the number of pairs, the marked matrices in decreasing time order, and the propagator $e^{v h\cdot\s}$ in each gap of length $v$. The random probability law $\Gamma$ is the tilted-recursion input from the Gaussian cascade of covariance $g^2\cA Q$. Equivalently use the usual Gaussian recursion on the terminal log trace and differentiate in $K$. Only the invariance in law of $\Gamma$ under $h\mapsto-h$ will be used. The action of $\cA$ on physical kernels preserves physicality, by its Gaussian representation extended complex linearly.
+
+In the open parameter region and on open sections $B+\ii Y$ allowed by positive mode weights, the simultaneous supporting slopes are
+\begin{equation}\label{eq:slopes}
+         -\frac{g^2}{4}\|W\|^2\quad\text{in }a,\qquad
+         -\frac12\ip{W}{\delta Y}\quad\text{in }Y,\qquad W=\Ima C.
+\end{equation}
+
+
+For the first slope the distinct-replica part vanishes because $P_1 Q=0$. The same-replica contraction is $[C,P_1C]=-\|W\|^2$. By a supporting slope we mean a linear lower support up to subtraction of a constant times the squared displacement, locally uniformly on compact subsets of the section. In particular at differentiability points the slopes equal the indicated derivatives. The slopes apply also when only $a$ varies, with $B$ fixed and possibly on the boundary.
+
+\begin{lemma}\label{le:compact}
+At real sources the directions $W/\|W\|$ for all nonzero $W$ in \eqref{eq:tag} form a relatively compact set in $\cY$, uniformly over real physical $B$ and over $s,a$ in \eqref{eq:interval} at fixed $g$.
+\end{lemma}
+
+\begin{proof}
+Write $K=B+g^2\cA(C-D)$, $X=\Rea K$. The segment $K_z=X+\ii z g^2 a W$, $0\le z\le1$, consists of physical kernels since it lies between $K$ and its conjugate. Keep $\Gamma$ fixed along this segment. Time reversal of the Pauli spin and sign symmetry of $\Gamma$ give $\Ima\mathcal T(X)=0$. Thus $W/\|W\|$ is the integral from zero to one of
+\[
+     g^2 a\,\Ima\D\mathcal T(K_z)[\ii W/\|W\|].
+\]
+For every physical $K'$ and $\|J\|\le1$ the derivative $\D\mathcal T(K')[\ii J]$ is uniformly bounded in supremum norm and is equicontinuous on compact subintervals of $(0,1)$. Here $J\in\cY$. We give details because the uniformity as $W$ tends to zero is important.
+
+
+At fixed $\Gamma$ differentiate the ratio. This inserts a pair at times $x,y$ against $\ii J^{kl}(x-y)/2$, then subtracts the product of the separate normalized marks. Each normalized ordered word has modulus at most one, by Schatten H\"older in the finite auxiliary realizations of the physical bath, followed by the ordered limit as in \textup{[\BookPlace{O075}{O075}]}. Integration in $h$ with the tilted weights retains the bound. The same expansion with any number of additional pairs supplies the exponential majorant in the $L^1$ norm of a perturbation, justifying differentiation also at a boundary. Since $\sum_{kl}\int |J^{kl}|\le3$, the derivative has entries bounded by three.
+
+For the modulus in the observed lag $u$, fix $0<\epsilon<1/2$ and $\epsilon\le u,u'\le1-\epsilon$. For $0<\delta<\epsilon/3$ and $|u-u'|<\delta$, exclude $x$ or $y$ within $2\delta$ of $u$. The excluded integral costs $O(\delta)$ by integration in the other time. On the complement the lag can be moved from $u$ to $u'$ without changing the order, and its adjacent gaps have length at least $\delta$. In each finite realization the normalized word extends holomorphically in that lag with modulus at most one on disks of radius $\delta/2$, by the same trace inequality for complex powers. The resulting modulus $O(|u-u'|/\delta)$ passes to the ordered limit. It applies also to the separate two-mark term. This proves the assertion. The same estimates hold for the integral of the derivatives along the segment, since $a\le1$. Equicontinuity on each interior subinterval and the uniform bound yield the claimed $L^2$ compactness.
+\end{proof}
+
+
+Choose a finite-dimensional space $E\subset\cY$ spanned by a finite list of imaginary parts of physical modes with orthogonal projection $\Pi$ satisfying
+\begin{equation}\label{eq:angle}
+             \|\Pi W\|^2\ge\tfrac34\|W\|^2
+\end{equation}
+for all the directions of Lemma~\ref{le:compact}. This is possible by compactness and density. Indeed the three elementary skew directions arise from $v=(e_i+\ii e_j)/\sqrt2$, where $e_i$ are the coordinate vectors. In time the span of $\sinh(\omega(1/2-u))$, $\omega>0$, contains all odd polynomials about $1/2$ in its closure, by taking derivatives at zero. These polynomials are dense on the odd subspace.
+
+For a real source $B$ put
+\[
+ B_\epsilon=B+\epsilon\sum_{j=1}^m (L_j+\bar L_j),
+\]
+where $L_j$ are physical modes whose imaginary parts form a basis of $E$. At $\epsilon>0$ every $B_\epsilon+\ii Y$ for $Y\in E$ in a sufficiently small ball about zero belongs to an open section with positive weights. Indeed vary the two weights in a pair by opposite amounts. The section and its dimension are fixed for the rest of the argument.
+
+\section{Propagation from a zero slope}
+
+\begin{theorem}\label{th:prop}
+Let $P$ be any subsequential limit with this additional finite set of positive mode weights. If at an interior $a_0$ the function $a\mapsto P(a;B_\epsilon)$ has zero as a lower supporting slope with quadratic error, then it is constant on $[a_0,a_+(s)]$. At every strictly intervening parameter all simultaneous supporting selections have real thermal response. The hypothesis holds in particular if any one simultaneous selection at $a_0$ is real.
+\end{theorem}
+
+
+\begin{proof}
+Set $U(a,Y)=P(a;B_\epsilon+\ii Y)$. For a fixed source, $U$ is nonincreasing in $a$, by integrating its almost everywhere derivative given by \eqref{eq:slopes}. On the product of the open interval and a sufficiently small open ball of $E$, simultaneous differentiation yields almost everywhere
+\begin{equation}\label{eq:hj}
+      \partial_a U+g^2\|\nabla_Y U\|^2
+      =-\tfrac{g^2}4\|(1-\Pi)W\|^2\le0 .
+\end{equation}
+In this equation $W$ refers to the selection at the possibly complex source. Projection estimate \eqref{eq:angle} is needed only on the real line.
+
+For $\Delta=t-a_0>0$ one has
+\begin{equation}\label{eq:up}
+        U(t,Y)\le U(a_0,0)+\frac{\|Y\|^2}{4g^2\Delta}.
+\end{equation}
+To see this, mollify \eqref{eq:hj} inside the open product, using local Lipschitz continuity and convexity of the squared norm. Integrate the mollified inequality along the segment joining $(a_0,0)$ to $(t,Y)$. The bound
+$-g^2\|v\|^2+\ip{v}{Y/\Delta}\le\|Y\|^2/(4g^2\Delta^2)$
+gives \eqref{eq:up} upon removal of the mollifier.
+
+Work on a fixed compact subinterval of the interior with $a_0$ in its interior. On a smaller ball the uniform lower support bound at $(t,0)$ reads
+\[
+ U(t,Y)\ge U(t,0)-\tfrac12\ip{\Pi W}Y-K\|Y\|^2.
+\]
+Write $d(t)=U(a_0,0)-U(t,0)$. For all sufficiently small $\Delta>0$ we may take
+\[
+       Y=-\frac{g^2\Delta\,\Pi W}{1+4K g^2\Delta},
+\]
+since $\|W\|\le3$. Comparing with \eqref{eq:up} gives
+\[
+       d(t)\ \ge\ \frac{g^2\Delta\|\Pi W\|^2}{4(1+4K g^2\Delta)}
+       \ \ge\ \frac{3\Delta}{4(1+4K g^2\Delta)}\,\frac{g^2}{4}\|W\|^2.
+\]
+The last factor equals $d'(t)$ almost everywhere by the one-dimensional support statement. Thus
+\[
+   0\le d'(t)\le\frac43\Big(\frac1{t-a_0}+4K g^2\Big)d(t).
+\]
+By the starting support, $0\le d(a_0+\delta)\le K_0\delta^2$ for some finite $K_0$ and all small $\delta>0$. Integrating the differential inequality with the corresponding integrating factor,
+\[
+ d(t)\le K_0\delta^2(\Delta/\delta)^{4/3}
+             \exp\{(16K g^2/3)(\Delta-\delta)\}.
+\]
+Letting $\delta$ decrease to zero proves local constancy to the right.
+
+If the maximal interval of constancy had an interior right endpoint, every simultaneous lower supporting slope there would be nonnegative by comparison with constant values to the left. By \eqref{eq:slopes} it would be zero. Restarting the preceding argument would extend the interval. Continuity gives the assertion at the upper boundary. At every strictly intervening point \eqref{eq:slopes} gives $\|W\|=0$ for every simultaneous selection.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:pressure}]
+For a real source start at any interior $a$ with $0.2152\,g^2 a<1$. Use the same $X$, $K_z$ and fixed Gaussian input as in Lemma~\ref{le:compact}. Let
+\[
+       V(z)=\E\log\int\cZ(K_z,h)\,\Gamma(\dd h).
+\]
+The laws of the Gaussian recursion give this expression up to a constant independent of $z$. Its derivative at zero is zero by reversal. Differentiating the kernel and using \eqref{eq:tag} gives
+\[
+   V'(1)=-\tfrac12 g^2a\|W\|^2.
+\]
+The four-mark bound \textup{[\BookPlace{P105-s4}{P105}, Section 4]} applies at each fixed field and at every point of the physical segment. Averaging a log trace by a positive log moment adds a nonnegative variance to its averaged second derivative. This gives
+\[
+    V''(z)\ge-\tfrac12\,0.2152\,(g^2a)^2\|W\|^2 .
+\]
+The finite word estimates allow passage by approximation. Consequently $W=0$. Alternatively for $a$ sufficiently close to zero the uniform bound in Lemma~\ref{le:compact} alone gives $\|W\|\le9g^2 a\|W\|$.
+
+Apply this argument first with real source $B_\epsilon$ to every subsequential limit on the indicated section. By \eqref{eq:range} a starting point can be taken arbitrarily close to $a_-(s)$. Theorem~\ref{th:prop} and continuity give constancy on the closed interval. Compactness then gives convergence of the oscillation in $a$ to zero for the entire sequence. The physical source Lipschitz bound, uniformly in $N$ and $a$, allows $\epsilon$ to decrease to zero after taking the upper limit in $N$. This proves the pressure comparison at $B$ itself. In particular every subsequential limit at $B$ has zero slope in the interior, so that \eqref{eq:slopes} yields the last assertion.
+\end{proof}
+
+\begin{remark}
+The proof does not extend through the lower edge by taking a negative weight on an edge variance. In fact the variance on the skew edge matrices would then be negative when $s>2/5$. A continuation in the symmetric parameter $s$ also changes the distinct-replica contraction, and the sign in \eqref{eq:hj} is then unavailable in that form.
+\end{remark}
+
+
+\end{document}

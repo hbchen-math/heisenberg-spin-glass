@@ -1,0 +1,136 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{I_3}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\title[The angular coefficient and the fourth moment]{A bound for the traceless two-pair coefficient in terms of the second and fourth field moments}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P074}\par\smallskip
+{\raggedright\Large\bfseries A bound for the traceless two-pair coefficient in terms of the second and fourth field moments\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For each interchange configuration we bound the traceless two-pair coefficient by a combination of two moments of the signed sum of the loop lengths. We estimate the contribution of the two longest loops by rearrangement, and the remaining contributions by the row sums of a positive matrix. The fourth moment term yields a uniform improvement in the quadratic coefficient in the presence of a constant variance.
+\par\endgroup\smallskip
+
+
+\section{The configuration inequality}
+Let $U$ be an even real symmetric traceless matrix kernel on the time circle of $L^2$ Frobenius norm one. In a fixed interchange configuration the time circle is partitioned into finitely many loop sets $E_i$ of lengths $x_i>0$, summing to one. Following \textup{[\BookPlace{P163-s3}{P163}, Section 3]}, write $C_2(U)$ for the contraction of two extra pairs against $U$ at their respective time differences, integrated over four independent uniform times, with normalized Pauli traces along the loops. There is no factor of $1/2$ in either pair. Set
+\[
+ S_j=\sum_i x_i^j,\qquad
+ T_4=\E_\varepsilon\left(\sum_i\varepsilon_i x_i\right)^4
+ =3S_2^2-2S_4
+\]
+using independent uniform signs $\varepsilon_i$. In particular $T_4\le S_2$.
+
+\begin{theorem}\label{thm:config}
+For every configuration,
+\[
+ C_2(U)/2\ \le\ .226 S_2+.18 T_4 .
+\]
+\end{theorem}
+\begin{proof}
+Write $c=.406$, $b=.18$ and
+\[
+ W_{ij}=\int_{E_i\times E_j}|U(t-s)|^2\dd t\dd s,\qquad
+ P_{ij}=\left|\int_{E_i\times E_j}U(t-s)\dd t\dd s\right|.
+\]
+The matrix $W$ is symmetric with nonnegative entries and row sums $x_i$. We have $P_{ij}^2\le x_i x_j W_{ij}$. By \textup{[\BookPlace{P163-s3.1}{P163}, Section 3.1]}, estimating the alternation operator by $4x_i^2/\pi^2<c x_i^2$, one has
+\begin{align}
+ C_2(U)/2
+ &\le c\sum_i x_i^2 W_{ii}+2\sum_{i<j}P_{ij}^2\nonumber\\
+ &=c S_3+\sum_{i<j}\left(2P_{ij}^2-c(x_i^2+x_j^2)W_{ij}\right).
+ \label{eq:cost}
+\end{align}
+Write $k(a,h)=2ah-c(a^2+h^2)$. Each summand in the last sum is at most $k(a,h)_+ W_{ij}$ for $a=x_i,h=x_j$. For $a\ge h$ we have another bound
+\begin{equation}\label{eq:rearr}
+ 2P_{ij}^2-c(a^2+h^2)W_{ij}
+ \ \le\ \frac{k(a,h)_+}{ah}P_{ij}^2
+ \ \le\ k(a,h)_+ h\left(1-\frac{h}{3a}\right).
+\end{equation}
+Indeed rearrangement gives $P_{ij}^2\le ah^2-h^3/3$ as in \textup{[\BookPlace{P091-s6}{P091}, Section 6]}, using \textup{[\BookPlace{P221-t4.1}{P221}, Lemma 4.1]} on $E_i$ and $-E_j$.
+
+A single loop satisfies the conclusion directly. Otherwise let $x\ge y$ be the two longest lengths. Set $d=1-x-y$, $m=\min(y,d)$ and $s=x^2+y^2$. Use \eqref{eq:rearr} only for this pair. For each remaining loop of length $h$ include its term $ch^3$ and charge to it the upper estimates $k(a,h)_+ W_{ij}$ over all other lengths $a$. This counts contributions between two remaining loops twice, which is allowed since the estimates are nonnegative. Each row costs at most
+\[
+ ch^3+h\max_{0\le a\le x} k(a,h)_+
+ =h^2 M(x,h),\qquad
+ M(x,h)=
+ \begin{cases}
+ h/c & h\le cx,\\
+ 2x-cx^2/h & h\ge cx .
+ \end{cases}
+\]
+The maximum uses $a=\min(x,h/c)$ and $M$ increases in $h$. Thus the total cost of these rows is at most $M(x,m)S$, where $S=S_2-s\le md$. Also
+\[
+ T_4\ge x^4+6x^2y^2+y^4+6s S .
+\]
+Put $r=y/x$ and set
+\begin{align*}
+ p&=(c-b)(1+r^2),\qquad q=b(1+6r^2+r^4),\\
+ a&=c(1+r^3)+r(1-r/3)\,[2r-c(1+r^2)]_+,\qquad
+ P=p-xa+x^2 q .
+\end{align*}
+The difference $(c-b) S_2+b T_4-C_2(U)/2$ is therefore at least
+\[
+ x^2P+\big(c-b+6bs-M(x,m)\big)S .
+\]
+If $m\le cx$, then $M(x,m)^2\le x^2\min(1,r^2/c^2)\le s/(1+c^2)$. As $24b(c-b)(1+c^2)>1$, this is at most $(c-b+6bs)^2$, and $P\ge0$ suffices. If $m>cx$ put $t=m/x$. By $0\le S\le md$ it suffices to show
+\begin{equation}\label{eq:polys}
+ P\ge0,\qquad
+ P+\frac{dt}{x}(c-b+6bs)-(2t-c)d\ge0 .
+\end{equation}
+
+Both statements reduce to small polynomial inequalities on the unit square in $r,v$. In $a$ test each of $0$ and $2r-c(1+r^2)$ in place of the positive part. For the first inequality set $x=v/(1+r)$ and multiply by $(1+r)^2$. For the second use the following two substitutions.
+\begin{itemize}
+\item If $d\ge y$, put $x=v/(1+2r)$, $t=r$ and $d=1-(1+r)x$. Multiply by $v(1+2r)^2$.
+\item If $d\le y$, put $t=rv$, $x=1/(1+r+t)$ and $d=tx$. Multiply by $(1+r+t)^2$.
+\end{itemize}
+The exact check of all six polynomials is specified below. This proves \eqref{eq:polys} and the theorem.
+\end{proof}
+
+\section{Averaging and a static correction}
+Consider an even continuous nonnegative scalar kernel $z$ at zero field, with pair coefficient $z\Id/2$ in the ordered trace. Use $C_2$ for the average of $C_2(U)$ under the interchange law of \textup{[\BookPlace{P163-s3}{P163}, Section 3]}, and $M_j$ for the normalized field derivative of order $j$ along any fixed unit axis as in \textup{[\BookPlace{P170-s2}{P170}, Section 2]}. Write $M=M_2$. For $v>0$ let $\ell_v$ denote the Hilbert--Schmidt norm of the static operator in \textup{[\BookPlace{P170-s3}{P170}, Section 3]}. Put
+\[
+ q_v=\frac{1+v/5}{1+v/3},\qquad
+ b_v=c\frac{1+v/3}{1+v}-\ell_v,\qquad
+ e_v=b_v-\frac{2bv}{15(1+v)},\qquad c=.406,\quad b=.18 .
+\]
+
+\begin{corollary}\label{cor:main}
+If $0<v\le\min z$ and $e_v\ge0$, then with $\bar z=\int_0^1z(t)\dd t$,
+\[
+ \frac{C_2}{2}\le
+ (c-b(1-q_v))M-e^{-2(\bar z-v)} e_v .
+\]
+\end{corollary}
+\begin{proof}
+The field insertion on all loops multiplies a configuration weight by $\prod_i\cosh(x_i|h|)$, so $\E S_2=M$ and $\E T_4=M_4$. By \textup{[\BookPlace{P170-t2.1}{P170}, Lemma 2.1]}, $M_4\le q_v M$. Split each interchange intensity as $z=v+(z-v)$. On the event of no residual swaps the conditional law is the static law with constant intensity $v$. The event has probability at least $e^{-2(\bar z-v)}$, since each additional swap increases the number of loops by at most one. Explicitly, summing over residual swaps in the unnormalized weights, at fixed static swaps, multiplies their weight by at most $\sum_{j\ge0}(2(\bar z-v))^j/j!$.
+
+The conditional values of $M_2,M_4$ on this event are $(1+v/3)/(1+v),(1+v/5)/(1+v)$ by the radial integral in \textup{[\BookPlace{P170-s2}{P170}, Section 2]}. The conditional upper bound on the half contraction is $\ell_v$ by \textup{[\BookPlace{P170-t3.1}{P170}, Proposition 3.1 and proof]}. Thus the conditional mean of $(c-b)S_2+bT_4-C_2(U)/2$ is at least $e_v$. It is nonnegative off the event by Theorem~\ref{thm:config}. Averaging gives the claim.
+\end{proof}
+
+\section{Exact finite check}
+The script \texttt{verify\_fourth\_moment\_gain.py} uses only Python integer and rational operations. For a polynomial $\sum_{i,j}a_{ij}r^i v^j$ with degrees bounded by $n,m$, the Bernstein coefficient at $(s,t)$ is
+\[
+ \sum_{i\le s,\,j\le t} a_{ij}
+ \frac{\binom{s}{i}\binom{t}{j}}{\binom{n}{i}\binom{m}{j}} .
+\]
+This follows by the binomial theorem in both variables. Nonnegative coefficients imply nonnegativity on the square. For subdivision, successive averages of neighboring coefficients in a row give the coefficients on the left half by taking the first entry at every stage, and those on the right half by taking the last entries in reverse order, by the binomial theorem. Transpose the array after a subdivision to alternate variables. Stop when all coefficients are nonnegative. The polynomials for the first inequality of \eqref{eq:polys} and all three polynomials using zero for the positive part pass without subdivision. Each remaining polynomial passes on five terminal rectangles at maximum depth four.
+
+
+\end{document}

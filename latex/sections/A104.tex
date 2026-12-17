@@ -1,0 +1,389 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\title[Monotone covariance bounds]{An all-temperature upper bound by coupling the field covariance to the thermal response in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A104}\par\smallskip
+{\raggedright\Large\bfseries An all-temperature upper bound by coupling the field covariance to the thermal response in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove a family of one-spin upper bounds on the quenched
+pressure at every inverse temperature. The field covariance varies
+with the real thermal kernel. A monotonicity condition gives a sign
+at every maximizing test, including singular boundary points.
+The estimate retains losses for thermal mismatch, imaginary response
+and two-copy fluctuations. A limiting choice constrains the integrated
+susceptibility and gives linear growth at low temperature.
+The argument uses the finite-volume same-copy test lemma and
+requires no assumption on the thermodynamic limit.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Use independent real standard Gaussians $G_{ij}$, ordinary trace,
+and the Pauli triple $\s_i$ at site $i$. Write $g=\beta/4$, $T=g^2$ and
+\[
+ p_N(g)=\frac1N\E\log\Tr\exp\left(\frac{g}{\sqrt N}
+             \sum_{i<j}G_{ij}\,\s_i\cdot\s_j\right).
+\]
+We use $g>0$. At zero the pressure is $\log 2$.
+Use $|\,\cdot\,|$ and the colon for the Frobenius norm and
+pairing of real matrices. Use $\|\cdot\|$ and $\ip\cdot\cdot$
+for the corresponding norm and pairing in $L^2(0,1)$.
+A constant matrix can also denote a constant kernel. Write
+$\bar B=\int_0^1 B(u)\dd u$. Let $\cK_1$ consist of
+\begin{equation}\label{eq:domain}
+ B(u)=\int_{[0,\infty)}
+  \frac{\cosh((1/2-u)w)}{\cosh(w/2)}\,\mu(\dd w),
+ \qquad 0\preceq\mu([0,\infty))\preceq I ,
+\end{equation}
+where $\mu$ is a positive symmetric matrix measure. The set is
+convex and compact in $L^2$ since the scalar functions depend
+continuously on $w\in[0,\infty]$ with value zero at infinity
+by dominated convergence. In particular $0\preceq \bar B\preceq I$.
+We call positive multiples of elements of $\cK_1$ real physical.
+
+Write $\phi(K,h)$ for the log of the ordered one-spin trace
+with exponent $h\cdot\s$ and pair kernel $K$ in the convention
+of \textup{[\BookPlace{P080-s1}{P080}, Section 1]}. Explicitly, expand in $n$ pairs with
+factor $1/(2^n n!)$, integrate their $2n$ times over $[0,1]$,
+and sum axes with factor $K^{ab}(u-v)$ for marks
+$\sigma^a(u),\sigma^b(v)$ (periodic lag). Trace the decreasing
+time product with exponential propagators in all gaps and sum
+before taking the log. We use the following one-spin objective
+with $Z\sim N(0,I_3)$ and $D\succeq0$,
+\begin{equation}\label{eq:one}
+ W_T(B,D)=
+ \E\phi(TB,g\sqrt D Z)-\frac{T}{4}
+       (\|B\|^2+2\bar B:D).
+\end{equation}
+
+\begin{theorem}\label{thm:upper}
+Let $f$ be a continuously differentiable map from a neighborhood
+of $[0,I]$ in the real symmetric matrices to the symmetric
+matrices, with $f(H)\succeq0$ on $[0,I]$. Suppose
+\begin{equation}\label{eq:mono}
+        |E|^2+2E:\D f(H)[E]\ \ge\ 0
+        \qquad(0\preceq H\preceq I,\ E=E^\top).
+\end{equation}
+Then at every temperature
+\begin{equation}\label{eq:main}
+ \limsup_{N\to\infty}p_N(g)\le
+ \cU_f(T):=\max_{B\in\cK_1}W_T(B,f(\bar B)).
+\end{equation}
+Consequently one can take the infimum over these maps.
+\end{theorem}
+
+Condition \eqref{eq:mono} is monotonicity of $H\mapsto f(H)+H/2$
+for the Frobenius pairing. There is no requirement that the maps
+respect rotations or the matrix order. In the usual two-input
+description, the trial total kernel is $R=B+D$ and the covariance
+path is constant $D$. Thus $\|R\|^2-|D|^2=\|B\|^2+2\bar B:D$.
+Allowing $D$ to depend on $B$ is useful even in this constant-path
+family. For example the following estimate has at most linear
+growth in $g$.
+
+\begin{corollary}\label{cor:cap}
+For $h>0$ impose
+\[
+  B\in\cK_1,\quad D\succeq0,\qquad
+  \bar B\preceq hI,\qquad (hI-\bar B)D=0 .
+\]
+Then
+\begin{equation}\label{eq:cap}
+ \limsup_{N\to\infty}p_N(g)
+ \le \inf_{h>0}\ \max_{B,D\text{ as above}} W_T(B,D).
+\end{equation}
+For example, taking $h=c/g$ with fixed $c>0$ gives the upper
+bound $\log 2+g(3c/2+4/(3\pi c))$.
+\end{corollary}
+
+\section{Tested finite-volume argument}
+\subsection{Input and notation}
+We use \textup{[\BookPlace{P080-s3}{P080}, Section 3, Lemma on small tests]}.
+We spell out precisely the portion used here.
+Fix a small power $0<p<1/2$, held fixed until after the volume limit.
+For bond variance $s/N$, real physical pair kernel $U-V$ at every
+site, and independent site fields of covariance $V\succeq0$, let
+$\cP_{N,p}(s,U,V)$ be $(Np)^{-1}\log\E Y_N^p$ for the full ordered
+trace $Y_N$. Add the vanishing auxiliary-qubit and bond-amplitude
+tests of \textup{[\BookPlace{P080-s3}{P080}, Section 3]} and maximize with their barrier penalties.
+Write $\cP^*_{N,p}$ for this tested maximum and $\cP^{\rm fr}$ for
+a branch with its test coordinates frozen. Uniformly on compact
+sets of feasible inputs with bounded masses,
+$\cP^*_{N,p}-\cP_{N,p}=o_N(1)$. At \emph{any} maximizing tests
+the identities are
+\begin{align}
+ 4\partial_s\cP^{\rm fr}
+ &=\|X\|^2-\|Y\|^2-(1-p)b_N+o_N(1),\label{eq:ds}\\
+ 2\D_{U,V}\cP^{\rm fr}[L,M]
+ &=\ip{X}{L}-(1-p)m:M . \label{eq:du}
+\end{align}
+Here $L$ is real symmetric and even, and derivatives are taken
+along feasible segments. Uniformity of the error in \eqref{eq:ds}
+at fixed $p$ follows by the subsequence statement of that lemma.
+
+In these identities the tilted disorder expectation $\wE$ is
+weighted by the tested trace to power $p$. Angle brackets
+denote normalized ordered expectations at fixed disorder. With
+two copies independent given this disorder,
+\begin{align*}
+ (X+\ii Y)^{ab}(u)
+   &=N^{-1}\sum_i\wE\ang{\sigma_i^a(u)\sigma_i^b(0)},\\
+ m&=N^{-1}\sum_i\wE x_i x_i^\top,\qquad x_i=\ang{\s_i},
+\\
+ b_N&=\sum_{a,b}\wE\ang{(Q^{ab})^2},\qquad
+ Q^{ab}=N^{-1}\sum_i\sigma_{i,1}^a\sigma_{i,2}^b .
+\end{align*}
+In particular $\tr m\le1$, $b_N\le9$, $b_N-|m|^2\ge0$.
+We also need the stronger matrix version of the mass condition,
+\begin{equation}\label{eq:mass}
+                    X-m\in\cK_1.
+\end{equation}
+Indeed the spectral representation in \textup{[\BookPlace{P080-s3}{P080}, Section 3]} makes
+$X-m$ real physical. Subtraction only affects the zero-frequency
+atom, whose quadratic form in each real direction dominates
+the square of its mean by conditional Cauchy--Schwarz. In any
+Hamiltonian realization the real equal-time form of $X$ is $I$
+by the Pauli anticommutator, also with all the tests. Thus the
+remaining mass is $I-m$ or smaller under an $L^2$ limit by
+compactness of \eqref{eq:domain}. This proves \eqref{eq:mass}
+also for general physical inputs by the approximation in \textup{[\BookPlace{P061}{P061}]}.
+
+For clarity about derivatives, \eqref{eq:du} is a joint differential.
+Differentiating the pair input gives the response against $L-M$,
+and Gaussian covariance differentiation supplies
+$\bar X:M-(1-p)m:M$. These formulas extend to a $C^1$
+feasible curve by integrating on chords and using continuity of
+the responses at fixed $N$. One can alternatively add a constant
+$\eps I$ to $f$ and pass to zero after the bound. Boundedness of
+normalized marks gives a common Lipschitz bound in $s$ on compact
+feasible affine segments with bounded slopes, for every frozen
+branch. For the bond derivative this uses Gaussian differentiation
+before any factorization, with the sum of the $O(N^2)$ terms
+divided by $N^2$. All of this precedes the $N$ limit.
+
+\subsection{Maximum along the interpolation}
+For $0\le s\le T$ put $k=T-s$, $D=f(\bar B)$, $R=B+D$ and
+\begin{equation}\label{eq:interp}
+ F_N(s)=\max_{B\in\cK_1}
+ \left\{\cP^*_{N,p}(s,kR,kD)
+             -\frac k4(\|R\|^2-|D|^2)\right\}.
+\end{equation}
+All maxima exist by compactness, continuity, and the barriers
+at fixed $N$. The preceding uniform Lipschitz bound applies to
+$F_N$ by maximizing. At a point of differentiability in $(0,T)$
+its derivative is that of any maximizing frozen branch at fixed $B$,
+since the branch touches $F_N$ from below.
+
+For such a choice set
+\[
+ n=X-R,\qquad r=m-D,\qquad A=X-m-B=n-r.
+\]
+By \eqref{eq:mass}, $B+\theta A$ belongs to $\cK_1$ for
+$0\le\theta\le1$. Use this curve at fixed tests in \eqref{eq:interp}.
+Its initial derivative, times $2/k$, is nonpositive. In detail,
+with $M=\D f(\bar B)[\bar A]$ it gives
+\begin{align}
+ 0&\ge \ip{X-R}{A+M}+(D-(1-p)m):M \nonumber\\
+  &=\ip nA+(\bar A+pm):M . \label{eq:var}
+\end{align}
+Thus the potentially large covariance mismatch $r$ never multiplies
+$\D f$ in this inequality. Now differentiate in $s$ using
+\eqref{eq:ds} and \eqref{eq:du}. This yields
+\begin{align*}
+ 4F_N'(s)
+ &=\|X\|^2-\|Y\|^2-(1-p)b_N-2\ip XR
+    +2(1-p)m:D+\|R\|^2-|D|^2+o_N(1)\\
+ &=\|n\|^2-|r|^2-\|Y\|^2-(b_N-|m|^2)
+           +p(b_N-2m:D)+o_N(1).
+\end{align*}
+The first two terms equal $2\ip nA-\|A\|^2$. Combining with
+\eqref{eq:var} gives the signed estimate
+\begin{align}
+ 4F_N'(s)&\le -L_N(s)+C_f p+o_N(1), \label{eq:loss}\\
+ L_N(s)&=\|A-\bar A\|^2+|\bar A|^2+
+           2\bar A:\D f(\bar B)[\bar A]
+           +\|Y\|^2+b_N-|m|^2\ \ge0 . \label{eq:loss2}
+\end{align}
+Here $C_f$ is independent of $p,N,s$, since the tests retain
+the stated mass and spin bounds and $\D f$ is bounded on $[0,I]$.
+The $o_N(1)$ is uniform in $s$ for each fixed $p$. For an integrated
+version one can use any measurable choice of maximizers, or the
+minimum of $L_N$ over maximizing branches, which is lower
+semicontinuous at fixed $N$ by compactness and continuity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Integrate \eqref{eq:loss}. At $s=T$ remove tests at cost $o_N(1)$
+and apply Jensen's inequality to bound $p_N(g)$ from above by
+the fractional moment. At zero bonds, after removing tests, the
+trace is a product and the site fields are independent. Thus
+\begin{align}
+ p_N(g)+\frac14\int_0^T L_N(s)\dd s
+ &\le \max_{B\in\cK_1}\left\{
+ \frac1p\log\E e^{p\phi(TB,g\sqrt D Z)}
+ -\frac T4(\|B\|^2+2\bar B:D)\right\}\nonumber\\
+ &\hspace{12mm}+\frac{TC_f p}4+o_N(1). \label{eq:sum}
+\end{align}
+To control this endpoint, the single-spin mark bounds imply
+\begin{equation}\label{eq:mark}
+ |\phi(TB,v)-\log2|\le |v|+\frac{T}{2}\tr\bar B .
+\end{equation}
+Indeed the field gradient has norm at most one. Differentiate
+in the thermal amplitude and pair the real two-mark function
+with the positive $B(u)$ at each lag. The former lies between
+zero and $I$ in matrix order by its spectral representation.
+This gives \eqref{eq:mark} and the continuity in the kernel
+needed in \eqref{eq:one}. Since $D$ ranges over a compact set,
+the Gaussian exponential moments give convergence of the
+fractional log moment to its expectation uniformly in $B$ as
+$p\downarrow0$. Take the upper limit in $N$, then let
+$p\downarrow0$. Dropping $L_N$ proves the result.
+\end{proof}
+
+In particular if $p_N(g)\to\cU_f(T)$, the iterated upper limit
+of the integrated loss in \eqref{eq:sum} vanishes. If
+\eqref{eq:mono} has a strictly positive uniform lower bound
+times $|E|^2$, the full squared mismatch $\|X-m-B\|^2$
+then vanishes in this sense as well. This is a necessary
+condition for equality. The theorem alone gives no assertion
+that the three losses can simultaneously be removed.
+
+\section{A constraint on the integrated kernel}
+\begin{proof}[Proof of Corollary~\ref{cor:cap}]
+Use $f_j(H)=j(H-hI)_+^2$, where the scalar function is applied by
+spectral calculus. In an eigenbasis of $H$, $\D f_j(H)$ acts
+entrywise by the divided differences of $x\mapsto j(x-h)_+^2$,
+with the usual derivative on the diagonal and at repeated
+eigenvalues. This follows first for polynomials by the product
+rule and then by uniform polynomial approximation of the
+derivative on compact intervals and integration. The differences
+are continuous and nonnegative, proving $C^1$ regularity and
+\eqref{eq:mono}.
+
+For a maximizing $B_j$ let $D_j=f_j(\bar B_j)$.
+The field cost obeys $\bar B_j:D_j\ge h\tr D_j$. Since
+$B=0$ gives $\log 2$, \eqref{eq:mark} yields
+\[
+ 0\le \tfrac32 T+g\sqrt{\tr D_j}-\tfrac12 Th\tr D_j .
+\]
+This bounds $\tr D_j$. Take a convergent subsequence realizing
+the upper limit of the maxima. The identity
+$(\bar B_j-hI)_+=\sqrt{D_j/j}$ gives $\bar B\preceq hI$ and
+$(\bar B_j-hI)D_j=D_j^{3/2}/\sqrt j$ gives the complementarity
+condition in the limit. Continuity proves \eqref{eq:cap}. The
+constrained maximum itself exists by the same trace bound.
+
+Finally for any $D\succeq0$,
+\[
+ \E|\sqrt D Z|\le\sqrt{\frac8{3\pi}}\sqrt{\tr D}.
+\]
+Indeed the expectation is concave in $D$ and invariant under
+orthogonal conjugation, so is maximized at fixed trace by a
+scalar matrix. Use $\E|Z|=2\sqrt{2/\pi}$.
+On the constraint $\tr\bar B\le3h$ and $\bar B:D=h\tr D$,
+so \eqref{eq:mark} gives
+\[
+ W_T(B,D)\le\log2+\frac{3Th}2
+  +g\sqrt{\frac8{3\pi}}\sqrt{\tr D}-\frac{Th}2\tr D
+ \le\log2+\frac{3Th}2+\frac4{3\pi h}.
+\]
+This proves the estimate.
+\end{proof}
+
+The last elementary estimate is only a check on the order of
+growth. Its optimized coefficient exceeds the direct spectral
+coefficient $\sqrt{3\log 2}$ of \textup{[\BookPlace{A120}{A120}]}. The content of the
+bound is the one-spin optimization with thermal and Gaussian
+inputs coupled, including the signed error \eqref{eq:sum}.
+
+\end{document}

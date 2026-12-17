@@ -1,0 +1,152 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\title[One quadrature for a full temperature interval]{The quantum Heisenberg pressure at all finite temperatures from one deterministic starting vector\\and one weighted Jacobi spectrum}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T001}\par\smallskip
+{\raggedright\Large\bfseries The quantum Heisenberg pressure at all finite temperatures from one deterministic starting vector and one weighted Jacobi spectrum\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A single tridiagonal matrix with a linear number of rows gives the finite-volume partition function to relative error smaller than every inverse polynomial, uniformly on a prescribed bounded temperature interval. The same comparison holds with absolute error for every fixed derivative of the log partition function. The number of rows per spin sufficient at low temperature is of order the square root of the largest inverse temperature. The proof combines a deterministic vector of the related section with a Chebyshev series controlled by a continuous-time random walk. No regularity of the limiting pressure is assumed. The input still involves applications of the original many-body operator.
+\par\endgroup\smallskip
+
+\section{Statement and conventions}
+Use Pauli triples $\sigma_i$, physical spins $S_i=\sigma_i/2$, and one independent standard real Gaussian $G_{ij}$ per unordered pair. Write
+\[
+ X_n=\frac1{n^{3/2}}\sum_{i<j} G_{ij}\sigma_i\cdot\sigma_j,\quad
+ Z_n(g)=\Tr e^{ngX_n},\quad
+ P(g)=\lim_n\frac1n\E\log Z_n(g),\quad g=\beta/4.
+\]
+The sign convention for the interaction does not affect $P$ by symmetry. Ordinary trace gives $P(0)=\log2$ and the physical free energy per spin is $-P(\beta/4)/\beta$ for $\beta>0$. We use \BookPlace{Ch04-t4.1.1}{Theorem~4.1.1} to identify the thermodynamic limit. The statements comparing two finite-volume quantities do not require this theorem.
+
+Let $v_n$ be the fixed unit vector of \textup{[\BookPlace{T006-s1}{T006}, Sections 1--4]}. It depends only on $n$. Its construction uses a product over groups of order $\log^2 n$ qubits and a finite search over polynomials of degree at most seven over binary fields. Use Lanczos on $X_n$ itself starting at $v_n$. At step $k$ write $\lambda_j$ for the eigenvalues of the tridiagonal matrix and $w_j$ for the squared first coordinates of the corresponding normalized eigenvectors. Stop at exact termination if earlier. Our approximation is
+\begin{equation}\label{e:formula}
+ \boxed{\displaystyle \widehat Z_n(g)=2^n\sum_j w_j e^{ng\lambda_j}.}
+\end{equation}
+In particular $\sum_j w_j=1$. We keep the weights and the unsymmetrized operator here. No energies or eigenvectors of the Gibbs state are inputs. This is a compression of the quantum Hamiltonian, whose action retains the eigenvector information of the bond matrix.
+
+For $x>0$ and $s\ge0$ put
+\[
+ \Psi_x(s)=s\operatorname{arsinh}(s/x)-\sqrt{x^2+s^2}+x
+          =\sup_{u\ge0}\{su-x(\cosh u-1)\}.
+\]
+\begin{theorem}\label{t:main}
+Fix $G>0$. Choose $E_*=3\sqrt{\log2}$, or a positive bound for $\limsup_n\|X_n\|_{\op}$ almost surely. Use $k=\lceil tn\rceil$ with
+\begin{equation}\label{e:cost}
+ \Psi_{GE_*}(2t)>\log2 .
+\end{equation}
+Almost surely, for all integers $A,m\ge0$,
+\begin{align}
+ \sup_{|g|\le G}\left|\widehat Z_n(g)/Z_n(g)-1\right|&=o(n^{-A}),
+ \label{e:ratio}\\
+ \sup_{|g|\le G}\left|\partial_g^m\log\widehat Z_n(g)
+                           -\partial_g^m\log Z_n(g)\right|&=o(n^{-A}).
+ \label{e:der}
+\end{align}
+Consequently on the same interval
+\[
+ P(g)=\log2+\lim_{n\to\infty}\frac1n\log\sum_j w_j e^{ng\lambda_j}
+\]
+almost surely and uniformly. For $G\to\infty$ the threshold of the sufficient condition \eqref{e:cost} is asymptotic to $\sqrt{GE_*\log2/2}$. No claim is made that this is optimal.
+\end{theorem}
+
+The finite-volume comparison in \eqref{e:der} does not assert convergence of derivatives of the pressure. In particular it does not interchange differentiation and a thermodynamic limit at a possible corner. The finite-temperature statements are simultaneous over all compact intervals by constructing a long enough run for each integer $G$ and taking a countable intersection.
+
+
+\section{The probe error}
+We recall the two main inputs of \textup{[\BookPlace{T006}{T006}]}. With $\tau=2^{-n}\Tr$ and any positive matrix $B$ of permutation-invariant law, put $r(B)=\Tr B/\|B\|_{\op}$ for $B\ne0$. For fixed $0<\delta<\log2$,
+\begin{equation}\label{e:probe}
+ \E\left[\mathbf1_{\{B\ne0,\ r(B)\ge e^{\delta n}\}}
+ \left|\frac{v_n^* B v_n}{\tau B}-1\right|^2\right]\le e^{-c_\delta\log^2 n}
+\end{equation}
+for large $n$, the integrand defined to be zero at $B=0$. The second input is that when $W_{ij}=G_{ij}/\sqrt n$ off the diagonal and $W_{ii}=0$, the event $\|W\|_{\op}\le K$ gives $r(e^{ngX_n})\ge e^{\delta_0 n}$ simultaneously for $|g|\le G$, with $\delta_0=\delta_0(G,K)>0$. This uses an entropy gain under dephasing of a top state. The proof of \eqref{e:probe} takes the permutation average with a fixed positive matrix first, so the event in this estimate causes no conditioning issue.
+
+The norm event fails with summable probability for a sufficiently large fixed $K$ by the sphere net estimate of \textup{[\BookPlace{T006}{T006}]}. On that event $\|X_n\|_{\op}\le R=3K/2$ by the spin Gram bound. Write
+\[
+ Q_n(g)=2^n v_n^*e^{ngX_n}v_n.
+\]
+For each fixed integer $j\ge0$ use the positive invariant tests
+\[
+ B_j(g)=e^{ngX_n}\big((2+R^j)I+X_n^j\big)
+\]
+on the norm event, and zero off it. The case $j=0$ means $X_n^0=I$. These are bounded above and below by fixed positive multiples of $e^{ngX_n}$ on the event, so \eqref{e:probe} applies with any sufficiently small fixed $\delta>0$. Subtract the scalar multiple of $B_0$ to obtain estimates for signed odd moments as well. In detail, for every fixed $L$ and any given deterministic mesh of polynomial cardinality in $[-G,G]$, Markov and Borel--Cantelli give eventually almost surely
+\begin{equation}\label{e:mesh}
+ \max_{g\ \mathrm{on\ mesh}}
+ \frac{|Q_n^{(j)}(g)-Z_n^{(j)}(g)|}{n^j Z_n(g)}\le C_{R,j}n^{-L}.
+\end{equation}
+
+Both positive partition functions have log derivative bounded by $nR$. Choose mesh spacing at most $n^{-L-2}$. First use $j=0$ at the mesh and the log derivative bound to obtain $Q_n/Z_n=1+O_R(n^{-L})$ throughout. For each $j$, the bounds $|Q_n^{(j+1)}|\le(nR)^{j+1}Q_n$ and the corresponding trace bound then extend \eqref{e:mesh} to the entire interval, changing only the constant. We take the countable intersection for integer $j,L$. Thus the errors relative to $Z_n$ of all fixed derivatives are smaller than every inverse polynomial.
+
+\section{A random walk bound on the quadrature error}
+Let $c_n$ denote the midpoint of the spectral interval of $X_n$ and $r_n$ its half-width. These are used only in the proof. The case $r_n=0$ is exact. For $|x|\le1$ and $a\ge0$ the Chebyshev polynomial $T_l$ satisfies
+\[
+ e^{a(x-1)}=\E T_{|D|}(x),\qquad D=N_+-N_-,
+\]
+where $N_\pm$ are independent Poisson variables of mean $a/2$. Indeed take $x=\cos\theta$ and use the characteristic function. Truncating at $|D|\le d$ gives a degree at most $d$ polynomial with uniform error at most
+\[
+ \Prob(|D|>d)\le 2\exp\{-n\Psi_{GE'}(d/n)\}
+\]
+whenever $a\le nGE'$, by the exponential moment bound for $D$. Here $E'>E_*$ is close enough that \eqref{e:cost} still holds. Almost surely $\|X_n\|_{\op}\le E'$ eventually.
+
+
+Apply the approximation with $a=n|g|r_n$ and $x=\operatorname{sgn}(g)(y-c_n)/r_n$ to $e^{ngy}$, multiplying it by
+\[
+ M_n(g)=\exp\big(n(gc_n+|g|r_n)\big)\le Z_n(g).
+\]
+At $g=0$ the exponential is constant. Multiply by $n^j y^j$ and take $d=2k-1-j$ for large $n$. The resulting polynomial has degree at most $2k-1$. Its integrals in the spectral probability at $v_n$ and in the positive Lanczos quadrature agree. Indeed in the complete tridiagonal representation every walk returning to the first coordinate after visiting index $k+1$ has length at least $2k$. The compressed spectrum lies in the same interval by the Rayleigh principle. At termination all moments agree. The two remainder estimates therefore give
+\[
+ \frac{|\widehat Z_n^{(j)}(g)-Q_n^{(j)}(g)|}{Z_n(g)}
+ \le4(nE')^j\exp\{n[\log2-\Psi_{GE'}((2k-1-j)/n)]\}.
+\]
+This is exponentially small for every fixed $j$. The factor $2^n$ in the estimate is the price paid here for an approximation uniform on the whole spectrum.
+
+\begin{proof}[Conclusion of Theorem~\ref{t:main}]
+Combining the preceding estimates gives \eqref{e:ratio} and the corresponding bounds for differences of derivatives divided by $Z_n$. For positive $F$ the $m$-th derivative of $\log F$, $m\ge1$, is a fixed polynomial in $F^{(j)}/F$, $1\le j\le m$. Its inputs here are bounded by $(nE')^j$ and corresponding inputs differ by less than every inverse polynomial, by \eqref{e:ratio}. This proves \eqref{e:der}, with $m=0$ immediate. Use \textup{[\BookPlace{Ch04}{Chapter~4}]} for the original pressure at rational $g$ and the uniform Lipschitz bound for its extension. Finally $\Psi_x(s)=s^2/(2x)+O(s^4/x^3)$ for $s=O(\sqrt x)$ as $x\to\infty$, giving the claimed threshold.
+\end{proof}
+
+For completeness the specified bound on $E_*$ follows by a variance estimate. For $H=nX_n=\sum_e G_e B_e$, $\sum_e\|B_e\|_{\op}^2\le9n/2$. Differentiate $\E\Tr e^{uH}$ and integrate by parts for $u>0$. The derivative is at most $u(9n/2)\E\Tr e^{uH}$ by trace H\"older on each ordered pair. The expected trace is at most $2^n e^{9nu^2/4}$. Markov and minimization in $u$ show that either edge exceeds $x>0$ in the outward direction with probability at most $2e^{n(\log2-x^2/9)}$. Apply Borel--Cantelli.
+
+
+\section{A deterministic alternative and the role of the weights}
+For a completely deterministic prescription let the bonds in \eqref{e:formula} run through all sign arrays, with equal weight, and take a median of $n^{-1}\log\widehat Z_n(g)$. This converges to $P(g)$ for each fixed $g$ under the stated depth condition with $E_*=3\sqrt{\log 2}$. Here are details. The sign matrix norm is bounded outside a summably small exceptional set by the same net argument with the sub-Gaussian estimate for signs. The spin edge bound $E_*$ with its specified value follows from a trace exponential argument that avoids a sign assumption on individual words.
+
+Condition on all signs except one and write $f(x)=\Tr e^{u(H_0+x B_e)}$. The function $\log f$ need not be quadratic. To obtain the edge bound, instead consider $F(u)=\E\Tr e^{uH}$ and write the derivative term for bond $e$ as
+\[
+ \frac12\E_{\rm rest}\int_{-1}^1
+ \partial_x\Tr(B_e e^{u(H_0+xB_e)})\,\dd x
+ \le \frac{u\|B_e\|_{\op}^2}2\E_{\rm rest}\int_{-1}^1 f(x)\,\dd x
+ \le u\|B_e\|_{\op}^2 F(u).
+\]
+The first estimate is trace H\"older and the second is convexity of $f$. This proves the required edge bound for signs. The finite-volume comparisons therefore hold on almost every sign sequence too. For universality, the expected log trace per spin changes by $O_G(n^{-1})$ upon replacing all signs by Gaussians. The first three moments match and the fourth derivative in one coefficient is bounded by $C_G n^{-3}$ by the ordered insertion estimate for the numerator and the product rule for log derivatives. Bounded differences give concentration at scale $O_G(n^{-1/2})$ since each sign change costs at most $6G n^{-3/2}$ per spin. In particular the median prescription differs from the Gaussian \emph{finite-size} expected pressure by $O_G(n^{-1/2})$ for large $n$ at each fixed $g$. For this last assertion use that the probability of quadrature log pressure error above $n^{-1}$ tends to zero, and choose a fixed multiple of the concentration scale with tail less than $1/4$.
+
+The one-spectrum formulas in \textup{[\BookPlace{T005}{T005}, \BookPlace{T006}{T006}, \BookPlace{T007}{T007}]} give a separate result with squared barycentric weights on the \emph{symmetrized} matrix and a smaller sufficient depth at low temperature. The error criterion there concerns the normalized logarithm. The relative and derivative statements proved here use the ordinary quadrature weights. Both calculations still require action of $X_n$ on vectors of dimension $2^n$. The median prescription is a finite mathematical expression and enumerating it is expensive. None of the error estimates bounds the distance between the finite-size expected pressure and the thermodynamic limit.
+
+\end{document}

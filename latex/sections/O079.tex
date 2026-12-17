@@ -1,0 +1,146 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\title[Variance contrasts]{A signed comparison for changes of bond variance in two blocks}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O079}\par\smallskip
+{\raggedright\Large\bfseries A signed comparison for changes of bond variance in two blocks\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound the pressure of two equally sized blocks with different internal and cross variances by a homogeneous quantum pressure and a classical Ising pressure. The bound applies separately to each total-spin sector. At the homogeneous point it gives a quadratic error in the contrast, uniformly over sectors and at every fixed inverse temperature. For an independent annealed part of the couplings we obtain a one-sided comparison with no limiting error for weak contrast, irrespective of the strength of the homogeneous quenched disorder. Neither argument requires differentiability of the homogeneous pressure.
+\par\endgroup\smallskip
+
+
+\section{A sector comparison}
+Let $N=2n$, $J_{il}=g_{il}/\sqrt N$ with independent standard Gaussian $g_{il}$ for $i<l$, and $\Sop_i$ the Pauli triple divided by two. Set
+\[
+ V_{il}=\Sop_i\cdot\Sop_l,\qquad H(J)=\sum_{i<l}J_{il} V_{il}.
+\]
+Let $P$ be the identity or any total-spin projection, and let $B$ be a deterministic permutation invariant Hermitian exponent commuting with $P$. Write $\Tr_P$ for the ordinary trace on the range. For a fixed balanced sign vector $\sigma$, meaning $n$ of each sign, define
+\[
+ p_\lambda(b)=\frac1N\E\log\Tr_P\exp\left(B+
+ b\sum_{i<l}\sqrt{1+\lambda\sigma_i\sigma_l}\,J_{il}V_{il}\right),
+ \qquad -1\le\lambda\le1,\quad b\ge0.
+\]
+Use the normalized Ising pressure
+\[
+ I_N(t)=\frac1N\E\log\left(2^{-N}\sum_{x\in\{-1,1\}^N}
+ \exp\left(t\sum_{i<l}J_{il}x_ix_l\right)\right),
+ \qquad I_N(t)\le \frac{N-1}{4N}t^2 .
+\]
+The last bound is Jensen's inequality. Set $q_N=2^{-N}\binom Nn$ and
+\[
+ a=\frac{\sqrt{1+\lambda}+\sqrt{1-\lambda}}2,\qquad
+ c=\frac{\sqrt{1+\lambda}-\sqrt{1-\lambda}}2 .
+\]
+
+\begin{theorem}\label{th:main}
+For every such choice,
+\begin{equation}\label{eq:pair}
+ p_0\!\left(b\left(a-\frac{c}{N-1}\right)\right)
+ \le p_\lambda(b)
+ \le p_0(ab)+I_N(3bc/4)+\frac{\log(1/q_N)}{N}.
+\end{equation}
+In particular, uniformly over all $P,B$,
+\begin{equation}\label{eq:quad}
+ -\frac{9b^2}{64}\left(c^2+\frac{2|c|}{N-1}\right)
+ \le p_\lambda(b)-p_0(b)
+ \le \frac{9b^2}{64}c^2+\frac{\log(N+1)}{N}.
+\end{equation}
+Every pointwise limiting pressure in the contrast is differentiable at zero, with derivative zero.
+\end{theorem}
+
+\begin{proof}
+Average over a uniform balanced sign vector, independently of $J$. By permutation invariance the expected log trace is unchanged. Write $J^\sigma_{il}=\sigma_i\sigma_l J_{il}$. The interaction is exactly $abH(J)+cbH(J^\sigma)$. The conditional expectation over balanced signs has coefficient $b(a-c/(N-1))$ by exchangeability and the zero sum of the signs. Convexity of the log trace gives the lower bound.
+
+For the upper bound hold $J$ fixed and impose the sector on the full space with the penalty $-L(I-P)$. Write $D=B+abH(J)-L(I-P)$ and
+\[
+ A_r=\sum_{i<l}J_{il}\sigma_i\sigma_l S_i^r S_l^r,
+ \qquad 1\le r\le3.
+\]
+Convexity of the trace exponential followed by Golden--Thompson gives
+\[
+ \Tr e^{D+bcH(J^\sigma)}
+ \le\frac13\sum_r\Tr e^{D+3bc A_r}
+ \le\frac13\sum_r\Tr(e^D e^{3bc A_r}).
+\]
+For independent fair signs, in a simultaneous eigenbasis of all $S_i^r$ the sign average of $e^{3bc A_r}$ is exactly the scalar Ising partition function in the definition of $I_N(3bc/4)$, times the identity. Indeed the eigenvalues $\pm1/2$ merely change the signs and the scale. Conditioning on balance multiplies this operator upper bound by at most $1/q_N$. Apply Jensen to the conditional expected log trace and let $L\to\infty$. The full exponent before the axis split commutes with $P$, as does $D$, so both trace limits are the desired sector traces. This avoids applying the axis decomposition inside the sector. Now average over $J$.
+
+Finally the derivative of $p_0(\sqrt t)$ in $t$ is between zero and $9(N-1)/(64N)$ by Gaussian differentiation, since $\|V_{il}\|_{\op}\le3/4$ and the Duhamel variance is at most the ordinary second moment. Use $a^2+c^2=1$ and $q_N\ge1/(N+1)$ to obtain \eqref{eq:quad}. Since $c=O(\lambda)$ the last assertion follows.
+\end{proof}
+
+At $\lambda=1$ the blocks are decoupled. With $P$ the singlet projection and $B=0$ this gives
+\[
+ p(b)\le P_0(b/\sqrt2)+\limsup_N I_N(3b/(4\sqrt2)),
+\]
+assuming the unrestricted and singlet limits $p,P_0$ of \textup{[\BookPlace{O089}{O089}]}. Indeed the disconnected singlet trace is a sum over the common block spins $j$ of products of the two multiplicity traces. Each multiplicity trace is its sector trace divided by $2j+1$. The sector log traces divided by $n$ have Gaussian Lipschitz constant $O(b/\sqrt n)$, so their maximum deviation from their expectations tends to zero in mean by a union bound over the $O(n)$ choices. The two blocks have identical expected sector pressures, which proves that the disconnected singlet limit equals $p(b)$. The cost in this inequality does not establish equality of the unrestricted and singlet pressures at fixed $b$.
+
+\section{A contrast restricted to the annealed disorder}
+We now take a homogeneous quenched exponent $D$ with permutation invariant law, commuting with $P$, independent of a fresh Gaussian family $g'$. For instance $D$ may include $B$ and an arbitrary multiple of $H(J)$. Assume integrability of its operator norm. Write
+\[
+ Z_{v,w}(D,\sigma)=
+ \E_{g'}\Tr_P\exp\left(D+
+ \frac1{\sqrt N}\sum_{i<l}\sqrt{v+w\sigma_i\sigma_l}\,g'_{il}V_{il}\right),
+ \qquad v\ge |w|.
+\]
+At $w=0$ omit the signs. For $w\ne0$ we again use a fixed balanced partition.
+
+\begin{theorem}\label{th:mixed}
+For $|w|<32/9$ one has
+\[
+ \E\log Z_{v,w}(D,\sigma)\le
+ \E\log Z_{v,0}(D)+\log(1/q_N)
+ -\tfrac12\log(1-9|w|/32).
+\]
+Thus the pressure per spin cannot increase in the limit by introducing such a contrast in the annealed variances.
+\end{theorem}
+
+\begin{proof}
+Write $f(x)=\Tr_P\exp(D+\sum_{i<l}x_{il} V_{il})$. The Taylor expansion in $w$ about zero can be taken by inserting the signed Gaussian variance operator
+\[
+ \frac1{2N}\sum_{i<l}\sigma_i\sigma_l\,\partial_{x_{il}}^2
+\]
+into the expectation with $x_{il}=\sqrt{v/N}\,g'_{il}$. This follows by heat differentiation on the segment of nonnegative variances. The series is absolutely convergent at fixed size. Indeed a mixed derivative of order $l$ is a sum over all orderings integrated on the unit simplex. The sum of the volumes is one and the trace bound by Schatten H\"older is $(3/4)^l f(x)$. These bounds on the whole segment with the finite Gaussian exponential moment control the Taylor remainder, including endpoints by continuity.
+
+
+Average over independent fair signs before conditioning. Products of the edge signs vanish unless every vertex in the list of edges has even degree. For $k$ ordered edges the number of such lists is bounded by
+\[
+ \frac{(2k-1)!!\,N^k}{2^k}.
+\]
+Indeed pair the $2k$ endpoints at equal labels and assign labels to pairs. Each loopless list of unordered edges has $2^k$ orientations, and additional pairings merely overcount. Hence the conditional expected partition function under independent signs is at most
+\[
+ Z_{v,0}(D)\sum_{k\ge0}\frac{(2k-1)!!}{k!}
+       \left(\frac{9|w|}{64}\right)^k
+ = Z_{v,0}(D)(1-9|w|/32)^{-1/2}.
+\]
+This holds for $9|w|<32$. Balance costs at most the factor $1/q_N$ by positivity. Jensen over the balanced signs and then permutation invariance of the law of $D$ give the result.
+\end{proof}
+
+The comparison for the annealed variance uses the expansion of a trace before the logarithm. Differentiation of the quenched log trace would produce products of normalized traces. The bound here does not apply to those terms.
+
+
+\end{document}

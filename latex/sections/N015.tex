@@ -1,0 +1,179 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bi}{\boldsymbol\sigma}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\numberwithin{equation}{section}
+\title[A spectral relaxation and its gap]{The exact limit and the fourth-order error of a correlation matrix relaxation for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N015}\par\smallskip
+{\raggedright\Large\bfseries The exact limit and the fourth-order error of a correlation matrix relaxation for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Linear tests of the exchange field in a depolarization formula give a finite semidefinite upper bound for the quantum Heisenberg pressure. We compute its limit at every temperature by a scalar variational problem over the semicircle interval. The relaxation has the correct quadratic coefficient, but overestimates the pressure by $11g^4/12+O(g^6)$ in Pauli units. The calculation separates the loss of this particular correlation matrix test from the question of other possible reductions.
+\par\endgroup\smallskip
+
+
+\section{The relaxation and its limit}\label{sec:main}
+Let $J$ be real symmetric with zero diagonal and entries $G_{ij}/\sqrt n$ above the diagonal for independent standard real Gaussians. Use $\tr=n^{-1}\Tr$ on site matrices, $b=\log2$, $g=\beta/4$ and
+\begin{equation*}
+ P_n(g):=\frac1n\E\log\Tr\exp\left(g\sum_{i<j}J_{ij}\bi_i\cdot\bi_j\right)
+\end{equation*}
+on the $n$ qubits, with $\bi$ the Pauli matrices. Let $\mathcal C_n$ consist of real symmetric positive semidefinite matrices with unit diagonal and off-diagonal entries at most $1/3$. For real symmetric zero-diagonal $T$ put
+\begin{align}
+ \Psi(C)&:=\sup_T\left\{\tfrac34\tr(TC)-\tfrac1{16}\tr T^2
+         -\tfrac18\tr(T^2 C)+\tfrac18\tr((T\circ T)C)\right\},\label{eq:psi}\\
+ U_n(g)&:=b+\E\max_{C\in\mathcal C_n}
+               \left\{\tfrac{3g}2\tr(J C)-\Psi(C)\right\},\label{eq:un}
+\end{align}
+where $\circ$ denotes entrywise product. The maximum is a semidefinite problem and $P_n(g)\le U_n(g)$ by \textup{[\BookPlace{N013-s5}{N013}, Section 5]}. This uses the correlation matrix $C_{ij}=\Tr(\rho\,\bi_i\cdot\bi_j)/3$ of a physical state and a lower bound on its entropy deficit from linear tests. All claims about equality below refer to the relaxation.
+
+Let $\nu(\dd x)=\sqrt{4-x^2}\dd x/(2\pi)$ on $E=[-2,2]$. For a probability measure $\mu$ on $E$ let $h$ be the density of its absolutely continuous part relative to $\nu$. Define
+\begin{equation*}
+ I(\mu):=\int_E\frac{\dd\nu(x)}{1+2h(x)} .
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+For all $g\ge0$, $U_n(g)$ converges to the common value of the two scalar problems
+\begin{align}
+ U(g)&=b+\inf_{\substack{f\in C(E)\\ \int f\dd\nu=0}}
+ \left\{\frac1{16}\int f^2\dd\nu
+   +\frac32\max_{x\in E}\left(gx-\frac{f(x)}2+\frac{f(x)^2}{12}\right)\right\},
+ \label{eq:primal}\\
+ &=b+\max_{\mu\in\mathcal P(E)}
+ \left\{\frac{3g}2\int x\dd\mu(x)
+            +\frac9{16}\left(\frac1{I(\mu)}-3\right)\right\}.\label{eq:dual}
+\end{align}
+Near zero,
+\begin{equation}\label{eq:gap}
+ U(g)=b+\tfrac34 g^2+\tfrac5{12}g^4+O(g^6),\qquad
+ U(g)-\limsup_n P_n(g)=\tfrac{11}{12}g^4+O(g^6).
+\end{equation}
+In particular the relaxation fails to identify the pressure even for all sufficiently small positive $g$.
+\end{theorem}
+
+The variable $\mu$ is a dual variable for the relaxation. It has no asserted realization by the physical Gibbs states. The comparison uses the upper limiting pressure so that the strict gap requires no thermodynamic convergence assumption.
+
+\section{Spectral matrices and their entrywise squares}\label{sec:spectral}
+We give the concentration details since the term $T\circ T$ affects the upper bound. For a matrix $A$ write $A^{\circ2}=A\circ A$ and let $\mathbf1$ be the all-ones vector.
+
+\begin{lemma}\label{lem:spectral}
+The upper limit of $\|J\|_{\op}$ is at most two in probability, with uniformly bounded moments of each fixed positive order. For a bounded Lipschitz function $f$ on $\R$ and $F=f(J)$ one has
+\begin{equation}\label{eq:entries}
+ \tr F\longrightarrow\int f\dd\nu,\qquad
+ \max_{i,j}|F_{ij}-\delta_{ij}\textstyle\int f\dd\nu|\longrightarrow0
+\end{equation}
+in probability. When $\int f\dd\nu=0$ one additionally has
+\begin{equation}\label{eq:had}
+ \left\|F^{\circ2}-\left(\int f^2\dd\nu\right)
+                \frac{\mathbf1\mathbf1^{\mathsf T}}n\right\|_{\op}
+ \longrightarrow0
+\end{equation}
+in probability.
+\end{lemma}
+
+\begin{proof}
+We use the Gaussian tail bound $2\exp(-c u^2/L^2)$ at distance $u$ from the mean for an $L$-Lipschitz real function of a standard Gaussian vector. For completeness, center its exponential moment by an independent copy using Jensen. Interpolate the two Gaussian vectors $X,Y$ by $X_s=X\cos s+Y\sin s$ for $0\le s\le\pi/2$. Jensen applied to the integral of the derivative gives an exponential moment bound $\exp(\pi^2\lambda^2 L^2/8)$ at parameter $\lambda$, since $X_s'$ is standard and independent of $X_s$. Smooth approximation gives the general case.
+
+On the real unit sphere the centered Gaussian process $v^{\mathsf T}Jv$ has squared increments bounded by $4(1-(v^{\mathsf T}w)^2)/n$, at most those of $2v^{\mathsf T}X/\sqrt n$. Hence $\E\lambda_{\max}(J)\le2$. To check the comparison on a finite set, interpolate the two covariance matrices linearly and differentiate the expected log sum exponential divided by its positive scale. Gaussian integration by parts gives one quarter of the scale times the weighted mean difference of squared increments with the two softmax weights. Send the scale to infinity and then exhaust the sphere by finite nets. The same bound holds for $-J$. The map from the independent Gaussians to $J$ has Lipschitz constant $\sqrt{2/n}$ in Frobenius norm. The tail estimate proves the norm claims.
+
+The expected empirical law tends to $\nu$ by the trace moment argument. In a closed walk of length $k$ every contributing unoriented edge occurs at least twice. A walk on $v$ distinct vertices contributes at order $n^{v-1-k/2}$ after summing its labelings, so only trees traversing every edge twice survive. These require $k=2l$ and are counted up to order-of-discovery labeling by the Catalan number $\binom{2l}{l}/(l+1)$, by recording steps away from and toward the root. Each contributes one in the limit. These are the moments of $\nu$ by integration, and the norm tail estimate permits polynomial approximation on any larger compact interval. Permutation symmetry and diagonal sign conjugations give $\E F_{ij}=\delta_{ij}\E\tr F$. Spectral calculus is Lipschitz in Frobenius norm with constant $\operatorname{Lip}(f)$, by using an eigenbasis of each matrix on its respective side of the difference. Apply the Gaussian tail bound to all entries and take a union bound to obtain \eqref{eq:entries}.
+
+Now suppose $\int f\dd\nu=0$. Choose a deterministic $\delta_n\downarrow0$ such that the event $\mathcal G_n=\{\max_{ij}|F_{ij}|\le\delta_n\}$ has probability tending to one. For a fixed real unit vector $v$, on this event $v^{\mathsf T}F^{\circ2}v$ is Lipschitz in the independent Gaussians with constant at most $2\delta_n\sqrt{2/n}\operatorname{Lip}(f)$. Indeed the coefficient matrix $(v_i v_j)$ has Frobenius norm one. Extend this function from the event with the same Lipschitz constant by the infimum of cones, clipping the result to $[-\|f\|_\infty^2,\|f\|_\infty^2]$. This range holds on the event by compression of $F\otimes F$. The change in expectation is $o(1)$ uniformly over $v$. The Gaussian bound on a $1/4$-net of at most $9^n$ points proves
+\begin{equation*}
+ \|F^{\circ2}-\E F^{\circ2}\|_{\op}=o_{\mathbb P}(1),
+\end{equation*}
+since at any fixed tolerance the exponent is of order $n/\delta_n^2$, and one discards the common bad event just once. The mean has equal diagonal entries tending to zero, equal off-diagonal entries and row sums $\E\tr F^2\to\int f^2\dd\nu$. This proves \eqref{eq:had}.
+\end{proof}
+
+\section{Upper and lower comparisons}\label{sec:bounds}
+\begin{proof}[Proof of Theorem~\ref{thm:main} up to the expansion]
+\emph{Upper bound.}
+Take a centered bounded Lipschitz $f$ as in Lemma~\ref{lem:spectral} and set $s=\int f^2\dd\nu$. In \eqref{eq:psi} use $T=F-\diag(F)$, where $\diag$ retains the diagonal. Uniformly over the feasible $C$, this gives
+\begin{equation*}
+ \tfrac{3g}2\tr(JC)-\Psi(C)\le
+  \tfrac1{16}\tr T^2+
+ \tfrac32\tr\left(\left[gJ-\tfrac12 T+\tfrac1{12}(T^2-T^{\circ2})\right] C\right).
+\end{equation*}
+By the lemma, $T=F+o_{\mathbb P}(1)$ in operator norm and $T^{\circ2}\succeq-o_{\mathbb P}(1)I$. Since $C\succeq0$ and $\tr C=1$, the right side is bounded above by
+\begin{equation*}
+ \frac s{16}+\frac32\max_{x\in E}\left(gx-\frac{f(x)}2+\frac{f(x)^2}{12}\right)+o_{\mathbb P}(1)
+\end{equation*}
+by spectral calculus and the norm bound on $J$. The optimum above $b$ is between zero and $3g\|J\|_{\op}/2$, by using $C=I$ and $\Psi\ge0$. Thus we can take upper limits of the expectations. Uniform approximation on $E$ by Lipschitz functions with the same centering, extended constantly outside $E$, gives the upper bound by \eqref{eq:primal}.
+
+\smallskip
+\noindent\emph{Lower bound.}
+Let $h$ be a positive Lipschitz density on $E$ with $\int h\dd\nu=1$, extended constantly outside the interval. Set $H=h(J)$, $D=\diag(H)$ and $C=D^{-1/2}HD^{-1/2}$. Lemma~\ref{lem:spectral} gives $C=H+o_{\mathbb P}(1)$ in operator norm and $\delta:=\max_{i\ne j}|C_{ij}|\to0$ in probability. The matrix is feasible with probability tending to one. Use $C=I$ instead on the exceptional event.
+
+On the good event, replace $C$ by $H$ in \eqref{eq:psi} apart from the final term, which in absolute value is at most $\delta\tr T^2/8$ since $T$ has zero diagonal. The replacement costs $o_{\mathbb P}(1)$ uniformly for $\tr T^2$ bounded by a fixed constant. This restriction suffices, since the quadratic part is bounded above by $-\tr T^2/48$ by the diagonal condition and off-diagonal cap of $C$, and the linear term is bounded by $(3/4)\|C\|_{\op}\sqrt{\tr T^2}$. Here $\|C\|_{\op}$ is bounded in terms of the maximum and minimum of $h$. Relax the zero diagonal to $\tr T=0$ to obtain
+\begin{equation*}
+ \Psi(C)\le
+ \sup_{\tr T=0}\left\{\tfrac34\tr(TH)
+       -\tfrac1{16}\tr\big(T^2(I+2H)\big)\right\}
+       +o_{\mathbb P}(1).
+\end{equation*}
+In the eigenbasis of $H$ the off-diagonal entries of $T$ only decrease the objective. Completing the square in the diagonal entries gives the supremum
+\begin{equation*}
+ \frac9{16}\left(\tr(I+2H)-\frac1{\tr((I+2H)^{-1})}\right).
+\end{equation*}
+Indeed $T-3I$ must have normalized trace $-3$ and its least weighted square is attained by a scalar multiple of $(I+2H)^{-1}$. The spectral limits now give
+\begin{equation*}
+ \liminf_n U_n(g)\ge b+\frac{3g}2\int x h(x)\dd\nu(x)
+               +\frac9{16}\left(\frac1{I(h\nu)}-3\right).
+\end{equation*}
+The exceptional event has vanishing contribution by the norm estimate, and the optimum is nonnegative above $b$.
+
+Every $\mu=h\nu+\mu_s$ is a weak limit of positive Lipschitz densities times $\nu$ with converging $I$. Approximate $h$ in $L^1(\nu)$ by nonnegative Lipschitz functions of the same total integral. Approximate $\mu_s$ weakly by finite atomic measures of equal mass, then replace their atoms by Lipschitz bumps of that mass on intervals shrinking in diameter and with total $\nu$ measure tending to zero. This is possible even at the endpoints since $\nu$ has full support and no atoms. Each such addition changes $I$ by at most the total $\nu$ measure of the intervals. Finally mix in a vanishing fraction of the constant density one for strict positivity, using the Lipschitz bound on $y\mapsto(1+2y)^{-1}$ for $y\ge0$. This proves the lower bound by the supremum in \eqref{eq:dual}.
+
+\smallskip
+\noindent\emph{Equality of the two scalar problems.}
+Replace the maximum over $x$ in \eqref{eq:primal} by a maximum over $\mu\in\mathcal P(E)$ and denote the resulting objective above $b$ by $A(f,\mu)$. It is continuous affine in $\mu$ and convex in $f$. To interchange the infimum and maximum, let $c$ be larger than $\sup_\mu\inf_f A(f,\mu)$. By compactness there are finitely many centered continuous $f_i$ so that for each $\mu$ some $A(f_i,\mu)<c$. The compact convex set of vectors $(A(f_i,\mu))_i$ is disjoint from the orthant with all coordinates at least $c$. Strict separation gives nonnegative weights of sum one whose weighted objective is below $c$ uniformly. The same holds at the weighted average of $f_i$ by convexity. Sending $c$ down proves the interchange. The infimum of the continuous affine functions is upper semicontinuous in $\mu$, so the dual maximum is attained.
+
+For $\lambda=\nu+2\mu$ and centered $f$ one has
+\begin{equation*}
+ A(f,\mu)=\frac{3g}2\int x\dd\mu+\frac1{16}\int(f-3)^2\dd\lambda-\frac{27}{16}.
+\end{equation*}
+Since $\int(f-3)\dd\nu=-3$, the infimum of the squared integral is $9/\int(\mathrm d\nu/\mathrm d\lambda)^2\dd\lambda=9/I(\mu)$ by Cauchy--Schwarz. Equality in $L^2(\lambda)$ is attained by taking $f-3$ proportional to $\mathrm d\nu/\mathrm d\lambda$, and continuous approximants can be recentered by subtracting a constant tending to zero. This proves \eqref{eq:dual}, including the case with a singular part, and completes the limit proof.
+\end{proof}
+
+\section{The strict error near zero}\label{sec:gap}
+\begin{proof}[Proof of \eqref{eq:gap}]
+For small real $g$ choose $s=s(g)$ near zero so that
+\begin{equation*}
+ f(x)=3-\sqrt{9+s-12gx},\qquad \int f\dd\nu=0 .
+\end{equation*}
+The analytic implicit function theorem applies by the nonzero derivative in $s$ at the origin. By symmetry $s$ is even. Squaring yields
+\begin{equation*}
+ f=2gx+\tfrac16(f^2-s),\qquad s=\int f^2\dd\nu.
+\end{equation*}
+In \eqref{eq:primal} the quantity being maximized over $x$ is the constant $s/12$. To certify optimality, take the density $h=(f+c)/(6-2f)$ with $c$ chosen for $\int h\dd\nu=1$. This is positive for small $g$ since $c\to6$ and $f\to0$ uniformly. For this fixed measure $\mu=h\nu$, the derivative of $A(f,\mu)$ in every centered direction vanishes because $(1+2h)f-6h=-c$ is constant. Convexity proves minimality at this $f$. Since the maximum over $\mu$ also holds here, $U(g)=b+3s/16$.
+
+Expanding the fixed equation gives uniformly in $x\in E$,
+\begin{equation*}
+ f(x)=2gx+\tfrac23 g^2(x^2-1)+\tfrac49 g^3x(x^2-1)+O(g^4).
+\end{equation*}
+Using the semicircle moments of orders two and four, equal to one and two, and evenness, gives $s=4g^2+20g^4/9+O(g^6)$. Finally \textup{[\BookPlace{O022-s7}{O022}, Section 7]} proves the physical expansion $P_n(g)=b+3g^2/4-g^4/2+O(g^6+g^2/n)$ in these units. Subtraction proves \eqref{eq:gap}.
+\end{proof}
+
+This discrepancy already occurs in the region where the scalar pressure branch is known. The matrix relaxation uses only one family of linear tests with fixed time weights. Its strict gap does not decide whether adding nonlinear clipped fields, changing the time dependence or enforcing more representability constraints suffices.
+
+
+\end{document}

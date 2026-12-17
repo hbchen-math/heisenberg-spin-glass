@@ -1,0 +1,243 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\ad}{\mathop{\rm ad}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ci}{\mathrm i}
+\newcommand{\cut}{\mathrm{cut}}
+\title[Exponential spectral tails]{Exponential thermal spectral tails and comparison of quantum spin glasses in the cut norm}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O095}\par\smallskip
+{\raggedright\Large\bfseries Exponential thermal spectral tails and comparison of quantum spin glasses in the cut norm\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For spin glasses with Gaussian bonds and uniformly bounded row sums of variances we prove an exponential moment for the thermal spectral measure of a local observable. The estimate holds at every fixed inverse temperature. We delete the currently active sites at each stage of a nested commutator, expanding the Gibbs factors only in bonds touching those sites. The resulting factorial bound gives a power modulus in normalized cut norm for the pressure. We deduce an all-temperature comparison with a classical signed count and an elementary construction using permutations. The estimates concern finite systems and do not use existence of a thermodynamic limit.
+\par\endgroup\smallskip
+
+
+\section{A thermal moment bound}
+Let $W$ be a symmetric nonnegative $N$ by $N$ matrix with row sums at most one, including diagonal entries which may be ignored by the Hamiltonian. Write
+\begin{equation*}
+ H=H_W=\sum_{i<j}\sqrt{W_{ij}}\,g_{ij}V_{ij},
+ \qquad V_{ij}=\Sop_i\cdot\Sop_j,\qquad \Sop=\boldsymbol\sigma/2 ,
+\end{equation*}
+where $g_{ij}$ are independent standard real Gaussians and the spins are half the Pauli matrices. Write $\rho=e^{\beta H}/\Tr e^{\beta H}$, $\beta\ge0$, $H|a\rangle=E_a|a\rangle$, and $p_a=\langle a|\rho|a\rangle$. Put $\ad_H D=[H,D]$.
+
+\begin{theorem}\label{th:exp}
+There is a numerical $C$ such that for $L_\beta=C\exp(C\beta^2)$, any deterministic contraction $D$ supported on $k\ge1$ sites, and any integer $m\ge0$,
+\begin{equation}\label{eq:moment}
+ \left(\E\Tr\rho\,(\ad_H^m D)^*(\ad_H^m D)\right)^{1/2}
+ \le L_\beta^{m+k}m! .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:tail}
+ \E\sum_{a,b}p_a|\langle b|D|a\rangle|^2
+              e^{|E_a-E_b|/L_\beta}\le 2 e^{1/4} L_\beta^{2k}.
+\end{equation}
+The proof works for arbitrary deterministic Hermitian two-site contractions with zero partial trace at either endpoint, on a finite tensor product.
+\end{theorem}
+
+Here is the main point of the argument. After deleting $k$ sites, $r$ commutators with the deleted bonds introduce at most $r$ active sites for the next deletion. Spin insertions originating from the Gibbs weights are kept separately. If one also charged these insertions to the active set, the resulting bound would not close.
+
+\subsection{Words and their norm}
+For $I\subseteq\{1,\ldots,N\}$ let $H_I$ contain just the edges inside $I$, on the original full Hilbert space. Write $Z_I=\Tr e^{\beta H_I}$. Form an operator $P$ starting at the identity and composing the following linear maps in any fixed order.
+\begin{itemize}
+\item Exactly $m$ maps $\ad_{H_I}$.
+\item Finitely many left or right multiplications by deterministic contractions. Their combined support intersects $I$ in at most $k$ sites.
+\end{itemize}
+Let $Y$ be a product in any order of deterministic contractions of arbitrary support and factors $e^{v\beta H_I}$ with $v\ge0$ of total sum $1/2$. This entire product stays to the right of the operator $P$. Bound the norm
+\begin{equation*}
+ \left(\E Z_I^{-1}\|PY\|_{\HS}^2\right)^{1/2}
+\end{equation*}
+uniformly over such choices by $A_m(k)$, taking the supremum at fixed $N,W,\beta$ and over $I$. The number of deterministic factors is unrestricted. At fixed $N$ the bound $(2\|H_I\|_{\op})^m$ before disorder averaging, using Schatten H\"older on $Y$, gives finiteness. In particular $A_0(k)\le1$ and $A_m(0)=0$ for $m\ge1$.
+
+\begin{lemma}\label{le:step}
+For $m,k\ge1$ and numerical constants,
+\begin{equation}\label{eq:step}
+ A_m(k)\le \exp(C\beta^2 k)\sum_{r=1}^m
+       \binom mr C^r\sqrt{r!}\, k^{r/2} A_{m-r}(r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $S$ be the active support in $I$ and $I'=I\setminus S$. Write $H_I=H_{I'}+V$. The Gaussian variables in $V$ are independent of $H_{I'}$. Their edge variance weights sum to at most $k$. Furthermore $Z_I\ge Z_{I'}$ pointwise. Indeed the convex function $\Tr e^{\beta(H_{I'}+uV)}$ has derivative zero at zero since the deleted sites are tracial there and each term in $V$ has zero partial trace at a deleted site.
+
+Replace the denominator by $Z_{I'}$. Expand the $m$ commutators, choosing $r$ slots for $V$. The contribution with $r=0$ vanishes because all deterministic multipliers in $P$ have support disjoint from $I'$. Expand each chosen commutator as two signed multiplications. In $Y$ only, expand all Gibbs factors about $H_{I'}$ by the Duhamel formula. At total order $j$ their integration weights have sum $(\beta/2)^j/j!$ by the multinomial formula. The remaining factors still have total thermal length $1/2$ in units of $\beta$.
+
+Fix these times, placements and choices of multiplication sides. Put $q=r+j$. The random matrix to estimate, including $Z_{I'}^{-1/2}$, is of the form
+\begin{equation*}
+ \sum_{e_1,\ldots,e_q}\prod_{\ell=1}^q(\sqrt{W_{e_\ell}}g_{e_\ell})
+                  \,B_{e_1,\ldots,e_q},
+\end{equation*}
+where the indices range over deleted edges. Conditional on the retained disorder every coefficient is independent of all the displayed Gaussian variables. Its averaged squared Hilbert--Schmidt norm is at most $A_{m-r}(r)^2$. Indeed the surviving operator uses $m-r$ commutators with $H_{I'}$ and the $r$ new multipliers in $P$ each touch at most one site of $I'$. The other $j$ multipliers belong to $Y$ where there is no support restriction.
+
+Square the norm before summing in the deleted indices. For each of the $(2q-1)!!$ Gaussian pairings, each pair identifies one edge and its free sum contributes at most $k$. Cauchy--Schwarz in the retained disorder bounds the coefficient inner products by $A_{m-r}(r)^2$. Taking a square root gives
+\begin{equation*}
+ \sqrt{(2q-1)!!}\, k^{q/2} A_{m-r}(r) .
+\end{equation*}
+The argument includes pairings internal to either copy of the word. Now sum in $j$, using
+\begin{equation*}
+ \sqrt{(2(r+j)-1)!!}\le 2^{r+j}\sqrt{r!j!},
+ \qquad
+ \sum_{j\ge0}\frac{x^j}{\sqrt{j!}}\le\sqrt2 e^{x^2}.
+\end{equation*}
+The series converges in averaged norm and agrees almost surely with the finite-dimensional Duhamel expansion. Including $2^r$ multiplication choices and the binomial choices of the slots proves \eqref{eq:step}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exp}]
+Iterate \eqref{eq:step}. For an ordered composition $r_1+\cdots+r_p=m$ put $k_1=k$ and $k_j=r_{j-1}$ for $j>1$. After division by $m!$, its contribution is at most
+\begin{equation*}
+ C^m \exp\left(C\beta^2\sum_{j=1}^p k_j\right)
+ \prod_{j=1}^p\left(\frac{k_j^{r_j}}{r_j!}\right)^{1/2}
+ \le C^m\exp((C\beta^2+1/2)(k+m)).
+\end{equation*}
+Here $\sum k_j\le k+m$ and $k_j^{r_j}/r_j!\le e^{k_j}$. There are $2^{m-1}$ such compositions for $m\ge1$. Taking $P=\ad_H^m D$ and $Y=e^{\beta H/2}$ proves \eqref{eq:moment}. For clarity, to deduce \eqref{eq:tail} use $e^{|x|}\le2\cosh x$ and the even moments. The sum $\sum_{m\ge0}(m!)^2/(2m)!$ is finite since the successive ratios are $(m+1)/(4m+2)$. Enlarging $L_\beta$ in both statements by a factor of four absorbs this sum and gives the displayed constant.
+\end{proof}
+
+\section{The pressure in cut norm}
+For a real matrix $B$ define
+\begin{equation*}
+ \|B\|_{\cut}=\frac1N\max_{\epsilon_i,\eta_j\in\{-1,1\}}
+      \left|\sum_{i,j}B_{ij}\epsilon_i\eta_j\right|.
+\end{equation*}
+This is the normalized sign version of the cut norm. It is at most $\|B\|_{\op}$. The normalization is chosen for matrices with row sums at most one. Put $p_N(W,\beta)=N^{-1}\E\log\Tr e^{\beta H_W}$.
+
+\begin{theorem}\label{th:cut}
+Let $W,W'$ satisfy the assumptions of Section 1 and let $\delta=\|W-W'\|_{\cut}$. For any fixed $\beta>0$,
+\begin{equation}\label{eq:cut}
+ |p_N(W,\beta)-p_N(W',\beta)|
+ \le C_\beta\delta^{\alpha_\beta},
+ \qquad
+ \alpha_\beta=\frac{1}{1+\beta L_\beta}.
+\end{equation}
+At $\beta=0$ both pressures are $\log 2$ for qubits. The constants can be taken uniformly on compact intervals by using the largest inverse temperature in the exponent.
+\end{theorem}
+\begin{proof}
+We give the argument for qubits. For arbitrary real unit vectors $u_i,v_j$ and $g$ standard Gaussian on their span, one has
+\begin{equation*}
+ \E\operatorname{sign}(g\cdot u_i)\operatorname{sign}(g\cdot v_j)
+      =(2/\pi)\arcsin(u_i\cdot v_j).
+\end{equation*}
+Indeed the probability of different signs is the angle divided by $\pi$. Invert by expanding sine in an absolutely convergent series, using independent copies for powers. This gives
+\begin{equation}\label{eq:groth}
+ \left|\sum B_{ij}\langle u_i,v_j\rangle\right|
+ \le \sinh(\pi/2)\, N\|B\|_{\cut}.
+\end{equation}
+The estimate extends to vectors of norm at most one by orthogonal padding and to real parts of complex inner products by realification.
+
+Interpolate the variances on a line segment, writing $B=W-W'$ and $K=\beta H_{W'+tB}$, $\rho=e^K/\Tr e^K$. The Gaussian variance derivative gives
+\begin{equation*}
+ \partial_t p_N=\frac{\beta^2}{4N}\sum_{ij} B_{ij}\E
+ \left(\int_0^1\Tr(\rho^{1-u}V_{ij}\rho^u V_{ij})\,\dd u-(\Tr\rho V_{ij})^2\right).
+\end{equation*}
+Set $V_{ii}=3I/4$ so the diagonal cancels. The second term is a Gram matrix of tensor squares since $\Tr\rho V_{ij}$ is a Gram matrix of the vectors $(S_i^a\sqrt\rho)_a$. It is controlled by \eqref{eq:groth}.
+
+For the first term we use the Fourier truncation of \textup{[\BookPlace{O018}{O018}]}. In an eigenbasis, the logarithmic mean multiplying $|(V_{ij})_{ab}|^2$ is
+$\sqrt{p_a p_b}\,L(\beta(E_a-E_b))$ with $L(w)=\int_{-1/2}^{1/2}e^{uw}\,\dd u$. Multiply $L$ by an even smooth cutoff equal to one on $[-R,R]$ and zero outside $[-3R/2,3R/2]$, $R\ge1$, obtained by rescaling a fixed cutoff between zero and one. This function is the Fourier transform of a signed measure of total variation at most $C e^R$ by bounding the $L^1$ norms of the function and its second derivative by $C R e^{3R/4}$. At frequency $v$ the resulting matrix is
+\begin{equation*}
+ \Tr(\rho^{1/2+\ci v}V_{ij}\rho^{1/2-\ci v}V_{ij})
+   =\sum_{a,b}\langle S_i^a X_v S_i^b,S_j^a X_v S_j^b\rangle_{\HS},
+ \qquad X_v=\rho^{1/2-\ci v}.
+\end{equation*}
+The vectors have summed squared norm $9/16$. Thus \eqref{eq:groth} controls the truncated part by $CNe^R\delta$. The discarded part at each pair is at most $C L_\beta^4\exp(-R/(\beta L_\beta))$ in expectation by the arithmetic mean bound on the logarithmic mean and \eqref{eq:tail}. Since $\sum|B_{ij}|\le2N$, integration yields
+\begin{equation*}
+ |p_N(W,\beta)-p_N(W',\beta)|
+ \le C\beta^2\left(e^R\delta+L_\beta^4 e^{-R/(\beta L_\beta)}\right).
+\end{equation*}
+For $0<\delta<1$ choose $R=\max\{1,\log(1/\delta)/(1+1/(\beta L_\beta))\}$. The case $\delta\ge1$ follows by taking $R=1$, and zero cut distance gives identical matrices.
+\end{proof}
+
+\section{Finite signed counts}
+The comparison permits an elementary family of sparse inputs. Write $P_N=\mathbf1\mathbf1^{\mathsf T}/N$. For each $r\ge1$ choose $r$ permutations $\pi_s$ on $N$ letters. Put one undirected edge copy between $i$ and $\pi_s(i)$ for each $i,s$, keeping loops. The resulting degree is $d=2r$, counting loops twice. Write $W_G=A_G/d$ for the normalized adjacency.
+
+\begin{lemma}\label{le:perm}
+There is a deterministic construction, using polynomial space and at most $4^N$ times a polynomial in $N,r$ arithmetic operations, such that
+\begin{equation}\label{eq:perm}
+ \|W_G-P_N\|_{\cut}\le 12/\sqrt r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take uniform independent permutations. Fix signs $u_i,v_j$. Center $\sum_{i,s}u_i v_{\pi_s(i)}$ by its mean $r(\sum_i u_i)(\sum_i v_i)/N$. Call the result $Z$. Expose each permutation one image at a time. The conditional expectations for two possible next images differ by at most four, by coupling with a transposition. Thus $\E e^{t Z}\le e^{2rNt^2}$ by the bounded interval exponential inequality and iteration. This already gives existence by a union bound.
+
+For a rational computation put $b=1+1/\lceil\sqrt r\rceil$, $t=\log b$ and $S=\sum_{i,s}u_i v_{\pi_s(i)}$. Use the conditional expectation of the sum over all $4^N$ sign pairs of $b^{S-\lfloor\E S\rfloor}$. Its initial value is at most $4^N b e^{2rNt^2}$. At each step take an image minimizing the next conditional expectation. For each pair of signs it can be evaluated by a hypergeometric sum. Among the remaining positions of positive $u_i$ the number assigned a positive $v_j$ has the hypergeometric law from the remaining signs. This number and the counts determine the contribution of the remaining positions. Independent permutations multiply the expectations. Rational numbers used in these sums have polynomial bit length by clearing denominators with powers of the numerator and denominator of $b$ and $(N!)^r$. Both signs of $Z$ are tested. Hence at the end
+\begin{equation*}
+ |Z|\le (N\log 4+t+2rNt^2)/t\le12 N\sqrt r ,
+\end{equation*}
+using $1/(3\sqrt r)\le t\le1/\sqrt r$. The transpose satisfies the same bound. Averaging the two orientations and dividing by $rN$ gives \eqref{eq:perm}.
+\end{proof}
+
+For a signing $\epsilon$ of the edge copies and a word $w$ of edges let $\pi_w$ be the product of their transpositions, with a loop giving the identity, and let $c(w)$ be the number of cycles, including fixed points. Put
+\begin{equation}\label{eq:M}
+ M_k(G,\epsilon)=\sum_{\ell=0}^k\binom{k}{\ell}(Nd)^{-\ell}
+  \sum_{w\in E(G)^\ell}2^{c(w)-N}\prod_{e\text{ in }w}\epsilon_e .
+\end{equation}
+Use all occurrences in the product. Denote its upper median over signings by $m_k(G)$.
+
+\begin{corollary}\label{co:formula}
+For graphs as in Lemma~\ref{le:perm} and $k=\lfloor N\beta\sqrt{2r}/2\rfloor$ we have
+\begin{equation}\label{eq:rate}
+ \left|p_N(P_N,\beta)-\log2-\frac1N\log m_k(G)\right|
+ \le C_\beta\left(r^{-\alpha_\beta/2}+N^{-1/2}\right).
+\end{equation}
+Thus taking $r\to\infty$ arbitrarily slowly with $N$ gives the same upper and lower size limits as for the fully connected quantum pressure.
+\end{corollary}
+\begin{proof}
+For completeness the finite count argument of \textup{[\BookPlace{O018}{O018}]} is as follows. On edge $e$ denote the tensor swap by $U_e$. For a nonloop $V_e=U_e/2-I/4$. The identity
+\begin{equation*}
+ M_k=2^{-N}\Tr\left(I+\frac1{Nd}\sum_e\epsilon_e U_e\right)^k
+\end{equation*}
+follows by counting the binary configurations fixed by $\pi_w$. In particular the underlying matrix has spectrum in $[1/2,3/2]$. Set $H'=(2\sqrt d)^{-1}\sum_e\epsilon_e U_e$. The expected pressure for $H'$ is unchanged by removing loops and subtracting the centered random scalar for the nonloops. Replacing each sign by a Gaussian and matching the first three moments costs at most $100\beta^4/d$ per site altogether. Indeed the fourth derivative of a log trace along a Hermitian direction $D$ is at most $26\|D\|_{\op}^4$ in absolute value by ordered trace differentiation and Schatten H\"older. The Gaussian variances aggregate exactly to $W_G$ off the diagonal.
+
+The even moment expansion gives $\E\|H'\|_{\op}^{2N}\le 2^N(2N-1)!!(N/8)^N$ by pairing the letters of words with even multiplicities, so $\E\|H'\|_{\op}^2\le N^2$. For $|z|\le1/2$ use $|\log(1+z)|\le\log 2$ and $0\le z-\log(1+z)\le z^2$. The expected logarithm of the count divided by $N$, plus $\log 2$, differs from the pressure of $H'$ by at most $2\beta/\sqrt d+(\log2)/N$. Finally changing a sign changes $N^{-1}\log M_k$ by at most $4k/(N^2 d)$ by eigenvalue perturbation. The variance bound for independent signs and the half-mass property of the median give an additional error at most $2\beta/\sqrt N$. Apply Theorem~\ref{th:cut}.
+\end{proof}
+
+\subsection{A supremum using only finite counts}
+Here is a version without a size limit on the right, conditional on the one-sided size estimate of \textup{[\BookPlace{O092}{O092}]}. For a specified $\beta$ fix any positive integer $B\ge\beta$. That estimate supplies a recursive $K(B,j)$ for which $p_N(P_N,\beta)\le p(\beta)+2^{-j}$ for all $N\ge K(B,j)$. For $r,j\ge1$ choose any
+\begin{equation*}
+ N_{r,j}\ge\max\{K(B,j),j,r,2\}.
+\end{equation*}
+At this size take the graph of Lemma~\ref{le:perm} and the length of Corollary~\ref{co:formula}. Then
+\begin{equation}\label{eq:sup}
+ p(\beta)=\log 2+\sup_{r,j,R\ge1}
+ \left\{\frac{\log m_k(G)}{N_{r,j}}-2^{-j}-E(B,N_{r,j},r,R)\right\},
+\end{equation}
+where $r,j,R$ are integers and a deliberately loose elementary penalty is
+\begin{equation*}
+ E(B,N,r,R)=10^6 B^2\left(\frac{e^R}{\sqrt r}+\frac1R\right)
+ +\frac{100B^4}{2r}+\frac{2B}{\sqrt{2r}}+\frac{2B}{\sqrt N}+\frac1N .
+\end{equation*}
+To verify the explicit constant, in the Fourier proof take the cutoff on $R\le |w|\le 3R/2$ equal to $1-3x^2+2x^3$ with $x=2(|w|/R-1)$. Its first and second derivatives are bounded by $3/R$ and $24/R^2$. The $L^1$ norms of the truncated $L$ and its second derivative sum to at most $100 R e^{3R/4}$. Fourier inversion on $|v|\le1$ and the second derivative bound on $|v|>1$ give total variation at most $200 e^R$. For the discarded tail, the logarithmic mean of two weights is at most their sum divided by $R$ when their log ratio has modulus above $R$. This costs at most $2/R$ per pair. Inserting these bounds and \eqref{eq:perm} in the derivative estimate, with $\sinh(\pi/2)<3$, proves the asserted penalty. Each member is therefore a lower bound. Equality follows by sending $j,R$ to infinity with $r\ge e^{4R}$ using \eqref{eq:rate} and size convergence. At a length threshold either neighboring integer can be used at the cost already allowed for rounding.
+
+The finite graph and its count can be computed in polynomial space by enumerating the words one at a time and using binary search over the numerator for the median. This statement concerns complexity in the chosen finite sizes. The threshold $K$ can be extremely large. The degree error in \eqref{eq:rate} controls comparison to the quantum pressure at that same size. It gives no modulus of convergence in $N$.
+
+
+\end{document}

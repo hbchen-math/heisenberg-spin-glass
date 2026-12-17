@@ -1,0 +1,332 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\s}{\boldsymbol{\sigma}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\sech}{sech}
+\title{Gaussian averaging of the thermal Hessian\\ for a single Pauli spin}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A065}\par\smallskip
+{\raggedright\Large\bfseries Gaussian averaging of the thermal Hessian for a single Pauli spin\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At a single fixed field the free-spin thermal Hessian need not be
+bounded by the average of squared static susceptibilities. We prove
+the comparison after averaging against any centered isotropic Gaussian
+field. The squared transverse susceptibility alone suffices. The proof
+uses a Neumann operator on a variable interval and a weighted
+integration in the logarithm of the field radius. We also give an
+explicit remainder for non-Gaussian field laws.
+\par\endgroup\smallskip
+
+\section{Comparison}
+
+Use the scalar Pauli payoff $\phi(z,h)=\log Z(z,h)$ in the normalization
+of \textup{[\BookPlace{A144}{A144}]}. In the unit-circle trace, each pair carries coefficient
+$z(t-s)/2$ and equal Pauli marks summed over the three axes. Gaps of
+length $a$ carry $e^{a h\cdot\s}$. Thus $\phi(0,h)=\log(2\cosh|h|)$.
+The derivative $D_f$ is with respect to $z$, without scaling by the
+coupling. Write $\|f\|_{\T}$ for the norm in $L^2(\T)$ on the circle
+$\T=\R/\mathbb Z$ of unit length.
+
+\begin{theorem}\label{main}
+Let $H$ be a centered isotropic Gaussian vector in $\R^3$ of any
+variance, or a scale mixture of such vectors. For each nonzero real
+even $f\in L^2(\T)$ of mean zero,
+\begin{equation}\label{cmp}
+ \E D_f^2\phi(0,H)
+  <\E\left[\left(\frac{\tanh|H|}{|H|}\right)^2\right]\|f\|_{\T}^2
+  \le\tfrac12\E\Tr\big[(\nabla_h^2\phi(0,H))^2\big]\|f\|_{\T}^2 .
+\end{equation}
+Use the continuous value one at zero.
+\end{theorem}
+The second inequality follows from the two transverse eigenvalues
+$\tanh r/r$ at $r=|H|$. The first inequality would be false for a
+uniformly oriented field of arbitrary deterministic radius, even if
+the right side were enlarged to the last expression in \eqref{cmp},
+by \textup{[\BookPlace{A144-t1.1}{A144}, Theorem 1.1]}. The averaging is therefore essential
+here.
+
+\subsection{Setup}
+For $r>0$ put
+\[
+ T=\tanh r,\qquad S=\sech r,\qquad k(x)=S\cosh(r-x),\qquad
+ l(x)=S\sinh(r-x).
+\]
+Functions on $[0,r]$ have unweighted inner product and norm
+$\ip{\cdot}{\cdot},\|\cdot\|$. Write
+$F(x)=f(x/(2r))$ there, so $\int F=0$ and
+$\|F\|^2=r\|f\|_{\T}^2$. With $d=|x-y|$ and $M=\max(x,y)$ set
+\begin{equation}\label{kernel}
+ K(x,y)=\tfrac12\big(dk(d)-(x+y)k(x+y)\big)
+             +d k(M)+rS^2\sinh x\sinh y .
+\end{equation}
+The four-mark identity in \textup{[\BookPlace{A144-s1}{A144}, Section 1]}, in its
+mean-zero form, gives
+\begin{equation}\label{defect}
+ \mathcal E_r:=\ip{F}{(K-T^2I)F}
+ =r^3\left(D_f^2\phi(0,r e_3)-(T/r)^2\|f\|_{\T}^2\right).
+\end{equation}
+In particular a radial density proportional to $r^2w(r)$ calls for
+integration of $\mathcal E_r$ against $w(r)\dd\log r$.
+
+\section{Finite-interval identity}
+
+Let $u-u''=F$ with $u'(0)=u'(r)=0$, $V=u'$, $\mu=u(0)$ and
+$JV(x)=\int_0^x V(y)\dd y$. In this section a prime differentiates
+in $x$. A dot indicates $\partial_{\log r}$ with $f$ fixed.
+
+\begin{lemma}\label{identity}
+Define $C=\ip{2x k-l-rS}{V}$. Then
+\begin{align}
+ \mathcal E_r={}&-S(2-S)\|JV\|^2-(1+2T^2)\|V\|^2-T^2\|V'\|^2
+       -2\ip{kV}{V} \notag\\
+ &+\iint_{[0,r]^2}\big(2d k(M)+l(M)-dS\big)V(x)V(y)\dd x\dd y+2\mu C,
+       \label{eq:trans}\\
+ \dot\mu={}&-2\ip{l}{V}/T, \qquad
+ 2C=T\ddot\mu-(T-2rS^2)\dot\mu
+             +2rS\ip{2S\cosh x-1}{V} .\label{eq:mixed}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $Qv(x)=v'(x)+\int_x^r v(y)\dd y$, so that
+$Q$ acts by duality against $JV-V'$ since $V(0)=V(r)=0$.
+We have $F=\mu+JV-V'$, $\ip{r-x}{V}=-r\mu$, and
+\begin{equation}\label{fnorm}
+ \|F\|^2=-r\mu^2+\|JV\|^2+2\|V\|^2+\|V'\|^2.
+\end{equation}
+The kernel on $x<y$ is
+$y\sinh x\, l(y)-x\cosh x\, k(y)+(y-x)k(y)+rS^2\sinh x\sinh y$.
+Integrating and differentiating these terms gives
+\[
+ Q_x K(x,y)=
+ \begin{cases}
+  1-S-2\cosh x\, k(y)+(y-x)^2k(y)/2,&x<y,\\
+  2\sinh y\, l(x)+2k(x)-S,&x>y.
+ \end{cases}
+\]
+The jump in $y$ across $y=x$ is $-1-2k(x)$. Thus in distributions
+\[
+ Q_yQ_x K=(1-2S)(r-M)+2d k(M)+l(M)-dS-(1+2k(x))\delta_{x=y}.
+\]
+Also, with $\mathbf 1$ the constant function,
+\begin{align*}
+ K\mathbf 1&=x^2k/2-xl-rS^2\sinh x+1-S,\\
+ QK\mathbf 1&=2xk-l-rS+(1-S)(r-x),\qquad
+ \ip{\mathbf 1}{K\mathbf 1}=r(1-S)^2.
+\end{align*}
+In the quadratic form the terms proportional to $\mu^2$ combine to
+$r\mu^2((1-S)^2-2(1-S))=-rT^2\mu^2$. The kernel $r-M$ gives
+$\|JV\|^2$. Subtracting $T^2$ times \eqref{fnorm} proves
+\eqref{eq:trans}.
+
+For the mixed identities, $Qk=0$ yields $\ip{k}{F}=T\mu$. Put
+$\rho=xl+rS^2\sinh x$ and $\eta=\ip{\rho}{F}$. Under $x=rs$ with
+$s$ fixed, $\dot k=-\rho$ and
+$\ddot k=(1-2rT)\dot k+(x^2-2rx)k$. Differentiating the integrals
+after the change of variables, including the factor $r$, gives
+\begin{align*}
+ \eta&=(T-rS^2)\mu-T\dot\mu,\\
+ -\dot\eta/2&=\ip{(rT-1)\rho+(x^2/2-rx)k}{F}.
+\end{align*}
+Now $Q\rho=2l$ and $\int\rho=T-rS^2$. Evaluating $\eta$ on
+$F=\mu+JV-V'$ proves the first mixed identity. Applying $Q$ to the
+test function in the second line gives $2xk-l-2rS^2\cosh x$.
+Its integral before applying $Q$ is $-r^2S^2T$, as one can also
+see by setting $f=1$ in the identities for $\eta$. Consequently
+\[
+ -\dot\eta/2=-r^2S^2T\mu + C -rS\ip{2S\cosh x-1}{V}.
+\]
+Differentiating the first line for $\eta$ finishes \eqref{eq:mixed}.
+\end{proof}
+
+\section{A uniform estimate}
+Set $\gamma=rS^2/T$, $D=19/8$ and
+\[
+ \delta=\frac{T\,r}{3}\left(r^2S^2+\frac{171}{16}\gamma^2\right).
+\]
+
+\begin{lemma}\label{bound}
+For nonzero mean-zero $f$,
+\begin{equation}\label{uniform}
+ \mathcal E_r <
+ T\left(\mu\ddot\mu-(1-2\gamma)\mu\dot\mu
+        -(D-1)\dot\mu^2
+        -(r^2S^2+171\gamma^2/16)\mu^2\right)\qquad(r>0).
+\end{equation}
+In fact the right side minus $\mathcal E_r$ is at least
+$S(2-S)\|JV\|^2$.
+\end{lemma}
+\begin{proof}
+The ordinary kernel in \eqref{eq:trans} is nonnegative, since
+$k(M)\ge S$ and $l(M)\ge0$. Its row integral minus $2k(x)$ is
+\[
+ (x^2+1)k(x)+xl(x)-3S-\tfrac S2(x^2+(r-x)^2)
+ \le 3/e-5S/2.
+\]
+Indeed $k(x)=e^{-x}+Se^{-r}\sinh x$ and
+$l(x)=e^{-x}-Se^{-r}\cosh x$. Use
+$(x^2+x+1)e^{-x}\le3/e$ and $e^{-r}\sinh x\le1/2$.
+By $2V(x)V(y)\le V(x)^2+V(y)^2$ the resulting coefficient of
+$-\|V\|^2$ is bounded below by
+$k_*=3-3/e+S(5/2-2S)$.
+
+Write $R=2S\cosh x-1$. Since $\mu=-\ip{r-x}{V}/r$,
+\[
+ 2rS\mu\ip{R}{V}\le A\|V\|^2,\qquad
+ A=S\big(1.08\,r^2-2(1-S)\big).
+\]
+Here $-2\ip{a}{V}\ip{b}{V}\le
+ (\|a\|\|b\|-\ip{a}{b})\|V\|^2$, by the two-dimensional eigenvalue
+formula. Take $a=r-x$, $b=R$, and use $|R|\le1$,
+$\ip{a}{b}=2(1-S)-r^2/2$, and $1/\sqrt 3+1/2<1.08$.
+The same formula for $\mu$ gives $\mu^2\le r\|V\|^2/3$.
+
+Finally \eqref{eq:mixed} and integration by parts yield
+\[
+ \|V\|^2\ge T d_1\dot\mu^2,\qquad
+ T^2\|V'\|^2\ge T d_2\dot\mu^2,\qquad
+ d_1=\frac{T}{2(T-rS^2)},\quad
+ d_2=\frac{T^3}{2(T+rS^2-2T^2/r)} .
+\]
+For these two estimates use respectively $\|l\|^2=(T-rS^2)/2$
+and $\ip{l}{V}=\ip{k-T/r}{V'}$ with
+$\|k-T/r\|^2=(T+rS^2-2T^2/r)/2$.
+The result follows if
+\begin{equation}\label{nums}
+ k_*-A-\delta>0,\qquad
+ (k_*-A-\delta)/2+d_2>11/8 ,
+\end{equation}
+as $d_1\ge1/2$ and $\|JV\|>0$ for nonzero mean-zero $f$.
+
+Here are details verifying \eqref{nums}. All decimals are rational.
+On $0<r\le2$, $S\in[.265,1]$ gives $k_*>2.39$. The inequalities
+$S\le(1+r^2/2)^{-1}$ and $T\ge rS$ imply
+\[
+ r^2 S^2\le1/2,\qquad r^2S^3\le8/27,\qquad
+ \delta\le\frac{r^3S^2}{3}+\frac{57}{16}r^2S^3<1.39 .
+\]
+Also $A\le.72$ on $r\le1$. On $[1,2]$, $r^2S$ is increasing,
+$S\in[.265,.649]$ and $S(2)<.266$, giving $A<.77$.
+To bound $d_2$ note that
+\[
+ |k(x)-k(y)|\le\frac{T}{2r}|(r-x)^2-(r-y)^2|.
+\]
+This follows by integration from
+$l(x)\le T(r-x)/r$. The variance formula as a double integral of
+squared differences gives $\|k-T/r\|^2\le T^2 r^3/45$.
+Thus $d_2\ge45T/(4r^3)\ge45\tanh(2)/32>1.35$.
+
+On each remaining interval $[a,b]$ the following table gives lower
+bounds in the $k_*,d_2$ columns and upper bounds in the $A,\delta$
+columns.
+\[
+\begin{array}{cc|rrrr}
+ a& b & k_* & A &\delta& d_2\\ \hline
+ 2&2.5&2.25&.93&.46&1.23\\
+ 2.5&3&2.12&.93&.24&1.18\\
+ 3&4&1.98&.90&.13&.93\\
+ 4&5&1.92&.61&.04&.82\\
+ 5&6&1.90&.36&.01&.74\\
+ 6&7&1.90&.19&.002&.69\\
+ 7&\infty&1.89&.10&.001&.49
+\end{array}
+\]
+For reproducibility put $S_a=\sech a$, $T_a=\tanh a$ and
+$S_\infty=0$. The four bounds before rounding are
+\begin{align*}
+ k_*&\ge3-3/e+S_b(5/2-2S_b),\\
+ A&\le1.08\,m_a-2S_b(1-S_b),\quad
+ m_a=\begin{cases}1.11,&a=2,\\a^2 S_a,&a\ge2.5,\end{cases}\\
+ \delta&\le a^3 S_a^2/3+(57/16)a^2 S_a^3,\qquad
+ d_2\ge \frac{T_a^2}{2(1+aS_a^2/T_a-2T_a/b)} .
+\end{align*}
+Indeed $r^2S$ decreases for $r\ge2.5$ and is everywhere bounded by
+$1/(1/2+1/\sqrt 6)<1.11$ from the quartic Taylor lower bound on
+$\cosh r$. Both $r^3S^2$ and $r^2S^3$ decrease on $[2,\infty)$.
+The displayed roundings follow, for example, by using
+$1.648721270700<\sqrt e<1.648721270701$ from the exponential series
+and the half-integer endpoints. Each row implies \eqref{nums}.
+\end{proof}
+
+\section{Integration over the field}
+
+\begin{proposition}\label{weight}
+Suppose $w(r)=e^{-U(r^2)}$ with $U\in C^2([0,\infty))$,
+$U',U''$ of at most polynomial growth and $w$ of at least exponential
+decay at infinity. Write $a=-\dot w/w$, $G=wT$. For $f$ as in
+Lemma~\ref{bound},
+\begin{align}
+ \int_0^\infty w\,\mathcal E_r\dd\log r
+ &\le -\int_0^\infty wS(2-S)\|JV\|^2\dd\log r\notag\\
+ &\quad+\int_0^\infty G\left[
+     -\frac{19}{8}\left(\dot\mu-\frac{6a}{19}\mu\right)^2
+     -\frac{(a-57\gamma/2)^2}{76}\mu^2
+     +r^4 U''(r^2)\mu^2\right]\dd\log r .
+ \label{weighted}
+\end{align}
+In particular the first inequality in \eqref{cmp} holds for an
+isotropic field with radial density proportional to $r^2 w(r)$
+whenever $U$ is concave.
+\end{proposition}
+\begin{proof}
+First integrate $G\mu\ddot\mu$ by parts. Since
+$\dot G/G=-a+\gamma$, the first three terms of \eqref{uniform}
+give the integral against $G\dd\log r$ of
+$-D\dot\mu^2+(a-1+\gamma)\mu\dot\mu$.
+Complete the square with $\dot\mu-6a\mu/19$ and integrate the
+remaining $(-a/2-1+\gamma)\mu\dot\mu$ by parts. The coefficient of
+$\mu^2$ produced, including the square completion, is
+\[
+ -a^2/76+3a\gamma/4+
+ \tfrac12(\gamma-\gamma^2-\dot\gamma)+\tfrac14(\dot a-2a).
+\]
+Now $\dot\gamma=\gamma(1-2rT-\gamma)$ and
+$\dot a-2a=4r^4 U''(r^2)$. Subtracting
+$r^2S^2+171\gamma^2/16$ gives exactly \eqref{weighted}.
+The integrations by parts are valid also for $L^2$ input, since
+$\mu=(r/T)\int_0^1 k(rs)f(s/2)\dd s$ and its first two logarithmic
+derivatives have polynomial growth at infinity and are $O(r^2)$ at
+zero by the mean-zero condition. The finite-interval operator
+estimates also give at most polynomial growth for all norm terms
+at infinity and $\|JV\|\le r\|V\|\le r\|F\|$ near zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{weight} with $U(y)=y/(2\sigma^2)$ for
+a Gaussian of component variance $\sigma^2>0$.
+The first term in \eqref{weighted} is strictly negative. At zero
+field the kernel in \textup{[\BookPlace{A144-s1}{A144}, Section 1]} reduces on mean-zero
+functions to $-6\min(t,s)$ on $[0,1/2]$, a nonpositive quadratic
+form. This covers the degenerate Gaussian. Taking mixtures is
+legitimate by the uniform boundedness of the four-mark formula and
+of the transverse susceptibility.
+\end{proof}
+
+This argument addresses one expected terminal second derivative
+at a free input. A nonzero bath changes the kernel in \eqref{kernel}.
+Mass tilts of a Gaussian recursion also change $w$ and produce an
+additional positive conditional variance. Neither effect is covered
+by Theorem~\ref{main}.
+
+
+\end{document}

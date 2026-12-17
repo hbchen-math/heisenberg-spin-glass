@@ -1,0 +1,397 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\title[Normal directions and the path endpoint]{An endpoint identity for coupled one-spin bounds and unrestricted local paths in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A108}\par\smallskip
+{\raggedright\Large\bfseries An endpoint identity for coupled one-spin bounds and unrestricted local paths in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove a sufficient sign condition for a field path depending
+on the whole real thermal kernel. The error from its last mass
+is bounded by a projection of a unit normal to the physical
+kernel domain, independently of the sensitivity of the endpoint.
+For every scalar candidate with positive overlap endpoint, this
+error is controlled in a neighborhood for any prescribed last
+mass below one. We give finite certificates for these neighborhoods,
+a loss bound valid even when the sign condition fails, and a
+local extension of the pressure equality test.
+\par\endgroup\smallskip
+
+
+\section{Coupled maps}
+Use the model, the one-spin action $\cW_T(B,P)$ and the
+domain $\cK_1$ of \textup{[\BookPlace{A040-s1}{A040}, Section 1]}, with Pauli normalization
+$g=\beta/4$, $T=g^2$ and ordinary trace. Thus
+\[
+ p_N(g)=\frac1N\E\log\Tr\exp\left(\frac g{\sqrt N}
+           \sum_{i<j}G_{ij}\s_i\cdot\s_j\right),
+\]
+where $G_{ij}$ are independent standard real Gaussians.
+Let $\cE$ be real symmetric even thermal kernels in $L^2(0,1)$,
+and $\cB$ real symmetric matrix paths in $L^2(0,1)$.
+We write $\ip\cdot\cdot$ for both integrated Frobenius
+pairings, $:$ for the matrix pairing, and $E$ for the
+isometric embedding as constant thermal kernels, so $E^*M=\bar M$.
+The norms are $\|\cdot\|$ on either function space and $|\cdot|$
+on matrices.
+
+For a real positive symmetric matrix measure $\mu$ of mass
+at most $I_3$, let
+\[
+ B(t)=\int_{[0,\infty)}
+   \frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)}
+               \,\mu(\dd\omega).
+\]
+These kernels form the compact convex set $\cK_1$.
+For $B\in\cK_1$ use its normal cone and a number in $[0,1]$,
+\begin{align}
+ N(B)&=\{M\in\cE:\ \ip M{B'-B}\le0\text{ for every }B'\in\cK_1\},
+ \nonumber\\
+ \rho(B)&=1-\max_{\substack{M\in N(B)\\ \|M\|\le1}}|\bar M|^2 .
+ \label{eq:rho}
+\end{align}
+The maximum exists by weak compactness and the finite-dimensional
+range of $E^*$. Notice that $\rho$ is lower semicontinuous.
+For $B_j\to B$ take a weakly convergent subsequence of maximizing
+normals. Its limit belongs to the unit ball of $N(B)$ and the
+averages converge.
+
+Let $B\mapsto P(B)$ be a family of positive nondecreasing paths
+with endpoint $D(B)$, all constant on $[u_*,1)$ for some
+$u_*<1$. Use right-continuous versions. Assume $P:\cE\to\cB$
+is $C^1$ on a neighborhood of $\cK_1$, with the path
+constraints required only on $\cK_1$. We can use as target
+the closed subspace of paths constant after $u_*$ by projecting
+there. Set
+\[
+ W(B)=B+ED(B),\qquad L=\D W(B),\qquad A=\D P(B).
+\]
+Assume throughout the domain
+\begin{equation}\label{eq:lip}
+                  L\text{ is invertible},\qquad
+               \|\Gamma\|_{\op}\le1,\qquad \Gamma=A L^{-1}.
+\end{equation}
+Here $D$ is defined off the domain as the average over
+$[u_*,1)$, so $L=\id+E\D D$. For each $B$ choose
+$0\le u(B)\le u_*$ such that $P(B)$ and every vector in
+the range of $A$ are constant on $[u(B),1)$.
+A local common last mass suffices. No continuity of $u$
+is required.
+
+\begin{theorem}\label{thm:graph}
+If
+\begin{equation}\label{eq:allow}
+                  u(B)\le\rho(B)\qquad(B\in\cK_1),
+\end{equation}
+then at every $g>0$,
+\[
+ \limsup_N p_N(g)\le
+             \max_{B\in\cK_1}\cW_T(B,P(B)).
+\]
+Here $\cW_T(B,P)=\Psi(T(B+ED),TP)
+ -T(\|B+ED\|^2-\|P\|^2)/4$, with $\Psi$ the one-spin
+Gaussian log recursion and terminal raw pair coefficient
+$TB/2$ as in \textup{[\BookPlace{A040}{A040}]}. The same intermediate upper estimate
+as \textup{[\BookPlace{A068-s2}{A068}, Section 2]} holds. If \eqref{eq:allow} fails,
+one may still add to the right side the explicit error
+\begin{equation}\label{eq:error}
+ \frac T4\sup_{B\in\cK_1}
+      C(B)^2\,\frac{(u(B)-\rho(B))_+}{1-u(B)},\qquad
+ C(B)=\|L\|_{\op}(\sqrt3+\|W(B)\|)
+          +\|A\|_{\op}(1+\|P(B)\|).
+\end{equation}
+\end{theorem}
+
+\section{The endpoint identity}
+Fix $B$ and write $u=u(B)$. Define the bounded linear map
+$e:\cB\to\operatorname{Sym}_3$ by averaging over $[u,1)$.
+Its adjoint satisfies
+\[
+       e^*V=\frac{\one_{[u,1)}}{1-u}V,\qquad eA=\D D.
+\]
+For $X\in\cE$, $Q\in\cB$ assume $Q$ is constant on
+$[u,1)$ and $X-EeQ\in\cK_1$. Set
+\begin{equation}\label{eq:data}
+ n=X-W(B),\qquad r=Q-P(B),\qquad
+ M=L^*n-A^*r,\qquad z=r-e^*\bar M.
+\end{equation}
+
+\begin{lemma}\label{lem:id}
+If $M\in N(B)$, then
+\begin{align}
+ \|n\|^2-\|r\|^2
+   &=2\ip M{X-EeQ-B}
+       -\|M\|^2+\frac{|\bar M|^2}{1-u}
+       -\big(\|z\|^2-\|\Gamma^*z\|^2\big)\nonumber\\
+   &\le\frac{u-\rho(B)}{1-u}\|M\|^2
+       -(1-\|\Gamma\|_{\op}^2)\|z\|^2 .\label{eq:id}
+\end{align}
+\end{lemma}
+\begin{proof}
+From $L=\id+EeA$ and $\Gamma=AL^{-1}$ one has
+$L^{-1}=\id-Ee\Gamma$. Consequently
+\[
+ n=L^{-*}M+\Gamma^*r=M+\Gamma^*(r-e^*\bar M).
+\]
+Now use
+$\|n\|^2=2\ip Mn-\|M\|^2+\|n-M\|^2$
+and $n-Eer=X-EeQ-B$. The two remaining terms
+$2\ip{e^*\bar M}r-\|r\|^2$ equal
+$|\bar M|^2/(1-u)-\|z\|^2$.
+This proves the identity. Normality gives the inequality.
+\end{proof}
+
+The identity needs no positivity of a derivative of the
+covariance path. The quantity $\Gamma$ is its derivative
+in the total thermal coordinates, obtained by a local
+change of variables.
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+First take a common grid of positive masses with first point
+$p>0$, using zero paths below $p$. The interpolation of
+\textup{[\BookPlace{A040-s2}{A040}, Sections 2--3]} maximizes over $B$ the tested
+pressure at bond variance $s/N$, total input $kW(B)$,
+path $kP(B)$, minus $k(\|W\|^2-\|P\|^2)/4$, where $k=T-s$.
+Let $X+\ii Y$ and $Q$ be the corresponding thermal and cut
+responses in that proof. On a final portion of the grid with
+no further increments the conditional spin mean is constant.
+Thus $Q$ is constant on the final plateau of the trial path.
+Also $X-EeQ$ is physical with matrix mass at most $I-eQ$.
+The first differential of the quantity being maximized in
+the direction $B'-B$, times $2/k$ at fixed tests, is
+$\ip M{B'-B}$ by the field derivative there. This gives
+$M\in N(B)$. At almost every $s$ the derivative of the
+envelope, times four, is at most
+\[
+ \|n\|^2-\|r\|^2-\|Y\|^2
+       -\int_0^1(b_v-|Q_v|^2)\dd v+o_N(1),
+\]
+where $b_v\ge|Q_v|^2$ is the conditional two-copy second moment
+in \textup{[\BookPlace{A040}{A040}]}. The error is uniform at fixed grid. Apply
+Lemma~\ref{lem:id} with any last mass such that the path
+and the derivative have the required final plateau.
+Here $\|M\|\le C(B)$ by $\|X\|\le\sqrt3$ and $\|Q\|\le1$.
+This proves the stated derivative bounds.
+
+For the general case choose partitions of mesh $\delta\to0$
+containing $u_*$ if positive, replacing it first by a slightly
+larger bound in $(0,1)$ if necessary. Let $J_\delta$ take
+interval averages, except it sets the path to zero on the
+first interval. Thus $J_\delta$ is a contraction in $L^2$,
+with first positive grid point the end of the first interval.
+Use $P_\delta=J_\delta P$ and $A_\delta=J_\delta A$.
+For sufficiently small mesh this preserves $D,\D D,L$ exactly.
+It reduces the norm of $\Gamma$ and does not increase $C(B)$.
+The new last mass can be taken to be the first positive grid
+point at or after $u(B)$, at most $u(B)+\delta$. The positive
+part of the error coefficient in \eqref{eq:id} increases by
+at most $C_{u_*}\delta$. Integrate the derivative and take
+the volume limit first. Removing the tests and using Jensen
+at the outer bond expectation gives the ordinary pressure
+with fields at every intermediate point. The $o_N(1)$ terms
+need no uniformity in the mesh. The projections converge to
+the identity uniformly on the compact image $P(\cK_1)$.
+The uniform path Lipschitz estimate of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}
+then allows passage to zero mesh. In particular, if
+\eqref{eq:allow} holds, writing $V$ for the initial maximum,
+we have
+\[
+ \limsup_N F_N(s,kW(B),kP(B))
+ \le V+\tfrac k4(\|W(B)\|^2-\|P(B)\|^2)
+           \qquad(0\le s\le T).
+\]
+At $s=T$ this is the assertion. Under \eqref{eq:error} the
+integrated positive contribution on $[0,T]$ is at most that
+displayed error.
+\end{proof}
+
+\section{Finite certificates and prescribed local paths}
+For an orthonormal basis $F_1,\ldots,F_6$ of symmetric matrices,
+choose $B_i^\pm\in\cK_1$, $\theta_i>0$. For $B\in\cK_1$ define
+\begin{equation}\label{eq:witness}
+ d_i(B)=\max_\pm
+       \left\|\frac{B_i^\pm-B}{\theta_i}\mp E F_i\right\|.
+\end{equation}
+Then
+\[
+         \rho(B)\ge 1-\sum_{i=1}^6 d_i(B)^2 .
+\]
+Indeed applying the normal inequality separately to $B_i^\pm$
+bounds $|F_i:\bar M|$ by $d_i(B)$ at every unit normal.
+In particular witnesses at $B_*$ give a lower bound on a
+ball of radius $r$ by replacing $d_i$ with
+$d_i(B_*)+r/\theta_i$.
+
+\begin{proposition}\label{prop:local}
+Let $K=cI$ be a scalar candidate with path $q$ and positive
+endpoint $D_*=dI$, in the sense of \textup{[\BookPlace{A068}{A068}]}.
+Set $B_*=K-ED_*$. For every $u_0<1$ there is a relative
+neighborhood of $B_*$ in $\cK_1$ on which
+$\rho>u_0$. It can be certified by finitely many witnesses
+\eqref{eq:witness}.
+\end{proposition}
+\begin{proof}
+The available real signed spectral variations of
+\textup{[\BookPlace{P072-s3}{P072}, Section 3]} span a dense subspace of $\cE$.
+For each $i$ choose a finite combination approximating $E F_i$
+within $\eps$ in norm. At both signs of a sufficiently small
+size $\theta_i$ the corresponding kernels are physical.
+Their mass is at most $I$ by the slack $dI$ at $B_*$ and
+the finite mass of the signed variations.
+Take $6\eps^2<1-u_0$ and use the preceding bound.
+\end{proof}
+
+\begin{corollary}\label{cor:bump}
+Suppose the preceding neighborhood for $u_0\in(0,1)$
+contains a relative open ball of radius $r$.
+Fix a positive matrix path $p$ with terminal value $D$
+reached at or before $u_0$ and
+\[
+                        \|p-D\|<r .
+\]
+Then there is a family satisfying Theorem~\ref{thm:graph}
+equal to $p$ near $B_*$ and to the constant path $D$
+outside that ball.
+\end{corollary}
+\begin{proof}
+For $\|p-D\|>0$ choose a smooth nonincreasing function
+$\chi:[0,\infty)\to[0,1]$ equal to one near zero, vanishing
+on a neighborhood of $[r,\infty)$ and with
+$\|\chi'\|_\infty<1/\|p-D\|$. This is possible by smoothing
+a linear ramp on an interval of length strictly between
+$\|p-D\|$ and $r$ inside $(0,r)$. Set
+\[
+ P(B)=D+\chi(\|B-B_*\|)(p-D).
+\]
+The endpoint is fixed so $L=\id$ and $\|\Gamma\|_{\op}<1$.
+Take $u(B)=u_0$ inside the ball, zero elsewhere.
+If $p=D$ take the constant family.
+\end{proof}
+
+Here the hypothesis compares the distance from the desired
+path to its terminal constant with a distance measured in the
+thermal domain. We have not proved this comparison uniformly
+at a cold scalar candidate. Keeping $D$ constant far from the
+candidate can also give a poor initial maximum, as the
+static example in \textup{[\BookPlace{A120}{A120}]} illustrates.
+
+\begin{corollary}\label{cor:cert}
+The criterion in \textup{[\BookPlace{A068-t1.1}{A068}, Theorem 1.1]} remains valid if its
+class of maps is replaced by that in Theorem~\ref{thm:graph}
+with \eqref{eq:allow}, provided the map near $B_*$ still has
+the indicated affine form
+\[
+    P(B)(v)=q(v)+j_v(\bar B-\bar B_*)
+\]
+and $\|\Gamma(B_*)\|_{\op}<1$.
+\end{corollary}
+\begin{proof}
+The intermediate upper support is given by
+Theorem~\ref{thm:graph}. Bounded variation of $j_v$ with
+increments dominated by a constant times those of the scalar
+path follows by using positive and negative scalar changes
+in $\bar B$ near $B_*$. Such changes can be made by scaling
+$B_*$, using its positive average and mass slack.
+The local map in total coordinates is
+$L^{-1}$ followed by $A$, giving precisely the $\Gamma$ of
+\textup{[\BookPlace{A068}{A068}]}. Its strict contraction is assumed here.
+These are the only uses of the particular family in the
+support and continuation proof there.
+\end{proof}
+
+
+\end{document}

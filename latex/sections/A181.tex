@@ -1,0 +1,290 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{{\mathbb T_g}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\one}{\boldsymbol1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\up}{\sigma^+}
+\newcommand{\dn}{\sigma^-}
+\newcommand{\eps}{\varepsilon}
+\title[Covariance of a homogeneous strongly Rayleigh law]{Stieltjes representations for the covariance of a homogeneous strongly Rayleigh law and a four-flip inequality}
+\author{Research note}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A181}\par\smallskip
+{\raggedright\Large\bfseries Stieltjes representations for the covariance of a homogeneous strongly Rayleigh law and a four-flip inequality\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a homogeneous strongly Rayleigh law on subsets we tilt by the exponential of a real linear statistic. If the range of its coefficients is at most one, the full covariance matrix divided by the exponential of the tilt parameter is a matrix Stieltjes function of order two in that exponential. This implies a joint bound on third and fourth cumulants and log convexity of products of the largest reciprocal roots under multiplicative changes of the weights. For the Pauli impurity it gives a four-mark inequality with arbitrary nonnegative raising and lowering profiles.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+
+Let $X\in\{0,1\}^m$ be random with $\sum_i X_i=d$ almost surely. Assume that
+\begin{equation*}
+ P(z)=\E\prod_{i=1}^m z_i^{X_i}
+\end{equation*}
+is real stable, meaning nonvanishing when all arguments are in the open upper half-plane. Such a law is called homogeneous strongly Rayleigh. For $w\in(0,\infty)^m$ multiply its probabilities by $\prod_i w_i^{X_i}/P(w)$ and write $\Sigma(w)$ for the resulting covariance matrix of $X$. We allow positive rescalings of $P$ when giving a generating polynomial, always dividing by the sum of the coefficients to obtain the corresponding law.
+
+\begin{theorem}\label{th:main}
+Fix $a_i>0$ and $v_i\in\R$ with $\max_i v_i-\min_i v_i\le1$. There is a positive semidefinite matrix measure $\mu$ on $(0,\infty)$ with $\int(1+t)^{-2}\Tr\mu(\mathrm d t)<\infty$ such that
+\begin{equation}
+ \Sigma\big((a_i x^{v_i})_{i=1}^m\big)
+ =\int_{(0,\infty)}\frac{x}{(x+t)^2}\,\mu(\mathrm d t)
+ \qquad(x>0).
+ \label{eq:rep}
+\end{equation}
+\end{theorem}
+
+The binary case $v_i\in\{0,1\}$ gives the result for changing one subset of fugacities. In fact \eqref{eq:rep} holds after replacing $a_i x^{v_i}$ by any nonzero finite nonnegative linear combination of $1,x$ and $x/(t+x)$ for $t>0$ on each coordinate, and by positive pointwise limits of such combinations. This will follow by splitting the individual indicator or its complement.
+
+Below $\Sigma$ always denotes a covariance matrix, and $\kappa$ denotes a joint cumulant, with a vector slot interpreted multilinearly. With $u\in\R^m$ let $U=u^\top X$ and $V=v^\top X$.
+
+\begin{corollary}\label{cor:kappa}
+Suppose $0\le v_i\le1$ and evaluate cumulants in any positively tilted law as above. Put
+\begin{equation*}
+ R:=\sum_i v_i(1-v_i)|\kappa(U,U,X_i)|.
+\end{equation*}
+Then $|\kappa(U,U,V)|\le\Var U$ and
+\begin{equation}
+ -\tfrac12\Var U+\tfrac32
+ \sup_{\Var W>0}\frac{\kappa(U,W,V)^2}{\Var W}+R
+ \le\kappa(U,U,V,V)\le\Var U-R,
+ \label{eq:joint}
+\end{equation}
+where $W$ runs over the linear statistics of $X$, and the supremum is zero if all are constant.
+\end{corollary}
+
+The constants $1$ and $1/2$ in the bounds on the fourth cumulant are sharp. Indeed take $X=(B,1-B)$ with $B$ a Bernoulli variable of parameter $p\in(0,1)$, and $U=V=B$. Its generating polynomial $p z_1+(1-p)z_2$ is stable. The ratio $\kappa(B,B,B,B)/\Var B=1-6p(1-p)$ tends to $1$ as $p\downarrow0$ and equals $-1/2$ at $p=1/2$.
+
+\section{Binary tilts}
+
+We first prove \eqref{eq:rep} when the two groups have $N$ elements each, $d=N$ and each group alone can occur with positive probability. Absorb the $a_i$ by rescaling the variables in $P$. Call the two groups of variables $a,y$, and write
+\begin{equation}
+ Z(a,b):=\prod_j b_j\,P(a,1/b),\qquad H(x):=Z(x\one,\one)=P(x\one,\one).
+ \label{eq:hom}
+\end{equation}
+All inverses and vector products in the arguments are entrywise. The polynomial $Z$ has the same degree in $a,b$ in each monomial. Also $Z(a,-b)$ is stable since $-1/b_j$ belongs to the upper half-plane there. In particular one can exchange the two groups in $Z$ and obtain the same properties, using $Z(-a,b)=Z(a,-b)$. The specialization $H$ has strictly negative real roots $-\lambda$ by stability, positivity of its constant term and nonnegative coefficients.
+
+Fix arbitrary real vectors $f,h\in\R^N$ on the two groups. At $(a,b)=(x\one,\one)$ define
+\begin{align}
+ p_f&:=\partial_{a,f^2}\log Z,\qquad q_f:=-\partial_{a,f}^2\log Z,\qquad c:=\partial_{a,f}\partial_{b,h}\log Z,\nonumber\\
+ p_h&:=x^{-1}\partial_{b,h^2}\log Z
+ \quad\text{and}\quad q_h:=-x^{-2}\partial_{b,h}^2\log Z ,
+ \label{eq:directions}
+\end{align}
+using $f,h$ as group labels even if their entries agree. By charge balance $p_h,q_h$ are the counterparts of $p_f,q_f$ in the exchanged polynomial at the same value of $x$. For example $Z(x\one,\one+s h)=Z(\one,x\one+sx h)$, so no pole at zero occurs from the powers of $x$ in \eqref{eq:directions}. Define $G_f(x)=p_f-xq_f$ and $G_h(x)=p_h-xq_h$.
+
+\begin{lemma}\label{lem:binary}
+In this setting $\Sigma(x\one,\one)/x$ has a representation as an integral of $(x+t)^{-2}$ against a positive semidefinite matrix measure supported on $[\min\lambda,\max\lambda]$.
+\end{lemma}
+\begin{proof}
+The quadratic form on $(f,h)$ of $\Sigma(x\one,\one)/x$ is
+\begin{equation}
+ x^{-1}\partial_s^2\log Z(x e^{s f},e^{-s h})\big|_{s=0}=G_f(x)+G_h(x)-2c(x) .
+ \label{eq:form}
+\end{equation}
+Indeed $P(xe^{sf},e^{sh})$ differs from the trace in \eqref{eq:form} by $e^{s\sum h_j}$, which disappears under two log derivatives.
+
+\emph{Step 1. The mixed residues.}
+We use the following finite polynomial consequence of the ternary determinant theorem, proved in \textup{[\BookPlace{A149-t2.1}{A149}, Lemma 2.1]}. If $F(x,z)$ has real coefficients, total degree $N$, nonzero $x^N$ coefficient, and only real zeros in $x$ for every real $z$, then $-\partial_z^2\log F(x,0)$ is $O(x^{-2})$ at infinity. Its poles have order at most two with nonnegative double coefficients. In addition the sum of its residues at all roots $x>-\tau$ is nonnegative for each real $\tau$, and the total residue is zero. To recall the calculation, the homogeneous determinant representation on these three variables writes $F$ as a constant times $\det(x I+A+zB)$ with $A,B$ real symmetric. In an eigenbasis of $A$ with eigenvalues $\lambda_i$ the negative log derivative is $\sum_{ij}B_{ij}^2/((x+\lambda_i)(x+\lambda_j))$. A pair of distinct poles contributes its positive residue at the larger root.
+
+Apply the assertion to $P(x\one+z u f,\one+z v h)$ for arbitrary real $u,v$. Its leading coefficient in $x$ is fixed and positive, and real specialization in the second group gives the real-rootedness by stability. Differentiating \eqref{eq:hom}, the negative Hessian in the $a,y$ directions $f,h$ is
+\begin{equation}
+ \begin{pmatrix}
+ q_f & c\\ c & \|h\|^2-2x p_h+x^2 q_h
+ \end{pmatrix}.
+ \label{eq:matrix}
+\end{equation}
+Thus every double coefficient matrix and every cumulative residue matrix in \eqref{eq:matrix} is positive semidefinite. Applying the same calculation with the groups exchanged in $Z$ interchanges $f,h$ in \eqref{eq:matrix} and leaves $c$ unchanged by charge balance.
+
+For $\tau>0$ not among the $\lambda$ let $[R]_\tau$ denote the sum of the residues of a rational function $R$ at $-\lambda>-\tau$. For $j=f,h$ set
+\begin{equation*}
+ A_j=[q_j]_\tau,\quad C_j=[x^2 q_j-2x p_j]_\tau,\quad B=[c]_\tau
+ \quad\text{and}\quad g_j=[G_j]_\tau .
+\end{equation*}
+Then
+\begin{equation}
+ A_j,C_j\ge0,\qquad B^2\le A_f C_h
+ \quad\text{and}\quad B^2\le A_h C_f .
+ \label{eq:mixed}
+\end{equation}
+The functions $p_j$ have at most simple poles. For instance consider $P(x\one+z f^2,\one)$ and use the same determinant after real specialization. Its first log derivative is a sum of constants divided by $x+\lambda$. If $d_f,d_h,e$ denote the double coefficients of $q_f,q_h,c$ at $-\lambda$, respectively, the double coefficient matrices in \eqref{eq:matrix} give $d_f,d_h\ge0$ and $e^2\le\lambda^2 d_f d_h$. The double coefficient in \eqref{eq:form} is therefore $\lambda(d_f+d_h)-2e\ge0$.
+
+\emph{Step 2. A second inversion.}
+The polynomial $\widetilde P(z)=\prod_i z_i\,P(-\tau\one-1/z,\one)$ is stable, of degree $N$ with top coefficient $H(-\tau)\ne0$. Apply the same polynomial assertion to $\widetilde P(u\one+s f)$ in $u,s$. Writing $x=-\tau-1/u$, the negative second log derivative in $s$ at zero is
+\begin{equation*}
+ \frac{\|f\|^2}{u^2}+\frac{2p_f(x)}{u^3}+\frac{q_f(x)}{u^4}.
+\end{equation*}
+The roots $u=-1/(\tau-\lambda)$ are negative precisely for $\lambda<\tau$. The residues at these negative roots have nonpositive sum since the total residue vanishes and the sum at the positive roots is nonnegative. Substitution of $\mathrm d u=\mathrm d x/(x+\tau)^2$ yields
+\begin{equation*}
+ 0\ge[(x+\tau)^2 q_f-2(x+\tau)p_f]_\tau=\tau^2 A_f+C_f-2\tau g_f .
+\end{equation*}
+The exchanged polynomial gives the same estimate for $h$. Thus $g_j\ge0$ and $A_j C_j\le g_j^2$ by the arithmetic-geometric mean inequality. Combining the two bounds in \eqref{eq:mixed} gives $B^4\le g_f^2 g_h^2$. In particular
+\begin{equation*}
+ [G_f+G_h-2c]_\tau\ge g_f+g_h-2\sqrt{g_f g_h}\ge0.
+\end{equation*}
+
+\emph{Step 3. Representation.}
+All entries of $\Sigma(x\one,\one)/x$ are rational, with possible poles only at the roots of $H$, by \eqref{eq:directions} and \eqref{eq:form}. They are $O(x^{-2})$ at infinity since the law concentrates on the entire first group with probability $1-O(x^{-1})$. Use their matrix double coefficients as atoms at $\lambda$, and their cumulative simple residues as a density at $\tau$. These are positive semidefinite by Steps 1 and 2, respectively. Since $\int_\lambda^\infty (x+\tau)^{-2}\dd\tau=(x+\lambda)^{-1}$ and the total residues vanish, the integral has the required values and support.
+\end{proof}
+
+\begin{lemma}\label{lem:closure}
+The class of covariance curves admitting \eqref{eq:rep} is closed under pointwise convergence among uniformly bounded curves and under fixed matrix congruences.
+\end{lemma}
+\begin{proof}
+Congruence acts directly on the measure. For convergence, take the measures weighted by $(1+t)^{-2}$ on the compactification $[0,\infty]$. Their trace masses are bounded by convergence of the covariances at $x=1$. Pass to a weakly converging subsequence, testing on each vector to preserve positivity. The integrand $x(1+t)^2/(x+t)^2$ is continuous on this compactification for each $x>0$. An atom at zero would yield a positive matrix times $1/x$ and an atom at infinity a positive matrix times $x$, both impossible by boundedness and positivity. The remaining measure gives \eqref{eq:rep} after removing the weight.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} for binary $v$]
+If the two groups have sizes $m_1,m_2$ and the rank is $d$, take $N\ge\max(m_1,m_2,d,m_1+m_2-d,1)$. Add deterministic labels so both groups have size $N$, with exactly $N-d$ of the added labels occupied. This is possible since $2N-m_1-m_2\ge N-d$. Multiplication by a monomial on new variables preserves stability and these labels do not affect the old covariance.
+
+On the new homogeneous polynomial perform successive partial symmetrizations $(1-\epsilon)I+\epsilon\tau_{ij}$ for $0<\epsilon<1$ and coordinate transpositions $\tau_{ij}$. Each preserves multiaffine real stability by the two-variable proof in \textup{[\BookPlace{P202-s2}{P202}, Section 2]}. Choose a finite list of transpositions so that every permutation occurs as a subword, for example by concatenating a transposition decomposition of each permutation. All square-free monomials of degree $N$ then have positive coefficients since at least one was present initially. Lemma~\ref{lem:binary} applies. As $\epsilon\downarrow0$, coefficientwise convergence gives covariance convergence at every $x>0$ by positivity of the normalizing polynomial. All entries are bounded by one. Apply Lemma~\ref{lem:closure} and compress to the old coordinates.
+\end{proof}
+
+\section{Splitting the indicators}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Substitute a positive linear combination of new variables for one variable of $P$. This preserves multiaffinity, homogeneity and stability, provided the groups of new variables are disjoint. In the resulting law the old indicator is the sum of the new indicators in this group. More explicitly, multiplying all variables in the group by $e^s$ multiplies the old argument by $e^s$, so the first and second logarithmic derivatives agree.
+
+For another operation write $P=P_0+z_i P_1$ and replace this by
+\begin{equation}
+ (a u+b w)P_0+u w P_1,\qquad a,b>0 .
+ \label{eq:split}
+\end{equation}
+The new polynomial is homogeneous of degree $d+1$, multiaffine and stable since $uw/(au+bw)=1/(a/w+b/u)$ is in the upper half-plane if $u,w$ are there. In this group the old indicator equals the sum of the new indicators minus one. Indeed multiplying $u,w$ by $e^s$ produces the same substitution in $z_i$ and a factor $e^s$ independent of the old configuration. This affine shift disappears in every covariance. An arbitrary sequence of both operations therefore gives the old covariance by a fixed congruence of the enlarged covariance at the substituted fugacities.
+
+At $u=x$, $w=1$, \eqref{eq:split} realizes $x/(ax+b)$. Rescaling variables and using the linear combination operation first gives every nonzero finite nonnegative combination of $1,x,x/(x+t)$, $t>0$. The enlarged law uses just binary tilts. Apply the binary case and Lemma~\ref{lem:closure}. For $0<p<1$, the identity
+\begin{equation*}
+ x^p=\left(\int_0^\infty\frac{s^{p-1}}{1+s}\dd s\right)^{-1}
+ \int_0^\infty\frac{x}{x+t}t^{p-1}\dd t
+\end{equation*}
+follows by $t=xs$. Truncation to $[1/j,j]$ followed by positive quadrature gives a sequence converging at every $x>0$, for instance by using the exact mass of $t^{p-1}\dd t$ on each mesh interval and mesh size $j^{-2}$. The kernel has derivative bounded by $1/x$, so the quadrature error tends to zero for fixed $x$. The exponents $0,1$ use the two direct choices. By homogeneity one may subtract $\min v_i$ from every $v_i$, putting all exponents in $[0,1]$. Pointwise limits of positive weights give pointwise convergence of bounded covariance matrices, proving the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kappa}]
+For a curve $M(x)$ with representation \eqref{eq:rep}, use $s=\log x$, $D=\partial_s$, and evaluate at $s=0$. Writing $\rho(\mathrm d t)=(1+t)^{-2}\mu(\mathrm d t)$ and $h(t)=(t-1)/(t+1)$ gives
+\begin{equation*}
+ M(1)=\int\rho(\mathrm d t),\qquad
+ DM(1)=\int h(t)\rho(\mathrm d t)
+ \quad\text{and}\quad
+ D^2 M(1)=\int \frac{3h(t)^2-1}{2}\rho(\mathrm d t) .
+\end{equation*}
+Differentiate under the integral since the differentiated ratios to the kernel at one are bounded uniformly in $t$ for $s$ near zero. The bound $|h|\le1$ gives $-M\preceq DM\preceq M$, $D^2M\preceq M$, and Cauchy--Schwarz gives
+\begin{equation}
+ 2 u^\top D^2M u+u^\top M u\ge 3\frac{(u^\top DM z)^2}{z^\top M z}
+ \qquad (z^\top M z>0).
+ \label{eq:proj}
+\end{equation}
+
+Fix the original fugacities and multiply the $i$th one by $1-v_i+v_i x$ or $(1-v_i+v_i/x)^{-1}$ independently. The two log derivatives at zero in $s$ are $v_i$ and $\epsilon_i v_i(1-v_i)$ with $\epsilon_i=1$ or $-1$ respectively. These multipliers are covered by the splitting construction including the endpoint values. For the resulting covariance curve $M$, $u^\top DM z=\kappa(U,z^\top X,V)$ and
+\begin{equation*}
+ u^\top D^2M u=\kappa(U,U,V,V)+\sum_i \epsilon_i v_i(1-v_i)\kappa(U,U,X_i).
+\end{equation*}
+These formulas follow by differentiating the log generating function in the fugacities. Choose the signs to make the sum $R$ for the upper bound and $-R$ for \eqref{eq:proj}. The estimates give \eqref{eq:joint} also when all statistics are constant, since then every displayed cumulant vanishes.
+\end{proof}
+
+\section{Convexity of reciprocal root products}
+
+Keep the equal groups and hypotheses of Lemma~\ref{lem:binary}. For positive profiles $a,b$ write
+\begin{equation}
+ \frac{Z(x a,b)}{Z(0,\one)}=\prod_{j=1}^N(1+x\alpha_j(a,b)),\qquad
+ \alpha_1(a,b)\ge\cdots\ge\alpha_N(a,b)>0 .
+ \label{eq:alpha}
+\end{equation}
+The normalization follows from charge balance in \eqref{eq:hom}. The factorization is valid by stability with all lower variables fixed real.
+
+\begin{theorem}\label{th:major}
+For $1\le l\le N$ the function $(u,v)\mapsto\sum_{j=1}^l\log\alpha_j(e^u,e^v)$ is convex. For every integer $n\ge1$,
+\begin{equation}
+ (u,v)\longmapsto\log\sum_{j=1}^N\alpha_j(e^u,e^v)^n
+ \label{eq:powers}
+\end{equation}
+is convex as well.
+\end{theorem}
+\begin{proof}
+Fix an affine line in $(u,v)$ with parameter $s$ and abbreviate the polynomial on the left side of \eqref{eq:alpha} by $F(x,s)$. The quadratic form of Lemma~\ref{lem:binary} on the profile velocities, with the sign reversed on the second group, shows that the sum of the residues of $x^{-1}\partial_s^2\log F(x,s)$ over $|x|<e^{-z}$ is nonnegative whenever the circle contains no root. Indeed one absorbs the present profiles into $P$ and uses \eqref{eq:form}. On such a neighborhood,
+\begin{align*}
+ J(s,z)&:=\sum_{j=1}^N\big(\log\alpha_j(e^{u(s)},e^{v(s)})-z\big)_+\\
+ &=\frac1{2\pi}\int_0^{2\pi}\log|F(e^{-z+\ii\theta},s)|\dd\theta .
+\end{align*}
+This is the circular mean of the logarithm of each linear factor, using the convergent logarithmic series for the smaller of the two ratios in modulus. Differentiating twice in $s$ under the integral is valid by nonvanishing on the circle. The result is the real part of the contour integral of $x^{-1}\partial_s^2\log F$ divided by $2\pi\ii$, hence is nonnegative. Locally $J$ is affine in $z$ with slope minus the number of enclosed roots, independent of $s$. Thus its joint Hessian is positive semidefinite there.
+
+At a point of equality of some $\log\alpha_j$ with $z$, choose $z'>z$ close enough that all the strict inequalities $\log\alpha_j>z$ at that point remain true with $z'$. If there are $k$ such roots, the function $J(s,z')+k(z'-z)$ in a neighborhood of the point, with $z'$ fixed, is a convex lower support of $J(s,z)$. Indeed by continuity of roots it is the sum of $\log\alpha_j-z$ for precisely the first $k$ roots, and equals $J$ at the point. This includes $k=0$. A continuous function with a local convex lower support at every point is convex. On a segment one can subtract the affine chord and add $\epsilon t(t-1)$ for $0\le t\le1$. A positive interior maximum is impossible since the local lower support is now strictly convex and touches there. Letting $\epsilon\downarrow0$ proves the assertion. The formula
+\begin{equation*}
+ \sum_{j=1}^l\log\alpha_j=\inf_{z\in\R}\big(lz+J(s,z)\big)
+\end{equation*}
+is attained at the $l$th log root. Joint convexity and interpolation of two minimizing $z$ values give the first conclusion.
+
+For the second, the coefficient of $x^{n-1}$ in $x^{-1}\partial_s^2\log F(x,s)$ is $(-1)^{n-1}\partial_s^2\sum_j\alpha_j^n/n$. The coefficient comparison is valid by the nonzero constant term and uniform convergence of the log series on a sufficiently small disk near each $s$. The integral in Lemma~\ref{lem:binary} shows that this signed second derivative, after multiplication by $(-1)^{n-1}$, is nonnegative. Hence the positive smooth function $A(s)=\sum_j\alpha_j^n$ is convex along every profile line. Adding $cs$ to every component of $u(s)$ shows that $e^{ncs}A(s)$ is also convex for every $c\in\R$. Minimizing $A''+2ncA'+n^2c^2A\ge0$ over $c$ yields $A''\ge (A')^2/A$, proving \eqref{eq:powers}.
+\end{proof}
+
+\section{A four-flip inequality}
+
+On the circle $\T=\R/(g\mathbb Z)$ use Lebesgue measure and the ordered Pauli trace with diagonal field $r\sigma_3$, $r\in\R$, and pair coefficient $\operatorname{diag}(k,k,l)/2$ for even continuous functions $k\ge l\ge0$ of lag. Each pair inserts two Pauli marks with the indicated coefficient and times integrated over the circle. At order $n$ divide by $n!$, order with later factors to the left and put the field propagators in the gaps. Use normalized insertions denoted by brackets and $\sigma^\pm=(\sigma_1\pm\ii\sigma_2)/2$. Define
+\begin{align}
+ T_{iu}&:=\langle\up(i)\dn(u)\rangle,\qquad
+ W_{ij,uv}:=\langle\up(i)\up(j)\dn(u)\dn(v)\rangle,\nonumber\\
+ B_{ij,uv}&:=T_{iu}T_{jv}+T_{iv}T_{ju}-W_{ij,uv}.
+ \label{eq:B}
+\end{align}
+Here $i,j,u,v$ denote time coordinates, not discrete labels. The Rayleigh inequality in \textup{[\BookPlace{P202-t1.1}{P202}, Theorem 1.1]} gives positivity of $B_{ij,\cdot}$ as an integral operator in $u,v$ at each distinct $i,j$. The following estimate uses simultaneous weighting of all four positions.
+
+\begin{corollary}\label{cor:B}
+For nonnegative bounded piecewise continuous $a,b$ and real bounded piecewise continuous $f,h$ on $\T$, write
+\begin{equation*}
+ \dd\nu=B_{ij,uv}\,a(i)a(j)b(u)b(v)\dd i\dd j\dd u\dd v
+ \quad\text{and}\quad
+ Y=f(i)+f(j)+h(u)+h(v).
+\end{equation*}
+Then for every $\xi\in\R$,
+\begin{equation}
+ \int_{\T^4}(Y-\xi)^2\dd\nu\ge0
+ \quad\text{and}\quad
+ \left(\int_{\T^4} Y\dd\nu\right)^2\le
+ \nu(\T^4)\int_{\T^4} Y^2\dd\nu .
+ \label{eq:Bresult}
+\end{equation}
+In fact $s\mapsto\int_{\T^4}e^{sY}\dd\nu$ is nonnegative and log convex in the multiplicative inequality sense.
+\end{corollary}
+\begin{proof}
+Take $N$ equally spaced prescribed raising slots and $N$ prescribed lowering slots staggered by half a step, with $\Delta=g/N$. Insert $I+\Delta x a(t)e^{s f(t)}\up$ and $I+\Delta b(t)e^{s h(t)}\dn$ at the corresponding times. Use the original continuous bath. The resulting normalized trace has precisely the form \eqref{eq:alpha} for positive profiles. Indeed the polynomial of separate amplitudes $Z(a,-b)$ is real stable by \textup{[\BookPlace{P202-t1.1}{P202}, Theorem 1.1 and Section 2]}, rescaling the circle and the two pair coefficients by $t\mapsto gt$ and $g^2$, respectively. The same interchange and opposite-flip expansion gives nonnegative coefficients of $Z(a,b)$ in a real diagonal field. Charge balance gives equal numbers of both types. The constant and all-slots coefficients are positive by the empty interchange and no-extra-flip terms, using alternation at all prescribed slots for the latter. Thus $P(a,y)=\prod y_j Z(a,1/y)$ satisfies the hypotheses of Lemma~\ref{lem:binary}.
+
+As $N\to\infty$ the coefficient of $x^2$ in the log trace converges to
+\begin{equation*}
+ \tfrac14\int W_{ij,uv}\,a(i)a(j)b(u)b(v)e^{sY}\dd i\dd j\dd u\dd v
+ -\tfrac12\left(\int T_{iu}a(i)b(u)e^{s(f(i)+h(u))}\dd i\dd u\right)^2
+ =-\tfrac14\int e^{sY}\dd\nu .
+\end{equation*}
+The coefficients of degrees one and two of the trace are Riemann sums of the indicated ordered insertions with factors $1$ and $1/(2!)^2$, respectively. They are bounded piecewise continuous away from time coincidences by the absolutely convergent ordered expansion. Reuse of a slot has vanishing total mesh measure. On the polynomial side the same logarithmic coefficient is $-\sum_j\alpha_j^2/2$. By Theorem~\ref{th:major}, twice the power sum is log convex. Passing to the limit in its nonnegative multiplicative inequality, then approximating nonnegative profiles by positive ones, proves the assertion by bounded convergence. In particular $e^{-\xi s}\int e^{sY}\dd\nu$ is convex by the arithmetic-geometric mean inequality. Taking its second derivative at zero gives the first inequality in \eqref{eq:Bresult}. Nonnegativity of that quadratic for every $\xi$ gives the second even if $\nu(\T^4)=0$.
+\end{proof}
+
+The test in \eqref{eq:Bresult} is a sum of one-variable functions. A signed thermal perturbation depends on two time variables in each pair. This result does not give its full Hessian sign.
+
+
+\end{document}

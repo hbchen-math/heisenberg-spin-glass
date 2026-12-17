@@ -1,0 +1,69 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\DeclareMathOperator{\ad}{ad}
+\title[A star obstruction]{A star obstruction to uniform analytic product estimates with large deterministic entries}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T014}\par\smallskip
+{\raggedright\Large\bfseries A star obstruction to uniform analytic product estimates with large deterministic entries\par}\medskip
+
+
+The estimate in T/analytic\_rows assumes that the largest deterministic two-site weight vanishes along with the largest Gaussian variance. We show why the former hypothesis cannot simply be discarded in its product estimate. This example has no bearing on the original uncentered exchange model, which has no deterministic interactions.
+
+Let $X,Y,Z$ denote the Pauli matrices. Take one central qubit with label zero, $h$ active qubits and $M$ others. Set
+\[
+ H=Z_0 M^{-1/2}\sum_{\alpha=1}^{M}G_\alpha Z_{h+\alpha}
+       +X_0 h^{-1}\sum_{i=1}^h Z_i,\qquad
+ C_i=(\ad_H)^4(X_i)/4!,\qquad
+ \rho=e^H/\Tr e^H ,
+\]
+with independent standard real Gaussians.
+\begin{proposition}
+With an absolute $c>0$, for all sufficiently large $h$ and all $M$,
+\[
+ \left(\E\Tr\rho\,(C_1\cdots C_h)^*(C_1\cdots C_h)\right)^{1/2}
+ \ge(c\sqrt h)^h .
+\]
+\end{proposition}
+\begin{proof}
+Condition algebraically on the eigenvalues $z_\alpha=\pm1$ of the last $M$ qubits, and write $w=M^{-1/2}\sum G_\alpha z_\alpha$. The first commutator is $2\mathrm i X_0Y_i/h$. The next three commutators with $w Z_0$ alone yield a scalar of absolute value $16|w|^3/h$ times a unitary. All remaining terms together have norm at most $C(1+w^2)/h$ since the deterministic term of $H$ has norm at most one. Hence on $|w|\ge R$ for a fixed large $R$ each $C_i$ has smallest singular value at least $c|w|^3/h$. These lower bounds multiply.
+
+The partition function in this block is proportional to the uniform average over signs $s_i$ of
+$\cosh\sqrt{w^2+(h^{-1}\sum s_i)^2}$. This is increasing in $|w|$. For fixed disorder the average of $|w|^{6h}\mathbf1_{\{|w|\ge R\}}$ over signs $z$ reweighted by this function is at least its uniform average, by the covariance inequality for two increasing functions of the same scalar. Under the joint uniform and disorder law $w$ is a standard normal. This gives the lower bound
+\[
+ (c/h)^h\left(\E|G|^{6h}\mathbf1_{\{|G|\ge R\}}\right)^{1/2}
+ \ge(c'\sqrt h)^h ,
+\]
+by restricting to $\sqrt h\le G\le2\sqrt h$.
+\end{proof}
+
+Each of the two weight matrices has row sums bounded by one. If the error term in the product estimate used only the largest Gaussian variance, taking $M\to\infty$ at each fixed $h$ would give an upper bound of the form $B^{4h}$ with an absolute $B$. The proposition contradicts this. In the actual estimate the entry $1/h$ persists in the defect as $M$ grows. The example concerns products with a growing number of active sites. It does not give a nonanalytic limiting two-point function.
+\end{document}

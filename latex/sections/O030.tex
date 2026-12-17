@@ -1,0 +1,256 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\Th}{\mathsf T}
+\newcommand{\Mod}{\mathfrak M}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\title[A computable sequence of lower bounds]{A computable sequence of lower bounds for the\\ Heisenberg pressure via logical compactness}
+\author{}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O030}\par\smallskip
+{\raggedright\Large\bfseries A computable sequence of lower bounds for the Heisenberg pressure via logical compactness\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Given the finite estimates and analytic gradient argument of the convergence theorem, we obtain a recursive size threshold beyond which the expected pressure can decrease by at most a prescribed error, uniformly on compact inverse temperature intervals. This provides an exact supremum of certified finite-volume lower bounds. The same conclusion holds at prescribed laws of the spin means. The proof uses an ordered pair of sizes at the maximum of a pressure difference. The argument does not give a recursive upper error bound or a practical algorithm.
+\par\endgroup\smallskip
+
+
+\section{Statement and interpretation}
+Let $K=\{x\in\R^3:|x|\le1/2\}$ and $\Sop=\boldsymbol\sigma/2$. For independent standard Gaussian variables $g_{ij}$, $i<j$, use the positive pressure
+\[
+ p_n(\beta)=n^{-1}\E\log\Tr\exp\left(\beta\sum_{i<j}J_{ij}\Sop_i\cdot\Sop_j\right),
+ \qquad J_{ij}=g_{ij}/\sqrt n .
+\]
+The matrix $J$ is symmetric with zero diagonal. For $n\ge3$ and a list $x\in K^n$ write $L_x$ for its empirical measure and $R_n(\beta,L_x)$ for the expected maximum, divided by $n$, of
+\[
+ \mathcal S(\rho)+\beta\sum_{i<j}J_{ij}\Tr\rho(\Sop_i-x_i I)\cdot(\Sop_j-x_j I),
+\]
+with von Neumann entropy $\mathcal S$, prescribed means $x_i$, and Frobenius norm of the off-site connected spin correlation tensor at most $n/\log n$. For $\beta\in[0,B]$ use on all $\nu\in\cP(K)$ the extension
+\[
+ R_n(\beta,\nu)=\inf_{x\in K^n}
+ \left\{R_n(\beta,L_x)+L_B W_1(\nu,L_x)^{1/2}\right\}.
+\]
+Here $L_B$ is a fixed computable integer bounding the modulus in \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]}. One can take $10^6(1+B)$ by the replacement-channel proof, using $\E\|J\|_{\op}\le10$ from the sphere net bound. Enlarging $L_B$ has no effect on the conclusions.
+
+The inputs are the finite estimates of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Sections 4.2--4.9]}, the standard one-spin analytic result in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]}, and the classical constrained formula of \textup{[\BookPlace{O096-t2.1}{O096}, Theorem 2.1]}. We specify below how the estimates are used. The last two limiting results will only be invoked in ordinary mathematics. In particular the proof does not require an effective \L{}ojasiewicz exponent.
+
+\begin{theorem}\label{th:main}
+Under these inputs there exists a recursive $K_0(B,j)\ge j+3$, for positive integers $B,j$, such that for all $K_0(B,j)\le n\le m$, $\beta\in[0,B]$ and $\nu\in\cP(K)$,
+\begin{align}
+ p_n(\beta)&\le p_m(\beta)+2^{-j},&
+ R_n(\beta,\nu)&\le R_m(\beta,\nu)+2^{-j}.\label{eq:tail}
+\end{align}
+In particular, both limits exist and, for example,
+\[
+ \boxed{\quad p(\beta)=\sup_{j\ge1}\left(p_{K_0(B,j)}(\beta)-2^{-j}\right).\quad}
+\]
+The analogous supremum holds for $R$. At fixed computable $\beta$, the pressure is lower semicomputable. This extends to uniformly computable lower approximations on the entire interval.
+\end{theorem}
+
+To see the last part from \eqref{eq:tail}, boundedness and the ordered inequality give convergence, since a late value near the upper limit bounds the entire subsequent tail from below. Taking $m\to\infty$ gives the lower bounds. The error of approximating a fixed $p_n$ by quadrature is effectively controlled by truncating the Gaussian tails and using the trace Lipschitz bound on a bounded box. A uniform modulus in $\beta$ follows from the matrix norm bound. At computable laws the extension of $R_n$ is also computable. For rational lists one can replace the cap by positive rationals approaching it from either side. Mixing with the product of the given means scales the connected correlations, and the normalized expected objective loss is bounded by $C_B$ times the mixing fraction by concavity. For a rational cap the finite maximum is computable by polynomial approximation of the continuous entropy on density matrices and real quantifier elimination, followed by Gaussian quadrature. Rational lists approximate arbitrary lists with the stated modulus, and a finite search on a fine net computes the extension. These operations need not be efficient.
+
+\section{Which finite statements to certify}\label{sec:logic}
+Use the recursively axiomatized theory $\Th$ of Zermelo set theory with Choice and the replacement scheme for countable domains. It has a transitive model $V_{\omega_1}$ in ordinary ZFC. In fact countably many ranks below $\omega_1$ have an upper bound below $\omega_1$, and passing to power sets and choice functions also preserves membership in this rank segment. Its natural numbers, real numbers and finite-dimensional analysis are standard. Work with fixed formulas for the preceding quantities in this theory. In coding \eqref{eq:tail} the universal tests may equivalently be restricted to rational $\beta$ and finite laws on rational points with rational masses, by the common moduli.
+
+Enumerate $\Th$ proofs for all integers $k\ge j+3$, looking for a proof of \eqref{eq:tail} with $k$ in place of $K_0(B,j)$ for the given $B,j$. Return the first such $k$. Soundness for these conclusions follows from the displayed transitive model. We prove termination. The logical argument below uses first-order compactness and the existence of countably saturated elementary extensions. For the latter one can take an ultrapower by a nonprincipal ultrafilter on the natural numbers. For a countable finitely satisfiable type, at coordinate $i$ satisfy the longest initial segment of length at most $i$ feasible there. The length goes to infinity along the ultrafilter.
+
+If no such proof exists, add constants $H,L$ with $H\le L$, $H>n$ for each standard integer $n$, and the assertion that some rational test violates at least one inequality at $(H,L)$. Every finite subset is consistent by the deduction theorem. Take a countably saturated model $\Mod$ of these sentences. Its internal naturals larger than every standard natural will be called infinite sizes. Standard part of a bounded internal real is defined by its cut on the ordinary rationals, even when $\Mod$ is ill-founded. Finite rational approximations and completeness give a standard part for internal probability laws on a standard compact metric space such as $K$. Concretely, round to finite rational nets of finer and finer mesh, take the real standard parts of the resulting finite probability vectors and pass to the limit. Standard part of the integral of a continuous test is calculated by the same nets whenever the test is represented internally with its standard continuity bounds. No embedding of all ordinary reals into $\Mod$ is required. Real parameters below may be represented internally by any infinitesimally close choices. To represent a specified real or law, use countable saturation on its sequence of shrinking rational neighborhoods.
+
+A distinction is essential. The model need not be an elementary extension of ordinary mathematics. In particular an internal theorem about a limit as $n\to\infty$ need not hold at the infinite sizes considered here. We use universal finite estimates in $\Mod$ and take standard parts externally. The finite estimates used below involve real and complex analysis, Gaussian integrals, finite matrices and countable sequences and series. Their proofs in the cited sections use only bounded finite levels of sets over these objects and countable constructions, available in $\Th$. Constants from finite inequalities at standard parameters must have standard bounds. We recall the needed bounds below. This proof-search description is a mathematical algorithm. No formal proof checker implementation of the input estimates is claimed.
+
+\section{Standard-part profiles at arbitrary infinite sizes}
+For each infinite $n$ let $r_n(\beta,\nu)$ denote the standard part of $R_n$ at representatives of $\beta,\nu$. The uniform Gram estimate and replacement-channel estimate of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]} give a common Lipschitz bound in $\beta$ and a common $1/2$-H\"older bound in $W_1$. Thus the profiles are independent of representatives and the violating tests pass to standard parts. We use $n,m$ for infinite sizes whenever $r_n,r_m$ occur.
+
+\subsection{Classical values}
+For fixed finite classes of limiting proportions $p_i>0$ and centers $x_i\in K$, let $\pi$ specify the conditional laws of $y$ in the classes. Write $E_\beta(\pi)$ for the ordinary limiting expected maximum per site of
+\[
+ \beta\sum_{i<k} J_{ik}(y_i-x_i)\cdot(y_k-x_k)
+\]
+over assignments in those classes. The same value is the standard part of every internal classical problem with these limiting data, regardless of the infinite size.
+
+For the lower bound, on rational tables repeat a fixed standard compatible block as many times as possible. With Gaussian diagonal included, finite Gaussian comparison in \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]} is superadditive at identical proportions. The remaining bounded number of sites costs an infinitesimal after normalization, by matching and the norm bound. Take the supremum over all standard block lengths. For the reverse bound use a fixed finite trial in \textup{[\BookPlace{O096-s2}{O096}, Sections 2--3]} at quenched variance $\beta^2$, annealed variance zero and no field. With $D$ the second moment of the displacements, finite interpolation gives, up to infinitesimals, for every standard increasing step trial $q$ eventually equal to $D$,
+\[
+ \st\, E^{\rm int}_{\beta,n}(\pi)
+ \le \Psi_\pi(\beta^2q)
+ -\frac{\beta^2}4\int_0^\infty(|D|^2-|q|^2).
+\]
+Here $E^{\rm int}_{\beta,n}$ denotes the expected classical maximum. First use exact rational counts and a standard terminal mass $\lambda$ beyond the last jump. Bound the softened constrained initial sum by the product of tilted single-site sums, subtracting the prescribed average tilt in each class. This costs at most $\log d/\lambda$ relative to the single-site maximum, for alphabet size $d$. Gaussian interpolation uses only a nonpositive squared remainder for this upper bound. Send the standard integer $\lambda$ to infinity, take the infimum over the finite tilts and trials and apply the ordinary formula of \textup{[\BookPlace{O096}{O096}]}. The Gaussian diagonal costs $O_B(n^{-1/2})$. Padding and the finite matching estimate of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section 4.2]} pass both bounds to all tables by approximation. This argument only requires the ordinary variational equality for the classical orbit.
+
+\subsection{Soft pressure, refinement and pinning}
+Use $Y_i=\Sop_i-x_i I$, $B_x=\sum_j|\sum_{i\in I_j}Y_i|^2$ and let $s_{n,\kappa}$ be the standard part of the normalized expected log trace with centered bonds and penalty $-\kappa B_x/n$ at fixed standard $\kappa$. For the finite parent law $\nu$ one has, in the notation of \textup{[\BookPlace{Ch04-s4.3}{Chapter~4}, Sections 4.3--4.4]},
+\begin{align}
+ \lim_{\kappa\to\infty}s_{n,\kappa}&=r_n(\beta,\nu),\label{eq:soft}\\
+ s_{n,\kappa}&=\max_{\pi_1=\nu}
+   \{r_n(\beta,\pi_2)+E_\beta(\pi)-\kappa b(\pi)\},
+ \quad b(\pi)=\sum_jp_j^2|\E[y-x\mid j]|^2 .\label{eq:table}
+\end{align}
+The limits on standard parameters are external. The law of the centered measured overlap has standard part supported on the matrices with nuclear norm at most
+\[
+ \max_{\pi\ {\rm maximizing}\ \eqref{eq:table}} v(\pi),
+ \qquad v(\pi)=\E|y-x|^2.
+\]
+The support assertion also holds for a perturbation of infinitesimal normalized expected norm, after subtraction of free auxiliary traces.
+
+Here are details concerning the estimates at infinite sizes. Interior centers can be represented by nearby internal centers and pure centers by exactly pure states by radial projection. The finite reservoir estimate of \textup{[\BookPlace{Ch04-s4.3}{Chapter~4}, Section 4.3]} bounds the loss on increasing the penalty to $\sqrt n$ by
+\[
+ C\left(\sqrt\gamma+b_n^{1/4}+
+ \frac{\sqrt{b_n+1/n}}{\gamma}+\frac{\log n}{n}+n^{-1/2}\right),
+ \qquad b_n=n^{-2}\E\langle B_x\rangle\le C_B/\kappa+C/n .
+\]
+Here $\gamma>0$ is arbitrary and standard. Its constants only use positive lower bounds on the class weights and on the distance to the sphere for the interior classes, in addition to $B$ and the finite number of classes. It follows by reserving $\lfloor\gamma |I_j|\rfloor$ sites, with the finite spin measurement and correction given there. For the smoothing estimate at $\sqrt n$, the invariant degree-$k$ Hermite coefficient bound after division by size is $(Ck)^{Ck}(b_n+n^{-1/2})$, with $b_n=O_B(n^{-1/2})$ at the new penalty. One can take $d=\lfloor(\log n)^{1/2}\rfloor$ and Gaussian correlation $1-8\log d/d$. Summing the low degrees gives $O(n^{-1/4})$ and the high degrees at most $C d^{-16}$, still infinitesimal after multiplication by $\log^2 n$. The finite graph counts, Gaussian moments and class-size factors in that proof give standard $C$ for fixed class weights. Thus the replacement-channel correction, energy error and probability of missing the cap are infinitesimal. Testing hard optimizers gives the other direction directly by the cap at fixed $\kappa$. First let $\kappa$ tend to infinity and then $\gamma$ decrease to zero in the reservoir estimate. This proves \eqref{eq:soft}.
+
+For \eqref{eq:table}, the uniform deviation of hard pressures on a fixed finite site net of cardinality $d$ is bounded in expectation by $C_B\sqrt{\log(2d)}/\log n$, by the finite union bound. For classical tables use the polynomial number of count vectors, giving $C_B\sqrt{d(\#\mathrm{classes})\log(n+1)/n}$. Pass from the net by the common moduli and let the standard mesh tend to zero. In pinning reveal at most $l=\lceil\sqrt n\log n\rceil$ sites. The probability of missing the cap is $O(\log^2 n/l)$, and the normalized loss before exceptional replacement is $O_{B,\kappa}(\sqrt{l/n})$. In the two-replica calculation the squared difference between the measured overlap and the pinned means overlap is bounded in expectation by $C((l/n)^2+n^{-1}+l^{-1/2})$. These are the finite estimates of \textup{[\BookPlace{Ch04-s4.4}{Chapter~4}, Section 4.4]}. Taking standard parts of rounded table distributions and then refining the mesh gives a law supported on the maximizing tables by zero mean loss. The overlap support follows by the matrix product bound of that section. Testing fixed approximating assignments gives the reverse pressure inequality. All moment bounds in this passage involve bounded observations or the uniform Gaussian norm second moment.
+
+It follows by increasing the standard penalty that
+\begin{align}
+ r_n(\beta,\nu)&\ge r_n(\beta,\pi_2)+E_\beta(\pi)
+ \quad\text{if }\E[y\mid x]=x,\label{eq:refine}\\
+ \st\,p_n(\beta)&=\max_{\mu\in\cP(K)}
+   \{\beta e(\mu)+r_n(\beta,\mu)\},\label{eq:press}
+\end{align}
+where the second line uses a single class at zero and no penalty, with ordinary classical value $e$. The first inequality only needs a finite parent. Also $r_n=r_{n'}$ when $|n-n'|$ is bounded by a standard integer. Indeed on each finite parent at fixed penalty the normalized soft log traces differ by $O_{B,\kappa}(1/n)$ using rounded counts and Gaussian variance differentiation. Use \eqref{eq:soft} and density. At $\beta=0$ the profile is the integral of the one-spin entropy at all sizes after taking standard parts.
+
+\section{An ordered pair of sizes}
+For standard $\beta,\nu$ define
+\[
+ G(\beta,\nu)=\max_{n\le m\ {\rm infinite}}
+ \big\{r_n(\beta,\nu)-r_m(\beta,\nu)\big\}.
+\]
+The maximum is attained. Indeed, fix representatives and realize the countable type requiring $n\le m$, $n$ larger than every standard integer and the difference of the internal values greater than every rational strictly below the supremum. The moduli are common, so $G$ is continuous. The violation of \eqref{eq:tail} and \eqref{eq:press} imply $\max G\ge2^{-j}$.
+
+Put $b_x=1/4-|x|^2$, $d(\nu)=\int|x|^2\,\dd\nu$ and $w(b_x)=b_x+|x|/\operatorname{arctanh}(2|x|)$ by continuous extension. For a decomposition $\nu=u\mu+(1-u)\lambda$ with $0<u\le1$, one has
+\begin{equation}\label{eq:del}
+ G(\beta,\nu)\le uG(\beta\sqrt u,\mu)+C_B(1-u)\int w(b_x)\,\dd\lambda(x).
+\end{equation}
+Indeed, for finite classes turn off all bonds touching the second group. The variance derivative in the soft pressure is nonnegative and bounded by the sum over the corresponding sites of the qubit Duhamel squares, times $C_B/n$. This follows by partial-trace compression and concavity as in \textup{[\BookPlace{Ch04-s4.5}{Chapter~4}, Section 4.5]}. The averaged class means tend to the targets as the standard penalty increases since $b_n\le C_B/\kappa+C/n$ uniformly along the interpolation. Thus the cost after \eqref{eq:soft} is at most the second term of \eqref{eq:del}. At zero coupling to this group, the two parts factorize. Their sizes can be taken to be $\lfloor u n\rfloor$ and its complement, using one common internal approximation of $u$. The first term is weighted by $u$ and has inverse temperature $\beta\sqrt u$ and rescaled penalty $u\kappa$ in standard part. The second term is its weighted one-site entropy. Use the same choice at $m$. The sizes of the remaining parts are \emph{still ordered}, so the difference is bounded as stated. Labels in the two groups may be kept separate even if they have the same means. Approximation gives \eqref{eq:del} for all decompositions. The zero weight case uses the pure entropy computation for the deleted system.
+
+Let $g(b)=(\log(e^2/b))^{-1/2}$ and $g(0)=0$. Choose small standard $\theta,\eta>0$ so that
+\[
+ L(\nu)=\theta d(\nu)-\eta\int g(b_x)\,\dd\nu(x),
+ \qquad M=\max_{\beta\in[0,B],\nu\in\cP(K)}(G(\beta,\nu)+L(\nu))>\theta/4 .
+\]
+At a maximizer $(\beta,\nu_*)$ we have $\beta>0$ and $\nu_*$ is supported on a compact ball $X$ in the open ball. To see this, deleting mass on the sphere gives at most $uM+(1-u)\theta/4$ by \eqref{eq:del}. With the sphere excluded, take the second group to be $0<b_x<b_0$. Inequality \eqref{eq:del} gives
+\[
+ M\le uM+(1-u)\left(\theta/4+\int(C_Bw(b_x)-\eta g(b_x))\,\dd\lambda\right).
+\]
+For small enough $b_0$ the integrand is nonpositive, proving the support claim.
+
+Fix ordered infinite sizes $n\le m$ witnessing $G(\beta,\nu_*)$ and suppress $\beta$. The key point is that
+\begin{equation}\label{eq:order}
+ r_i(\mu)-r_m(\mu)+L(\mu)\le M
+ \quad\text{for every infinite }i\le m\text{ and every law }\mu .
+\end{equation}
+No common limit at different sizes is being assumed. Let $\nu$ be a finite law near $\nu_*$ with rational weights, $y=r_n(\nu)$, and $\xi=M-r_n(\nu)+r_m(\nu)-L(\nu)$. Suppose a soft system at size $i\le m$ has standard pressure at least $\lambda$, with negligible perturbations allowed. Then the nuclear norm of the standard measured overlap is at most
+\begin{equation}\label{eq:pin}
+ (y-\lambda+\xi+\omega_\nu(\kappa))/\theta,
+ \qquad\lim_{\kappa\to\infty}\omega_\nu(\kappa)=0 .
+\end{equation}
+Indeed for an optimizing table in \eqref{eq:table} set $x'=\E[y_{\rm child}\mid x]$, $\nu'=\mathcal L(x')$, $\mu=\pi_2$ and $\pi'=\mathcal L(x',y_{\rm child})$. Since $b(\pi)\le C_B/\kappa$, changing the centers costs $O_\nu(\kappa^{-1/2})$ in $W_1$ and in the classical comparison, with merging equal classes only increasing the new classical maximum. Use \eqref{eq:refine} at the larger size $m$ and Jensen for the concave increasing function $g$. This gives
+\[
+ \lambda\le r_i(\mu)-r_m(\mu)+r_m(\nu')+O_\nu(\kappa^{-1/2})
+ \le M-L(\nu')-\theta v(\pi')+r_m(\nu')+O_\nu(\kappa^{-1/2}).
+\]
+Equation \eqref{eq:pin} follows by the moduli, $v(\pi')=v(\pi)+O_\nu(\kappa^{-1})$ and the overlap support bound.
+
+\section{Two nearby increments in the ordered interval}
+Let $y_*=r_n(\nu_*)$ and fix a small standard $\delta>0$. For the rest of this section take $\lambda=y_*-\delta$ and $\nu$ as above supported in $X$, so close that
+\[
+ r_m(\nu)<\lambda<r_n(\nu).
+\]
+Take standard $\kappa$ large enough that the same strict inequalities hold for the soft values at these sizes. We show that the cavity conclusion in \textup{[\BookPlace{Ch04-s4.10}{Chapter~4}, Section 4.10]} holds for this $\lambda$ using only sizes in the ordered interval of \eqref{eq:order}.
+
+\subsection{A finite crossing}
+Take a standard packet length $D$ with integral class counts in the prescribed proportions. Write $a_i$ for the internal expected log trace at size $iD$ divided by $D$, with these repeated packets. We can round $n,m$ down to multiples of $D$ as the normalized cost is infinitesimal. Put $H'=\lfloor n/D\rfloor$, $L'=\lfloor m/D\rfloor$. For some standard $\zeta>0$ the internal values satisfy
+\[
+ a_{H'}/H'>\lambda+\zeta,\qquad a_{L'}/L'<\lambda-\zeta .
+\]
+Here and in internal formulas $\lambda$ denotes a representative. The single-packet increment bound $|a_{i+1}-a_i|\le C_{\kappa,B,D}$ is the finite Gaussian variance and operator estimate of \textup{[\BookPlace{Ch04-s4.9}{Chapter~4}, Section 4.9]}. Maximize $a_i-\lambda i$ for $1\le i\le L'$ at $i=T$. Then $a_T-\lambda T\ge\zeta H'$, so $T$ is infinite and $L'-T\ge c_{\kappa,B,D,\zeta} T$.
+
+Use the first $r$ probes of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]} at $\eps=r^{-2}$ with $r$ a large standard integer. The normalized error in the perturbed $a_i^z/i$ is at most $C/r$, after subtracting free traces. Following the finite construction of \textup{[\BookPlace{Ch04-s4.9}{Chapter~4}, Section 4.9]}, maximize
+\[
+ a_i^z-\lambda i-iD_r(z)-r^{-1/2}|i-T|,
+ \qquad
+ D_r(z)=r^{-2}\sum_{k=1}^r((z_k-1)^{-1}+(2-z_k)^{-1})
+\]
+for $T/2\le i\le\min(2T,L')$ and $z\in(1,2)^r$. Comparing with $T$ at the midpoint gives $|i-T|\le C T/\sqrt r$ and $D_r(z)\le C/r$. Both neighbors are available for large standard $r$. The maximizing $z$ is a standard positive distance from the boundary at each fixed $r$. Convexity of $a_i^z/i$ and the tangent of $D_r$ give a quadratic upper and a linear lower bound about this maximizer. Throughout the cube of radius $i^{-2/3}$ about it the resulting loss before division by size is $O_r(i^{-1/3})$. Hence the two increments at common parameters satisfy
+\[
+ a_{i+1}^z-a_i^z\le\lambda+O(r^{-1/2})+O_r(i^{-1/3}),
+ \qquad
+ a_i^z-a_{i-1}^z\ge\lambda-O(r^{-1/2})-O_r(i^{-1/3}).
+\]
+The normalized unperturbed pressure is at least $\lambda-O(1/r)$. The intermediate sizes, including their bulk versions with denominator increased by one in the variance, have the same standard part of the unperturbed pressure, and all lie below $m$.
+
+At fixed $r$, every such normalized pressure with probes is within $C_{\kappa,B,D,r}/i$ of the central perturbed function. Compare the secants of step $i^{-1/4}$ to its linear and quadratic bounds. Expected gradients are within $O_{\kappa,B,D,r}(i^{-1/4})$ of a common vector. Disorder variances of the random gradients are infinitesimal by the same secants and the Gaussian variance bound $C_B/i$ on the normalized pressures. Averaged over the cube, the second coordinate derivatives are bounded by $C_{\kappa,B,D,r}i^{2/3}$, by convexity and the gradient bounds. These derivatives are size times $\eps^4$ times the Duhamel variances of the probe averages. The finite double commutator estimate of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]} gives an additional $O_{\kappa,B,D,r}(1/i)$ for the ordinary variances. By averaging their finite sum choose one parameter for the entire packet comparison where all variances are infinitesimal.
+
+\subsection{Standard limits of words and increments}
+Take standard parts at each fixed $r$, and pass along an external subsequence $r\to\infty$. All statements here are for fixed standard packet and penalty. The mean vectors $m_j$ normalized by total size, class thermal kernels $C_j$ normalized by class size, and the two increments have ordinary limits after extraction. These means and kernels are common across all systems in the two packets. The measured overlap laws can be taken separately. We explain the passage from the finite estimates of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Sections 4.7--4.8]} since using an internal limiting cavity theorem directly would be insufficient.
+
+For each fixed number of spin insertions the local commutator second moments are bounded by standard constants depending on the word length, $B,\kappa$. Indeed the sums of the incident variances are bounded, the incident deterministic interactions have bounded total norm and the free probes commute with the physical spins. The time displacement estimate in \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]} gives a standard modulus on every closed ordered simplex, by moving marks within a gap of fixed positive length and using cyclicity and finitely many moves for a cluster. More explicitly, around a fixed configuration of times, separate the finitely many distinct clusters by half the smallest positive circular gap. Move the outermost mark of a cluster to its next inner neighbor, then move the coincident group as one product, repeating until all marks have coalesced. The bound with a fixed gap is used on the outside of the moving group. Finally move the whole group to the common target. The displacement costs tend to zero with the cluster diameter. At the cut of the circle use cyclic order. Thus the normalized averaged traces have standard continuous representatives on ordered simplices. For the spectral kernels one can alternatively truncate the spectral measures using the bounded commutator second moment, then apply finite nets to the bounded frequencies. In particular $C=\sum_jp_j C_j$ belongs to the ordinary compact physical set $\cK_2$ of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]}.
+
+For each fixed paired probe, removing its qubit interactions at one site and Taylor expanding at zero gives the two-mark probe identity in \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]}, with error $O(\eps)$ after division by $\eps$ and with the normalization adjusted. The centered probe insertion at a fixed positive adjacent gap $c\le1/2$ costs at most a constant times the $c$th power of its variance, by Schatten interpolation. This is infinitesimal for fixed $r$ even after division by $\eps$. Commuting past tied sites or excluding finitely many labels costs $O(1/i)$ before division by $\eps$. Thus after the external limit the pair-removal identity holds when tested against the free qubit kernels
+\[
+ \frac{\cosh(k(1/2-u))}{\cosh(k/2)},\qquad
+ -\mathrm i\,\frac{\sinh(k(1/2-u))}{\cosh(k/2)}
+ \quad(k=0,1,2,\ldots).
+\]
+Each such test is included eventually. Their span contains all polynomials in $e^u$, hence gives the pointwise rule by density and gap continuity. The same tests in the gradient identities and the common gradients give common $C_j$, and linear probes give common $m_j$. Within the internal time integrals only a standard finite subdivision is required for each desired ordinary error. Boundary gaps of small measure can also be discarded by the uniform unit bounds on normalized words.
+
+For the distinct-replica rule the real-time mean-square estimate of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]} is bounded by a constant times the inverse square root of the size for fixed time budget, using the expected operator norm bound $O(\sqrt{iD})$ on the matrix of double commutators. The commutator with the square root of the two-copy density therefore has infinitesimal normalized squared error by the integrated spectral estimate there. This gives the static rule on bounded real times. The weighted three-lines estimate on a strip of fixed width, with the Gaussian weight discarding its tails, gives the imaginary-time rule for each fixed span less than one. The constants in these estimates are standard for bounded times and fixed strip. Equivalently one may first use compact interior simplices and then discard the boundary by trace H\"older. At equal times the remaining labels are the moments of the measured overlaps by independent measurements. Consequently the one- and two-replica word hypotheses of \textup{[\BookPlace{Ch04-s4.8}{Chapter~4}, Section 4.8]} hold in the external limits.
+
+For clarity write $a=\beta^2/2$ and $[C,C]=\int_0^1\sum_{ab}C^{ab}(u)^2\,\dd u$, a bilinear contraction. Let $F_x(C,h)$ be the log of the centered one-spin ordered trace with linear field $h$ and pair coefficient $aC$, let $T_x(C,h)$ be its normalized two-mark kernel, and set
+\[
+ F_\nu(C)=\int\min_h F_x(C,h)\,\dd\nu(x)-\tfrac a2[C,C].
+\]
+We use these standard functions in precisely the convention of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]}. Put $h_j=-2\kappa m_j$. Suppose the root mean square of each measured bulk overlap is bounded by $v$ in the external limit. For sufficiently small $v$ the one-site computations of \textup{[\BookPlace{Ch04-s4.8}{Chapter~4}, Section 4.8]} now give
+\begin{align*}
+ |\nabla_h F_{x_j}(C,h_j)-m_j/p_j|+\|T_{x_j}(C,h_j)-C_j\|_2
+ &\le c_\beta(v+\sqrt v\, |m_j|/p_j),\\
+ \left|p_{\rm inc}-\sum_jp_jF_{x_j}(C,h_j)
+       +\tfrac a2[C,C]-\kappa\sum_j |m_j|^2\right|
+ &\le c_{\beta,X}\left(v^2+v\sum_j |m_j|^2/p_j\right)
+\end{align*}
+for each of the two limiting increments $p_{\rm inc}$. Indeed the ordered expansions for the first and second moments of the cavity ratios have tails bounded by the exponential series with fixed standard parameter $C_{\beta,\kappa}$. Any term of fixed degree has infinitesimal collision error. Thus the moment identities are exactly the ordinary ones in that proof. The relative variance of the plus ratio is at most $c_\beta(v^2+v|\nabla_h F_{x_j}|^2)$ because its linear cross-replica term contains two centered one-site means. The minus ratio has relative variance at most $c_\beta v^2$. As there, the plus-ratio product trial gives a lower bound tending to one, and the negative logarithm of the minus ratio is bounded above by the negative bulk expectation of the restoring interaction, whose squared expectation is at most $a v^2$ in the limit. These finite bounds justify the logarithm estimates without assuming a moment identity for logarithms. The fields $h_j$ are bounded uniformly in $\kappa$ by the field coercivity argument of that section for small $v$ depending only on $\beta,X$.
+
+\subsection{Excluding the ordered gap}
+Both limiting increments bracket $\lambda$ and have the same center in the last display. After the limit in $r$ one may use $v=(y-\lambda+\xi+\omega_\nu(\kappa))/\theta$ by the following version of \eqref{eq:pin}. At fixed standard $r$ the probes cost $O(1/r)$ per site, so pinning gives an expected table deficit $O(1/r)$ instead of zero. Pass to a subsequence of the standard profiles $r_{iD}$ converging uniformly on laws, by their common modulus. The limit still satisfies \eqref{eq:order} with the same larger-size profile $r_m$. The table objectives converge uniformly at the fixed standard penalty and parent. Hence the limiting tables are supported on maximizers and their pressure is at least $\lambda$. This proves exactly the overlap bound by the proof of \eqref{eq:pin}. Send the standard $\kappa$ to infinity at fixed $\nu$. The bounded fields give $m_j/p_j\to0$ and $\kappa\sum_j|m_j|^2\to0$. The coercive field minimization and uniform positive field Hessian of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]} allow replacing $h_j$ by the true minimizer at cost $O_{\beta,X}(v^2)$ in value and $O_{\beta,X}(v)$ in the kernel. As in \textup{[\BookPlace{Ch04-s4.10}{Chapter~4}, Section 4.10]} this gives an ordinary $C\in\cK_2$ with
+\[
+ |F_\nu(C)-\lambda|\le c_{\beta,X}((y-\lambda+\xi)/\theta)^2,
+ \qquad \|\nabla F_\nu(C)\|_2\le c_{\beta,X}(y-\lambda+\xi)/\theta .
+\]
+Approximate $\nu_*$ by the finite laws $\nu$ supported in $X$. Then $y\to y_*$ and $\xi\to0$. By compactness and continuity this gives ordinary kernels $C_\delta$ with
+\[
+ F_{\nu_*}(C_\delta)=y_*-\delta+O(\delta^2),
+ \qquad\|\nabla F_{\nu_*}(C_\delta)\|_2=O(\delta).
+\]
+Here $\theta,\beta,X$ are fixed before varying $\delta$. On an ordinary convergent subsequence as $\delta\downarrow0$, the analytic Fredholm gradient inequality of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section 4.6]} gives $F_{\nu_*}(C_\delta)=y_*+o(\delta)$, a contradiction. This excludes $\Mod$ and proves termination of the search in Section~\ref{sec:logic}, hence Theorem~\ref{th:main}.
+
+\section{Scope}
+The directional crossing uses a larger value at the earlier size. It does not rule out an arbitrarily late rise from a smaller value in a model of the finite estimates. Consequently one obtains a supremum with a computable sequence of lower certificates and no recursive two-sided modulus from this proof. The same one-sided conclusion holds for the ground energy by taking the supremum of $p(\beta)/\beta-\log(2)/\beta$ over positive integer $\beta$, using the finite entropy bound. The sign of all inequalities refers to positive pressure.
+
+
+\end{document}
+

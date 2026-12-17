@@ -1,0 +1,274 @@
+\chapter{What an optimizing state determines}\label{ch:12}
+
+Suppose two sequences of trials give the same pressure to an error tending to zero. Must their energies agree? If they do, must their replicas have the same overlap distribution?
+
+It matters here which optimization we perform. In \eqref{11:upper} both the weight $q$ and the density vary. The loss is measured per spin, and vanishing loss controls the energy up to the interval of slopes of the pressure. At fixed $q$ the situation is more rigid. The estimate \eqref{11:hellinger} then gives convergence of the whole normalized state in probability. We shall use this fact to read replica moments by inserting matrices in the words of Chapter~\ref{ch:10}. A further distinction arises between holding the physical temperature fixed and allowing it to vary slightly with the number of sites. We shall give separate tests for these two experiments.
+
+\section{A closed set of energies and entropy deficits}
+
+\symdef{12:body}The triples $(b_q,E_q,S_q)$ in \eqref{11:trial} are defined without a temperature. Write
+\begin{equation*}
+ \mathscr D=\{(b_q,E_q,S_q):Q\ne0,\ F\in\mathcal A[x],\ j,k\ge1\},
+ \qquad
+ \mathscr B=\{(e,s)\in[0,\infty)\times[0,\log2]:(0,e,s)\in\overline{\mathscr D}\}.
+\end{equation*}
+All closures here are Euclidean. By continuity on each finite list of coefficients, rational polynomials give the same closure. We have kept the positive energy convention for $A_N$. The entropy per spin corresponding to a point of $\mathscr B$ is $\log2-s$. No trial itself has $b_q=0$.
+
+\symdef{12:dual}\begin{theorem}[Energy and entropy]\label{12:body}
+The set $\mathscr B$ is compact and convex. More precisely,
+\begin{equation}\label{12:conjugate}
+ \mathscr B=\{(e,s):e\ge0,\ f^*(e)\le s\le\log2\},
+ \qquad f^*(e)=\sup_{b\ge0}\{be-f(b)\}.
+\end{equation}
+At every $\beta\ge0$,
+\begin{equation*}
+ f(\beta)=\max_{(e,s)\in\mathscr B}(\beta e-s).
+\end{equation*}
+For $\beta>0$ the set of maximizers is precisely
+\begin{equation*}
+ \{(e,\beta e-f(\beta)):e\in I_\beta\},
+ \qquad I_\beta=[p'_-(\beta),p'_+(\beta)].
+\end{equation*}
+Every point of $\mathscr B$ can be approximated by single trials with $Q$ a monomial.
+\end{theorem}
+
+In particular, taking a convex hull in the definition of $\mathscr B$ would have been superfluous. The two ingredients are an approximation of intermediate slopes at a possible corner of $p$ and a way to lower the entropy while preserving the energy.
+
+For any fixed $c\ge0$ the functional $\beta e-s-cb$ on the triples $(b,e,s)$ is bounded by its supremum on $\mathscr D$, also on the closure. Restrict to $b=0$ first and infimize in $c$ afterwards. By Theorem~\ref{11:main},
+\begin{equation}\label{12:support}
+ \beta e-s\le f(\beta)\qquad((e,s)\in\mathscr B).
+\end{equation}
+At $\beta=1$ this bounds $e$ by $f(1)+\log2$, so $\mathscr B$ is compact. The same inequality at all $\beta$ proves one inclusion in \eqref{12:conjugate}.
+
+\subsection{A single trial at an intermediate slope}
+
+\symdef{12:gibbs}For the normalized density $r$ in Theorem~\ref{10:approximation} write
+\begin{equation*}
+ e_q(r)=\E_q\frac{\nu(xr)}{wT},\qquad s_q(r)=\E_q\frac{\nu(r\log r)}T.
+\end{equation*}
+Both are limits at fixed $q$ of the corresponding coordinates in \eqref{11:trial}. Since $\E[N\mid T]=T$, the second is at most $\log2$. Let $q_l=T^l$. Under $\pi_{q_l}$, $T$ has the gamma law of shape $2l+5/2$ and rate one. In particular
+\begin{equation*}
+ b_{q_l}=(2l+3/2)^{-1},
+ \qquad h_l(b):=\E_{q_l} L_b\longrightarrow f(b)
+\end{equation*}
+by Lemma~\ref{11:poisson}. On compact subintervals of $(0,\infty)$ convergence is uniform, since the $h_l$ are convex and their slopes there are bounded by secant slopes on a slightly larger interval. The integrable bound $\|A_N\|_{\op}/(|w|T)$ under $\pi_{q_l}$ permits differentiation, giving
+\begin{equation}\label{12:gibbspair}
+ e_{q_l}(u_b)=h_l'(b),\qquad s_{q_l}(u_b)=b h_l'(b)-h_l(b).
+\end{equation}
+
+Fix $\beta>0$ and $e\in I_\beta$. Choose $b_l$ minimizing
+\begin{equation*}
+ h_l(b)-eb+\tfrac12(b-\beta)^2
+ \qquad(\beta/2\le b\le3\beta/2).
+\end{equation*}
+The limiting function has its unique minimum at $\beta$ by the subgradient inequality. Thus $b_l\to\beta$. For large $l$ the minimum is interior and $h_l'(b_l)=e+\beta-b_l$. Substitution in \eqref{12:gibbspair} gives the pair $(e,\beta e-f(\beta))$ in the limit. At each $l$ choose one polynomial approximation with both errors less than $1/l$. This proves attainment in the closed slice. On this sequence $b_{q_l}\to0$, so for each fixed $c\ge0$ the corrected scores tend to $f(\beta)$ as well. To approach the supremum at that $c$ within a prescribed accuracy one must first choose $c$ large enough that the supremum is close to its infimum. Conversely, equality in \eqref{12:support} forces $e\in I_\beta$ by using that inequality at each other temperature. At $\beta=0$ the constant density gives $(0,0)$, and $0\le f(b)\le C_0b^2$ excludes any other maximizer.
+
+\subsection{A multiplicity bound}
+
+How small can we make the entropy at a prescribed energy? A density which is a function of $A_N$ must give the same probability to all vectors of an eigenspace in any orthonormal eigenbasis. We need to know that this restriction costs little entropy on the scale $N$.
+
+\begin{lemma}\label{12:multiplicity}
+Almost surely every eigenspace of $A_n$ has dimension at most $n+1$.
+\end{lemma}
+
+\begin{proof}
+For $n\le1$ this is immediate. First take deterministic bonds $G_{ij}=a_j$ for $i<j$, with $a_2,\ldots,a_n$ linearly independent over $\Q$. Writing $\boldsymbol J_j=\sum_{i\le j}\boldsymbol S_i$ gives
+\begin{equation*}
+ A_n=\tfrac12\sum_{j=2}^n a_j(\boldsymbol J_j^2-\boldsymbol J_{j-1}^2-3I/4).
+\end{equation*}
+The successive Casimirs are diagonal on the spaces indexed by paths $l_1=1/2$, $l_j=l_{j-1}\pm1/2\ge0$, with values $l_j(l_j+1)$. Indeed, on tensoring spin $l$ with spin $1/2$ the top weight $l+1/2$ has multiplicity one. The lowering string from it has length $2l+2$ since the squared lowering coefficient at weight $m$ in a string of top weight $h$ is $(h+m)(h-m+1)$ by the commutation relations. For $l>0$ the orthogonal complement has one vector at each weight from $-l+1/2$ to $l-1/2$, giving the second string. Earlier Casimirs commute with the enlarged spin. This proves the path decomposition by induction, with final dimension $2l_n+1$ on each path. The rational list of differences of successive Casimirs recovers the path, so rational independence separates their eigenvalues.
+
+For the passage to Gaussian bonds let $P$ be the monic characteristic polynomial, of degree $d=2^n$. In $\C[X]/(P)$ form the columns $X^iP^{(j)}$ for $0\le i<d$ and $1\le j\le n+1$. Their coordinates in the monomial basis are polynomials in the bonds by monic division. They fail to span precisely when the derivatives have a common root with $P$, by the greatest common divisor identity. This is the existence of a root of multiplicity at least $n+2$. Some maximal minor is nonzero for the deterministic example. Its zero set has Gaussian measure zero.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{12:body}]
+Start with the Gibbs density in \eqref{12:gibbspair}. On each sample choose either the largest or the smallest value of $x/w$ on the support and give its atom all the probability. These selectors and the masses of the atoms are measurable in $(w,\nu)$. Use the largest on $T\le a$ and the smallest on $T>a$. As $a$ increases from zero to infinity the average energy varies continuously between the two extremal averages by atomlessness and dominated convergence. Thus one choice agrees exactly in energy with the initial density.
+
+By Lemma~\ref{12:multiplicity} the new conditional deficit is at least $N\log2-\log(N+1)$. After averaging and using conditional Jensen, the deficit per spin is at least
+\begin{equation*}
+ \log2-\E_{q_l}\frac{\log(1+T)}T\longrightarrow\log2 .
+\end{equation*}
+Interpolate between the two densities by pointwise convex combination. The average energy stays fixed and the entropy varies continuously by the bound $N\log2$. The intermediate value theorem and Theorem~\ref{10:approximation} give every deficit between the limiting Gibbs deficit and $\log2$. At energy zero take the initial Gibbs parameter to be zero.
+
+Finally $f(b)/b$ increases to $e_0$ by convexity and the ground energy bound. For $0<e<e_0$ the supremum in $f^*(e)$ is attained at a finite positive $b$, since $be-f(b)$ is positive for sufficiently small $b>0$ and tends to $-\infty$ as $b\to\infty$. Then $e\in I_b$, so this energy has already been treated. For $e>e_0$ the conjugate is infinite. At $e_0$ use $f^*(e)\uparrow f^*(e_0)$ as $e\uparrow e_0$, by the supremum of increasing affine functions. Taking a diagonal sequence preserves the monomial restriction. Formula \eqref{12:conjugate} proves convexity.
+\end{proof}
+
+\section{A sample from a nearly optimal state}
+
+\symdef{12:moving}There is a distinction between the mean energy of a point on a supporting line and an energy sampled from the trial state. Let
+\begin{equation*}
+ J_c=\mathcal L_q-cb_q,\qquad V(c)=\sup_{Q,F,j,k}J_c ,
+\end{equation*}
+where the supremum uses $Q\ne0$. Consider any sequence with $c\to\infty$ and $V(c)-J_c\to0$, at a fixed $\beta>0$. The same argument applies to the quartic family of Proposition~\ref{11:quartic}.
+
+\symdef{12:sampling}Under $\pi_q$ and given the bonds, take the state $\rho=2^{-N}r(A_N)$, with $r=u/U$ for $U>0$ and $r=1$ otherwise. Keep the sample coefficients fixed in forming this function of $A_N$. Draw an eigenvector with probability $2^{-N}r(x)$ in an orthonormal energy basis. Extend $\E_q$ to include the draw. We shall use two pairs of random variables,
+\begin{align*}
+ a&=\frac{x}{wT},& h&=-\frac{\log(2^{-N}r(x))}{T},\\
+ \widehat a&=\frac{\operatorname{sgn}(w)x}{N^{3/2}},
+ &\widehat h&=-\frac{\log(2^{-N}r(x))}{N}.
+\end{align*}
+\symdef{12:states}The $h$ variables are negative logarithms of sampled probabilities per unit size. Only positive probabilities are sampled. Set quantities divided by $N$ to zero when $N=0$. Denote the normalized exponentials of $\beta A_N/w$ and $\beta\operatorname{sgn}(w)A_N/\sqrt N$ by $\gamma_\beta$ and $\widehat\gamma_\beta$, respectively, using the trivial state at zero count. Their quantum relative entropies with $\rho$ are classical relative entropies in the common eigenbasis.
+
+\begin{theorem}[Nearly optimal states]\label{12:states}
+Along the sequence above,
+\begin{align*}
+ cb_q+P_q+\E_q|U-1|&\longrightarrow0,\\
+ \E_q\left[\frac{D(\rho\Vert\gamma_\beta)}{T}
+        +\frac{D(\rho\Vert\widehat\gamma_\beta)}{N}\right]&\longrightarrow0 .
+\end{align*}
+For either $(v,h')=(a,h)$ or $(\widehat a,\widehat h)$,
+\begin{align*}
+ \E_q\big[\operatorname{dist}(v,I_\beta)+|h'+\beta v-p(\beta)|\big]&\longrightarrow0,\\
+ |E_q-\E_q v|+|S_q-(\log2-\E_q h')|&\longrightarrow0.
+\end{align*}
+If $d_x$ is the largest degree in $x$ of the amplitudes, counting a zero polynomial as degree zero, then $d_x/c\to\infty$.
+\end{theorem}
+
+At a point of differentiability this gives convergence in mean absolute deviation to $p'(\beta)$ and $p(\beta)-\beta p'(\beta)$ for the sampled energy and entropy. The last assertion concerns the explicit energy variable. Arbitrarily high degrees in the trace moments in the coefficients do not remove this restriction.
+
+\begin{proof}
+Since $V(c)\downarrow f(\beta)$ and $\mathcal V_q\le C_0\beta^2$, the quantities $cb_q$ are bounded. Hence $b_q\to0$ and $\pi_q(T\le R)\le Rb_q\to0$ for each $R$. Lemma~\ref{11:poisson} and conditional Poisson variance imply
+\begin{equation}\label{12:escape}
+ cb_q+\Delta_q=\E_q L_\beta-J_c\longrightarrow0,
+ \qquad \E_q(N/T-1)^2=b_q .
+\end{equation}
+From \eqref{11:slack}, $P_q\to0$ and by Lemma~\ref{11:norms}, $\E_q|U-1|\le4 P_q/3$.
+
+Write $D=D(\rho\Vert\gamma_\beta)$. To remove $U$ from the term $UD$ in \eqref{11:slack}, use
+\begin{equation*}
+ D\le N\log2+2\beta\|A_N\|_{\op}/|w|.
+\end{equation*}
+The error in $\E_q(UD/T)$ is at most $((4\sqrt2/3)\log2+2\beta)P_q$ by the same lemma. Thus $\E_q(D/T)\to0$. Similarly $|E_q-\E_q a|\le2P_q$. For the entropy use the decomposition underlying \eqref{11:loss},
+\begin{equation*}
+ \nu(H)=U\nu(r\log r)+\phi(U)+J,
+ \qquad 0\le \nu(r\log r)\le N\log2 .
+\end{equation*}
+The terms $\phi(U)+J$ vanish in the weighted mean by \eqref{11:slack}, and removing $U$ costs at most $(4\sqrt2/3)(\log2)P_q$. This proves the comparison of the score coordinates with the means of $a,h$, since $\E_q(N/T)=1$.
+
+We next show that for every fixed $b\ge0$,
+\begin{equation}\label{12:concentration}
+ \E_q |L_b-f(b)|\longrightarrow0 .
+\end{equation}
+At $T=t,N=n$ the Gaussian Lipschitz constant of $L_b$ is at most $3bn/(4\sqrt2\,t^{3/2})$ by differentiation of log trace. The Gaussian Poincar\'e inequality and the Poisson mean give conditional mean absolute deviation from its fixed-count mean of order $O_b(t^{-1/2})$. That mean is $(n/t)f_n(b\sqrt{n/t})$. Use the absolute mean estimate in \eqref{11:smooth} for $t\ge1$ and the convergence of $f_n(b)$. On bounded intervals of $t$, including near zero, the conditional absolute error is at most $g_b(t)+f(b)$ by positivity. These estimates and \eqref{12:escape} prove \eqref{12:concentration}.
+
+Write $\E_r$ for the eigenvector draw alone. For $0<d<\beta$ and $a_0\in\R$, apply the entropy inequality against $\gamma_\beta$ to $dT(a-a_0)_+$. Its exponential moment under $\gamma_\beta$ is at most $1+\exp\{T(L_{\beta+d}-L_\beta-da_0)\}$. Consequently
+\begin{equation*}
+ \E_r(a-a_0)_+
+ \le \frac{D+\log2}{dT}+
+       \left(\frac{L_{\beta+d}-L_\beta}{d}-a_0\right)_+ .
+\end{equation*}
+For $(a_0-a)_+$ the last term becomes $(a_0-(L_\beta-L_{\beta-d})/d)_+$. Take $a_0=p'_+(\beta)$ for the upper tail and $a_0=p'_-(\beta)$ for the lower. Average, apply \eqref{12:concentration} with $d$ fixed, and then let $d\downarrow0$. This proves the assertion concerning distance to $I_\beta$. On sampled probabilities we have
+\begin{equation*}
+ h+\beta a=(N/T)\log2+L_\beta-T^{-1}\log(r/u_\beta).
+\end{equation*}
+The mean under $r\nu$ of the negative part of $\log(r/u_\beta)$ is at most $1/\exp(1)$ by $-v\log v\le1/\exp(1)$. Thus $\E_r|\log(r/u_\beta)|\le D+2/\exp(1)$, giving the claimed relation between $h$ and $a$.
+
+These conclusions imply uniform integrability of $a,h$ along the sequence, since $I_\beta$ is compact. On $N/T\ge1/2$ the two conversion factors $(T/N)^{3/2}$ and $T/N$ are bounded and converge in probability to one. On $0<N<T/2$, adding the bond norms gives
+\begin{equation*}
+ \E_q[|\widehat a|\1_{\{0<N<T/2\}}\mid T=t]\le C\sqrt t\,e^{-\delta t}
+\end{equation*}
+for some $\delta>0$, by the Poisson lower tail bound. Also $0\le\E_r\widehat h\le\log2$. The exceptional contribution therefore vanishes. We have proved $\E_q(|\widehat a-a|+|\widehat h-h|)\to0$. For $N>0$ the conditional mean of $D(\rho\Vert\widehat\gamma_\beta)/N$ given $N,T$ equals
+\begin{equation*}
+ p_N(\beta)-\E_q[\widehat h+\beta\widehat a\mid N,T]
+\end{equation*}
+by Gaussian symmetry. The first term is bounded and converges in probability to $p(\beta)$ since $N\to\infty$ in probability. This gives the second relative entropy assertion.
+
+It remains to prove the degree restriction. From \eqref{11:positive} and $f(b)\le C_0 b^2$ choose $0<b<\beta$ with $\beta f(b)<b f(\beta)$. A left secant gives
+\begin{equation*}
+ \beta p'_-(\beta)-f(\beta)\ge\frac{b f(\beta)-\beta f(b)}{\beta-b}>0 .
+\end{equation*}
+Thus $\log2-\widehat h$ exceeds a fixed positive constant with probability tending to one. On the other hand, each amplitude evaluated at $A_N$ is a linear combination of Pauli strings on at most $2d_x$ sites. Their number is
+\begin{equation*}
+ L=\sum_{j=0}^{\min(N,2d_x)}\binom Nj3^j .
+\end{equation*}
+By orthogonality in normalized trace and Cauchy--Schwarz,
+$\|v_i(A_N)\|_{\op}^2\le L\,2^{-N}\Tr v_i(A_N)^2$. Hence $r\le L$ for a single square or any positive mixture, also with our convention at $U=0$. On $N>0$, $\log2-\widehat h\le N^{-1}\log L$. If $d_x=O(c)$ along a subsequence, then $d_x/N\to0$ in probability, because $\E_q(c/T)=cb_q\to0$ and $N/T\to1$. The bound $\binom Nj\le(\exp(1)N/j)^j$ gives $N^{-1}\log L\to0$ in probability, a contradiction.
+\end{proof}
+
+\section{Replicas with energy labels}
+
+Retain $\beta>0$ and prepare infinitely many conditionally independent copies of the normalized trial state $\rho$. In copy $i$ measure $A_N$ first and record the energy label $\widehat a_i$. Then perform the local measurements of Chapter~\ref{ch:02}, with outcomes $y=\pm3e_a$, and form $R_{ij}=N^{-1}\sum_{p\le N}y_{p,i}y_{p,j}^{\mathsf T}$ for $i\ne j$. At zero count set these entries to zero. These are successive measurements. If the energy label is forgotten the overlap law is unchanged, since $\rho$ is a function of $A_N$.
+
+\symdef{12:joint}Let $\mathfrak L_\beta$ be the set of weak limits of these joint arrays along the nearly optimizing sequences of Theorem~\ref{12:states}. In this definition it suffices to use the single square $F^2$. The following result concerns the whole set.
+
+\begin{proposition}\label{12:marked}
+The set $\mathfrak L_\beta$ is compact and convex. Its projection to the mean energy is $I_\beta$. At each prescribed mean $e$ in this interval the fiber is compact, convex and connected. Its limiting entropy deficit is $\beta e-f(\beta)$.
+\end{proposition}
+
+\begin{proof}
+We may equivalently take arbitrary normalized conditional densities $r=r(w,\nu,x)$ and require
+\begin{equation}\label{12:relative}
+ b_q\to0,\qquad \E_q[T^{-1}\nu(r\log(r/u_\beta))]\to0 .
+\end{equation}
+Necessity follows from Theorem~\ref{12:states}. Conversely the exact normalized score before scalar correction is $\E_q L_\beta$ less the second quantity in \eqref{12:relative}. It tends to $f(\beta)$ by Lemma~\ref{11:poisson}. Choose $c\to\infty$ slowly enough that $cb_q\to0$. Theorem~\ref{10:approximation} allows simultaneous approximation of the score and of the spectral probabilities in mean total variation at each fixed $q$. Normalizing $u$ increases the $L^1(\nu)$ error from $r$ by at most a factor two, also with our convention at zero mass. Given the energy, the measurement channel on the eigenspace is unchanged. Thus telescoping over each fixed number of replicas and choosing the errors diagonally proves sufficiency.
+
+Uniform integrability of the labels follows from their convergence in mean distance to a compact interval in Theorem~\ref{12:states}. The same estimates apply to the normalized experiments in \eqref{12:relative}, since the proof after removal of $U$ uses just those two bounds. For tightness in the product topology, given $\eps>0$ take compact intervals for the successive labels with escape probabilities at most $\eps\,2^{-i}$ and use the union bound. Limits are supported on the product of the compact label interval $I_\beta$ and the bounded entry boxes by Theorem~\ref{12:states}. The set of limits is closed by diagonal selection, and all means occur by Theorem~\ref{12:body} and its construction with $cb_q\to0$. Passage to means and the entropy assertion follow from Theorem~\ref{12:states} and $J_c\to f(\beta)$.
+
+To prove convexity take two normalized experiments as in \eqref{12:relative}, with respective weights $a_i=q_i^2T^2/A_{q_i}$ relative to the original sample law. Use the weight $a=\lambda a_1+(1-\lambda)a_2$, $0<\lambda<1$, and conditionally on $T$ choose the first experiment with probability $\lambda a_1/a$. Use this same choice for every replica. For any finite list of bounded continuous array tests we can replace the random choice by a measurable function of $T$ alone, with arbitrarily small change to the averages and to the integrable relative entropy loss. Indeed, condition each test and the loss on $T$ in the two experiments. Approximate the differences by simple functions on a common partition in $L^1(a\,\lambda_T)$, where $\lambda_T$ denotes the original law of $T$. On each part choose a subset of $a\,\lambda_T$-mass equal to the integral there of $\lambda a_1/a$ against that measure. This is possible by atomlessness and gives exact agreement for the simple functions.
+
+For the resulting conditional density let $d(t)$ be the mean relative entropy loss per unit $T$ given $T=t$. The bound on $D$ in Theorem~\ref{12:states} and the sum of the bond norms give $d(t)\le C_\beta(1+\sqrt t)$. Approximate $\sqrt a/T$ by polynomials in $L^2((t+t^2(1+d(t)))\lambda_T)$, possible by the exponential moment argument of Lemma~\ref{11:localize}. Squaring gives convergence in the corresponding weighted $L^1$ norm, preserving the mass, the tests, $b_q$ and the loss to arbitrary accuracy. A countable determining family of tests and diagonal selection give convexity. Each fiber is the intersection with a closed affine hyperplane on the compact support.
+\end{proof}
+
+\section{Which energies can coexist?}
+
+\symdef{12:compat}If $I_\beta$ is a segment, a probability on it may have a prescribed mean in many ways. There is a distinction even between first choosing an endpoint for the whole sample and choosing an endpoint independently for each replica. To decide what the polynomial trials permit, put
+\begin{equation*}
+ \mathcal Z_{\beta,a}=\nu\big(\exp(\beta x/w-|x/w-aT|)\big),\qquad
+ D_a=T^{-1}\log(\mathcal Z_\beta/\mathcal Z_{\beta,a}),\qquad
+ d_q(a)=\E_q D_a .
+\end{equation*}
+Call a finite list $a_1,\ldots,a_r$ compatible if
+\begin{equation}\label{12:compatible}
+ \inf_{Q\ne0}\left(b_q+\sum_{i=1}^r d_q(a_i)\right)=0 .
+\end{equation}
+The same $q$ is required for all the labels.
+
+This test uses only the table. Indeed, to evaluate $\E_q[T^{-1}\log\mathcal Z_{\beta,a}]$ in Proposition~\ref{11:inner}, subtract $\E[q^2\nu(|h|u)]/A_q$ from the score, where $h=wx-aT^2$, and replace $\beta K_q$ in the penalty by
+\begin{equation*}
+ (\beta+1)K_q+|a|\sqrt{\mathcal W(q^4T^4)} .
+\end{equation*}
+This follows by the same proof, since $|\log\mathcal Z_{\beta,a}|\le(\beta+1)\|A_N\|_{\op}/|w|+|a|T$. When approximating the tilted density, the term with $|h|$ converges as well. On the truncated spectra use Cauchy--Schwarz with $q^2|h|\in L^2$, and when removing the truncation dominate the normalized integral by $q^2(|w|\|A_N\|_{\op}+|a|T^2)$. To express the absolute value using only polynomial entries, use
+\begin{equation*}
+ \E[q^2\nu(|h|u)]
+ =\inf_{M>0}\sup_{G\in\mathcal A[x]}
+    \mathcal W\big(q^2\mathcal M(u(hG-M(G^2-1)^2))\big).
+\end{equation*}
+Approximating $\operatorname{sgn}(h)$, with either sign at zero, in high finite $L^s$ proves the lower bound. For the upper bound use $hG\le |h|+|h|\,|G^2-1|$ and complete the square. The excess is at most $\E[q^2\nu(uh^2)]/(4M)$.
+
+\begin{theorem}[Joint test for the energy labels]\label{12:coexist}
+The energy projections of $\mathfrak L_\beta$ are precisely the exchangeable laws for which, almost surely, the directing probability is supported on $I_\beta$ and every finite list in its support satisfies \eqref{12:compatible}. In particular every probability on the two endpoints of $I_\beta$ is possible as a deterministic directing probability.
+\end{theorem}
+
+\begin{proof}
+For each fixed $a$ we first establish concentration at fixed intensity,
+\begin{equation}\label{12:Dcon}
+ \E[|D_a-\E[D_a\mid T=t]|\mid T=t]=o(1)
+ \qquad(t\to\infty).
+\end{equation}
+At count $n$ absorb the sign of $w$ into the Gaussian bonds. The two scaled log traces defining $D_a$ are Lipschitz in the matrix $A_n$ for operator norm with constant at most $(\beta+1)t^{-3/2}$, by ordered eigenvalue comparison. The Gaussian Lipschitz constants are at most $C_\beta n t^{-3/2}$, so the count-averaged mean deviation at fixed count is $O_\beta(t^{-1/2})$.
+
+Couple counts $n,m$ by retaining the common bonds and adding free spins. Normalized spectral measures are unchanged by these free spins. For $k=\max(n,m)$ the expected norm of the difference between the two embedded interaction matrices is at most $Ck\sqrt{|n-m|}$. In fact in each axis one diagonalizes in the corresponding product basis. Each of the $2^k$ eigenvalues of the difference in that axis is a centered Gaussian with variance at most $k|n-m|/16$. Apply the Gaussian maximum bound to their absolute values and add the three estimates. With $m=\lfloor t\rfloor$, Cauchy--Schwarz gives $\E_t[k\sqrt{|N-m|}]=O(t^{5/4})$. Thus comparison with the deterministic count costs $O_\beta(t^{-1/4})$, proving \eqref{12:Dcon}.
+
+Every limiting label law is exchangeable and is a mixture of product laws directed by a random probability $\zeta$ on $I_\beta$. Indeed take a subsequential limit of the laws of its empirical measures on this compact interval. For each fixed number of coordinates, integration against the corresponding power of the empirical measure is sampling with replacement. The probability of a repeated index tends to zero, while sampling distinct indices gives the prescribed marginal by exchangeability. This proves the mixture representation. Its mixing law is unique since products of continuous linear evaluations separate probabilities and generate a dense algebra by Stone--Weierstrass. For almost every $\zeta$, every open rectangle about a finite list from $\supp\zeta$ has strictly positive probability under the limiting law. To see this, use a countable base of intervals and discard the null sets on which a product of their directing masses is positive although its expectation is zero. The same rectangles have positive lower limiting probability for the trial energies $x_i/(wT)$ by weak convergence and the conversion in Theorem~\ref{12:states}.
+
+If the infimum in \eqref{12:compatible} were $\eta>0$, we would have $1/t+\sum_i\E[D_{a_i}\mid T=t]\ge\eta$ almost everywhere. This follows by the indicator approximation in Lemma~\ref{11:localize}, using the envelope $C(1+\sqrt t+1/t)$ after weighting by $t^2$. Then $\sum_i D_{a_i}\ge\eta/2$ with probability tending to one by \eqref{12:Dcon} and $b_q\to0$. Given the sample, the Gibbs product probability of the rectangle $|x_i/(wT)-a_i|<\delta$ is bounded by
+\begin{equation*}
+ \exp\{T(r\delta-\textstyle\sum_i D_{a_i})\}.
+\end{equation*}
+For $r\delta<\eta/4$, the relative entropy inequality for the indicator of this event bounds its trial probability on these samples by
+\begin{equation*}
+ \frac4\eta\left(rT^{-1}\nu(r_0\log(r_0/u_\beta))+T^{-1}\log2\right),
+\end{equation*}
+where $r_0$ denotes the normalized trial density and $r$ the number of replicas. Its mean tends to zero by \eqref{12:relative}, a contradiction.
+
+Conversely choose common $q$ along which \eqref{12:compatible} tends to zero. Let $u_i$ be the normalized tilted density in $\mathcal Z_{\beta,a_i}$. Directly,
+\begin{equation*}
+ d_q(a_i)=\E_q\left[T^{-1}\nu(u_i\log(u_i/u_\beta))
+                  +\nu(u_i|x/(wT)-a_i|)\right].
+\end{equation*}
+Mix these densities with any fixed probabilities before preparing the replicas. Relative entropy is convex, giving \eqref{12:relative}. The sampling indices are independent across replicas and the mean errors from the corresponding labels tend to zero. Thus the resulting label law is the product of the prescribed atomic probability. Existence of a subsequential limit of the full arrays follows from tightness of the labels and boundedness of the overlaps. Approximate any permitted directing probability by finite ones on its support, and any mixture of these product laws by finite mixtures. Compactness and convexity in Proposition~\ref{12:marked} prove sufficiency.
+
+Finally at a differentiability point $z>0$ use the exact Gibbs density $u_z$ and $q=T^l$. Its sampled energy tends in mean absolute deviation to $p'(z)$ by the secant argument of Theorem~\ref{12:states}, for which the relative entropy at $z$ is zero. Its mean relative entropy per unit $T$ at $\beta$ tends to $p(\beta)-p(z)-(\beta-z)p'(z)$ by \eqref{12:gibbspair}. The variational principle for the tilted log trace bounds $d_q(a)$ above by this trial's relative entropy per unit $T$ plus its expected distance to $a$. Choose differentiability points approaching $\beta$ from the left and right, and for each pair use the same sufficiently large $l$. The slopes converge to the respective endpoints and the entropy losses vanish. This proves compatibility of the endpoints.
+\end{proof}
+
+When $I_\beta$ has two distinct endpoints, choosing a common endpoint for all replicas is possible by convexity in Proposition~\ref{12:marked}. Choosing independent endpoints of the same marginal law is possible by Theorem~\ref{12:coexist}. With endpoint masses $\lambda,1-\lambda$ the two constructions have the same mean and deficit. For endpoints $e_-<e_+$ their cross-replica energy covariances are respectively $\lambda(1-\lambda)(e_+-e_-)^2$ and zero. This comparison does not determine whether the unmarked overlap laws differ. They concern vanishing loss per spin. The next chapter asks for the overlap information retained by the inner optimum at fixed $q$.

@@ -1,0 +1,751 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.9in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Critical values and thermal derivatives in the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\avg}[1]{\overline{#1}}
+
+\newcommand{\Rs}{R^{\rm c}}
+\newcommand{\scrT}{\mathsf T}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O024}\par\smallskip
+{\raggedright\Large\bfseries Critical values and thermal derivatives in the quantum Heisenberg spin glass\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+We examine the sign needed for a block interpolation and develop a consequence of convergence for the spin-$1/2$ mean-field Heisenberg model with one Gaussian coupling per edge. The direct pointwise sign fails at order one per spin. Variance concavity also fails after disorder averaging. Starting from the proofs in \textup{[\BookPlace{Ch04}{Chapter~4}]}, we represent every prescribed-law limit at a critical thermal kernel after a martingale refinement. We then separate the classical and quantum interaction strengths and add independent sources for the thermal correlation and the second moment of the means. At differentiability points the derivatives of the enlarged pressure determine the kernel and give a closed Hamilton--Jacobi identity. A penalty on deficits of convex moments gives a critical kernel for every optimizer maximal in convex order. A comparison along characteristics specifies the boundary difficulty at zero spin tilt. We do not obtain a uniqueness theorem at that boundary.
+\par\endgroup\smallskip
+
+\paragraph{Scope.}
+Section~\ref{sec:sa} is a finite-size calculation independent of the convergence proof. Sections~\ref{sec:parlaw} and~\ref{sec:cm} take the arguments of the section \textup{[\BookPlace{Ch04}{Chapter~4}]} as input. The refinement argument of Section~\ref{sec:parlaw} and the enrichment of Section~\ref{sec:cm} can be read independently. The latter gives the closest analogue here of the derivative representation in \cite{CM}. Section~\ref{sec:bhj} separates an almost everywhere equation from the missing viscosity inequality by an explicit example. The example concerns a general logical implication and makes no claim of failure for the Heisenberg pressure. No cascade selection is used in this section.
+
+
+\section{What obstructs the direct block interpolation?}\label{sec:sa}
+
+Use the normalization of \textup{[\BookPlace{Ch04}{Chapter~4}]}. For each edge $e=\{i,j\}$ let $V_e=\boldsymbol S_i\cdot\boldsymbol S_j$ with $\boldsymbol S=\boldsymbol\sigma/2$. For independent standard real Gaussian variables $g_e$ set
+\begin{equation*}
+ K(v)=\sum_e\sqrt{v_e}\,g_eV_e,\qquad
+ \Psi_N(v)=\E\log\Tr e^{K(v)},\qquad
+ A_N(\beta)=\Psi_N\big((\beta^2/N)_e\big).
+\end{equation*}
+Superadditivity of $A_N$ would give convergence of $A_N/N$ by the linear bound in \textup{[\BookPlace{Ch04}{Chapter~4}]}. We examine two possible proofs, the sign of the Guerra--Toninelli interpolation \cite{GT} and concavity in the edge variances. The first has a sign obstruction before disorder averaging, the second fails even after averaging.
+
+\subsection{The sign of the interpolation integrand}
+
+Split $N=n+m$ sites into two blocks. Write $b_e$ for $1/n$ or $1/m$ inside the respective blocks and zero across blocks. Put $w_e=1/N-b_e$ and $v_e(t)=\beta^2(b_e+t w_e)$. For $\rho=e^K/\Tr e^K$ define
+\begin{equation*}
+ D_K(V)=\int_0^1\Tr(\rho^{1-u}V\rho^u V)\,\dd u-(\Tr\rho V)^2.
+\end{equation*}
+Differentiating the Gaussian average, or integrating by parts and differentiating the exponential, gives
+\begin{equation}\label{eq:sa-interp}
+ \frac{\dd}{\dd t}\frac{\Psi_N(v(t))}N
+ =\E\,\mathcal I_N(K(v(t))),\qquad
+ \mathcal I_N(K)=\frac{\beta^2}{2N}\sum_e w_e D_K(V_e).
+\end{equation}
+The ordered two-point term depends on the entire exponent. In the classical Ising comparison its counterpart is identically one and the remaining terms combine with it into a nonnegative square.
+
+\begin{proposition}\label{prop:sa-sign}
+For equal blocks, $\beta>0$ and any fixed $0<t<1$, the random variable in \eqref{eq:sa-interp} takes both signs with positive probability at $N=4$ and at all sufficiently large multiples of four. Its negative part has no deterministic $o(1)$ upper bound uniform over the disorder.
+\end{proposition}
+
+\begin{proof}
+At $K=0$ all $D_K(V_e)=3/16$ and $\sum_e w_e=1/2$, giving $\mathcal I_N(0)=3\beta^2/(64N)$. For $N=2n$ with $n$ even, choose
+\begin{equation*}
+ K=-L\sum_{d=1}^{n/2}V_{\{2d-1,2d\}},\qquad L>0.
+\end{equation*}
+The first block is a product of dimers and the second block consists of free spins. At a dimer site the two-time matrix $\big(\Tr(\rho^{1-u}S_i^a\rho^u S_i^b)\big)_{a,b}$ is $c_L(u)I$ by rotation invariance, with
+\begin{equation*}
+ c_L(u)=\frac{2+e^{Lu}+e^{L(1-u)}}{4(3+e^L)}.
+\end{equation*}
+Indeed the singlet and triplet have respective weights $e^L$ and $1$ per state after a common rescaling. The third spin component exchanges the singlet and the zero-magnetization triplet with amplitude of modulus $1/2$, and is diagonal with entries $\pm1/2$ on the other triplet states. At a free site the scalar is $1/4$. For two different tensor factors the one-spin means vanish and $D_K(V_{\{i,j\}})=3\int_0^1 c_i(u)c_j(u)\,\dd u$, using the corresponding two scalars. On the paired edges the operator commutes with $K$ and the variance is $3e^L/(3+e^L)^2$.
+
+For $n=2$ this gives
+\begin{equation*}
+ \mathcal I_4(K)=\frac{\beta^2}{32}\left(3\int_0^1 c_L(u)\,\dd u
+ -\frac{3e^L}{(3+e^L)^2}-\frac3{16}\right)
+ \longrightarrow-\frac{3\beta^2}{512}\qquad(L\to\infty).
+\end{equation*}
+For general $n$ the $n/2$ paired edges contribute $O(\beta^2/N)$. The remaining counts are $n^2$ across blocks, $n(n-2)/2$ in the first and $n(n-1)/2$ in the second, with $w_e=1/N$ across and $-1/N$ inside. Thus at fixed $L>0$,
+\begin{equation*}
+ \mathcal I_N(K)=-\frac{3\beta^2}{16}\int_0^1(c_L(u)-1/4)^2\,\dd u+O(\beta^2/N).
+\end{equation*}
+The integral is strictly positive. Both signs persist in open neighborhoods of the coefficients since the trace derivatives are continuous, and every edge variance is positive in the interior of the interpolation.
+\end{proof}
+
+\subsection{Curvature after disorder averaging}
+
+\begin{proposition}\label{prop:sa-curve}
+For an edge vector $h$ put $r_i(h)=\sum_{e\ni i}h_e$. The variance Hessian at the origin, extended from the positive orthant, satisfies
+\begin{equation}\label{eq:sa-curve}
+ h^{\mathsf T}\nabla^2\Psi_N(0)h
+ =\frac1{512}\sum_e h_e^2-\frac1{256}\sum_i r_i(h)^2 .
+\end{equation}
+In particular $\Psi_N$ fails to be concave in the variances for $N\ge4$. For the actual interpolation with equal blocks,
+\begin{equation*}
+ \frac{\dd^2}{\dd t^2}\Psi_N(v(t))=\frac{N-5}{1024N}\beta^4+O_N(\beta^6).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Write $F(z)=\log\Tr\exp(\sum_e z_e V_e)$. Variance differentiation applies $\partial_{z_e}^2/2$ inside the Gaussian average. The derivatives of $F$ up to order six are bounded at fixed size by ordered trace differentiation and Schatten H\"older, so the first three variance derivatives extend continuously to the boundary. For normalized trace $\tau=2^{-N}\Tr$, $\tau V_e=0$, $\tau V_e^2=3/16$ and $\tau V_e^4=21/256$. Hence $\partial_{v_e}\Psi_N(0)=3/32$ and the diagonal Hessian entry is $(21-27)/1024=-3/512$. Disjoint edges give zero mixed derivative by tensor factorization. For distinct edges meeting at one site, $\tau V_eV_f=0$ and
+\begin{equation*}
+ \tau V_e^2V_f^2=9/256,\qquad \tau V_eV_fV_eV_f=-3/256 .
+\end{equation*}
+In the alternating product, taking the trace on the two unshared sites leaves three equal-axis terms of sign $+1$ and six different-axis terms of sign $-1$, all with factor $1/256$. The symmetrized fourth derivative therefore gives
+\begin{equation*}
+ 4\partial_{v_e}\partial_{v_f}\Psi_N(0)
+ =\tfrac23\tau V_e^2V_f^2+\tfrac13\tau V_eV_fV_eV_f-\tau V_e^2\,\tau V_f^2=-1/64 .
+\end{equation*}
+Collecting entries proves \eqref{eq:sa-curve}. A nonzero alternating vector on a four-cycle has zero row sums, so positive curvature persists near strictly positive small variances. For equal blocks $\sum_e w_e^2=(N-1)/(2N)$ and $r_i(w)=1/N$, proving the last assertion.
+\end{proof}
+
+The normalization matters for the finite-size question. Applying \eqref{eq:sa-curve} with $h_e=1/N$ and subtracting the expansions for the two blocks gives
+\begin{equation*}
+ A_N-A_n-A_m=\frac{3\beta^2}{64}
+ +\frac{\beta^4}{2048}\left(-9+5\left(\frac1n+\frac1m-\frac1N\right)\right)
+ +O_N(\beta^6).
+\end{equation*}
+Thus at fixed sizes the comparison has the desired sign at small positive $\beta$. In contrast, setting $\widetilde A_N=\Psi_N((\beta^2/(N-1))_e)$ gives for $n,m\ge2$
+\begin{equation*}
+ \widetilde A_N-\widetilde A_n-\widetilde A_m
+ =\frac{\beta^4}{2048}\left(\frac{N}{N-1}-\frac n{n-1}-\frac m{m-1}\right)+O_N(\beta^6).
+\end{equation*}
+This is strictly negative for sufficiently small positive $\beta$, with coefficient $-1/768$ for $2+2$. The two normalizations have the same limit per spin whenever either limit exists, since $0\le\widetilde A_N-A_N\le\beta^2/16$ by variance differentiation and $0\le D_K(V_e)\le1/4$. The latter bound follows by bounding the logarithmic mean by the arithmetic mean in the spectral expansion and using the spectral diameter one of $V_e$.
+
+These calculations leave open the sign of the disorder average in \eqref{eq:sa-interp} at general temperature and the exact superadditivity of $A_N$. They show why the direct classical sign argument and a variance concavity argument do not establish convergence.
+
+\section{A critical value for each prescribed law}\label{sec:parlaw}
+
+We use the normalization and the constrained limit $R_\beta$ of \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem~4.1.2]}. The following construction applies to every parent law, including laws with infinitely many atoms or a continuous part. A refinement can keep several classes with the same parent spin. This permits a compact formulation and is useful for the classical comparison.
+
+\subsection{The class law and composition of refinements}
+
+Let $K=\{x\in\R^3:|x|\le1/2\}$ and let $\alpha$ be a probability measure on $\mathcal P(K)$. Sample $\sigma$ from $\alpha$, put $x=m(\sigma)=\int z\,\dd\sigma(z)$ and sample $z$ from $\sigma$. Write $\nu_\alpha$ and $\mu_\alpha$ for the laws of $x$ and $z$, respectively. Put
+\begin{equation*}
+ \mathfrak A_\nu=\{\alpha:\nu_\alpha=\nu\},\qquad
+ D_\mu=\int zz^{\mathsf T}\,\dd\mu(z),\qquad
+ \Delta_\alpha=\E (z-x)(z-x)^{\mathsf T}=D_{\mu_\alpha}-D_{\nu_\alpha}.
+\end{equation*}
+Equip both spaces of measures with their successive $W_1$ metrics. They are compact, and the displayed maps to laws and matrices are continuous.
+
+For $\alpha=\sum_i p_i\delta_{\sigma_i}$ with a finite number of classes let $E_\beta(\alpha)$ be the classical energy of \textup{[\BookPlace{Ch04-t4.2.2}{Chapter~4}, Proposition~4.2.2]} with class weights $p_i$, labels $m(\sigma_i)$ and conditional laws $\sigma_i$. Thus one maximizes the Gaussian quadratic form on the increments $z-x$ by assigning the $z$ values within each class. The factor $\beta$ is included. This definition extends uniquely and continuously to all $\alpha$. Indeed one may split a class into finitely many classes with the same conditional law without changing the limit. For finite alphabets, randomly partition the sites in the merged class independently of an optimizing assignment, with fixed subclass sizes. The hypergeometric variance bound permits the prescribed counts to be restored by changing a fraction tending to zero in expectation. The cost vanishes by \textup{[\BookPlace{Ch04}{Chapter~4}, (4.2.8)]} and Cauchy--Schwarz. Permutation invariance gives the result for deterministic subclasses, and the converse comparison follows by merging. Approximation removes the finite alphabet restriction. Splitting according to a coupling of two finite class laws, the matching estimate following \textup{[\BookPlace{Ch04}{Chapter~4}, (4.2.8)]} now gives
+\begin{equation*}
+ |E_\beta(\alpha)-E_\beta(\alpha')|\le c\beta W_1(\alpha,\alpha')^{1/2},
+\end{equation*}
+since $m$ is Lipschitz. The refinement inequality \textup{[\BookPlace{Ch04}{Chapter~4}, (4.4.7)]} gives
+\begin{equation}\label{eq:parref}
+ R_\beta(\nu)=\max_{\alpha\in\mathfrak A_\nu}
+ \{E_\beta(\alpha)+R_\beta(\mu_\alpha)\}.
+\end{equation}
+For finite class laws, merging classes with the same parent can only increase the classical maximum. Approximate arbitrary class laws by finite ones for the inequality and use $\sigma=\delta_x$ for equality.
+
+\begin{lemma}\label{lem:parcomp}
+On each slice $\Delta_\alpha=\Delta$, the function $E_\beta$ is concave under mixing of class laws. Let $\tau_z$ be a measurable family of probability measures on $K$ with mean $z$. With the sampling above, let $\gamma$ denote the law of $\tau_z$ and $\widehat\alpha$ the law of $\int\tau_z\,\dd\sigma(z)$. Then
+\begin{equation}\label{eq:parcomp}
+ E_\beta(\widehat\alpha)\ge E_\beta(\alpha)+E_\beta(\gamma).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For concavity use the block interpolation in \textup{[\BookPlace{Ch04-t4.11.1}{Chapter~4}, Theorem~4.11.1]}, retaining the class labels in both blocks. The self matrix there is now $\Delta_\alpha$. To see that the approximation does not depend on the number of classes, first approximate both class laws by finite ones to $W_1$ error at most $\eps$, then round the child spins to a common $\eps$-net and take their new conditional means for the labels. Each site has at most $c\eps^{-3}$ choices, and the two self matrices differ by $O(\eps)$. At multiplier $1/\eps$ the interpolation error after the size limit is at most $c_\beta(\eps+\eps\log(2/\eps))$. Passing to the limit proves concavity.
+
+For \eqref{eq:parcomp}, consider a finite tree of classes $i$, intermediate labels $j$ and final spins $w$, with $x_i$ the conditional mean of $z_j$ given $i$ and $z_j$ that of $w$ given $(i,j)$. Initially take rational joint weights and use compatible sizes. Optimize the assignment of $z_j-x_i$ inside each class $i$. For the second increment $w-z_j$ use the joint classes $(i,j)$, with the law of $w$ given $j$ in every such class. Splitting the classes $j$ in this way preserves the second energy by the preceding argument. With $N$ sites, the randomized maximization of \textup{[\BookPlace{Ch04-t4.11.1}{Chapter~4}, Theorem~4.11.1]} on these joint classes gives the second energy up to $o(1)$ per site in expectation, even for the partition selected by the first optimization. Indeed the second increments sum to zero in each joint class. The smoothed Gram matrix can therefore be constrained to have Frobenius norm at most $N/\log N$ at vanishing expected cost for a fixed partition. The constrained normalized value has Gaussian Lipschitz constant at most $c\beta/(\sqrt N\log N)$, so the same estimate holds uniformly over the at most $k^N$ partitions for $k$ joint labels. The sum of squares of the averaged second increments is at most $\sqrt3 N/\log N$ by Jensen and the rank bound. Thus the expected normalized cross term is $o(1)$ by the operator norm estimate, since $|z_j-x_i|\le1$. The sum of the increments is admissible in each original class, proving the claim.
+
+For completeness the finite trees approximate all three class laws together. Replace $\tau_z$ by a nearest element of a finite $\eps$-net of finitely supported laws, denoting the chosen index by $j$. Take its barycenter for $z_j$, so $|z-z_j|\le\eps$. For each original $\sigma$ the probabilities of these indices form a vector in a fixed simplex. Round the vector to a finite rational net in total variation and approximate the masses of the resulting classes by rational weights. The terminal laws may be taken with rational weights as well. At fixed $\eps$ the last errors can tend to zero by continuity, then the initial replacement costs at most $\eps$ in the successive $W_1$ metrics for each class law. This proves \eqref{eq:parcomp}.
+\end{proof}
+
+\subsection{Simultaneous optimization at the prescribed parent}
+
+Use the functions $f_z(C)$, $T_z^*(C)$, $\chi_z(C)$ and the physical kernel set $\mathcal K_2$ of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Sections~4.6 and~4.11]}, with zero one-spin data at a pure mean. Put
+\begin{equation*}
+ F_\mu(C)=\int f_z(C)\,\dd\mu(z)-\frac{\beta^2}4[C,C],\qquad
+ \mathcal L_{\mu,C}(D)=\beta^2\int\chi_z(C)D\chi_z(C)\,\dd\mu(z).
+\end{equation*}
+Here $C$ is centered, $[C,C]=\int_0^1\sum_{a,b} C^{ab}(u)^2\,\dd u$, and the linear map acts on real symmetric matrices.
+
+\begin{theorem}\label{thm:parlaw}
+Fix $\beta>0$ and $\nu\in\mathcal P(K)$. There exist $\alpha\in\mathfrak A_\nu$ maximizing \eqref{eq:parref} and $C\in\mathcal K_2$ such that, writing $\mu=\mu_\alpha$,
+\begin{align}
+ R_\beta(\nu)
+ &=E_\beta(\alpha)+F_\mu(C)
+ =\max_{\substack{\alpha'\in\mathfrak A_\nu\\ \Delta_{\alpha'}=\Delta_\alpha}}
+     \{E_\beta(\alpha')+F_{\mu_{\alpha'}}(C)\},\label{eq:parslice}\\
+ C&=\int T_z^*(C)\,\dd\mu(z),\qquad
+ \rho(\mathcal L_{\mu,C})\le1,\label{eq:parat}\\
+ \Delta_\alpha&=\int_{|x|<1/2}(I/4-xx^{\mathsf T})\,\dd\nu(x)
+                -\operatorname{Re}C(0+).\label{eq:parequal}
+\end{align}
+One can take $\alpha$ of largest $\Tr\Delta_\alpha$ among the maximizers of \eqref{eq:parref}. For this selection and every $b\ge0$,
+\begin{equation}\label{eq:parslope}
+ R_b(\nu)\ge R_\beta(\nu)+(b-\beta)
+ \left(\frac{E_\beta(\alpha)}{\beta}+\frac\beta2[C,C]\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Exposing a child law.}
+Let $\theta,\eta>0$, $d(\mu)=\Tr D_\mu$ and $L(\mu)=\theta d(\mu)-\eta\int g(1/4-|z|^2)\,\dd\mu(z)$ with $g$ as in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.11.3)]}. Write
+\begin{equation*}
+ U_L(\nu)=\max_{\alpha\in\mathfrak A_\nu}
+ \{E_\beta(\alpha)+R_\beta(\mu_\alpha)+L(\mu_\alpha)\}.
+\end{equation*}
+This function of $\nu$ is upper semicontinuous by compactness. For any $\alpha$ and any further martingale table $\pi$ out of $\mu_\alpha$ with finite first marginal and second law $\mu'$, composition gives
+\begin{equation}\label{eq:parslack}
+ R_\beta(\mu')+E_\beta(\pi)+\theta v(\pi)
+ \le U_L(\nu_\alpha)-E_\beta(\alpha)-L(\mu_\alpha).
+\end{equation}
+Here $v(\pi)$ is the expected squared displacement, $E_\beta(\pi)$ uses its conditional laws as classes, and $L(\mu')-L(\mu_\alpha)\ge\theta v(\pi)$. Fix a maximizer $\alpha_0$ and write $\mu_0=\mu_{\alpha_0}$. Its support lies in $X_\tau=\{|z|\le1/2-\tau\}\cup\partial K$ for some $\tau>0$. Indeed, replacing the child spins close to the sphere by the chord refinement of \textup{[\BookPlace{Ch04-s4.11.1}{Chapter~4}, Section~4.11.1]} preserves the parent law and cannot decrease $E_\beta$ by \eqref{eq:parcomp}. The gain in $L$ exceeds the possible loss in $R_\beta$ there by \textup{[\BookPlace{Ch04}{Chapter~4}, (4.11.5)]}.
+
+\smallskip
+\noindent\emph{Step 2. A common kernel for the competitors.}
+Take a finite list $\alpha_1,\ldots,\alpha_l$ of competitors in $\mathfrak A_\nu$ with $\Delta_{\alpha_i}=\Delta_{\alpha_0}$ and child laws supported in $X_\tau$, decreasing $\tau$ if needed. Put $\mu_i=\mu_{\alpha_i}$. For fixed $\gamma>0$ use the packet selection of \textup{[\BookPlace{Ch04-s4.13.1}{Chapter~4}, Sections~4.13.1--4.13.3]} on the child laws only, with constants
+\begin{equation*}
+ c_i=E_\beta(\alpha_i)+L(\mu_i)-\gamma\one_{\{i>0\}},\qquad
+ B_s(r)=s^2\sum_{i=0}^l\log r_i ,
+\end{equation*}
+where $s\downarrow0$ is the field variance parameter and $r$ is in the simplex. We verify the two estimates needed for this application.
+
+Choose common-size empirical packets $\mu_i^s$ on $X_\tau$ converging to $\mu_i$ sufficiently fast. For each $i$, disintegrate a $W_1$ coupling from $\mu_i$ to $\mu_i^s$ into a transition kernel and use it on every conditional law of $\alpha_i$. This gives a class law $\alpha_i^s$ with child $\mu_i^s$ and $W_1(\alpha_i^s,\alpha_i)\le W_1(\mu_i^s,\mu_i)$. Write $\alpha_r^s=\sum_i r_i\alpha_i^s$ and $\mu_r^s=\sum_i r_i\mu_i^s$. Uniformly in $r$, we can arrange
+\begin{align*}
+ U_L(\nu_{\alpha_r^s})&\le U_L(\nu)+s^2,\qquad W_1(\mu_i^s,\mu_i)\le s^6,\\
+ \sum_i r_i c_i&\le E_\beta(\alpha_r^s)+L(\mu_r^s)-\gamma(1-r_0)+s^2.
+\end{align*}
+The first line uses upper semicontinuity at the fixed parent, and the second uses Lemma~\ref{lem:parcomp} on the unrounded mixture and uniform continuity. In particular the rounding need not preserve any moment exactly.
+
+In the soft pressure on the packets, freeze pure sites as in \textup{[\BookPlace{Ch04-s4.13.1}{Chapter~4}, Section~4.13.1]}. Add fields of amplitude $\beta\sqrt s\,I$ on active sites and the bonus $\sum_i r_i c_i+B_s(r)$. For fixed $s$, after taking the size and penalty limits, the maximal value $\ell$ has the form
+\begin{equation*}
+ \ell=R_\beta(\pi_2)+E_U(\pi)+\sum_i r_i c_i+B_s(r)
+\end{equation*}
+for each limiting maximizing table $\pi$ out of $\mu_r^s$, as in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.15)]}. Testing the identity with $r_i=s^4$ for $i>0$ gives $\ell\ge U_L(\nu)-o(s)$ by the modulus of $R_\beta$. By \eqref{eq:parslack} applied to $\alpha_r^s$ and $E_U(\pi)-E_\beta(\pi)\le\beta\sqrt{3s v(\pi)}$, we get
+\begin{equation*}
+ \ell\le U_L(\nu)-\gamma(1-r_0)+B_s(r)-\theta v(\pi)
+            +\beta\sqrt{3s v(\pi)}+2s^2 .
+\end{equation*}
+Thus $1-r_0=O(s/\gamma)$, $-B_s(r)=O(s)$ and every limiting maximizing table has $v(\pi)\le(3\beta^2/\theta^2+o(1))s$.
+
+For clarity, the remaining application of \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.18)--(4.13.20)]} uses only these bounds and the packet contents. At fixed $s$ and penalty the logarithmic barrier keeps all proportions positive. The common probe choice in that argument matches the thermal and field derivatives of the neighboring systems. After the penalty limit their forward and backward increments per added spin of type $i$ are
+\begin{equation*}
+ \mu_i^s(f_\cdot(C_s+sI))-\frac{\beta^2}4[C_s,C_s]+O_{\beta,\theta,\tau}(s^2)
+\end{equation*}
+for a common bulk kernel $C_s$. Here $\mu(h)=\int h\,\dd\mu$. The barrier derivative $B_s(r)+s^2(1/r_i-l-1)$ tends to zero for type zero and has nonnegative lower limit for the others. The two neighboring comparisons therefore give, for a limit $C$ as $s\downarrow0$,
+\begin{equation*}
+ U_L(\nu)=F_{\mu_0}(C)+c_0\ge F_{\mu_i}(C)+c_i\qquad (i>0).
+\end{equation*}
+The weighted response calculation and bond support in \textup{[\BookPlace{Ch04-s4.13.3}{Chapter~4}, Section~4.13.3]} use the bulk law, which tends to $\mu_0$, and give for this same $C$
+\begin{align*}
+ C&=\int T_z^*(C)\,\dd\mu_0(z),&
+ \rho(\mathcal L_{\mu_0,C})&\le\frac{3\beta^2}{\theta^2+3\beta^2},\\
+ R_b(\mu_0)&\ge R_\beta(\mu_0)+(b-\beta)\beta[C,C]/2&& (b\ge0).
+\end{align*}
+The initial parent labels never enter the soft trace or the field probes.
+
+Send $\gamma$ to zero and use the finite intersection property on $\mathcal K_2$ to test all competitors whose children are supported in some $X_\tau$. Here is the approximation for the remaining competitors.
+
+Put $b_x=1/4-|x|^2$ and $B_\nu=\int b_x\,\dd\nu(x)$. Every matrix $A\succeq0$ of trace at most $B_\nu$ is a feasible increment covariance. Indeed for a unit vector $e$ the two ends of the chord through $x$ parallel to $e$ carry a law of mean $x$ and covariance $b_xee^{\mathsf T}$, using the point mass for a pure parent. Mix such laws along the eigenvectors of $A$ with weights its eigenvalues divided by $B_\nu$, and use the identity for the remaining weight. If $B_\nu=0$ only the identity is needed. For $A\ne0$ this can also be done with children in some $X_\tau$. First split all $x$ near the sphere along one positive eigenvector, with that region so thin that the integral of $b_x$ there is smaller than its eigenvalue. Apply the same construction to the remaining matrix on the complementary region, dividing by the remaining integral of $b_x$.
+
+On the slice with $\Delta_{\alpha_0}=0$ there is only the identity. Otherwise put $A=\Delta_{\alpha_0}$ and take a unit eigenvector $e$ with positive eigenvalue. For any competitor $\alpha'$ on this slice replace the children with $0<b_z<\eps$ by the chord law through $z$ along $e$, inside each conditional law. The mean is unchanged, the expected squared perturbation is some $\delta\le\eps$ and the covariance becomes $A+\delta ee^{\mathsf T}$. Mix this class law with weight $1-r$ and a class law with weight $r=\sqrt\eps$ of covariance $A-(1-r)\delta ee^{\mathsf T}/r$. For small $\eps$ the latter is nonzero and feasible with children supported in some $X_\tau$ by the construction above. This gives the required density on the exact slice as $\eps\downarrow0$. Continuity gives all comparisons for the same kernel.
+
+\smallskip
+\noindent\emph{Step 3. Removing the tilt.}
+Let $\theta\downarrow0$ and $\eta=\theta^2$. Take limits $\alpha,C$ of the maximizing class laws and kernels along a subsequence. Uniform smallness of the tilt gives equality in \eqref{eq:parref}, and comparison with any maximizer there followed by division by $\theta$ gives maximality of $\Tr\Delta_\alpha$. The one-spin data are continuous up to pure means in the indicated convention, by \textup{[\BookPlace{Ch04-s4.11.2}{Chapter~4}, Section~4.11.2]}. Hence $R_\beta(\mu_\alpha)=F_{\mu_\alpha}(C)$ and \eqref{eq:parat} hold. Applying \eqref{eq:parref} at $b$ to the selected class laws, the supporting inequality in Step~2 gives \eqref{eq:parslope}, since $E_b=(b/\beta)E_\beta$.
+
+We verify the boundary behavior needed for the comparison at varying moments. For $0<t<1$ let $z_t=(1-t)z+tx$ under $\alpha$, let $\mu_t$ be its law and denote the one-site entropy by $S$. At fixed means replace each physical spin independently with probability $t$ by the qubit of the corresponding parent mean. This gives
+\begin{equation*}
+ R_\beta(\mu_t)\ge R_{\beta(1-t)^2}(\mu_\alpha)
+                     +\E[S(z_t)-S(z)] .
+\end{equation*}
+Indeed off-site covariances are multiplied by $(1-t)^2$, preserving the cap, and the entropy gain dominates the sum of marginal gains by data processing for relative entropy to the product of the marginals. Apply this to empirical approximations of the joint law and use \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem~4.1.2]}. The new classical gain is $(1-t)^2 E_\beta(\alpha)$ by homogeneity within the classes. Thus optimality and Lipschitz dependence on the bond coefficient imply $\E[S(z_t)-S(z)]\le c_\beta t$. The quotient is bounded below by $-\log2$ by concavity, and tends to $+\infty$ at a pure child of an interior parent. Fatou's lemma excludes this event. Pure parents are necessarily frozen. Taking the real equal-time part in \eqref{eq:parat} gives \eqref{eq:parequal} by the Pauli anticommutator as in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.29)]}, retaining zero for frozen sites. If $B_\nu=0$ the theorem now follows. Otherwise $\Tr\Delta_\alpha<B_\nu$.
+
+Finally put $A=\Delta_\alpha$ and let $A_n$ be the covariances of the selected tilted refinements, so $A_n\to A$. Given any competitor $\alpha'$ with covariance $A$, we approximate it on the slices $A_n$. After a further subsequence, convergence of orthonormal eigenbases gives orthogonal $O_n\to I$ and $a_n\downarrow0$ with
+\begin{equation*}
+ A_n\succeq(1-a_n)O_n A O_n^{\mathsf T}.
+\end{equation*}
+In each conditional law of $\alpha'$ put the child equal to $x$ if $1/2-|x|<\tau_n$, with $\tau_n\downarrow0$ so slowly that $\eps_n=\|O_n-I\|_{\rm op}/\tau_n\to0$. Else use $x+(1-\eps_n)O_n(z-x)$. This lies in $K$ because before rotation the contraction leaves a margin at least $\eps_n\tau_n$. The resulting class laws tend to $\alpha'$ since the mean squared displacement from freezing is bounded by the integral of $b_x$ on the frozen region. Their covariances $A'_n$ tend to $A$ and satisfy $A'_n\preceq O_n A O_n^{\mathsf T}$. Choose $r_n\downarrow0$ positive with $r_n\ge a_n$ and $|A_n-A'_n|=o(r_n)$. Then
+\begin{equation*}
+ \frac{A_n-(1-r_n)A'_n}{r_n}\succeq0,\qquad
+ \Tr\left(\frac{A_n-(1-r_n)A'_n}{r_n}\right)\longrightarrow\Tr A<B_\nu .
+\end{equation*}
+Mix with mass $r_n$ a class law of this residual covariance using Step~2. The resulting competitors converge to $\alpha'$ and have covariances $A_n$. Taking limits in Step~2 proves \eqref{eq:parslice}.
+\end{proof}
+
+Thus every prescribed-law value admits a classical maximization at the moment determined by a single centered kernel. The construction does not assert that all kernels satisfying these conditions give the same value.
+
+\begin{corollary}
+The selected child $\mu_\alpha$ has no further optimal refinement of positive displacement, even if its support is infinite.
+\end{corollary}
+\begin{proof}
+For a further class law, condition on its barycenter $z$ and mix its conditional distributions at each $z$. This merging can only increase the gain. Indeed for finitely many distinct barycenters the assertion follows by approximating the classes within each group by finitely many classes and then relaxing the assignment constraints. In general group the barycenters into cells of mesh $\eps$, merge within cells and take their new barycenters. Changing the initial labels in those cells costs $O(\eps)$ by the operator norm bound, and the resulting class law tends to the law of the conditional distribution given $z$ along nested partitions by martingale convergence tested on a countable dense set of continuous functions. The child marginal is unchanged. Thus we can use a measurable kernel $\tau_z$ in Lemma~\ref{lem:parcomp}. Composing any further optimal refinement with the chosen refinement gives at least the initial value by \eqref{eq:parcomp}, hence equality by \eqref{eq:parref}. Its trace increment is the sum of the two increments. This contradicts maximality of the first increment if the second one is positive.
+\end{proof}
+
+\section{Adding sources for thermal correlations and spin means}\label{sec:cm}
+
+We separate two coupling strengths. This gives a Hamilton--Jacobi equation on thermal kernels and spin moments. No overlap path occurs in this equation. We use the convergence argument of \textup{[\BookPlace{Ch04}{Chapter~4}]} and detail its extension to local sources.
+
+\subsection{The enlarged family}
+Use $K=\{|x|\le1/2\}\subset\R^3$ and $D_\mu=\int xx^{\mathsf T}\,\dd\mu(x)$. Write $b=\sqrt{2t}$ for the strength of the quantum bonds and $\lambda$ for the coefficient of the classical ground energy $e$ of \textup{[\BookPlace{Ch04-t4.2.2}{Chapter~4}, Proposition~4.2.2]}. For a finite auxiliary Hilbert space at each site let $L$ be a common Hermitian exponent on the qubit and its auxiliary space. Let $c$ be a fixed trace normalization. In the constrained problem of \textup{[\BookPlace{Ch04}{Chapter~4}, (4.2.1)]} put
+\begin{equation}\label{eq:cmhard}
+ R^{L}_{t,N}(\mu_x)=\frac1N\E\max_{\rho}
+ \left\{\mathcal S(\rho)+\sum_i\langle L_i\rangle_\rho+
+ b\sum_{i<j}J_{ij}\langle Y_i\cdot Y_j\rangle_\rho\right\}-c .
+\end{equation}
+Here $Y_i=\boldsymbol S_i-x_i I$, $\mu_x=N^{-1}\sum_i\delta_{x_i}$ and $J_{ij}=g_{ij}/\sqrt N$. We impose $\langle\boldsymbol S_i\rangle=x_i$ and the off-site connected correlation bound $N/\log N$ on the physical spins in the Frobenius norm of \textup{[\BookPlace{Ch04}{Chapter~4}]}.
+
+For a convex $C^2$ function $W$ on $K$ and $H\succeq0$, put $w(x)=W(x)+H:xx^{\mathsf T}$. Take $\lambda\ge b$ and use the limiting function
+\begin{equation}\label{eq:cmU}
+ U^L(t,H,\lambda,W)=
+ \max_{\mu\in\mathcal P(K)}
+ \{\lambda e(\mu)+\mu(w)+R^L_t(\mu)\}.
+\end{equation}
+Here $\mu(w)=\int w\,\dd\mu$. We take $C^2$ on a neighborhood of $K$. When $\lambda=b$ and $w=0$, this is the ordinary pressure with local exponent $L$ and normalization $c$. The extra parameters in \eqref{eq:cmU} are introduced after recentering. At finite size one can maximize the same expression over empirical laws with $R^L_{t,N}$ in place of $R^L_t$.
+
+Use the real Hilbert space $\mathcal H$ and physical modes of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}. Thus kernels are Hermitian, $A(1-u)=A(u)^{\mathsf T}$, and
+\begin{equation*}
+ [A,B]=\int_0^1\sum_{a,d} A^{ad}(u)B^{ad}(u)\,\dd u,\qquad
+ M_A=\int_0^1 A(u)\,\dd u .
+\end{equation*}
+A real symmetric matrix is identified with a constant kernel. A physical kernel is a positive mixture of finite mass of
+\begin{equation*}
+ K_{\omega,v}(u)=
+ \frac{e^{\omega(1/2-u)}vv^*+e^{-\omega(1/2-u)}\bar v v^{\mathsf T}}{2\cosh(\omega/2)}
+ \quad(\omega\ge0,\ v\in\mathbb C^3,\ |v|=1).
+\end{equation*}
+In this section a source includes its full coefficient in the ordered series. Denote by $\mathfrak f_x(A)$ the minimum over $h$ of the log trace in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.6.1)]} with $aC$ there replaced by $A$. Write $\mathfrak T_x(A)$ for the normalized ordered two-mark kernel of $Y_x=\boldsymbol S-xI$ at the minimizer and $\chi_x(A)=M_{\mathfrak T_x(A)}$. Use zero for all three functions at a pure mean. Let $h_x(A)$ denote the minimizing field at an interior mean.
+
+The source $A$ itself couples to the \emph{uncentered} spin. For $A=\sum_{j=1}^k z_j^2 K_{\omega_j,v_j}$ choose $m$ free auxiliary qubits per term and set
+\begin{equation}\label{eq:cmaux}
+ L_m=\sum_{j=1}^k\sum_{l=1}^m
+ \left(\frac{\omega_j}2\tau_{jl}^3+
+ \sqrt{\frac{2}{m}}z_j\sum_d S^d D_{jl}^d\right),\qquad
+ c_m=m\sum_j\log(2\cosh(\omega_j/2)).
+\end{equation}
+Here $v_j=u_j-\mathrm i w_j$ and $D_{jl}^d=u_j^d\tau_{jl}^1+w_j^d\tau_{jl}^2$, with Pauli matrices $\tau$ on the indicated qubit. The source pressure $U(t,A,H,\lambda,W)$ is the limit of \eqref{eq:cmU} for \eqref{eq:cmaux} as $m\to\infty$, extended to physical $A$ by approximation. In particular $U(t,0,0,\sqrt{2t},0)=p(\sqrt{2t})$.
+
+\begin{theorem}\label{thm:cm}
+The preceding limits exist. In \eqref{eq:cmhard} convergence is uniform over empirical laws for each fixed $L$. The source pressure is locally Lipschitz in the strengths $b,\lambda$, in $H,W$ with their usual matrix and uniform norms, and in $A$ in $L^1$. At $t=0$ it is
+\begin{equation}\label{eq:cminitial}
+ U(0,A,H,\lambda,W)=
+ \max_{\mu}\big\{\lambda e(\mu)+\mu(W+\mathfrak f_\cdot(A))+
+             (H+M_A):D_\mu\big\}.
+\end{equation}
+For $t>0$ there exist a law $\nu$ and a centered physical kernel $B$ of mass at most two such that, writing $D=D_\nu$, $G=B+D$ and $Q=A+tB$,
+\begin{align}
+ U(t,A,H,\lambda,W)
+ &=\max_{\mu:\,D_\mu=D}
+ \big\{\lambda e(\mu)+\mu(W+\mathfrak f_\cdot(Q))\big\}
+ +(M_A+H):D-\tfrac t2[B,B],\label{eq:cmcrit}\\
+ B&=\int\mathfrak T_x(Q)\,\dd\nu(x),\qquad
+ 2t\ \rho\left(E\mapsto\int\chi_x(Q)E\chi_x(Q)\,\dd\nu(x)\right)\le1 .\label{eq:cmfix}
+\end{align}
+The displayed maximum is attained at $\nu$. One has $\nu(\partial K)=0$ and $\operatorname{Re}G(0+)=I/4$. For every other tuple $(t',A',H',\lambda',W')$ in the domain the following support holds. Use a common list of modes with amplitudes $z_j,z'_j$ representing $A,A'$ and let $b'=\sqrt{2t'}$. Then
+\begin{align}
+ U(t',A',H',\lambda',W')-U(t,A,H,\lambda,W)
+ &\ge (b'-b)\tfrac b2[B,B]+(\lambda'-\lambda)e(\nu)
+        +\nu(W'-W) \nonumber\\
+ &\quad +(H'-H):D
+       +2\sum_j z_j(z'_j-z_j)[G,K_{\omega_j,v_j}] .\label{eq:cmsupp}
+\end{align}
+For general mixtures one integrates the amplitude term against a common dominating finite measure, with the amplitudes given by square roots of densities.
+\end{theorem}
+
+The representation uses the same pair for the pressure, fixed point, stability and derivatives. Holding the law fixed in \eqref{eq:cmcrit} gives a stationary value in $B$ by \eqref{eq:cmfix}. There is no assertion of maximization over $B$.
+
+\subsection{Finite local exponent}\label{sec:cmfinite}
+
+Use $Z^L_x(R,h)$ for the series with pair coefficient $R$ and free exponent $L+h\cdot Y_x$, dividing the trace by $e^c$. Let $f^L_x(R)$ be the optimized log trace. For an interior $x$, let $T^L_x(R)$ be the centered two-mark function there and $\zeta^L_x(R)$ the state on the finite site defined by all normalized single marks there. These are positive states by the finite realization in \textup{[\BookPlace{Ch04-t4.6.1}{Chapter~4}, Lemma~4.6.1]}. For $|x|=1/2$ use $T^L_x=0$ and set
+\begin{equation*}
+ f^L_x(R)=s_L(x)=\log\Tr_{\rm aux}e^{L_x^{\rm pure}}-c,\qquad
+ \zeta^L_x(R)=\rho_x\otimes\frac{e^{L_x^{\rm pure}}}{\Tr_{\rm aux}e^{L_x^{\rm pure}}}.
+\end{equation*}
+Here $\rho_x$ is the pure spin state of mean $x$ and $L_x^{\rm pure}$ is the compression of $L$ to its spin line. In general $s_L(x)$ denotes the maximum of $\mathcal S(\rho)+\langle L\rangle_\rho-c$ on one finite site at mean $x$.
+
+\begin{lemma}\label{lem:cmfinite}
+The uniform limit $R^L_t$ in \eqref{eq:cmhard} exists and is continuous in the law. For $b>0$ there is a maximizing law $\nu$ in \eqref{eq:cmU} and a kernel $B$ satisfying
+\begin{align}
+ U^L&=\max_{\mu:\,D_\mu=D_\nu}
+    \{\lambda e(\mu)+\mu(w+f^L_\cdot(tB))\}-\tfrac t2[B,B],\label{eq:cmfin}\\
+ B&=\int T^L_x(tB)\,\dd\nu(x),\qquad
+ b^2\,\rho\left(E\mapsto\int M_{T^L_x(tB)} E M_{T^L_x(tB)}\,\dd\nu(x)\right)\le1 .
+ \label{eq:cmfinB}
+\end{align}
+The slice maximum is attained at $\nu$. The support \eqref{eq:cmsupp} holds with the amplitude sum replaced by
+$\int\Tr(\zeta^L_x(tB)(L'-L))\,\dd\nu(x)$
+for arbitrary $L'$ at fixed normalization. There is a classical field law $(x,y)$ at $\nu$ in the sense of \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.2)]} for which
+\begin{equation}\label{eq:cmfield}
+ x\in\operatorname*{argmax}_{z\in K}\{f^L_z(tB)+w(z)+\lambda y\cdot z\}\qquad\text{almost surely}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Continuity and recentering.}
+The replacement channels in \textup{[\BookPlace{Ch04-t4.2.1}{Chapter~4}, Lemma~4.2.1]} act only on the physical qubit. Let $m$ be its old mean, $d=1/2-|m|$, and let $m'$ be the target. The trace norm cost of discarding the spin and restoring its old marginal is at most $C\sqrt d$. Indeed compress the state to the larger eigenline of the spin marginal. The removed diagonal block has trace $d$ and the off-diagonal blocks have trace norms at most $\sqrt{d(1-d)}$ by positivity. Restoring the original marginal instead of the eigenline changes the product by at most $2d$. With replacement probability $p$ as in \textup{[\BookPlace{Ch04}{Chapter~4}]}, the additional marginal change costs $2|m-m'|$ after averaging. Since $p\sqrt d\le\sqrt{|m-m'|}$, this gives the same continuity modulus with a constant depending on $L$. The entropy argument keeps the auxiliary registers. This also proves continuity of $s_L$. At $b=0$ the value is exactly the average of $s_L$ by subadditivity.
+
+For \textup{[\BookPlace{Ch04-t4.3.1}{Chapter~4}, Theorem~4.3.1]} retain all auxiliary registers in the reservoir argument, discarding and restoring only physical qubits. On a pure-target class the trace norm cost of replacing a spin by the specified eigenline times its complement is at most $C\sqrt{e_i}$ in the notation of that proof, by the same compression. On other classes every removed spin costs at most $2\|L\|_{\rm op}$ in local energy. The sum of the retained local exponents has norm $O_L(N)$ and changes the measured collective coordinate by at most one unit in its spectral decomposition. Thus the bound for the nonselective measurements in that proof is $O_L(1)$ for this sum. The auxiliary registers do not enter the collective variances. The Hermite calculation has exactly the old derivative, Gram bounds and permutation symmetry. The local energy survives Gaussian smoothing by linearity and changes by the preceding modulus under correction of the means. This proves hard and soft equivalence. In \textup{[\BookPlace{Ch04-t4.4.1}{Chapter~4}, Proposition~4.4.1]} pinning measures the physical spins. Resetting a measured spin costs at most $2\|L\|_{\rm op}$ in its exponent and a bounded entropy cost. All remaining estimates are unchanged. Thus the same classical refinement gain occurs, as does the support bound on the measured overlaps. With zero penalty and zero parent this gives the ordinary pressure assertion at $\lambda=b$, $w=0$.
+
+\smallskip
+\noindent\emph{Step 2. Excluding oscillation.}
+In the deletion argument of \textup{[\BookPlace{Ch04-s4.5}{Chapter~4}, Section~4.5]}, compress to the physical qubit at the designated endpoint. The same Duhamel bound applies. At zero coupling to a designated class its contribution is the average of $s_L$ by Step~1 and the product trial. Hence it cancels in the upper minus lower limit and the proof locating a law strictly inside the ball is unchanged.
+
+The auxiliary realization of \textup{[\BookPlace{Ch04-t4.6.1}{Chapter~4}, Lemma~4.6.1]} works with the ordered free trace on the enlarged site. The lower bound for the unmarked trace gains a factor $\dim(\mathrm{aux})\exp(-c-\|L\|_{\rm op})$ by comparison before coupling to the bath and convexity in the bath amplitudes. Ordered trace bounds, strict positivity of the field Hessian and the analytic implicit function argument of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]} apply with this factor and the free finite matrices. The equal-time directional variance is still $1/4-m^2$ for a physical spin component of mean $m$. For the word estimates in \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section~4.7]}, a local exponent contributes $O_L(1)$ to the norm of each single-site commutator, only diagonal blocks of bounded norm to the double commutator matrix, and $O_L(N^{-1})$ to the double commutator of a test average. Inserting a new site in \textup{[\BookPlace{Ch04-s4.8}{Chapter~4}, Section~4.8]} uses the free trace with $L$ and normalization $e^{-c}$. Its product trial lower bound is multiplied by $e^{s_L(x)}$, bounded away from zero at fixed $L$. All Wick contractions use the same physical marks. The bulk subtraction is unchanged. Bounded cost of a size increment and the convex perturbations of \textup{[\BookPlace{Ch04-s4.9}{Chapter~4}, Section~4.9]} persist. The approximate critical value argument of \textup{[\BookPlace{Ch04-s4.10}{Chapter~4}, Section~4.10]} therefore applies to
+\begin{equation*}
+ B\longmapsto\mu(f^L_\cdot(tB))-\tfrac t2[B,B].
+\end{equation*}
+This proves convergence, including its uniform version by Step~1.
+
+\smallskip
+\noindent\emph{Step 3. Behavior at pure means.}
+At zero pair coefficient $f^L_x(0)=s_L(x)$ by the finite Gibbs variational principle and field minimization. For a physical bath $R$ of bounded mass, the Duhamel compression in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.11.6)]} gives
+\begin{equation*}
+ \Tr M_{T^L_x(R)}+\|T^L_x(R)\|_2^2\le C w_0(1/4-|x|^2),\qquad
+ |f^L_x(R)-s_L(x)|\le C_R w_0(1/4-|x|^2)
+\end{equation*}
+where $w_0$ is the function in \textup{[\BookPlace{Ch04-s4.5}{Chapter~4}, Section~4.5]} defined using the three qubit Duhamel squares. The second estimate integrates the bath derivative along the segment from zero. In particular the extensions above are continuous for the value and the two-mark function. For $\zeta^L_x(R)$, use convexity of the optimized log trace in $L$ by joint convexity in $(h,L)$ and minimization in $h$. Its derivative in $L$ is the one-mark state in the interior and the stated compressed Gibbs state at a pure mean. Taking secants in either direction proves continuity there as well.
+
+\smallskip
+\noindent\emph{Step 4. Exposing an optimizer.}
+Add $\theta d(\mu)-\eta\mu(g)$ as in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.11.3)]}, with $g$ evaluated at $1/4-|x|^2$. For a martingale refinement $\pi$ from a finite law $\mu$ to $\mu'$ we have
+\begin{equation*}
+ \lambda(e(\mu')-e(\mu))\ge E_b(\pi),\qquad \mu'(w)-\mu(w)\ge0 .
+\end{equation*}
+The first inequality uses $\lambda\ge b$, nonnegativity of the gain and \textup{[\BookPlace{Ch04-t4.11.1}{Chapter~4}, Theorem~4.11.1]}. This gives the strict refinement inequality of \textup{[\BookPlace{Ch04}{Chapter~4}, (4.11.4)]} for the perturbed maximum. For the chord argument near the sphere, the deletion estimate now uses $s_L$. Its loss averaged over the two pure ends is $O_L(\sqrt{1/4-|x|^2})$ in addition to the Duhamel bound. Indeed compare $s_L(x)$ to $s_L(x/(2|x|))$ by Step~1. On the sphere the compressed formula is Lipschitz since the compressed exponent is linear in the pure density and the log trace is Lipschitz in operator norm. Both errors are $o(g)$, so the same exclusion of an open annulus holds.
+
+Apply the packet proof in \textup{[\BookPlace{Ch04-s4.12}{Chapter~4}, Sections~4.12--4.13]}. Keep $b$ for the quantum bonds and the small probing field $b\sqrt s$, and use $\lambda$ for the classical coefficients $a_i$ in the rewards. Add $\mu_i(w)$ to those rewards. The mixture estimate \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.12)]} is classical and is multiplied by $\lambda$. The $w$ terms are linear in the law with bounded rounding cost. Thus the bound on the displacement of every limiting optimizing refinement is still $(3b^2/\theta^2+o(1))s$. At pure sites freeze the physical spin, retaining $s_L(x)$ per site. This is exact since a pure physical marginal factors and the auxiliary site then has only the compressed local term. It changes the frozen insertion ratio by $e^{s_L(x)}$. For the other sites the mean and response computations of \textup{[\BookPlace{Ch04-s4.12}{Chapter~4}, Section~4.12]} use the single-site functions of Step~2. In particular the linear two-replica term still consists of two integrated two-mark matrices around the covariance of the inter-replica field. We obtain \eqref{eq:cmfin}--\eqref{eq:cmfield} with the small tilt included and the strict stability bound in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.10)]}. The comparison giving \eqref{eq:cmfield} uses the transport packets of \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.4),(4.13.12)]} and the coefficient $\lambda$ for their linear gain.
+
+\smallskip
+\noindent\emph{Step 5. Joint supporting inequality.}
+Before removing the tilt vary the bond strength and local term in the soft pressures at the very same systems used for the packet computation. Convexity in $(b,L)$ gives a joint lower support. The bond derivative tends to $b[B,B]/2$ as in \textup{[\BookPlace{Ch04-s4.13.3}{Chapter~4}, Section~4.13.3]}, since the centered overlap vanishes in the small-field limit. For the other derivative, take a one-site Hermitian mark $O$ of norm at most one. Its selected mean in a class is the mean at a newly inserted site after restoring the vanishing tests. The one-replica formula of \textup{[\BookPlace{Ch04-s4.8}{Chapter~4}, Section~4.8]} with this mark evaluates the new expectation weighted by the normalized insertion ratio. Removing that weight costs at most the standard deviation of the ratio. By \textup{[\BookPlace{Ch04-s4.12}{Chapter~4}, Section~4.12]} this vanishes after the penalty limit and then $s\downarrow0$, uniformly on the fixed inner ball. The class fields approach their minimizing values there. At a frozen site the derivative is the compressed Gibbs state exactly. The weighted sum gives $\int \Tr(\zeta^L_x(tB)O)\,\dd\nu(x)$ at the tilted optimum. Use a finite basis of marks. At both parameter tuples the unperturbed limits after removing the penalty and field are the corresponding hard values by Step~1, with pure sites still frozen at the new parameters. This gives the joint support on the hard values. Testing the same law in the new maximum adds the linear increments of $w$ and $\lambda$.
+
+These support conditions are closed, so they persist in the finite intersection over competitors of \textup{[\BookPlace{Ch04-s4.13.3}{Chapter~4}, Section~4.13.3]}. Send $\eta=\theta^2$ and $\theta\downarrow0$. The convergence of the moment slices in \textup{[\BookPlace{Ch04-t4.13.3}{Chapter~4}, Lemma~4.13.3]}, compactness of the field laws there and Step~3 give the conclusions. All constants depending on the auxiliary space are used only with that space fixed.
+\end{proof}
+
+\subsection{Taking the limit of the auxiliary spins}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cm}]
+\emph{Step 1. A bound uniform in the volume.}
+First compare soft pressures, at arbitrary fixed penalty. Couple a single site to the auxiliary system of \eqref{eq:cmaux}, retaining all other terms, and divide by the old trace and the free auxiliary trace. In the ordered expansion of this ratio every physical mark has norm at most one. The normalized ordered trace of a word has the same bound by Schatten H\"older. The pairing proof of \textup{[\BookPlace{Ch04-t4.6.1}{Chapter~4}, Lemma~4.6.1]} gives an error $O(1/m)$ in replacing the auxiliaries at this site by the ordered kernel $A$. In degree $2k$ the majorant is $(C\sum z_j^2)^k/k!$, and the error has the additional factor at most $2k^2/m$ by counting coincidences among the auxiliary indices in each mode. The limiting ratio is at least one, as are all finite ratios by sign symmetry of the new couplings and convexity. For two limiting sources the difference of these ratios is bounded by $C_M\|A-A'\|_1$ by telescoping the pair factors, for masses bounded by $M$. These estimates apply to their logarithms.
+
+Replace the auxiliary sets one site at a time, comparing each version with the same site stripped of those auxiliaries. The per-spin error has the same bound. The bound passes to $R^L_t$ by the soft comparison for finite laws and then by continuity for all laws, uniformly in the law. It also passes to $U^L$. Thus the limits exist for finite mixtures and extend by approximation. The Lipschitz estimate in the other parameters follows from the operator norm estimate for the bonds and boundedness of the spins. On the source segment one can also use a universal bound in place of $C_M$. For an unnormalized system at a fixed site the ordered pair derivative of the log trace is a normalized marked two-point function bounded by the mark norms. This follows by approximating all local kernels at fixed volume with finite auxiliary systems, using the same ordered series with marks. Integrating the derivative and using the soft comparison gives the uniform $L^1$ bound.
+
+\smallskip
+\noindent\emph{Step 2. The one-site limit.}
+With $R=tB$ the new ordered pairs from $A$ couple to $\boldsymbol S$, those from $R$ to $Y_x$. Writing $\boldsymbol S=Y_x+xI$ turns the series at field $h$ into the centered series at field $h+2M_Ax$ and kernel $A+R$, multiplied by $\exp(x^{\mathsf T}M_Ax)$. Indeed a pair with two scalar factors integrates to the scalar in the exponential, and the two choices of one scalar give the identical field by reflection. This is an absolutely convergent regrouping. Hence
+\begin{align}
+ f^{L_m}_x(tB)&\longrightarrow
+ \mathfrak f_x(A+tB)+x^{\mathsf T}M_Ax,\label{eq:cmshift}\\
+ T^{L_m}_x(tB)&\longrightarrow \mathfrak T_x(A+tB).\nonumber
+\end{align}
+For the first assertion the estimate on the free-field-normalized series is uniform even for large $h$. One may apply the single-site replacement from Step~1 in a system already containing finite auxiliaries for $R$, and take their limit. Thus the error in the log trace is uniform in $h$ and survives minimization. At a pure site the compressed trace has only scalar couplings $x$ to the auxiliary matrices, giving the same limit. For the second assertion use the marked expansion, compactness of the minimizing fields away from the sphere and uniqueness. The field bound follows from the lower free trace bound independent of $m$ by the sign symmetry and from the common upper bound at zero. Near the sphere Step~3 of Lemma~\ref{lem:cmfinite} bounds the two-mark norm by a modulus independent of $m$. These convergences are uniform for bounded masses, fixed mode list and bounded amplitudes, by subsequence compactness and the series estimates. In particular we obtain \eqref{eq:cminitial}.
+
+The derivative of the left side of \eqref{eq:cmshift} in $z_j$ is the one-mark expectation of $\partial_{z_j}L_m$. Convexity and secants in this amplitude give convergence of the derivative to
+\begin{equation*}
+ 2z_j[\mathfrak T_x(A+tB)+xx^{\mathsf T},K_{\omega_j,v_j}].
+\end{equation*}
+Indeed the derivative of the limit in the interior follows from field stationarity, and at a pure mean from the explicit scalar term. Continuity of this derivative gives uniform convergence on compact sets, including at the sphere.
+
+\smallskip
+\noindent\emph{Step 3. Selection.}
+Take limits of the laws, their classical field laws and the kernels in Lemma~\ref{lem:cmfinite}. The two compactness arguments in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Sections~4.6 and~4.13]}, including continuity of moment slices, give \eqref{eq:cmcrit}--\eqref{eq:cmsupp} for a fixed mode list. The maximizing law is also optimal in \eqref{eq:cmU} with the limiting constrained term. In the limit of \eqref{eq:cmfield} the one-spin payoff at $z$ becomes
+\begin{equation*}
+ \mathfrak f_z(Q)+z^{\mathsf T}M_A z+w(z)+\lambda y\cdot z .
+\end{equation*}
+For finite $y$ no pure mean maximizes it. The centered part vanishes on the sphere and dominates the qubit entropy by the lower trace bound. Moving slightly inwards gains more entropy than the Lipschitz cost of the remaining terms. Hence $\nu(\partial K)=0$. Taking the equal-time real part in \eqref{eq:cmfix} now gives $\operatorname{Re}G(0+)=I/4$ as in \textup{[\BookPlace{Ch04}{Chapter~4}, (4.13.29)]}. The same argument gives this conclusion after approximation by arbitrary mixtures.
+
+For finitely many desired comparisons by general mixtures take a common dominating measure and approximate all amplitudes by simple functions on the same partitions. Approximate the modes simultaneously in $L^2$ on these cells. This is possible by compactifying the frequency at infinity as in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]} and subdividing also according to the amplitude values. The integrated products of amplitudes times modes converge in $L^2$ by Cauchy--Schwarz. Use a common finite list in the preceding argument and pass to the limit. One selection works for all comparisons by the finite intersection property. Here one retains the field law and its pointwise maximizing property in this compactness argument, so no continuity of endpoint evaluation on the ambient $L^2$ space is required. This proves the theorem.
+\end{proof}
+
+\subsection{The equation at differentiability points}
+
+Use the bilinear pairing to specify $G=\partial_A U$, so that a source variation $R$ has derivative $[G,R]$. With the real Hilbert inner product the corresponding gradient is $\overline G$. In the following statement $\lambda,W$ are held fixed except for the explicitly mentioned derivatives.
+
+\begin{corollary}\label{cor:cmhj}
+Take a countable list $K_j$ of modes with dense real linear span in $\mathcal H$. Write $A=\sum_j a_j K_j$ with $a_j>0$ and $\sum a_j<\infty$. Assume $0<t<\lambda^2/2$, $H\succ0$ and that the partial derivatives in $t$, the six matrix coordinates of $H$, and each $a_j$ exist. Then the selected $G,D$ are unique and satisfy
+\begin{align}
+ [G,K_j]&=\partial_{a_j}U,\qquad D=\partial_H U,\qquad B=G-D,\label{eq:cmresponse}\\
+ \boxed{\displaystyle\partial_tU=\tfrac12[\partial_AU-\partial_HU,\partial_AU-\partial_HU].}
+ \label{eq:cmhj}
+\end{align}
+The boxed equation uses the response defined by \eqref{eq:cmresponse}. It holds in this sense on a dense set. More precisely, it holds almost surely when the strictly positive coefficients have independent densities on summable bounded intervals and $(t,H)$ independently has a density in the indicated open set. If the $\lambda$ derivative exists it equals $e(\nu)$. By also perturbing $W$ within smooth strictly convex functions one can recover the full law $\nu$ at a dense set of parameters.
+\end{corollary}
+
+\begin{proof}
+One may take integer $\omega\ge0$ and a countable dense set of complex unit vectors. Testing against $K_{\omega,v}$ gives, up to a nonzero factor, the quadratic tests of the Hermitian matrix $\int_0^1 e^{-\omega u}G(u)\,\dd u$ after using reflection. Polynomials in $e^{-u}$ are dense on $[0,1]$, proving separation. In \eqref{eq:cmsupp} vary one coordinate through the point in both directions. For the $a_j$ coordinate use $z_j=\sqrt{a_j}$. For the time derivative use $\dd b/\dd t=1/b$. This gives all identities. The asserted almost sure differentiability follows by Fubini and one-dimensional local Lipschitz continuity, simultaneously for countably many coordinates. Finite mixtures can be approximated by such lists with a dense tail of arbitrarily small mass. To select the law, first add a small strictly convex quadratic to $W$ and then a random series of polynomials, with independent continuous coefficients supported in intervals so small that the sum of their $C^2$ norms is below half the added convexity. Include all monomials. The same support calculation recovers $\nu$ on every monomial, which determines the law.
+\end{proof}
+
+At these points \eqref{eq:cmcrit} is an expression for the pressure in terms of its derivatives and data at time zero. To see this, define
+\begin{equation*}
+ V_0(Q,D)=\max_{\mu:\,D_\mu=D}
+ \big\{\lambda e(\mu)+\mu(W+\mathfrak f_\cdot(Q))\big\}.
+\end{equation*}
+We then have
+\begin{equation}\label{eq:cmrepr}
+ U=V_0(A+tB,D)+(M_A+H):D-\frac t2[B,B],
+ \qquad D=\partial_HU,\quad B=\partial_AU-D.
+\end{equation}
+This is the analogue here of the derivative selection in \cite[Theorems~1.2--1.3]{CM}. There are two differences. The initial function in \eqref{eq:cmrepr} retains a moment constraint. Also the forward addition of a positive thermal kernel in a backward characteristic decreases the source $H$ of the spin moments. We quantify this second issue next.
+
+\subsection{Which optimizers can be reached at zero source?}\label{sec:reach}
+
+Fix $\beta>0$. Write $\mathcal O$ for the compact set of maximizers of
+$\mu\mapsto\beta e(\mu)+R_\beta(\mu)$ in \textup{[\BookPlace{Ch04}{Chapter~4}]}. Put
+\begin{equation*}
+ d_*=\max_{\mu\in\mathcal O}\Tr D_\mu,\qquad
+ \mathcal O_*=\{\mu\in\mathcal O:\Tr D_\mu=d_*\}.
+\end{equation*}
+Call a law reachable if it is a limit of the laws recovered from derivatives in Corollary~\ref{cor:cmhj}, with $\lambda=\beta$ fixed,
+$t\uparrow\beta^2/2$, $H\succ0$ tending to zero, source mass tending to zero and smooth convex $W$ tending to zero in $C^2$. Use points where the polynomial derivatives in that proof also exist. Denote the set of such limits by $\mathcal E$, and put $\mathcal E_*=\mathcal E\cap\mathcal O_*$. We can use the field laws in Lemma~\ref{lem:cmfinite} with any prescribed additional typical events for the classical matrices, of probability tending to one. Indeed they can be imposed when choosing the realizations before the packet comparison as in \textup{[\BookPlace{Ch04-t4.13.2}{Chapter~4}, Proposition~4.13.2]}. In the successive extractions, take a diagonal sequence of sizes tending to infinity on these events. This convention applies throughout this subsection.
+
+\begin{theorem}\label{thm:reach}
+Every $\nu\in\mathcal E$ belongs to $\mathcal O$. It has a kernel $B$ obtained as a limit in $L^2$ of the differences of responses in \eqref{eq:cmresponse} and satisfying \eqref{eq:cmcrit}--\eqref{eq:cmfix} at the physical parameters. With $t=\beta^2/2$ the same law and kernel satisfy
+\begin{align}
+ p(\beta)&=V_0(tB,D_\nu)-\tfrac t2[B,B],
+ &e(\nu)+\tfrac\beta2[B,B]&\in\partial p(\beta),\label{eq:reachval}
+\end{align}
+where $V_0$ uses $\lambda=\beta,W=0$. They obey the one-site condition of \textup{[\BookPlace{Ch04-t4.13.1}{Chapter~4}, Theorem~4.13.1]} with a classical field law at $\nu$.
+
+For every continuous convex $w$ on $K$ and $c\ge0$, there exists a reachable optimizer maximizing $\mu(w)+c e(\mu)$ over $\mathcal O$ if one also allows $\lambda\downarrow\beta$ in the definition of reachability. For $c=0$ one can keep $\lambda=\beta$. Moreover, with $\lambda$ fixed we have
+\begin{equation}\label{eq:reachhull}
+ \overline{\operatorname{co}}\mathcal E_*=\overline{\operatorname{co}}\mathcal O_* .
+\end{equation}
+In particular every extreme point of the right side is itself reachable.
+\end{theorem}
+
+\begin{proof}
+For the first statements use compactness of the kernels and the field laws as in the proof of Theorem~\ref{thm:cm}. The limiting law is optimal by the uniform estimates in that proof. Here the moment constraint passes to the limit by \textup{[\BookPlace{Ch04-t4.13.3}{Chapter~4}, Lemma~4.13.3]}, and the pointwise payoff passes to the limit by continuity. For the scalar support use \eqref{eq:cmsupp} with $b'=\lambda'$ and all other sources zero. The amplitude term tends to zero by the mass bound. The same reasoning works with $\lambda\downarrow\beta$.
+
+First suppose $w$ is smooth and convex. Use $W=\epsilon w$ and $\lambda=\beta+\epsilon c$. Choose $b<\beta$, $H\succ0$ and source amplitudes so that $|\beta-b|+\|H\|+\sum a_j=o(\epsilon)$, and perturb $W$ by $o(\epsilon)$ in $C^2$ as in Corollary~\ref{cor:cmhj}. This ensures recovery of a unique law. When $c>0$ one can also take a positive $o(\epsilon)$ perturbation of $\lambda$. Uniformly in the law, the objective differs from
+\begin{equation*}
+ \beta e(\mu)+R_\beta(\mu)+\epsilon\big(\mu(w)+ce(\mu)\big)
+\end{equation*}
+by $o(\epsilon)$. Comparing with any member of $\mathcal O$ and taking a cluster point proves the claim. A continuous convex function can be approximated uniformly by smooth convex functions by first contracting its argument slightly towards zero and then mollifying. A diagonal extraction suffices.
+
+For \eqref{eq:reachhull} take any polynomial $q$. For all sufficiently small $\delta>0$ the function $|x|^2+\delta q(x)$ is convex on $K$. Thus one can choose $\nu_\delta\in\mathcal E$ maximizing its integral on $\mathcal O$. Any cluster point as $\delta\downarrow0$ has trace $d_*$ and maximizes the integral of $q$ over $\mathcal O_*$. It belongs to $\mathcal E$ by diagonalization, since reachability is closed. Hence $\mathcal E_*$ and $\mathcal O_*$ give the same supremum against every polynomial and, by uniform approximation, every continuous function. Separation of closed convex sets of measures gives \eqref{eq:reachhull}. Every member of the common hull is a barycenter of a probability on $\mathcal E_*$, by compactness and approximation by finite mixtures. At an extreme point the representing measure must be a point mass, since otherwise one could split using a continuous test with nonconstant integral.
+\end{proof}
+
+This argument uses the quadratic tilt twice. It first selects maximal trace, then permits perturbations of either sign on that set. The result does not assume convexity of the set of optimal laws.
+
+\subsection{Targeting an arbitrary optimizer maximal in convex order}\label{sec:target}
+
+An optimizer $\nu\in\mathcal O$ is maximal in convex order if
+\begin{equation*}
+ \mu\in\mathcal O,\qquad
+ \mu(q)\ge\nu(q)\ \text{for every continuous convex }q\text{ on }K
+ \quad\Longrightarrow\quad \mu=\nu .
+\end{equation*}
+This includes every $\nu\in\mathcal O_*$. Indeed domination then forces equality for $|x|^2$. Apply dominance to $|x|^2\pm\delta q(x)$ for each polynomial $q$ and sufficiently small $\delta>0$ to deduce equality on polynomials. Every member of $\mathcal O$ is dominated by a maximal member, by maximizing the trace over the compact set of optimizers dominating the given one.
+
+\begin{theorem}\label{thm:target}
+For \emph{each} $\nu$ maximal in convex order in $\mathcal O$, there is a physical kernel $B$ such that the conclusions of Theorem~\ref{thm:reach} for a reachable law hold at this prescribed $\nu$, including the choice of classical field law on additional typical events. The pair $(\nu,B)$ is obtainable by derivatives at nearby points if one permits in the enriched objective an additional vanishing nonlinear function of the law. No claim of uniqueness of $B$ is made.
+\end{theorem}
+
+\begin{proof}
+Choose smooth convex functions $q_j$ on $K$ dense in the continuous convex functions for uniform convergence, by the contraction and mollification argument above and separability. Put $c_j=2^{-j}(1+\|q_j\|_{C^2(K)})^{-2}$. For $\epsilon>0$ add to the objective in \eqref{eq:cmU} the term
+\begin{equation}\label{eq:target}
+ P(\mu)=-\epsilon\sum_{j\ge1}c_j\big(\nu(q_j)-\mu(q_j)\big)_+^2 .
+\end{equation}
+It vanishes at the desired law and can only increase under martingale refinement. Its derivative in the law at $\mu$ is integration against
+\begin{equation*}
+ k_\mu=2\epsilon\sum_j c_j\big(\nu(q_j)-\mu(q_j)\big)_+q_j .
+\end{equation*}
+This is convex with $C^2$ norm $O(\epsilon)$, continuous in $\mu$ in that norm. In particular
+\begin{equation}\label{eq:targetexp}
+ \big|P(\mu')-P(\mu)-(\mu'-\mu)(k_\mu)\big|
+ \le \epsilon\sum_j c_j\big((\mu'-\mu)(q_j)\big)^2
+ \le\epsilon W_1(\mu',\mu)^2 .
+\end{equation}
+
+We justify the required extension of Theorem~\ref{thm:cm}. Work first with the finite local exponent. Add $P$ to the objective also before removing the positive tilts in Step~4 of Lemma~\ref{lem:cmfinite}. The strict refinement bound and the chord argument are preserved by monotonicity. If $\mu_0$ maximizes this tilted objective, write $l$ for the sum of the original one-body rewards including the tilts. For packet type $i$ with law $\mu_i$, replace $\mu_i(l)$ in the linear packet reward by
+\begin{equation*}
+ \mu_i(l)+P(\mu_0)+(\mu_i-\mu_0)(k_{\mu_0}).
+\end{equation*}
+At weights $r$ with $\alpha=1-r_0$ the mixture has $W_1$ distance at most $\alpha$ from $\mu_0$. Hence the weighted sum of the new terms differs from the nonlinear reward of the mixture by at most $\epsilon\alpha^2$, before rounding. This is absorbed by the strict linear loss in the packet comparison of \textup{[\BookPlace{Ch04-s4.13.1}{Chapter~4}, Section~4.13.1]} by decreasing the permitted radius at fixed loss coefficient. Rounding costs $O(\epsilon s^6)$ for the added term. The reward in the count variables is still linear before the logarithmic barrier, so the neighboring packet computation is unchanged. It gives the slice comparison and local field test with added linear payoff $k_{\mu_0}$, and the correct value at $\mu_0$. In the slice comparison one can also use the original $P$ because it lies below its affine tangent. The support in the parameters follows by testing the original objective at the same law with $P$ kept fixed.
+
+Passing through the auxiliary approximation and removing the tilts uses continuity of $P$ and of $k_{\mu_0}$. Thus \eqref{eq:cmcrit} holds with $P(\mu)$ added inside its maximum, \eqref{eq:cmfix} is unchanged and the pointwise law test includes $k_{\mu_0}$ at the selected law. The parameter supports and Corollary~\ref{cor:cmhj} apply with fixed $P$. These arguments require no derivatives in the penalty strength.
+
+Now fix $\lambda=\beta$ and take generic perturbations as in Theorem~\ref{thm:reach} with
+$|\beta-b|+\|H\|+\|W\|_{C^2}+\sum a_j=o(\epsilon)$.
+Let $\mu_\epsilon$ be the recovered optimizing law. Comparison with $\nu$ gives
+\begin{equation*}
+ 0\le p(\beta)-\beta e(\mu_\epsilon)-R_\beta(\mu_\epsilon)-P(\mu_\epsilon)
+ \le o(\epsilon).
+\end{equation*}
+Both the unperturbed loss and $-P$ are nonnegative. Every cluster point is therefore optimal and dominates $\nu$ on every $q_j$, hence on all continuous convex functions. Maximality forces $\mu_\epsilon\to\nu$. The compactness argument of Theorem~\ref{thm:reach} gives the desired kernel along a subsequence since both $P$ and its derivative vanish uniformly. For the scalar support one may compare with the penalized pressure at the new temperature, whose difference from the ordinary pressure is bounded by $\|P\|_\infty$.
+\end{proof}
+
+In particular, the physical conditions obtained from the enrichment apply to all optimizers of largest trace, including those in the interior of a segment of such laws. For this conclusion the nonlinear term in \eqref{eq:target} replaces the extremality assumption on the law in Theorem~\ref{thm:reach}.
+
+\subsection{What the characteristic argument gives}
+
+Use $\mathcal R$ for the compact convex set of real physical kernels $K$ with $K(0+)\preceq I/4$. Compactness follows as in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}, since mass escaping to infinite frequency can only decrease the equal-time real matrix. In particular $M_K\preceq I/4$. Every selected $\operatorname{Re}B$ belongs to $\mathcal R$, since each mode's real part is a positive mixture of real modes and $\operatorname{Re}B(0+)=I/4-D$. Suppress $\lambda,W$ in $U$ and keep $\lambda\ge\sqrt{2t}$ fixed.
+
+\begin{theorem}\label{thm:cmray}
+At any physical $A$, for $K\in\mathcal R$ satisfying $H\succeq t M_K$, put
+\begin{equation*}
+ \Gamma_K(s)=(s,A+(t-s)K,H-(t-s)M_K),\qquad 0\le s\le t .
+\end{equation*}
+For almost every $s\in(0,t)$, any selected response $B_s$ at $\Gamma_K(s)$ satisfies
+\begin{equation}\label{eq:cmray}
+ \frac{\dd}{\dd s}U(\Gamma_K(s))=
+ -\frac12\|K\|_2^2+
+ \frac12\left(\|\operatorname{Re}B_s-K\|_2^2-\|\operatorname{Im}B_s\|_2^2\right).
+\end{equation}
+If $H\succeq(t/4)I$, the following upper bound involves only initial data,
+\begin{equation}\label{eq:cmhopf}
+ U(t,A,H)\le \max_{K\in\mathcal R}
+ \left\{ U(0,A+tK,H-tM_K)-\frac t2\|K\|_2^2\right\}.
+\end{equation}
+Equality follows if on one maximizing ray at almost every interior time there is a real selected response. More generally the gap is bounded by half the integral of the squared imaginary norm on that ray for any measurable selection.
+\end{theorem}
+
+\begin{proof}
+For the ray, the supporting inequality applies at each interior time with the added modes kept in a separate list and amplitude proportional to $\sqrt{t-s}$. Thus both signs of a sufficiently small time increment can be tested even if the moment coordinate is on a face. At a differentiability point the slope is
+\begin{equation*}
+ \tfrac12[B_s,B_s]-[B_s+D_s,K]+D_s:M_K
+ =\tfrac12[B_s-K,B_s-K]-\tfrac12[K,K].
+\end{equation*}
+The function on the ray is Lipschitz by the soft bond variance derivative, bounded uniformly by the Duhamel estimate in \textup{[\BookPlace{Ch04-s4.5}{Chapter~4}, Section~4.5]}, and the source estimates. This proves \eqref{eq:cmray}. Integration proves the gap statement once we show \eqref{eq:cmhopf}.
+
+Approximate $\mathcal R$ in $L^2$ by a finite $\eps$-net of finite mixtures in $\mathcal R$. Such approximation follows by discretizing the real frequencies and diagonalizing each cell's matrix weight, preserving the equal-time upper bound. Add to $A$ a small positive multiple of every mode in the net and call this enlarged source $A_0$. Take $s=t$ initially and decrease $s$ in steps $h$, stopping at some fixed $s_*>0$. At each step choose a selected pair at the current point, and choose a net element $K$ with $\|K-\operatorname{Re}B\|_2\le\eps$. Increase the thermal source by $hK$ and decrease $H$ by $hM_K$. These moves are feasible by the assumption on $H$. Formula \eqref{eq:cmsupp}, with the source increments placed in the preloaded modes, gives
+\begin{align*}
+ U_{\rm next}-U_{\rm current}
+ &\ge h\left(-\tfrac12[B,B]+[B,K]\right)-O(h^2)\\
+ &\ge \tfrac h2\left(\|K\|_2^2-\eps^2\right)-O(h^2).
+\end{align*}
+The Taylor errors are uniform at fixed net, preload and $s_*$. For a mode of weight $a>0$ the linear contribution uses $2\sqrt a(\sqrt{a+h k}-\sqrt a)=hk+O(h^2 k^2/a)$. The positive imaginary square in the second line can be dropped. Sum the inequalities, use convexity of $\|K\|_2^2$ on the average of the chosen kernels, and let the mesh tend to zero. This bounds the current value at time $t$ with source $A_0$ by the maximum at $s_*$ with the total shift $(t-s_*)K$, cost $(t-s_*)\|K\|_2^2/2$ and error at most $t\eps^2/2$. Remove the preload, take $s_*\downarrow0$ and then $\eps\downarrow0$. Compactness and continuity give \eqref{eq:cmhopf}.
+\end{proof}
+
+The right side of \eqref{eq:cmhopf} can also be written as
+\begin{equation*}
+ \max_{K\in\mathcal R,\,\mu\in\mathcal P(K_{\rm spin})}
+ \big\{\lambda e(\mu)+\mu(W+\mathfrak f_\cdot(A+tK))
+       +(M_A+H):D_\mu-\tfrac t2\|K\|_2^2\big\},
+\end{equation*}
+where $K_{\rm spin}$ denotes the Bloch ball. The two linear terms involving $M_K$ have canceled. At the original point $H=0$, the only real physical ray of this kind is $K=0$, since its average is positive semidefinite and vanishes only for the zero kernel. For any $K$ with $M_K\ne0$ the putative characteristic immediately leaves the region of convex spin tilts. The inequality used in Step~4 of Lemma~\ref{lem:cmfinite} then loses its justification. This is a distinct obstruction from the possible imaginary part in \eqref{eq:cmray}.
+
+\section{Critical values and the viscosity inequality}\label{sec:bhj}
+
+We examine the information supplied by a critical value representation for a quadratic Hamiltonian of mixed sign. Even if every reachable gradient gives an exact critical value, an additional inequality can be needed at a point of nondifferentiability. We give an example with an analytic initial condition. Its initial condition differs from the one-spin trace of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}, so the example leaves open the viscosity property of the quantum pressure.
+
+\subsection{The lower contact test}\label{sec:bhj-test}
+
+Let $J$ be a symmetric matrix on $\R^d$, write $H(p)=p\cdot Jp/2$, and consider
+\begin{equation}\label{eq:bhj}
+ \partial_t P=H(\nabla_z P).
+\end{equation}
+Suppose $P$ is locally Lipschitz and locally semiconvex jointly in $(t,z)$ on an open set, and satisfies \eqref{eq:bhj} almost everywhere. Semiconvexity means that locally the addition of a fixed positive quadratic makes the function convex. At an interior point let $\mathcal R$ be the set of limits of spatial gradients along differentiability points approaching it where \eqref{eq:bhj} holds.
+
+\begin{lemma}\label{lem:bhj}
+The upper viscosity inequality holds. The lower viscosity inequality at the point holds if and only if for every finite probability vector $(\lambda_i)$ and $p_i\in\mathcal R$,
+\begin{equation}\label{eq:bhj-test}
+ \sum_i\lambda_i H(p_i)-H\Big(\sum_i\lambda_i p_i\Big)
+ =\frac14\sum_{i,j}\lambda_i\lambda_j
+     (p_i-p_j)\cdot J(p_i-p_j)\ \ge 0 .
+\end{equation}
+Equivalently, $(p-p')\cdot J(p-p')\ge0$ for every $p,p'\in\mathcal R$.
+\end{lemma}
+
+\begin{proof}
+The set of gradients of smooth lower tests at the point is precisely the convex hull of the reachable jets $(H(p),p)$, $p\in\mathcal R$. Indeed, after adding a quadratic with vanishing derivative at the point, the function is convex on a ball. Every reachable jet is then a supporting slope, as is each convex combination. Subtract the quadratic to obtain smooth tests. Conversely every lower test gives a supporting slope for the convexified function by directional differentiation. If this slope were outside the compact convex hull, some direction would strictly separate it above the hull. In a sufficiently small ball the directional derivative almost everywhere would then be bounded strictly below that slope's component in this direction, with a uniform gap. This follows by compactness of the bounded gradients and the vanishing first derivative of the added quadratic at the point. Mollification, integration in the given direction and removal of the mollifier contradict the supporting inequality. This proves the claim. At an upper contact all lower slopes must equal the upper test gradient, giving equality in \eqref{eq:bhj}. At a lower contact the required inequality is exactly \eqref{eq:bhj-test}. Taking equal weights on any two slopes proves the equivalence.
+\end{proof}
+
+The algebra in \eqref{eq:bhj-test} applies to any continuous quadratic form on a real Hilbert space. In particular consider the Hamiltonian $(G,D)\mapsto [G-D,G-D]/2$ with the bilinear kernel contraction of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}, where $G$ is a Hermitian thermal kernel and $D$ a real symmetric matrix viewed as a constant kernel. The two-slope test reads
+\begin{equation}\label{eq:bhj-thermal}
+ \| \operatorname{Re}(G-G')-(D-D')\|_2^2
+ \ \ge\ \| \operatorname{Im}(G-G')\|_2^2 .
+\end{equation}
+If two full reachable jets give quadratic lower supports with their respective slopes, their arithmetic mean also gives a lower support, so \eqref{eq:bhj-thermal} is necessary at that contact. It suffices for the lower inequality on the closed convex hull of the reachable jets if imposed for every pair. This observation does not require any infinite-dimensional differentiability theorem. To deduce the entire lower viscosity inequality one would also have to justify the description of lower tests by this hull in the intended domain.
+
+\subsection{An analytic initial condition with failure of the lower inequality}
+
+Take $d=2$, $J=\operatorname{diag}(1,-1)$, $v=(2,1)$, $\varepsilon=1/10$, $R=10$ and put
+\begin{equation*}
+ g(z)=\sum_{i=1}^2 R^2\left(\sqrt{1+z_i^2/R^2}-1\right),
+ \qquad \phi(z)=\sqrt{\varepsilon^2+(v\cdot z)^2}-g(z).
+\end{equation*}
+The initial condition $\phi$ is real analytic on $\R^2$ and all derivatives of positive order are bounded.
+
+\begin{proposition}\label{prop:bhj}
+There is a jointly Lipschitz, jointly semiconvex $P$ on $[0,3/4]\times\R^2$ with $P(0,\cdot)=\phi$, solving \eqref{eq:bhj} almost everywhere and satisfying its upper viscosity inequality in the interior. At every point there is a $p$ such that
+\begin{equation}\label{eq:bhj-critical}
+ p=\nabla\phi(z+tJp),\qquad
+ P(t,z)=\phi(z+tJp)-tH(p).
+\end{equation}
+These identities hold for every reachable spatial gradient. Yet $P$ fails the lower viscosity inequality at $(1/2,0)$.
+\end{proposition}
+
+\begin{proof}
+For $-1\le s\le1$ define
+\begin{equation*}
+ \phi_s(y)=\varepsilon\sqrt{1-s^2}+s\,v\cdot y-g(y).
+\end{equation*}
+The maximum over $s$ equals $\phi(y)$. For each $(t,z,s)$ solve
+\begin{equation*}
+ y=z+tJp_s,\qquad p_s=sv-\nabla g(y).
+\end{equation*}
+This is a contraction in $y$ since $0\preceq\nabla^2g\preceq I$ and $t\le3/4$. The solution is analytic by the implicit function theorem. The fields $p_s$ and their first derivatives in $(t,z)$ are uniformly bounded since $|\nabla g|\le\sqrt{2}R$ and $\|(I+tJ\nabla^2 g)^{-1}\|_{\rm op}\le4$. Set
+\begin{equation*}
+ P_s(t,z)=\phi_s(y)-tH(p_s),\qquad P(t,z)=\max_{-1\le s\le1}P_s(t,z).
+\end{equation*}
+Differentiating and using $y=z+tJp_s$ gives
+\begin{equation}\label{eq:bhj-branch}
+ \nabla_zP_s=p_s,\qquad
+ \partial_tP_s=H(p_s),\qquad
+ \partial_sP_s=-\frac{\varepsilon s}{\sqrt{1-s^2}}+v\cdot y\quad (|s|<1).
+\end{equation}
+The first two identities give uniform bounds on the first and second derivatives in $(t,z)$, hence Lipschitz continuity and semiconvexity of the maximum. At a point of differentiability any maximizing branch shares the full gradient, giving the almost everywhere equation. The endpoint signs of the last derivative force every maximizing $s$ into the interior. Its stationarity is exactly the maximizing condition for $\phi_s(y)$ at fixed $y$, by strict concavity in $s$. Hence $\phi_s(y)=\phi(y)$ and $\nabla\phi(y)=p_s$. This proves \eqref{eq:bhj-critical}, also for all reachable gradients by continuity.
+
+At $z=0$, $P_s(t,0)$ is even in $s$. At $s=0$ we have $y=0$ and $\nabla^2g(0)=I$. Therefore
+\begin{equation*}
+ \left.\partial_s^2P_s(1/2,0)\right|_{s=0}
+ =-\varepsilon+\left.t\left(\frac4{1+t}-\frac1{1-t}\right)\right|_{t=1/2}
+ =\frac13-\varepsilon>0.
+\end{equation*}
+There are maximizing indices $\pm s_*$ with $s_*>0$. For each, $y_i=J_{ii}p_{s,i}/2$ and
+\begin{equation*}
+ p_{s,i}=\frac{s v_i}{1+J_{ii}/(2\sqrt{1+y_i^2/R^2})}.
+\end{equation*}
+The denominator is at least $1/2$, so $|y_i|\le |s v_i|\le2$. Substituting this bound gives $|p_{s,1}|\le 1.35 |s|$ and $|p_{s,2}|\ge1.96 |s|$. In particular $H(p_{s_*})<0$. The two gradients are opposite. The smooth function $(P_{s_*}+P_{-s_*})/2$ touches $P$ from below and has spatial gradient zero and strictly negative time derivative. This violates the lower inequality. The upper inequality follows from Lemma~\ref{lem:bhj}.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{CM} H.-B. Chen and J.-C. Mourrat. \emph{On the free energy of vector spin glasses with non-convex interactions}. \href{https://arxiv.org/abs/2311.08980}{arXiv:2311.08980}.
+\bibitem{GT} F. Guerra and F. L. Toninelli. \emph{The thermodynamic limit in mean field spin glass models}. \href{https://arxiv.org/abs/cond-mat/0204280}{arXiv:cond-mat/0204280}.
+
+\end{thebibliography}
+\end{document}

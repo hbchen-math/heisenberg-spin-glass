@@ -1,0 +1,308 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bS}{\boldsymbol S}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\one}{\mathbf1}
+\title[General pressure optimizers]{A classical terminal function and bond derivative at each nonzero optimizer of the quantum Heisenberg pressure}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P089}\par\smallskip
+{\raggedright\Large\bfseries A classical terminal function and bond derivative at each nonzero optimizer of the quantum Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We consider an arbitrary optimizing distribution of the prescribed spin means, including distributions which are dominated in convex order by another optimizer. For every such distribution with nonzero second moment we prove uniqueness of the limiting classical field, smooth invertibility of the field on the span of the distribution and differentiability of the prescribed-law quantum residual in the bond coefficient. The proof uses a variation estimate with the subgradient in the bond coefficient fixed in advance. We obtain a uniquely determined smooth classical terminal function and a minimizing covariance path on the half-line. We identify the optimizer uniquely in a classical problem on its second-moment slice. This yields symmetry tests in terms of the field and its potential. The construction uses no representation of the terminal function by a physical kernel.
+\par\endgroup\smallskip
+
+
+\section{The theorem}
+Let $W$ be a symmetric $N$ by $N$ matrix with zero diagonal and independent centered normal entries of variance $1/N$ above it. The spin vector $\bS$ is the triple of Pauli matrices divided by two, $K=\{x\in\R^3:|x|\le1/2\}$, and $S(x)$ is the entropy of the qubit of mean $x$. Use ordinary trace. By \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2]} the pressure at $\beta>0$ is
+\begin{equation}
+ p(\beta)=\lim_{N\to\infty}\frac1N\E\log\Tr\exp\left(\beta\sum_{i<j}W_{ij}\bS_i\cdot\bS_j\right)
+ =\max_{\alpha\in\cP(K)}\{\beta e(\alpha)+R_\beta(\alpha)\}.
+ \label{eq:p}
+\end{equation}
+Here $e$ is the limiting maximum of $h_W(x)=(2N)^{-1}\sum_{ij}W_{ij}x_i\cdot x_j$ at prescribed empirical law. The centered residual $R_\beta$ uses prescribed spin means and the off-site correlation constraint of \textup{[\BookPlace{P152-s1}{P152}, Section 1]}. Write $D_\alpha=\alpha(xx\topT)$ and $a=\beta^2/2$. Fix any optimizer $\mu$ in \eqref{eq:p} and put $D=D_\mu$, $E=\ran D$, $K_E=K\cap E$. On $E$ we use orthonormal coordinates, the relative interior $K_E^\circ$, and the Frobenius product $A:B=\tr(A\topT B)$ with norm $|A|$.
+
+A classical field law at $\mu$ is a $W_1$ limit of the empirical pairs $(x_i,(Wx)_i)$ along near-maximizing arrays with empirical laws tending to $\mu$, $h_W(x)\to e(\mu)$, $\limsup\|W\|_{\op}\le2$ and the uniform classical comparison of \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}. The latter means that the orbit maximum at each empirical list differs from $e$ of its law by a quantity tending uniformly to zero. Write $(X,Y)$ for a random pair of the limiting law. Such laws exist by \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}.
+
+Let $\cA_D$ consist of right-continuous increasing positive semidefinite paths $q$ on $E$ with $q(0-)=0$, $q(\infty)=D$ and $\int_0^\infty\tr(D-q(u))\dd u<\infty$. For a step path $\cR_q f$ is the successive Gaussian recursion with covariance increments $\Delta q(u)$, applying $u^{-1}\log\E\exp(u\,\cdot)$ backwards to the terminal function of the sum of the increments, with expectation at zero. For general paths take finite-time approximation and then send the stopping time to infinity as in \textup{[\BookPlace{O014-s5}{O014}, Section~5]}. Define
+\begin{equation}
+ \mathcal V_D(q;f)=\cR_q f-\frac a2\int_0^\infty(|D|^2-|q(u)|^2)\dd u.
+ \label{eq:V}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Assume the prescribed-law results of \textup{[\BookPlace{Ch04}{Chapter~4}]}, the classical grid theorem of \textup{[\BookPlace{P030}{P030}]}, the classical variation and Fisher arguments of \textup{[\BookPlace{O014-s3}{O014}, Section~3]}, the volume bound of \textup{[\BookPlace{P134-t3.1}{P134}, Lemma 3.1]} and the susceptibility estimate of \textup{[\BookPlace{P153}{P153}]}. Suppose $D\ne0$.
+\begin{enumerate}
+ \item The law $\mu$ assigns full probability to $K_E^\circ$. Both $X$ and $Y$ have densities on $E$, with full support on $K_E$ and $E$, respectively. The classical field law is unique. There is a unique function $k\in C(K_E)\cap C^\infty(K_E^\circ)$ with $k=0$ on the relative sphere such that
+ \begin{equation}
+ \beta Y=-\nabla k(X).
+ \label{eq:y}
+ \end{equation}
+ Its negative gradient is a diffeomorphism onto $E$ and $|\nabla^j k(x)|\le C_{\beta,j}(1/2-|x|)^{-c_j}$ for each $j\ge1$.
+ \item There is a unique symmetric matrix $M\succ0$ on $E$ satisfying the following conditions with $I(x)=-k(x)-a x\topT Mx$ and $U(x)=(-\nabla^2 S|_E(x))^{-1}$,
+ \begin{align}
+ \chi_x&=(\nabla^2 I(x))^{-1},\qquad 0\prec\chi_x\preceq U(x)\preceq\id/4,\qquad M=\mu(\chi),\label{eq:chi}\\
+ \beta^2\int\tr(L\chi_xL\chi_x)\mu(\mathrm dx)&\le |L|^2\qquad(L=L\topT).\label{eq:AT}
+ \end{align}
+ Moreover $\beta M\prec\id$.
+ \item The function $b\mapsto R_b(\mu)$ is differentiable at $\beta$. Its derivative $r_\mu$ and a supporting slope of the full pressure are given by
+ \begin{equation}
+ r_\mu=\frac2\beta\big(\mu(k)-R_\beta(\mu)\big),\qquad e(\mu)+r_\mu\in\partial p(\beta).
+ \label{eq:r}
+ \end{equation}
+ \item Put $f(z)=\max_{x\in K_E}\{\beta z\cdot x-I(x)\}$, $z\in E$. The function $f$ is smooth, $\nabla f/\beta$ maps $E$ diffeomorphically onto $K_E^\circ$, and
+ \begin{equation}
+  X=\beta^{-1}\nabla f(Y-\beta M X),\qquad
+  \beta^{-2}\nabla^2 f(Y-\beta M X)=\chi_X .
+ \label{eq:field}
+ \end{equation}
+ We have
+ \begin{align}
+ \beta e(\mu)-\mu(I)
+ &=\max_{\alpha:D_\alpha=D}\big\{\beta e(\alpha)-\alpha(I)\big\}
+ =\min_{q\in\cA_D}\mathcal V_D(q;f),\label{eq:slice}\\
+ p(\beta)&=\min_{q\in\cA_D}\mathcal V_D(q;f)-a M:D-\frac{\beta}2 r_\mu .
+ \label{eq:pressure}
+ \end{align}
+ The maximum in \eqref{eq:slice} uniquely selects $\mu$.
+\end{enumerate}
+\end{theorem}
+
+The derivative in \eqref{eq:r} pertains to the prescribed law held fixed. Equality of the displayed pressure slopes for all optimizers would be needed to conclude differentiability of the full pressure by the envelope argument. When $D=0$, $\mu=\delta_0$ and $Y=0$. The uniqueness of an additive constant by boundary values on a positive-dimensional ball will be essential in our proof of \eqref{eq:r}.
+
+\section{The variational selection at a given slope}
+
+\begin{lemma}\label{lem:inside}
+Every optimizer of \eqref{eq:p} assigns zero mass to $\partial K$.
+\end{lemma}
+\begin{proof}
+Suppose the mass of this sphere is $b>0$. At the sites with pure means replace each such mean $x$ by $(1-t)x$ for $0<t<1$, leaving the other means unchanged. Denote the resulting law by $\mu_t$. Approximate $\mu$ by lists with the two parts approximated separately, using exactly pure means for the first part, of fraction tending to $b$. In any state with the given means the pure qubits factor out. Indeed the projection onto the orthogonal complement of their indicated pure state has expectation zero and hence annihilates the support of the density matrix. Replace those sites by independent qubits of the new means leaving the complementary state unchanged. The off-site centered correlations at the replaced sites are still zero, so the original cap is respected and the centered energy is unchanged. The entropy increases by the number of these sites times the binary entropy $h(t/2)$ at $t/2$. Taking limits by \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2]} gives $R_\beta(\mu_t)\ge R_\beta(\mu)+b h(t/2)$. In a classical realizing array of the same lists, changing the corresponding rows costs at most $C t$ in normalized energy by the operator norm bound and Cauchy--Schwarz. The uniform classical comparison therefore gives $e(\mu_t)\ge e(\mu)-Ct$. Since $h(t/2)/t\to\infty$, this contradicts optimality.
+\end{proof}
+
+For the next step fix any $r\in\partial_\beta R_\beta(\mu)$, which exists by convexity and local boundedness. Use the class $\cA_{\mu,r}$ of functions from \textup{[\BookPlace{P153-t1.1}{P153}, Theorem 1.1]} with this specified $r$ in the normalization there. Its elements are defined first on the full spin ball. The class is compact and convex in local smooth convergence and in particular in uniform convergence on $K$, by the common boundary estimate. It is nonempty by \textup{[\BookPlace{P153-t7.1}{P153}, Corollary 7.1]} at the zero direction. The same corollary gives a variation statement for
+\begin{equation}
+ P_r(\alpha)=\min_{\beta/2\le c\le 3\beta/2}
+ \{R_c(\alpha)-r(c-\beta)+(c-\beta)^2/2\}.
+ \label{eq:minor}
+\end{equation}
+
+\begin{lemma}\label{lem:graph}
+For any classical field law at $\mu$ there is a $k$ in $\cA_{\mu,r}$ such that almost surely
+\begin{equation}
+ k(X)+\beta Y\cdot X=\max_{z\in K}\big\{k(z)+\beta Y\cdot z\big\}.
+ \label{eq:support}
+\end{equation}
+The field belongs to $E$ almost surely. On restricting $k$ to $K_E$, we have \eqref{eq:y} and there is a matrix $M$ satisfying \eqref{eq:chi}--\eqref{eq:AT}.
+\end{lemma}
+\begin{proof}
+The law $\mu$ is still optimal on replacing the residual in \eqref{eq:p} by \eqref{eq:minor}, by equality there and the upper bound $P_r\le R_\beta$. Couple to $(X,Y)$ a random $Z$ in $K$ such that $X$ and $Z$ belong to a common compact subset of $K^\circ$ on $\{Z\ne X\}$. Write $\eta=\cL(Z)-\mu$. For $0<t<1$ we have
+\begin{equation*}
+ e(\mu+t\eta)\ge e(\mu)+t\E Y\cdot(Z-X)-t^2\E |Z-X|^2 .
+\end{equation*}
+This is the independent thinning argument of \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}. In fact, attach the conditional law of the competitor to each realized pair by a coupling with the limit and replace the old spin by an independent conditional draw with probability $t$. The linear gain converges, and independence off the diagonal and the norm bound give the displayed quadratic cost by applying the bond matrix to the conditional mean of the change.
+
+The directional quotient for $P_r$ is bounded by \textup{[\BookPlace{P152-t1.1}{P152}, Theorem 1.1]} applied uniformly to the compact interval of bond coefficients in \eqref{eq:minor}. By \textup{[\BookPlace{P153-t7.1}{P153}, Corollary 7.1]}, along a subsequence it tends to $\eta(k)$ for some $k\in\cA_{\mu,r}$. Thus there is such a function satisfying
+\begin{equation}
+ \E[k(Z)-k(X)+\beta Y\cdot(Z-X)]\le0 .
+ \label{eq:ineq}
+\end{equation}
+A single function can be used for all these couplings. For finitely many couplings, the vector of their left sides describes a compact convex set as $k$ varies. If it missed the closed negative orthant, strict separation would give a nonnegative combination of these coordinates strictly positive everywhere. Normalize its weights to sum to one and mix the conditional laws with those weights. The mixture is an allowed coupling and contradicts \eqref{eq:ineq}. Compactness then gives the assertion for all couplings at once. Fix an interior competitor $z$, and use $Z=z$ on the set where it improves the value and $X$ belongs to a given compact inner ball, taking $Z=X$ elsewhere. Exhausting the interior and taking a countable dense set of $z$ proves \eqref{eq:support} by continuity and Lemma~\ref{lem:inside}.
+
+The squared norm per site of the component of any realizing array perpendicular to $E$ tends to zero by convergence of the second moments. The same holds for the field by the norm bound. Thus $Y\in E$ almost surely. Differentiate \eqref{eq:support} at its interior maximizer to get \eqref{eq:y}, including the corresponding ambient relation. Finally the compression assertion of \textup{[\BookPlace{P153-t1.1}{P153}, Theorem 1.1]} gives \eqref{eq:chi}--\eqref{eq:AT}. In taking the compression one first restricts the Hessian of $-k$ and then constructs $M$ on $E$.
+\end{proof}
+
+\begin{lemma}\label{lem:maps}
+For each selection in Lemma~\ref{lem:graph} the maps $-\nabla k/\beta$ and $\nabla I/\beta$ on $K_E^\circ$ are smooth diffeomorphisms onto $E$ with inverses of Lipschitz constant at most $\beta/4$. The function $f$ in Theorem~\ref{thm:main} satisfies \eqref{eq:field} and
+\begin{align}
+ \left|f(z)-\beta|z|/2\right|&\le C_\beta,\qquad
+ |\nabla f(z)|\le\beta/2,\qquad 0\prec\nabla^2 f(z)\preceq(\beta^2/4)\id,\label{eq:f}\\
+ |\nabla^j f(z)|&\le C_{\beta,j}\exp(C_{\beta,j}|z|)\qquad(j\ge3).\label{eq:high}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $J$ for either $-k$ or $I$. By \eqref{eq:chi}, $J+S$ is convex and $\nabla^2 J\succeq4\id$. For every finite $z$ the minimum of $J(x)-\beta z\cdot x$ is attained and is interior. Indeed on moving a sphere point radially inward by a fraction $t$, convexity bounds the increase of $J+S$ by $Ct$ using the value at zero, while $S$ increases by $h(t/2)$. Strict convexity gives uniqueness, and the inverse function theorem gives the smooth inverse of the gradient map. The derivative bound gives the Lipschitz estimate. The gradient and Hessian formulas in \eqref{eq:field} follow by conjugacy and \eqref{eq:y}. The bounds in \eqref{eq:f} follow from boundedness of $I$, the spin radius and \eqref{eq:chi}.
+
+For the higher derivatives put $x=\nabla f(z)/\beta$. When $|x|\ge1/4$, the radial derivative at $x$ of the bounded convex function $I+S$ is bounded below by $-C_\beta$ by the secant from zero. Thus
+\begin{equation*}
+ \beta |z|\ge \log\frac{1/2+|x|}{1/2-|x|}-C_\beta .
+\end{equation*}
+It follows that $(1/2-|x|)^{-1}\le C_\beta e^{\beta |z|}$ everywhere. The bounds \textup{[\BookPlace{P153}{P153}, equation (1.3)]} and repeated differentiation of $\nabla I(x)=\beta z$ now give \eqref{eq:high}, using the bounded inverse Hessian at each step.
+\end{proof}
+
+\section{Classical variation and the derivative in the bonds}
+\begin{proof}[Proof of Theorem~\ref{thm:main} up to uniqueness in \eqref{eq:slice}]
+\emph{Step 1. Density and the classical grid.}
+Fix a classical field law realized also on the matrix events of \textup{[\BookPlace{P134-t3.1}{P134}, Lemma 3.1]}. It exists by intersecting these events in the existence argument for field laws. Make the selection of Lemma~\ref{lem:graph} for this law and any one $r$ in the subdifferential. Orthogonally project the realizing arrays to $E$. This changes both arrays and fields by $o(1)$ in normalized Euclidean norm as in that lemma and preserves the limiting energy. By \eqref{eq:y} and Lemma~\ref{lem:maps}, $X$ is a bounded Lipschitz function of $Y$ on $E$. The volume estimate of \textup{[\BookPlace{P134-t3.1}{P134}, Lemma 3.1]} gives a density for $Y$ there. The inverse map is a smooth diffeomorphism, so $X$ also has a density. In particular the input on densities is obtained for the specified $\mu$.
+
+We now use the arguments of \textup{[\BookPlace{O014-s3}{O014}, Section~3]} on $E$. We check their hypotheses and indicate the needed statements, since their original use of a physical kernel can be dispensed with at this point. For every smooth vector field $w$ compactly supported in $K_E^\circ$, and $\delta$ of either sign sufficiently small, the projected realizing arrays give
+\begin{equation}
+ e\big((\id+\delta w)_\#\mu\big)
+ \ge e(\mu)+\delta\E Y\cdot w(X)-\delta^2\E |w(X)|^2.
+ \label{eq:displace}
+\end{equation}
+Indeed replace each row by its displacement and use the matrix norm bound for the quadratic term. The zero-field grid formula, the lower bound on every grid with error $C_\beta(1+\log\lambda)/\lambda$ at softness $\lambda$, and convexity of the corrected initial condition are supplied by \textup{[\BookPlace{P030-t1.1}{P030}, Theorem 1.1]} and \textup{[\BookPlace{P111-t3.1}{P111}, Lemma 3.1]}. Here the latter lemma is the elementary cell-partition estimate, independent of the packet argument of \BookPlace{P111}{P111}. Approximate by finite laws on $K_E$, and choose grids containing one with vanishing mesh and $\lambda\to\infty$, with log alphabet size divided by $\lambda$ tending to zero. By finite-grid continuity add positive definite probe increments of vanishing total trace weighted by $1+u$, preserving convergence of the minima.
+
+The conclusions of \textup{[\BookPlace{O014-s3}{O014}, Section~3]} give a subsequential limit path $q\in\cA_D$, full terminal field law $(X,Y)$ and a stopped field $Z=Y-\beta S_*X$ of full support on $E$, with $S_*\succeq0$ the part of the integrated deficit lost at infinity. This use of the classical law argument needs $D\succ0$ on $E$, the density of $\mu$, the field graph and \eqref{eq:displace}, all just verified.
+
+\smallskip
+\noindent\emph{Step 2. The field before the escaping part.}
+For $y=-\nabla k/\beta$ we have $\beta\nabla y=\chi^{-1}+\beta^2 M$. The hypotheses on the response in \textup{[\BookPlace{O014-s4}{O014}, Section~4]} are precisely this identity and \eqref{eq:chi}--\eqref{eq:AT}. The classical hypotheses there follow from Step 1. Thus the proof there gives $S_*=M$. In particular this proof uses the smooth field on compact inner balls and the two non-strict stability inequalities, one from \eqref{eq:AT} and the other obtained by regression in that proof. We do not use the analytic argument for $\beta M\prec\id$ there. The inverse in the field identity here is already on $E$, by Lemma~\ref{lem:graph}.
+
+Consequently $X=\nabla f(Z)/\beta$ by \eqref{eq:field}. This gives full support of $\mu$ on $K_E$ by the full support of $Z$ and Lemma~\ref{lem:maps}, and full support of $Y$ on $E$ by \eqref{eq:y}. For each unit $v$ on $E$ the function $v\topT\chi_x v$ is continuous and positive inside and tends to zero at the sphere by $\chi_x\preceq U(x)$. Full support gives strict Jensen. By \eqref{eq:AT} at $vv\topT$,
+\begin{equation*}
+ \beta^2(v\topT Mv)^2<\beta^2\mu\big((v\topT\chi v)^2\big)\le1.
+\end{equation*}
+This proves the strict bound without analyticity.
+
+\smallskip
+\noindent\emph{Step 3. Uniqueness of the field and the bond derivative.}
+Take any other classical field law $(X',Y')$ at $\mu$. By Lemma~\ref{lem:graph}, $Y'$ is also a smooth function of $X'$ on $K_E^\circ$, and \eqref{eq:displace} holds with this law. Apply the displacement upper bound of \textup{[\BookPlace{O014-s3}{O014}, Section~3]} from the grids in Step 1. More precisely, that proof gives, for a sequence of sufficiently slow displacements $\delta_n\to0$ of either fixed sign,
+\begin{equation}
+ e\big((\id+\delta_n w)_\#\mu\big)
+ \le e(\mu)+\delta_n\E Y\cdot w(X)+o(|\delta_n|).
+ \label{eq:upper}
+\end{equation}
+In that comparison the perturbed grid is the congruence of the original one matching the displaced second moment. The conditional laws of the pulled back trial and of the original grid become arbitrarily close through fixed prefix times by their entropy deficit. The common absolutely continuous spin marginal identifies the stopped coupling by cyclic monotonicity and the full terminal field by the escaped covariance. The term linear in the congruence cancels the corresponding derivative of the integrated path penalty. Thus the upper bound uses the original full terminal field identified in Step 1 and the grid lower bound for the displaced law. This is also the comparison of \textup{[\BookPlace{P106-s2}{P106}, Section~2]}. Combining \eqref{eq:upper} with \eqref{eq:displace} for $(X',Y')$ gives equality of the two field pairings against every $w$. Both fields are functions of the spin, which has no mass on the sphere. They agree almost surely, proving uniqueness.
+
+All the selections in Lemma~\ref{lem:graph}, for any $r$ in the subdifferential, must therefore have the same gradient on a set of full $\mu$-measure. They have equal gradients on all of $K_E^\circ$ by continuity and full support. Their additive constants agree as well, since the functions extend continuously with value zero at the sphere by \textup{[\BookPlace{P153}{P153}, equation (1.2)]}. This argument also proves uniqueness of $k$ among all functions in the class of part 1 of the theorem. The identity $\mu(k)=R_\beta(\mu)+\beta r/2$ now implies that the subdifferential of the convex function $b\mapsto R_b(\mu)$ at $\beta$ is a singleton. This proves differentiability. The support in \eqref{eq:r} follows by testing \eqref{eq:p} at the same law for each coefficient $b$.
+
+For completeness, $M$ is uniquely determined by the now fixed $k$. Iterate from zero the increasing map
+\begin{equation*}
+ A\longmapsto\int(-\nabla^2 k(x)-\beta^2 A)^{-1}\mu(\mathrm dx).
+\end{equation*}
+Every proposed solution of \eqref{eq:chi} bounds the iterates. Let $M_0$ be their limit, which solves the fixed-point equation by bounded convergence, and write $\chi_0$ for its inverse-matrix integrand. For any solution $M$ satisfying also \eqref{eq:AT}, put $T=M-M_0\succeq0$. The inverse difference expanded twice gives
+\begin{equation*}
+ T=\beta^2\mu(\chi T\chi)-\beta^4\mu(\chi T\chi_0 T\chi).
+\end{equation*}
+Pairing with $T$ and using \eqref{eq:AT}, the last term must vanish. But $\tr(T\chi T\chi_0 T\chi)=|\chi_0^{1/2}T\chi T^{1/2}|^2$ is strictly positive when $T\ne0$ by positivity on its range. Hence $M=M_0$.
+
+\smallskip
+\noindent\emph{Step 4. The half-line minimum.}
+The classical terminal argument of \textup{[\BookPlace{O014-s5}{O014}, Section~5]} uses a convex smooth terminal function, the growth and derivative bounds \eqref{eq:f}, bounded conjugate on the spin ball and $X=\beta^{-1}\nabla f(Z)$. These follow from Lemma~\ref{lem:maps}, boundedness of $I$, biconjugacy and Step 2. Thus it gives \eqref{eq:slice}, attained at the limit path of Step 1. Its competing-path bound uses the zero-field formula with continuous tilts, available in \textup{[\BookPlace{P030-s4}{P030}, Section 4]}. We give the corresponding comparison for perturbed payoffs below as well. Finally substitute $k=-I-a x\topT Mx$ and \eqref{eq:r} in \eqref{eq:p} to get \eqref{eq:pressure}.
+\end{proof}
+
+\section{The optimizer on the moment slice}
+We record the terminal law for arbitrary minimizing paths and strict selection on the moment slice. A step path ending at $D$ will be evaluated under its successive tilted law. Namely, for a transition at mass $u$ from field $z$ to $z+\zeta$, with $\zeta$ initially centered Gaussian of covariance $\Delta q(u)$ and future payoff $F$, multiply the Gaussian measure by
+\begin{equation*}
+ \exp\big(u(F(z+\zeta)-F_-(z))\big),
+\end{equation*}
+where $F_-$ denotes the result of that step of the recursion. The factor is one when $u=0$. We use the sum of the increments under this probability measure as the terminal field.
+
+\begin{lemma}\label{lem:terminal}
+For $q\in\cA_D$ approximate the path by step paths $q_n$ eventually equal to $D$, converging at positive continuity masses, with
+\begin{equation}
+ \lim_{T\to\infty}\limsup_n\int_{(T,\infty)}u\tr\dd q_n(u)=0 .
+ \label{eq:tail}
+\end{equation}
+The terminal fields for a convex Lipschitz payoff $F$ have a unique limiting law, denoted by the law of $Z_q^F$. The same limit holds for payoffs tending locally uniformly to $F$ with a common Lipschitz bound. For $f$ as in Theorem~\ref{thm:main} and $\psi\in C(K_E)$ set
+\begin{equation}
+ f_\epsilon(z)=\max_{x\in K_E}\{\beta z\cdot x-I(x)+\epsilon\psi(x)\}.
+ \label{eq:perturb}
+\end{equation}
+Then
+\begin{equation}
+ \frac{\mathrm d}{\mathrm d\epsilon}\cR_q f_\epsilon\Big|_{\epsilon=0}
+ =\E\psi\big(\beta^{-1}\nabla f(Z_q^f)\big).
+ \label{eq:df}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Such approximations exist by truncating at continuity masses $T_n\uparrow\infty$, putting any remaining mass at $T_n$ and approximating on the finite interval by moving each covariance increment to a grid point within $1/n$. The weighted tail is small since
+\begin{equation*}
+ \int_{(T,\infty)}u\tr\dd q(u)
+ =T\tr(D-q(T))+\int_T^\infty\tr(D-q(u))\dd u\longrightarrow0
+\end{equation*}
+by monotonicity and integrability.
+
+For an increment at mass $u$ with covariance $J$, the tilted mean and variance are controlled by a Gaussian translation estimate. We give a bound directly for the sum $V$ of any terminal group of increments. For every vector $a_0$,
+\begin{equation*}
+ \E e^{a_0\cdot V}\le
+ \exp\left(\tfrac12|a_0|^2\sum \tr J+L|a_0|\sum u\tr J\right),
+\end{equation*}
+where the sums refer to that group and $L$ is the common Lipschitz constant. Indeed conditional Gaussian translation by $Ja_0$ costs at most $u L|J a_0|$ since all future payoffs are $L$-Lipschitz. Iterate over the increments. Applying this bound to both signs on each coordinate shows that $\E|V|^2\le C(\sum\tr J+L^2(\sum u\tr J)^2)$, for example by a Gaussian tail bound above the indicated linear shift. Thus the part after a fixed large continuity mass is uniformly small in the successive limits.
+
+On any fixed finite interval through a continuity mass $T$, the conditional recursion of the part after $T$ converges locally uniformly to the corresponding tail recursion. Indeed first stop at a larger continuity mass and use the convergence for finite times of \textup{[\BookPlace{O014-s5}{O014}, Section~5]}. The error in stopping is bounded uniformly by $L(\sum \tr J)^{1/2}+L^2\sum u\tr J$ over the excluded tail as in \textup{[\BookPlace{O014-s5}{O014}, Section~5]}, which tends to zero by \eqref{eq:tail}. The tilted law of the finite prefix therefore converges by the same finite-time density formula. That formula requires only convexity and a common Lipschitz bound for this convergence of laws. Combining convergence of every such prefix with the second moment estimate on $V$ proves the first two assertions, and the same argument gives convergence of the values.
+
+By $\nabla^2 I\succeq4\id$ the maximizer in \eqref{eq:perturb} at zero is $x(z)=\nabla f(z)/\beta$ and every maximizer for $\epsilon$ differs from it by at most $(|\epsilon|\|\psi\|_\infty)^{1/2}$. Indeed the loss in the unperturbed objective is at least twice the squared distance, and the change of the perturbing term is bounded by $2|\epsilon|\|\psi\|_\infty$. Hence
+\begin{equation*}
+ f_\epsilon(z)-f(z)=\epsilon\psi(x(z))+o(|\epsilon|)
+\end{equation*}
+uniformly by uniform continuity. On each step path the difference of the two recursions is between the expectations of $f_\epsilon-f$ under the two terminal tilted laws. This follows by convexity and the derivative in a bounded additive perturbation of the terminal payoff, which is the tilted expectation by the chain rule. Passing to $q$ at fixed $\epsilon$ gives the same two bounds by the first assertion. Now send $\epsilon\to0$. The tilted laws for $f_\epsilon$ tend to that of $Z_q^f$ by the second assertion, using a diagonal step approximation of each of the terminal laws if necessary. This proves \eqref{eq:df}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Fix a minimizer $q$ in \eqref{eq:slice}. For every $\alpha$ with $D_\alpha=D$, the law is on $K_E$ and
+\begin{equation}
+ \beta e(\alpha)-\alpha(I)+\epsilon\alpha(\psi)\le\mathcal V_D(q;f_\epsilon).
+ \label{eq:dual}
+\end{equation}
+For a finite empirical law and a step path with its endpoint use the continuous tilt $-I+\epsilon\psi$ in the soft classical formula, as in \textup{[\BookPlace{P030-s4}{P030}, Section 4]}. The terminal soft maximum is bounded by $f_\epsilon$. Taking the softness to infinity gives \eqref{eq:dual} at the step path. For arbitrary laws one may approximate within the moment slice by partitioning the ball into cells of small diameter and matching the conditional second moment in the closure of each cell by at most seven atoms using the finite-dimensional convex hull theorem. This yields finite laws, to which the same finite-alphabet formula applies for arbitrary probabilities. Then use continuity of the classical value. Finally step approximation as in Lemma~\ref{lem:terminal} gives \eqref{eq:dual} for $q$, since \eqref{eq:tail} and convergence on bounded intervals give convergence of the integral cost.
+
+For every law attaining equality in \eqref{eq:slice}, \eqref{eq:dual} is an equality at $\epsilon=0$. Both signs in \eqref{eq:df} give
+\begin{equation}
+ \alpha(\psi)=\E\psi\big(\beta^{-1}\nabla f(Z_q^f)\big)
+ \qquad(\psi\in C(K_E)).
+ \label{eq:law}
+\end{equation}
+Thus all such laws are $\mu$, and \eqref{eq:law} holds for $\mu$ for every minimizing path.
+\end{proof}
+
+\section{Symmetry tests}
+\begin{corollary}\label{cor:sym}
+For an orthogonal map $Q$ of $E$, each of the following conditions is equivalent to $Q_\#\mu=\mu$.
+\begin{enumerate}
+ \item $QDQ\topT=D$ and $\mu(k\circ Q)\ge\mu(k)$.
+ \item $QDQ\topT=D$ and $k(Qx)-k(x)$ is a quadratic form in $x$ on $K_E$.
+ \item $QDQ\topT=D$ and $k(Qx)=k(x)$ throughout $K_E$.
+ \item $QDQ\topT=D$, $QMQ\topT=M$ and $f(Qz)=f(z)$ throughout $E$.
+\end{enumerate}
+In particular the law is symmetric under sign reversal if and only if $k$ is even. When $D$ is scalar on $E$ the law is rotation invariant on $E$ if and only if $k$ is radial there.
+\end{corollary}
+\begin{proof}
+If the law is invariant, extend $Q$ by the identity on $E^\perp$ and rotate a realizing array. The energy and the matrix conditions are unchanged, so $(QX,QY)$ is another field law at $\mu$. By uniqueness, \eqref{eq:y} and full support, $\nabla k(Qx)=Q\nabla k(x)$ throughout the open ball. Since zero is fixed, $k$ is invariant. Uniqueness of $M$ implies its invariance by conjugation and then $f$ is invariant by its definition. This gives all four conditions.
+
+The fourth condition gives the third by conjugacy and the relation of $I$ and $k$. The third implies the second, and the second implies the first since a quadratic form constant at zero level on the sphere must vanish. To see that the first suffices, use $e(Q_\#\mu)=e(\mu)$ by orthogonal invariance and $(Q_\#\mu)(x\topT Mx)=M:D$. Thus the first condition puts the competitor $Q_\#\mu$ at or above the maximum of \eqref{eq:slice}, so strict selection gives equality of the laws.
+\end{proof}
+
+A useful version of the first test is the strict inequality $\mu(k\circ Q)<\mu(k)$ whenever $QDQ\topT=D$ but the law changes. At a prescribed maximal optimizer with the physical selection of \textup{[\BookPlace{P111}{P111}]}, $k$ on $K_E$ coincides with its centered one-spin optimized value. Indeed that value satisfies \eqref{eq:y} and vanishes at the sphere by the physical graph and boundary estimates, so Theorem~\ref{thm:main} identifies it. Also the matrix selected there must restrict to the same $M$ by uniqueness in \eqref{eq:chi}--\eqref{eq:AT}. Thus the test can be applied with the physical function at maximal laws.
+
+
+\end{document}

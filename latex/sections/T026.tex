@@ -1,0 +1,322 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Id}{I_3}
+\newcommand{\bs}{\boldsymbol{\sigma}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+\date{}
+\title[Gaussian prediction on a genealogy]{An inverse Gaussian integration by parts theorem on a uniform cascade}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T026}\par\smallskip
+{\raggedright\Large\bfseries An inverse Gaussian integration by parts theorem on a uniform cascade\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A hierarchy from fractional tilting includes a negative fresh-replica term. We prove that its marked fields follow the backward Gaussian recursion at the level of all one-leaf and two-leaf tests. The proof uses predictions along a family of leaves branching from a common line. A covariance cancellation identifies the static field after subtracting the effect of future tilts. A conditional Gaussian Stein estimate then proves the recursion simultaneously for continuous, discontinuous and singular matrix paths.
+\par\endgroup\smallskip
+
+
+\section{Statement}\label{sec:statement}
+Fix $0<p<1$. A uniform genealogy on $[p,1]$ has exchangeable ultrametric times $u_{ij}$ for distinct leaves with pair marginal $\dd u/(1-p)$. Conditional on the genealogy $\F_r$ of $r$ leaves, a new leaf $*$ joins each occupied cluster of size $n$ at cut $x$ with probability $(n-x)/(r-p)$. Here the equivalence relation at $x$ is $u_{ij}\ge x$. Equivalently, on the finite reduced tree with leaves at 1 and root starting at $p$, the unnormalized law of incidence of a new leaf has
+\begin{itemize}
+\item length measure on each open edge,
+\item an atom $(d-1)x$ at a split of degree $d$ at height $x$.
+\end{itemize}
+These weights follow by subtracting the weights of the children from that of the parent. They sum to $r-p$. This tree description concerns only genealogical incidence. A new leaf's \emph{mark} may be correlated with all the existing marks.
+
+Let $K:[p,1]\to\R^{d\times d}$ be an increasing positive semidefinite path, right continuous with its left limit used at 1, and $K(p-)=0$. Let $\phi:\R^d\to\R$ be smooth with bounded derivatives of each strictly positive order, and $m=\nabla\phi$. Write $K_{ij}=K(u_{ij})$, $K_{ii}=K(1)$. Suppose an exchangeable marking $H_i\in\R^d$ has finite exponential moments of all orders and is projective in the following sense. Given the entire genealogy, the conditional law of the marks of any finite set of leaves depends only on the genealogy of that set. Put $\E_r=\E[\cdot\mid\F_r]$. Suppose that for every $r,\ell\le r$ and smooth compactly supported test $a$ of $H_1,\ldots,H_r$ one has
+\begin{equation}\label{eq:stein}
+ \E_r[H_\ell a]=\sum_{j\le r} K_{\ell j}\E_r[\nabla_j a +m(H_j)a]
+           -(r-p)\E_r[K_{\ell *}m(H_*)a].
+\end{equation}
+The assumptions permit tests and first derivatives of at most exponential growth by cutoff, since each single mark has its original marginal even conditionally on the whole genealogy.
+
+For a partition $p=t_0<\cdots<t_k=1$ set $t_{-1}=p-$ and use covariance increments $\Delta_i=K(t_i)-K(t_{i-1})$. Starting with $\phi_k=\phi$, put
+\begin{equation}\label{eq:back}
+ \phi_{i-1}(h)=t_i^{-1}\log\E\exp(t_i\phi_i(h+G_i)),
+ \qquad G_i\sim\mathcal N(0,\Delta_i)
+\end{equation}
+for $i=k,\dots,0$. Starting at $\widehat X_{-1}=0$, add each $G_i$ in forward order, tilted conditionally by the exponential in \eqref{eq:back} divided by its mean. Write $\widehat m_i=\nabla\phi_i(\widehat X_i)$. Limits as the mesh tends to zero use the same recursion, denoted by $\widehat X_t,\widehat m_t$, after the increment at $t$. Limits at a prescribed time use partitions containing it. We justify the needed convergence below.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:stein}, for any bounded smooth $F,G$ with bounded derivatives,
+\begin{align}
+ \E F(H_1)&=\widehat\E F(\widehat X_1),\label{eq:one}\\
+ \E[F(H_1)G(H_2)\mid u_{12}=t]
+ &=\widehat\E\big[\widehat\E(F(\widehat X_1)\mid\widehat X_t)
+                  \widehat\E(G(\widehat X_1)\mid\widehat X_t)\big]
+ \quad\text{for a.e. } t.\label{eq:two}
+\end{align}
+In particular the marked integration by parts of \textup{[\BookPlace{T025}{T025}]} gives the tagged equations
+\[
+ C=\widehat\E T_{\widehat X_1}(P),\qquad
+ q(t)=\widehat\E\,\widehat m_t\widehat m_t^\top,\qquad
+ P=B-U+\alpha^2(C-q(1)),\quad K=U+\alpha^2(q-D),
+\]
+where $T_h(P)$ is the corresponding thermal two-point function. Both tagged equations use the same tested response as the spectral wall force.
+\end{theorem}
+
+\section{A line of descent and its predictions}\label{sec:line}
+We give details of the conditional constructions to avoid postulating fields on events of zero probability. Sample a distinguished leaf $o$ and countably many subsidiary leaves $j$, with independent uniform times $s_j\in(p,1)$, and prescribe
+\[
+ u_{oj}=s_j,\qquad u_{ij}=\min(s_i,s_j)\quad(i\ne j,\ i,j\ne o).
+\]
+This sampling is an auxiliary probability law. Use the original conditional mark kernels at the resulting finite trees. It is well-defined by projectivity. In fact, for each finite list of distinct indices, the law on trees induced by their random times is absolutely continuous relative to the original unmarked genealogical law: successively insert each leaf along the line leading to $o$, where the incident law has constant positive length density. The same justification applies to subtrees, and to the finite trees with an additional open-edge insertion used below. For an additional split at an already occupied branch point the original incidence law has a positive atom there. Thus almost sure identities of conditional kernels may be used in all these integrations. We include the entire time design in the initial sigma field.
+
+Write $\mathcal G_t$ for the right-continuous completed filtration generated by subsidiary marks with $s_j\le t$, with $\mathcal G_{p-}$ the time design alone. For a terminal test $F$ let
+\[
+ F_t=\E[F(H_o)\mid\mathcal G_t],\qquad
+ H_t^0=\E[H_o\mid\mathcal G_t],\qquad m_t=\E[m(H_o)\mid\mathcal G_t].
+\]
+Use right-continuous martingale versions. Given all subsidiary marks up to time $t$, the prediction of $F(H_j)$ for any $s_j>t$ is $F_t$: restricting to an earlier finite list, $j$ and $o$ have identical incident profiles. Pass to the sigma field and use right continuity. We shall use the following consequences.
+
+First, the average of $F(H_j)$ over $n$ different subsidiary leaves in $(t,t+\epsilon)$ tends to $F_t$ in every finite $L^b$ as $n\to\infty$ and $\epsilon\downarrow0$, for tests of at most polynomial growth. In increasing time order subtract from each summand the prediction at a cut strictly between it and its predecessor. These differences are orthogonal in $L^2$ and the predictions converge to $F_t$ by right continuity in $L^2$. This works also for cuts chosen from the time design by conditional martingale convergence or by bounding the martingale oscillation on $[t,t+\epsilon]$. Higher powers follow by uniform integrability. Products of such averages can consequently be used for polynomials of the predictions. Second, for a.e. $z$,
+\begin{equation}\label{eq:pair}
+ \E[F(H_1)G(H_2)\mid u_{12}=z]=\E[F_zG_z].
+\end{equation}
+Indeed average the subsidiary $G$ over times uniformly sampled in $(z,z+\epsilon)$ and pair with $F(H_o)$. Use the preceding convergence and Lebesgue differentiation. With an additional bounded test of subsidiary marks strictly before $z$, the same argument gives the conditional version against that test. In that version the left side uses the conditional marked law on the enlarged tree with the earlier leaves and the pair splitting at $z$. In particular in an integral in $z>t$, one may use this replacement against bounded tests in $\mathcal G_t$, by approximation from times below $z$.
+
+At the terminal end $H_1^0=H_o$ almost surely. Indeed subtract \eqref{eq:stein} for two leaves at $u_{12}=z$, test by each component of $H_1-H_2$ and sum. Ultrametricity gives $\|K_{1*}-K_{2*}\|\le\|K(1)-K(z)\|$ and the boundedness of $m$ and the common marginal imply
+\[
+ \E[|H_1-H_2|^2\mid u_{12}=z]\le C\Tr(K(1)-K(z)).
+\]
+Thus subsidiary leaves approaching 1 recover $H_o$ in mean square. Here $H_1,H_2$ without superscripts denote ordinary leaf marks, whereas the superscript in $H_t^0$ indicates prediction.
+
+Set
+\begin{equation}\label{eq:T}
+ T_t=K(1)-tK(t)-\int_t^1K(z)\dd z
+    =\int_{(t,1]}z\dd K(z),\qquad X_t=H_t^0-T_t m_t .
+\end{equation}
+At $p-$ the last integral includes $p$ and the ordinary time integral starts at $p$. The one-leaf equation with constant test gives $X_{p-}=0$, and $X_1=H_o$.
+
+\section{The finite-interval identity}\label{sec:interval}
+For prediction variables at $y$ define the following vector expression on each generator:
+\begin{equation}\label{eq:D}
+ \mathcal D_y F_y
+ =\E_y[(\nabla F)(H_o)]+\operatorname{Cov}_y(m(H_o),F(H_o))
+                 -\int_y^1\operatorname{Cov}_y(m_z,F_z)\dd z.
+\end{equation}
+Here and in the rest of the proof $\E_y$ denotes conditioning on the prediction filtration $\mathcal G_y$ when $y$ is a time variable. This differs from $\E_r$ in \eqref{eq:stein} for replica counts. For polynomial expressions in these generators extend by the formal product rule. We will use only specified expressions, so no well-definedness on equivalence classes of polynomials is needed.
+
+\begin{lemma}\label{lem:int}
+Let $p-\le t<y\le1$, writing integrals from $p-$ as ordinary integrals from $p$. For a polynomial expression $A_y$ in predictions at $y$ of smooth functions of polynomial growth with first derivatives of polynomial growth, put $\Delta=K(y)-K(t)$. Then
+\begin{align}
+ \E_t[(X_y-X_t)A_y]
+ &=\Delta\E_t[\mathcal D_y A_y+y m_y A_y]
+       -\int_t^y (K(z)-K(t))\E_t[m_z A_y]\dd z .
+ \label{eq:int}
+\end{align}
+\end{lemma}
+\begin{proof}
+We describe the expansion for $A_y=\prod_{i=1}^n (F_i)_y$ with $n\ge1$, allowing $F_i=1$. Test by a bounded function $a$ of a finite list of earlier subsidiary marks, first smooth, with times below a cut $s$ approaching $t$ from the right. For $t=p-$ use only the time design and omit the lower comparison leaf below. Realize the product by $n$ distinct later leaves with times $v_i$ in a shrinking right neighborhood of $y$, and use distinct subintervals for distinct factors. The case $y=1$ uses times approaching one from below. Let $v=\max_i v_i$. Compare \eqref{eq:stein} with the same test $a\prod_i F_i$ for two additional untested leaves, one joining this observed tree at its last leaf at height $v$, the other on the common line at $s<\min_i v_i$. The upper leaf can be taken to be $o$, and the lower one a subsidiary leaf. In each equation use just the observed tree and the one extra leaf.
+
+Consider a comparison leaf joining at height $w$. The original fresh law on the observed tree is augmented by an atom of weight $w$ at the attachment and the length measure from $w$ to one on the new terminal branch. After projecting away the comparison leaf, a fresh leaf in this added part has exactly the incident profile of that comparison leaf. Projectivity therefore combines the observed self term and this added part into
+\[
+ \left(K(1)-wK(w)-\int_w^1K(z)\dd z\right)m(H_{\rm comparison}).
+\]
+Move it to the left of the equation. On the original tree the difference of the two covariance weights vanishes below $s$ and on all earlier side branches. Along the line from $s$ up to the later group the difference is $K(z)-K(s)$. On the terminal branches within the later group it tends to $\Delta$. These statements follow directly from the incident times, including the case of a fresh leaf splitting at an existing branching point. The observed earlier terms cancel. For $t=p-$ use the upper equation alone, since the lower coefficient and $X_{p-}$ are both zero.
+
+We detail the limiting expectation, using averages of the later leaves in their distinct subintervals as in Section~\ref{sec:line}. One may take each average over arbitrarily many different indices chosen using the time design. The upper comparison mark is paired with the product converging to $A_y$, so its projected left contribution tends to $X_y A_y$. Average the lower comparison leaf over an earlier shrinking interval just to the right of $t$ and use $T_s\to T_t$ to obtain $X_t A_y$. Approximation of an arbitrary $\mathcal G_t$ test is legitimate by taking the lower comparison times above all times in its finite approximation and then decreasing the right endpoint of the approximation to $t$. In particular this also works at a deterministic jump of $K$. All covariance errors on the shrinking intervals vanish by right continuity, or by the left-limit convention at 1.
+
+The observed later terms contribute
+\[
+ \Delta\sum_i \E\left[a\prod_{j\ne i}(F_j)_y\,\E_y[(\nabla F_i+m F_i)(H_o)]\right].
+\]
+The line from $s$ to the later group contributes the negative integral in \eqref{eq:int} tested by $a$. To see this, a fresh leaf at fixed $z$ on this line can be a subsidiary leaf at $z$ in the same construction with $o$ retained. The moment of that leaf against $a A_y$, integrated in $z$, equals the moment of $m_z$ against $a A_y$. For a direct verification approximate $A_y$ by a product of distinct subsidiary averages above $y$, and average the leaf at $z$ over a short interval to its right. The product and earlier marks are bounded in every fixed $L^b$, and the averaged leaf converges to $m_z$ in $L^2$. Lebesgue differentiation for the finite kernels, or changing the order of the two integrations in $z$ and the short interval, gives the assertion. Intervals inside the shrinking later group have vanishing total length, and the branching atoms of that group have total weight tending to $(n-1)y$. Each such atom contributes $m_y A_y$ in the limit.
+
+For precision about this last assertion and the terminal branches, a new mark may create a finite tree which is no longer a line with separate subsidiary leaves. When projecting a new marked branch against the other averaged factors, keep the whole finite set of indices used for the averages and only then restrict to the factors actually selected. For a split at a later branching time $v_i$, add a new leaf at the existing branching point on the enlarged tree. For a terminal-branch insertion at $z>\max v_i$, attach it at $z$ to the particular leaf $i$ in that average. These are legitimate conditional kernels by the incidence rule. Omitting all unused indices gives precisely the law in the corresponding summand by projectivity. In the first case replace \emph{all} averaged factors by their predictions using Cauchy--Schwarz and the original marginal on the enlarged tree. The special time $v_i$ may be tied to a selected index, so first replace the averages in the other groups only. The selected leaf and the new leaf then form a pair at $v_i$ relative to the earlier marks. Averaging $v_i$ over its interval recovers $(F_i)_y m_y$ by the prediction argument, using right continuity of the predictions. In the terminal-branch case replace the averages in all other groups, leaving a pair at $z$ relative to the earlier marks. Predictions used in this replacement can be approximated by averages just above $y$ but \emph{below} the first later interval. Such auxiliary leaves can be included in the enlarged tree before inserting the new branch. Their errors vanish by Section~\ref{sec:line}, and their time order allows the remaining pair to be represented by a line with one subsidiary leaf at $z$. Thus the terminal branches contribute
+\[
+ -\Delta\sum_i\int_y^1\E\left[a\prod_{j\ne i}(F_j)_y
+                          \,\E_y[(F_i)_z m_z]\right]\dd z
+\]
+by \eqref{eq:pair} with the earlier tests. To implement averaging of an attachment time, restrict the earlier test and all its dependence on the time design to finitely many indices. Use disjoint infinite subsequences outside these indices for each time interval, for the lower comparison and for any auxiliary approximations. In each interval take the first $n'$ design points of its own subsequence falling in that interval. Each selected point has uniform marginal there independently of the earlier design variables, and averages over one factor can be taken before the others. Cylinder approximation and martingale convergence then recover the full past test, including the design. For $y=1$ the terminal terms are zero in the limit and the pair estimate of Section~\ref{sec:line} handles all coalescing marks. All replacements above have uniform moment control by fixed-order H\"older and the common conditional one-leaf marginals.
+
+Combining the observed terms, terminal branches and branching atoms gives precisely $\Delta(\mathcal D_y A_y+y m_y A_y)$ under the expectation. Indeed each observed factor after subtracting its terminal integral leaves its centered expression \eqref{eq:D} plus $y m_y(F_i)_y$, and the $n-1$ atoms subtract all but one of these copies. This proves \eqref{eq:int}.
+\end{proof}
+
+
+\section{Cancellation of the prediction covariances}\label{sec:cov}
+We use a matrix convention in which the row indexed by an output coordinate contains its transposed gradient. For $p\le t\le1$ define
+\[
+ C_t=\operatorname{Cov}_t(H_o,m(H_o)),\quad
+ S_{t,z}=\operatorname{Cov}_t(m_z,m_z),\quad
+ L_t=\E_t[\nabla^2\phi(H_o)]+S_{t,1}.
+\]
+Here $\operatorname{Cov}(A,B)$ has entries indexed by $A$ first and $B$ second.
+
+\begin{lemma}\label{lem:cancel}
+In the convention above the formal derivative of $X_y$ is the identity matrix for every fixed $y$. Consequently for each smooth scalar test $f$ with at most exponential growth of the function and first derivatives,
+\begin{equation}\label{eq:X}
+ \E_t[(X_y-X_t)f(X_y)]
+ =\Delta\E_t[\nabla f(X_y)+y m_y f(X_y)]
+   -\int_t^y(K(z)-K(t))\E_t[m_z f(X_y)]\dd z .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First apply \eqref{eq:int} with upper time 1 and test $m(H_o)^\top$, and center the test conditionally at $t$ by subtracting the same identity for 1 times $m_t^\top$. Since $X_1=H_o$ and $\mathcal D_1$ is ordinary differentiation, this gives
+\begin{equation}\label{eq:C}
+ C_t=(K(1)-K(t))L_t-\int_t^1(K(z)-K(t))S_{t,z}\dd z
+     =\int_{(t,1]}\dd K(w)\,A_{t,w},
+ \quad A_{t,w}=L_t-\int_w^1 S_{t,z}\dd z .
+\end{equation}
+By the tower property, for $t\le s\le w$ one has
+$\E_t A_{s,w}=A_{t,w}-w S_{t,s}$.
+By \eqref{eq:D} and total covariance,
+\begin{align*}
+ \mathcal D_t H_t^0
+ &=I+C_t-\int_t^1\operatorname{Cov}_t(H_z^0,m_z)\dd z
+   =I+t C_t+\int_t^1\E_t C_s\dd s\\
+ &= I+\int_{(t,1]} w\dd K(w)
+            \left(A_{t,w}-\int_t^w S_{t,s}\dd s\right)
+   = I+T_t\mathcal D_t m_t .
+\end{align*}
+Here the last factor is $L_t-\int_t^1 S_{t,s}\dd s$. Thus $\mathcal D_t X_t=I$. All integrations against $\dd K$ are finite matrix measures multiplied on the left. The computation uses no commutativity.
+
+For a polynomial $f$, the product rule in \eqref{eq:int} now gives \eqref{eq:X}. For $f(x)=\exp(i\lambda\cdot x)$ the same follows by the absolutely convergent exponential series in expectation, since $H_t^0$ has all exponential moments by Jensen. Fourier inversion gives the identity on smooth compactly supported functions. Cutoffs and the exponential bounds then give the stated generality.
+\end{proof}
+
+We record a useful uniform bound. For every fixed $b>0$,
+\begin{equation}\label{eq:exp}
+ \E_t e^{b|X_y-X_t|}\le C_b
+\end{equation}
+for a deterministic constant depending only on $b,d,\Tr K(1)$ and $\|m\|_\infty$. Indeed insert $\exp(\lambda e\cdot(X_y-X_t))$ for a unit vector $e$ in \eqref{eq:X}, with the factor at $X_t$ outside the conditional expectation. The derivative in $\lambda\ge0$ of this conditional exponential moment is at most $C(1+\lambda)$ times the same moment by boundedness of $m_z$ and monotonicity of $K$. Integrate from zero and use finitely many signed coordinate directions. These arguments can first be made for rational frequencies with passage to the limit by the unconditional exponential moments. They also justify choosing the test in \eqref{eq:X} as a measurable function of the past whenever the required conditional integrals are finite, by disintegration on a common countable dense test class.
+
+\section{A finite-step comparison}\label{sec:compare}
+For a positive semidefinite increment $\Delta$, a mass $y\in[p,1]$ and a function $V$ with bounded gradient define
+\[
+ (\mathcal L F)(h)=
+ \frac{\E[e^{y V(h+G)}F(h+G)]}{\E e^{y V(h+G)}},
+ \qquad G\sim\mathcal N(0,\Delta).
+\]
+Here $\mathcal L$ depends on $(\Delta,y,V)$. We will use $V=\phi_i$ from \eqref{eq:back}. The next estimate does not require invertibility of $\Delta$.
+
+\begin{lemma}\label{lem:step}
+Set $\Delta=K(y)-K(t)$ and $v=\Tr\Delta$. For bounded smooth $F$ and smooth $V$, with bounded first derivatives and bounded higher positive derivatives, one has
+\begin{equation}\label{eq:estimate}
+ \big\|\E_t F(X_y)-(\mathcal L F)(X_t)\big\|_{L^2}
+ \le C v\left(\|m_y-\nabla V(X_y)\|_{L^2}+(y-t)\right).
+\end{equation}
+Use length zero for the initial step from $p-$ to $p$. The constant depends only on uniform bounds for $F,\nabla F,\nabla V,d,\Tr K(1),\|m\|_\infty$.
+\end{lemma}
+
+\begin{proof}
+Condition at $t$, let $h=X_t$ and $c=(\mathcal L F)(h)$, and put
+$R(x)=e^{y(V(x)-V(h))}(F(x)-c)$.
+Its Gaussian mean about $h$ with covariance $\Delta$ vanishes. The vector field
+\[
+ b(x)=-e^{-y(V(x)-V(h))}\int_0^\infty
+           \nabla_x \E R(h+e^{-s}(x-h)+\sqrt{1-e^{-2s}}G)\dd s
+\]
+satisfies
+\begin{equation}\label{eq:OU}
+ \Tr(\Delta\nabla b(x))-(x-h)\cdot b(x)+y\nabla V(x)^\top\Delta b(x)
+     =F(x)-c .
+\end{equation}
+Indeed differentiate the Gaussian expectation in $s$, using ordinary Gaussian integration by parts, and integrate the resulting Ornstein--Uhlenbeck generator from zero to infinity. The negative sign gives $R(x)$ before division by the exponential. The gradient brings down $e^{-s}$ and all differentiations are justified by the bounds on derivatives and Gaussian exponential moments. In particular
+$|b(x)|\le C e^{C|x-h|}$ with the stated dependence, and first derivatives have at most exponential growth. No lower covariance bound is used.
+
+Apply \eqref{eq:X} coordinatewise to $b(X_y)$ and sum. In \eqref{eq:OU} the uncancelled terms are bounded in conditional absolute value by
+\[
+ v\,\E_t[|m_y-\nabla V(X_y)|\,|b(X_y)|]
+   +v(y-t)\|m\|_\infty\E_t|b(X_y)|.
+\]
+Conditional Cauchy--Schwarz and \eqref{eq:exp} give \eqref{eq:estimate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use any partition as in \eqref{eq:back}. Write $\mathcal L_i$ for the transition with $V=\phi_i$, $\Delta=\Delta_i$, $y=t_i$. Its gradient recursion is
+$\nabla\phi_{i-1}=\mathcal L_i\nabla\phi_i$. The gradients are uniformly bounded by the terminal bound. The Hessians are uniformly bounded too. The Hessian at one step is the conditional mean of the next Hessian plus the step mass times the conditional covariance of the next gradient. Summing along the forward process bounds the total covariance by the bounded second moment of the terminal gradient. All higher derivatives at a fixed finite partition exist and are bounded by direct differentiation. These facts are sufficient for Lemma~\ref{lem:step} applied to the gradient.
+
+Let $e_i=\|m_{t_i}-\nabla\phi_i(X_{t_i})\|_2$, where $t_{-1}=p-$. Since $m_t$ is a martingale, \eqref{eq:estimate} and contraction of conditional expectation give
+\[
+ e_k=0,\qquad
+ e_{i-1}\le (1+C v_i)e_i+C v_i\ell_i,
+ \qquad v_i=\Tr\Delta_i,\quad\ell_i=t_i-t_{i-1}.
+\]
+The initial length is zero. Since $\sum_i v_i=\Tr K(1)$, elementary iteration gives $\max_i e_i\le C'\max_i\ell_i$ without a smallness assumption.
+
+For a general bounded smooth terminal function $F$, write $F_k=F$, $F_{i-1}=\mathcal L_i F_i$, using subscripts $i$ here for deterministic functions of the field. They remain uniformly bounded in value and first derivative. Indeed differentiating a step gives the mean derivative plus $t_i$ times the conditional covariance between $F_i$ and $\nabla\phi_i$. Along any forward process started at a given point these are two bounded martingales, so the sum of the conditional covariances in mean is bounded in norm by Cauchy--Schwarz applied to their total mean squared increments. Applying \eqref{eq:estimate} again and summing yields
+\begin{equation}\label{eq:uniform}
+ \max_i\big\|\E_{t_i} F(H_o)-F_i(X_{t_i})\big\|_2
+       \le C_F\max_i\ell_i .
+\end{equation}
+At $p-$ this proves the one-leaf statement. At a fixed intermediate cut $t_i$, apply the same comparison over the preceding steps with terminal function $F_iG_i$. Its value and first derivative are uniformly bounded. Thus
+\[
+ \left|\E[\E_{t_i}F(H_o)\,\E_{t_i}G(H_o)]-
+       \widehat\E[F_i(\widehat X_i)G_i(\widehat X_i)]\right|
+ \le C_{F,G}\max_j\ell_j .
+\]
+Together with \eqref{eq:pair} this proves \eqref{eq:two}. It also establishes convergence of the discrete predictions in exactly the expectations used in the theorem. Equivalence with the usual continuous recursion follows by parametrizing by cumulative trace of covariance as in \textup{[\BookPlace{P076-s3}{P076}, Section 3]}. Rounding the masses on that fixed parametrization changes them by at most the mesh, including on any covariance jump, so the backward functions and the forward laws have their usual limits.
+
+Apply the result to the thermal word and magnetization in \textup{[\BookPlace{T025}{T025}]}. The physical word and its derivatives are bounded by the normalized trace estimates there. The conditional forward prediction of the terminal gradient equals the gradient of the remaining transform by differentiation of \eqref{eq:back}. This proves the two tagged equations for almost every cut. The right-continuous representatives and the left limits at one give them on the stated path.
+\end{proof}
+
+\begin{remark}
+The identification concerns one- and two-leaf laws. It makes no independent assertion that stationary solutions are unique as functions of the input parameters, or that their pressure values are globally minimizing. The inverse calculation applies at fixed covariance path and terminal trace.
+\end{remark}
+
+\section{Real kernels and simultaneous source slopes}\label{sec:slope}
+For clarity we state the consequences for the Heisenberg wall interpolation on a single tested response. Use the notation of \textup{[\BookPlace{T025}{T025}]} and \textup{[\BookPlace{T024}{T024}]}, with arbitrary real physical residual $B-U$, independent site field covariance $U$, and real source increments including a free additional real physical kernel. Set
+\[
+ a=\alpha^2,\quad X=\Re C,\quad Y=\Im C,\quad
+ R_0=\int_p^1 q(x)\dd x,\quad M_*=\int_0^1 X-R_0,\quad
+ S=(M_*-\Id/\alpha)_+
+\]
+with $S=0$ at $\alpha=0$. For a matrix or kernel pair use $:$ for the real Frobenius product, integrated in time for kernels.
+
+\begin{corollary}\label{cor:real}
+For every $0\le \alpha\le2.15$ the tagged response of Theorem~\ref{thm:main} has $Y=0$. At $\alpha>0$ the simultaneous slopes with the chosen probes frozen are
+\begin{equation}\label{eq:slopes}
+ \dot a\,\frac{ \|X\|_2^2-\|Y\|_2^2-\int_p^1 |q(x)|^2\dd x
+                         -|S|^2/p }4
+       +\frac12 X:\dot B-\frac12 R_0:\dot U .
+\end{equation}
+The slope formula also holds beyond $2.15$, keeping the imaginary term. Here the directions of the thermal and field sources are real feasible derivatives or one-sided derivatives. An additive real source $H$ in $B$ contributes $X:\dot H/2$. These are subsequential limits of the selected finite-size partial derivatives, without differentiating maximizers. On a parameter interval including $a=0$ the corresponding bond amplitude formula uses $\dot a=2\alpha\dot\alpha$.
+\end{corollary}
+
+\begin{proof}
+Freeze $K$ and use the recursion \eqref{eq:back} with terminal log trace in paired bath $P_z=\Re P+i z aY$ for $|z|\le1$. Convexity of the physical cone and conjugation make this segment feasible. Denote the root value by $u(z)$. It is even, by spin reversal, conjugation and reflection of the centered Gaussian field at each step. Its derivative at 1 is
+\[
+ u'(1)=-a\|Y\|_2^2/2
+\]
+by insertion of the pair $i aY$ and the first tagged equation. For the second derivative use the fixed-field log-trace inequality in \textup{[\BookPlace{O075-s3}{O075}, Section 3, proof of Theorem 1.1]}. In spin-$1/2$ units with $\beta=4\alpha$ the paired kernel there is $P_z/(4a)$ and the field is $h/(2\alpha)$. Thus the imaginary kernel is $Y/4$ and the lower bound is $-0.2163\,a^2\|Y\|_2^2/2$, independently of the real terminal field. Every Gaussian step preserves the bound, since its second derivative is the tilted mean of the next second derivative plus a nonnegative mass times a variance. The same conclusion holds in the limit by passing the corresponding convexity inequality to the limit. The derivative formula passes by the tagged prediction limit, or by uniform second derivative bounds for the terminal perturbation and summing the step variances of its bounded first derivative martingale. Evenness and $0.2163(2.15)^2<1$ imply $Y=0$. When $a=0$ the real kernel and symmetric field law imply this directly.
+
+For \eqref{eq:slopes} the bond term follows from \textup{[\BookPlace{T024-t6.1}{T024}, Theorem 6.1]} by the chain rule. The physical paired derivative gives $X:(\dot B-\dot U)/2$ by ordered insertion of its two marks. Independent Gaussian field differentiation gives the simultaneous same-copy pair and $p-1$ times the two-copy pair, hence $(\int X-R_0):\dot U/2$ by the same tested response. The resolving field has covariance independent of $a,B,U$ at fixed probe choice. Adding the derivatives gives the claimed formula. The identities extend to one-sided covariance derivatives by Gaussian interpolation or positive regularization. All arguments with a further additive real thermal source hold with that source included in $B$ before choosing the maximizing tests. No untested response is substituted.
+\end{proof}
+
+
+\end{document}

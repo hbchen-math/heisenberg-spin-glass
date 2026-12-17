@@ -1,0 +1,165 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sop}{\boldsymbol S}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cK}{\mathcal K}
+\title[A test for antipodal symmetry]{A test for antipodal symmetry in the quantum Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O090}\par\smallskip
+{\raggedright\Large\bfseries A test for antipodal symmetry in the quantum Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+At prescribed means we compare two disconnected systems with reflected labels to the homogeneous system on their union. A decrease of the pressure requires spontaneous breaking of the symmetry between the two blocks, measured using finitely many real thermal probes. We give a bound on the pressure decrease by an integral of squared one-sided derivatives at the symmetry point. The estimate allows arbitrary subsequential pressures along the interpolation. We have no general exclusion of this symmetry breaking.
+\par\endgroup\smallskip
+
+
+\section{An interpolation with reflected means}
+Use $\Sop=\boldsymbol\sigma/2$, a spin of size $1/2$, and independent standard normal $g_{il}$ indexed by unordered pairs. Use the positive pressure convention and ordinary trace. Write $R_\beta(\nu)$ for the limit of the expected maximum per site of
+\[
+ \mathcal S(\rho)+\frac\beta{\sqrt N}\sum_{i<l}g_{il}\Tr\rho Y_i\cdot Y_l,
+ \qquad Y_i=\Sop_i-x_i I ,
+\]
+where $\mathcal S$ is von Neumann entropy, $\Tr\rho Y_i=0$ and the sum of squares of all off-site centered correlations $\Tr\rho Y_i^aY_l^b$ is at most $N^2/\log^2 N$. The empirical law of $x$ tends to $\nu$ in the closed spin ball of radius $1/2$. For assertions about $R_\beta$ we assume the convergence, continuity, and hard and soft comparison of \textup{[\BookPlace{Ch04-s4.1}{Chapter~4}, Sections 4.1--4.3]}. For the comparison along the interpolation we use the word estimates of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]}, specifying the extension below.
+
+Let $\check\nu$ denote the reflected law, $\nu^{\rm s}=(\nu+\check\nu)/2$. Start with a finite law $\nu$. Use $N=2n$ sites in two blocks, $\sigma_i=+1,-1$ respectively. The first block has a list of means with frequencies rounded from $\nu$ and the second its negative in the same order. Use a separate class for each atom in each block, keeping the labels separate even at coincident means. For $0\le s\le1$ take the exponent
+\[
+ H_s=\frac\beta{\sqrt N}\sum_{i<l}\sqrt{1+(1-s)\sigma_i\sigma_l}\,
+ g_{il}Y_i\cdot Y_l
+  -\frac\kappa N\sum_{c}\left|\sum_{i\in c}Y_i\right|^2 .
+\]
+The square of an operator vector denotes the sum of its coordinate squares. At zero the two systems are independent, each with penalty parameter $\kappa/2$. At one they are a single system with the symmetrized law.
+
+Here are the additional probes. Choose $d$ real unit vectors $v_j$ and frequencies $\omega_j\ge0$, allowing repetitions of either. Introduce $m$ auxiliary qubits per site per mode with Pauli matrices $X_{ijr},Z_{ijr}$, and add the exponent
+\begin{equation}\label{eq:bath}
+ L(h)=\sum_{i,j,r}\left(\frac{\omega_j}2 Z_{ijr}
+       +\sqrt{\frac2m}(z+\sigma_i h_j)(v_j\cdot Y_i)X_{ijr}\right),
+ \qquad z>0,\quad h\in\mathbb R^d .
+\end{equation}
+Let $F_{N,m}(s,h)$ denote the expected log trace per site with the free log traces of these qubits subtracted. Let $F$ be any locally uniform limit with $N,m\to\infty$ at fixed $\kappa,z$. The function $F$ is convex and even in $h$. Indeed exchange the blocks and use spin time reversal together with complex conjugation in the real basis for the auxiliary matrices and conjugation by their $Z$ matrices. This preserves the law of the exponent with $h$ negated. Define
+\[
+ J_F(s)=\sup_{|u|=1} \lim_{r\downarrow0}
+ \frac{F(s,ru)-F(s,0)}{r}.
+\]
+Thus $2J_F(s)$ is the largest jump between opposite one-sided slopes along a line. Vanishing of $J_F$ is equivalent to differentiability at $h=0$.
+
+\begin{theorem}\label{th:sym}
+Fix $\eps>0$. There is a choice of finitely many modes and a constant $c_\eps<\infty$, independent of $\kappa,z,\beta,\nu$, such that every limit above satisfies
+\begin{equation}\label{eq:cusp}
+ F(0,0)-F(1,0)\le\frac{\beta^2}4
+ \left(\eps+\frac{c_\eps}{4z^2}\int_0^1 J_F(s)^2\,\dd s\right).
+\end{equation}
+Such subsequential limits always exist. Moreover $J_F(s)\le3\sqrt d\, z$.
+\end{theorem}
+
+\begin{corollary}\label{cor:gap}
+If $R_\beta(\nu)>R_\beta(\nu^{\rm s})$, there are finitely many modes and $b>0$ such that for all sufficiently large $\kappa$, all sufficiently small $z>0$, and every subsequential limit as above,
+\[
+ \big|\{s\in(0,1): J_F(s)\ge bz\}\big|\ge b .
+\]
+In particular, to prove that symmetrizing does not decrease $R_\beta$ it suffices to find, for each finite law and each finite list of modes, limits differentiable in $h$ at zero for almost every $s$, along some $\kappa\to\infty$ and $z\downarrow0$.
+\end{corollary}
+
+\section{Testing the thermal correlations}
+
+Use the real symmetric modes
+\[
+ K_j(u)=v_jv_j^{\mathsf T}\,
+ \frac{\cosh(\omega_j(1/2-u))}{\cosh(\omega_j/2)} .
+\]
+For Hermitian kernels with $B(1-u)=B(u)^{\mathsf T}$ write $[B,D]=\int_0^1\sum_{a,b} B^{ab}(u)D^{ab}(u)\,\dd u$ with no conjugation, and use the ordinary complex $L^2$ norm. Let $C_+$ and $C_-$ be the two block averages of the two-mark kernels, including expectation over disorder. More explicitly for the current exponent and its normalized Gibbs state $\rho$ take
+\[
+ C_\pm^{ab}(u)=\frac1n\sum_{i:\sigma_i=\pm1}
+  \E\Tr(\rho^{1-u}Y_i^a\rho^uY_i^b),\qquad
+ D=(C_+-C_-)/2,\qquad C=(C_++C_-)/2 .
+\]
+These definitions also apply when small independent probes are present. By the spectral expansion, $\operatorname{Re} C_\pm$ is a positive mixture of the real modes above of total mass at most $3/2$, since $\sum_a(Y_i^a)^2\preceq(3/2)I$. This set is compact in $L^2$ since the mode norm tends uniformly to zero at infinite frequency. It follows that we can choose a finite list for which
+\begin{equation}\label{eq:proj}
+ [D,D]\le\|\operatorname{Re}D\|_2^2
+ \le\eps+c_\eps\sum_j[D,K_j]^2 .
+\end{equation}
+Indeed the span of the modes at nonnegative integer frequencies is dense among real symmetric kernels even about $1/2$. Use polynomials in $\cosh(1/2-u)$ and a basis of rank-one symmetric matrices. Approximate the compact set of real differences by one finite span and take the inverse smallest Gram eigenvalue of a basis there as $c_\eps$.
+
+Uniformly on bounded $h$ boxes, differentiation of \eqref{eq:bath} gives
+\begin{equation}\label{eq:probe}
+ \partial_{h_j} F_{N,m}=2z[D,K_j]+2h_j[C,K_j]+O(m^{-1/2}).
+\end{equation}
+To see this, remove the interaction on the single auxiliary qubit being differentiated. In the expansion the constant term vanishes and the term linear in the removed interaction gives its free two-mark function, the scalar part of $K_j$. Terms of degree at least two have absolute bound $O(m^{-1})$ by Schatten H\"older in the ordered trace and the exponential series. The normalized partition function ratio differs from one by $O(m^{-1})$. Restoring the interaction in the linear term costs $O(m^{-1})$ there as well. Multiply by the derivative coefficient and sum. This proof permits other interactions independent of that auxiliary qubit. In particular the estimate holds in the presence of the weak probes used below. The same estimate for the derivative in $z$, or integration of the individual interaction bounds before summing, gives a cost at $h=0$ of at most $C_0 d z^2$ for $z\le1$, uniformly in the other parameters. The estimate in $h$ gives the asserted bound on $J_F$ by integration. The pressures without probes are uniformly bounded at fixed $\kappa,\beta$ by Gaussian differentiation and the penalty norm. Gaussian variance differentiation also bounds their Lipschitz constants in $s$, with or without probes, so subsequential local uniform limits exist.
+
+\section{Proof of the interpolation inequality}
+We work on an arbitrary sequence defining $F$. In addition to \eqref{eq:bath}, add the probes of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section 4.7]} with independent parameters in each class, including each block separately. In detail they are linear physical terms $\delta^2 y_lY_i^a$ or auxiliary qubits with free exponent $\omega Z/2$ coupled by $\delta Y_i^b X+\delta^2 y_l Y_i^a P$, where $P$ is either of the transverse Pauli matrices, and $1<y_l<2$. Exhaust the classes, axes and integer frequencies, using $r_N$ probes, with $r_N\uparrow\infty$, $\delta\downarrow0$, $r_N\delta\to0$. The normalized cost is $O(r_N\delta)$ after subtracting their free pressures. Write $f_N(s,h)$ for the perturbed expected pressure for the chosen parameters, always using the same parameters for the full $(s,h)$ box.
+
+We spell out the use of the weak-probe estimates, because their parameters need not preserve the reflection symmetry. After further extraction they can be chosen so that for almost every $(s,h)$ on $(0,1)\times(-1,1)^d$, for each fixed probe and each positive integer $k$,
+\begin{equation}\label{eq:concen}
+ \E\av{(U-\E\av U)^2}=o(\delta^k),\qquad
+ U=N^{-1}\sum_{i\in c}Y_i^aP_i ,
+\end{equation}
+using $P_i=I$ for the linear probe. Indeed the thermal Duhamel variance integrates in $y_l$ to at most $2/(N\delta^2)$ by convexity and the first derivative bound. The ordinary variance costs only $O_l(1/N)$ more by the double commutator estimate of \textup{[\BookPlace{Ch04-s4.7.1}{Chapter~4}, Section 4.7.1]}. For the random expectation, the random pressure has variance $O(1/N)$ by the Gaussian Lipschitz bound. Sandwich its $y_l$ derivative between secants at distance $N^{-1/4}$. Upon integrating in $y_l$, the expected absolute error in the normalized slope $\av U$ is $O(N^{-1/4}(1+\delta^{-2}))$, by monotonicity of the deterministic derivative and the variance bound. Boundedness gives the same order for squared error. All estimates are uniform on the box. Take, for example, $\delta=1/\log N$, $r_N=\lfloor\sqrt{\log N}\rfloor$. Integrate also in $(s,h)$ and the remaining probe variables. For each finite number of probes and powers the integrals of the scaled errors vanish. Diagonal extraction with a summable total of these integrals for increasing finite sets and choice of the parameters by averaging prove \eqref{eq:concen} almost everywhere.
+
+Here the potentially unbounded number of auxiliary qubits in \eqref{eq:bath} requires care. For fixed $d,z$ the interaction on one site there has bounded expected Gibbs square, uniformly in $m,N$. The same holds with $v_j\cdot Y_i$ replaced by any bounded physical mark on a fixed number of sites in computing the square of this sum. In fact equal-qubit terms have total coefficient $O(1)$ per mode. For distinct qubits the thermal trace with one transverse mark on each is $O(m^{-1})$ after removing their interactions and expanding. Every surviving term must restore at least one interaction at each, and the normalized series bound is uniform. There are $O(m^2)$ such terms with coefficients $O(1/m)$. Similarly a linear term with one transverse mark has expectation $O(m^{-1/2})$ before its coefficient. Thus in the double commutator bound for $U$ the extra diagonal terms summed over sites cost $O(1/N)$ after the factor $N^{-2}$. The free auxiliary exponents in \eqref{eq:bath} commute with $U$ and with physical words.
+
+It follows that the single-replica pair removal estimate of \textup{[\BookPlace{Ch04-s4.7.4}{Chapter~4}, Section 4.7.4]} applies for almost every $(s,h)$. More precisely the expected ordered trace with a pair of marks at each of two uniform distinct sites from specified classes differs by $o(1)$ from the product of the corresponding averaged two-mark functions. To check the hypotheses, the individual physical commutator squared estimate of Section 7.2 there is unchanged by the preceding Gibbs square bound, and the independent Gaussian coefficients are bounded by $C/\sqrt N$. The deterministic penalties have bounded interaction norm incident at each site. These facts give the same equicontinuity between adjacent marks as in that section. Section 7.4 uses \eqref{eq:concen} to remove a centered average insertion in a positive gap by Schatten interpolation, at cost $o(\delta)$. Inserting the two types of paired probes instead and expanding to first order gives the pair removal against the tests $\cosh(\omega(1/2-u))$ and $\sinh(\omega(1/2-u))$ up to nonzero scalar factors. Their span is dense in $L^1$ at integer frequencies. Equicontinuity gives removal at specified times, including one-sided tied marks on distinct sites. This argument only removes the small test qubits, leaving \eqref{eq:bath} in the trace throughout. One may first extract converging class kernels, then remove the extraction since the asserted difference tends to zero on every such subsequence.
+
+Put $V_{il}=Y_i\cdot Y_l$. Gaussian differentiation now yields
+\[
+ \partial_s f_N=-\frac{\beta^2}{2N^2}\sum_{i<l}\sigma_i\sigma_l
+ \E\left(\int_0^1\Tr(\rho^{1-u}V_{il}\rho^u V_{il})\,\dd u
+                  -\av{V_{il}}^2\right).
+\]
+The static term with its positive prefactor is bounded below by $-O(1/N)$. Indeed after including the diagonals and both orders the sum of signed squares is the expectation on two replicas of the positive operator
+\[
+ \sum_{a,b}\left(\sum_i\sigma_i Y_i^a\otimes Y_i^b\right)^2 .
+\]
+Pair removal, bounded convergence in the separation of the two marks, and summation over the finitely many classes give
+\[
+ \partial_s f_N(s,h)\ge-\tfrac{\beta^2}4[D,D]+o(1)
+\]
+at almost every point, where $D$ uses the perturbed system. In particular the sign of the imaginary part in the bilinear contraction is favorable.
+
+By local uniform convergence and convexity in $h$, $\nabla_h f_N\to\nabla_h F$ wherever $F(s,\cdot)$ is differentiable, hence almost everywhere. Combining \eqref{eq:proj} and \eqref{eq:probe} and using $|[C,K_j]|\le3/2$ gives
+\[
+ \liminf_N\partial_s f_N(s,h)\ge -\frac{\beta^2}4
+ \left(\eps+\frac{c_\eps}{4z^2}(|\nabla_h F(s,h)|+3|h|)^2\right)
+\]
+almost everywhere. Integrate over $s$ at almost every fixed $h$, using the uniform bound on the $s$ derivatives. Choose such $h$ tending to zero. For almost every $s$, each limit of these bounded gradients lies in $\partial_h F(s,0)$ and so has norm at most $J_F(s)$ by the supporting inequality along unit directions. Bounded convergence in the form of the upper Fatou inequality gives \eqref{eq:cusp}. This proves Theorem~\ref{th:sym}.
+
+Finally the hard and soft comparison at the two endpoints gives, uniformly over the possible limits,
+\[
+ F(0,0)-F(1,0)=R_\beta(\nu)-R_\beta(\nu^{\rm s})
+     +O(dz^2)+o_{\kappa\to\infty}(1).
+\]
+Indeed the two disconnected halves have identical expected values by time reversal and the class labels at one can be kept separate in the hard and soft comparison. For a positive gap choose $\eps$ so that $\beta^2\eps/4$ is smaller than one quarter of the gap. At $\beta=0$ the gap is zero by the product formula. For sufficiently large $\kappa$ and small $z$ we get a strictly positive uniform lower bound on $\int_0^1(J_F(s)/z)^2\,\dd s$. The pointwise bound in Theorem~\ref{th:sym} yields Corollary~\ref{cor:gap}. Approximation by finite laws and continuity then give the stated sufficiency for all laws.
+
+\section{Consequence for selection}
+Write $e(\nu)$ for the limiting classical maximum per site of $\sum_{i<l}g_{il} x_i\cdot x_l/\sqrt N$ over permutations of the prescribed list. Then $e(\nu^{\rm s})\ge e(\nu)$. Indeed, after maximizing for the original list multiply the spin at each site by an independent uniform sign and conjugate the bond matrix by those signs. The transformed disorder has the same law, the test energy is unchanged, and the resulting empirical law tends to $\nu^{\rm s}$ in probability by conditional variance. Correcting the empirical law to a deterministic list costs $o(1)$ in expected energy per site by matching in mean square and the bounded Gaussian matrix norm second moment.
+
+Consequently, under the differentiability hypothesis in Corollary~\ref{cor:gap}, the formula of \textup{[\BookPlace{Ch04}{Chapter~4}]} becomes
+\[
+ p(\beta)=\max_{\nu=\check\nu}\{\beta e(\nu)+R_\beta(\nu)\}.
+\]
+A failure of this restriction implies the quantitative symmetry breaking in that corollary for some finite law, by continuity. The argument tests a symmetry point in the probe variables. Almost everywhere differentiability in those variables alone does not settle the test. Even an affirmative answer would still leave the values of the residual on symmetric laws to be determined.
+
+
+\end{document}

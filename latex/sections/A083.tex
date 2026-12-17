@@ -1,0 +1,371 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ipm}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\TV}{\operatorname{TV}}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\weak}[1]{\|#1\|_{\diamond}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\PPb}{\mathbb P}
+\newcommand{\bfI}{\mathbf I}
+\newcommand{\Avg}{\mathbb E_{\omega}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\cone}{\mathcal C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\capm}{\mathfrak m}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title[Linear variance estimates by moving covariance increments]{A linear bound on the variance of overlap paths\\ by moving covariance increments}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A083}\par\smallskip
+{\raggedright\Large\bfseries A linear bound on the variance of overlap paths by moving covariance increments\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a population chosen at a minimizing external covariance path we estimate the variance of the whole overlap path without a logarithmic loss. The argument uses the convexity of Gaussian log integrations in the masses assigned to their increments. If one active response exceeds the mean at a cut, moving part of the subsequent covariance to a later cut pays for the integrated increase of the mean between the cuts. This bounds the total length of the regions of large deviation. Individual smooth tests of the covariance control a finite number of primitives. We apply the resulting linear estimate to two quadratic envelopes with different centers.
+\par\endgroup\smallskip
+
+
+\section{The claim}
+
+Use the conventions of \textup{[\BookPlace{A159}{A159}, \BookPlace{A188}{A188}]}. We recall the hypotheses used in the proof. There are finitely many species of weights $\pi_i>0$ of sum one. Use the weighted Frobenius pairing integrated over mass $u\in[0,1]$ for paths and over lag for thermal kernels, with the real Hilbert norm denoted by $\|\cdot\|$. A path is a right-continuous nondecreasing positive semidefinite real symmetric matrix function on $[0,1)$ with initial left value zero. The endpoint is the left limit at one. For paths $D$ write $\weak D=\sup_{0\le t\le1}|\int_0^t D(u)\dd u|$ in the pointwise weighted norm. Use a self-adjoint positive definite operator
+\begin{equation}\label{eq:lv-L}
+  (LD)_i=\sum_j\pi_j l_{ij}\big(D_j+\eps\tr(D_j)I_3\big),
+       \qquad l_{ij}\ge0,\quad l_{ii}>0,\quad\eps>0 .
+\end{equation}
+Write $\|D\|_{L^{-1}}^2=\ip D{L^{-1}D}$. A matrix cap $T$ on the paths means that $q_i(1-)\preceq T_i$ in each species. Write $\cQ_T$ for these paths, putting $q(1)=T$ when the last increment is needed.
+
+Let $\omega$ index a probability on active labels and responses at a fixed common covariance $q$. For a label $x=x_\omega$ let $F_x(r)$ be its pressure with external covariance $r$ including additive constants independent of $r$. With an exterior path $\eta$ and $k>0$ put
+\begin{equation*}
+  G_x(r)=F_x(r)+\frac{\|r-\eta\|_{L^{-1}}^2}{4k}.
+\end{equation*}
+The value of the lower problem is denoted by $U$, so that $G_{x_\omega}(q)=U$ almost surely. Write $R_\omega$ for its overlap path, $\tr R_{\omega,i}(1-)\le1$, and suppose
+\begin{equation}\label{eq:lv-q}
+   M=\E R_\omega,\qquad q=\eta+kLM,\qquad \dd\eta\succeq\alpha\mathbf I\dd u,\qquad \alpha>0 ,
+\end{equation}
+where $\mathbf I$ is the array of $I_3$. Assume the subpopulation support of \textup{[\BookPlace{A188-t1.1}{A188}, Theorem 1.1]}. For an event $A$ of probability $w>0$ and $R_A=\E[R_\omega\mid A]$ it gives
+\begin{equation}\label{eq:lv-sub}
+ \E[F_{x_\omega}(r)-F_{x_\omega}(q)\mid A]\ge
+        -\tfrac12\ip{R_A}{r-q}-\frac{\|r-q\|_{L^{-1}}^2}{4kw}
+        \qquad(r\in\cQ_T).
+\end{equation}
+The same law is assumed to arise from the finite regularized selection described in Section~\ref{sec:lv-clock}. This additional property is used only for the individual transport estimates proved in that section.
+
+The single-spin equations needed here are those of \textup{[\BookPlace{A159-s1}{A159}, Section 1]}. With $0\le s\le S$ let $U_\omega$ be the total thermal input, $V_\omega=q+sLR_\omega$ the Gaussian input path and $X_\omega+\ii Y_\omega$ the tilted two-mark kernel. In each species the ordered Pauli trace has field $h\cdot\s$ and pair coefficient $(U_{\omega,i}-V_{\omega,i}(1-))/2$ with physical residual. The Gaussian log recursion uses $V_{\omega,i}$, averaging over a fixed entering field distribution after the recursion. The conditional second moment of the terminal field gradient at each cut, averaged under the tilted history, is $R_{\omega,i}$. The fields, the $L^1$ norms of $U_\omega$ and the Gaussian traces are bounded. We assume either an independent bound on $\Var U_\omega$, or the estimate
+\begin{equation}\label{eq:lv-thermal}
+ \|\Delta U\|\le A_0(\weak{\Delta R}+\|\Delta Y\|)
+\end{equation}
+for differences of two almost surely chosen independent members. This holds for the weakly coupled field species of \textup{[\BookPlace{A159-t5.2}{A159}, Theorem 5.2]} under the hypotheses there.
+
+Fix $0<b<k$ and a comparison center $p$. Suppose a number $d\ge0$ satisfies
+\begin{equation}\label{eq:lv-upper}
+       d\ge G_{x_\omega}(r)-U-\frac{\|r-p\|_{L^{-1}}^2}{4b}
+\end{equation}
+for all paths used below and almost all $\omega$. It suffices to allow all $r\in\cQ_T$. We assume that $T$ has strict allowance above $\eta(1-)+kL\mathbf I$ and that the competing paths are feasible for all labels. One can use a larger common cap at the outset.
+
+\begin{theorem}\label{th:lv-main}
+With these hypotheses there is a finite constant $C$ such that
+\begin{equation}\label{eq:lv-var}
+       \Var R_\omega\le C\big(d+\|p-q\|^2+\Var U_\omega\big).
+\end{equation}
+Under \eqref{eq:lv-thermal}, for a possibly different constant,
+\begin{equation}\label{eq:lv-final}
+       \Var R_\omega\le C\big(d+\|p-q\|^2+\Var Y_\omega\big).
+\end{equation}
+Constants may depend on the fixed model and input bounds, $\alpha$, the cap and its strict allowance, bounds above and away from zero for $k,b$, and in \eqref{eq:lv-final} on $A_0$. They do not depend on the number of jumps or the probabilities of individual labels.
+\end{theorem}
+
+\section{Transporting part of one covariance}\label{sec:lv-clock}
+
+Fix a species $i$ and a unit vector $e\in\R^3$. Write $P$ for the array zero except for $ee^\top$ at species $i$, and put
+\begin{equation}\label{eq:lv-scalar}
+       f_\omega(u)=e^\top R_{\omega,i}(u)e,\qquad
+       m(u)=\E f_\omega(u).
+\end{equation}
+We prove the following tests at almost every record. The function $m$ is nondecreasing and bounded by one.
+
+\begin{lemma}\label{le:lv-move}
+There is $\tau_0>0$ such that for $0<\tau\le\tau_0$ the following hold. Take $0<a<t<1$ with $a,t$ continuity points of $m$ and $a$ a continuity point of $f_\omega$. Then
+\begin{align}
+ r(v)&=q(v)-\tau P\ind_{[a,t)}(v)(m(v)-m(a)),\nonumber\\
+ F_{x_\omega}(r)-F_{x_\omega}(q)
+   &\ge\frac{\pi_i\tau}{2} f_\omega(a)
+                    \int_a^t(m(v)-m(a))\dd v .\label{eq:lv-later}
+\end{align}
+For $0<l<a<1$, with $l,a$ continuity points of $m$ and $a$ one of $f_\omega$, one has
+\begin{align}
+ r(v)&=q(v)+\tau P\ind_{[l,a)}(v)(m(a)-m(v)),\nonumber\\
+ F_{x_\omega}(r)-F_{x_\omega}(q)
+   &\ge-\frac{\pi_i\tau}{2} f_\omega(a)
+                     \int_l^a(m(a)-m(v))\dd v .\label{eq:lv-earlier}
+\end{align}
+Finally, for any fixed smooth real $g$ compactly supported in $(0,1)$, there is a common interval about zero such that
+\begin{equation}\label{eq:lv-smooth}
+ F_{x_\omega}(q+\theta P g)-F_{x_\omega}(q)
+   \ge-\frac{\theta\pi_i}2\int_0^1 f_\omega(u)g(u)\dd u-C_g\theta^2 .
+\end{equation}
+All the paths in these tests lie in $\cQ_T$.
+\end{lemma}
+
+\subsection{Finite records}
+
+We specify the approximation assumed here. These are the pre-rounding records in \textup{[\BookPlace{A188-s2}{A188}, Sections 2--4]}. The probability laws of the records converge weakly, with responses in $L^2$ and labels in a compact metric space. At each stage $n$ let $R_{n,\omega}$ denote the cut second moments of the finite system. They are averaged over sites in a species using divisor $N\pi_i$ for $N$ total sites. Further averaging within a path class is included if necessary. Write $M_n=\E R_{n,\omega}$ under the finite law. The actual cut moments are uniformly trace bounded. There are deterministic paths $q_n\to q$ in $L^2$ and $a_n\downarrow0$, $\delta_n\downarrow0$, $k_n\to k$, such that for $a_n<u<1$
+\begin{equation}\label{eq:lv-elliptic}
+ q_n-\delta_n q_n''=\eta_n+k_n L M_n,\qquad
+       q_n(a_n)=0,\quad q_n(1)=T .
+\end{equation}
+Use zero before $a_n$. The smoothed $\eta_n$ satisfy $\eta_n'\succeq\alpha\mathbf I$ and the right side of \eqref{eq:lv-elliptic} is between zero and $T$ in matrix order. The functions at a record are normalized finite Gaussian log recursions with convex terminal log trace, possibly with extra Gaussian coordinates and an outside expectation, as in \textup{[\BookPlace{A188}{A188}]}. A change of the path of the species fields leaves those extra covariance paths fixed. The recursions converge to $F_x$ uniformly in the path along converging records with label limit $x$, since the test costs vanish uniformly. Additive constants have no effect on the inequalities. Every point of the limiting support is approached by such records, by positivity of the probabilities of its open neighborhoods. The uniform continuity and approximation statements here are exactly the ones used in the limiting selection in \textup{[\BookPlace{A188-s4}{A188}, Section 4]}.
+
+Write $m_n=e^\top M_{n,i}e$ and let $h_n$ solve
+\begin{equation*}
+     h_n-\delta_n h_n''=\dd m_n,\qquad
+          h_n'(a_n)=h_n'(1)=0 ,
+\end{equation*}
+with the derivative measure taken on the open interval. This means the Neumann Green integral of that measure. The kernel is nonnegative and integrates to one in the output variable, as follows either from the scalar maximum principle and integration of the equation or from the hyperbolic cosine formula for the Green kernel. Thus $h_n\ge0$ with uniformly bounded integral. In the interior of $(0,1)$ the measures $h_n\dd u$ converge vaguely to $\dd m$. Indeed $M_n\to M$ in $L^1$ by compactness and weak convergence of the bounded record laws. Testing the equation against a smooth function supported away from both endpoints gives the assertion, since the second derivative term tends to zero.
+
+Differentiating \eqref{eq:lv-elliptic} and using \eqref{eq:lv-L} gives
+\begin{equation}\label{eq:lv-channel}
+      q_n'(u)\succeq\alpha\mathbf I+
+                k_n\pi_i l_{ii}\eps P h_n(u) .
+\end{equation}
+To see this in a scalar quadratic form, the difference of the two sides solves the scalar equation with a nonnegative measure on the right. Its derivative at $a_n+$ is nonpositive, and at $1-$ nonnegative, by \eqref{eq:lv-elliptic} and its endpoint allowance. The weak maximum principle gives nonnegativity, also when $\dd M_n$ has atoms. For instance testing with the negative part gives the claim by integration by parts. These endpoint signs explain the use of the derivative of the regularized path before taking the limit.
+
+\subsection{An individual support in the assigned masses}
+
+At a fixed finite record suppress $\omega$ and write $F_n$ for the recursion, $f_n=e^\top R_{n,i}e$. For a nonnegative density $h$ with $\dd q_n\succeq P h(u)\dd u$, move the covariance $P h(u)\dd u$ from mass $u$ to mass $T_*(u)$, where $T_*$ is piecewise continuous with finitely many pieces and takes values in $[a_n,1]$. This gives
+\begin{align}
+ r_n(v)&=q_n(v)+P\int_{a_n}^1
+       (\ind_{\{T_*(u)\le v\}}-\ind_{\{u\le v\}})h(u)\dd u,\nonumber\\
+ F_n(r_n)-F_n(q_n)
+       &\ge\frac{\pi_i}2\int_{a_n}^1
+                  (T_*(u)-u) f_n(u)h(u)\dd u.\label{eq:lv-shift}
+\end{align}
+We recall the proof to track which finite responses appear in this inequality. For finitely many increments, in their original order, the value is convex in the entire list of assigned masses. Indeed the stochastic control formula for the successive Gaussian integrations has, for a fixed control, a terminal convex function evaluated at an affine shift in the masses and a running cost linear in them. Sorting the new masses into increasing order can only increase the value by Minkowski's inequality. These two facts are proved in \textup{[\BookPlace{A078-s2}{A078}, Section 2]}, including increments in noncommuting matrix directions. Thus the differential in the original order is a lower supporting plane for all reassignments.
+
+For a single increment of covariance $\Delta$ at mass $u$, interpolate its covariance by $t\Delta$, $0\le t\le1$. Let $g(t,y)$ be the remaining log recursion during the interpolation, and $m_t=\nabla g(t,y_t)$ along its tilted history. The derivative in that mass in the original order before normalization is
+\begin{equation*}
+                \tfrac12\int_0^1\E m_t^\top\Delta m_t\dd t.
+\end{equation*}
+Indeed differentiating $\partial_t g+(\Delta:\nabla^2g+u\,\nabla g^\top\Delta\nabla g)/2=0$ gives the linear equation with drift $u\Delta\nabla g$ and source $m^\top\Delta m/2$. The terminal derivative is zero and the earlier log integrations take tilted expectations. The derivative of the Gaussian exponential integral gives the same formula at mass zero by continuity. The second moments of the conditional gradients are increasing through every increment by the martingale property. For a piece of covariance $P$ times a scalar width in the selected species, after dividing by $N$ the derivative therefore lies between the values of $\pi_i f_n/2$ on the two sides of the piece, times its width.
+
+For continuous $q_n$ use successively finer finite grids at this fixed stage. In each grid interval split off the covariance in $P h$ as one increment and keep the rest as another, at the same mass. Leave all fixed test increments at their masses. Assign the selected increment its new mass using a point of that interval, subdividing also at discontinuities of $T_*$. Both covariance paths converge in $L^1$ by the integral formula for $r_n$. The finite recursion values converge by Gaussian rounding. The second moments on the grids converge at continuity cuts of the original moments. This is also the tail-integral argument of \textup{[\BookPlace{A188-s2}{A188}, Section 2]} at fixed volume, since those moments are nondecreasing and the integrals against interval indicators converge by rounding. Hence both bounding step functions for the selected derivatives converge at continuity cuts, by squeezing with any two fixed continuity cuts on either side. They are uniformly bounded at this fixed stage. Dominated convergence with density $h$ proves \eqref{eq:lv-shift}. This proof permits extra coordinates at fixed atomic masses because the moving covariance has a density.
+
+\begin{proof}[Proof of Lemma~\ref{le:lv-move}]
+Take a sequence of finite records tending to a given point in the support. For \eqref{eq:lv-later} use $h=\tau h_n\ind_{(a,t)}$ and $T_*(u)=t$ there. This is allowed by \eqref{eq:lv-channel} for all large $n$ if $\tau_0=k\pi_i l_{ii}\eps/2$. On this interval $f_n(u)\ge f_n(a)$, and $f_n(a)\to f_\omega(a)$ by monotonicity and $L^2$ convergence. The mass factor satisfies
+\begin{equation*}
+       \int_a^t(t-u)h_n(u)\dd u\ \longrightarrow\
+       \int_a^t(t-u)\dd m(u)=\int_a^t(m(v)-m(a))\dd v .
+\end{equation*}
+Also $r_n\to r$ in $L^2$ by the cumulative integral formula, vague convergence and the choice of endpoints. This proves \eqref{eq:lv-later}. For \eqref{eq:lv-earlier} take $h=\tau h_n\ind_{(l,a)}$ and $T_*(u)=l$ on that interval. This time $T_*(u)-u$ is negative and $f_n(u)\le f_n(a)$, giving the required lower bound.
+
+For \eqref{eq:lv-smooth} take $h=\alpha$ on $[a_n,1]$ and $T_*$ the inverse of $v\mapsto v+\theta g(v)/\alpha$ there. For large $n$ and small $|\theta|$ this is an increasing bijection, equal to the identity near both endpoints. Thus $r_n=q_n+\theta P g$, and
+\begin{equation*}
+   \left|T_*(u)-u+\frac\theta\alpha g(u)\right|
+             \le \frac{\theta^2}{\alpha^2}\|g'\|_\infty\|g\|_\infty.
+\end{equation*}
+Apply \eqref{eq:lv-shift} and pass to the limit. In all three cases the paths before passage to the limit are obtained by moving positive increments while keeping total covariance $T$. This proves feasibility.
+\end{proof}
+
+\section{Large and small deviations}
+
+Set $J=d+\|p-q\|^2$. We will use estimates with a finite constant $C$ that can change from line to line and depend on the fixed parameters of Theorem~\ref{th:lv-main}.
+
+\begin{lemma}\label{le:lv-basic}
+For all events $A$ with $w>0$,
+\begin{equation}\label{eq:lv-basic}
+           w\|R_A-M\|^2\le C J .
+\end{equation}
+For every $\delta>0$ one also has
+\begin{equation}\label{eq:lv-weak}
+  \E\weak{R_\omega-M}^2
+        \le\delta\Var R_\omega+C_\delta J .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:lv-basic} use the test of \textup{[\BookPlace{A054-t4.1}{A054}, Proposition 4.1]},
+\begin{equation*}
+ r=q-\theta k wL(R_A-M)
+\end{equation*}
+for a sufficiently small fixed $\theta>0$. This is a path since $M-wR_A$ is one, and it lies under the cap by strict allowance. Averaging \eqref{eq:lv-upper} on $A$ and using \eqref{eq:lv-sub} gives
+\begin{equation*}
+ d\ge\left(\frac{\theta}2-\frac{\theta^2(1-w)}4
+                   -\frac{\theta^2 k w}{2b}\right)
+          kw\|R_A-M\|_L^2-\frac{\|p-q\|_{L^{-1}}^2}{2b}.
+\end{equation*}
+The coefficient is at least $\theta/4$ for small enough $\theta$.
+
+For each fixed smooth $g$ of compact support, \eqref{eq:lv-upper} and \eqref{eq:lv-smooth} yield
+\begin{equation*}
+        C J\ge
+       -\frac{\theta\pi_i}2\int_0^1 (f_\omega-m)g\dd u-C_g'\theta^2.
+\end{equation*}
+The linear coefficient is bounded, so taking $\theta$ a sufficiently small fixed negative multiple of $\int(f_\omega-m)g$ gives
+\begin{equation}\label{eq:lv-individual}
+      \left|\int_0^1(f_\omega-m)g\dd u\right|^2\le C_g'' J
+                      \quad\text{almost surely}.
+\end{equation}
+Use unit vectors consisting of the three coordinate vectors and their normalized pairwise sums in each species. Their quadratic forms span the symmetric matrix entries. The family of indicators $\ind_{[0,t]}$ is compact in $L^2$ as $t$ ranges over $[0,1]$. Approximate it uniformly in that norm by a finite list of smooth functions of compact support in $(0,1)$. By Cauchy--Schwarz the resulting error in the primitive is bounded by a constant times the approximation accuracy times $\|R_\omega-M\|$. Taking this accuracy sufficiently small and applying \eqref{eq:lv-individual} to the finite list proves \eqref{eq:lv-weak}.
+\end{proof}
+
+\begin{lemma}\label{le:lv-large}
+For every $\gamma>0$,
+\begin{equation}\label{eq:lv-large}
+    \int_0^1\bbP\big(|R_\omega(u)-M(u)|>\gamma\big)\dd u
+          \le C_\gamma J .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to prove both scalar tails of $f_\omega-m$ at any fixed level $h>0$ for each of the finitely many quadratic forms used above. Partition $[0,1)$ into finitely many intervals by the values of $m$, using half-open bins in the value axis of length at most $h/8$. On each nonempty mass interval the oscillation of $m$ is at most $h/8$. Ignore isolated endpoints in the integral. Fix one interval with interior $(l,t)$.
+
+First let $a\in(l,t)$ be a continuity point of $m$ with
+\begin{equation*}
+     B_a=\{f_\omega(a)>m(a)+h/2\},
+                      \qquad \bbP(B_a)>0.
+\end{equation*}
+Since $m$ is the mean of bounded nondecreasing functions, $f_\omega$ is continuous at $a$ almost surely. For all $u\in(a,t)$ and all members of $B_a$ one has $f_\omega(u)-m(u)\ge3h/8$. Thus \eqref{eq:lv-basic} implies
+\begin{equation}\label{eq:lv-first}
+               (t-a)\bbP(B_a)\le C_h J .
+\end{equation}
+
+Choose a member of $B_a$ for which the transport and pressure inequalities hold. For a continuity point $t'\in(a,t)$ of $m$, apply \eqref{eq:lv-later} from $a$ to $t'$. Write $H(v)=m(v)-m(a)$ on this interval. Expanding the cost and using \eqref{eq:lv-q} gives
+\begin{equation*}
+ G_{x_\omega}(r)-G_{x_\omega}(q)
+     \ge \frac{\pi_i\tau}{2}
+             \int_a^{t'}(f_\omega(a)-m(v))H(v)\dd v .
+\end{equation*}
+The integrand is at least $(3h/8)H(v)$. Also
+\begin{equation*}
+   \frac{\|r-p\|_{L^{-1}}^2}{4b}
+     \le\frac{\|p-q\|_{L^{-1}}^2}{2b}
+       +\frac{C\tau^2}{b}\int_a^{t'} H(v)^2\dd v .
+\end{equation*}
+Since $0\le H\le1$, a sufficiently small fixed $\tau>0$ in \eqref{eq:lv-upper} yields, after $t'\uparrow t$,
+\begin{equation}\label{eq:lv-area}
+             \int_a^t(m(v)-m(a))\dd v\le C_h J .
+\end{equation}
+This is the step that bounds a whole interval by a single pressure comparison.
+
+For $u\in(a,t)$, the event $f_\omega(u)>m(u)+h$ outside $B_a$ implies $f_\omega(u)-f_\omega(a)>h/2$. Nonnegativity of that increment gives
+\begin{equation*}
+ \int_a^t\bbP(f_\omega(u)>m(u)+h)\dd u
+     \le (t-a)\bbP(B_a)+\frac2h\int_a^t(m(u)-m(a))\dd u .
+\end{equation*}
+By \eqref{eq:lv-first} and \eqref{eq:lv-area} this is at most $C_hJ$. Let $a$ tend to the infimum of the eligible continuity points. Before the infimum the upper tail at level $h$ vanishes. Indeed a positive probability at any earlier point would yield an eligible continuity point slightly to its right by monotonicity and the oscillation bound. The same reasoning handles the case of an empty eligible set.
+
+For the negative tail use $B_a^-=\{f_\omega(a)<m(a)-h/2\}$ and take eligible points approaching their supremum. On $(l,a)$ all these members have $m(u)-f_\omega(u)\ge3h/8$, giving $(a-l)\bbP(B_a^-)\le C_h J$. Apply \eqref{eq:lv-earlier} from $a$ to a continuity point $l'\in(l,a)$. The linear gain is now bounded below by
+\begin{equation*}
+     \frac{\pi_i\tau}2
+       \int_{l'}^a(m(v)-f_\omega(a))(m(a)-m(v))\dd v .
+\end{equation*}
+As before this gives $\int_l^a(m(a)-m(v))\dd v\le C_hJ$. A negative deviation at $u<a$ outside $B_a^-$ requires $f_\omega(a)-f_\omega(u)>h/2$. Integration proves the negative tail bound up to $a$. After the supremum the tail vanishes by using slightly earlier continuity cuts. Summing the finitely many intervals and forms proves \eqref{eq:lv-large}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:lv-main}]
+We recall the localized stability estimate of \textup{[\BookPlace{A159-t3.1}{A159}, Lemmas 3.1 and 3.2]}. For almost every cut $u$ there is a set $B_u$ of probability at least $3/4$ and there are constants $c_*,C_*>0$ independent of $u$ such that for almost every pair $\omega,\omega'$ with $\omega\in B_u$,
+\begin{equation}\label{eq:lv-local}
+   |\Delta R(u)|\le C_*(\|\Delta U\|+\weak{\Delta R})
+                  \qquad\text{if }|\Delta R(u)|\le c_*.
+\end{equation}
+Here $\Delta Z=Z_\omega-Z_{\omega'}$. The hypotheses are precisely the one-spin equations at \eqref{eq:lv-q}, with $\alpha>0$, $k$ bounded below and $s$ bounded above. In that estimate the derivative identity $R_\omega'=\cT_\omega V_\omega'$ uses the Hessian sandwich operator at a cut. The bound $\E R_\omega'\preceq M'$ supplies a set of probability at least $3/4$ on which $s\cT_\omega L$ has a uniform spectral gap below one. The nonlocal part of the cut differential is controlled by the primitive norm, giving \eqref{eq:lv-local}. No differentiability of the singular parts of the paths is required.
+
+For each $\omega$ the mean square of $\Delta R(u)$ over $\omega'$ is at least the variance at $u$. Integrating also over $\omega\in B_u$, we use \eqref{eq:lv-local} on the small differences. The squared large differences are uniformly bounded and imply a deviation by at least one member from $M(u)$ of size greater than $c_*/2$. By Lemma~\ref{le:lv-large}, after integration in $u$ this gives
+\begin{equation*}
+   \Var R_\omega\le C\left(\Var U_\omega+
+                 \E\weak{R_\omega-M}^2+J\right).
+\end{equation*}
+Choose $\delta$ sufficiently small in \eqref{eq:lv-weak} to prove \eqref{eq:lv-var}. Under \eqref{eq:lv-thermal} first use
+\begin{equation*}
+    \Var U_\omega\le 2 A_0^2
+               \left(2\E\weak{R_\omega-M}^2+\Var Y_\omega\right)
+\end{equation*}
+by the two-member formula for variance. Then choose $\delta$ and absorb once more. This proves \eqref{eq:lv-final}.
+\end{proof}
+
+\section{Comparison with a moving quadratic cost}
+
+Suppose that $U,V$ are the lower and upper envelopes of \textup{[\BookPlace{A054-s1}{A054}, Section 1]}, with $d=V-U$, so that \eqref{eq:lv-upper} holds. At fixed $b$ let $k$ increase with speed $\chi>0$ in $s$. Suppose that the time slopes, the center and path optimality conditions, and the exterior sign of \textup{[\BookPlace{A054-s1}{A054}, Sections 1 and 5]} hold with the same upper mixture. Suppose also that the lower imaginary loss satisfies $\E\|Y_\omega\|^2\le C(d+\|p-q\|^2)$ and that \eqref{eq:lv-thermal} holds. This imaginary estimate can for example be obtained from the individual tests of \textup{[\BookPlace{A054-s4}{A054}, Section 4]} if they control the full norm. Under the cap assumptions of \textup{[\BookPlace{A054-t2.1}{A054}, Theorem 2.1]} these estimates give
+\begin{equation}\label{eq:lv-use}
+  4\frac{\dd d}{\dd s}
+   \le C_2(d+\|p-q\|^2)-\cD
+               -\chi\,\E\|r-q\|_{L^{-1}}^2/k^2 .
+\end{equation}
+Here $r$ is the active upper path and $\cD$ is the nonnegative upper response difference in \textup{[\BookPlace{A054-t2.1}{A054}, Theorem 2.1]}. Indeed the right side before applying the theorem above contains the lower variance and imaginary loss in place of $C_2(d+\|p-q\|^2)$. The $\chi$ term follows by differentiating the path costs and using the exterior sign, exactly as in \textup{[\BookPlace{A054}{A054}, Remark 2.2]}. The norm conversion between this section and that one is $Q_0=LR_\omega$ there.
+
+There is a useful refinement in applying \eqref{eq:lv-use}. For a fixed law of upper maximizing paths the center difference decomposes as $p-q=(\bar r-q)-(\bar r-p)$. Thus the last term in \eqref{eq:lv-use} controls the first part with an arbitrarily large coefficient by taking $\chi$ large. To absorb the second part with such a coefficient one needs either more control on the center normal or a variation in the width $b$. For instance, if $b$ also decreases with speed $\xi>0$, its cost derivative adds
+\begin{equation*}
+                -\xi\,\E\|r-p\|_{L^{-1}}^2/b^2
+\end{equation*}
+on the right. Taking $\chi,\xi$ sufficiently large on any fixed compact range of positive widths then gives $d'\le C_2d/4$ while those widths stay in range. This implication is local in the widths. It does not justify the initial condition, the simultaneous slopes for the upper maximization, or continuation through a vanishing width.
+
+
+\end{document}
+

@@ -1,0 +1,245 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{{\mathbb T_g}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\B}{\mathsf B}
+\newcommand{\G}{\mathsf G}
+\newcommand{\Smat}{\mathsf S}
+\newcommand{\Nmat}{\mathsf N}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\title{Two positive Gram kernels for resonances in the quantum four-point function}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A158}\par\smallskip
+{\raggedright\Large\bfseries Two positive Gram kernels for resonances in the quantum four-point function\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+On four Matsubara slots with frequencies $k,-k,l,-l$, the ordered fourth derivative of the pressure splits into two Gram terms and an analytic remainder on the positive quadrant. The Gram terms include every contribution at frequency zero and at the difference $k-l$. One of them can have either sign in the scalar contraction. A change of the spin labels on the four slots exhibits both terms as entries of positive matrices whose diagonal blocks are controlled by other fourth derivatives. We prove uniform analytic bounds on the remainder and high-frequency estimates for those diagonal blocks in a scalar physical Pauli bath.
+\par\endgroup\smallskip
+
+\section{The finite-dimensional calculation}
+Fix $g>0$ and a finite-dimensional Hermitian generator $H$. Write $\rho=e^{gH}/\Tr e^{gH}$ and $\obs X=\Tr(\rho X)$. Define $C_n(X_{1,k_1},\ldots,X_{n,k_n})$ as the derivative once in each $z_j$ at zero of
+\[
+ \frac1g\log\Tr\,\mathcal T
+ \exp\left(\int_0^g\left(H+\sum_j z_j e^{-\ii k_j t}X_j\right)\dd t\right),
+ \qquad k_j\in (2\pi/g)\Z .
+\]
+Here $\mathcal T$ orders larger times to the left. The log branch agrees with the real logarithm at zero. A nonzero answer requires $\sum_j k_j=0$. For $\Re k\ne0$ set
+\[
+ L=\ad H,\qquad R_k=(L+\ii k)^{-1}.
+\]
+The norm estimate on matrices with operator norm is
+\begin{equation}\label{eq:res}
+ \|R_k X\|\le \frac{\|X\|}{|\Re k|}.
+\end{equation}
+For example when $\Re k>0$, write
+$R_k X=-\ii\int_0^\infty e^{-k t}e^{\ii H t}X e^{-\ii H t}\dd t$.
+For real $k\ne0$ one has $(R_k X)^*=-R_k X^*$.
+
+\begin{lemma}\label{le:rec}
+If $k_1\ne0$ then
+\[
+ C_n(X_{1,k_1},\ldots,X_{n,k_n})
+ =
+ \sum_{j=2}^n C_{n-1}\big([R_{k_1}X_1,X_j]_{k_1+k_j},
+                 (X_{i,k_i})_{i\ne 1,j}\big).
+\]
+\end{lemma}
+\begin{proof}
+Put $U(t)=e^{-\ii k_1t}R_{k_1}X_1$. In the evolution with generator $A(t)$ in the logarithm, the periodic change of frame $e^{\epsilon U(t)}$ changes the generator to
+\[
+ e^{-\epsilon U} A e^{\epsilon U}
+  -e^{-\epsilon U}\frac{\dd}{\dd t} e^{\epsilon U}.
+\]
+The trace over a period stays unchanged, by similarity. At $\epsilon=0$ the generator derivative is $[H,U]-U'+\sum_j z_j e^{-\ii k_jt}[X_j,U]$. Its first two terms sum to $e^{-\ii k_1t}X_1$. Differentiate the pressure identity once in each $z_j$, $j\ge2$, with $z_1=0$, to obtain the formula.
+\end{proof}
+
+Use
+\[
+ \B_t(X,Y)=C_2(X_t,Y_{-t}).
+\]
+For $t\ne0$ this agrees by Lemma~\ref{le:rec} with $\obs{[R_tX,Y]}$, which defines its analytic extension off $\Re t=0$. The value at $t=0$ is taken from the ordered derivative.
+
+\begin{lemma}\label{le:gram}
+For any finite family of Hermitian matrices $V_{i,k}$, indexed by labels $i$ and Fourier frequencies $k$, both matrices
+\[
+ \B_0(V_{i,k},V_{j,l}),\qquad
+ \B_{k-l}(V_{i,k},V_{j,l})
+\]
+on the joint indices $(i,k),(j,l)$ are real symmetric positive semidefinite.
+\end{lemma}
+\begin{proof}
+Use an eigenbasis of $H$ with eigenvalues $E_a$ and Gibbs probabilities $\rho_a$. Replace $X,Y$ by $X^\circ=X-\obs X I$ and $Y^\circ=Y-\obs Y I$. With $v_{ab}=E_a-E_b$, put
+\[
+ d_{ab}=\begin{cases}
+ (\rho_a-\rho_b)/v_{ab}, &v_{ab}\ne0,\\
+ g\rho_a,&v_{ab}=0.
+ \end{cases}
+\]
+These coefficients are positive. Integration over the separation of the marks, or the commutator formula away from zero, gives
+\begin{equation}\label{eq:spec}
+ \B_t(X,Y)=\sum_{a,b}d_{ab}\,
+       \phi_{v_{ab}}(t) X^\circ_{ab}Y^\circ_{ba},
+ \qquad
+ \phi_v(t)=\begin{cases}
+ v/(v+\ii t),&v\ne0,\\
+ \mathbf1_{\{t=0\}},&v=0 .
+ \end{cases}
+\end{equation}
+At $t=0$ every $\phi_v$ is one. For $v\ne0$,
+$\phi_v(t)=\int_0^\infty e^{-s}e^{-\ii ts/v}\dd s$ is a characteristic function. Hence $\phi_v(k-l)$ is a positive semidefinite matrix for every $v$, including zero. Each pair $a,b$ gives a positive term after multiplication by the indicated entries of the Hermitian matrices. Interchanging $a,b$ shows reality. This proves the assertion.
+\end{proof}
+
+Let $A_a$ be a list of Hermitian matrices with $\|A_a\|\le1$. Define
+\begin{align*}
+ D_{ab}(k)&=[R_k A_a,A_b],\\
+ \G_{ab,cd}(k,l)&=\B_0(D_{ab}(k),D_{cd}(l)),\\
+ \Smat_{ab,cd}(k,l)&=\B_{k-l}(D_{ab}(k),D_{cd}(l)),\\
+ K_{ab,cd}(k,l)&=C_4(A_{a,k},A_{b,-k},A_{c,l},A_{d,-l})
+\end{align*}
+for positive Fourier frequencies $k,l$. The $D_{ab}(k)$ are Hermitian, so $\G,\Smat$ are positive semidefinite jointly in the ordered pairs and the frequencies.
+
+\begin{theorem}\label{th:split}
+For all positive $k,l$ on the Fourier grid, including $k=l$, one has
+\begin{equation}\label{eq:split}
+ K_{ab,cd}(k,l)=\G_{ab,cd}(k,l)+\Smat_{ad,cb}(k,l)+\Nmat_{ab,cd}(k,l).
+\end{equation}
+The remainder admits a holomorphic extension to $\Re k,\Re l>0$. On $\Re k\ge1/(2R)$, $\Re l\ge1/(2S)$ it is bounded by
+\begin{equation}\label{eq:size}
+ |\Nmat_{ab,cd}(k,l)|\le C R S(R+S)
+\end{equation}
+with a numerical constant. In particular
+\[
+ K_{ab,ab}=\G_{ab,ab}+\Smat_{ab,ab}+\Nmat_{ab,ab},
+ \qquad
+ K_{aa,bb}=\G_{aa,bb}+\Smat_{ab,ba}+\Nmat_{aa,bb}.
+\]
+\end{theorem}
+\begin{proof}
+Eliminate $A_{a,k}$ by Lemma~\ref{le:rec}. In the terms where the commutator absorbs the second or fourth slot eliminate $A_{c,l}$ next. The commutators with the remaining negative-frequency slots give the two displayed Gram terms, respectively. In the remaining term eliminate the slot at frequency $k+l$. Explicitly, writing $A=A_a$, $B=A_b$, $C'=A_c$, $D=A_d$, the remainder is
+\begin{align}
+ \Nmat_{ab,cd}(k,l)
+ &=\B_l([R_l C',[R_k A,B]],D)
+   +\B_k([R_l C',[R_k A,D]],B)\nonumber\\
+ &\quad+\B_l([R_{k+l}[R_k A,C'],B],D)
+   +\B_k([R_{k+l}[R_k A,C'],D],B).
+ \label{eq:N}
+\end{align}
+Since $\B_t(X,Y)=\obs{[R_t X,Y]}$ in these terms, \eqref{eq:res} proves both the analyticity and \eqref{eq:size}. No inversion at a frequency difference has been used in \eqref{eq:N}.
+\end{proof}
+
+\section{Consequences for compression}
+Below $\|\cdot\|_1$ denotes the trace norm and $\|\cdot\|_2$ the Hilbert--Schmidt norm of matrices. One may multiply all frequency matrices on both sides by a common real diagonal weight with entries $w_k\ge0$. In estimates involving these weighted matrices we use a tilde. For a band $I_R$ in $[1/R,2/R]$ write $W_R=\sum_{k\in I_R}w_k^2$. For an orthogonal projection $P_R$ on this band put $Q_R=I-P_R$.
+
+\begin{corollary}\label{co:analytic}
+If $P_R$ contains the span of $(w_k(kR)^j)_{k\in I_R}$ for $0\le j<d_R$ and likewise for $S$, then
+\[
+ \|Q_R\widetilde{\Nmat}_{ab,cd}|_{I_R\times I_S}Q_S\|_1
+ \le C R S(R+S)\sqrt{W_R W_S}\,2^{-d_R-d_S}.
+\]
+A degree count $d_R=0$ imposes no condition.
+\end{corollary}
+\begin{proof}
+Expand in $kR-3/2,lS-3/2$ on the unit bidisk. By \eqref{eq:size} the coefficients are at most $C R S(R+S)$ in modulus. On the selected bands each variable has modulus at most $1/2$. The projected terms vanish below either degree cutoff. Each monomial of bidegree $(i,j)$ has weighted trace norm at most $\sqrt{W_R W_S}2^{-i-j}$ by its rank-one factorization. Sum the series.
+\end{proof}
+
+\begin{corollary}\label{co:positive}
+For fixed $a,b$ and a projection $Q$ on any finite set of frequencies,
+\[
+ \Tr Q(\widetilde{\G}_{ab,ab}+\widetilde{\Smat}_{ab,ab})Q
+ =\Tr Q(\widetilde K_{ab,ab}-\widetilde{\Nmat}_{ab,ab})Q\ \ge0.
+\]
+If $Q,Q'$ are projections on two such sets, then with $\mathbf H$ either $\G$ or $\Smat$,
+\[
+ \|Q\widetilde{\mathbf H}_{ab,cd}Q'\|_1
+ \le\left(\Tr Q\widetilde{\mathbf H}_{ab,ab}Q\right)^{1/2}
+    \left(\Tr Q'\widetilde{\mathbf H}_{cd,cd}Q'\right)^{1/2}.
+\]
+\end{corollary}
+\begin{proof}
+The first identity is the special choice $c=a,d=b$ in \eqref{eq:split}. Factor each positive matrix as a Gram matrix. The second inequality is the Hilbert--Schmidt product bound.
+\end{proof}
+
+The preceding results apply unchanged to scalar physical Pauli baths in a constant field, with $A_a=\sigma_a$ acting on the principal spin. Indeed use finite qubit approximations as in \textup{[\BookPlace{A200-s2}{A200}, Section 2]}, including approximation of a static mode by positive modes. The ordered derivatives $K$ converge at each finite set of Fourier frequencies by the marked expansion and positivity of the limiting trace. The remainders have locally bounded holomorphic extensions by \eqref{eq:size}. For each ordered pair the positive diagonal entries of $\G,\Smat$ are bounded by the diagonal of $K-\Nmat$ for that pair. All their other entries are bounded by the geometric means of the diagonal entries. Hence on the countable grid at fixed $g$ one may take subsequential limits of the entries and locally uniform limits of the remainders. Every estimate above holds for these limits. When averaging over fields, only inequalities expressed in terms of $K$ and uniform bounds for $\Nmat$ will be needed. This avoids a choice of the limiting matrices measurable in the field.
+
+\section{Bounds on fourth derivatives in the physical Pauli bath}
+Use physical time on $\T=\R/(g\Z)$ with Lebesgue measure. The field is $y=r e_3$, $r>0$, and
+\[
+ J(s)=\int j_x(s)\nu(\dd x),\qquad
+ j_x(s)=\frac{x(e^{-xs}+e^{-x(g-s)})}{2(1-e^{-gx})},\quad j_0=1/g .
+\]
+Assume $J(0)\le1$, $\int\nu\le1$, $\nu\ge0$. The ordered pair insertion is $\frac12 J(s-t)\sum_a\sigma_a(s)\sigma_a(t)\dd s\dd t$. Write $\Psi$ for the log trace per unit length, $m=\partial_r\Psi(y)$, $u=m/r$ and $q(t)=\int t^2/(t^2+x^2)\,\nu(\dd x)$ for $t>0$. All $K$ below are in the field frame, with $A_a=\sigma_a$. In this section derivatives $C_j$ of $\Psi$ can also be evaluated in general field directions.
+
+\begin{lemma}\label{le:cost}
+For all labels and all $k,l>0$ on the grid,
+\begin{equation}\label{eq:mag}
+ |K_{ab,cd}(k,l)|\le\frac{C}{r^2(u^{-1}+q(\min(k,l)))}\le C\frac{m}{r^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the four complex field directions in the definition of $K$. Their linear combination with coefficients in a polydisk of radius $c r$ has a zero-free trace by the field disk argument of \textup{[\BookPlace{A091-t2.1}{A091}, Lemma 2.1]}, taking the numerical $c>0$ small. This also follows directly from the strict cone inequality there for a complex perturbation of norm at most $4cr$. The real part of the perturbation has mean zero, Fourier support at $\pm k,\pm l$ and squared time norm at most $16g c^2 r^2$. The joint Gaussian bound \textup{[\BookPlace{A095-t1.1}{A095}, Theorem 1.1]} implies
+\[
+ \Re(\Psi(y+\text{perturbation})-\Psi(y))
+ \le \frac{C r^2}{u^{-1}+q(\min(k,l))}.
+\]
+The centering term vanishes, and the imaginary spin field costs nothing in that bound. Apply Borel--Carath\'eodory along complex lines and use Cauchy's formula in the smaller polydisk.
+\end{proof}
+
+\begin{lemma}\label{le:high}
+For all $a,b$ and grid frequencies $k\ge2$,
+\begin{equation}\label{eq:high}
+ |K_{ab,ab}(k,k)|
+ \le C\,\frac{(1+r)^2}{r^3}\,\frac{(1+\log k)^2}{k^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $A=\sigma_a$, $B=\sigma_b$ and $H(t)=y+\epsilon r v(t)e_b$ with $v$ real, a linear combination of sine and cosine at frequency $k$ of norm at most one. Let $\epsilon$ be real and sufficiently small. The field is planar, after a fixed rotation if necessary. We first prove for $f$ another such real harmonic that
+\begin{equation}\label{eq:two}
+ |C_2^H(f e_a,f e_a)|\le C\frac{(1+r)^2}{r k^2}.
+\end{equation}
+Choose a real periodic primitive $h'=f$, $\|h\|_\infty\le1/k$. For an additional field $\ii t f e_a$, make the periodic change of frame $U_s=\exp(\ii t h(s)A)$. The derivative in the evolution cancels the additional field exactly. The derivative at $t=0$ on the transformed side consists of a one-mark field and a two-mark insertion with coefficients bounded respectively by $C r/k$ and $C J(s-v')/k$, where $s,v'$ are the pair times. Indeed each spin matrix is conjugated by $U_s$ at its own time. Their second derivatives have the same bounds with $1/k$ replaced by $1/k^2$. Periodic similarity and differentiation are justified term by term by the absolutely convergent ordered series at fixed $g$.
+
+In the second log derivative the direct terms therefore cost at most $C(1+r)/k^2$, by the uniform one- and two-mark bounds of \textup{[\BookPlace{A129-t2.1}{A129}, Lemma 2.1]} and $\int J\le1$. The covariance of the first derivative with itself costs at most $C(1+r)^2/(r k^2)$. Here are details of the latter estimate. Fix the displacements within each pair. Expand the covariance of the two insertions by the cumulant formula. Every term contains a cumulant meeting both insertions, since terms with no such cumulant cancel. The one-point terms are bounded by a numerical constant. The planar estimates \textup{[\BookPlace{A129-t2.1}{A129}, Lemma 2.1]} give a symmetric two-time majorant $P$ bounded by a numerical constant, with row integrals at most $C/r$. Every second cumulant is bounded by $P$, and the third and fourth cumulants by sums of products of $\sqrt P$ on cycles. A cycle joining the two insertions crosses between them at least twice. Keep those two factors, bounding the others by constants. The integral over the base time of the second insertion is at most $C/r$ by Cauchy--Schwarz and the row bound, even with fixed displacements of its marks. For a crossing second cumulant just integrate $P$ itself. The other base-time integration cancels $1/g$. Finally integrate the displacements with their $J$ weights. This proves the covariance estimate and hence \eqref{eq:two}, since the untransformed second derivative equals $-C_2^H(f e_a,f e_a)$.
+
+The function $G(\epsilon)=C_2^H(f e_a,f e_a)$ is analytic and bounded by $C/r$ for complex $\epsilon$ on a disk of fixed positive radius, by the field disk and Cauchy argument of \textup{[\BookPlace{A091}{A091}]} applied with two additional real field directions. On a real interval of half the radius, truncate its Taylor expansion at degree $n=\lceil 4+3\log_2 k\rceil$. The error is at most $C2^{-n}/r$ and the second derivative at zero is unchanged. The approximating polynomial has supremum norm at most $C(1+r)^2/(r k^2)$ there by \eqref{eq:two}. The second derivative at zero is bounded by this quantity times $C n^2$, by composition with a rescaled sine and the trigonometric Bernstein inequality. Since the two $\epsilon$ derivatives supply $r^2$, this proves \eqref{eq:high} for two repeated real harmonics in the $a$ slots and two in the $b$ slots. Polarize separately in each pair and expand the complex exponentials into sine and cosine to obtain the assertion.
+\end{proof}
+
+\begin{corollary}\label{co:high}
+Suppose a law of the field radius has density at most $C_0 r^2$ for $0<r\le1$ and $q(1)\ge c_0>0$. Then
+\[
+ \E |K_{ab,ab}(k,k)|\le C_{C_0,c_0} k^{-2}(1+\log k)^3
+ \qquad(k\ge2).
+\]
+\end{corollary}
+\begin{proof}
+On $r<k^{-2}$ use \eqref{eq:mag} with denominator at least $q(1)$. Integrate \eqref{eq:high} on the remaining radii, using the density bound up to one and the total probability above one.
+\end{proof}
+
+
+\end{document}

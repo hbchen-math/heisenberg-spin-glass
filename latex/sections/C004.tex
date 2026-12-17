@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[textwidth=450pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wh}{\widehat}
+\title{Resolvents of a thermal kernel and a matrix path}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{C004}\par\smallskip
+{\raggedright\Large\bfseries Resolvents of a thermal kernel and a matrix path\par}\medskip
+
+
+
+\section{The transform of a fixed pair}
+
+A negative quadratic tilt changes a Gaussian conditional mean and its residual covariance. When the conditioning is organized by a matrix path, a jump uses two resolvents in a specified order. We derive this order and check that the resulting frequency transform is still a physical kernel. The pair used throughout is given in advance.
+
+In dimension $d$ let $E$ be a kernel on the unit time interval of the form
+\begin{equation*}
+ E(t)=\int_{[0,\infty)}
+ \frac{e^{-wt}M_w+e^{-w(1-t)}\overline{M_w}}{1+e^{-w}}\,\eta(\mathrm d w)
+\end{equation*}
+with $M_w$ positive semidefinite Hermitian of trace one and $\eta$ a finite positive measure. The mass at zero has real matrix density. Call such a kernel physical and let $m=\eta([0,\infty))$. Conjugation is entrywise. Write $\wh E_n=\int_0^1 E(t)e^{-2\pi i nt}\dd t$. Take a real symmetric, positive semidefinite, nondecreasing right-continuous path $q$ on $[0,1)$, with $q(1)=q(1-)$ finite and $q(0-)=0$. We use its matrix Stieltjes measure $\mathrm d q$. The total input is $X=E+q(1)$, where the matrix is added as a constant kernel.
+
+For example, if $C$ is a physical Pauli kernel on three coordinates, $Q$ is such a path and $Q(1)$ is bounded above by the matrix atom of $C$ at zero, a positive semidefinite real matrix $K$ of size $3r$ gives
+\begin{equation*}
+ X=K^{1/2}(I_r\otimes C)K^{1/2},\qquad
+ q=K^{1/2}(I_r\otimes Q)K^{1/2}.
+\end{equation*}
+The subtraction $X-q(1)$ removes only part of a positive atom and the residual is physical. This compression is useful for a column with coefficient $-aK$, $a\ge0$.
+
+For an accretive matrix $Z$ with $Z+Z^*\succeq0$ set $F_a(Z)=(I+a Z)^{-1}Z$. Define
+\begin{align*}
+ T(u)&=\wh E_0+\int_{(u,1]}v\,\mathrm d q(v)
+      =\wh X_0-\int_u^1 q(v)\dd v-uq(u),\\
+ P_a(u)&=(I+a T(u))^{-1},\qquad P_a(0-)=P_a(0),\\
+ \wh E_{a,n}&=F_a(\wh E_n),\qquad
+ q_a(u)=\int_{[0,u]}P_a(v-)\,\mathrm d q(v)\,P_a(v).
+\end{align*}
+The Fourier matrices are real, generally nonsymmetric, and accretive as seen below. The matrix integral denotes the entrywise sum of scalar integrals with the displayed left and right multipliers. The two formulas for $T$ agree by integration by parts, including jumps at the endpoint of integration.
+
+\begin{theorem}
+The coefficients $\wh E_{a,n}$ define a physical residual kernel $E_a$ of mass at most $m+a m^2$. The path $q_a$ is positive semidefinite and nondecreasing with $\tr q_a(1)\le\tr q(1)$. For every $u\in[0,1]$ one has
+\begin{equation*}
+ \wh E_{a,0}+\int_{(u,1]}v\,\mathrm d q_a(v)=F_a(T(u)).
+\end{equation*}
+Consequently $X_a=E_a+q_a(1)$ has zero-frequency atom dominating $q_a(1)$. The transforms of pairs $(E,q)$ form a semigroup in $a$.
+\end{theorem}
+
+\begin{proof}
+Write $M_w=X_w+iY_w$ with $X_w$ symmetric and $Y_w$ skew, both real. At a positive frequency $w$, direct integration gives the Fourier matrix at $\nu=2\pi n$,
+\begin{equation*}
+ 2\tanh(w/2)\,\frac{wX_w+\nu Y_w}{w^2+\nu^2}.
+\end{equation*}
+The zero atom contributes only at $n=0$. These expressions prove accretivity. In particular $\|(I+a\wh E_n)^{-1}\|_{\op}\le1$ by taking the real part of the quadratic form against the argument of $I+a\wh E_n$.
+
+First consider a finite list of strictly positive frequencies. Split each matrix mass into rank-one matrices $zz^*$, $z=p+ir$ with $p,r$ real, absorbing the scalar weight. With
+\begin{equation*}
+ J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad H_w=\sqrt{2\tanh(w/2)}\,[p\ \ r],
+\end{equation*}
+the contribution of the column is $H_w(wI_2+\nu J_2)^{-1}H_w^{\mathsf T}$. Concatenate the columns and form the corresponding block diagonal matrices $D,J$ with blocks $wI_2,J_2$. Then
+\begin{equation*}
+ F_a\big(H(D+\nu J)^{-1}H^{\mathsf T}\big)
+   =H(D+aH^{\mathsf T}H+\nu J)^{-1}H^{\mathsf T}
+   =G(I+\nu\Omega)^{-1}G^{\mathsf T},
+\end{equation*}
+where $D_a=D+aH^{\mathsf T}H$, $G=HD_a^{-1/2}$ and $\Omega=D_a^{-1/2}JD_a^{-1/2}$. The first equality follows by multiplying by $I+aH(D+\nu J)^{-1}H^{\mathsf T}$ on the left. The real skew matrix $\Omega$ is invertible. In an orthogonal basis it is the direct sum of $J_2/w'$ with $w'>0$. For each resulting two-column block $G'$ use $H'=\sqrt{w'}G'$, which has the required form $H_{w'}$ for a suitable complex vector. This gives a finite physical realization. If the original bath also has a constant atom $B$, add the new constant atom $F_a(R+B)-F_a(R)$ for $R$ the dynamic zero Fourier coefficient. It is positive semidefinite by the order reversal of inversion and $a F_a(Z)=I-(I+aZ)^{-1}$, with the case $a=0$ immediate.
+
+For any finite realization the mass is $\sum_n\tr\wh E_n$. Indeed only the real symmetric part contributes to the trace, and its Fourier series is absolutely convergent and equals its value at zero upon summation. With Frobenius norm $|\cdot|$, the new mass differs from the original by at most
+\begin{equation*}
+ \sum_n|\tr(F_a(\wh E_n)-\wh E_n)|
+ \le a\sum_n|\wh E_n|^2
+ =a\int_0^1|E(t)|^2\dd t\le a m^2 .
+\end{equation*}
+Here use $F_a(Z)-Z=-a Z(I+a Z)^{-1}Z$, trace Cauchy--Schwarz and the contraction estimate.
+
+Approximate a general measure by finite ones preserving the mass. For instance replace the frequency by a finite grid value converging pointwise to it, retaining zero and keeping the positive frequencies positive before collecting masses. The kernels converge in $L^2$ by bounded convergence. The identity
+\begin{equation*}
+ F_a(Z)-F_a(Y)=(I+aZ)^{-1}(Z-Y)(I+aY)^{-1}
+\end{equation*}
+gives convergence of the transformed Fourier sequences in square sum. Their representing positive matrix measures have bounded mass by the preceding estimate. Take a weakly convergent subsequence on the compactified half-line, using the trace measure to dominate each entry. At every interior time the kernel integrand tends to zero at infinite frequency, so the limit gives an $L^2$ realization after deleting any mass at infinity. At zero only the real part of the matrix atom appears and it is positive semidefinite. The limit mass is at most $m+a m^2$. This proves the thermal assertion.
+
+For the path, $T$ decreases with differential $-u\,\mathrm d q(u)$ and is positive semidefinite. On the continuous part of the measure the differential of $F_a(T)$ is $P_a\,\mathrm d T\,P_a$, and at a jump the last resolvent identity gives the same rule with $P_a(u-)$ on the left and $P_a(u)$ on the right. To justify the continuous part one may isolate the finitely many jumps larger than a prescribed tolerance and sum the first-order remainder on all remaining subintervals. It is bounded by a constant times total variation times the maximum remaining oscillation, which tends to zero with the tolerance. Thus $\mathrm d F_a(T)=-u\,\mathrm d q_a(u)$ on $(0,1]$. At each $u>0$ with a jump, the increment of $q_a$ is the positive matrix
+\begin{equation*}
+ P_a(u-)\Delta q(u)P_a(u)
+ =\frac{F_a(T(u-))-F_a(T(u))}{u}.
+\end{equation*}
+For the continuous part, and for the atom at zero, positivity is by congruence. The trace bound follows from the contraction of both factors and the trace norm inequality, integrating against $\tr(\mathrm d q)$ with its positive trace-one matrix density. Integration from $u$ to one gives the asserted identity. There is no new jump at one.
+
+Finally $F_b(F_a(Z))=F_{a+b}(Z)$. For the second path transformation the multiplier is $(I+bF_a(T))^{-1}$. At either one-sided value of $T$ its product with the first multiplier is $(I+(a+b)T)^{-1}$. Applying this separately on each side of $\mathrm d q$ proves the semigroup identity, including the atom at zero.
+\end{proof}
+
+\section{A Gaussian interpretation of the jump rule}
+
+Let $q$ first be a finite step path. Begin with an independent Gaussian residual $z$ of covariance $\wh E_0$. The log of the conditional integral of $\exp(-a|h+z|^2/2)$ is
+\begin{equation*}
+ -\tfrac12\log\det(I+a\wh E_0)-\tfrac a2 h^{\mathsf T}P_a(1)h .
+\end{equation*}
+Integrate the remaining Gaussian increments in reverse order. At a jump of size $\Delta=\Delta q(u)$ use the transform $f\mapsto u^{-1}\log\E e^{u f(h+\xi)}$ for $\xi\sim N(0,\Delta)$, with ordinary expectation at $u=0$. In forward order, start at field zero and tilt the conditional law of this increment proportionally to $e^{u f(h+\xi)}$ with $f$ the remaining log value just after the jump.
+
+\begin{proposition}
+In this experiment the transformed field $P_a(u)h_u$, with $h_u$ the field just after mass $u$, is a centered Gaussian martingale with independent increments and covariance path $q_a$. The final conditional mean of $h_1+z$ under its terminal tilt is $P_a(1)h_1$, with conditional covariance $\wh E_{a,0}$.
+\end{proposition}
+\begin{proof}
+At a jump write $P=P_a(u)$ and $P_-=P_a(u-)$. Backward integration changes the quadratic coefficient from $-aP$ to $-aP_-$, since $P_-^{-1}=P^{-1}+a u\Delta$. To see this even for singular $\Delta$, set $\xi=\Delta^{1/2}G$ and complete the square in a standard normal $G$. Its tilted precision is $I+a u\Delta^{1/2}P\Delta^{1/2}$. The conditional mean and covariance of the new field are therefore
+\begin{equation*}
+ (I+a u\Delta P)^{-1}h=P^{-1}P_-h,\qquad
+ (I+a u\Delta P)^{-1}\Delta=P^{-1}P_-\Delta .
+\end{equation*}
+Multiplication of the field by $P$ gives the preceding transformed field as its conditional mean and the deterministic conditional covariance $P_-\Delta P$. Thus the increment is Gaussian and independent of the past. The same formulas with $u=1$, $P=I$ and $\Delta=\wh E_0$ give the terminal statement.
+\end{proof}
+
+There is an unambiguous limit of the transformed Gaussian laws on refining grids. Indeed take paths $q_j$ obtained by moving each Stieltjes increment of $q$ to the left endpoint of its mesh interval, retaining the atom at zero. The measures have bounded mass, converge weakly and preserve the endpoint. Thus $T_j(u)\to T(u)$ at every positive continuity point and at zero. On $[\delta,u]$ with endpoints of continuity and $\delta>0$, use $\mathrm d q_{a,j}=-v^{-1}\mathrm d F_a(T_j)$ and integration by parts to obtain convergence of the increments. Near zero the oscillation of $P_{a,j}$ on $[0,\delta]$ is at most $a\delta\tr q(1)$ by the resolvent identity. Consequently $q_{a,j}(\delta)$ differs from $P_{a,j}(0)q_j(\delta)P_{a,j}(0)$ by at most $2a\delta(\tr q(1))^2$ in trace norm. The same bound holds in the limit. Taking continuity points $\delta\downarrow0$ gives convergence of the transformed covariance paths at every positive continuity point, and the atom at zero converges by right continuity. This yields convergence of all the corresponding finite-dimensional Gaussian laws at these masses.
+
+These statements concern the transforms of one prescribed thermal kernel and one prescribed path. Deriving a size derivative in an interacting column model would additionally require control of the old columns under the change of Gibbs weights caused by a new row. Neither the deterministic transform nor the fresh Gaussian calculation supplies that control.
+\end{document}

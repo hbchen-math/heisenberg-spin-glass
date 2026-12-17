@@ -1,0 +1,324 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\raggedbottom
+\title[Classical tests for the quantum pressure]{A temperature-independent classical test for the quenched pressure of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O031}\par\smallskip
+{\raggedright\Large\bfseries A temperature-independent classical test for the quenched pressure of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We construct an event of probability tending to one, specified by classical vector optimizations on the disorder alone. Restriction to this event makes every fixed real moment of the quantum partition function have the quenched exponential rate. For positive moments one needs only an upper test. In particular the binary test retains the full relative entropy per spin of the disorder against its partition-function tilt. We prove the assertion at finite size with quantitative errors. A comparison for simultaneous quantum and classical tilts extends it to high-degree sparse graphs with independent signs. This gives a single event probability formula using repeated swap measurements. An independent classical reference sample can supply the thresholds. The arguments do not require a thermodynamic limit.
+\par\endgroup\smallskip
+
+
+\section{The classical test}
+Let $J_{ij}=g_{ij}/\sqrt N$ for $i<j$, where the $g_{ij}$ are independent standard Gaussians, and put $J_{ji}=J_{ij}$, $J_{ii}=0$. With $\Sop_i$ the Pauli triple divided by two on qubit $i$, use
+\begin{equation*}
+ V_{ij}=\Sop_i\cdot\Sop_j,\ H_J=\sum_{i<j}J_{ij}V_{ij},\quad
+ Z_\beta(J)=\Tr e^{\beta H_J},\ F_\beta(J)=N^{-1}\log Z_\beta(J),
+ \quad p_N(\beta)=\E F_\beta(J).
+\end{equation*}
+All traces are ordinary and all logarithms natural. Write $K=\{x\in\R^3: |x|\le1/2\}$. Take $2\le u\le N$, $\eta=u^{-1/5}$, and a fixed $\eta/4$-net $\A$ of $K$ containing zero and having cardinality at most $C\eta^{-3}$. For $x\in\A^N$ write $L_x$ for its empirical law. For every such law put
+\begin{equation}\label{eq:M}
+ h_J(x)=\sum_{i<j}J_{ij}x_i\cdot x_j,\qquad
+ M_J(\nu)=\frac1N\max_{L_x=\nu}h_J(x),\qquad e_N(\nu)=\E M_J(\nu).
+\end{equation}
+Throughout this section $e_N$ uses dense Gaussian disorder, including when the tested $J$ is sparse. Define
+\begin{equation}\label{eq:D}
+ D_+(J)=\max_\nu(M_J(\nu)-e_N(\nu)),\quad
+ D_-(J)=\max_\nu(e_N(\nu)-M_J(\nu)),\quad
+ D(J)=\max(D_+,D_-).
+\end{equation}
+These numbers are nonnegative because the zero list is available. The test compares maxima at prescribed empirical laws. Testing only the unrestricted classical maximum would discard information used in the proof.
+
+\begin{theorem}\label{th:main}
+Put $b_u=u^{-1/5}\sqrt{\log(2u)}$. For $0\le\beta\le B$, $0\le s\le L$ and $\zeta\in\{+1,-1\}$,
+\begin{align}
+ \E D &\le C b_u,\label{eq:cost}\\
+ \left|\frac1N\log\E\exp\big\{sN(\zeta F_\beta-\beta D_\zeta)\big\}
+       -s\zeta p_N(\beta)\right|&\le C_{B,L} b_u.\label{eq:soft}
+\end{align}
+One can replace $D_\zeta$ by $D$ in \eqref{eq:soft}. In particular, with $u=N$, for every fixed $t>0$,
+\begin{equation}\label{eq:super}
+ \limsup_{N\to\infty}\frac1N\log\Pp\left(
+   \sup_{0\le\beta\le B}\big\{\zeta(F_\beta-p_N(\beta))-\beta D_\zeta\big\}>t\right)=-\infty .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{co:test}
+Use $u=N$. Let $t_N\downarrow0$ with $b_N=o(t_N)$ and let $A_N=\{D\le t_N\}$. Then $\Pp(A_N)\to1$ and
+\begin{equation}\label{eq:all}
+ \boxed{\displaystyle
+ \frac1N\log\E[ Z_\beta^{\,s}\one_{A_N}]=s p_N(\beta)+o(1)}
+\end{equation}
+uniformly on compact subsets of $(\beta,s)\in[0,\infty)\times\R$. For $s\ge0$ the larger event $\{D_+\le t_N\}$ suffices. More generally, the identity holds on any subset of the corresponding event with probability $e^{-o(N)}$.
+\end{corollary}
+
+\begin{proof}
+For the upper bound apply \eqref{eq:soft} at $|s|$, paying $|s|\beta t_N$. For the lower bound $F_\beta$ has Gaussian Lipschitz constant at most $C B/\sqrt N$, by differentiating the log trace. For each fixed $\delta>0$ the probability of $|F_\beta-p_N(\beta)|>\delta$ is at most $2e^{-c_B N\delta^2}$, uniformly on the stated interval. Intersect the event with its complement and then send $\delta$ to zero. Typicality follows from \eqref{eq:cost}.
+\end{proof}
+
+Here is a statistical interpretation. Let $P$ be the original disorder law, $a_N=N^{-1}\log\E Z_\beta$, and $\dd Q_\beta=Z_\beta e^{-Na_N}\dd P$. For either of the typical events in Corollary~\ref{co:test}, write $I_N=\one_{A_N}$. Then
+\begin{align}
+ -N^{-1}\log Q_\beta(A_N)&=a_N-p_N+o(1),\label{eq:gap}\\
+ N^{-1}\cH(P\circ I_N^{-1}\mid Q_\beta\circ I_N^{-1})
+   &=N^{-1}\cH(P\mid Q_\beta)+o(1)=a_N-p_N+o(1).\label{eq:bit}
+\end{align}
+Here $\cH$ denotes relative entropy. Indeed \eqref{eq:gap} follows from \eqref{eq:all}. The binary relative entropy is at least $-P(A_N)\log Q_\beta(A_N)-\log 2$ and at most the full relative entropy by the log-sum inequality. The gaps are bounded on compact temperature intervals by Gaussian concentration. This also proves optimality of the rate among all events of $P$-probability tending to one. A vanishing rate alone gives no conclusion about total variation distance.
+
+\section{A samplewise comparison}
+For a state $\rho$ with site means $x_i=\Tr\rho\Sop_i$ write
+\begin{equation*}
+ C_{ij}^{ab}=\Tr\rho(S_i^a-x_i^a)(S_j^b-x_j^b),\qquad i\ne j.
+\end{equation*}
+Put $\delta=N^{-1/4}$ and let $T_\beta(J,x)$ be the maximum of
+\begin{equation*}
+ N^{-1}\left(\mathcal S(\rho)+\beta\sum_{i<j}J_{ij}
+                       \sum_{a=1}^3 C_{ij}^{aa}\right),
+ \qquad \mathcal S(\rho)=-\Tr\rho\log\rho ,
+\end{equation*}
+at the exact means $x$ and under $\sum_{i\ne j,a,b}|C_{ij}^{ab}|^2\le N^2\delta^2$. Product states give feasibility. Define
+\begin{equation*}
+ R_\beta(\nu)=\E T_\beta(J,x)\quad(L_x=\nu),\qquad
+ U_\beta(J)=\max_{x\in\A^N}|T_\beta(J,x)-R_\beta(L_x)|.
+\end{equation*}
+In this section $R_\beta$ is a finite-volume deterministic quantity, well defined by permutation invariance. No limit or regularity of this function is needed.
+
+\begin{lemma}\label{le:pin}
+For every deterministic real symmetric zero-diagonal $J$,
+\begin{align*}
+ 0\le F_\beta(J)-\max_{x\in\A^N}\{T_\beta(J,x)+\beta h_J(x)/N\}
+ \le C(1+\beta\|J\|_{\op})(N^{-1/4}+\eta).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+The first bound follows by the Gibbs variational principle. For the other bound start with the Gibbs state and measure a uniform ordered sample without replacement of $k$ sites, with $k$ uniform on $0,\ldots,\ell-1$, $\ell=\lfloor N^{3/4}\rfloor$. We may assume $\ell+1\le N$, enlarging constants at bounded sizes. On each measured site use the six effects $(I\pm\sigma^a)/6$ with reported vector $\pm3\mathbf e_a/2$. Its expectation is the spin mean. On distinct sites products of coordinates recover spin products. Keep the conditional state on the other sites and put the trace state independently on the measured ones.
+
+To bound the correlations, consider the classical outcomes of this measurement on all sites and an independent random permutation. For each fixed permutation sum the conditional mutual informations between the first outcome and the next fresh outcome given the intervening $k$ outcomes, $0\le k<\ell$. By the chain rule the sum is at most $\log 6$. After permutation averaging the intervening sites have the pin distribution and the two distinguished sites form a uniform remaining ordered pair. Conditional joint outcome probabilities there coincide with those of the conditional state. The squared covariance of each pair of reported coordinates is at most a constant times this mutual information in conditional expectation, by the total variation bound of Pinsker. The expected sum of squared connected correlations is therefore at most $CN^2/\ell$.
+
+For fixed measured sites the average conditional state on the rest is its original marginal. Entropy subadditivity and the bound of $k\log 6$ on the entropy of the outcome show that the expected entropy loss is at most $k(\log 2+\log 6)$. Every energy term survives in expectation with factor $(N-k)(N-k-1)/(N(N-1))$ after averaging the sites at fixed $k$. The absolute original energy is at most $3N\|J\|_{\op}/8$ since $(\Tr\rho V_{ij})_{ij}$ with diagonal $3/4$ is a Gram matrix. Upon failure of the correlation constraint replace the whole state by the trace state. The extra normalized loss is at most $C(1+\beta\|J\|_{\op})/(\ell\delta^2)$ by Markov's inequality.
+
+Finally for the means of each remaining state choose $y_i\in\A$ within $\eta/4$ of $(1-\eta)x_i$. Independently replace each site with probability $\eta$ by a state of mean $z_i=(y_i-(1-\eta)x_i)/\eta$. Use the mixture over replacements. The new means are $y_i$ and the off-site connected correlations are multiplied by $(1-\eta)^2$. By concavity and subadditivity the entropy loss is at most $\eta N\log 2$. The pair expectations become $(1-\eta)^2\Tr\rho V_{ij}+\eta(1-\eta)(x_i\cdot z_j+z_i\cdot x_j)+\eta^2z_i\cdot z_j$. The Gram bound and Cauchy--Schwarz give energy loss at most $C\eta N\|J\|_{\op}$. Taking the best admissible state above the average proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The number of possible empirical laws is at most $(N+1)^{|\A|}$. Each $M_J(\nu)$ is $C/\sqrt N$-Lipschitz in the standard normals. The Gaussian maximal bound gives
+\begin{equation*}
+ \E D\le C\sqrt{(1+|\A|\log(N+1))/N}\le C b_u .
+\end{equation*}
+The second inequality uses $N\ge u$ and monotonicity of $\log(N+1)/N$. Each $T_\beta(J,x)$ is $C\beta\delta/\sqrt N$-Lipschitz by the cap and Cauchy--Schwarz. There are $|\A|^N$ lists. Thus
+\begin{equation*}
+ \E U_\beta\le C B\delta\sqrt{\log(2|\A|)},\qquad
+ \operatorname{Lip}_g U_\beta\le C B\delta/\sqrt N .
+\end{equation*}
+Also $\E\|J\|_{\op}\le C$ by testing the quadratic form on a $1/4$-net of the unit sphere and $\operatorname{Lip}_g\|J\|_{\op}\le\sqrt{2/N}$.
+
+Set $m_\beta=\max_\nu\{R_\beta(\nu)+\beta e_N(\nu)\}$ and
+$W_\beta=U_\beta+C(1+\beta\|J\|_{\op})(N^{-1/4}+\eta)$, with the constant of Lemma~\ref{le:pin}. The pointwise estimate is
+\begin{equation}\label{eq:sandwich}
+ m_\beta-\beta D_- - W_\beta\le F_\beta(J)
+ \le m_\beta+\beta D_++ W_\beta .
+\end{equation}
+Consequently $|m_\beta-p_N|\le C_B b_u$. Moreover $\E W_\beta\le C_B b_u$ and $\operatorname{Lip}_g W_\beta\le C_B\eta/\sqrt N$. Exponentiating the upper estimate for $\zeta F_\beta-\beta D_\zeta$ costs at most $s\E W_\beta+C_Bs^2\eta^2$ per site beyond $s\zeta m_\beta$ by Gaussian concentration. The reverse bound follows from Jensen and \eqref{eq:cost}. This gives \eqref{eq:soft}.
+
+For \eqref{eq:super} use a mesh of width $1/N$ in $[0,B]$. At each mesh point the bound for $W_\beta$ gives probability at most $2\exp(-c_{B,t}N/\eta^2)$ for sufficiently large $N$. The Lipschitz constants in $\beta$ of $F_\beta$, $p_N$ and $\beta D_\zeta$ sum to at most $C(1+\|J\|_{\op})$. The probability that $\|J\|_{\op}>\sqrt N$ is at most $2e^{-c N^2}$ for large $N$. This proves the uniform assertion.
+\end{proof}
+
+In particular the comparison is stable under entropy perturbations. For any disorder law $P'$ with $\cH(P'\mid P)\le cN$, the entropy inequality and the bound for $W_\beta$ give
+\begin{equation*}
+ \E_{P'}\big(\zeta(F_\beta-p_N)-\beta D_\zeta\big)_+
+ \le C_B(b_u+\sqrt c\,\eta).
+\end{equation*}
+Indeed the positive part is bounded by $W_\beta+|m_\beta-p_N|$ and the centered variable $W_\beta$ has a Gaussian moment bound. Thus an extensive change of pressure under such a tilt requires a corresponding change of some classical maximum.
+
+\section{A joint comparison with sparse disorder}
+Let $G$ be a $d$-regular multigraph, counting loops twice. Let $W_G$ be the adjacency matrix divided by $d$, so the row sums are one. Suppose that for a fixed $C_0$,
+\begin{equation}\label{eq:cut}
+ \|W_G-\one\one^{\mathsf T}/N\|_{\cut}\le C_0/\sqrt d,\qquad
+ \|B\|_{\cut}=\frac1N\max_{v_i,w_j=\pm1}\left|\sum_{ij} B_{ij}v_iw_j\right|.
+\end{equation}
+For even $d=2r$ such graphs at every size are obtained by superposing $r$ permutations and dropping orientations. Indeed for fixed signs the directed sum centered at its mean has moment generating function bounded by $\exp(2rNt^2)$ by revealing images successively, since swapping two images changes the sum by at most four. A union bound over $4^N$ choices proves existence with absolute $C_0$ and the undirected estimate follows by symmetrization.
+
+Use independent fair signs on edge copies, $J_{ij}=d^{-1/2}\sum_{e:ij}\epsilon_e$ for $i<j$, and zero diagonal. Denote this expectation by $\E_G$. Set $u=\min(N,d)\ge2$ and
+\begin{equation*}
+ b'_u=u^{-1/5}\log(2u),\qquad r_{N,d}= b'_u+1/\log(2d).
+\end{equation*}
+
+\begin{theorem}\label{th:sparse}
+On graphs satisfying \eqref{eq:cut}, uniformly for $0\le\beta\le B$, $0\le s\le L$,
+\begin{align}
+ \E_G D&\le C b'_u,\qquad |\E_G F_\beta-p_N(\beta)|\le C_B r_{N,d},\label{eq:sparsemean}\\
+ \left|\frac1N\log\E_G\exp\{sN(\zeta F_\beta-\beta D_\zeta)\}
+           -s\zeta p_N(\beta)\right|&\le C_{B,L}r_{N,d} .\label{eq:sparseexp}
+\end{align}
+Constants here may also depend on $C_0$. Corollary~\ref{co:test} holds with $\E_G$ and the same dense $p_N$ as $u\to\infty$, taking $t_u=u^{-1/10}$. The conclusion \eqref{eq:super} also holds for these joint limits.
+\end{theorem}
+
+\begin{proof}
+We give details for the tilted comparison, since comparing the means of log traces would not suffice. Set $\gamma=u^{1/5}$. Define
+\begin{equation*}
+ M_J^\gamma(\nu)=\frac1{N\gamma}\log\sum_{L_x=\nu}e^{\gamma h_J(x)},
+ \qquad D_\zeta^\gamma=\frac1{N\gamma}\log\sum_\nu
+       \exp\big\{N\gamma\zeta(M_J^\gamma(\nu)-e_N(\nu))\big\}.
+\end{equation*}
+The absolute smoothing error for $D_\zeta$ is at most $2\log|\A|/\gamma$. We compare $N^{-1}\log\E e^Y$ for
+\begin{equation*}
+ Y=s(\zeta\log Z_\beta-\beta ND_\zeta^\gamma).
+\end{equation*}
+Expectations in the comparison refer to the indicated disorder. First take independent centered Gaussian $J_{ij}$ with off-diagonal variances on the segment joining $\one\one^{\mathsf T}/N$ to $W_G$, with difference matrix $\Delta$. A prime denotes differentiation in a single coupling $J_{ij}$. The derivative of the normalized log expectation along the segment is
+\begin{equation}\label{eq:heat}
+ \frac1{2N}\sum_{i<j}\Delta_{ij}
+ \frac{\E e^Y(Y''+(Y')^2)}{\E e^Y}.
+\end{equation}
+The expectation in the numerator includes the entire product. To describe the classical derivatives draw $\nu$ with the outer exponential weights and then $x$ with the inner ones. Write $a_{ij}=x_i\cdot x_j$, $b_{ij}(\nu)=\E[a_{ij}\mid\nu]$, and use angle brackets for these classical expectations at fixed $J$. Then
+\begin{align*}
+ (ND_\zeta^\gamma)'&=\zeta\av{a_{ij}},\\
+ (ND_\zeta^\gamma)''&=\gamma\zeta\av{\Var(a_{ij}\mid\nu)}
+                   +\gamma\Var(b_{ij}(\nu)).
+\end{align*}
+For $\rho=e^{\beta H_J}/Z_\beta$, put $f_{ij}=\Tr\rho V_{ij}$ and
+\begin{equation*}
+ B_{ij}=\int_0^1\Tr(\rho^{1-v}V_{ij}\rho^vV_{ij})\,\dd v .
+\end{equation*}
+The derivatives of the log trace are $\beta f_{ij}$ and $\beta^2(B_{ij}-f_{ij}^2)$.
+
+Apart from $B_{ij}$ all terms in \eqref{eq:heat} are linear combinations of Gram matrices with bounded diagonals and coefficient sum at most $C_{B,L}(1+\gamma)$. Indeed $f$ is the Gram matrix of $(S_i^a\sqrt\rho)_a$, and tensor products implement entrywise products. Conditional averages and mixtures preserve the Gram property. Any Gram matrix $A$ with diagonal at most one satisfies
+\begin{equation}\label{eq:gram}
+ \left|\sum_{ij}\Delta_{ij} A_{ij}\right|\le\sinh(\pi/2)N\|\Delta\|_{\cut}.
+\end{equation}
+To see this use unit vectors, padding on two sides with mutually orthogonal extra coordinates, and take real parts if needed. The expected product of signs of Gaussian projections is $2/\pi$ times the arcsine of the inner product, by angular symmetry. Invert by the power series for sine, using independent projections for powers. Removing the diagonal costs at most $N\|\Delta\|_{\cut}$ since $\sum_i|\Delta_{ii}|$ is bounded by this quantity by testing random signs $v_i$ and $w_i=v_i\operatorname{sign}\Delta_{ii}$.
+
+For $B$ a deterministic Fourier estimate is important because the disorder has been tilted. In an eigenbasis of $\rho$, the coefficient of $|(V_{ij})_{kl}|^2$ is the logarithmic mean of the eigenvalues $p_k,p_l$. Write this as $\sqrt{p_kp_l}\,L(\log(p_k/p_l))$ with $L(w)=\int_{-1/2}^{1/2}e^{vw}\,\dd v$. Multiply $L$ by a fixed smooth even cutoff rescaled to equal one on $[-R,R]$ and zero outside $[-3R/2,3R/2]$, $R\ge1$, between zero and one. The resulting function has a Fourier representation with total variation at most $Ce^R$, by bounding the $L^1$ norms of the function and its second derivative by $CR e^{3R/4}$. At frequency $z$ the matrix is
+\begin{equation*}
+ \Tr(\rho^{1/2+\mathrm i z}V_{ij}\rho^{1/2-\mathrm i z}V_{ij})
+ =\sum_{a,b}\av{S_i^a X S_i^b,S_j^a X S_j^b}_{\rm HS},
+ \qquad X=\rho^{1/2-\mathrm i z}.
+\end{equation*}
+This equality is used off the diagonal. The squared vector norms are $9/16$. The discarded logarithmic mean is at most $(p_k+p_l)/R$ on its support, so the error per pair is at most $2/R$. Since $\sum_{ij}|\Delta_{ij}|\le2N$, the derivative in \eqref{eq:heat} is bounded in absolute value by
+\begin{equation}\label{eq:jointcost}
+ C_{B,L}\big((1+\gamma+e^R)\|\Delta\|_{\cut}+1/R\big).
+\end{equation}
+All these estimates hold before taking the tilted average. Use $R=\max(1,\tfrac14\log d)$.
+
+For the replacement of each independent Gaussian edge copy by a sign fix all other couplings and write $v$ for its additive contribution to $J_{ij}$. For $1\le k\le4$,
+\begin{equation*}
+ |\partial_v^k Y|\le C_{B,L}(1+\gamma)^{k-1},\qquad
+ |\partial_v^4 e^Y|\le C_{B,L}(1+\gamma)^3 e^Y.
+\end{equation*}
+Indeed the derivatives of the trace divided by the trace are bounded by $(\beta\|V_{ij}\|)^k$ by ordered integration and Schatten H\"older. For the two classical sums, the derivatives of $N M_J^\gamma$ are bounded by $C_k\gamma^{k-1}$ by boundedness of $a_{ij}$. Applying the log derivative rule again to the outer sum gives the same orders, since each derivative of its exponent of order $j$ costs at most $C_j\gamma^j$. In particular $|Y(v)-Y(0)|\le C_{B,L}|v|$. Taylor expansion through degree three, for $v=g/\sqrt d$ and $v=\epsilon/\sqrt d$, gives a difference in the two conditional expectations of $e^Y$ at most $C_{B,L}e^{Y(0)}(1+\gamma)^3/d^2$. Both expectations are bounded below by $c_{B,L}e^{Y(0)}$. Thus after integrating the other couplings the difference of the logarithms is at most $C_{B,L}(1+\gamma)^3/d^2$. Summing over at most $Nd/2$ copies and dividing by $N$ proves \eqref{eq:sparseexp} by \eqref{eq:soft} and the smoothing estimate.
+
+For the ordinary mean of $F_\beta$ use the same interpolation without the tilt or gradient square, and the fourth derivative of the log trace for replacement. For $\E_G D_\zeta^\gamma$ only the classical Gram terms occur, giving cost $C\gamma\|\Delta\|_{\cut}+C(1+\gamma)^3/d$. Since $D\le D_++D_-$ this proves \eqref{eq:sparsemean}. Changing one sign changes $F_\beta$ by at most $C B/(N\sqrt d)$, giving the exponential concentration used in Corollary~\ref{co:test} by bounded differences. The two-sided soft estimate follows from $D\ge D_\zeta$ and Jensen. For \eqref{eq:super} first take each fixed $s$ in \eqref{eq:sparseexp}, then send $s$ to infinity. A mesh of width $1/N$ suffices as before. To bound the Lipschitz constants in $\beta$ directly, $\|H_J\|_{\op}/N$ is bounded in mean by \eqref{eq:sparsemean} at $\beta=1$ and sign symmetry, and has bounded differences with variance proxy $C/N$. The same holds for $\max_{x\in\A^N}|h_J(x)|/N$ since product states give these energies. Thus the probability that the constants exceed $\sqrt N$ is superexponentially small.
+\end{proof}
+
+\section{One event using independent classical reference samples}
+Take $k\ge1$ independent fair signings on $G$, separate from the signing to be tested, and form their classical maxima $M_1,\ldots,M_k$ as in \eqref{eq:M}. Put $\bar M=k^{-1}\sum_l M_l$. For a candidate signing $\epsilon$ set
+\begin{equation*}
+ \Lambda(\epsilon)=\frac1{4\sqrt d}\sum_{e\ {\rm nonloop}}\epsilon_e+
+                   \frac1{2\sqrt d}\sum_{e\ {\rm loop}}\epsilon_e .
+\end{equation*}
+With $t=u^{-1/10}$ the acceptance rule is
+\begin{equation}\label{eq:rule}
+ \mathcal A_k=\left\{
+  |\Lambda|/N\le t,\qquad
+  M_J(\nu)\le\bar M(\nu)+t\ \text{for every empirical law on the net}
+              \right\}.
+\end{equation}
+All the input to this rule consists of signs, a graph and classical vectors. It requires neither $e_N$ nor $\beta$. Even though the signings are independent before testing, integrating over references can favor atypically high reference values. The $1/k$ below pays for that effect.
+
+\begin{lemma}\label{le:ref}
+For all sufficiently large $u$ and uniformly over $k\ge1$ and $\beta\in[0,B]$, with expectation over the candidate and reference signings all fair and independent,
+\begin{equation}\label{eq:ref}
+ \left|\frac1N\log\E_G\big[Z_\beta(J)e^{\beta\Lambda}\one_{\mathcal A_k}\big]
+       -p_N(\beta)\right|
+ \le C_B\big(r_{N,d}+t+1/k\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $X=k^{-1}\sum_{l=1}^k D_+(J_l)$ for the references. Its expectation is at most $C b'_u$. A change of one reference sign changes it by at most $1/(2kN\sqrt d)$. By the bounded differences moment bound,
+\begin{equation*}
+ N^{-1}\log\E_G e^{N\beta X}\le C_B(b'_u+1/k).
+\end{equation*}
+On $\mathcal A_k$, $D_+(J)\le X+t$. Use
+\begin{equation*}
+ Z_\beta e^{\beta\Lambda}\one_{\mathcal A_k}
+ \le \exp\{N(F_\beta-\beta D_+)\}\exp\{N\beta(X+2t)\},
+\end{equation*}
+then independence and \eqref{eq:sparseexp}. For the lower bound $\mathcal A_k$ has probability tending to one uniformly in $k$, by Markov applied to $D(J)+k^{-1}\sum_l D(J_l)$ and $\E_G\Lambda^2\le N/8$. Intersect it with $F_\beta\ge\E_G F_\beta-t$ using bounded differences. The intersection has probability at least $1/2$ for large $u$. Now apply \eqref{eq:sparsemean} and the lower scalar bound.
+\end{proof}
+
+For the experiment put $b=Nd/2$, partition the edge copies into at most $2d$ matchings by greedy coloring, and fix an even $m\ge2$ with $m\ge8B\sqrt d$. Starting with the trace state, measure each edge using the two Kraus operators
+\begin{equation*}
+ M_{e,\pm}=(2\cosh\theta)^{-1/2}e^{\pm\theta U_e/2},\qquad
+ \theta=\beta/(2m\sqrt d),
+\end{equation*}
+where $U_e$ exchanges its endpoints and is the identity on a loop. The labels are visited by taking the matchings in forward and then reverse order, repeating this pair of passes $m/2$ times. The outcome law is denoted by $Q$. Independently generate the $k$ classical references. Let $\mathcal E_k$ be the event that each edge gives the same sign on all $m$ visits and the resulting signing passes \eqref{eq:rule}. Write $\Pi_{G,m,k}(\beta)$ for its probability including the randomness of the references.
+
+\begin{theorem}\label{th:prob}
+With the assumptions above, for all sufficiently large $u$,
+\begin{align}
+ \left|p_N(\beta)-c_{d,m}(\beta)-\frac1N\log\Pi_{G,m,k}(\beta)\right|
+ &\le C_B\left(r_{N,d}+u^{-1/10}+\frac1k+\frac{d^{3/2}}{m^2}\right),\label{eq:prob}\\
+ c_{d,m}(\beta)&=\log2+\frac d2\big((m-1)\log2+m\log\cosh\theta\big).\nonumber
+\end{align}
+Consequently at any fixed accuracy the degree, number of references and measurement depth can be chosen independently of $N$ for all sufficiently large $N$.
+\end{theorem}
+
+\begin{proof}
+For clarity we recall the operator estimate of \textup{[\BookPlace{O057}{O057}]}. Put $H'=\sum_e\epsilon_e U_e/(2\sqrt d)=H_J+\Lambda I$, write $H'=\sum_{l=1}^q H_l$ by matching and form
+\begin{equation*}
+ S_h=e^{hH_1/2}\cdots e^{hH_q/2}e^{hH_q/2}\cdots e^{hH_1/2}.
+\end{equation*}
+For $h=\beta/m$ one has $\|\log S_h-hH'\|_{\op}\le1000 N h^3 d^{3/2}$. Here is a short derivation. The palindrome $T_v=e^{-vH'/2}S_v e^{-vH'/2}=\prod_l e^{vA_l}$ has $\sum_l A_l=0$. For each factor take $a_l$ equal to the maximum over vertices of the sum of norms of incident terms in $A_l$. Then $a=\sum_l a_l\le2\sqrt d$. In the expansion of $T'_v T_v^{-1}$ as the sum of the $A_l$ conjugated by preceding factors, the first two coefficients vanish by the zero sum and reversal. A sequence of $n$ commutators on $A_l$ has norm at most $Na_l2^n(n+1)!\prod_j a_{i_j}$ since each step touches the support and grows it by at most one. The degree $n$ terms are therefore bounded by $Na(n+1)(2av)^n$. For $2av\le1/2$ summing from $n=2$ gives $32Na^3v^2$. Integrate the derivative of $\log\|T_v w\|$ for each nonzero vector $w$. Positivity of $T_h$ gives $e^{-z}I\preceq T_h\preceq e^z I$ with $z=32Na^3h^3/3$. Conjugate and use operator monotonicity of the logarithm.
+
+The probability of the repeated record of a given signing is $2^{-N}(2\cosh\theta)^{-mb}\Tr S_h^m$ by the palindrome. Summing over signings, which contributes the factor $2^b$ when replacing the sum by a fair average, gives the exact identity
+\begin{equation*}
+ c_{d,m}(\beta)+N^{-1}\log\Pi_{G,m,k}(\beta)
+ =N^{-1}\log\E_G[\one_{\mathcal A_k}\Tr S_h^m].
+\end{equation*}
+The pointwise log trace comparison costs at most $1000\beta^3 d^{3/2}/m^2$ per site. Apply Lemma~\ref{le:ref}. The scalar $\Lambda$ averages to zero in a quenched log trace, but dropping it inside this exponential average would have required a separate argument.
+\end{proof}
+
+For example one can take $d=2\lceil\log(2+N)\rceil$, $k=d$, $m=2\lceil d+4B\sqrt d\rceil$. Then $c_{d,m}+N^{-1}\log\Pi_{G,m,k}$ has exactly the same upper and lower limits as $p_N$. If the thermodynamic limit holds, this gives its value as an ordinary limit of event rates with the displayed correction. The measurement depth refers to generating the raw record. The acceptance step uses global classical optimizations and the event can be exponentially unlikely. Neither a two-sided rate for the limit in $N$ nor a size-independent variational evaluation of this probability follows from \eqref{eq:prob}.
+
+
+\end{document}

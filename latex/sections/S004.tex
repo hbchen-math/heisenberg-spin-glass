@@ -1,0 +1,329 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\spin}{\boldsymbol S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\I}{\mathrm i}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\diag}{diag}
+\numberwithin{equation}{section}
+\raggedbottom
+\title[Haar averaging in the Heisenberg glass]{Spherical integrals and a strict gap for Haar averaging in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{S004}\par\smallskip
+{\raggedright\Large\bfseries Spherical integrals and a strict gap for Haar averaging in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Fix the eigenvalues of the coupling matrix at semicircle quantiles. Haar averaging the log partition function gives the correct quenched pressure at every temperature. Taking the log after Haar averaging gives the same limit through the Gaussian annealing transition but a strictly larger lower limit for all $\beta\ge500000$, with no claim of an optimal threshold. We identify the zero-temperature discrepancy by two variational problems with a common quantum term. The angular integral for a fixed spin profile is an explicit spherical integral of rank at most three. A separate entropy cost describes the angular probability of approaching the upper edge over all profiles. We use the prescribed-means theorem and its simultaneous stability and field selection from this work.
+\par\endgroup\smallskip
+
+
+\section{The two angular averages}\label{sec:statement}
+
+Let $n\ge3$, $\spin=\s/2$ for the Pauli matrices, $V_{ij}=\spin_i\cdot\spin_j$ and
+\begin{equation*}
+ H(W)=\sum_{i<j}W_{ij}V_{ij},\qquad Z_\beta(W)=\Tr e^{\beta H(W)},\qquad
+ F_\beta(W)=n^{-1}\log Z_\beta(W).
+\end{equation*}
+Let $J$ be GOE with independent upper triangular entries of variance $1/n$ off the diagonal and $2/n$ on the diagonal. This gives precisely one real Gaussian per pair in $H(J)$. Write $p(\beta)=\lim_n\E F_\beta(J)$ as in \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}. Put $\Lambda_n=\diag(\lambda_1,\ldots,\lambda_n)$ in decreasing order, with $\lambda_i$ the $(1-(i-1/2)/n)$-quantile of the standard semicircle $\gamma$ on $[-2,2]$. For normalized Haar $O$ on the real orthogonal group write
+\begin{equation*}
+ W=O\Lambda_n O^\top,\qquad
+ q_n(\beta)=\E_O F_\beta(W),\qquad
+ a_n(\beta)=n^{-1}\log\E_O Z_\beta(W).
+\end{equation*}
+For the reflection in \textup{[\BookPlace{N019}{N019}]}, $q_n$ is the natural quenched comparison. The scalar integral $a_n$ places the logarithm outside the full angular average.
+
+We use the following data from \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2 and Section 4.10]}. For $K$ the closed ball of radius $1/2$ in $\R^3$, write $L_x=n^{-1}\sum_i\delta_{x_i}$, and view $x\in K^n$ also as the matrix with rows $x_i^\top$. At $\nu\in\cP(K)$ put
+\begin{equation*}
+ D_\nu=\int zz^\top\,\nu(\mathrm dz),\qquad d(\nu)=\tr D_\nu,\qquad
+ e(\nu)=\lim_{L_x\to\nu}\frac1{2n}\E\max_{L_y=L_x}\tr(y^\top J y),
+\end{equation*}
+where the limit is along arbitrary deterministic lists as $n\to\infty$. The diagonal of $J$ contributes $o(1)$. Let $R_\beta(\nu)$ be the limiting constrained pressure for the centered spins, defined in Section~\ref{sec:comparison}, and $e^{\rm c}(\nu)=\lim_{\beta\to\infty}R_\beta(\nu)/\beta$. These functions are continuous and
+\begin{equation}\label{eq:tl}
+ p(\beta)=\max_\nu\{R_\beta(\nu)+\beta e(\nu)\},\qquad
+ 0\le R_\beta(\nu)-\beta e^{\rm c}(\nu)\le\log2.
+\end{equation}
+Define
+\begin{equation*}
+ \Phi(t)=
+ \begin{cases}
+ t^2/4,&0\le t\le1,\\
+ t-\tfrac12\log t-\tfrac34,& t\ge1 ,
+ \end{cases}
+ \qquad
+ U_\beta=\max_{\nu}\{R_\beta(\nu)+\beta d(\nu)\}.
+\end{equation*}
+The notation $\tr\Phi(\beta D_\nu)$ denotes the sum over its three spectral arguments.
+
+\begin{theorem}\label{thm:main}
+For all $\beta\ge0$, $q_n(\beta)\to p(\beta)$ and
+\begin{equation}\label{eq:bounds}
+ \max_\nu\{R_\beta(\nu)+\tr\Phi(\beta D_\nu)\}
+ \le\liminf_n a_n(\beta)\le\limsup_n a_n(\beta)\le U_\beta.
+\end{equation}
+Under \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}, $a_n(\beta)\to p(\beta)$ for $\beta\le\beta_c$. With the additional prescribed-law selection in \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section 4.13]} and the one-spin transform input of \textup{[\BookPlace{P036-s2}{P036}, Section 2]}, for every $\beta\ge500000$,
+\begin{equation}\label{eq:strict}
+ \liminf_n a_n(\beta)-p(\beta)\ge
+ \beta c_*-\tfrac94-\tfrac32\log(\beta/12)>0,\qquad
+ c_*=\tfrac12\E\left(\frac{|Z|}{\sqrt{40}}-\tfrac12\right)_+^2,
+\end{equation}
+where $Z$ is a standard three-dimensional Gaussian. Moreover,
+\begin{align}
+ \lim_{\beta\to\infty}\frac{\limsup_n a_n(\beta)}{\beta}
+ &=\lim_{\beta\to\infty}\frac{\liminf_n a_n(\beta)}{\beta}
+ =\max_\nu\{e^{\rm c}(\nu)+d(\nu)\}\nonumber\\
+ &\ge c_*+\max_\nu\{e^{\rm c}(\nu)+e(\nu)\}
+ = c_*+\lim_{\beta\to\infty}\frac{p(\beta)}{\beta} .\label{eq:ground}
+\end{align}
+\end{theorem}
+
+The conclusions hold for any deterministic spectra at vanishing uniform distance from the indicated quantiles. The lower bound in \eqref{eq:bounds} evaluates the spherical integral of a fixed classical list. The remaining difference involves optimizing the list \emph{inside} the integral. Section~\ref{sec:endpoint} gives an entropy formula for the upper edge. No assertion of existence of $\lim_n a_n$ at arbitrary finite $\beta$ is needed here.
+
+\section{Reduction at a fixed spectrum}\label{sec:comparison}
+
+Include the diagonal temporarily by using
+\begin{equation*}
+ F_\beta^+(W)=F_\beta(W)+\frac{3\beta}{8n}\tr W,\qquad
+ h_W(x)=\frac1{2n}\tr(x^\top W x).
+\end{equation*}
+Indeed $\spin_i\cdot\spin_i=3I/4$. For a state $\rho$ with means $x_i$ write $Y_i=\spin_i-x_i I$ and $c_{ij}^{ab}=\Tr(\rho Y_i^aY_j^b)$ for $i\ne j$. Define
+\begin{equation*}
+ T_\beta(W,x)=\max_{\rho}\left\{n^{-1}\cS(\rho)
+ +\frac{\beta}{2n}\sum_{i,j} W_{ij}\Tr(\rho\, Y_i\cdot Y_j)\right\},
+\end{equation*}
+with von Neumann entropy $\cS$ and the constraints $\Tr\rho\,\spin_i=x_i$, $\sum_{i\ne j,a,b}|c_{ij}^{ab}|^2\le n^2/\log^2 n$. Products give feasibility. Thus $R_\beta(\nu)$ is $\lim_{L_x\to\nu}\E T_\beta(J,x)$, since the extra diagonal term at prescribed means is deterministic given the diagonal. Both $F_\beta^+$ and $T_\beta(\cdot,x)$ are $3\beta/8$-Lipschitz in operator norm. This follows from the Gibbs variational principle and positivity of the real symmetric spin Gram matrices, of trace at most $3n/4$ also after centering.
+
+By the semicircle and edge laws for GOE, the ordered eigenvalues of $J$ differ from $\Lambda_n$ by $o(1)$ in maximum norm in probability. Indeed the quantile function is continuous on the closed unit interval. A Gaussian net estimate gives uniform integrability of the norm. The eigenvectors can be taken Haar independent of the eigenvalues. The operator norm comparison proves $q_n(\beta)\to p(\beta)$. On the event of maximum distance at most $\epsilon$, the same comparison gives
+\begin{equation*}
+ \E Z_\beta(J)\ge\PP(\text{event})\,e^{-3n\beta\epsilon/4}\E_O Z_\beta(W)
+\end{equation*}
+by subtracting the diagonal term. Taking limits, then $\epsilon\downarrow0$, gives the asserted high-temperature identity by \textup{[\BookPlace{P221}{P221}]} and Jensen.
+
+\begin{lemma}\label{lem:angular}
+With $A_\beta(W)=\max_{x\in K^n}\{R_\beta(L_x)+\beta h_W(x)\}$, for every fixed $\beta>0$ and $\epsilon>0$,
+\begin{equation}\label{eq:super}
+ \limsup_n \frac1n\log\PP_O(|F_\beta(W)-A_\beta(W)|>\epsilon)=-\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem 4.1.2 and Lemma 4.2.1]}, $\E\sup_x|T_\beta(J,x)-R_\beta(L_x)|=o(1)$, including the harmless diagonal contribution. As a function of independent standard Gaussians the supremum is Lipschitz with constant $C\beta/(\sqrt n\log n)$ by the correlation cap, with an additional $O(\beta/n)$ for the diagonal. Hence its upper tail at every fixed positive threshold is superexponentially small at speed $n$. The same conclusion holds for $W$ by restricting to the independent event of eigenvalue closeness above, choosing a sufficiently small fixed distance. This step does not require the eigenvalues themselves to concentrate superexponentially.
+
+The Gibbs variational principle gives $F_\beta^+(W)\ge\sup_x\{T_\beta(W,x)+\beta h_W(x)\}$. For the reverse bound up to $o(1)$ use the pinning proof of \textup{[\BookPlace{O031-s2}{O031}, Section 2]}. We recall the estimates to specify the cap. Measure a uniform sample without replacement of a uniform number of sites between zero and $\lfloor n^{3/4}\rfloor-1$ by the six effects $(I\pm\sigma^a)/6$, $a=1,2,3$. Keep the conditional state on the rest and replace the measured sites by independent trace states. The entropy loss on average is at most $n^{3/4}\log12$ by subadditivity and the entropy of the record. The expected off-diagonal energy retains the proportion of pairs not sampled, so the normalized loss is $O_\beta(n^{-1/4})$ since $\|W\|_{\op}\le2$. The diagonal energy is unchanged. Conditional mutual information and the bounded readout $\pm3\mathbf e_a/2$ give $\E\sum_{i\ne j,a,b}|c_{ij}^{ab}|^2\le Cn^2/n^{3/4}$, by the chain rule over the random sample as in the cited proof. The cap therefore fails with probability $O(n^{-3/4}\log^2 n)$. Replacing the state on failures by the trace state costs $o(1)$ per site. Every retained state contributes at most the indicated supremum with its own means. The diagonal shift vanishes since $\tr\Lambda_n=0$. This proves \eqref{eq:super}.
+\end{proof}
+
+In particular the normalized log moment of $\exp(nF_\beta)$ of any fixed positive order changes by $o(1)$ on replacing $F_\beta$ by $A_\beta$. Indeed both are uniformly bounded at fixed $\beta$, and off the exceptional set the log error per spin is at most $\epsilon$ times that order. Since $h_W(x)\le d(L_x)$, this proves the upper bound in \eqref{eq:bounds}.
+
+\section{A rank-three spherical integral}\label{sec:spherical}
+
+\begin{lemma}\label{lem:spherical}
+For every deterministic sequence $L_x\to\nu$,
+\begin{equation*}
+ \lim_n n^{-1}\log\E_O\exp(n\beta h_W(x))=\tr\Phi(\beta D_\nu).
+\end{equation*}
+\end{lemma}
+\begin{proof}
+This is the semicircular case of the finite-rank spherical integral, cf.\ \cite{GH}. We give the details for this normalization. Diagonalize $x^\top x/n$. The exponent becomes $n\sum_{a=1}^3 t_a v_a^\top\Lambda_n v_a/2$ where $t_a$ are the eigenvalues of $\beta D_{L_x}$ and $(v_a)$ is a Haar orthonormal frame, completed arbitrarily in law at zero weights. Exposing the vectors successively gives, conditionally, the uniform sphere in the orthogonal complement. Every compression by codimension at most two has eigenvalues between the corresponding and the twice shifted quantiles by interlacing. Its spectrum therefore differs uniformly by $o(1)$ from the quantiles at the compressed dimension. Replacing the size factor $n$ by the compressed dimension and $t_a$ by its limit costs $o(n)$ in the exponent, uniformly. Hence it suffices to prove the rank-one result for a uniform unit vector $v$ and parameter $t\ge0$.
+
+Divide $[-2,2]$ into finitely many intervals with mesh $\eta$, representatives $\xi_j$ and positive semicircle masses $\gamma_j$. The squared lengths $q_j$ of the coordinate blocks of $v$ have a Dirichlet distribution with parameters $n_j/2$, $n_j/n\to\gamma_j$. Stirling's formula and the Laplace principle in this finite simplex give the normalized log integral, up to $t\eta/2+o_n(1)$, as
+\begin{equation*}
+ \frac12\sup_q\left(t\sum_j\xi_j q_j+\sum_j\gamma_j\log(q_j/\gamma_j)\right).
+\end{equation*}
+Indeed the log densities divided by $n$ converge uniformly on compact subsets of the interior and tend uniformly to $-\infty$ as the distance to the boundary decreases and $n$ grows. For $b>2t$ apply $\log w\le w-1$ to $(b-t\xi_j)q_j/\gamma_j$ and let the mesh tend to zero. The upper bound becomes
+\begin{equation*}
+ I_t(b)=\tfrac12\left(b-1-\int\log(b-tz)\,\gamma(\mathrm dz)\right).
+\end{equation*}
+Take $b=1+t^2$ for $0\le t\le1$ and $b=2t$ otherwise, allowing limits from above. Then $m=\int (b-tz)^{-1}\,\gamma(\mathrm dz)$ is $1$ or $1/t$, respectively, by the semicircle Stieltjes transform. Use as trial $q_j$ the masses of $\gamma(\mathrm dz)/(b-tz)+(1-m)\delta_2(\mathrm dz)$. The linear term tends to $b-1$ and Jensen gives a logarithmic term at least $-\int\log(b-tz)\,\gamma(\mathrm dz)$. This proves equality. Direct differentiation of $I_t(b(t))$ gives $t/2$ for $t<1$ and $1-1/(2t)$ for $t>1$. Its value at zero is zero, so the result is $\Phi(t)$.
+\end{proof}
+
+Applying the lemma to any one list in Lemma~\ref{lem:angular} proves the lower bound in \eqref{eq:bounds}. Since $\psi(t)=t-\Phi(t)$ is increasing and concave and $d(\nu)\le1/4$, we obtain
+\begin{equation}\label{eq:cost}
+ 0\le U_\beta-\liminf_n a_n(\beta)\le 3\psi(\beta/12).
+\end{equation}
+The error is $O(\log(2+\beta))$. Combined with \eqref{eq:tl} this gives both variational identities in \eqref{eq:ground}.
+
+\section{Loss of classical energy on a typical orbit}
+
+\begin{lemma}\label{lem:loss}
+For every $\nu$,
+\begin{equation*}
+ e(\nu)\le d(\nu)-\frac12\E\big(|D_\nu^{1/2} Z|-\tfrac12\big)_+^2
+ \le d(\nu)-\frac12\E\big(\sqrt{d(\nu)/3}\,|Z|-\tfrac12\big)_+^2 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+On the permutations $x$ of one given list, use $D=x^\top x/n$, $R=x^\top y/n$ and independent standard three-dimensional Gaussians $Z_i$. Compare
+\begin{equation*}
+ X_x=\tfrac12\tr(x^\top Jx),\qquad Y_x=\sum_i Z_i^\top D^{1/2}x_i .
+\end{equation*}
+Since $\E X_x X_y=n\|R\|_F^2/2$ and $\E Y_x Y_y=n\tr(DR)$, the increment variance of $Y$ exceeds that of $X$ by $n\|D-R\|_F^2$. Sudakov--Fernique bounds the expected maximum of $X$ by that of $Y$. Completing the square and using $|x_i|\le1/2$ gives
+\begin{equation*}
+ 2Y_x\le\sum_i\left(|D^{1/2} Z_i|^2+|x_i|^2-(|D^{1/2}Z_i|-\tfrac12)_+^2\right).
+\end{equation*}
+Take expectations of the maximum and pass to the limit. The second inequality follows by conditioning on $|Z|$ and applying Jensen to the convex function $s\mapsto(\sqrt s-1/2)_+^2$.
+\end{proof}
+
+We next verify the size of the classical second moment for the \emph{same} maximizer used in \eqref{eq:tl}. The proof adapts the inverse-frequency estimate in \textup{[\BookPlace{P036}{P036}]} to the prescribed-means selection. We need neither a path minimizing statement nor a coupling of two different selections.
+
+\begin{lemma}\label{lem:cold}
+If $\beta\ge10000$, some maximizer in \eqref{eq:tl} has $d(\nu)>3/40$.
+\end{lemma}
+\begin{proof}
+Choose the law $\nu$ and the centered physical kernel $C$ together by \BookPlace{Ch04-t4.13.1}{Theorem~4.13.1}. Put $D=D_\nu$, $d=\tr D$, $M_C=\int_0^1 C(t)\dd t$. The field shift, time derivative proposition and susceptibility bound in the same section give
+\begin{equation}\label{eq:same}
+ 0\preceq\beta M_C\preceq I,\qquad \operatorname{Re} C(0+)=I/4-D,\qquad
+ -(\tr C)'(0+)=2\beta e(\nu)+\beta^2[C,C],
+\end{equation}
+where $[C,C]=\int_0^1\sum_{a,b} C_{ab}(t)^2\dd t$ has no complex conjugation. In Pauli units set $g=\beta/4$, $B=4C$. For $x\sim\nu$ set $H=(h_x(C)-\beta^2 M_C x)/2$, with $h_x$ the field imposing the prescribed mean in \textup{[\BookPlace{Ch04}{Chapter~4}]}. Then $H$ is integrable, the Pauli mean is $2x$ and $B$ is the average of the centered Pauli two-mark responses at the field $H$ and pair kernel $g^2 B/2$. These properties hold by the fixed point and the translation of the centered insertions for this very pair.
+
+Write $B(t)=\int e^{t\omega}\mu(\mathrm d\omega)$ in the physical representation. Define
+\begin{equation*}
+ \mathsf A=\int\omega(e^\omega-1)\mu(\mathrm d\omega),\qquad
+ G(z)=g\int_{\omega\ne0}\frac{e^\omega-1}{\omega-z}\mu(\mathrm d\omega).
+\end{equation*}
+Detailed balance and the right derivative give
+\begin{equation*}
+ \tr\mathsf A=-2(\tr B)'(0+)=8(2\beta e(\nu)+\beta^2[C,C]).
+\end{equation*}
+Indeed pairing opposite frequencies gives nonnegative differences from the endpoint and the difference quotients increase to the derivative magnitude there. Moreover $G(0)\preceq g\int B\preceq I$ by \eqref{eq:same}. The inverse bound of \textup{[\BookPlace{P036-s2}{P036}, Section 2]} applies here. Its proof uses $G(0)\preceq I$, a finite second spectral moment in the weighted measure, and the physical joint transform with blocks $G,G^2,G^2,G+G^3$. The latter follows by \textup{[\BookPlace{P037}{P037}]} at bath $B/4$ and averaging the fixed-field identity, affine in the centered response, over our law of $H$. Thus the path recursion used to produce these inputs in \textup{[\BookPlace{P036}{P036}]} is unnecessary here.
+
+Let $R_k$ be $g$ times the symmetric part of the $k$th Fourier coefficient of $B$, so $R_k=\sym G(2\pi\I k)$ for $k\ne0$. Equal-time symmetrization and Parseval give
+\begin{equation*}
+ 0\preceq R_0\preceq I,\qquad
+ \sum_{k\in\mathbb Z}R_k=g(I-4D),\qquad
+ 16g^2[C,C]\le\sum_{k\in\mathbb Z}\tr R_k^2 .
+\end{equation*}
+The Fourier coefficients are real, and the skew part contributes a nonpositive term to the trace of the square. The symmetric coefficients are positive semidefinite, so the sum follows also by Fej\'er convergence. Set $\delta=4d/3$ and $s=\tr\mathsf A/(3g)$. Since $e(\nu)\le d$,
+\begin{equation*}
+ s/8\le (3g)^{-1}\sum_k\tr R_k^2+2\delta .
+\end{equation*}
+For $k\ge1$, each unit eigenvector $v$ of $R_k$ with eigenvalue $r$ satisfies
+\begin{equation*}
+ 0\le r<1,\qquad \frac r{(1-r)^2}\le\frac{g v^\top\mathsf A v}{4\pi^2 k^2}
+\end{equation*}
+by the cited inverse bound. Write $f(u)/(1-f(u))^2=u$ with $0\le f(u)<1$. Both $f$ and $f^2+f/2$ are increasing and concave by differentiation. Set
+\begin{equation*}
+ M_p=\frac1g+\frac2g\sum_{k\ge1}f\left(\frac{g^2s}{4\pi^2 k^2}\right)^p,\qquad p=1,2 .
+\end{equation*}
+Applying Jensen in each eigenbasis to the two concave functions gives
+\begin{equation*}
+ 1-\delta\le M_1,\qquad s/8+1/2\le M_2+M_1/2+5\delta/2 .
+\end{equation*}
+Since the summands decrease, integration bounds the sums by
+\begin{equation*}
+ M_1\le1/g+z,\qquad M_2\le1/g+2z/5,\qquad z=\frac{4\sqrt s}{3\pi}.
+\end{equation*}
+Indeed $\int_0^\infty f(1/t^2)^p\dd t=\tfrac12\int_0^1 u^{p-3/2}(1+u)\dd u$ by $t=(1-u)/\sqrt u$. If $\delta\le1/10$ and $g\ge2500$ this implies $z\ge0.8996$ and
+\begin{equation*}
+ 9\pi^2z^2/128+1/2\le 0.9z+1/4+3/5000 .
+\end{equation*}
+The difference of left and right sides is positive at $0.8996$ using $\pi>3.1415$, and increasing thereafter. This proves the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+At this maximizer Lemma~\ref{lem:loss} gives $d-e(\nu)\ge c_*$. Hence $U_\beta-p(\beta)\ge\beta c_*$. Apply \eqref{eq:cost} and divide by $\beta$ for the ground energy comparison. For an explicit finite threshold, integration of the three-dimensional radial density gives
+\begin{equation*}
+ c_*=\frac{\sqrt{2/\pi}}{80}\left(13\int_{\sqrt{10}}^\infty e^{-u^2/2}\dd u-\sqrt{10}\,e^{-5}\right)
+ >\frac{\sqrt{20/\pi}}{440e^5}>\frac1{26400}.
+\end{equation*}
+The integral exceeds $\sqrt{10}\,e^{-5}/11$ by integration by parts. Now $\log(500000/12)<11$ and $\beta/26400-9/4-(3/2)\log(\beta/12)$ is positive at $500000$ and increasing thereafter.
+\end{proof}
+\section{Endpoint entropy}\label{sec:endpoint}
+
+The fixed-list spherical integral permits arbitrary rotations of the classical profile at a temperature-dependent cost. If one allows the list to depend on the rotation, the cost of approaching the spectral upper edge at fixed $\beta$ is instead an entropy of its empirical law. Write $\gamma_D$ for the centered Gaussian law with second moment $D$, allowing singular $D$. Use relative entropy $\mathcal D$ with value $+\infty$ in the absence of absolute continuity. Set
+\begin{equation*}
+ \mathcal M_\beta=\{\nu:R_\beta(\nu)+\beta d(\nu)=U_\beta\},\qquad
+ I_\beta=\min_{\nu\in\mathcal M_\beta}\mathcal D(\nu\Vert\gamma_{D_\nu}).
+\end{equation*}
+This minimum exists by compactness and the joint lower semicontinuity of entropy. The following argument uses only elementary features of uniform orthonormal frames. See also \cite{KR} for general empirical-measure deviation principles on Stiefel manifolds.
+
+\begin{theorem}\label{thm:end}
+For fixed $\beta>0$,
+\begin{equation}\label{eq:edge}
+ \lim_{\epsilon\downarrow0}\limsup_n \frac1n\log\PP_O(F_\beta(W)\ge U_\beta-\epsilon)
+ =
+ \lim_{\epsilon\downarrow0}\liminf_n \frac1n\log\PP_O(F_\beta(W)\ge U_\beta-\epsilon)
+ =-I_\beta .
+\end{equation}
+Consequently, for either $\limsup$ or $\liminf$ in $n$,
+\begin{equation*}
+ \lim_{u\to\infty}\left(\limsup_n\frac1n\log\E_O Z_\beta(W)^u-uU_\beta\right)=-I_\beta .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+First prove \eqref{eq:edge} for $A_\beta$. For the lower bound take $\nu\in\mathcal M_\beta$ with finite entropy cost. Factor $D_\nu=B^\top B$ with $B$ of size $r\times3$ and full row rank $r$. If $r=0$ the zero list attains $U_\beta$. Otherwise write $Y=GB$, where $G$ has $n$ independent standard Gaussian rows of dimension $r$. Under this law $L_Y$ samples $\gamma_{D_\nu}$ and
+\begin{equation*}
+ U=G(G^\top G)^{-1/2}
+\end{equation*}
+is distributed as the first $r$ columns of $O$. Change the row law of $Y$ to $\nu$, which determines $G$ by the right inverse of $B$. Under the changed law, $G^\top G/n\to I$ almost surely by equality of second moments, $L_Y\to\nu$, and $n^{-1}\|\sqrt n\,UB-Y\|_F^2\to0$. Here and below only the first $r$ columns are needed, with an arbitrary orthogonal completion. Since $\lambda_r\to2$, the energy of $\sqrt n\,UB$ tends to $d(\nu)$, and so does that of $Y$ by the norm bound. In particular $A_\beta\ge U_\beta-\epsilon$ with probability tending to one under the changed law. Under the original law the event has lower exponential rate at least $-\mathcal D(\nu\Vert\gamma_{D_\nu})$ by the law of large numbers for the log density. This proves the lower bound.
+
+For the upper bound suppose $I_\beta>0$ and fix $0<h<I_\beta$. We first bound the following event for a uniform $n\times3$ frame $U$. Some real symmetric $B\succeq0$ with $\|B\|_F\le1/2$ has
+\begin{equation}\label{eq:frame}
+ (B,L_{\sqrt n\,UB})\quad\text{within distance $\rho$ of}\quad
+ \mathcal T=\{(D_\nu^{1/2},\nu):\nu\in\mathcal M_\beta\}
+\end{equation}
+using the Frobenius and bounded Lipschitz distances. For each point of this compact set there is a bounded Lipschitz function $f$ with
+\begin{equation*}
+ \int f\dd\nu-\log\E e^{f(Z^\top B)}>h
+\end{equation*}
+by the variational formula for entropy. By continuity finitely many tests suffice on some neighborhood, with a common strictly positive margin over $h$. To see the probability bound, take $U=G(G^\top G)^{-1/2}$ for an $n\times3$ Gaussian matrix. Its Gram matrix is independent of $U$. Restrict $\|G^\top G/n-I\|_{\op}\le\eta$, with probability tending to one for fixed $\eta>0$. Then
+\begin{equation*}
+ n^{-1/2}\|\sqrt n\,UB-GB\|_F\le C\eta
+\end{equation*}
+uniformly in $B$. Also $n^{-1/2}\|G(B-B')\|_F\le 2\|B-B'\|_F$. Take $\rho,\eta$ and the mesh of a finite net of $B$ sufficiently small. On the restricted event \eqref{eq:frame} therefore implies for one of the finitely many tests and one net value $B'$,
+\begin{equation*}
+ n^{-1}\sum_i f((GB')_i)-\log\E e^{f(Z^\top B')}> h .
+\end{equation*}
+Markov's inequality and independence of the Gram matrix from the frame give an upper bound $C_h e^{-nh}$ for \eqref{eq:frame}.
+
+Fix $0<\tau<1$, let $O_k$ consist of the $k$ columns with eigenvalues at least $2-\tau$, and $P=O_k O_k^\top$. If a list $x$ attains $A_\beta\ge U_\beta-\epsilon$, then
+\begin{equation*}
+ R_\beta(L_x)+\beta d(L_x)\ge U_\beta-\epsilon,\qquad
+ n^{-1}\|(I-P)x\|_F^2\le 2\epsilon/(\beta\tau).
+\end{equation*}
+Write $Px=\sqrt n\, O_k V B$ with $V$ a $k\times3$ orthonormal frame and $B=(x^\top Px/n)^{1/2}$, completing the frame at zero singular values. For fixed $\tau$, $k\ge3$ eventually. The pair $(B,L_{Px})$ approaches $\mathcal T$ uniformly as $\epsilon\downarrow0$, by compactness of $\cP(K)$, continuity of the objective, the displayed bounds and continuity of the matrix square root. Cover the frames $V$ by a Frobenius net of fixed mesh sufficiently small in terms of $\rho$, of size at most $(C/\rho)^{3k}$ by the Euclidean volume bound. Replacing $V$ by the nearest frame in the net changes the empirical law in bounded Lipschitz distance by at most $\rho/2$ for a suitable mesh. Each fixed $O_k V$ is a uniform frame. The union bound with \eqref{eq:frame} now gives upper exponential rate at most
+\begin{equation*}
+ -h+3\gamma([2-\tau,2])\log(C/\rho)
+\end{equation*}
+as $\epsilon\downarrow0$. Let $\tau\downarrow0$, then $h\uparrow I_\beta$, to prove the upper bound, including infinite cost.
+
+Lemma~\ref{lem:angular} transfers both bounds to $F_\beta$. For the moment claim first replace $F_\beta$ by $A_\beta$ at each fixed $u$. The normalized exponential after subtracting $uU_\beta$ is bounded by one on $A_\beta\ge U_\beta-\epsilon$ and by $e^{-nu\epsilon}$ off this event. Take $u\to\infty$ then $\epsilon\downarrow0$ for the upper bound. For the lower bound use the event and subtract $u\epsilon$ in the normalized logarithm, then let $\epsilon\downarrow0$ at fixed $u$.
+\end{proof}
+
+A remaining question is the finite-tilt limit of the optimized angular integral in Lemma~\ref{lem:angular}. A speed-$n$ upper-tail principle for $A_\beta$ on the entire interval from $p(\beta)$ to $U_\beta$ would determine it by the Laplace principle. The frame net above has negligible exponential cost only after restriction to a vanishing fraction of the top eigenspace. The fixed-list integral cannot by itself justify exchanging optimization with angular integration.
+
+\begin{thebibliography}{10}
+
+
+
+
+
+
+\bibitem{GH} A. Guionnet and J. Husson, \emph{Asymptotics of $k$ dimensional spherical integrals and applications}, \href{https://arxiv.org/abs/2101.01983}{arXiv:2101.01983}.
+\bibitem{KR} S. S. Kim and K. Ramanan, \emph{Large deviation principles induced by the Stiefel manifold, and random multi-dimensional projections}, \href{https://arxiv.org/abs/2105.04685}{arXiv:2105.04685}.
+\end{thebibliography}
+\end{document}

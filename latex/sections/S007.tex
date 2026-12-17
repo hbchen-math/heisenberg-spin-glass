@@ -1,0 +1,193 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.92in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\1}{\mathbf1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\raggedbottom
+\title[Three copies of an Ising spectrum]{Three copies of an Ising spectrum and a strict obstruction to Haar averaging in the Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{S007}\par\smallskip
+{\raggedright\Large\bfseries Three copies of an Ising spectrum and a strict obstruction to Haar averaging in the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The three components of the Heisenberg Hamiltonian have identical spectra in mutually unbiased bases. Keeping the three bases and randomly relabeling the common spectrum by one permutation gives exactly the single-axis pressure in the limit. Independent Haar bases give the same answer. We prove that the actual common-bond pressure exceeds this value at every positive inverse temperature. A unitary controlled by a subset of the classical spins improves the full Ising Gibbs state while keeping its entropy. The gain forces exponentially many singular values bounded away from zero for an energy-restricted Walsh--Hadamard matrix.
+\par\endgroup\smallskip
+
+
+\section{The comparison}\label{sec:main}
+
+For $n\ge2$ let $J$ be the real symmetric matrix with independent entries $J_{ij}\sim\mathcal N(0,1/n)$ above the diagonal and zero diagonal. Put $M=2^n$, $D(s)=\sum_{i<j}J_{ij}s_i s_j$ on $\{\pm1\}^n$ and identify $D$ with the corresponding diagonal matrix. For a Hermitian matrix $A$ of size $M$ set
+\begin{equation*}
+ L_n(A,g)=\frac1n\log\Tr e^{gA}.
+\end{equation*}
+Write $X,Y,Z$ for the Pauli matrices, with subscripts for the sites. Choose the product eigenbases $U_a$, $a=x,y,z$, whose columns labeled by $s$ have spin eigenvalues $s_i$ on axis $a$. Then
+\begin{equation*}
+ H=\sum_{i<j}J_{ij}(X_i X_j+Y_i Y_j+Z_i Z_j)=\sum_a U_a D U_a^*,
+ \qquad |(U_a^*U_b)_{st}|=M^{-1/2}\quad(a\ne b).
+\end{equation*}
+The last equality follows from the single-spin eigenbases. The physical inverse temperature is $\beta=4g$ for spins $\boldsymbol{\sigma}/2$. In particular, every copy of $D$ uses the same disorder. Let $p_n^{\mathrm I}(g)=\E L_n(D,g)$ and $p_n^{\mathrm H}(g)=\E L_n(H,g)$.
+
+\begin{theorem}\label{thm:gap}
+Let $\pi$ be a uniform permutation of the $M$ labels independent of $J$, with matrix $P_\pi$, and let $O_x,O_y,O_z$ be independent Haar orthogonal or independent Haar unitary matrices independent of $J$. Define
+\begin{equation*}
+ H^\pi=\sum_a U_a P_\pi D P_\pi^* U_a^*
+ \quad\text{and}\quad H^{\mathrm{Haar}}=\sum_a O_a D O_a^* .
+\end{equation*}
+For either $\widetilde H=H^\pi,H^{\mathrm{Haar}}$, and every finite $B$,
+\begin{equation}\label{eq:collapse}
+ \lim_{n\to\infty}\E\sup_{0\le g\le B}|L_n(\widetilde H,g)-L_n(D,g)|=0 .
+\end{equation}
+Yet for every $g>0$,
+\begin{equation}\label{eq:gap}
+ \liminf_{n\to\infty}\big(p_n^{\mathrm H}(g)-p_n^{\mathrm I}(g)\big)>0 .
+\end{equation}
+The logarithm in \eqref{eq:collapse} is taken before averaging the auxiliary randomization.
+\end{theorem}
+
+The same permutation is applied on every axis. It preserves the entire common list of eigenvalues, including which three entries have the same label, as well as all the absolute inner products between the bases. Thus even these data together do not determine the limit pressure. This does not exclude a spherical integral tracking the alignment between energy levels and bases.
+
+\section{Extensive energy sets}\label{sec:sets}
+
+We give the sampling estimate used for the permutation. Write $P_T$ for coordinate projection on a subset $T$.
+\begin{lemma}\label{lem:sampling}
+Suppose $v_1,\ldots,v_N\in\C^m$, $\sum_i v_i v_i^*\preceq I$ and $|v_i|^2\le b$ with $b>0$. For a uniform subset $W$ of size $k$ let $S=\sum_{i\in W}v_i v_i^*$. For $u>0$ and $x>0$,
+\begin{equation}\label{eq:chernoff}
+ \PP(\|S\|_{\op}\ge x)\le
+ m\exp\left(-ux+\frac{k(e^{ub}-1)}{Nb}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $k$ independent uniform labels with replacement, then enlarge the set of distinct labels uniformly to size $k$. By symmetry the resulting set is uniform and, conditional on it, every label in the set has expected multiplicity one. The sum without replacement is the conditional expectation of the sum with replacement. Convexity of $\Tr e^{uS}$ and Jensen reduce the upper bound on its expectation to independent sampling. For one independent summand $A$, spectral calculus gives $\E e^{uA}\preceq I+((e^{ub}-1)/(Nb))I$. By Golden--Thompson and conditioning on the previous summands, the expected exponential trace increases by at most the corresponding scalar factor at each step. Starting from $m$ and using Markov's inequality proves \eqref{eq:chernoff}.
+\end{proof}
+
+\begin{lemma}\label{lem:overlap}
+Fix $c>0$, let $k/M\le e^{-cn}$ and let $S$ be a uniform $k$-subset. If $U$ is any unitary with all entries of modulus $M^{-1/2}$, then $\E\|P_S U P_S\|_{\op}\to0$ uniformly in $k,U$. For $U$ Haar orthogonal or unitary and $S$ fixed of the same size, the conclusion holds with expectation over $U$.
+\end{lemma}
+\begin{proof}
+For a flat unitary split $S$ into $T,W$ by independent fair coins. Conditional on $S$, the expected matrix $P_T U P_W$ equals one quarter of the off-diagonal part of $P_S U P_S$. The diagonal has norm at most $M^{-1/2}$. Given $T$, $W$ is a uniform $(k-|T|)$-subset of its complement. The vectors $P_T U e_j$ indexed by this complement have total outer product at most the identity and squared norms at most $b=k/M$. We can assume $k>0$. Apply Lemma~\ref{lem:sampling} with $u=1/b$ and $x=\sqrt b$. The probability that $\|P_T U P_W\|_{\op}^2\ge\sqrt b$ is bounded by $M\exp(-1/\sqrt b+2(e-1))$ for large $n$. This tends to zero and all norms are at most one. Jensen gives the first conclusion.
+
+For Haar $U$, each fixed matrix element between two unit vectors has tail at level $t\in(0,1)$ at most $4e^{-c_0 Mt^2}$ for some absolute $c_0$. Indeed the image of a fixed vector is a normalized standard Gaussian, real or complex, and a chi-square lower tail below half the mean together with the scalar Gaussian tail gives the bound. In the real case work with real vectors since the matrix is real. A $1/4$-net of each of the two $k$-dimensional unit spheres has size at most $9^{2k}$ by volume comparison. The norm is at most twice the maximum absolute matrix element on the two nets. For each fixed $t>0$ the union bound tends to zero, proving the second assertion.
+\end{proof}
+
+We next isolate the deterministic feature of the diagonal that is needed in this comparison. For a fixed $\epsilon>0$ set $S=\{s:|D(s)|>\epsilon n\}$ and $D_*=P_S D$. Let $V_1,V_2,V_3$ be three unitary matrices of size $M$. Put
+\begin{equation*}
+ \delta=\max_{a\ne b}\|P_S V_a^*V_b P_S\|_{\op}
+ \quad\text{and}\quad \widetilde H=\sum_{a=1}^3 V_a D V_a^* .
+\end{equation*}
+Whenever $|S|\le M/4$,
+\begin{equation}\label{eq:det}
+ \sup_{0\le g\le B}|L_n(\widetilde H,g)-L_n(D,g)|
+ \le 4B\epsilon+ C B\delta\|D\|_{\op}/n+\frac{\log3}{n}
+\end{equation}
+with an absolute constant $C$. Indeed replacing $D$ by $D_*$ in the two pressures costs in total at most $4B\epsilon$ by the eigenvalue perturbation bound. Combine the restrictions $V_a|_{\C^S}$ as a matrix $W$ of $3|S|$ columns. Then $\|W^*W-I\|_{\op}\le2\delta$. Its polar decomposition has the form $W=Q(W^*W)^{1/2}$ where $Q$ extends the polar partial isometry to an isometry. Hence $\|W-Q\|_{\op}\le2\delta$ by scalar calculus, and $\|W\|_{\op}\le\sqrt3$. Replacing $W$ by $Q$ in the product with the three diagonal blocks $D|_S$ costs at most $2(1+\sqrt3)\delta\|D\|_{\op}$ in operator norm. The exponential trace for the new matrix is
+\begin{equation*}
+ M-3|S|+3\sum_{s\in S} e^{gD(s)} .
+\end{equation*}
+Its ratio to $M-|S|+\sum_{s\in S}e^{gD(s)}$ lies in $[1/3,3]$, proving \eqref{eq:det}.
+
+\begin{proof}[Proof of \eqref{eq:collapse}]
+For every $s$, $\Var D(s)=(n-1)/2$. The ordinary Gaussian tail bound and Markov's inequality yield $\PP(|S|/M>e^{-\epsilon^2n/2})\le2e^{-\epsilon^2n/2}$. A union bound over $s$ also gives $\sup_n\E(\|D\|_{\op}/n)^2<\infty$. On the good event, condition on $D$. In the permutation case all three supports become the same uniform subset $\pi S$ in the respective product bases. In the Haar case $O_a^*O_b$ is Haar for each distinct pair. Lemma~\ref{lem:overlap} bounds the conditional expectation of $\delta$ by a quantity tending uniformly to zero. Apply \eqref{eq:det} and use $4B\|D\|_{\op}/n$ for the unconditional difference on the exceptional event. Cauchy--Schwarz and then $\epsilon\downarrow0$ prove the result.
+\end{proof}
+
+\section{A strict improvement of the Ising Gibbs state}\label{sec:gain}
+
+Use the classical probability on signs proportional to $e^{gD(s)}$ and denote its average by $\langle\cdot\rangle_g$. For fixed $g>0$ write
+\begin{equation*}
+ e_n=\frac1n\E\langle D(s)\rangle_g .
+\end{equation*}
+We first verify $\liminf_n e_n>0$. By convexity, $ge_n\ge p_n^{\mathrm I}(g)-\log2$. Split the sites into two nearly equal halves and average away the bonds within the halves by Jensen. For the remaining partition sum, sum over the signs on the second half, then use Jensen's inequality on the uniform average over the first half. This gives
+\begin{equation*}
+ \liminf_n (p_n^{\mathrm I}(g)-\log2)\ge
+ \tfrac12\E\log\cosh(g Z_0/\sqrt2)>0,
+ \qquad Z_0\sim\mathcal N(0,1).
+\end{equation*}
+Indeed for each choice of the first signs the field at a second site has variance equal to the size of the first half divided by $n$. We also use $\sup_n\E\|J\|_{\op}^k<\infty$ for every fixed $k$. This follows from a $1/4$-net of cardinality at most $9^n$ since the variance of $x^\top Jx$ is at most $2/n$ for each fixed unit vector $x$.
+
+Partition the sites into $A,B,C$ with sizes differing by at most one. For a cutoff $L\ge1$ put
+\begin{equation*}
+ h_i(s)=\sum_{l\in C}J_{il}s_l,\qquad
+ f_i(s)=\max(-1,\min(1,h_i(s)/L)),\qquad i\in A .
+\end{equation*}
+Take the unitary $e^{\ii tK}$ with
+\begin{equation}\label{eq:control}
+ K=\sum_{i\in A,j\in B}J_{ij} f_i(Z_C) X_i Y_j ,
+\end{equation}
+where $f_i(Z_C)$ is diagonal on $C$. All terms commute. The point of $C$ is to permit the choice of rotation direction from part of the classical configuration, by one unitary on the whole space.
+
+\begin{lemma}\label{lem:rotation}
+For every sign vector $s$, every real $t$, and its $Z$-basis vector $|s\rangle$,
+\begin{equation}\label{eq:rotation}
+ \left|\langle s|e^{-\ii tK}H e^{\ii tK}|s\rangle-D(s)
+       -2t\sum_{i\in A,j\in B}J_{ij}^2 f_i(s)(s_i-s_j)\right|
+ \le C_0nt^2\|J\|_{\op}^3
+\end{equation}
+for an absolute $C_0$.
+\end{lemma}
+\begin{proof}
+The evolved vector retains its signs on $C$. Thus all transverse terms meeting $C$ have zero expectation, and for the remaining terms we can replace $f_i(Z_C)$ by the scalar $f_i(s)$. Denote the resulting generator by $K_s$. The derivative at zero is the diagonal of $-\ii[K_s,H]$, ignoring transverse edges meeting $C$. For a nonzero diagonal contribution, both operators must flip the same two sites. The commutators of $X_iY_j$ with $X_iX_j$ and $Y_iY_j$ are respectively $-2\ii Z_j$ and $2\ii Z_i$. This gives the linear term.
+
+For each axis let $P_l$ be its Pauli matrix at site $l$, taking $P_l=0$ for a transverse axis on $C$. Put $v_l(t)=e^{-\ii tK_s}P_l e^{\ii tK_s}|s\rangle$. If $P_l$ commutes with $K_s$ this vector is constant. Otherwise write $K_{s,l}$ for the terms touching $l$. These anticommute with $P_l$ and commute with the remaining generator. Thus $v_l(t)=P_l e^{2\ii t K_{s,l}}|s\rangle$. The spectral moments of $K_{s,l}$ in $|s\rangle$ are those of a sum of independent fair signs with squared coefficients summing to at most $\|J\|_{\op}^2$. In fact all factors at the opposite sites use one transverse axis per site and the common factor at $l$ is a further independent sign. The second moment is at most $\|J\|_{\op}^2$ and the fourth at most $3\|J\|_{\op}^4$. Hence
+\begin{equation*}
+ \|v_l(t)\|\le1,\qquad
+ \|v_l'(t)\|\le 2\|J\|_{\op},\qquad
+ \|v_l''(t)\|\le4\sqrt3\|J\|_{\op}^2 .
+\end{equation*}
+The energy on this axis is $\langle v(t),(J\otimes I)v(t)\rangle/2$ for the column of these vectors. Differentiating twice bounds its second derivative by $(4+4\sqrt3)n\|J\|_{\op}^3$. Taylor's theorem and summation over axes prove \eqref{eq:rotation}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:gap}]
+For $i\in A,j\in B$ we have $\E\langle J_{ij}^2 f_i(s)s_j\rangle_g=0$. Indeed flip $s_j$ and the signs of the bonds meeting $j$. This preserves the joint law and leaves $f_i(s)$ unchanged. Also $\sum_{j\in B}J_{ij}^2$ differs from $|B|/n$ by $O(n^{-1/2})$ in $L^1$. This substitution uses only $|f_i|\le1$ and requires no independence of the state. By exchangeability,
+\begin{equation*}
+ \frac1n\sum_{i\in A}\E\langle h_i(s)s_i\rangle_g
+ =\frac{2|A||C|}{n(n-1)}e_n .
+\end{equation*}
+The cost per spin of replacing $h_i/L$ by $f_i$ in this average is bounded by $\E\|J\|_{\op}^2/L^2$ since $|f_i-h_i/L|\le h_i^2/L^2$ and $\sum_i h_i^2\le n\|J\|_{\op}^2$, extending the field definition to all $i$. Therefore for $L$ sufficiently large depending on $g$,
+\begin{equation*}
+ \liminf_n\frac{2}{n}\sum_{i\in A,j\in B}\E\langle J_{ij}^2 f_i(s)(s_i-s_j)\rangle_g
+ \ge \frac{4}{27L}\liminf_n e_n-\frac{2\sup_n\E\|J\|_{\op}^2}{3L^2}>0 .
+\end{equation*}
+Use the diagonal Ising Gibbs density rotated by $e^{\ii tK}$ in the Gibbs variational principle. Its entropy is unchanged. By Lemma~\ref{lem:rotation} the pressure gain is at least $g$ times the preceding linear coefficient times $t$, minus $C_0gt^2\sup_n\E\|J\|_{\op}^3$, in the lower limit. Choosing a sufficiently small fixed $t>0$ proves the strict inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:geometry}
+For each $0<\eta<\log2$ there are $\epsilon,d>0$ such that, with probability tending to one, the matrix
+\begin{equation*}
+ P_S U_x^*U_z P_S,\qquad S=\{s:|D(s)|>\epsilon n\},
+\end{equation*}
+has at least $\exp((\log2-\eta)n)$ singular values above $d$.
+\end{corollary}
+\begin{proof}
+All three pair matrices have the same singular values, since each $2$ by $2$ change of basis differs from the Hadamard matrix by left and right diagonal phases. Taking tensor powers preserves this relation and these phases commute with $P_S$. Write $m$ for the count in the statement. In the construction before \eqref{eq:det} take the actual bases. In $W^*W-I$ truncate each off-diagonal block by removing the singular values above $d$, keeping adjoint pairs. This changes the matrix by rank at most $6m$ and leaves norm at most $2d$. Consequently at most $6m$ eigenvalues of $W^*W-I$ are outside $[-2d,2d]$ by the singular value bound for rank perturbations. In $W=Q(W^*W)^{1/2}$ replace the square roots corresponding to these exceptional eigenvalues by one to get $W'$. Then $\|W'-Q\|_{\op}\le2d$ and $\operatorname{rank}(W-W')\le6m$. Denote by $A,A'$ the matrices obtained by sandwiching the three diagonal blocks $D|_S$ with $W,W'$, respectively. Thus $\operatorname{rank}(A-A')\le12m$. Eigenvalue interlacing and $\|A\|_{\op}\le3\|D\|_{\op}$ give
+\begin{equation*}
+ \Tr e^{gA}\le\Tr e^{gA'}+12m\,e^{3g\|D\|_{\op}}.
+\end{equation*}
+Choose $R$ sufficiently large that $\|D\|_{\op}\le Rn$ with probability tending to one, then $g>0$ with $3gR<\eta/2$. If $m<e^{(\log2-\eta)n}$ the added term is $o(M)$ on this event. For $|S|\le M/4$, $A'$ has at least $M/4$ zero eigenvalues. Repeating the comparison with $Q$ in \eqref{eq:det} therefore bounds $L_n(H,g)-L_n(D,g)$ above by $4g\epsilon+CgRd+o(1)$ there. But each pressure has variance $O(g^2/n)$ by the Gaussian Poincar\'e inequality, since every partial derivative with respect to $\sqrt n J_{ij}$ is bounded by $3g/n^{3/2}$. By \eqref{eq:gap}, choosing $\epsilon,d$ sufficiently small makes the displayed upper bound less than half the positive lower limit of the expected gap. The event $|S|>M/4$ also has probability tending to zero. This proves the claim.
+\end{proof}
+
+The proof of the strict gap starts from the full classical Gibbs density. The controlled unitary in \eqref{eq:control} depends on the disorder and acts conditionally on the spins in $C$. This falls outside the deterministic two-site controls on product inputs studied in \BookPlace{O022}{O022}. Here all three amplitudes are equal. For the longitudinal limit see \BookPlace{A080-s1}{A080, Section~1}. The argument uses no differentiability or one-spin selection in the thermodynamic limit.
+\end{document}

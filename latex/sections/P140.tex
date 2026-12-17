@@ -1,0 +1,412 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I_3}
+\newcommand{\Th}{\Theta}
+\newcommand{\wh}{\widehat}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\hnote}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\law}{Law}
+\newcommand{\Q}{\bm Q}
+\newcommand{\G}{\bm G}
+\newcommand{\A}{\bm A}
+\newcommand{\M}{\bm M}
+\newcommand{\B}{\bm B}
+\newcommand{\V}{\bm V}
+\newcommand{\C}{\bm C}
+\newcommand{\D}{\bm D}
+\newcommand{\F}{\bm F}
+\newcommand{\Hh}{\bm H}
+\newcommand{\LL}{\bm L}
+\newcommand{\X}{\bm X}
+\newcommand{\Y}{\bm Y}
+
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ZZ}{\boldsymbol Z}
+\newcommand{\VV}{\boldsymbol V}
+\newcommand{\UU}{\boldsymbol U}
+\newcommand{\BB}{\boldsymbol B}
+\newcommand{\grad}{\nabla}
+\newcommand{\Hess}{\nabla^2}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Rn}{\mathbb R^p}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\der}{\partial}
+\newcommand{\dbar}{\widehat D}
+\title[Continuation of rotation symmetry]{Continuation of rotation symmetry along a stationary matrix Parisi path}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P140}\par\smallskip
+{\raggedright\Large\bfseries Continuation of rotation symmetry along a stationary matrix Parisi path\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Consider a matrix covariance path with the gradient second-moment equations at its cuts and the Hessian stability inequality at the ends of its jumps. At a cut with full field support, suppose the field law and the remaining payoff are invariant under a one-parameter rotation group. We prove the same invariance at every later cut, including that of the covariance itself. The result applies to jumps, absolutely continuous parts and singular continuous parts of a path in mass coordinates. The proof uses a logarithmic convexity estimate for the linearized backward heat equation on the trace clock. On a jump an explicit correction gives an exactly homogeneous equation, and a second-moment computation treats jumps of any size. In particular an isotropic law and a radial payoff at one such cut force scalar covariance increments thereafter.
+\par\endgroup\smallskip
+
+
+\section{Hypotheses and conclusion}
+
+Let $p\ge2$, $s>0$. On a finite interval $0\le t\le T$ let
+\[
+ Q(t)=Q(0)+\int_0^t D(v)\dd v,\qquad D(v)\in\Sym_p,\quad
+             D(v)\succeq0,\quad\tr D(v)=1.
+\]
+All coefficient conditions in trace time are almost everywhere. Let $\Lam\subset[0,T]$ be a closed set containing $0,T$, called the cuts. On each component interval of $[0,T]\setminus\Lam$ the matrices $D(t)$ and the masses $a(t)$ are constant. Elsewhere $a$ is measurable. We assume $0\le a(t)\le1$. We call each such component interval a jump. In particular its length is the trace of the covariance increment in $Q$.
+
+In a usual path in mass coordinates, begin at the given cut and measure time by subsequent increase of trace. Fill every skipped trace interval linearly with the mass of that jump. On what remains take the generalized inverse mass. This is the present convention. It permits any continuous singular part of the original mass path. Flat mass intervals without a change of covariance do not advance the trace clock.
+
+Let $F(t,h)$ be a real payoff for $h\in\Rn$. Put $X(t,h)=\grad_h F(t,h)$ and $L(t,h)=\Hess_h F(t,h)$. Suppose
+\begin{align}
+ \der_t F&=-\frac{s}{2}\,D:(L+a X X^\top),\label{eq:backward}\\
+ \dd H_t&=\sqrt{s}\,D(t)^{1/2}\dd B_t+s a(t)D(t) X(t,H_t)\dd t .
+ \label{eq:forward}
+\end{align}
+We use $A:B=\tr(A^\top B)$ and standard $p$-dimensional Brownian motion independent of $H_0$. Write $X_t=X(t,H_t)$, $L_t=L(t,H_t)$. Assume the following regularity.
+\begin{enumerate}
+\item $F$ is smooth in space, with bounded spatial derivatives of each positive order, $L(t,h)\succ0$ and $|F(t,h)-|h||\le C$. The equation \eqref{eq:backward} holds in integrated form, also upon spatial differentiation.
+\item The law of $H_0$ has full support in $\Rn$ and a Lebesgue density bounded by $C\exp(-c|h|^2)$ for some $C,c>0$.
+\end{enumerate}
+The cut equations and the required stability are
+\begin{align}
+ \E X_t X_t^\top &= Q(t) \qquad (t\in\Lam),\label{eq:cut}\\
+ \Phi_b&\preceq \id\quad
+       \text{for every right endpoint $b$ of a jump},\qquad
+ \Phi_t(W)=s\E L_t W L_t\quad(W\in\Sym_p).
+ \label{eq:AT}
+\end{align}
+The order in \eqref{eq:AT} is that of self-adjoint operators for the Frobenius inner product. We do not require \eqref{eq:cut} inside a jump. No minimizing property of the path is assumed.
+
+\begin{theorem}\label{th:main}
+Fix a real skew-symmetric matrix $J$ and put $O_\theta=\exp(\theta J)$. Suppose $F(0,O_\theta h)=F(0,h)$ and $O_\theta H_0$ has the law of $H_0$ for every $\theta\in\R$. Then
+\[
+ F(t,O_\theta h)=F(t,h),\qquad
+ O_\theta Q(t)O_\theta^\top=Q(t),\qquad
+ \law(O_\theta H_t)=\law(H_t)
+\]
+for every $0\le t\le T$ and every $\theta$. In particular if $F(0,\cdot)$ is radial and $H_0$ is rotation invariant, then $Q(t)=Q(0)+t I_p/p$ with $Q(0)$ scalar, every $F(t,\cdot)$ is radial and every field law is rotation invariant.
+\end{theorem}
+
+In the Pauli spin normalization one has $p=3$, $s=g^2$ and the terminal payoff $\log(2 Z_g(C-G,h))$. The regularity above is as in \textup{[\BookPlace{P122-s2}{P122}, Section 2]}. At any full rank cut, full support and the upper Gaussian density bound follow from the Gaussian walk representation. Indeed the untilted terminal covariance at that cut is positive definite. The log density of the tilted process relative to the Gaussian process is bounded above by a constant plus a fixed multiple of the supremum of the Gaussian norm, by telescoping the masses and using the growth bound. Conditional on the terminal field, the Gaussian path is a bridge plus a deterministic shift bounded by a constant times the terminal norm. The bridge supremum has exponential moments of every linear order, by the same property of the unconditioned Gaussian martingale and its linear terminal correction. This gives the claimed bound and the strict positivity of the density almost everywhere. The equations on the trace clock follow from Gaussian recursion on steps and its trace-time limits. In using Theorem~\ref{th:main} at a positive cut the symmetry hypothesis is a hypothesis on both the payoff and the law. A scalar value of $Q$ at a single cut is not sufficient for the argument.
+
+\section{The rate of covariance increase}
+
+All constants in the proof may depend on the fixed path, $s,p,T$ and $J$. We use the Euclidean and Frobenius norms $|\cdot|$ for vectors and matrices.
+
+\begin{lemma}\label{le:rate}
+There are $c>0$ and a Lipschitz path $\dbar(t)$ of positive definite trace-one matrices such that
+\begin{align}
+ \Phi_t(W)&\succeq c\,(\tr W) I_p \quad(W\succeq0,\ 0\le t\le T),\label{eq:improve}\\
+ D(t)&\succeq c I_p\quad\text{almost everywhere},\notag\\
+ D(t)&=\dbar(t)\quad\text{almost everywhere on }\Lam,
+ & |D_I-\dbar(t)|&\le C |I|\quad(t\in\overline I)
+ \label{eq:rate}
+\end{align}
+for each jump $I$, with $D_I$ the constant rate there. For almost every $t$ on $\Lam$ let $\Psi=\Phi_t$. On a jump $I$ use $\Psi=|I|^{-1}\int_I\Phi_t\dd t$. In both cases
+\begin{equation}\label{eq:gap}
+       \Psi D=D,\qquad
+       W:(\id-\Psi)W\ge c |W|^2\quad(\tr W=0,\ W=W^\top).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The law of $H_t$ has full support and density bounded by $C e^{-c|h|^2}$ uniformly on the interval. For a fixed Brownian path the additive noise gives the map from the initial condition to the solution by an ordinary differential equation after subtracting the noise. This is a diffeomorphism with Jacobian and inverse Jacobian bounded uniformly by the drift derivative bound. It differs from the initial condition plus the Gaussian noise by a bounded shift. Changing variables first at fixed noise and then averaging gives the stated upper bound, since the Gaussian noise covariances are uniformly bounded. The diffeomorphism also gives full support.
+
+For unit vectors $v,w$, $s\E(v^\top L_t w)^2$ is positive. Otherwise $v^\top L(t,h)w$ vanishes everywhere by continuity and full support. Collinear directions are excluded by positive definiteness of the Hessian. For linearly independent directions integration gives
+\[
+ F(t,r(v+w))-F(t,rv)-F(t,rw)+F(t,0)=0\qquad(r>0).
+\]
+Dividing by $r$ and letting $r\to\infty$ contradicts the strict triangle inequality. The positive bound is uniform by compactness and continuity. Summing in eigenvectors proves \eqref{eq:improve}. The map $t\mapsto\Phi_t$ is Lipschitz since It\^o's formula applied to products of Hessian entries gives bounded expected drift by the regularity assumptions. The time derivatives in that formula may equivalently be justified by time smoothing of the integrated equation.
+
+The drift of $X_t$ vanishes by \eqref{eq:backward}, so
+\begin{equation}\label{eq:bracket}
+             \frac{\dd}{\dd t}\E X_t X_t^\top=\Phi_t(D(t))
+\end{equation}
+where the derivative is understood almost everywhere. By \eqref{eq:cut} this is $D(t)$ almost everywhere on $\Lam$, since absolutely continuous functions agreeing on a closed set have equal derivatives there almost everywhere. On each jump integrate \eqref{eq:bracket} between its endpoints. Thus $\Psi D=D$ in both cases, and \eqref{eq:improve} gives $D\succeq cI_p$.
+
+The map $\Psi$ is order preserving. As $D\succ0$ is fixed, its eigenvalues on symmetric matrices have absolute value at most one, by the norm with unit ball $[-D,D]$ in matrix order. It is self-adjoint, so $\Psi\preceq\id$. For trace-free $W$, write $W=W_+-W_-$, $|W|_{\rm mat}=W_++W_-$ with both parts nonnegative. Then
+\[
+ W:(\id-\Psi)W
+ = |W|_{\rm mat}:(\id-\Psi)|W|_{\rm mat}
+       +4 W_+:\Psi(W_-)
+ \ge 4c\,\tr W_+\tr W_-\ge c|W|^2 .
+\]
+This proves \eqref{eq:gap}.
+
+For every $t$ take $\dbar(t)$ to be the trace-one positive eigenvector of the largest eigenvalue $\lambda(t)$ of $\Phi_t$. To see existence, maximize the Frobenius Rayleigh quotient and replace a maximizer by its matrix absolute value. Positivity preservation makes the quotient no smaller. Strict positivity follows from \eqref{eq:improve}. The preceding trace-free estimate applies uniformly to $\Phi_t/\lambda(t)$ since the positive $\lambda(t)$ are bounded above and away from zero. It implies uniqueness at trace one. For any two such normalized operators $K,K'$ with trace-one solutions $D,D'$, pairing $(\id-K)(D-D')=(K-K')D'$ with $D-D'$ gives $|D-D'|\le C\|K-K'\|_{\op}$. Thus $\dbar$ is Lipschitz. Use the same estimate with $K'=\Psi$ and note that its largest eigenvalue is one. For $t$ in the closure of a jump the norm difference between $\Phi_t$ and its jump average is at most $C|I|$, and on the cuts the equality of rates holds almost everywhere. This proves \eqref{eq:rate}.
+\end{proof}
+
+
+\section{Rotation derivatives and the estimate for the law}
+
+For the fixed $J$ of the theorem, rotate $D^\theta=O_\theta D O_\theta^\top$, $Q^\theta=O_\theta Q O_\theta^\top$, $F^\theta(t,h)=F(t,O_\theta^\top h)$. Set
+\begin{align}
+ E(t)&=\left.\der_\theta D^\theta(t)\right|_0=JD(t)-D(t)J,
+ & f(t,h)&=\left.\der_\theta F^\theta(t,h)\right|_0=-X(t,h)^\top J h .
+ \label{eq:rot}
+\end{align}
+In particular $\tr E=0$. We prove local continuation from any cut $t_0\in\Lam$ where the payoff and the law have the stated invariance. At that cut $f=0$, and $Q(t_0)$ commutes with $O_\theta$ by \eqref{eq:cut}. Couple $H^\theta$ from time $t_0$ onward by solving \eqref{eq:forward} with the rotated coefficients, the same Brownian motion and $H^\theta_{t_0}=H_{t_0}$. Its marginal law at $t$ is that of $O_\theta H_t$, by the invariance at $t_0$ and rotation of Brownian motion. Thus the rotated analogues of \eqref{eq:cut} and \eqref{eq:gap} hold on this interval.
+
+Write $Y_t=\der_\theta H_t^\theta|_0$, $\cZ(t)=\E|Y_t|^2$. The derivative in mean square exists, and
+\begin{align}
+ \dd Y_t={}&\sqrt{s}\,[J,D^{1/2}]\dd B_t
+       +s a\big(E X_t+D\grad f(t,H_t)+D L_t Y_t\big)\dd t,
+       \qquad Y_{t_0}=0 .\label{eq:Y}
+\end{align}
+Here $[A,B]=AB-BA$. Indeed the coefficients of the rotated drift have bounded spatial derivatives, and the first two rotation derivatives have at most polynomial growth with uniform constants. The rotated noise is a smooth rotation of a bounded deterministic integrand. Difference quotients converge to \eqref{eq:Y} by Taylor expansion and Gronwall's inequality, using uniform fourth moments of the difference quotients, obtained from the Lipschitz drift, the polynomial growth bounds, and the bounded moments of $H_t^\theta$ of every fixed order. In an eigenbasis of $D$, each entry of $[J,D^{1/2}]$ is that of $E$ divided by the corresponding sum of square roots, bounded below by Lemma~\ref{le:rate}. This gives
+\begin{equation}\label{eq:law}
+ \cZ'(t)\le C\big(\cZ(t)+|E(t)|^2+\E|\grad f(t,H_t)|^2\big).
+\end{equation}
+
+For a scalar function $v$ define
+\[
+ \omega(h)=(1+|h|^2)^{-(p+4)/2},\qquad
+ \cJ v=(\sqrt{\omega}\,\der^\alpha_h v)_{|\alpha|\le2},
+ \qquad \VV(t)=\cJ f(t,\cdot).
+\]
+Use the norm $\|\cdot\|$ on the direct sum of ordinary $L^2(\Rn,\dd h)$ over the indicated multi-indices. The Gaussian upper bound implies
+$\E(|\grad f(t,H_t)|^2+|\Hess f(t,H_t)|^2)\le C\|\VV(t)\|^2$.
+The growth bound on $f$ and its derivatives is at most linear in $h$, so $\VV$ and its spatial derivatives of any fixed order have bounded norm. Put
+\[
+              M(t)=\int_{t_0}^t\|\VV(v)\|^2\dd v .
+\]
+
+\begin{lemma}\label{le:E}
+There are constants $\delta>0$, $C<\infty$ independent of $t_0$ such that on $[t_0,t_1]$ with $t_1\in\Lam$ and $t_1-t_0\le\delta$,
+\begin{align}
+ \cZ(t)&\le C M(t)\quad(t\in\Lam),\notag\\
+ |E(t)|^2&\le C(\|\VV(t)\|^2+M(t))\quad\text{a.e.\ on }\Lam,\label{eq:Ecut}\\
+ |E_I|^2&\le C\left(\sup_{\overline I}\|\VV\|^2+M(\alpha)\right)
+   \quad (I=(\alpha,\beta)\text{ a jump in this interval}).
+ \label{eq:Ejump}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $\cP$ average a function over each jump, leaving its values on $\Lam$ unchanged. Thus $\Psi=\cP\Phi$ almost everywhere. By \eqref{eq:Y} and the bounded third derivatives of $F$,
+\[
+ \left\|\left.\der_\theta\Phi_t^\theta\right|_0\right\|_{\op}
+ \le C\big(\|\VV(t)\|+\sqrt{\cZ(t)}\big).
+\]
+Indeed the Hessian derivative along the coupled fields is $\Hess f(t,H_t)+\der_h L(t,H_t)[Y_t]$. Differentiate $\Psi^\theta D^\theta=D^\theta$ and use \eqref{eq:gap} on the trace-free derivative $E$. Cauchy--Schwarz for the jump average gives
+\begin{equation}\label{eq:Eaverage}
+        |E(t)|^2\le C\,\cP(\|\VV\|^2+\cZ)(t).
+\end{equation}
+The differentiation can also be taken pointwise by conjugating each original operator by the rotation on symmetric matrices.
+
+For a cut $t$ the integral of $\cP$ over $[t_0,t]$ is the ordinary integral. Equations \eqref{eq:law} and \eqref{eq:Eaverage}, with $\cZ(t_0)=0$, therefore give
+\[
+ \sup_{t_0\le v\le t}\cZ(v)
+        \le C\left(M(t)+(t-t_0)\sup_{t_0\le v\le t}\cZ(v)\right).
+\]
+Indeed the nonnegative upper bound on the integrated derivative up to $v$ can be enlarged to the full cut interval. Take $\delta$ so small that the last term is absorbed. Substitution into \eqref{eq:Eaverage} gives both estimates, using $M(\beta)\le M(\alpha)+|I|\sup_{\overline I}\|\VV\|^2$ on a jump.
+\end{proof}
+
+\section{A homogeneous equation on each jump}
+
+The rotation derivative in \eqref{eq:rot} satisfies
+\begin{align}
+ \der_t f&=\cL_t f-\frac{s}{2} E:(L+aXX^\top),
+ &
+ \cL_t v&=-\frac{s}{2}\,D:\Hess v-sa(DX)\cdot\grad v.
+ \label{eq:linear}
+\end{align}
+On a jump $I=(\alpha,\beta)$ define, with its constant mass $a$,
+\begin{equation}\label{eq:correction}
+        u(t,h)= f(t,h)+\frac{s}{2}(t-\alpha) E_I:(L(t,h)+a X(t,h)X(t,h)^\top).
+\end{equation}
+Then $\der_t u=\cL_t u$ on that jump. In fact if $a>0$, $e^{a F}$ and each of its spatial second derivatives solve the same linear backward heat equation with covariance rate $sD_I$. Their ratios give $a(L+aXX^\top)$ and solve the equation with $\cL_t$ by the product rule. If $a=0$ the Hessian directly solves the linear equation. Consequently $\UU=\cJ u$ satisfies
+\begin{equation}\label{eq:UminusV}
+   \|\UU(t)-\VV(t)\|_{H^2}\le C |I|\, |E_I|\qquad(\alpha\le t\le\beta),
+   \qquad \UU(\alpha)=\VV(\alpha).
+\end{equation}
+The Sobolev norm here uses up to two further spatial derivatives of each weighted coordinate.
+
+We first settle a jump directly following the given invariant cut. This argument works for every jump length.
+
+\begin{lemma}\label{le:isolated}
+If $I=(t_0,b)$ is a jump and $F(t_0,\cdot)$ and $\law(H_{t_0})$ are invariant as in Theorem~\ref{th:main}, then $E_I=0$ and $f=0$ on the whole closed jump interval. The field laws and covariances remain invariant there.
+\end{lemma}
+
+\begin{proof}
+The initial value of $u$ in \eqref{eq:correction} is zero. If $a>0$, $u e^{aF}$ solves the linear backward heat equation on the interval. If $a=0$ use $u$ itself. Its value at $t_0$ is the Gaussian convolution of its value at $b$, by the heat equation and the exponential growth bound. Gaussian convolution with positive definite covariance is injective on continuous functions of at most exponential growth. Indeed multiplying the function by the centered Gaussian density gives a finite signed measure whose bilateral Laplace transform is determined by all translates of the convolution. By Lemma~\ref{le:rate} the covariance is positive definite. Thus $u(b,\cdot)=0$, and $u=0$ throughout by the same heat equation.
+
+Write $U=(b-t_0)D_I$ and $V=(b-t_0)E_I$. At the end of the jump we have
+\begin{align}
+ f(b,h)&=-\frac{s}{2}V:(L+a X X^\top),\notag\\
+ \grad f(b,h)&=-\frac{s}{2} V:\Hess X-sa L V X
+ \label{eq:endrelation}
+\end{align}
+with the contraction in the second line taken componentwise. Conditional at $H_{t_0}=h$, the endpoint transition for the rotated system is
+\begin{equation}\label{eq:transition}
+ e^{-a F^\theta(t_0,h)}
+     \Big[P_{s U^\theta}\big(e^{a F^\theta(b,\cdot)}\,\psi^\theta(\cdot)\big)\Big](h)
+\end{equation}
+for the expectation of an endpoint test $\psi^\theta$. Here $P_K$ denotes convolution with a centered Gaussian of covariance $K$, $U^\theta=O_\theta U O_\theta^\top$. The transition follows from the heat equation for $e^{aF^\theta}$ and the drift in \eqref{eq:forward}, or directly from the finite Gaussian recursion. For $a=0$ the exponential weights are one.
+
+Differentiate \eqref{eq:transition} at zero. The derivative of the outside factor vanishes. Differentiating the Gaussian convolution applies $(s/2)V:\Hess$ to the input of $P_{sU}$. The terms multiplying $\psi$ from the exponential cancel by the first line of \eqref{eq:endrelation}. The resulting expectation is that of
+\[
+    \left.\der_\theta\psi^\theta\right|_0+
+                 \frac{s}{2}V:\Hess\psi+sa(VX)\cdot\grad\psi .
+\]
+For $\psi^\theta=X^\theta(b,\cdot)X^\theta(b,\cdot)^\top$, all single-factor derivatives cancel by the second line of \eqref{eq:endrelation}. The remaining product term is $s L V L$. All differentiations are justified by Gaussian integrability of the exponential weights and their derivatives with the polynomial factors above. Integrating over the invariant initial law and using \eqref{eq:cut} at both endpoints gives
+\[
+     V=[J,Q(b)]=s\E L_b V L_b=\Phi_b(V).
+\]
+The matrix $V$ is trace-free. By \eqref{eq:AT} and \eqref{eq:improve} the same positive and negative part test as in \eqref{eq:gap} forces $V=0$. Equation \eqref{eq:correction} gives $f=0$. Thus the coefficient and payoff are invariant under the whole one-parameter group, and the law is invariant by \eqref{eq:forward} and the initial invariance. The covariance assertion follows by integration.
+\end{proof}
+
+
+\section{A logarithmic convexity estimate}
+
+We now treat collections of arbitrarily many jumps and the intervening closed set of cuts. Set $A_K=-(s/2) K:\Hess$ on each component of the weighted function space, using ordinary Lebesgue measure for the inner product $(\cdot,\cdot)$. The operator is nonnegative for $K\succeq0$. On the cuts we use $A_{\dbar(t)}$ from Lemma~\ref{le:rate}. On a closed jump interval we use $A_{D_I}$, with the endpoint discrepancy in the two quadratic forms handled below.
+
+Applying $\cJ$ to the spatial operator $\cL_t$ in \eqref{eq:linear} gives
+\begin{equation}\label{eq:lower}
+ \cJ\cL_t v=A_{D(t)}\cJ v+b_t\cdot\grad(\cJ v)+B_t\cJ v
+\end{equation}
+for bounded coefficients, where $b_t$ acts on each component in the same way, with bounded spatial divergence, and $B_t$ is a bounded matrix of functions. Indeed $D$ is independent of $h$, the logarithmic derivatives of $\sqrt{\omega}$ through order two are bounded, and all the spatial derivatives of the drift of positive order used here are bounded. In the derivatives of order two of the drift term, when at least one derivative hits the coefficient, the resulting derivatives of $v$ have order at most two. This proves the formula with the stated bounds.
+
+Here is the differential estimate we will use. Let $Z(t)$ be a weighted vector of the above regularity and let $M_0(t)\ge0$ be absolutely continuous with $0\le M_0'\le\|Z\|^2$. Put
+\[
+  q_Z=\|Z\|^2+M_0,\qquad
+  N_Z=\frac{(Z,A_{K(t)}Z)}{q_Z}\quad(q_Z>0)
+\]
+for uniformly positive definite Lipschitz coefficients $K(t)$, bounded together with their Lipschitz constants. At almost every time where
+\begin{align}
+ Z'&=A_{K(t)}Z+R,
+ & \|R\|^2&\le C\big((Z,A_{K(t)}Z)+q_Z\big),
+ & |(Z,R)|&\le C q_Z ,
+ \label{eq:diffeq}
+\end{align}
+we have
+\begin{align}
+ (\log q_Z)'&\le 2N_Z+C,\qquad q_Z'\ge-C q_Z,\notag\\
+                   (\log(1+N_Z))'&\ge-C.
+ \label{eq:frequency}
+\end{align}
+For the last assertion, abbreviate $A=A_{K(t)}$, $N=N_Z$, $q=q_Z$. Then
+\[
+ N'=\frac{(Z,A'Z)}q
+       +\frac{2((A-N)Z,AZ+R)}q-\frac{N M_0'}q .
+\]
+By ellipticity $(Z,A'Z)\ge-C(Z,AZ)$ in form sense. Moreover
+\[
+        ((A-N)Z,AZ)=\|(A-N)Z\|^2+N^2 M_0.
+\]
+Applying Cauchy--Schwarz to the term with $R$ gives $N'\ge-C(1+N)$, as required. The bounds on $q_Z'$ follow by direct differentiation.
+
+On $\Lam\cap[t_0,t_1]$ use $Z=\VV$, $K=\dbar$, $M_0=M$ with $t_1-t_0\le\delta$ as in Lemma~\ref{le:E}. Write $q_V,N_V$ for these functions defined on the entire interval. For almost every time on this closed set the differential estimate applies. Indeed $\dbar=D$ there, the forcing in \eqref{eq:linear} after application of $\cJ$ is bounded in norm by $C |E|\le C\sqrt{q_V}$, and \eqref{eq:lower} gives the two bounds in \eqref{eq:diffeq}. In the second bound integrate the common first-order term by parts, using the bounded divergence. The regularity assumptions and weight ensure that all of $q_V$ and the numerator of $N_V$ are absolutely continuous on the full interval. The estimates \eqref{eq:frequency} for these functions at this stage have been established only almost everywhere on $\Lam$.
+
+\begin{lemma}\label{le:bridge}
+Shrink $\delta>0$ by a fixed amount if needed. For a jump $I=(\alpha,\beta)$ in $[t_0,t_1]$ of length $r\le\delta$, if $q_V(\alpha)=0$ then $q_V$ vanishes on $\overline I$. If $q_V(\alpha)>0$, one has
+\begin{align}
+ 1+N_V(\alpha)&\le e^{Cr}(1+N_V(\beta)),\notag\\
+ q_V(\beta)&\le q_V(\alpha)\,
+             \exp\big(C r(1+N_V(\beta))\big).
+ \label{eq:across}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Use $Z=\UU$ on the closed jump interval with $K=D_I$, $M_0=M(\alpha)$ constant, and denote the resulting functions by $q_U,N_U$. There is no forcing in this equation by \eqref{eq:correction}. Therefore \eqref{eq:diffeq} and \eqref{eq:frequency} hold throughout the jump almost everywhere. By $q_U'\ge-Cq_U$ one has
+\begin{equation}\label{eq:sup}
+       \sup_{\overline I} q_U\le e^{Cr} q_U(\beta).
+\end{equation}
+By \eqref{eq:UminusV} and \eqref{eq:Ejump},
+\[
+ \sup_{\overline I}\|\UU-\VV\|_{H^2}
+ \le Cr\left(\sup_{\overline I}\|\VV\|+\sqrt{M(\alpha)}\right).
+\]
+For small enough $\delta$ substitute $\|\VV\|\le\|\UU\|+\|\VV-\UU\|$ and absorb, obtaining
+\begin{align}
+ \sup_{\overline I}\|\UU-\VV\|_{H^2}&\le Cr\sqrt{q_U(\beta)},&
+ 0\le M(\beta)-M(\alpha)&\le Cr q_U(\beta).
+ \label{eq:control}
+\end{align}
+If $q_V(\alpha)=0$, then $M(\alpha)=0$ and $f(\alpha,\cdot)=0$. The injectivity argument in Lemma~\ref{le:isolated} applied to the homogeneous equation gives $u=0$. Thus \eqref{eq:control} gives the assertion without using a hypothesis about the field law at $\alpha$.
+
+Suppose $q_V(\alpha)>0$. Then $q_U(\alpha)=q_V(\alpha)$, $q_U>0$ by \eqref{eq:sup} applied to each subinterval, and $q_V$ remains positive since $M$ accumulates the squared norm of the continuous $\VV$. At the right endpoint \eqref{eq:control} shows
+\begin{equation}\label{eq:qcompare}
+       |q_V(\beta)-q_U(\beta)|\le Cr q_U(\beta).
+\end{equation}
+At either endpoint the discrepancy between $D_I$ and $\dbar$ has norm at most $Cr$ by \eqref{eq:rate}. Therefore the corresponding quadratic forms of $A$ on the same vector are within relative factors $1+Cr$ in both directions, by ellipticity. At $\alpha$ the vectors coincide. At $\beta$ we also have
+\[
+ \big|(\UU,A_{D_I}\UU)-(\VV,A_{D_I}\VV)\big|
+ \le \|\UU+\VV\|\,\|A_{D_I}(\UU-\VV)\|\le Cr q_U(\beta).
+\]
+The use of the $H^2$ bound in \eqref{eq:control} avoids any loss from high spatial derivatives of the unknown vector. Combining the comparisons gives
+\[
+  1+N_V(\alpha)\le (1+Cr)(1+N_U(\alpha)),\qquad
+  1+N_U(\beta)\le(1+Cr)(1+N_V(\beta)).
+\]
+The last bound of \eqref{eq:frequency} controls $1+N_U(t)$ for every $t\in\overline I$ by $e^{Cr}(1+N_U(\beta))$. This proves the first assertion in \eqref{eq:across}. Integrate the upper logarithmic bound on $q_U$ in \eqref{eq:frequency} and apply \eqref{eq:qcompare}. This gives the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix an invariant cut $t_0$ and a later cut $t_1$ with $t_1-t_0\le\delta$. If $q_V(t_1)>0$, take any cut $t\in[t_0,t_1]$ with $q_V(t)>0$. Both logarithms in \eqref{eq:frequency} for $\VV$ are absolutely continuous on $[t,t_1]$. Integrate their derivatives on the closed set of cuts and sum their endpoint differences over the countably many jumps, using Lemma~\ref{le:bridge}. The estimates first give for every intervening cut $v$
+\[
+          1+N_V(v)\le e^{C(t_1-v)}(1+N_V(t_1)).
+\]
+The second summation, using this bound in the estimates for $q_V$, gives
+\begin{equation}\label{eq:conclusion}
+          q_V(t_1)\le q_V(t)
+             \exp\big(C(t_1-t)(1+N_V(t_1))\big).
+\end{equation}
+All the constants are independent of the number and lengths of the jumps. The summation identities follow from the fundamental theorem of calculus and absolute integrability of the derivatives where the logarithms are used.
+
+Since $q_V(t_0)=0$, take decreasing cuts of positive $q_V$ tending to their infimum. If the infimum has $q_V=0$, \eqref{eq:conclusion} gives a contradiction by continuity. Otherwise the infimum is a cut of positive $q_V$, with a preceding jump whose left endpoint has $q_V=0$, also impossible by Lemma~\ref{le:bridge}. To see the latter, continuity gives an interval of positive $q_V$ immediately before the infimum, which then contains no cuts. Thus $q_V(t_1)=0$, forcing $f=0$ throughout by the definition of $M$. Lemma~\ref{le:E} now gives $E=0$ almost everywhere. Vanishing of the infinitesimal rotation derivative at every field implies invariance along the full group by differentiating on its orbits. Equation \eqref{eq:forward} gives preservation of the field law symmetry as well.
+
+Finally the set of times up to which all the stated symmetries hold is closed by continuity. If its last point below $T$ is a cut with arbitrarily close later cuts, the preceding local argument extends the symmetries. If the next cut is separated, Lemma~\ref{le:isolated} extends them across that jump. Equivalently one may take the last cut up to which they hold, since both arguments extend to the next cut or to a strictly later nearby cut. This proves the assertion for one generator $J$. Applying it to the generators of the rotation group proves the radial conclusion, since a symmetric matrix invariant under all these rotations is scalar.
+\end{proof}
+
+\begin{remark}
+The argument at a jump uses only the right endpoint stability and the two moment equations. For the accumulated short jumps and continuous increases the rate equation and strict positivity of the Hessian map supply a uniform bound on the trace-free directions. The full-support hypothesis enters this strict positivity. At a zero field with scalar Hessian equal to $s^{-1/2} I_p$, the Hessian map is the identity on all symmetric matrices. The proof gives no uniform trace-free gap from that initial condition.
+\end{remark}
+
+
+\end{document}

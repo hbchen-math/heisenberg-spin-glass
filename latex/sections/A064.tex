@@ -1,0 +1,343 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\D}{\mathrm D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\fg}{\mathcal G}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\title[Gaussian controls for the scalar Hessian]{Adapted Gaussian translations in the reduced scalar Hessian}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A064}\par\smallskip
+{\raggedright\Large\bfseries Adapted Gaussian translations in the reduced scalar Hessian\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We introduce an adapted translation of the Gaussian walk in the scalar Parisi Hessian. It transfers the entire martingale part of the terminal payoff into explicit first and second field derivatives. Any bounded quadratic upper estimate on the weighted path variance, including the full variance, gives an exact infimum representation of the Hessian after optimizing the translations. Finite partitions and polynomial controls suffice. Under a radial precision representation this gives a sequence of matrix tests involving only the zero-field pressure with static additions. The Gaussian translations allow changes of the effective static variation which depend on the realized precision matrix. We give the explicit formula for linear controls and establish a radial energy estimate independent of the precision representation.
+\par\endgroup\smallskip
+
+
+\section{An exact quadratic identity}
+Use the Pauli convention of \textup{[\BookPlace{A097}{A097}, \BookPlace{A136}{A136}]}, dimension three and $\lambda=g^2$. For a scalar overlap distribution $\xi$ on $[0,d]$ with $d>0$, write $u(t)=\xi([0,t])$ on $[0,d)$. The field equation and terminal function are
+\begin{align}
+ -\partial_t F_t&=\tfrac\lambda2(\Delta F_t+u(t)|\nabla F_t|^2),
+ &F_d(h)&=\phi_z(h),\nonumber\\
+ \dd H_t&=g\dd W_t+\lambda u(t)m_t\dd t,\quad H_0=0,
+ &m_t&=\nabla F_t(H_t),\quad L_t=\nabla^2 F_t(H_t).
+ \label{eq:field}
+\end{align}
+Here $\phi_z$ is the log ordered one-spin Pauli trace with scalar pair coefficient $z/2$ and field $h\cdot\s$. The input $z$ is nonnegative and continuous. We use the bounded spatial derivatives of positive order at fixed finite parameters of \textup{[\BookPlace{A097}{A097}]}. The arguments through Theorem~\ref{th:control} require no optimality of the overlap distribution or precision representation.
+
+For any square-integrable terminal variable $A$ measurable with respect to the Brownian filtration $\ff_d$, put
+\[
+ M_t^A=\E[A\mid\ff_t],\qquad
+ \cR(A)=\int_0^d u(t)\dd\Var(M_t^A).
+\]
+Use $\cR(A,B)$ for the corresponding bilinear form. Fix a thermal direction $l$ in the real even $L^2$ space on the unit circle and a deterministic real step function $k(t)$ on $[0,d]$. A control $v_t\in\R^3$ is progressively measurable with $\E\int_0^d |v_t|^2\dd t<\infty$. Define
+\begin{align}
+ U_t&=\tfrac12\int_0^t k\dd H,\qquad Z_t=\lambda\int_0^t u v\dd r,\qquad
+ \mathcal O v=\int_0^d v\cdot\dd H-m_d\cdot Z_d,\label{eq:O}\\
+ A_v&=\D_l\phi_z(H_d)+m_d\cdot(U_d+Z_d)-\int_0^d v\cdot\dd H,\label{eq:A}\\
+ B_v&=\D_l^2\phi_z(H_d)+2\nabla\D_l\phi_z(H_d)\cdot(U_d+Z_d)
+            +(U_d+Z_d)^\top L_d(U_d+Z_d)\nonumber\\
+ &\qquad +m_d\cdot\left(-\tfrac14\int_0^d k^2\dd H+
+                \lambda\int_0^d u k v\dd t\right)
+          -\lambda\int_0^d u|v|^2\dd t.\label{eq:B}
+\end{align}
+In the integral defining $Z_t$ the functions $u,v$ are evaluated at $r$. The derivative $\D_l$ is in the pair input $z$. In particular $A_0,B_0$ denote the case $v=0$.
+
+\begin{theorem}\label{th:control}
+The map $\mathcal O$ is a bounded linear isomorphism from the control space onto the centered real $L^2(\ff_d)$ with bounded inverse. For every control
+\begin{equation}\label{eq:exact}
+ \E B_v+\cR(A_v)=\E B_0+\cR(A_0).
+\end{equation}
+If $\Gamma$ is any bounded quadratic form on $L^2(\ff_d)$ with $\cR\le\Gamma\le C\Var$, then
+\begin{equation}\label{eq:min}
+ \E B_0+\cR(A_0)=\min_v\{\E B_v+\Gamma(A_v)\}.
+\end{equation}
+The same infimum is obtained by piecewise constant controls on arbitrarily fine deterministic partitions refining the jumps of $k$, each control value a polynomial of the preceding field increments.
+\end{theorem}
+
+
+\begin{proof}
+The field identities of \textup{[\BookPlace{A097}{A097}, \BookPlace{A037}{A037}]} include
+\[
+ \dd m_t=gL_t\dd W_t,\qquad
+ \dd L_t=g\sum_i\partial_i\nabla^2 F_t(H_t)\dd W_t^i-
+             \lambda u(t)L_t^2\dd t .
+\]
+Consequently
+\begin{equation}\label{eq:mart}
+ \mathcal O v=g\int_0^d(v_t-L_t Z_t)\cdot\dd W_t
+\end{equation}
+by the product rule for $m_t\cdot Z_t$. By the Brownian martingale representation all centered square-integrable variables are of the form $g\int a_t\cdot\dd W_t$. To solve $\mathcal O v=g\int a_t\cdot\dd W_t$, solve
+\[
+ Z'=\lambda u(a+L Z),\qquad Z_0=0,\qquad v=a+LZ .
+\]
+The bounded coefficients and Gronwall give existence, uniqueness and boundedness in the control norm. The forward map is bounded by \eqref{eq:mart}. The product rule for $Z_t^\top L_t Z_t$ gives
+\begin{equation}\label{eq:energy}
+ \cR(\mathcal O v)=\lambda\int_0^d u(t)\E|v_t-L_tZ_t|^2\dd t
+   =\lambda\int_0^d u(t)\E|v_t|^2\dd t-\E[Z_d^\top L_d Z_d] .
+\end{equation}
+One may first use bounded controls and then approximate.
+
+The mixed identity is
+\begin{equation}\label{eq:cross}
+ \cR(A_0,\mathcal O v)
+ =\E\left[
+ (\nabla\D_l\phi_z(H_d)+L_d U_d)\cdot Z_d+
+ \tfrac{\lambda}{2} m_d\cdot\int_0^d u k v\dd t\right].
+\end{equation}
+Indeed the left side equals $\E[A_0\int_0^d b_t\cdot\dd W_t]$ for $b_t=g u(t)(v_t-L_tZ_t)$ by \eqref{eq:mart}. For bounded $v$, add the drift $\eps g b_t$ to the field equation with $b$ kept fixed. The first displacement of the field is $Z$ since the linearized drift satisfies $g b+\lambda u LZ=\lambda u v$. The first displacement of $U_d$ is $\lambda\int_0^d u k v\dd t/2$. Girsanov's density $\exp(-\eps\int b\cdot\dd W-\eps^2\int|b|^2\dd t/2)$ restores the law of the original field. Differentiation thus yields \eqref{eq:cross}. The bounded spatial derivatives and bounded control justify the differentiation, and $L^2$ approximation proves the general case.
+
+Since $A_v=A_0-\mathcal O v$, the two identities \eqref{eq:energy} and \eqref{eq:cross} give \eqref{eq:exact} by expansion. This proves one inequality in \eqref{eq:min}. For the other take $v$ with $\mathcal O v=A_0-\E A_0$, so $\Gamma(A_v)=\cR(A_v)=0$. In particular this minimizing choice works for every admissible $\Gamma$ at once.
+
+Finally the continuous field history generates the Brownian filtration by \eqref{eq:field}. Step controls depending measurably on finitely many earlier field values are dense by approximation of progressively measurable processes and conditional expectation on increasingly fine grids. For any finite such list its joint law has all linear exponential moments by the bounded field drift. Polynomials are dense in its $L^2$ since a function orthogonal to polynomials yields a finite signed measure with entire Laplace transform zero near the origin and hence zero Fourier transform. Earlier values are sums of earlier increments. Both sides in the minimized expression are continuous in the control norm, proving the claim.
+\end{proof}
+
+
+\section{The Gaussian tests}
+Now suppose $(c,d,\xi)$ is a scalar candidate with positive endpoint and full support. Use $z=\lambda(c-d)$ or include a fixed physical source as in \textup{[\BookPlace{A136}{A136}]}. For a real even mean-zero thermal test $f$, let $\cT(f)$ be the static-eliminated test of \textup{[\BookPlace{A097-t1.1}{A097}, Theorem 1.1]}. For $x\in\R$, a thermal coefficient variation by $f+x$ means a change of $c$ by $(f+x)/\lambda$ per unit parameter.
+
+Fix a partition $0=\tau_0<\cdots<\tau_n=d$, and set
+\[
+ X_i=H_{\tau_i}-H_{\tau_{i-1}},\quad
+ \ell_i=\lambda(\tau_i-\tau_{i-1}),\quad
+ p_i=\lambda\int_{\tau_{i-1}}^{\tau_i}u(t)\dd t,\qquad
+ P=\diag(p_1,\ldots,p_n).
+\]
+Take $k=k_i$ on each open interval, $h_k(t)=\int_0^t k(r)\dd r$, and now use
+\[
+ l=f+x-\ell\cdot k,\qquad
+ \mathcal P(f,x,k)=\tfrac{3\lambda}{2}\int_{[0,d]}h_k(t)^2\xi(\dd t)
+           -\tfrac{3}{2\lambda}(\|f\|_2^2+x^2).
+\]
+For a step control $v_i$ on the same intervals the variables \eqref{eq:A}--\eqref{eq:B} are functions of $X$ alone when $v_i$ depends only on $X_1,\ldots,X_{i-1}$. They are the formal first two derivatives at zero of
+\begin{equation}\label{eq:Y}
+ Y_\eps(X)=
+ \phi_{z+\eps l}\left(\sum_i\sqrt{1+\eps k_i}(X_i+\eps p_i v_i)\right)
+ -\eps\sum_i v_i\cdot X_i-\tfrac{\eps^2}{2}\sum_i p_i|v_i|^2 .
+\end{equation}
+Here the $v_i$ are evaluated at the unchanged $X$. This equality involves only polynomial factors times bounded mark derivatives. No integrability assumption on an exponential of a high-degree polynomial at nonzero $\eps$ is needed.
+
+\begin{theorem}\label{th:reduction}
+Without any precision representation, the following identity holds:
+\begin{equation}\label{eq:noCM}
+ \cT(f)=\sup_{x\in\R}\inf_{\rm grid,\, k,\,v}
+       \left\{ \E B_v+\Var A_v+\mathcal P(f,x,k)\right\}.
+\end{equation}
+The infimum ranges over finite partitions, real step velocities $k$ and polynomial step controls as in Theorem~\ref{th:control}. Suppose also the precision hypothesis of \textup{[\BookPlace{A136-t1.1}{A136}, Theorem 1.1]} holds at final tilt one. On each partition take any of its matrix laws $\Pi_1$ with
+\[
+ \operatorname{law}(X)=\int \mu_K\,\Pi_1(\dd K),\qquad
+ \cR(A(X))\le\int \Var_{\mu_K}(A(X))\,\Pi_1(\dd K).
+\]
+Here $\mu_K$ is the Gaussian law with covariance $K\otimes I_3$, tilted by $\exp(\phi_z(\sum_i X_i))$ and normalized. Then
+\begin{equation}\label{eq:CM}
+ \cT(f)=\sup_{x\in\R}\inf_{\rm grid,\, k,\,v}
+       \left\{\int(\E_{\mu_K} B_v+\Var_{\mu_K}A_v)\,\Pi_1(\dd K)
+                                       +\mathcal P(f,x,k)\right\}.
+\end{equation}
+The matrix laws need not be chosen consistently across grids.
+\end{theorem}
+
+\begin{proof}
+Transport the distribution by $t\mapsto t+\eps h_k(t)$, changing the thermal kernel simultaneously. By the covariance transport proof of \textup{[\BookPlace{A136-t5.1}{A136}, Theorem 5.1]}, the second derivative is $\E B_0+\cR(A_0)+\mathcal P(f,x,k)$. The formula before applying the upper variance bound there does not use precision mixtures. The corresponding integrated CDF velocity in \textup{[\BookPlace{A097}{A097}]} is $a_k(t)=-\lambda\int_{[t,d]}h_k(r)\xi(\dd r)$, by weak differentiation of the transported CDF. A function $b\in L^2(0,d)$ orthogonal to every such $a_k$ must satisfy
+\[
+ \int_{[0,d]}h_k(r)\left(\int_0^r b(t)\dd t\right)\xi(\dd r)=0
+ \quad\text{for all }k.
+\]
+The $h_k$ are dense among continuous functions vanishing at zero. Full support and continuity of the inner primitive imply $b=0$. Thus these velocities are dense and the continuous integrated-CDF quadratic form has the same infimum on them. The saddle identity of \textup{[\BookPlace{A097-t1.1}{A097}, Theorem 1.1]} reduces the claim to the infimum over controls at each fixed $x,k$.
+
+For \eqref{eq:noCM} apply Theorem~\ref{th:control} with $\Gamma=\Var$. For \eqref{eq:CM} each conditional-variance replacement lies between $\cR$ and $\Var$ on that grid by the mixture theorem and total variance. Approximate the minimizing control of Theorem~\ref{th:control} on refinements, keeping $k$ fixed. The approximating $A_v$ converge in $L^2$ to a constant, so the errors tend to zero for every choice of the matrix laws. This proves both identities.
+\end{proof}
+
+
+\subsection{Evaluation with static additions}
+In \eqref{eq:CM}, at a fixed $K$, the quantity
+$\E_{\mu_K} B_v+\Var_{\mu_K} A_v$ is twice the coefficient of $\eps^2$ in the formal expansion of
+\[
+ \log\int e^{Y_\eps(X)}\,\gamma_K(\dd X),
+\]
+with $\gamma_K$ the untilted centered Gaussian of covariance $K\otimes I_3$. Every coefficient needed for polynomial controls is obtainable from finitely many derivatives of the zero-field pressure. Indeed a Gaussian calculation with real auxiliary vectors $b_i,h\in\R^3$ gives
+\begin{align}
+ &\int\exp\left(\sum_i b_i\cdot X_i+
+                     \phi_z\left(h+\sum_i a_i X_i\right)\right)\gamma_K(\dd X)
+ \nonumber\\
+ &\hspace{6mm}=\exp\left(\tfrac12\sum_{i,j}K_{ij} b_i\cdot b_j+
+    \phi_{z+a^\top K a}\left(h+\sum_i (K a)_i b_i\right)\right).
+ \label{eq:gen}
+\end{align}
+This follows by shifting the Gaussian and using the static pairing identity of \textup{[\BookPlace{A097}{A097}]}. Differentiation in the $b_i$ inserts arbitrary polynomials of $X$. Derivatives in $h$ and $z$ insert the Taylor coefficients of the terminal trace in \eqref{eq:Y}. At zero field the odd derivatives vanish, and each symmetric even derivative tensor of the trace is determined by its complete contraction by rotational invariance. These contractions are
+$\Delta_h^j e^{\phi_{z+s}(0)}=2^j\D_1^j e^{\phi_{z+s}(0)}$
+where on the left the field derivatives are taken before setting $h=0$. This proves the assertion.
+
+For linear controls there is a direct matrix expression. Write $B$ for a real strictly lower triangular $n$ by $n$ matrix, with $v_i=\sum_{j<i}B_{ij}X_j$. Define
+\begin{align}
+ c_i(\eps)&=\sqrt{1+\eps k_i},\qquad
+ a(\eps)=(I+\eps B^\top P)c(\eps),\nonumber\\
+ D(\eps)&=\eps(B+B^\top)+\eps^2 B^\top P B,\qquad
+ K(\eps)=K^{1/2}(I+K^{1/2}D(\eps)K^{1/2})^{-1}K^{1/2},\nonumber\\
+ s(\eps)&=a(\eps)^\top K(\eps) a(\eps).
+ \label{eq:linear}
+\end{align}
+Here $c_i(\eps)$ are scalar factors unrelated to the thermal input $c$.
+
+\begin{corollary}\label{co:matrix}
+For these controls the integrand in \eqref{eq:CM} is exactly the second derivative at zero of
+\begin{equation}\label{eq:md}
+ -\tfrac32\log\det(I+K^{1/2}D(\eps)K^{1/2})
+                 +\phi_{z+\eps l+s(\eps)}(0).
+\end{equation}
+In particular with $q=K\one$, $p=P\one$ and $\one$ the vector of ones,
+\begin{equation}\label{eq:stat}
+ s'(0)=k\cdot q+2(p-q)^\top B q .
+\end{equation}
+The matrix law in Theorem~\ref{th:reduction} satisfies
+\begin{equation}\label{eq:mom}
+ \E_{\Pi_1} K_{ij}
+   =\E_{\Pi_1}\left[\bar C_s\,(p_i-q_i)q_j\right]\qquad (j<i),
+\end{equation}
+where $s=\one^\top K\one$ and $\bar C_s=\frac23\D_1\phi_{z+s}(0)$.
+\end{corollary}
+\begin{proof}
+Insert \eqref{eq:Y} in the Gaussian integral. The last two terms in the exponent give exactly the Gaussian precision perturbation $D(\eps)$ in each of the three spatial coordinates. The effective linear field combination has coefficient vector $a(\eps)$. The Gaussian determinant and static pairing give \eqref{eq:md}, including singular $K$ by using its positive square root. For small $\eps$ the perturbed matrix inside the inverse is positive definite and the differentiations are justified by Gaussian integration. Since $K'(0)=-K(B+B^\top)K$ and $a'(0)=k/2+B^\top p$, \eqref{eq:stat} follows. To see \eqref{eq:mom} set $f=x=k=0$. The first derivative of \eqref{eq:md} has zero expectation by $\E A_v=-\E\mathcal O v=0$. Expanding and dividing by three gives
+$\E_{\Pi_1}[-\tr(KB)+\bar C_s(p-q)^\top B q]=0$.
+Choose $B$ supported at the entry $ij$.
+\end{proof}
+
+For $B=0$ this recovers the comparison by covariance transport in \textup{[\BookPlace{A136}{A136}]}. The linear controls add the term $2(p-q)^\top Bq$ to the static velocity. No sufficiency of linear controls for the exact infimum is asserted.
+
+
+\section{A radial energy bound for the uncontrolled variance}
+Here we assume the radial shape estimate of \textup{[\BookPlace{A150-t2.1}{A150}, Lemma 2.1]} along the field path. Write $m(t,r)=\partial_r F_t(r)$, $v(t,r)=m(t,r)/r$, $w(t,r)=\partial_r m(t,r)$ and $a=-\partial_r v=(v-w)/r$. The symbol $v$ in this section is the tangential susceptibility. We use $0\le m\le1$, $0\le w\le v$ and $-\partial_r w\le3a$. Let
+\[
+ \Psi(c)=\int_0^c\frac{8z}{(1+z/\sqrt5)^2}\dd z
+ =40\left[\log(1+c/\sqrt5)+(1+c/\sqrt5)^{-1}-1\right]\qquad(c\ge0).
+\]
+This function is strictly increasing onto $[0,\infty)$.
+
+\begin{proposition}\label{pr:energy}
+For every smooth bounded radial terminal observable $A=A(H_d)$ with bounded derivatives,
+\begin{equation}\label{eq:energy2}
+ \cR(A)\le
+ \Psi^{-1}\!\left(\lambda\int_0^d u(t)^2\dd t\right)
+                     \E[\,|H_d|\,|\nabla A(H_d)|^2\,].
+\end{equation}
+At the positive-endpoint zero-source candidates with $g\ge17/8$ the prefactor is uniformly bounded by \textup{[\BookPlace{A052-t1.1}{A052}, Theorem 1.1]}.
+\end{proposition}
+\begin{proof}
+First we show
+\begin{equation}\label{eq:shape}
+ 2r w(t,r)-m(t,r)\le 1/\sqrt5 .
+\end{equation}
+Fix the time. From $w=v-ra$ we have $r a'\le a$, hence $a(s)\le s a(r)/r$ for $s\ge r$. Thus
+\[
+ w(s)\ge w(r)-\frac{3a(r)}{2r}(s^2-r^2).
+\]
+Suppose $v(r)>0$ and put $y=w(r)/v(r)$. If $y=1$, the last bound contradicts boundedness of $m$, so $y<1$. Set $b=\sqrt{(3-y)/(3(1-y))}$. Integrate the lower bound from $r$ to $br$, where it vanishes, and add $m(r)$. This gives
+\[
+ 1\ge m(br)\ge m(r)\,\frac{(3-y)b}{3}.
+\]
+For $y\ge1/2$, the maximum of $3\sqrt{3(1-y)}(2y-1)/(3-y)^{3/2}$ occurs at $y=6/7$ and equals $1/\sqrt5$. For $y<1/2$ the left side of \eqref{eq:shape} is nonpositive. This proves \eqref{eq:shape}, with $v(r)=0$ immediate.
+
+Let $n(t,r)=\partial_r P_{t,d}A(r)$ for the forward field semigroup. Differentiating the homogeneous backward equation and using It\^o with $r=|H_t|$ gives
+\begin{align*}
+ \frac{\dd}{\dd t}\E[r n^2]
+ &=\lambda\E\left[r(\partial_r n+n/r)^2+
+             \left(2/r+u(t)(m-2rw)\right)n^2\right]\\
+ &\ge \lambda\E[(2/r-u(t)/\sqrt5)n^2].
+\end{align*}
+There is no singular boundary term since $n=O(r)$ at zero. More explicitly $r n(t,r)^2$ is twice continuously differentiable in the field at zero with vanishing first two derivatives. Put $c(t)=\Psi^{-1}(\lambda\int_0^t u(s)^2\dd s)$. For $c>0$ its derivative satisfies
+$8 c c'=\lambda u^2(1+c/\sqrt5)^2$. Consequently
+\[
+ c' r+2\lambda c/r\ge\lambda u(1+c/\sqrt5).
+\]
+Multiplying the differential inequality by $c(t)$ and adding $c'\E[r n^2]$ yields
+$\partial_t(c\,\E[r n^2])\ge\lambda u\,\E n^2$.
+Integrate from any time with $c>0$ and send it to the first such time, using continuity and the zero initial factor. If $u$ vanishes almost everywhere the assertion is immediate. The martingale isometry proves \eqref{eq:energy2}.
+\end{proof}
+
+The bound \eqref{eq:energy2} uses a radial derivative with a weight vanishing at zero. It does not need a precision representation. Neither estimate by itself proves negativity of the full scalar Hessian.
+
+
+\end{document}
+

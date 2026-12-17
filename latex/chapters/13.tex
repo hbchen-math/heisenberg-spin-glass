@@ -1,0 +1,198 @@
+\chapter{Reading replica laws from polynomial trials}\label{ch:13}
+
+The table $\mathcal W$ records traces of powers of a random matrix. A replica overlap also depends on the eigenvectors. What extra information should we put in the table to see it? Consider two copies of a state and a single matrix entry of their overlap. When the site sums are expanded, an index occurs in both copies. The corresponding Pauli matrices must be inserted at the same site in two different trace words. Already in the square of this entry a new issue arises. Two site indices can agree, in which case the two factors in a given copy come from a single measurement.
+
+We shall give the rule for all polynomial observables of the measured array. It uses the same score as in Chapter~\ref{ch:11}. The first result is quantitative at fixed $q$. It distinguishes two degrees of accuracy. A vanishing pressure error costs little on the scale of one spin. To control the product of several copies at a growing intensity we shall need a smaller error. A second construction, using a sum of one-site identities, recovers the cluster laws at a fixed temperature without any assumption of stability.
+
+\section{Inserting measurements in the words}
+
+\symdef{13:insert}Use $r\ge2$ copies, with the same bonds and independent measurements. At each site and in each copy the outcome $y=\pm 3e_a$ has effect $E_y=(I\pm\sigma^a)/6$. Write $P$ for a real polynomial of degree $d$ in the entries of the off-diagonal overlaps. In this section take $Q(T)$ divisible by $(1+T)^d$. For a trial of \eqref{11:trial} let $\langle\cdot\rangle_u$ mean integration of the measurement against the tensor product of $r$ copies of $2^{-N}u(A_N)$. Its mass is $U^r$. Put
+\begin{equation}\label{13:marked}
+ \mathcal J_{q,P}
+  =\E_q\left\langle
+      P\left(\left(\frac1{1+T}\sum_{p=1}^N y_{p,i}y_{p,j}^{\mathsf T}\right)_{i\ne j}\right)
+          \right\rangle_u .
+\end{equation}
+The denominator $1+T$ keeps moments bounded near zero after averaging out the count. The divisibility requirement clears it from the table calculation.
+
+Here are the additional rules for that calculation. In a term of degree $d'$ the scalar factor from the weight and the overlap denominators is $q^2T^2/(A_q(1+T)^{d'})$. Expand the amplitudes once in each copy, retaining separate trace words for all the scalar moment factors. Introduce a site slot for each of the $d'$ overlap entries, shared by its two specified copies. Pair the bond occurrences as in \eqref{10:table} and partition their endpoint slots together with the new site slots. At each vertex of each measured word append the matrix
+\begin{equation}\label{13:effects}
+ \sum_y E_y\prod_{\text{requested components }b} y_b .
+\end{equation}
+An empty list gives $I$. All requests at this vertex in this copy use the same $y$. In particular a single request for component $a$ gives $\sigma^a$, whereas two requests for $a$ give $3I$. Distinct components requested together give zero. Use the weight \eqref{10:table} with $v$ counting all vertices, even those at which no bond ends. For each prescribed partition there are $(N)_v$ injections even when some vertices carry only measurements. Conditional expectation turns this into $T^v$. At a single vertex, linearity of the trace sums over the one outcome in that copy and inserts exactly \eqref{13:effects}. Thus \eqref{13:marked} is a finite extension of the polynomial calculation. The sum is real by its probabilistic interpretation.
+
+\section{Uniqueness of the readout at fixed weight}
+
+For these observables impose one additional polynomial inequality,
+\begin{equation}\label{13:moment}
+ \E_q U^{2r}=\mathcal W(q^2T^2 U^{2r})/A_q\le2 .
+\end{equation}
+\symdef{13:optimum}Write $J_{q,P}^*$ for \eqref{13:marked} evaluated at the normalized Gibbs density $u_\beta$ of Chapter~\ref{ch:11}. It can be obtained from the polynomial variational problem alone.
+
+\begin{theorem}[Replica readout]\label{13:readout}
+At any finite $\beta\ge0$ and fixed admissible $q$, the restriction \eqref{13:moment} preserves the supremum $\mathcal V_q$. For every restricted trial,
+\begin{equation}\label{13:accuracy}
+ |\mathcal J_{q,P}-J_{q,P}^*|
+ \le C_{r,P}\sqrt{L_{r,q}\Delta_q},
+ \qquad
+ L_{r,q}=\left(\frac{\mathcal W(q^2T^{2+2r})}{A_q}\right)^{1/(2r)},
+ \quad\Delta_q=\mathcal V_q-\mathcal L_q .
+\end{equation}
+Consequently
+\begin{equation}\label{13:expose}
+ J_{q,P}^*=\inf_{\lambda\ge0}\sup_{\text{trials satisfying }\eqref{13:moment}}
+             \{\mathcal J_{q,P}-\lambda\Delta_q\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{10:approximation} with $m=2r$ gives $\|U-1\|_{L^{2r}(\pi_q)}\to0$, hence $\E_q U^{2r}\to1$. This proves the first assertion and would work for any fixed upper bound strictly larger than one.
+
+For the rest of the proof let $D^2=\nu((\sqrt u-\sqrt{u_\beta})^2)$. The two matrices are functions of the same $A_N$, so their trace norm difference is
+\begin{equation*}
+ \nu(|u-u_\beta|)\le (1+\sqrt U)D .
+\end{equation*}
+An observable of a positive operator valued measurement has norm bounded by the largest absolute value of the measured function. Telescope the two tensor powers using the trace norms $U$ and $1$ of the factors. With $B=1+(N/(1+T))^d$ this gives
+\begin{equation*}
+ |\mathcal J_{q,P}-J_{q,P}^*|
+ \le C_{r,P}\E_q\big[B(1+U^{r-1/2})D\big].
+\end{equation*}
+Cauchy--Schwarz and \eqref{11:hellinger} control the factor $D/\sqrt T$ by $\sqrt{\Delta_q}$ in $L^2$. The square of the remaining norm is bounded by a constant times
+\begin{align*}
+ \E_q[T B^2(1+U^{2r-1})]
+ &\le (\E_q T^{2r} B^{4r})^{1/(2r)}
+       \big(1+(\E_q U^{2r})^{(2r-1)/(2r)}\big)\\
+ &\le C_{r,d} L_{r,q}.
+\end{align*}
+Indeed, conditional on $T=t$ the moments of $N/(1+t)$ are bounded uniformly in $t$ by expanding powers in falling factorials. This proves \eqref{13:accuracy}. For $\lambda>0$ the excess over $J_{q,P}^*$ in \eqref{13:expose} is at most $C_{r,P}^2 L_{r,q}/(4\lambda)$ by completing the square. The reverse bound follows by testing a maximizing sequence at fixed $\lambda$.
+\end{proof}
+
+The estimate controls the unnormalized tensor products. One might expect that the mass penalty already suffices for two replicas, since the penalty involves a second moment. The weights in the two second moments are different.
+
+\begin{proposition}\label{13:failure}
+For $r=2$, $P=\|R_{12}\|_{\mathrm F}^2$ and $Q(T)=(1+T)^2$, there are trials with $\Delta_q\to0$ and $\mathcal J_{q,P}\to\infty$ if \eqref{13:moment} is omitted.
+\end{proposition}
+
+\begin{proof}
+Let $B_l=\{l\le T\le l+1\}$, let $p_l$ be its probability under the original auxiliary law and put $M_l=(lp_l)^{-1/2}$. On $B_l$ use the constant $u=M_l$. Elsewhere take $u=u_\beta$ when $|\beta x/w|\le l$ on the whole spectrum and $u=1$ otherwise. Then $\E(U-1)^2=O(1/l)$. On $B_l$ the energy vanishes and the weighted true cost is bounded by $C(1+l)^5p_l\phi(M_l)=o(1)$ by the gamma density. The discarded Gibbs contribution tends to zero by integrability. Thus with the cost $\phi$ the scores tend to $\mathcal V_q$.
+
+On $B_l$ the state is a multiple of the tracial state. The independent outcomes have mean zero and length three, so the squared Frobenius norm of the site sum has unnormalized expectation $81N M_l^2$. This event alone contributes
+\begin{equation*}
+ \frac{81 M_l^2}{A_q}\E[\1_{B_l}(1+T)^2T^3]\ge \frac{81l^4}{A_q}.
+\end{equation*}
+The remaining contribution is nonnegative. Each prescribed trial is bounded at fixed $l$. Approximate its cost uniformly on its range and its square root in high finite $L^s$ as in Chapter~\ref{ch:10}. The product observable converges by telescoping and H\"older, since the polynomial weights and the count have every finite moment. Choose both errors below $1/l$.
+\end{proof}
+
+Here the divergence is in the raw product. At each nonempty count a normalized physical measurement has overlap entries bounded by nine.
+
+\section{Moments stable under a change of temperature}
+
+\symdef{13:stable}Let $m_{n,P}(b)$ be the disorder-averaged expectation of $P$ in the original Gibbs experiment with $n$ sites at inverse temperature $b$, with overlaps normalized by $n$. Call the moment stable at $\beta$ with value $m_P$ if
+\begin{equation}\label{13:stabledef}
+ m_{n,P}(\beta_n)\longrightarrow m_P
+ \quad\text{whenever}\quad \beta_n\ge0,\quad\beta_n\to\beta .
+\end{equation}
+
+\begin{corollary}\label{13:stable}
+If \eqref{13:stabledef} holds, then, with the same divisibility restriction on $Q$,
+\begin{equation*}
+ m_P=\inf_{c\ge0}\sup_Q\{J_{q,P}^*-cb_q\}
+     =\sup_{c\ge0}\inf_Q\{J_{q,P}^*+cb_q\}.
+\end{equation*}
+In particular $Q(T)=(1+T)^d T^l$ and trials satisfying \eqref{13:moment} with $\Delta_q=o(1/l)$ give $\mathcal J_{q,P}\to m_P$.
+\end{corollary}
+
+\begin{proof}
+At $T=t$ the conditional expectation in $J_{q,P}^*$ is a bounded function $j_P(t)$ independent of $q$, by the count moment bound in Theorem~\ref{13:readout}. At count $n\ge1$ the physical inverse temperature is $\beta\sqrt{n/t}$, after absorbing the sign of $w$ in the bonds. The physical overlaps are multiplied by $n/(1+t)$. For $|n-t|\le t^{3/4}$ these two changes are uniformly negligible as $t\to\infty$, by sequential stability and boundedness of the physical entries. The complement contributes $o(1)$ by Cauchy--Schwarz and Poisson variance. Thus $j_P(t)\to m_P$, and the first result follows by Lemma~\ref{11:localize}. For the specified $Q$, $\pi_q$ gives $T$ a mixture of gamma laws with unit rate and shapes between $2l+5/2$ and $2l+5/2+2d$. Hence $b_q=O_d(1/l)$ and $L_{r,q}=O_{r,d}(l+1)$. Apply \eqref{13:accuracy}. For finitely many polynomials one can use the largest degree and largest replica count, with unused copies carrying the constant observable one.
+\end{proof}
+
+For $P_k=(\|R_{12}\|_{\mathrm F}^2/3)^k$, Theorem~\ref{15:physical} of Chapter~\ref{ch:15} supplies \eqref{13:stabledef} on the scalar interval, including its open extension. In the notation of that chapter the numbers recovered here are
+\begin{equation*}
+ m_{P_k}=\int_0^1 q_{\mathrm{sc}}(v)^{2k}\dd v,\qquad k\ge1,
+\end{equation*}
+where the subscript distinguishes the scalar path from a polynomial weight. Indeed the two orientation matrices drop out of the Frobenius norm. The moments on the compact interval determine the law of the square, and taking the nonnegative square root followed by the quantile recovers the path almost everywhere. This application depends on the physical overlap theorem. Without stability the two optimizations give the upper and lower essential limits of $j_P(t)$, which include a change in temperature.
+
+\section{Testing the physical cluster laws}
+
+\symdef{13:laws}Fix $\beta>0$. Denote by $\Lambda_{n,b}$ the disorder-averaged law of the entire measured off-diagonal overlap array for $n$ sites. The entries lie in $[-9,9]$, so the space of arrays is compact and metrizable in the product topology. Let $\mathfrak K_{=}$ be the set of subsequential limits of $\Lambda_{n,\beta}$ as $n\to\infty$. Define $\mathfrak K_{\sim}$ by allowing $b_n\to\beta$ in place of $\beta$. Both are compact by diagonal selection. We shall characterize both sets, including possible nonconvex restrictions on their moments. We retain an explicit count observable. This will allow us to concentrate on a particular count even if its Poisson probability is very small.
+
+\subsection{A count and several independent disorders}
+
+\symdef{13:test}For monomials $P_1,\ldots,P_k$ in finitely many entries set
+\begin{equation*}
+ \boldsymbol m(\Lambda)=(\Lambda(P_i))_{1\le i\le k},
+ \qquad \boldsymbol m_n(b)=\boldsymbol m(\Lambda_{n,b}).
+\end{equation*}
+We test a real polynomial $\Psi$ of these $k$ numbers. For the entire construction use the single weight $Q=1$ and abbreviate $\pi_1,\mathcal V_1,\mathcal L_1$ by $\pi,\mathcal V,\mathcal L$. Write $\mathcal W_0(B)=\mathcal W(T^2 B)/\mathcal W(T^2)$.
+
+\symdef{13:count}Introduce a letter $\mathtt L$ in the table. Each factor $\mathtt L$ creates one unrestricted site slot carrying the identity, allowed to coincide with any other vertex. Thus it represents the sum of one identity per site, or equivalently the sum of $|y|^2/9$ over the sites. In the auxiliary experiment $\mathtt L=N$.
+
+Choose $r\ge2$ large enough to contain all the replica indices, and $s\ge1$ at least the degree of $\Psi$. Prepare $s$ sets of $r$ replicas. The sets have independent Gaussian disorders conditional on the common $w,N$. In the table, bond occurrences may be paired only within one set, but all sets share the vertex partition. Evaluate the same polynomial trial in every copy with its own set's bonds and trace moments. Expand $\Psi$ in monomials. Each factor $\Lambda(P_i)$ in a product requires one distinct set of replicas carrying the observable $P_i$. The unused copies and sets carry the observable one, still with the same trial density. The reason for distinct disorders is that we want a product of disorder averages.
+
+In each overlap use the site sum without the denominator. Choose $D\ge3$ at least the largest total number of overlap entries in any term of this expansion. For a term containing $d'$ entries insert $\mathtt L^{D-d'}$. At positive count this has multiplied the desired test by $N^D$, clearing all overlap denominators. At zero count every term vanishes. Use the insertion rule \eqref{13:effects} throughout.
+
+\symdef{13:costs}For a nonzero polynomial $h=h(T,\mathtt L)$ multiply the resulting expression by $h^2$ and apply $\mathcal W_0$. Divide by $Z_h=\mathcal W_0(\mathtt L^D h^2)$ and call the quotient $\mathcal J_h(\Psi;u)$. The denominator is positive since $(T,N)$ has positive density for $t>0$ at every positive count and a nonzero polynomial cannot vanish on all these lines. Put
+\begin{equation*}
+ J_h(\Psi)=\inf_{\lambda\ge0}
+  \sup_{\mathcal W_0(U^{2rs})\le2}
+  \{\mathcal J_h(\Psi;u)-\lambda(\mathcal V-\mathcal L)\}.
+\end{equation*}
+The two tests differ only in their scalar costs,
+\begin{align*}
+ B_{=}(h)&=Z_h^{-1}\mathcal W_0\big(h^2[\mathtt L^{D-1}+\mathtt L^D(T-\mathtt L)^2]\big),\\
+ B_{\sim}(h)&=Z_h^{-1}\mathcal W_0\big(h^2[\mathtt L^{D-1}+\mathtt L^{D-2}(T-\mathtt L)^2]\big).
+\end{align*}
+The convention $D\ge3$ removes the contribution of the empty count in both costs.
+
+\begin{theorem}[Physical cluster laws]\label{13:physical}
+For either designation $\alpha\in\{=,\sim\}$,
+\begin{align*}
+ \max_{\Lambda\in\mathfrak K_\alpha}\Psi(\boldsymbol m(\Lambda))
+   &=\inf_{c\ge0}\sup_{h\ne0}\{J_h(\Psi)-cB_\alpha(h)\},\\
+ \min_{\Lambda\in\mathfrak K_\alpha}\Psi(\boldsymbol m(\Lambda))
+   &=\sup_{c\ge0}\inf_{h\ne0}\{J_h(\Psi)+cB_\alpha(h)\}.
+\end{align*}
+A probability law $\Lambda_0$ on the compact product of entry boxes belongs to $\mathfrak K_\alpha$ if and only if the second expression is zero for every finite list of monomials with $\Psi(z)=\sum_i(z_i-\Lambda_0(P_i))^2$. Two independent sets of bonds suffice for this membership test.
+\end{theorem}
+
+\begin{proof}
+First we identify the value at fixed $h$. The factorial moment computation gives expectation under $\pi$ with $s$ independent sets of bonds conditional on $w,N$. We claim that
+\begin{equation}\label{13:exact}
+ J_h(\Psi)=
+ \frac{\E_\pi[\1_{\{N\ge1\}} h(T,N)^2 N^D
+          \Psi(\boldsymbol m_N(\beta\sqrt{N/T}))]}
+      {\E_\pi[h(T,N)^2 N^D]} .
+\end{equation}
+To see this, note that the extra moment restriction preserves $\mathcal V$ by the proof of Theorem~\ref{13:readout}. The absolute value of the insertion before averaging is at most
+\begin{equation*}
+ C_h(1+T+N)^{l_h}\prod_{i=1}^s U_i^r ,
+\end{equation*}
+where $U_i$ denotes the mass in the $i$th set and the constants can also depend on the fixed tests. The product is bounded in $L^2(\pi)$ by H\"older and the moment restriction. The polynomial factor has all finite moments. In particular its fourth moment bound gives a uniform $L^{4/3}$ bound on the insertions, proving uniform integrability. This argument uses only identical marginals for the masses, since their common count makes them dependent. As $\mathcal V-\mathcal L\to0$, \eqref{11:hellinger} and tightness of $T$ show that the square root error tends to zero in probability in each set. The trace norm comparison of Theorem~\ref{13:readout} gives the same conclusion for the states. Telescoping over finitely many copies and using uniform integrability proves convergence of the averages to their Gibbs values. These values are selected by the infimum over $\lambda$, since the insertion averages are uniformly bounded and any near maximizer as $\lambda\to\infty$ must have gap tending to zero. At the Gibbs state unused copies integrate to one, and independent sets of bonds give the desired products after absorbing the common sign of $w$. This proves \eqref{13:exact}.
+
+At fixed $c$ the upper optimization therefore gives the supremum over $t>0,\ n\ge1$ of
+\begin{equation}\label{13:scalar}
+ \Psi(\boldsymbol m_n(\beta\sqrt{n/t}))-c\,b_\alpha(t,n),
+ \qquad b_{=}(t,n)=n^{-1}+(t-n)^2,\qquad
+ b_{\sim}(t,n)=n^{-1}+(t/n-1)^2 .
+\end{equation}
+Indeed the joint law of $T,N$ has an exponential moment by the Poisson generating function and the gamma density. This persists after weighting by $N^D(1+b_\alpha)$ on positive counts. Approximate indicators by polynomials in $L^2$ of this measure as in Lemma~\ref{11:localize}. This gives the essential supremum, and continuity for $t>0$ at each fixed $n$ gives the ordinary supremum. The lower optimization follows by negation.
+
+The first term of \eqref{13:scalar} is bounded. Testing $t=n\to\infty$ gives a lower bound independent of $c$, so near maximizers must have $b_\alpha(t,n)\to0$ as $c\to\infty$. Conversely every cluster value along such a sequence bounds the supremum from below for each fixed $c$. For the second cost the condition is $n\to\infty$ and $t/n\to1$. Every positive sequence $b_n\to\beta$ is included by taking $t=n(\beta/b_n)^2$.
+
+For the first cost we have $|t-n|\to0$. It remains to justify that this selects the exact temperature even if the moments change rapidly. In each of the three axes the interaction is diagonal in a product basis. Its $2^n$ eigenvalues have Gaussian variance $\binom n2/16$, so the Gaussian maximum bound gives $\E\|A_n\|_{\op}\le C n^{3/2}$ after summing the three estimates. Differentiating the normalized Gibbs exponential gives an expected trace norm of its derivative at most $2\E\|A_n\|_{\op}/\sqrt n\le Cn$. Telescope over the fixed replicas and use the bounded derivatives of $\Psi$ on the moment box. For $n/2\le t\le2n$ this gives
+\begin{equation*}
+ |\Psi(\boldsymbol m_n(\beta\sqrt{n/t}))-\Psi(\boldsymbol m_n(\beta))|
+ \le C_{\beta,\Psi,P}|t-n| .
+\end{equation*}
+Thus exactly the fixed-temperature cluster values remain. Compactness proves the two extrema formulas.
+
+Finally, vanishing of the squared distance minimum gives a matching law in $\mathfrak K_\alpha$ for each finite list of moments. Intersect these closed subsets of the compact set $\mathfrak K_\alpha$, using the finite intersection property. Polynomial cylinder functions determine probability laws on the compact product, so the common matching law is $\Lambda_0$.
+\end{proof}
+
+Linear tests alone would identify the closed convex hull. The two independent disorders in the squared distance test preserve information even about a disconnected set of laws. The distinction also matters in comparing $\mathfrak K_{=}$ and $\mathfrak K_{\sim}$. Equality of the two extrema on every monomial for the first cost proves uniqueness at a fixed temperature. Equality for the second cost gives the stronger stability used in Corollary~\ref{13:stable}.
+
+For an example of a question that remains meaningful without uniqueness, put $Z_{ij}=\|R_{ij}\|_{\mathrm F}^2/3$. The largest expectation of
+\begin{equation*}
+ \|R_{12}R_{12}^{\mathsf T}-Z_{12}I_3\|_{\mathrm F}^2
+\end{equation*}
+over $\mathfrak K_{=}$ vanishes precisely when every fixed-temperature cluster law has equal singular values for a pair. For the continuous function $(\min(Z_{12},Z_{13})-Z_{23})_+$ use the infimum over polynomial majorants, justified by uniform approximation on the entry box. Vanishing of the corresponding maximum tests ultrametricity of the sizes. For a proposed conditional identity on the old overlap entries, multiply by an arbitrary polynomial of those entries. When the resulting discrepancy is a polynomial of finitely many moments, Theorem~\ref{13:physical} tests its square. Vanishing for all such multipliers gives the conditional identity by uniform density and uniqueness of measures. The count variable recovers every fixed-count slice in the proof, so these criteria still contain all the complexity of the original sequences. Proving their vanishing requires further properties of the Gibbs states. In Chapter~\ref{ch:15} we shall see how both properties follow on the scalar interval.

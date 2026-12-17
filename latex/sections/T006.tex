@@ -1,0 +1,459 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Id}{I_3}
+\newcommand{\bs}{\boldsymbol{\sigma}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\1}{\mathbf1}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+\date{}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Swap}{\mathsf S}
+\allowdisplaybreaks
+\title[A pure deterministic trace probe]{One deterministic pure state for high-rank permutation-invariant tests and the Heisenberg pressure}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T006}\par\smallskip
+{\raggedright\Large\bfseries One deterministic pure state for high-rank permutation-invariant tests and the Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We construct a deterministic product of vectors on blocks of order $\log^2 n$ qubits. For any positive matrix with permutation-invariant law and exponentially large effective rank it evaluates the normalized trace to relative error tending to zero, with summable failure probabilities. A deterministic search takes $\exp(O(\log^2 n))$ bit operations and gives a description using $O(\log^2 n)$ bits. It uses the first two centered moments under site permutation, with the fourth degree Gaussian contractions subtracted before derandomization. The principal estimate bounds the average purity of random subsystems of a mixed state using only its largest eigenvalue. A local dephasing argument shows that every finite-temperature Heisenberg Gibbs state satisfies the required rank condition when the bond matrix norm is bounded. For the Gaussian bonds, a strengthened sector count transfers the adaptive polynomial comparison and the one-spectrum Lanczos formula to this same pure state.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+
+Write $\cH_n=(\mathbb C^2)^{\otimes n}$, $\tau=2^{-n}\Tr$, and let $P_\pi$ permute the sites. For $A\ge0$ nonzero put $r(A)=\Tr A/\|A\|_{\op}$. Natural logarithms are used throughout.
+\begin{theorem}\label{t:pure}
+There exist explicit deterministic unit vectors $v_n\in\cH_n$, products over blocks of lengths between $\ell=\lceil\log_2 n\rceil^2$ and $2\ell$, for all sufficiently large $n$, with the following property. For every positive semidefinite $A$ of rank parameter $r(A)\ge e^{\delta n}$, where
+\[
+ (\log n)^{-1/20}\le\delta\le\log 2 ,
+\]
+a uniform site permutation satisfies
+\begin{equation}\label{e:ms}
+ \E_\pi\left|
+ \frac{\langle P_\pi v_n,A P_\pi v_n\rangle}{\tau A}-1\right|^2
+ \le \exp(-c\delta^{14}\ell).
+\end{equation}
+The constants are absolute. A deterministic search using $\exp(O(\log^2 n))$ bit operations gives an $O(\log^2 n)$-bit description of the block vectors. Given this description each block entry takes $\operatorname{poly}(\log n)$ bit operations and each full vector entry takes $\operatorname{poly}(n)$, with exact algebraic representation. If $A$ has a law invariant under site permutations, the bound applies with the fixed $v_n$ and expectation over $A$, on inserting the indicator of the rank condition. In particular the relative errors tend to zero simultaneously for polynomially many such tests by Markov's inequality and a union bound, on the event that their rank conditions hold.
+\end{theorem}
+
+The full permutation action on sites matters. For arbitrary invariant laws a pure probe cannot test rank-one matrices in this manner. For example the symmetric subspace has dimension $n+1$ and contains a unit vector orthogonal to any prescribed probe. Its projector is invariant and has zero probe value. Our argument uses high effective rank instead of the random product probes of \textup{[\BookPlace{T009}{T009}]} or the sparse partial traces of \textup{[\BookPlace{T010}{T010}]}. It concerns scalar traces, so it does not approximate the Gibbs operator by a product state as in the obstruction of \textup{[\BookPlace{T069}{T069}]}.
+
+\section{A random marginal of a high-rank state}
+
+Let $A$ now be a density matrix on $n$ qubits with $\|A\|_{\op}\le e^{-\delta n}$. Denote reduced states by subscripts and set $p_S=\Tr A_S^2$ for a subset $S$ of sites, $p_\varnothing=1$. Write $H$ for von Neumann entropy.
+
+\begin{lemma}\label{l:purity}
+Uniformly for $0\le k\le n$ and the range of $\delta$ in Theorem~\ref{t:pure}, for all sufficiently large $n$,
+\[
+ \E_{|S|=k}p_S\le C e^{-c\delta^7 k}
+\]
+under uniform sampling of the subset.
+\end{lemma}
+
+
+\subsection{A conditional collision quantity}
+For a joint density matrix $\omega$ of a system $S$ and one qubit $i$, put
+\[
+ \mathcal C(\omega)=\Tr\left[\big((\omega_S^{-1/4}\otimes I)\omega
+                                 (\omega_S^{-1/4}\otimes I)\big)^2\right] .
+\]
+All inverses are on the supports. We use the two facts
+\begin{align}
+ \mathcal C\big(\textstyle\sum_y a_y\omega_y\big)&\le
+             \sum_y a_y\mathcal C(\omega_y),\label{e:conv}\\
+ |\mathcal C(\omega)-\Tr\omega_i^2|&\le
+              3\|\omega-\omega_S\otimes\omega_i\|_1 .\label{e:tv}
+\end{align}
+In \eqref{e:conv} the $a_y$ are probabilities. To prove it write $D_T$ for the Hilbert--Schmidt operator $X\mapsto T^{1/2}XT^{1/2}$ with $T=\omega_S\otimes I$. For positive $T_j$,
+$D_{\sum T_j}\succeq\sum D_{T_j}$. Indeed let $L_T,R_T$ be left and right multiplication. The block operator with diagonal $L_T,R_T$ and both off-diagonals $D_T$ is positive by commutation of $L_T,R_T$. Sum these inequalities and use the Schur complement with $T=\sum T_j$, $B=\sum D_{T_j}$. It gives
+$(L_T^{-1/2}B L_T^{-1/2})^2\preceq L_T^{-1}R_T$ on the support. Square-root monotonicity gives the claim. Thus the variational expression
+\[
+ \mathcal C(\omega)
+ =\sup_X\{2\Re\Tr \omega X-\langle X,D_T X\rangle_{\HS}\}
+\]
+is convex because $T$ depends linearly on $\omega$. For \eqref{e:tv}, $T^{-1/2}\omega T^{-1/2}$ has norm at most two. In fact its partial trace over the qubit is a projection, so each diagonal block in a qubit basis is bounded by $I$ and block positivity gives the norm bound. For the product state the corresponding norm is at most one. Subtracting the two quadratic forms with the same $T$ proves \eqref{e:tv}.
+
+\subsection{Contraction on small subsets}
+Fix $S$ with $s=|S|\le c_0\delta^5 n$ for a small absolute $c_0$. Change the state on all $n$ sites to
+\[
+ \omega=\frac{(A_S^{1/2}\otimes I)\,A\,(A_S^{1/2}\otimes I)}{p_S}.
+\]
+Then $\omega_S=A_S^2/p_S$, so for every $i\notin S$,
+\begin{equation}\label{e:ratio}
+ \mathcal C(\omega_{Si})=p_{S\cup\{i\}}/p_S,\qquad
+ \|\omega\|_{\op}\le 2^s e^{-\delta n}.
+\end{equation}
+Indeed the two inverse fourth roots cancel the two square roots on the support. The norm bound uses $p_S\ge2^{-s}$.
+
+Let $M=\lfloor\delta n/100\rfloor$ and choose a uniform random ordering of sites outside $S$. On the first $M$ sites use the six-outcome measurement with effects $E_{a,\pm}=(I\pm\sigma_a)/6$ in the three Pauli directions. Let $m$ be uniform on $\{0,\ldots,M-1\}$, $Y$ the first $m$ outcomes and $i$ the site at position $m+1$. Denote conditional reduced states on unmeasured sites by $\omega_{\cdot\mid Y}$. The order is treated as fixed in conditional probabilities, then averaged.
+
+
+Two bounds on these states are needed. First
+\begin{equation}\label{e:tom}
+ \E\|\omega_{Si\mid Y}-\omega_{S\mid Y}\otimes\omega_{i\mid Y}\|_1
+        \le C\sqrt{s/M}.
+\end{equation}
+Indeed the sum of the conditional mutual informations between $S$ and each successive measured outcome is at most $s\log2$ by the entropy chain rule for classical records. Pinsker's inequality and averaging give a bound $\sqrt{2s\log2/M}$ on the mean trace distance after the measurement at $i$. The qubit measurement has the exact linear inverse with dual matrices $3P_{a,\pm}-I$, $P_{a,\pm}=(I\pm\sigma_a)/2$, of trace norm three. This follows by expanding in Pauli coordinates. Applying the inverse to the difference, with the identity action on $S$, proves \eqref{e:tom}.
+
+Second,
+\begin{equation}\label{e:ent}
+ \E H(\omega_{i\mid Y})\ge\delta/2,\qquad
+ \E\Tr\omega_{i\mid Y}^2\le1-c_1\delta^2 .
+\end{equation}
+The remaining conditional state at a history of probability $w>0$ has norm at most $2^s e^{-\delta n}/w$, by \eqref{e:ratio} and the trace at most one of the product measurement effect. Its mean entropy is at least $\delta n-s\log2-m\log 6$. Subadditivity, the entropy at most $s\log2$ of $S$, and the uniform choice of the next site give the first inequality. In this argument the conditional state depends only on the first $m$ positions and outcomes, so the unobserved order is still uniform. The second inequality follows by Cauchy--Schwarz from $H(\sigma)\le C\sqrt{1-\Tr\sigma^2}$ for qubits, immediate from the binary entropy function.
+
+Discarding the outcomes on sites other than $S,i$ leaves $\omega_{Si}$ unchanged. By \eqref{e:conv}--\eqref{e:ent}, reducing $c_0$ if necessary,
+\[
+ \frac1{n-s}\sum_{i\notin S}\frac{p_{S\cup\{i\}}}{p_S}
+ \le 1-c_1\delta^2+C\sqrt{s/M}\le1-c_2\delta^2 .
+\]
+It follows by sequential uniform sampling that
+\begin{equation}\label{e:small}
+ \E_{|S|=k} p_S\le e^{-c_2\delta^2 k}\qquad(k\le c_0\delta^5 n).
+\end{equation}
+
+\subsection{Extension to all subset sizes}
+\begin{proof}[Completion of the proof of Lemma~\ref{l:purity}]
+Measure the commuting single-site swaps of two copies of $A$. Write $K$ for the number of negative signs and $B$ for their set. For a fixed $S$ the expectation of $(-1)^{|B\cap S|}$ is $p_S$ by the swap identity. Taking $S$ instead with independent site inclusions of probability $q=c_0\delta^5/4$ gives
+\[
+ \E(1-2q)^K=\E_S p_S
+      \le (1-q+q e^{-c_2\delta^2})^n+\Prob(|S|>4qn)
+      \le C e^{-c_3\delta^7 n}
+\]
+by \eqref{e:small} and the binomial tail. Since $(1-2q)^K\ge e^{-4qK}$, this shows $\Prob(K\le c_4\delta^2 n)\le C e^{-c_5\delta^7 n}$ for sufficiently small $c_4$. At the other extreme any fixed $m$ sites all have negative signs with probability at most $2^{-m}$. Indeed the product of their antisymmetric projectors is a maximally entangled projector across the two copies of those sites. Its expectation against the two identical reduced states is at most $2^{-m}$ by the Schmidt coefficients. A union bound over $m=\lceil(1-\gamma)n\rceil$ sites for a small constant $\gamma>0$ gives $\Prob(K\ge (1-\gamma)n)\le e^{-c_6 n}$.
+
+
+Condition on the signs outside these exceptions. If $k\le n/2$, generate a uniform subset of size $k$ by forming $k$ random disjoint unordered pairs, then choosing one element of each pair independently and uniformly. A mixed pair forces the conditional mean sign product to vanish. For at least the first $\min(k,\lfloor c_7\delta^2 n\rfloor)$ pairs the conditional probability of a mixed pair is at least $c_8\delta^2$, by counting the remaining signs, with $c_7$ sufficiently small. Thus the absolute mean sign product is at most $C e^{-c_9\delta^4 k}$. For $k>n/2$ use the complement, obtaining the same bound with $n-k$ in place of $k$. Finally for $n-k\le\delta n/2$ the deterministic estimate $p_S\le\|A_S\|_{\op}\le 2^{n-k}e^{-\delta n}$ suffices. On the remaining range $\min(k,n-k)\ge\delta k/2$. Adding the two exceptional probabilities proves the lemma.
+\end{proof}
+
+\section{A deterministic block vector}
+
+For a block of $m$ qubits let $d=2^m$. Let $\mathcal T_j$ denote the average of conjugation by $P_\pi^{\otimes j}$ over permutations of the $m$ sites, on $j=1,2$ copies. Write $\Swap$ for the full swap between two copies. For a column $z\in\mathbb C^d$ put
+\[
+ X=zz^*-I,\qquad
+ R=X\otimes X-\Swap-(X\otimes I+I\otimes X)\Swap .
+\]
+
+
+\begin{lemma}\label{l:wick}
+For each sufficiently large $m$ one can find a nonzero column $z$ with
+\[
+ \|M\|_{\HS}+\|D\|_{\HS}\le C(m+1)^8,\qquad
+ M=\mathcal T_1 X,\quad D=\mathcal T_2 R .
+\]
+The column has a description of $O(m)$ bits, with each coordinate computable in $\operatorname{poly}(m)$ bit operations. Its description can be chosen deterministically in $\exp(O(m))$ bit operations.
+\end{lemma}
+\begin{proof}
+Use eight-wise independent coordinates $z_i$ equal to zero with probability $1/2$ and otherwise uniform on $\sqrt2\{1,-1,\mathrm i,-\mathrm i\}$. They have
+\[
+ \E z_i^a\bar z_i^b=\1_{\{a=b\}}a!
+ \qquad(0\le a,b\le 2).
+\]
+We use these Gaussian moment identities only for centering individual entries. The squared norms involve higher powers, controlled separately by boundedness and sparsity of the covariance.
+
+In Hilbert--Schmidt inner product $\mathcal T_j$ is orthogonal projection onto a space of dimension at most $(m+1)^{4^j-1}$. Indeed matrix entries are indexed by a length-$m$ string on $4^j$ letters recording the row and column bits in every copy. An invariant entry depends only on the counts of those letters.
+
+For every fixed unit Hilbert--Schmidt matrix $U$ on the appropriate space,
+\[
+ \E|\langle U,X\rangle_{\HS}|^2\le C,\qquad
+ \E|\langle U,R\rangle_{\HS}|^2\le C .
+\]
+For the second bound $R_{ik,jl}$ is the fourth degree Wick polynomial
+\[
+ z_i z_k\bar z_j\bar z_l-\delta_{ij}z_k\bar z_l
+ -\delta_{kl}z_i\bar z_j-\delta_{il}z_k\bar z_j
+ -\delta_{kj}z_i\bar z_l+\delta_{ij}\delta_{kl}+\delta_{il}\delta_{kj}.
+\]
+The two crossed subtractions are important. This is a product over the distinct indices occurring, of the factors
+\[
+ W_{ab}(z)=\sum_{r=0}^{\min(a,b)}
+ (-1)^r\binom ar\binom br r!\, z^{a-r}\bar z^{b-r}
+\]
+where $a,b$ count the unbarred and barred occurrences of that index. This follows by expanding, or by grouping contractions at each index. Each factor is centered by the displayed moment identities, since $a+b>0$ and $a,b\le2$. For $a=b\ge1$ the expectation is $a!\sum_r(-1)^r\binom ar=0$. The same factorization holds for $X_{ij}$. The product of one matrix entry and the conjugate of another has expectation zero unless their sets of distinct indices coincide. Indeed their union involves at most eight coordinates and an unshared coordinate gives a centered factor. Each set supports at most $4^4$ entries and every entry has modulus at most $14$ since $|z_i|\le\sqrt2$. Thus for each such set $S$, writing $J_S$ for its indices of matrix entries, we have
+\[
+ \E\left|\sum_{\alpha\in J_S}\overline{U_\alpha}R_\alpha\right|^2
+ \le 4^4\cdot14^2 \sum_{\alpha\in J_S}|U_\alpha|^2 .
+\]
+Summing over sets gives the second bound, and likewise the first. Summing over orthonormal bases of the invariant spaces yields
+\[
+ \E(\|M\|_{\HS}^2+\|D\|_{\HS}^2)
+ \le C((m+1)^3+(m+1)^{15}).
+\]
+
+Identify the $m$-bit coordinate indices with $\mathbb F_{2^m}$ using the polynomial basis modulo the first monic irreducible binary polynomial of degree $m$ in lexicographic order. This field can be found by exhaustive trial division in $2^{O(m)}$ operations. Choose a polynomial of degree at most seven with eight independent uniform coefficients in this field. Its values on any set of at most eight distinct indices are independent uniform field elements by interpolation. For $m\ge3$ take the three lowest bits of each value. If the first bit is zero put $z_i=0$. Otherwise use the remaining pair as a uniform exponent in $\sqrt2\,\mathrm i^{\,j}$, $j=0,1,2,3$. This realizes exactly the joint laws required above.
+
+Enumerate the $2^{8m}$ possible coefficient lists and take the lexicographically first minimizer of $\|M\|_{\HS}^2+\|D\|_{\HS}^2$. It obeys the expected bound. Each objective can be computed by grouping the at most $d^4$ entries of each array by their letter counts. Its contribution per group is the squared modulus of the sum of the entries divided by the group size, since conjugation averages each orbit uniformly. All entries of $X,R$ are Gaussian integers, each group size has $O(m)$ bits and there are only polynomially many groups. Summing these rational contributions and comparing the objectives takes $2^{O(m)}$ bit operations even with exact arithmetic.
+
+Finally
+\begin{equation}\label{e:norm}
+ \left|\|z\|^2/d-1\right|=|\Tr M|/d\le C(m+1)^8/\sqrt d .
+\end{equation}
+Thus $z$ is nonzero for all sufficiently large $m$. If the minimizer is zero at a small size, use any computational basis vector. Store the modulus, the eight coefficients and the number of nonzero entries. This costs $O(m)$ bits. A nonzero coordinate after normalization is one of four phases divided by the square root of that count, computed exactly with polynomial bit complexity in $m$ using this algebraic representation.
+\end{proof}
+
+\section{Taking products}
+
+\begin{proof}[Proof of Theorem~\ref{t:pure}]
+Choose consecutive blocks of size $\ell$ and merge a shorter final remainder into the last block. Let $z_j$ be the column from Lemma~\ref{l:wick} for block $j$ and put $z=\bigotimes_j z_j$, $v_n=z/\|z\|$. At finitely many small sizes take any product unit vector. For the proof normalize $A$ to trace one and let $Z=\langle P_\pi z,A P_\pi z\rangle$. A uniform site permutation can be sampled by assigning the blocks to uniform disjoint sets of sites of their specified sizes and then uniformly permuting within each independently. Conditional on the sets, the first two moment operators of each unnormalized factor are
+\begin{equation}\label{e:terms}
+ I+M_j,\qquad
+ (I+M_j\otimes I+I\otimes M_j)(I+\Swap_j)+D_j .
+\end{equation}
+Here the first formula uses one copy, the second two, by the definition of $R$. Let $B=C(2\ell+1)^8$ bound the Hilbert--Schmidt norms in Lemma~\ref{l:wick}.
+
+For the first moment, a term with $k\ge1$ factors $M_j$ on a union of sites $T$ contributes in absolute value at most $B^k\sqrt{p_T}$ by Hilbert--Schmidt Cauchy--Schwarz. Since $T$ is uniform of size at least $k\ell$, its mean contribution is at most $C B^k\exp(-c\delta^7 k\ell)$ by Lemma~\ref{l:purity}.
+
+
+For the second moment fix a term in \eqref{e:terms} having $j$ plain swaps on blocks of union $U$ and $k$ other nonidentity factors of union $T$. The other factors are $M\otimes I$, $I\otimes M$, either of these followed by a swap, or $D$. Write their product as $N$ on two copies of $T$. The term equals
+\[
+ V=\Tr\big((A_{U\cup T}\otimes A_{U\cup T})(\Swap_U\otimes N)\big)
+\]
+in the indicated grouping of tensor factors. It has two bounds. First,
+\begin{equation}\label{e:first}
+ |V|\le\|N\|_{\HS} p_{U\cup T}
+          \le (2^{2\ell} B)^k p_{U\cup T}.
+\end{equation}
+To see the first inequality write $A_{U\cup T}$ in blocks $A_{ab}$ on $T$ indexed by the two $U$ indices. Contraction with $\Swap_U$ gives $\sum_{ab}A_{ab}\otimes A_{ba}$ of Hilbert--Schmidt norm at most $\sum_{ab}\|A_{ab}\|_{\HS}^2=p_{U\cup T}$. This includes the case $k=0$.
+
+Second, when $k\ge1$ use Cauchy--Schwarz in the positive functional $A\otimes A$ to obtain
+\[
+ |V|^2\le\Tr((A_T\otimes A_T)N^*N).
+\]
+In $N^*N$, each term involving $M$ acts only on one copy of that block, possibly interchanged by its swap. Group the corresponding sets of sites as $T_1,T_2$, and those of $D$ as $T_{12}$. Tracing out all identities and using $\Tr N^*N$ on the remaining sites gives
+\begin{equation}\label{e:second}
+ |V|^2\le B^{2k}\|A_{T_1\cup T_{12}}\|_{\op}
+                     \|A_{T_2\cup T_{12}}\|_{\op}.
+\end{equation}
+Indeed the restriction of the state to the remaining sites is the product of the two specified marginals and every nonidentity positive factor has trace at most $B^2$. At least one of these sets has size at least $k\ell/2$. It is uniform given its size, and the corresponding norm is at most the square root of its purity. The other norm is at most one. Hence
+\[
+ \E|V|\le C B^k e^{-c_1\delta^7 k\ell},
+ \qquad
+ \E|V|\le C(2^{2\ell} B)^k e^{-c_2\delta^7(j+k)\ell}
+\]
+by \eqref{e:second} and \eqref{e:first}, respectively. The first inequality holds trivially when $k=0$. Taking a geometric average with exponent $c_3\delta^7$ on the second bound and $1-c_3\delta^7$ on the first, for $c_3$ sufficiently small, gives
+\[
+ \E|V|\le C B^k e^{-c_4\delta^{14}(j+k)\ell}.
+\]
+Here the small exponent on the second bound pays for the Hilbert--Schmidt cost of each identity in a factor $M\otimes I$.
+
+There are at most $(6n)^u$ terms of either moment with $u$ nonidentity factors. Since $\delta^{14}\ell\gtrsim(\log n)^{13/10}$, the sum of all errors is at most $\exp(-c_5\delta^{14}\ell)$. The identity terms give one in each moment. Therefore $\E|Z-1|^2\le\exp(-c_6\delta^{14}\ell)$. By \eqref{e:norm} multiplication by $2^n/\|z\|^2=1+O(n B 2^{-\ell/2})$ preserves the bound with a smaller constant. This gives \eqref{e:ms}. There are at most two different block lengths. For each length reuse one and the same coefficient list from Lemma~\ref{l:wick}, since the independence in \eqref{e:terms} comes solely from the within-block permutations. This gives the claimed cost and description length. A nonzero full entry is a phase divided by a square root of a product of counts with at most $n+1$ bits. Invariance in law removes the permutation by integrating the conditional bound with the invariant indicator.
+\end{proof}
+
+
+\section{The Heisenberg pressure}
+
+Use Pauli spins and one independent real standard normal $G_{ij}$ per unordered pair. Set $W_{ij}=G_{ij}/\sqrt n$ off the diagonal, $W_{ii}=0$, and
+\[
+ H_W=\sum_{i<j}W_{ij}\bs_i\cdot\bs_j,\qquad X_n=H_W/n,\qquad g=\beta/4 .
+\]
+The next estimate is deterministic.
+
+\begin{lemma}\label{l:thermal}
+Given $K,G>0$, there is $\delta>0$ such that for every $n$, every real symmetric zero-diagonal $W$ with $\|W\|_{\op}\le K$ and all $|g|\le G$,
+\begin{equation}\label{e:gap}
+ \log\Tr e^{gH_W}\ge \lambda_{\max}(gH_W)+\delta n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\psi$ be a unit top eigenvector of $gH_W$. There exists an orthonormal product basis in which the classical outcome string $X$ of a measurement of $\psi$ satisfies $H(X)\ge n\log(3/2)$. To see this take independent Haar bases of the qubits. For each qubit the expected sum of the two tensor squares of the outcome projectors is $(I+\Swap)/3$, by the uniform second moment on the sphere. Thus the expected sum of squared string probabilities is
+\[
+ 3^{-n}\sum_{S\subseteq[n]}\Tr\big((|\psi\rangle\langle\psi|)_S^2\big)
+ \le (2/3)^n .
+\]
+Take one such basis and use the Shannon lower bound by the negative logarithm of the collision probability.
+
+In this basis independently flip the phase of each qubit with probability $a\in(0,1/4)$, and call the averaged output $\rho$. Its entropy equals that of the environment obtained by the isometry taking the basis string $x$ to
+\[
+ |x\rangle\otimes\bigotimes_{j=1}^n
+       \big(\sqrt{1-a}|0\rangle+(-1)^{x_j}\sqrt a|1\rangle\big).
+\]
+Indeed tracing the environment gives the phase-flip channel, and the joint state is pure. The reduced environment is a mixture of product pure states indexed by the classical string $X$. The chain rule and data processing therefore give
+\[
+ H(\rho)=\sum_j H(E_j\mid E_{<j})\ge\sum_j H(E_j\mid X_{<j}),
+\]
+since the earlier environment qubits are generated from $X_{<j}$. Given a history with probability $q$ for the next bit to be one, the single environment qubit has determinant $4a(1-a)q(1-q)$. Its smaller eigenvalue lies between this determinant and $a$, the latter by testing the basis vector $|1\rangle$. Its entropy is thus at least $4a(1-a)q(1-q)\log(1/a)$. The mean of $q(1-q)$ over histories and a uniform index is bounded below by a positive constant since the binary entropy is at most $C\sqrt{q(1-q)}$ and the entropy rate of $X$ is at least $\log(3/2)$. This proves $H(\rho)\ge c n a\log(1/a)$.
+
+The adjoint phase channel maps the three Pauli coordinates at site $i$ by the real matrix $R_i=(1-2a)I+2a u_i u_i^\top$, where $u_i$ is the local basis axis. Let $R$ be the block diagonal matrix of these $R_i$. The pairing matrix $W\otimes I_3$ is replaced by $R^\top(W\otimes I_3)R$. The zero diagonal blocks ensure this is exactly the product-channel calculation. Its change has norm at most $4aK$ since $\|I-R\|_{\op}\le2a$ and $\|R\|_{\op}\le1$. The Gram matrix of the $3n$ vectors $\sigma_i^b\psi$ has trace $3n$. Accounting for the factor $1/2$ in the ordered pair sum, we obtain
+\[
+ \Tr(\rho gH_W)\ge\lambda_{\max}(gH_W)-6GKa n .
+\]
+The finite-dimensional Gibbs variational principle and sufficiently small fixed $a$ prove \eqref{e:gap}.
+\end{proof}
+
+
+\begin{corollary}\label{c:value}
+Use the fixed pure $v_n$ of Theorem~\ref{t:pure}, with no auxiliary qubits or independent random variables. Almost surely, locally uniformly on the real line,
+\[
+ \frac{\langle v_n,e^{ngX_n}v_n\rangle}{2^{-n}\Tr e^{ng X_n}}\longrightarrow 1 .
+\]
+In particular, for the limiting pressure $P(g)$ in ordinary trace convention,
+\[
+ P(g)=\log2+\lim_n\frac1n\log\langle v_n,e^{ngX_n}v_n\rangle
+\]
+at every finite temperature. For $g\ge0$ the same formula holds replacing the last quadratic form by $(\exp(ng J_k))_{11}$, with $J_k$ the ordinary Lanczos compression from $v_n$ at $k\ge1$, $2k\ge4ngR_n$ and $R_n=3\|W\|_{\op}/2$, stopping at exact termination if earlier.
+\end{corollary}
+\begin{proof}
+With summable exceptional probability $\|W\|_{\op}$ is bounded by a fixed constant $K$. For instance use a $1/4$-net of at most $9^n$ points on the real unit sphere and variance at most $2/n$ of each quadratic form. The spin Gram bound gives $\|X_n\|_{\op}\le R_n$. On this invariant event, for each fixed $G$ Lemma~\ref{l:thermal} implies the hypothesis of Theorem~\ref{t:pure} uniformly for $|g|\le G$. The laws of the test operators are invariant under all site permutations. Apply the theorem, Markov's inequality and a union bound with tolerance $n^{-2}$ on a deterministic mesh of size $n^{-3}$ in this interval. The errors are summable, so the ratios tend to one almost surely on those meshes. The log ratio has Lipschitz constant at most $2nR_n$ by differentiation of the two spectral integrals. This gives the uniform assertion, then take a countable intersection over positive integers $G$. The equality of limiting pressures follows whenever the tracial limit exists, in particular under the tracial inputs of \textup{[\BookPlace{T004}{T004}]}.
+
+For the compression use the quadrature comparison of \textup{[\BookPlace{T009-s3}{T009}, Section 3]}. On $[-R_n,R_n]$ the polynomial
+\[
+ e^{-ngR_n}\sum_{j=0}^{2k-1}\frac{(ng(x+R_n))^j}{j!}
+\]
+lies between one half and one times $e^{ngx}$ by the Poisson tail bound at threshold $2k$ with mean at most $k$. Its two integrals coincide by Lanczos quadrature. This gives a factor at most two for the two exponential integrals, sufficient for pressure. The quadrature is exact at termination.
+\end{proof}
+
+\begin{corollary}\label{c:window}
+For any $K,\eta>0$ there is $\delta>0$ such that for $\|W\|_{\op}\le K$ and every eigenvalue $x$ of $X_n$, its spectral projector on $[x-\eta,x+\eta]$ has rank at least $\exp(\delta n)$ for all sufficiently large $n$.
+\end{corollary}
+\begin{proof}
+Use the phase-flip construction in Lemma~\ref{l:thermal} on a unit eigenvector at $x$. A product of phase flips on $m$ sites maps the three coordinates by block rotations differing from identity at those sites only. In the Gram estimate the original array of Pauli vectors has norm $\sqrt{3n}$ and the difference has norm at most $2\sqrt{3m}$. Thus the change of $X_n$ in operator norm is at most $6K\sqrt{m/n}$, by testing its difference on each unit vector. If $U$ denotes the product of flips, then $\|(X_n-x)U\psi\|\le6K\sqrt{m/n}$. After averaging, the weight $w$ of $\rho$ outside the stated window is at most $36K^2 a/\eta^2$. For rank $r$ inside the window, pinching into the two components and bounding their entropies gives
+\[
+ c n a\log(1/a)\le H(\rho)\le\log2+\log r+w n\log2 .
+\]
+Choose $a$ sufficiently small depending on $K,\eta$ and take $n$ large to conclude.
+\end{proof}
+
+The last result and Theorem~\ref{t:pure} apply to any polynomial-size list of fixed-width windows centered at permutation-invariant choices of eigenvalues. The direct exponential test uses no approximation by adaptive polynomials. To control such polynomials we next use the additional structure of the exchange model.
+
+
+\section{Adaptive polynomial norms for the physical spectrum}
+
+We can strengthen the result for the original Gaussian exchange matrix. Here we use the sector interpolation theorem and proof of \textup{[\BookPlace{T004}{T004}]}. Let $\mu_n$ be either the normalized spectral counting measure of $X_n$ or its symmetrization, and $\nu_n$ the corresponding vector spectral law for $v_n$. Put
+\[
+ K^{\nu}_{n,L}(z)=
+ \sup_{\deg Q\le Ln}
+       |Q(z)|^2\bigg/\int |Q|^2\dd\nu_n ,
+\]
+understood as the least evaluation constant, possibly infinite. Use the analogous definition for $\mu_n$.
+
+\begin{theorem}\label{t:adaptive}
+Almost surely for every fixed finite $L>0$, simultaneously for both choices of spectral law and all complex polynomials of degree at most $Ln$,
+\begin{equation}\label{e:adaptive}
+ e^{-o(n)}\int|Q|^2\dd\mu_n
+ \le \int|Q|^2\dd\nu_n
+ \le e^{o(n)}\int|Q|^2\dd\mu_n .
+\end{equation}
+In particular the polynomials may be chosen after observing the vector spectral law.
+\end{theorem}
+
+\begin{proof}
+For the upper bound we first note a first moment estimate for an arbitrary nonnegative matrix $A$, without a rank condition. By the first formula of \eqref{e:terms}, conditional on the partition, the mean unnormalized probe projector has norm at most $(1+B)^{n/\ell}$. Hence the mean normalized probe projector has norm at most $2^{-n}\exp(o(n))$ by \eqref{e:norm}. This estimate is deterministic and uniform in $A$. Apply it to the positive operator obtained by integrating $K^\mu_{n,L}$ against the spectral projections or their symmetrization. It is permutation covariant and its normalized trace is at most $\lfloor Ln\rfloor+1$ by the tracial orthonormal basis formula. Invariance and Markov with additional factor $n^3$ give $\int K^\mu_{n,L}\dd\nu_n\le e^{o(n)}$ almost surely eventually. This proves the upper bound.
+
+For the lower bound we transfer the sector interpolation estimate itself. We give details since a tracial rank-one level need not be seen by a general pure probe. We claim almost surely, for every convergent real sequence $z_n\to x$, every $r_n\downarrow0$ and any subsequence where $p_n=\mu_n([x-r_n,x+r_n])>0$, that
+\begin{equation}\label{e:window}
+ \limsup_n n^{-1}\log\big(K^\nu_{n,L}(z_n)p_n\big)\le0.
+\end{equation}
+Work with the scalar Gaussian decomposition of \textup{[\BookPlace{T004-s2}{T004}, Section 2]}. For either fixed sign, on each total-spin sector $j$ the signed $X_n$ equals its residual matrix $X^0$ plus $c_j Z I$, where $Z$ is an independent standard Gaussian, $\max_j|c_j|\le Cn^{-1/2}$ and $\min_{j\ne j'}|c_j-c_{j'}|\ge c n^{-5/2}$. Use all the residual spectral projections $P_{j,a}$ in sector $j$ on
+\[
+ [a-n^{-1/200},a+n^{-1/200}],\qquad a\in n^{-1}\mathbb Z,\quad |a|\le n .
+\]
+Each has a permutation-invariant law. Almost surely eventually, simultaneously for all these projections of rank at least $\exp(n/(\log n)^{1/20})$,
+\begin{equation}\label{e:sector}
+ \langle v_n,P_{j,a}v_n\rangle\ge\tfrac12\,\tau P_{j,a}
+\end{equation}
+by Theorem~\ref{t:pure}, a polynomial union bound and summability.
+
+Whenever this vector mass is positive define the probability law $\lambda_{j,a}^v$ by restricting the vector spectral measure in that sector to the residual window, normalizing, and translating by $c_j Z$. Its weights and untranslated locations are independent of $Z$, because $v_n$ is deterministic. Therefore the spacing estimate of \textup{[\BookPlace{T004-s2}{T004}, Section 2]} applies directly to these vector laws. Indeed, conditional on the residual data, two locations from different sectors are within $n^{-24}$ with probability at most $Cn^{5/2-24}$ by the Gaussian density. Integrate over the untranslated laws, apply Markov at $n^{-6}$ and union bound over $O(n^6)$ pairs of windows of either common sign. Almost surely eventually every such pair assigns product probability at most $n^{-6}$ to that proximity event. The calculation uses only positive-mass laws, whose availability is itself determined by the residual data.
+
+
+We need one extra observation about the sector rectangle in \textup{[\BookPlace{T004-s3}{T004}, Section 3]}. For $x\ne0$ reflect if necessary to use a signed residual matrix with positive limiting energy $|x|$, choosing the contributing orientation for a symmetrized law. There are at least $K=2^n p_n$ residual levels in a shrinking window there, since $|Z|\le\log n$ eventually. For fixed sufficiently small $\eta>0$ and every
+$a\in[|x|-\eta,|x|-\eta^2]$ on the stated grid, the rectangle proof gives at least $c_\eta n$ different sectors with
+\begin{equation}\label{e:many}
+ \operatorname{rank} P_{j,a}\ \ge\ \max\{ K e^{-C\eta^2 n-o(n)},\,e^{c'_\eta n}\}
+\end{equation}
+for some $c'_\eta>0$. We verify the second bound, which strengthens the count written in \textup{[\BookPlace{T004}{T004}]}. The product channel there has factors
+\[
+ \sigma\longmapsto q\sigma+\Tr(\sigma)\big((1-q)I+w\sigma^3\big)/2,
+ \qquad q+|w|\le1-c\eta^2 .
+\]
+For every density matrix $\rho$ its output has operator norm at most
+\[
+ \left(q+\frac{1-q+|w|}{2}\right)^n\le e^{-c\eta^2n/2}.
+\]
+Indeed expand the product over retained sites. Each term consists of a reduced density matrix, of norm at most one, times the discarded-site factors. This estimate holds together with the norm bound used in \textup{[\BookPlace{T004}{T004}]}. The joint energy and spin window there carries mass at least $1-o(1)$. The choice of a contributing sector costs a polynomial, and moving to the prescribed nearby sector by the deletion lemma there costs $e^{o(n)}$ in the count. Thus both bounds survive on the very same sectors, proving \eqref{e:many}. In particular all the windows used in this interpolation satisfy the hypothesis of \eqref{e:sector}.
+
+By \eqref{e:sector} and \eqref{e:many} every such $\lambda_{j,a}^v$ is dominated by
+\[
+ 4 p_n^{-1} e^{C\eta^2 n+o(n)}
+\]
+times the vector law $\nu_n$ in the corresponding orientation, allowing the factor two for symmetrization. To apply the last section of \textup{[\BookPlace{T004}{T004}]}, keep its partition of $[|x|-\eta,|x|-\eta^2]$ into $\lfloor n^{1/400}\rfloor$ cells and assign $\lfloor Ln\rfloor+1$ nodes to the cells proportionally to arcsine mass up to integer rounding. Use distinct available sectors in each cell at the grid point nearest its midpoint. Each cell requires $o(n)$ sectors. For each selected law restrict to
+\[
+ |Q(v)|^2\le 8 p_n^{-1} e^{C\eta^2 n+o(n)}
+                  \int |Q|^2\dd\nu_n ,
+\]
+reflecting the polynomial if the orientation is reflected. Each restriction keeps at least half of that law. The preceding spacing estimate and a union bound allow the independent node draws to be realized with separation $n^{-24}$ within each cell. Different cells are separated by at least half the cell width. This works also for zero vector norm.
+
+The deterministic arcsine interpolation argument of \textup{[\BookPlace{T004-s4}{T004}, Section 4]} now applies without change. In detail the empirical nodes have the same limiting arcsine law, the same interval mass bound $C_\eta\sqrt{u}+O_\eta(n^{-1/800})$ on intervals of radius $u$, and the same polynomial minimum spacing. Truncation of the logarithm on the denominator products in Lagrange interpolation therefore costs at most $C_\eta\sqrt u+O_\eta(n^{-1/800}\log n)$ after division by the number of nodes. Its limiting lower bound is the arcsine potential on the interval, while the numerator has the limiting upper bound given by that potential at $|x|$. Consequently
+\[
+ \limsup_n n^{-1}\log(K^\nu_{n,L}(z_n)p_n)
+ \le C\eta^2+2L\operatorname{arcosh}
+              (1+2\eta^2/(\eta-\eta^2)).
+\]
+Let $\eta\downarrow0$. At $x=0$ use the same nonzero-energy product-state windows of \textup{[\BookPlace{T004-s4}{T004}, Section 4]}, with ranks at least $2^n\exp(-C\sqrt{y}\,n)/4$ at each sufficiently small fixed positive $y$. The already proved nonzero case bounds $n^{-1}\log K^\nu_{n,L}$ on $[\eta^2,\eta]$ by $C\sqrt{\eta}+o(1)$ by compactness. Chebyshev extrapolation as there gives \eqref{e:window} at zero. This proof is deterministic once the norm, spacing, sector and tracial events have been fixed.
+
+If the lower norm inequality failed on an exponential scale, take a violating sequence of polynomials on a subsequence. Partition the common bounded support into $O(n)$ intervals of width at most $1/n$ and select one contributing at least a reciprocal polynomial fraction of the tracial norm squared. Take $z_n$ to maximize $|Q|$ on the closed interval, and extract further to $z_n\to x$. Take shrinking radii $r_n$ about $x$ containing the selected intervals, enlarging monotonically backwards if necessary. Then
+\[
+ \int |Q|^2\dd\mu_n\le O(n)p_n |Q(z_n)|^2
+      \le O(n)p_n K^\nu_{n,L}(z_n)\int |Q|^2\dd\nu_n .
+\]
+This contradicts \eqref{e:window}. A countable intersection over positive integer $L$ gives the theorem.
+\end{proof}
+
+\begin{corollary}
+Use symmetrized Lanczos on $X_n\oplus(-X_n)$ starting at $(v_n,v_n)/\sqrt2$. Under the tracial inputs of \textup{[\BookPlace{T005}{T005}]}, at every fixed $g>0$ and $k/n\to t>\sqrt{2gE\log2}/\pi$, $t$ finite, $E=3\sqrt{\log2}$ permissible, its nodes $\lambda_1,\ldots,\lambda_k$ obey almost surely
+\[
+ P(g)=\log2+\lim_n\frac1n
+       \log\frac{\sum_j a_j e^{ng\lambda_j}}{\sum_j a_j},
+       \qquad a_j=\prod_{l\ne j}|\lambda_j-\lambda_l|^{-2}.
+\]
+\end{corollary}
+
+\begin{proof}
+We verify the interval-rate input of \textup{[\BookPlace{T005}{T005}]}. On any subsequence with tracial rate function $J$ there, the vector law has the same large deviation bounds. To see this take either one of the two laws $\alpha_n$ and let $\gamma_n$ be the other. For any two concentric balls $B_r(x),B_R(x)$ with $0<r<R$, compare the polynomial $(1-(y-x)^2/D^2)^{\lfloor Ln\rfloor}$ by Theorem~\ref{t:adaptive}, with $D$ larger than all distances to the common support and than $R$. This gives
+\[
+ (1-r^2/D^2)^{2\lfloor Ln\rfloor}\alpha_n(B_r(x))
+ \le e^{o(n)}
+       \left(\gamma_n(B_R(x))+
+         (1-R^2/D^2)^{2\lfloor Ln\rfloor}\right).
+\]
+For the lower bound in an open set containing $x$ with $J(x)<\infty$, use the tracial law on the left. Fix the larger ball inside the set and take $L$ large enough to suppress the outer error below rate $-J(x)-1$. Then let $r\downarrow0$. For a local upper bound on the vector law use it on the left instead, choosing the larger ball with tracial upper rate arbitrarily close to $-J(x)$ by lower semicontinuity. For $J(x)=\infty$ use an arbitrary finite upper cost. A finite cover of each compact closed set completes the upper bound. The bounded support, common rate, evaluation estimate \eqref{e:window} and nondegeneracy through all fixed linear degrees now give the deterministic hypotheses used in \textup{[\BookPlace{T005-s2}{T005}, Sections 2--6]}. Apply the one-spectrum and barycentric conclusions there as in \textup{[\BookPlace{T009-s2}{T009}, Section 2]}.
+\end{proof}
+
+\end{document}
+

@@ -1,0 +1,662 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\title[The endpoint at a prescribed optimizer]{The endpoint of the classical path at a prescribed optimizer of the quantum Heisenberg pressure}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P106}\par\smallskip
+{\raggedright\Large\bfseries The endpoint of the classical path at a prescribed optimizer of the quantum Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a conditional argument for keeping a specified optimizer maximal in convex order when imposing the mass bound one in the classical path formula. The hypotheses are the zero-source profile comparison, a local regularity estimate for the residual, and classical and one-spin inputs stated below. We use the entropy of a mixture of near-optimal states to bound a Gaussian perturbation of the classical assignment. An independent noisy observation and a local variation of the assignments account separately for the second moment and the susceptibility. This gives a comparison at zero source without differentiating the pressure in a static source. The result still requires a selected thermal kernel.
+\par\endgroup\smallskip
+
+
+\section{The assertion and its hypotheses}\label{sec:main}
+Fix $\beta>0$ and $S^a=\sigma^a/2$ for the Pauli matrices, $a\in\{1,2,3\}$. Let $W$ be a symmetric $N$ by $N$ matrix with zero diagonal and independent $N(0,1/N)$ entries above the diagonal. Put
+\begin{equation*}
+ G_N:=\sum_{i<j}W_{ij}\boldsymbol S_i\cdot\boldsymbol S_j
+ \quad\text{and}\quad p:=\lim_{N\to\infty}N^{-1}\E\log\Tr e^{\beta G_N}.
+\end{equation*}
+The trace is ordinary. Write $K:=\{x\in\R^3:|x|\le1/2\}$, $L_x:=N^{-1}\sum_i\delta_{x_i}$ for $x\in K^N$, $D_\mu:=\int xx\topT\mu(\mathrm dx)$ for a probability measure $\mu$ on $K$, and $\mu(f):=\int f\dd\mu$. On arrays we use $\av{x}{y}:=N^{-1}\sum_i x_i\cdot y_i$ and $\nrm{x}^2:=\av{x}{x}$. The action of $W$ is on sites. Set $h_W(x):=\av{x}{Wx}/2$.
+
+We distinguish four inputs. All are at the same $\beta$. Section~\ref{sec:inputs} specifies the reductions from those sources, including their conditional hypotheses.
+
+\smallskip
+\noindent\textbf{(P) Profile comparison.} There are continuous functions $e,R:\cP(K)\to\R$ such that
+\begin{equation}\label{eq:profile}
+ p=\max_{\mu\in\cP(K)}\{\beta e(\mu)+R(\mu)\}.
+\end{equation}
+On events of probability tending to one, $\|W\|_{\op}\le3$, the sample pressure differs from $p$ by $o(1)$, and the following approximations hold uniformly in $x\in K^N$:
+\begin{equation}\label{eq:uniform}
+ \max_{L_y=L_x}h_W(y)=e(L_x)+o(1),\qquad
+ \max_{\rho\in\cD_N(x)}\cF_W(\rho)=\beta h_W(x)+R(L_x)+o(1).
+\end{equation}
+Here $\cF_W(\rho):=N^{-1}(S(\rho)+\beta\Tr\rho G_N)$, with $S(\rho):=-\Tr\rho\log\rho$. The states in $\cD_N(x)$ have one-site means $x_i=\Tr\rho\boldsymbol S_i$ and off-site connected matrix $(\Tr\rho S_i^a S_j^b-x_i^a x_j^b)_{ia,jb}$ of Frobenius norm at most $N/\log N$, setting diagonal blocks to zero.
+
+Fix an optimizer $\nu$ of \eqref{eq:profile} maximal in convex order among the optimizers. Thus if an optimizing $\mu$ satisfies $\mu(\psi)\ge\nu(\psi)$ for every continuous convex $\psi$, then $\mu=\nu$. This includes every optimizer of largest $\tr D_\nu$. Indeed one may use the tests $|x|^2\pm\eps P(x)$ for every polynomial $P$ and sufficiently small $\eps>0$. Write $D:=D_\nu$, $E:=\operatorname{range}D$, $k:=\dim E$, $K_E:=K\cap E$, and $d:=\tr D$. The interior $K_E^\circ$ is relative to $E$. We take $k>0$ until the last step.
+
+\smallskip
+\noindent\textbf{(R) Variation on an inner ball.} Identify $E$ with $\R^k$ and embed $K_E$ in the flat torus of side four. For each compact ball $U\subset K_E^\circ$ there is $C_U<\infty$ such that for finitely supported probability laws $\mu,\mu'$ in $K_E^\circ$ with $\supp(\mu'-\mu)\subset U$,
+\begin{equation}\label{eq:weak}
+ |R(\mu')-R(\mu)|\le C_U\sup_{\|\varphi\|_{C^{12}}\le1}|(\mu'-\mu)(\varphi)|.
+\end{equation}
+The supremum is over real functions on the torus. Only the support of the difference is restricted to $U$. We give the deduction from the upper contact result of \textup{[\BookPlace{O068-s5}{O068}, Section~5]} in Section~\ref{sec:inputs}.
+
+\smallskip
+\noindent\textbf{(S) One-spin data.} Use the ordered single-spin log trace $f(z):=\log Z_0(\beta^2 B/2,\beta z)$ on $\R^3$, with the physical centered kernel $B$ of \textup{[\BookPlace{O014-s1}{O014}, Section~1]} selected at $\nu$. In particular the same kernel is used in the field equation, the value and the susceptibility. Let $I(x):=\sup_z\{\beta z\cdot x-f(z)\}$, $C:=B+D$, $M_{\rm full}:=\int_0^1 B(u)\dd u$, and $M:=M_{\rm full}|_E$. We use
+\begin{equation}\label{eq:pressure}
+ p=\beta e(\nu)-\nu(I)-\tfrac{\beta^2}{4}([C,C]-|D|^2),\qquad
+ [C,C]:=\int_0^1\sum_{a,b}C^{ab}(u)^2\dd u .
+\end{equation}
+The pairing is bilinear. The law $\nu$ has a density on $E$ and $\nu(K_E^\circ)=1$. On $K_E^\circ$ define $\ell(x):=I(x)+\beta^2 x\topT Mx/2$. There is a smooth positive definite susceptibility $\chi_x$ on $E$ satisfying
+\begin{align}
+ \nabla^2\ell(x)&=\chi_x^{-1}+\beta^2 M,\quad 0\prec\chi_x\preceq \id_E/4,\quad\text{and}\quad M=\nu(\chi),\label{eq:hess}\\
+ \beta^2\nu\big(\tr(L\chi L\chi)\big)&\le |L|^2\qquad(L=L\topT\text{ on } E).\label{eq:at}
+\end{align}
+Matrix norms without a subscript are Frobenius norms. The pair $X\sim\nu$, $Y:=\beta^{-1}\nabla\ell(X)$ is a classical field law. This means that it is the weak limit of empirical pairs $(x_i,(Wx)_i)$ with $L_x$ tending to $\nu$ and $h_W(x)$ tending to $e(\nu)$ on matrices satisfying the uniform classical comparison and the norm bound with $\limsup\|W\|_{\op}\le2$. The conjugacy on $E$ has the form $X=\beta^{-1}\nabla f(Y-\beta M X)$, with $z\mapsto\beta^{-1}\nabla f(z)$ mapping $E$ onto $K_E^\circ$. The gradient here can be taken in the full space. The assumptions on $f$ for the classical path argument are those of \textup{[\BookPlace{O014-s5}{O014}, Section~5]}.
+
+\smallskip
+\noindent\textbf{(G) Classical formula.} We use the prescribed-law Gaussian formula, including the soft-grid estimates and convexity in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. We state the needed consequences, with the field normalization, in Section~\ref{sec:grid}. The classical arguments in \textup{[\BookPlace{O014-s3}{O014}, Section~3]} are used there for sequences of grids with vanishing positive probes. In particular no source derivative of the quantum pressure is part of (G).
+
+For an increasing right-continuous positive semidefinite path $q$ with $q(0-)=0$ and $q(1)=D$, extend $q$ by $D$ for $u>1$. For step paths, $\cR_q f$ integrates independent Gaussian increments of covariance $\Delta q(u)$ backwards with $u^{-1}\log\E e^{u\,\cdot}$, using expectation at zero. The terminal field $Z_q$ is their sum with the successive exponential tilts, normalized conditionally on each past. Continuous extension uses $L^1$ convergence of paths with fixed endpoint as in \textup{[\BookPlace{O014-s5}{O014}, Section~5]}. Denote by $\cA_D$ the same class on the half-line allowing the endpoint to be reached at infinity, with $\int_0^\infty\tr(D-q(u))\dd u<\infty$. In this case use the stopped recursion and its limit as in \textup{[\BookPlace{O014-s5}{O014}, Section~5]}.
+
+\begin{theorem}\label{thm:main}
+Under \textup{(P), (R), (S), (G)}, fix the optimizing law $\nu$ maximal in convex order and its kernel $B$ as above. The half-line minimum
+\begin{equation*}
+ \min_{q\in\cA_D}\left\{\cR_q f-\tfrac{\beta^2}4\int_0^\infty(|D|^2-|q(u)|^2)\dd u\right\}
+\end{equation*}
+is attained at a path satisfying $q(1)=D$ and $\cL(\beta^{-1}\nabla f(Z_q))=\nu$. For this same choice of $\nu,B$ we have
+\begin{equation}\label{eq:main}
+ p=\min_{q\in\cA_D:\,q(1)=D}\left\{\cR_q f-\tfrac{\beta^2}4\left([C,C]-\int_0^1|q(u)|^2\dd u\right)\right\}.
+\end{equation}
+At the selected path $q(u)=\E m_u m_u\topT$ for $0\le u<1$, where $m_u$ is the conditional mean of $\beta^{-1}\nabla f(Z_q)$ given the field history through $u$.
+\end{theorem}
+
+The assertion concerns a specified optimizer. The source approximation in \textup{[\BookPlace{O014-s1}{O014}, Section~1]} gives a selection at zero source without ensuring that its law is maximal. Theorem~\ref{thm:main} permits using the maximality tests at the same law as the path minimum. The formula allows a jump at one and places no extremum over unselected thermal kernels.
+
+\section{Gaussian perturbation of the assignment}\label{sec:grid}
+Let $g$ be a standard Gaussian on $E^N$ independent of $W$. For $t\ge0$ and $m\ge1$ let $G_\mu(t,m)$ be the limit for $L_x\to\mu$ on $K_E$ of
+\begin{equation}\label{eq:orbit}
+ \frac1{mN}\log\E_g\exp\left(mN\max_{L_y=L_x}\{\beta h_W(y)+\sqrt{2t}\av{g}{y}\}\right).
+\end{equation}
+Here and below the limit for typical $W$ is in probability, and we may fix a deterministic sequence satisfying the comparisons in use. In particular $G_\mu(0,m)=\beta e(\mu)$. The one-jump formula at mass one applies after multiplying $\beta$ and $\sqrt{2t}$ by $m$ and dividing the value by $m$. For clarity we detail the estimates we need from this formula.
+
+\subsection{Classical grid input and comparison}\label{sec:classical}
+Put $a:=\beta^2/2$. For a finite law $\alpha$ on $K_E$ use a grid $0=u_0<\cdots<u_n=\lambda$ and increasing matrix paths $r$ on this grid, constant to their right on each interval and ending at $D_\alpha$. For a covariance path $b$ set $p_0':=r+b$ as a path and define
+\begin{align*}
+ \mathcal L_{\alpha,\lambda}(p_0')&:=\inf_h\left\{\cR_{p_0'}\left(z\mapsto\lambda^{-1}\log\int e^{\lambda(\beta z\cdot x+h(x))}\alpha(\mathrm dx)\right)-\alpha(h)\right\},\\
+ \mathcal J_{\alpha,\lambda}(r;b)&:=\mathcal L_{\alpha,\lambda}(r+b)-\frac a2\int_0^\lambda(|D_\alpha|^2-|r(u)|^2)\dd u .
+\end{align*}
+Here $h$ is arbitrary on the support. We use the convention for the soft initial term in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. For $b$ with one jump $(t/a)\id_E$ at $m$, the grid minimum tends to $G_\alpha(t,m)$ as the mesh tends to zero and then $\lambda$ to infinity. To see the mass change, use inverse temperature $m\beta$, grid times $u_j/m$, cutoff $\lambda/m$ and the same path increments in that formula. Its recursion and penalty are multiplied by $m$ and the physical field amplitude becomes $m\sqrt{2t}$. We also use continuity in the law, the zero-probe lower bound on every grid by $\beta e(\alpha)-O_\beta((1+\log\lambda)/\lambda)$, and convexity of $a\lambda p_0'(\lambda):D_\alpha-\mathcal L_{\alpha,\lambda}(p_0')$ on a fixed grid, as in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. These are the classical formula hypotheses in (G).
+
+A minimizing grid with positive definite external increments has the following upper supporting slope in the jump of $b$ at time $u_j$, holding the trial $r$ fixed:
+\begin{equation}\label{eq:grid}
+ a\left(u_jD_\alpha+\int_{u_j}^{\lambda}(D_\alpha-r(u))\dd u\right).
+\end{equation}
+Indeed the derivative at the optimal spin tilt is the slope in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. Convexity of the corrected initial condition gives the upper support for $\mathcal L$, and substituting the conditional second moments for $r$ gives equality of the moments and $r$ on $[0,\lambda)$. Formula \eqref{eq:grid} then follows, including the endpoint term $u_jD_\alpha$.
+
+We use the following results of \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. For finite $\alpha_j$ tending to $\nu$, cutoffs $\lambda_j\to\infty$ with $\log|\supp\alpha_j|=o(\lambda_j)$ and meshes tending to zero, require positive probe increments with $\sum_u(1+u)\tr\Delta b_j(u)\to0$ and grid minima tending to $\beta e(\nu)$. For any minimizers $r_j$ the integrated trace deficits are uniformly bounded. On a subsequence the paths converge at positive continuity points to $r\in\cA_D$, and
+\begin{equation}\label{eq:escape}
+ \lim_{j\to\infty}\int_0^{\lambda_j}(D_{\alpha_j}-r_j(u))\dd u=M+\int_0^\infty(D-r(u))\dd u.
+\end{equation}
+The input here is the field identification and Fisher argument for (S), including \eqref{eq:at}. The field before the escaping part has full support on $E$ and law $Y-\beta MX$. Hence $\nu$ has full support in $K_E^\circ$ by the continuous surjection in (S). Each such $r$ attains the half-line minimum with value $\beta e(\nu)-\nu(I)$. When $r(1)=D$, the terminal and moment assertions of Theorem~\ref{thm:main} follow for this $r$ by \textup{[\BookPlace{O014-s5}{O014}, Section~5]}. We will prove $r(1)=D$ for a choice of these grids.
+
+We record also a field consequence used for displacement. On typical matrices, for every $y\in K_E^N$ along any sequence with $L_y\to\nu$ and $h_W(y)\to e(\nu)$, and every smooth $w:E\to E$ compactly supported in $K_E^\circ$,
+\begin{equation}\label{eq:field}
+ \lim_{N\to\infty}\beta\av{Wy}{w(y)}=\nu(\nabla\ell\cdot w).
+\end{equation}
+Here $w(y)_i:=w(y_i)$. In fact the uniform classical bound gives
+$\beta e((\id+\delta w)_\#\nu)\ge\beta e(\nu)+\delta\lim\beta\av{Wy}{w(y)}-O_w(\delta^2)$
+along any subsequence on which the pairing has a limit. The matching upper bound in \textup{[\BookPlace{O014-s3}{O014}, Section~3]} uses the same law and grids for either sign of $\delta$. More explicitly, the upper bound there compares the displaced grid to the original one with error $o(|\delta|)$ and linear term $\delta\beta\E[Y\cdot w(X)]$. It uses only the original terminal field limit, the unchanged spin marginal in the pulled back dual and the covariance congruence. The zero-probe lower bound for the displaced grid transfers this upper bound to $\beta e((\id+\delta w)_\#\nu)$ along the slowly decreasing displacements of either sign. Comparing these two bounds proves \eqref{eq:field}. Thus the possible linear ambiguity in \textup{[\BookPlace{O014-s2}{O014}, Section~2]} is immaterial here.
+
+\subsection{Targeting one optimizer}\label{sec:target}
+Choose smooth functions $\psi_j$ on the torus separating probability laws on $K_E$ with $\|\psi_j\|_{C^{12}}\le1$, for instance normalized real trigonometric functions. Put
+\begin{equation*}
+ P(\mu):=\sum_{j\ge1}2^{-j}(\mu(\psi_j)-\nu(\psi_j))^2
+ \quad\text{and}\quad F_W(y):=\beta h_W(y)+R(L_y)-P(L_y).
+\end{equation*}
+Thus $P$ is nonnegative with its only zero at $\nu$, and satisfies \eqref{eq:weak} with a global constant. On $\Omega_N:=\{y\in E^N:\max_i|y_i|\le 1/2-1/(N+3)\}$ set
+\begin{equation}\label{eq:tilt}
+ A_t(g):=\max_{y\in\Omega_N}\{F_W(y)+\sqrt{2t}\av{g}{y}\}
+ \quad\text{and}\quad F_N(t,m):=\frac1{mN}\log\E_g e^{mN A_t(g)} .
+\end{equation}
+We restrict to interior sites solely to use \eqref{eq:weak}.
+
+\begin{lemma}\label{lem:envelope}
+On typical matrices, locally uniformly in $t\ge0$, $m\ge1$,
+\begin{equation}\label{eq:env}
+ \lim_{N\to\infty}F_N(t,m)=F(t,m):=\max_{\mu\in\cP(K_E)}\{G_\mu(t,m)+R(\mu)-P(\mu)\}.
+\end{equation}
+We have $F(0,m)=p$ and, for each $m\ge1$, the quantity
+\begin{equation*}
+ B(t,m):=(F(t,m)-p)/t-md-\tr M
+\end{equation*}
+is bounded for $0<t\le1$. Moreover,
+\begin{equation}\label{eq:tail}
+ \limsup_{m\to\infty}\limsup_{t\downarrow0}B(t,m)\le0 .
+\end{equation}
+If $\limsup_{t\downarrow0} B(t,1)\le0$, then a grid limit in \eqref{eq:escape} has $r(1)=D$.
+\end{lemma}
+
+
+\begin{proof}
+\emph{Step 1. The limit at fixed parameters.}
+For two lists the orbit maxima in \eqref{eq:orbit} differ by at most
+$C_\beta(1+\sqrt t\nrm{g})W_2(L_x,L_{x'})$
+on $\|W\|_{\op}\le3$, by matching their entries and using the same permutations. For local uniformity one may restrict the Gaussian integral to $\nrm{g}\le H$ for a sufficiently large fixed $H$ depending on the compact parameter set. Indeed the exponent divided by $N$ is bounded above by $C(1+\nrm{g})$, and the integral is bounded below by $\exp(-CN)$ by Jensen's inequality. The tail in the integral is at most $\exp(-cNH^2)$ for large $H$ by the Gaussian exponential moment of $|g|^2/4$. The same bounds apply to \eqref{eq:tilt}. This gives equicontinuity up to $o(1)$ in the law, $\sqrt t$ and $m$. For each list the expression in \eqref{eq:orbit} is $O_\beta(N^{-1/2})$-Lipschitz in the independent standard bond variables by boundedness. Thus the expected-value version of the orbit limit also gives convergence in probability on any fixed finite net.
+
+Take finitely many laws forming a $\delta$-net in $W_2$ and approximate each law by lists in $\Omega_N$. Every competing array can be matched within $\delta+o(1)$ to a permutation of one of these lists. The inside maximum over the finitely many lists contributes between the maximum of their separate log integrals and this maximum plus $(mN)^{-1}$ times the log of the net cardinality. The matching bound, continuity of $R,P$, and then $\delta\downarrow0$ prove \eqref{eq:env}. By diagonalization we fix a typical sequence on which all these comparisons hold, as well as the trace estimates in Section~\ref{sec:response}. A test with the maximizing assignment at $t=0$ shows $F(t,m)\ge p$. The same tail estimate or Gaussian concentration gives
+\begin{equation}\label{eq:small}
+ 0\le G_\mu(t,m)-\beta e(\mu)\le C_k\sqrt{t}+mt/4 .
+\end{equation}
+In fact the shift of the ordinary expectation is at most $\sqrt{2t}\E\nrm g/2$ and the variance proxy for the log moment is $t/(2N)$. Thus every maximizing law in \eqref{eq:env} tends to $\nu$ if $t\downarrow0$ and $mt\to0$.
+
+\smallskip
+\noindent\emph{Step 2. The upper tangent and the tail.}
+Take any sequence $t_j\downarrow0$ and $m_j\ge1$ with $m_jt_j\to0$, and let $\mu_j$ attain \eqref{eq:env}. By \eqref{eq:profile},
+\begin{equation}\label{eq:up}
+ F(t_j,m_j)-p\le G_{\mu_j}(t_j,m_j)-\beta e(\mu_j).
+\end{equation}
+Approximate $\mu_j$ by a finite $\alpha_j$ on $K_E$ with errors $o(t_j)$ in the two terms on the right and $\|D_{\alpha_j}-D_{\mu_j}\|\le 1/(j m_j)$. For each $j$ choose $\lambda_j>m_j$ and a grid containing $1,m_j$ so the two values are approximated within $o(t_j)$ and $\log|\supp\alpha_j|/\lambda_j\to0$. This can be done by (G) at the two fixed parameters for each $j$, with arbitrarily fine mesh. Add the same small positive increments at every grid point for both comparisons, with weighted trace $o(t_j)$ and value errors $o(t_j)$ by finite-grid continuity. Take the minimizing trial $r_j$ at the smaller probe. By the upper support \eqref{eq:grid} at this trial,
+\begin{equation}\label{eq:upgrid}
+ (F(t_j,m_j)-p)/t_j\le m_j\tr D_{\alpha_j}+\int_{m_j}^{\lambda_j}\tr(D_{\alpha_j}-r_j(u))\dd u+o(1).
+\end{equation}
+For bounded $m_j$ this proves the claimed uniform bound near zero, by \eqref{eq:escape}. For \eqref{eq:tail} take any $m_j\to\infty$ and choose $t_j$ sufficiently small to approach each inner upper limit within $1/j$, imposing also $m_j|\tr D_{\mu_j}-d|\le 1/j$. This last choice is available by the convergence at fixed $m_j$ proved in Step 1. For any fixed $T>0$, \eqref{eq:escape} and convergence on $[0,T]$ give on an extracted subsequence
+\begin{equation*}
+ \limsup_{j\to\infty}\int_{m_j}^{\lambda_j}\tr(D_{\alpha_j}-r_j(u))\dd u\le\tr M+\int_T^\infty\tr(D-r(u))\dd u.
+\end{equation*}
+Let $T\to\infty$. Applying the extraction to any proposed violating subsequence proves \eqref{eq:tail}. No common limiting path for different $m$ was required.
+
+\smallskip
+\noindent\emph{Step 3. The lower tangent at one.}
+Test \eqref{eq:env} with $\nu$ at $m=1$. In the grid comparison now choose the minimum at the larger probe, using its upper support to bound the smaller trial. This is \textup{[\BookPlace{O014-s3}{O014}, Section~3]} with $J=\id_E/a$. With \eqref{eq:escape} it gives, along an extracted sequence,
+\begin{equation}\label{eq:lowergrid}
+ \liminf_{j\to\infty} B(t_j,1)\ge\int_1^\infty\tr(D-r(u))\dd u .
+\end{equation}
+Consequently the asserted upper bound at one implies $r(1)=D$ by positivity and right continuity.
+\end{proof}
+
+\subsection{The finite-volume tilt}\label{sec:finite}
+From now on $t>0$. Put $\mathrm d\wh\gamma/\mathrm d\gamma:=\exp(mN(A_t-F_N(t,m)))$, where $\gamma$ is standard Gaussian measure on $E^N$. Write $\wE$ for this expectation, also over any independent auxiliary randomness. The maximizer $y=y(g)$ in \eqref{eq:tilt} is unique almost everywhere since at differentiability points of the convex function $A_t$ its gradient is $\sqrt{2t}\,y/N$. Use any Borel maximizing selection elsewhere. Define
+\begin{equation*}
+ D_g:=N^{-1}\Ent(\wh\gamma\mid\gamma)
+ \quad\text{and}\quad l:=p-\wE F_W(y).
+\end{equation*}
+All sequential estimates below take $N\to\infty$ first, then $t\downarrow0$, uniformly for $m$ in a fixed compact interval $[1,H]$. For instance $o_{\Pp}(1)$ means that for each $\eta>0$ the limit as $t\downarrow0$ of the upper limit in $N$ of the supremum of the probabilities of absolute value greater than $\eta$ is zero. We specify additional limits when used.
+
+\begin{lemma}\label{lem:tilt}
+For $t>0$ the function $F_N$ is continuously differentiable and
+\begin{equation}\label{eq:diff}
+ D_g=m^2\partial_m F_N,\qquad
+ l+D_g/m=2t\partial_t F_N-(F_N-p),\qquad
+ 0\le D_g\le m^2t/4.
+\end{equation}
+In the sequential limits $\wE|p-F_W(y)|=O_H(t)$, $L_y\to\nu$ weakly in probability and $h_W(y)\to e(\nu)$ in probability. For $K_0\ge1$ put
+\begin{equation*}
+ \cS_t:=\{x\in\Omega_N:F_W(x)\ge p-K_0t\}.
+\end{equation*}
+For every fixed $K_0$ and small $t>0$ it is nonempty for all sufficiently large $N$. Its Gaussian width in the array pairing satisfies
+\begin{equation}\label{eq:width}
+ \E_\gamma\sup_{x\in\cS_t}\av{g}{x}\le C(1+K_0)\sqrt t
+\end{equation}
+for such $N$.
+\end{lemma}
+\begin{proof}
+At each fixed $t>0$ uniqueness almost everywhere gives the envelope derivative, and compactness gives convergence of the maximizing arrays almost everywhere as $t'$ tends to $t$. The exponential growth bound from Step 1 of Lemma~\ref{lem:envelope} permits differentiation and continuity by domination. Differentiation gives the first two identities of \eqref{eq:diff}, using $2t\partial_t F_N=\sqrt{2t}\wE\av{g}{y}$. The Gaussian logarithmic Sobolev bound $\Ent(L\gamma\mid\gamma)\le\E_\gamma L|\nabla\log L|^2/2$ for a normalized positive density $L$ gives the last one, since $\nrm{y}\le1/2$.
+
+Convexity in $\sqrt t$ yields $2t\partial_t F_N\le F_N(4t,m)-F_N(t,m)$. Lemma~\ref{lem:envelope} and its bounded-mass estimate \eqref{eq:upgrid} give $l\le O_H(t)+o_N(1)$ at fixed small $t$. By \eqref{eq:uniform}, $\sup_{\Omega_N}F_W=p+o_N(1)$, which proves the absolute moment bound. The strict targeting by $P$ and compactness give the assertions for $L_y$ and $h_W(y)$. Finally $F_N(t,1)\ge\E_\gamma A_t(g)\ge p-K_0t+\sqrt{2t}\E_\gamma\sup_{\cS_t}\av{g}{x}$. This proves \eqref{eq:width}.
+\end{proof}
+
+\section{Information in the spin measurement}\label{sec:information}
+
+\subsection{Pinning a profile maximal in convex order}\label{sec:pinning}
+Use the six-effect measurement $(\id\pm\sigma^a)/6$ on each site. Assign the respective outcome the vector $\pm3e_a/2$. Denote the resulting full classical record by $Z=(Z_i)_{i\le N}$. Its mean is the array of spin means. Its off-site covariances equal the off-site connected spin correlations. All measurements in this section are used for an information lower bound.
+
+\begin{lemma}\label{lem:pin}
+Suppose $w\in K^N$, $\rho\in\cD_N(w)$, $L_w\to\nu$ and $\cF_W(\rho)\to p$ on matrices satisfying \textup{(P)}. Reveal the outcomes on the first $b$ sites of an independent uniform permutation. Let $w'_i$ be the conditional spin mean on unrevealed sites and set $w'_i=w_i$ on the others. For every $b=b_N=o(N)$,
+\begin{equation}\label{eq:drift}
+ \lim_{N\to\infty}\E\nrm{w'-w}^2=0 .
+\end{equation}
+The conclusion holds in expectation also for random profiles and states satisfying the assumptions in probability, with the permutation independent of them.
+\end{lemma}
+\begin{proof}
+We give the argument because maximality in convex order requires a condition on each limiting empirical coupling. Extend the reveal to a random length $b+J$, with $J$ independent uniform on $\{0,\ldots,L-1\}$, $L:=\lceil\sqrt N\log N\rceil$. Replace the revealed sites in the conditional state by product qubits of the original means. Call the resulting state $\rho''$ with profile $w''$. For a fixed permutation, sum the conditional mutual informations of the next outcome with the last one over the $L$ positions after $b$. The sum is at most $\log 6$ by the chain rule. Given the prefix and its indices, the next and last sites are uniform distinct positions in the complement after averaging over the permutation. Pinsker's inequality and boundedness of the outcome coordinates therefore give expected squared off-site Frobenius norm at most $CN^2/L$, just as in \textup{[\BookPlace{Ch04-s4.4}{Chapter~4}, Section~4.4]}. The cap holds with probability tending to one.
+
+The expected entropy loss is at most $(b+L)(\log 2+\log 6)$ by subadditivity on deleting the revealed sites and the mixing entropy of their record. On the complement the average reduced state is unchanged. The normalized energy from terms meeting a given set of $b+L$ sites is bounded in absolute value by $C\|W\|_{\op}\sqrt{(b+L)/N}$. Indeed the spin correlations in each fixed direction are a Gram matrix of vectors $S_i^a\sqrt{\rho}$ of Hilbert--Schmidt norm $1/2$. Restrict one vector array to the given sites and use the operator norm, with the intersection counted once. Thus $\E\cF_W(\rho'')\ge p-o(1)$. The sample pressure is an upper bound, so $\cF_W(\rho'')\to p$ in probability. By \eqref{eq:uniform} every subsequential distributional limit of $L_{w''}$ is supported on optimizing laws.
+
+For a continuous $\varphi$ on $K$ with $|\varphi|\le1$, the variance of $N^{-1}\sum_i\varphi(w_i)(Z_i-w_i)$ in each coordinate is at most $C/N+C/\log N$ by the original cap and Cauchy--Schwarz. Its conditional expectation given the longer record differs from $N^{-1}\sum_i\varphi(w_i)(w''_i-w_i)$ by at most $2(b+L)/N$. Conditional Jensen's inequality and a countable dense family now imply that every subsequential distributional limit of $N^{-1}\sum_i\delta_{(w_i,w_i'')}$ is almost surely a coupling with first law $\nu$ and conditional mean of the second coordinate equal to the first. Its second law dominates $\nu$ in convex order, hence equals $\nu$. Its integral of $|x'-x|^2$ is zero by the martingale identity. Boundedness yields $\E\nrm{w''-w}^2\to0$.
+
+For the shorter record, the full conditional expectation of $Z$ given the record, indices and total permutation is a vector martingale. Its squared displacement from $w$ in expectation is nondecreasing with record length. Resetting revealed sites costs at most $4(b+L)/N$ in this squared displacement. This proves \eqref{eq:drift}. Uniformity on sequences implies the random version, or the estimates can first be conditioned on $w,\rho$.
+\end{proof}
+
+
+\subsection{Prediction of the optimizer}\label{sec:prediction}
+For a random array $V$ and observation $Z$, let $\mmse_N(V\mid Z):=\wE\nrm{V-\wE[V\mid Z]}^2$. Suppose $w=w(g)\in\Omega_N$ is measurable and $\wE\nrm{w-y}^2=o(1)$ in the sequential limits of Section~\ref{sec:finite}. For each $g$ take a state $\rho_w\in\cD_N(w)$ attaining the constrained maximum. Such a choice can be made measurably. The graph of the constraint is compact and the value is continuous by the finite-size modulus of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section~4.2]}. One can select by successively intersecting the compact maximizing fiber with the first closed ball in a finite cover of radii $2^{-j}$ meeting the previous intersection. The tests are Borel by compact projection for each fixed finite list of balls. In the joint law of $g,Z$ the field has law $\wh\gamma$, and conditionally on $g$ the measurement is made on $\rho_w$.
+
+\begin{lemma}\label{lem:mmse}
+For these choices,
+\begin{equation}\label{eq:mmse}
+ \lim_{t\downarrow0}\limsup_{N\to\infty}\sup_{1\le m\le H}\mmse_N(y\mid Z)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:tilt}, continuity and \eqref{eq:uniform}, the assumptions on $w,\rho_w$ in Lemma~\ref{lem:pin} hold in probability in the sequential limits. Select a maximal $\delta$-separated subset $\mathcal T$ of $\cS_t$ in $\nrm{\cdot}$, where $K_0$ is fixed. For all large $N$ at fixed small $t$,
+\begin{equation}\label{eq:net}
+ \frac1N\log|\mathcal T|\le C(1+K_0)^2t/\delta^2.
+\end{equation}
+Indeed the Gaussian variables $\av{g}{x}$ indexed by $\mathcal T$ have increment standard deviations at least $\delta/\sqrt N$ between distinct points. The Gaussian comparison by increment variances with independent normals of variance $\delta^2/(2N)$ gives an expected maximum at least $c\delta\sqrt{\log|\mathcal T|/N}$ if there are two or more points. Here we use the Sudakov--Fernique inequality in the form that for centered finite Gaussian families larger squared increments imply larger expected maximum. It follows by interpolating the two covariance matrices in the expected log sum of exponentials, whose derivative is a positive multiple of the Gibbs average of the difference of the increment variances. Taking the inverse temperature to infinity gives the assertion. The independent-normal estimate follows by integrating the Gaussian tail. Now apply \eqref{eq:width}.
+
+Randomly order the sites and use the first $b:=\lfloor\sqrt t\,N\rfloor$ record entries. For each $x\in\mathcal T$ estimate $\av{x}{w}$ by $b^{-1}\sum_{j\le b}x_{\pi(j)}\cdot Z_{\pi(j)}$, denoted by $T_x$. Include $g$ in the initial information for the following error bound. Before step $j$, the conditional expectation of the next summand is the average of $x_i\cdot w_i^{(j-1)}$ over remaining sites, where $w^{(l)}$ is the profile after $l$ reveals with the original means restored on revealed sites. Its deviation from $\av{x}{w}$ is at most $C(b/N+\nrm{w^{(j-1)}-w})$, simultaneously for all $x$. We have $\max_{l<b}\wE\nrm{w^{(l)}-w}=o(1)$. Otherwise a diagonal sequence $t\downarrow0$, $N\to\infty$ and $l=o(N)$ contradicts Lemma~\ref{lem:pin}. The martingale differences are bounded, so the exponential moment bound for bounded martingale increments and a union bound give
+\begin{equation*}
+ \wE\max_{x\in\mathcal T}|T_x-\av{x}{w}|\le C\sqrt{\log(2|\mathcal T|)/b}+C b/N+o(1)=o(1)
+\end{equation*}
+by \eqref{eq:net} for fixed $\delta,K_0$. Replacing $w$ by $y$ costs at most $\wE\nrm{w-y}/2$.
+
+Choose $x$ minimizing $\nrm{x}^2-2T_x$ on $\mathcal T$. On $y\in\cS_t$ there is a net point at distance at most $\delta$ from $y$, so the squared error of this choice is at most $\delta^2+4\max_{x\in\mathcal T}|T_x-\av{x}{y}|$. On the complement the error is at most one and its probability is at most $O_H(1/K_0)+o_N(1)$ by Lemma~\ref{lem:tilt}. The independent permutation cannot improve the optimal prediction from $Z$. Letting $\delta\downarrow0$ and $K_0\to\infty$ proves \eqref{eq:mmse}.
+\end{proof}
+
+\subsection{A Gaussian observation of the assignment}\label{sec:observation}
+We use $\mathsf I(U;V)$ for mutual information with natural logarithms. The following estimate is the reason for considering a tilt at general $m$ even though only the conclusion at $m=1$ is needed.
+
+\begin{proposition}\label{prop:info}
+For any observation $Z$ satisfying \eqref{eq:mmse}, we have, in the sequential limits,
+\begin{equation}\label{eq:info}
+ D_g+\mathsf I(g;Z)/N\ge t m^2 d-o(t).
+\end{equation}
+For the state and measurement of Lemma~\ref{lem:mmse} it follows that
+\begin{equation}\label{eq:loss}
+ l+D_g\ge t m^2 d+\wE(F_W(w)-F_W(y))-o(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1. An observation with small signal.}
+Fix $C_0>0$, put $\lambda:=C_0t$ and $V:=\sqrt\lambda\,y+\xi$, with $\xi$ standard Gaussian in $E^N$ independent of $(g,Z)$. Write $b(v):=\wE[y\mid V=v]$. Choose $\wh y$ maximizing
+\begin{equation*}
+ F_W(x)+\sqrt{2t}\av{V}{x}-\sqrt{2t\lambda}\nrm{x}^2/2
+\end{equation*}
+over $\Omega_N$. Comparing it with $y$ gives
+\begin{equation*}
+ \tfrac12\sqrt{2t\lambda}\nrm{\wh y-y}^2\le A_t(\xi)-F_W(y)-\sqrt{2t}\av{\xi}{y}.
+\end{equation*}
+The expectation on the right is at most $F_N(t,1)-p+l$. Since the posterior mean has the smallest mean squared error, Lemmas~\ref{lem:envelope} and \ref{lem:tilt} give
+\begin{equation*}
+ \limsup_{t\downarrow0}\limsup_{N\to\infty}\sup_{1\le m\le H}\mmse_N(y\mid V)\le C_H/\sqrt{C_0}.
+\end{equation*}
+Here and below $m\ge1$. By orthogonality,
+\begin{equation}\label{eq:predict}
+ \wE\nrm{b(V)}^2=\wE\nrm{y}^2-\mmse_N(y\mid V)\ge d-C_H/\sqrt{C_0}-o(1).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Pairing the posterior mean with the original field.}
+The smooth posterior has Jacobian $\nabla b(v)=\sqrt\lambda\,\Cov(y\mid V=v)\succeq0$ by differentiating the Gaussian density. Put $U(x):=\E_\xi b(\sqrt\lambda x+\xi)$, whose Jacobian is also positive semidefinite. We claim
+\begin{equation}\label{eq:ibp}
+ \wE\av{g}{b(V)}\ge m\sqrt{2t}\,\wE\nrm{b(V)}^2 .
+\end{equation}
+Convolve $A_t$ with a smooth approximate identity in $g$ and let $y_\eps$ be $N/\sqrt{2t}$ times its gradient. Then $y_\eps$ is bounded at fixed $N$ with positive semidefinite Jacobian, and converges to $y$ almost everywhere. We have $\operatorname{div}U(y_\eps(g))=\tr((\nabla U)(y_\eps)\nabla y_\eps)\ge0$. Gaussian integration by parts against the original density $\mathrm d\wh\gamma/\mathrm d\gamma$ gives
+\begin{equation*}
+ \wE\av{g}{U(y_\eps)}=m\sqrt{2t}\,\wE\av{y}{U(y_\eps)}+N^{-1}\wE\operatorname{div}U(y_\eps).
+\end{equation*}
+The weak derivative of the log density is $m\sqrt{2t}\,y$, and all integrals are justified by boundedness of the arrays and the Gaussian tail at fixed $N,t,m,\eps$. Drop the last term before taking $\eps\downarrow0$. Conditioning first on $g$ and then on $V$ yields \eqref{eq:ibp}. This argument retains the correct inequality at jumps of the maximizing array.
+
+\smallskip
+\noindent\emph{Step 3. Information and entropy of mixing.}
+Disintegrate the joint relative entropy against $\gamma\otimes\cL(V)$ and test the conditional relative entropy of $g$ against $\gamma$ with the linear functional $m\sqrt{2t}\,g\cdot b(V)$. The Gaussian moment formula and \eqref{eq:ibp} give
+\begin{equation*}
+ D_g+\mathsf I(g;V)/N\ge m\sqrt{2t}\,\wE\av{g}{b(V)}-m^2t\,\wE\nrm{b(V)}^2\ge m^2t\,\wE\nrm{b(V)}^2 .
+\end{equation*}
+The chain rule gives $\mathsf I(g;V)\le\mathsf I(g;Z)+\mathsf I(g;V\mid Z)$. For the conditional term use the Gaussian with mean $\sqrt\lambda\,\wE[y\mid Z]$ and identity covariance as reference. Averaging the relative entropy of the true conditional Gaussian given $g,Z$ against this reference gives $N\lambda\,\mmse_N(y\mid Z)/2$, an upper bound since the entropy of the $Z$-conditional mixture relative to the reference is nonnegative. Apply \eqref{eq:mmse} and \eqref{eq:predict} with $C_0$ fixed, then send $C_0\to\infty$. This proves \eqref{eq:info}.
+
+For the measurement in Lemma~\ref{lem:mmse}, let $\bar\rho:=\wE\rho_w$. By the Holevo bound, equivalently contraction of quantum relative entropy by the measurement,
+\begin{equation*}
+ \mathsf I(g;Z)\le S(\bar\rho)-\wE S(\rho_w)=N(\cF_W(\bar\rho)-\wE\cF_W(\rho_w)).
+\end{equation*}
+Indeed average the contraction with input states $\rho_w,\bar\rho$ over $g$ in the first argument. The variational principle gives $\cF_W(\bar\rho)\le p+o_N(1)$, and \eqref{eq:uniform} gives $\cF_W(\rho_w)\ge F_W(w)-o_N(1)$ because $P\ge0$. Thus $\mathsf I(g;Z)/N\le l-\wE(F_W(w)-F_W(y))+o_N(1)$. This yields \eqref{eq:loss}.
+\end{proof}
+
+
+\section{A polynomial estimate for the local variation}\label{sec:response}
+
+We next recover the term $t\tr M$ in \eqref{eq:loss}. In this section $x\in K_E^N$ is an arbitrary array. Let $H_x$ denote the diagonal matrix with blocks $\nabla^2\ell(x_i)$ minus $\beta W\otimes\id_E$. We will only evaluate its quadratic form on vectors supported at sites $x_i$ in a fixed compact subset of $K_E^\circ$. In products with such vectors one may extend the diagonal smoothly and boundedly elsewhere. We write $\tau_N(T):=\Tr(T)/N$ for matrices on $E^N$ and $\|T\|_{2,N}^2:=\tau_N(T\topT T)$.
+
+\subsection{Trace estimates uniform in the profile}\label{sec:trace}
+For a smooth matrix function $A:K_E\to\R^{k\times k}$ write $A[x]$ for the matrix with diagonal blocks $A(x_i)$. A word in $W$ and such diagonal matrices means an ordinary finite product, with $W$ acting on sites and identity on $E$.
+
+\begin{lemma}\label{lem:trace}
+Fix a countable list of words. On events of probability tending to one their normalized traces have the following limits along every sequence $L_x\to\nu$. Let
+\begin{equation*}
+ \mathcal H:=\bigoplus_{j\ge0}L^2(\nu^{\otimes(j+1)},\R^{k\times k})
+\end{equation*}
+with the Frobenius inner product, $\Omega$ the constant identity matrix on level zero, and $S$ the isometry taking $v$ on level $j$ to $(Sv)(x_0,\ldots,x_{j+1}):=v(x_1,\ldots,x_{j+1})$ on level $j+1$. A word $T$ has limit
+\begin{equation}\label{eq:trace}
+ \lim_{N\to\infty}\tau_N(T)=\langle\Omega,T_\infty\Omega\rangle_{\mathcal H},
+\end{equation}
+where $T_\infty$ replaces $W$ by $S+S^*$ and $A[x]$ by left multiplication by $A(x_0)$.
+\end{lemma}
+\begin{proof}
+First take a deterministic $x$. A trace term with $h$ occurrences of $W$ is a closed walk of length $h$, weighted by the diagonal blocks at the successive vertices in their displayed order. For a nonzero expectation every unordered edge is used at least twice. A pattern with $v$ distinct vertices has contribution $O(N^{v-1-h/2})$ by the Gaussian moments. The only order-one patterns are walks on a tree using each edge twice, with $v=1+h/2$. Their Gaussian weight is $N^{-h/2}$ and the distinct vertex labels can be replaced by independent samples from $L_x$ with error $O(1/N)$, by the collision bound for finitely many samples. These patterns are exactly the paths of distances from the root with up and down steps, starting and ending at zero and staying nonnegative. An up step discovers a fresh vertex and a down step returns along its entering edge. Reading the product from right to left, $S$ introduces the new variable and $S^*$ integrates it on the return. Multiplication by a diagonal block acts at the current vertex. This proves the expectation formula with $L_x$ in place of $\nu$ and an error tending to zero uniformly in deterministic $x$.
+
+On $\|W\|_{\op}\le3$ the normalized trace of a fixed word is $C/\sqrt N$-Lipschitz in $W$ for the Frobenius norm by telescoping and Cauchy--Schwarz in the trace. It is therefore $C'/N$-Lipschitz in the independent standard Gaussians. Extend it by this Lipschitz constant to the whole space. Its mean changes by $o(1)$ uniformly in $x$, by the norm tail and bounded moments of the operator norm and of the extension. For example the extension is bounded by its value at zero plus $C'/N$ times the Euclidean norm of the standard Gaussians. Gaussian concentration at fixed accuracy on a product $\delta$-net of size $(C/\delta)^{kN}$ thus suffices, since the probability for each extension is bounded by $2e^{-c_\delta N^2}$. The trace on the norm event and the deterministic expectation are uniformly Lipschitz in the maximum site distance, by telescoping. Use finer nets and a diagonal choice for the countable list. Weak convergence of $L_x$ now gives \eqref{eq:trace}.
+\end{proof}
+
+\begin{lemma}\label{lem:polynomial}
+For every $\eps>0$ there is a finite real linear combination $Q_x$ of words with smooth diagonal blocks, with a compactly supported diagonal factor on both ends of each word, such that
+\begin{equation}\label{eq:quadratic}
+ \liminf_{N\to\infty}\tau_N(2Q_x-Q_x\topT H_xQ_x)\ge\tr M-\eps
+\end{equation}
+on typical matrices along every sequence $L_x\to\nu$. The operator norms are bounded by a constant depending on the chosen words.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Cancellation of the return step.}
+Fix a smooth cutoff $0\le\theta\le1$ compactly supported in $K_E^\circ$, put $A:=\theta\chi$ and $M_A:=\nu(A)$. Use the recursion
+\begin{equation*}
+ Q_{-1}=0,\qquad Q_0=A[x],\qquad Q_{j+1}=A[x]\big(\beta W Q_j-\beta^2 M_A Q_{j-1}\big)\quad(j\ge0),
+\end{equation*}
+where a constant matrix acts at every site. By Lemma~\ref{lem:trace}, the corresponding vector $(Q_j)_\infty\Omega$ is supported on level $j$ with value
+\begin{equation*}
+ v_j(x_0,\ldots,x_j)=\beta^j A(x_0)A(x_1)\cdots A(x_j).
+\end{equation*}
+Indeed $S^*v_0=0$, and for $j\ge1$ the term $\beta S^*v_j=\beta^2 M_A v_{j-1}$ cancels exactly. In particular only $Q_0$ contributes to the limit of the trace of any linear combination.
+
+For a fixed $L\in\N$ take $Q_x:=\sum_{j=0}^L a_jQ_j$ with $a_j:=1-j/(L+1)$ and $a_{L+1}=0$. Apply Lemma~\ref{lem:trace} also to the quadratic products, with the smooth extension of the diagonal in $H_x$. The resulting limits converge as the cutoff tends pointwise to one on $K_E^\circ$. Indeed $A\chi^{-1}A=\theta^2\chi$ and all other factors are bounded, so dominated convergence applies for each fixed $L$. It suffices to compute these limits with $A=\chi$ and $M_A=M$.
+
+\smallskip
+\noindent\emph{Step 2. The cost of the coefficients.}
+Use $v_j$ with $A=\chi$, and put $c_j:=\langle v_j,\chi^{-1}v_j\rangle_{\mathcal H}$ where $\chi^{-1}$ acts in the first variable. Then
+\begin{equation*}
+ c_0=\tr M,\qquad c_{j+1}=\beta^2\langle v_j,M v_j\rangle_{\mathcal H}
+ =\beta\langle v_{j+1},Sv_j\rangle_{\mathcal H}.
+\end{equation*}
+Integrate the first variable of $v_{j+1}=\beta\chi S v_j$ to get these identities. Put $U_j:=\int v_jv_j\topT\dd\nu^{\otimes(j+1)}$. We have $U_0=\nu(\chi^2)$ and $U_{j+1}=\beta^2\nu(\chi U_j\chi)$. The latter linear map on symmetric matrices is self-adjoint and nonnegative in the Frobenius inner product. Its norm is at most one by \eqref{eq:at}. Thus $0\le c_{j+1}=\beta^2\tr(M U_j)\le\beta^2|M||U_0|$.
+
+By \eqref{eq:hess} and orthogonality of levels the limiting quadratic term is
+\begin{equation*}
+ \sum_{j=0}^L a_j^2(c_j+c_{j+1})-2\sum_{j=0}^{L-1}a_ja_{j+1}c_{j+1}
+ =c_0+\sum_{j=0}^L c_{j+1}(a_{j+1}-a_j)^2 .
+\end{equation*}
+The linear trace term tends to $2\tr M$. The sum of squares costs at most $\beta^2|M||U_0|/(L+1)$. Choose $L$ large and then the cutoff sufficiently close to one to get \eqref{eq:quadratic}. A word consisting of a single compactly supported factor can be given a second factor equal to the identity on its support. Operator norm boundedness follows from the fixed degree and the norm event.
+\end{proof}
+
+\subsection{Bounds when the optimizer depends on the field}\label{sec:adaptive}
+The field $g$ in \eqref{eq:tilt} also determines $y$. To estimate the term linear in the displacement of the empirical law we need a bound of order $\sqrt t$, with no loss in its exponent. In the next lemma all matrix constructions are deterministic functions of $x,W$. A diagonal factor may now have blocks depending on the whole array. For such a factor $A_x$ say that it satisfies the two bounds
+\begin{equation}\label{eq:diag}
+ \|A_x\|_{\op}\le C\quad\text{and}\quad
+ \|A_x-A_{x'}\|_{2,N}\le C\nrm{x-x'}
+\end{equation}
+uniformly on the norm event.
+
+\begin{lemma}\label{lem:mask}
+For every $\eps>0$ one can choose matrices $Q_x$ still satisfying \eqref{eq:quadratic}, given by finite sums of products of $W$ and diagonal factors satisfying \eqref{eq:diag}. They have both ends supported in a common compact inner ball. In addition, for every $x,x'\in K_E^N$ and smooth scalar $\varphi$ on the torus,
+\begin{equation}\label{eq:Lip}
+ \nrm{Q_x\topT\nabla\varphi(x)-Q_{x'}\topT\nabla\varphi(x')}\le C\|\varphi\|_{H^5}\nrm{x-x'} .
+\end{equation}
+The constants may depend on $\eps$.
+\end{lemma}
+\begin{proof}
+Start with Lemma~\ref{lem:polynomial} with error $\eps/2$. Work separately on each transposed word applied to $\nabla\varphi(x)$. Represent the latter at site $i$ by the vector of linear functionals $\varphi\mapsto\nabla\varphi(x_i)$ in the Hilbert space $\mathcal V:=((H^5)^*)^k$. These vectors have uniformly bounded norm and are Lipschitz in $x_i$ because $H^5$ embeds in $C^2$ for $k\le3$, also seen by Cauchy--Schwarz on Fourier coefficients. Propagate the array of functionals through the transposed word. After each application of $W$, replace each row $u_i\in\mathcal V$ by its metric projection on the ball of radius $J$, namely $\eta_i u_i$ with $\eta_i:=\min(1,J/\|u_i\|_{\mathcal V})$ and $\eta_i=1$ at zero. Insert this scalar diagonal matrix as a factor of the word. The factors depend on $x,W$ and are independent of the test function.
+
+The normalized sum of squared row norms stays bounded independently of $J$ at each step, since the $W$ action has the same operator norm on Hilbert-valued arrays and the projections decrease norms. Individual row norms are bounded by $C(1+J)$ after projection and through each subsequent string of diagonal multiplications. In the normalized Hilbert array norm the row map is Lipschitz in $x$ at every step, with a constant depending on $J$. Indeed projection is nonexpansive, $W$ is bounded, and a change in a smooth diagonal block multiplies a vector of bounded row norm. The scalar masks satisfy \eqref{eq:diag} because $s\mapsto\min(1,J/s)$ is $1/J$-Lipschitz on $[0,\infty)$ with its continuous extension. Evaluating the last array of functionals at $\varphi$ gives \eqref{eq:Lip}.
+
+At any insertion at most $CN/J^2$ rows are changed, by the bound on the sum of squared row norms. Each inserted factor differs from the identity by $O(1/J)$ in $\|\cdot\|_{2,N}$. Telescoping and the uniform operator bounds give the same estimate for the change of the full matrix. The support at the two ends is preserved. On this support the diagonal of $H_x$ is bounded, so Cauchy--Schwarz in the normalized trace bounds the change in \eqref{eq:quadratic} by $C/J$. Take $J$ large and transpose back.
+\end{proof}
+
+\begin{lemma}\label{lem:adaptive}
+Choose $Q_x$ as in Lemma~\ref{lem:mask}. In the sequential limits of Section~\ref{sec:finite} the following assertions hold under the tilted law.
+\begin{enumerate}
+\item The quantities
+\begin{equation}\label{eq:linear}
+ t^{-1/2}\sup_{\|\varphi\|_{C^{11}}\le1}|\av{Q_y g}{\nabla\varphi(y)}|
+\end{equation}
+are tight.
+\item The squared site norms of $Q_y g$ have uniformly vanishing tails in probability. More precisely, for each $\eta>0$,
+\begin{equation}\label{eq:UI}
+ \lim_{J\to\infty}\limsup_{t\downarrow0}\limsup_{N\to\infty}\sup_{m\le H}
+ \wP\left(N^{-1}\sum_i|(Q_y g)_i|^2\ind_{\{|(Q_y g)_i|>J\}}>\eta\right)=0 .
+\end{equation}
+\item The quadratic expression satisfies
+\begin{equation}\label{eq:gain}
+ 2\av{g}{Q_y g}-\av{Q_y g}{H_yQ_y g}\ge\tr M-\eps-o_{\Pp}(1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+\emph{Step 1. The linear expression.}
+Take the set $\cS_t$ from Lemma~\ref{lem:tilt}. For a fixed test $\varphi$, the centered Gaussian process
+$X_x:=\av{g}{Q_x\topT\nabla\varphi(x)}$
+under $\gamma$ has increment variances at most $C\|\varphi\|_{H^5}^2\nrm{x-x'}^2/N$ by \eqref{eq:Lip}. Apply the Gaussian comparison used in Lemma~\ref{lem:mmse}, first on a finite net and then by continuity. Applying it to increments from a fixed point for both signs and bounding the absolute value at that point separately gives
+\begin{equation*}
+ \E_\gamma\sup_{x\in\cS_t}|X_x|\le C\|\varphi\|_{H^5}\big((1+K_0)\sqrt t+N^{-1/2}\big).
+\end{equation*}
+The supremum is $C\|\varphi\|_{H^5}/\sqrt N$-Lipschitz in $g$. Gaussian concentration in exponential moment form and the entropy inequality bound the change of expectation under $\wh\gamma$ by $C\|\varphi\|_{H^5}\sqrt{D_g}$. In detail, for an $L$-Lipschitz random variable $U(g)$, $\log\E_\gamma e^{s(U-\E_\gamma U)}\le s^2L^2/2$. Testing relative entropy against $s(U-\E_\gamma U)$ and minimizing in $s>0$ gives $\wE U\le\E_\gamma U+L\sqrt{2ND_g}$.
+
+A $C^{11}$ unit test on the torus has Fourier coefficients bounded by $C(1+|n|)^{-11}$ by integrating in a coordinate of largest frequency. The real sine and cosine modes have $H^5$ norm at most $C(1+|n|)^5$. Since $\sum_{n\in\mathbb Z^k}(1+|n|)^{-6}<\infty$, the same expectation bound with a fixed constant holds for the supremum over $x\in\cS_t$ and all these tests. Markov's inequality, \eqref{eq:diff} and $\wP(y\notin\cS_t)\le O_H(1/K_0)+o_N(1)$ give tightness by taking $K_0$ large first.
+
+\smallskip
+\noindent\emph{Step 2. Products applied to a Gaussian vector.}
+Use the $\delta$-net $\mathcal T\subset\cS_t$ of \eqref{eq:net}. At a point $z\in\mathcal T$ all the matrices are fixed under $\gamma$. Include every partial product in the evaluation of $Q_zg$, and the full sum, in a finite family $V_z$ with uniformly bounded operator norms. Also include the identity. For each such matrix the function
+\begin{equation*}
+ g\mapsto\left(N^{-1}\sum_i (|(V_zg)_i|-J)_+^2\right)^{1/2}
+\end{equation*}
+is $C/\sqrt N$-Lipschitz. Its mean under $\gamma$ is at most $C e^{-cJ^2}$ for $J\ge1$ by the bounded covariance of every row. For any fixed tolerance $\eta>0$, choose $J$ large. At every net point the squared tail above $2J$ is then at most $\eta$ except on a set of Gaussian probability at most $C e^{-c_\eta N}$, since $s\ind_{\{s>2J\}}\le2(s-J)_+$. The normalized norms are also bounded by a fixed constant with an exponential probability estimate. At each net point,
+\begin{equation*}
+ \left|2\av{g}{Q_zg}-\av{Q_zg}{H_z Q_zg}-\tau_N(2Q_z-Q_z\topT H_zQ_z)\right|\le\eta
+\end{equation*}
+except on a set with the same type of bound. For this assertion take the symmetric part of the quadratic matrix, whose norm is uniformly bounded, and diagonalize. The log moment of $\sum_j\lambda_j(g_j^2-1)$ is at most $C s^2 N$ at argument $s$ with $2|s|\max|\lambda_j|\le1/2$, by the scalar Gaussian formula. This gives the asserted exponential tail.
+
+For fixed $\eta,J,\delta,K_0$ the union over the net has failure probability at most $e^{-c_\eta' N}$ under $\gamma$ for $t$ sufficiently small by \eqref{eq:net}. For any event $A$, the two-set entropy inequality gives
+\begin{equation*}
+ \wP(A)\log(1/\gamma(A))\le ND_g+\log 2.
+\end{equation*}
+Thus the failure probability tends to zero under the tilt in the sequential limits.
+
+\smallskip
+\noindent\emph{Step 3. Interpolation off the net.}
+Compare $x\in\cS_t$ to $z\in\mathcal T$ with $\nrm{x-z}\le\delta$. For a diagonal factor satisfying \eqref{eq:diag} and any intermediate array $v=V_z g$ at the net point, the preceding event gives
+\begin{equation*}
+ \nrm{(A_x-A_z)v}\le C(J\delta+\sqrt\eta).
+\end{equation*}
+Indeed use the normalized matrix norm on rows with $|v_i|\le2J$ and the operator bound on the complement. Telescoping from the input end with the factors on the right evaluated at $z$ yields $\nrm{Q_xg-Q_zg}\le C(J\delta+\sqrt\eta)$. The smooth bounded extension in $H_x$ satisfies the same diagonal estimate. This proves the stated tail property for all $x\in\cS_t$ with any prescribed error by choosing $\eta$ small, $J$ large, then $\delta$ small. For example the norm of the positive part above $2J$ changes by at most $\nrm{Q_xg-Q_zg}$. The random quadratic expression changes by at most $C(J\delta+\sqrt\eta)$ and the trace by $C\delta$ by \eqref{eq:diag}. Consequently the discrepancy between the two is $o_{\Pp}(1)$ at $y$, using $K_0\to\infty$ to discard $y\notin\cS_t$. The convergence $L_y\to\nu$ and \eqref{eq:quadratic} now give \eqref{eq:gain}.
+\end{proof}
+
+\section{Recovery of the local susceptibility}\label{sec:recovery}
+The next argument uses the weak norm bound \eqref{eq:weak} without any continuity of a maximizing score as the law varies. We will choose a correction of order $t$ from a fixed finite family after prescribing an accuracy.
+
+\begin{lemma}\label{lem:correct}
+Let $U_0$ be a compact inner ball and let $U_1$ be a slightly larger open ball with closure in $K_E^\circ$. For $A_0<\infty$ consider all real linear functionals $L$ on smooth torus functions with
+\begin{equation*}
+ |L(\varphi)|\le A_0\|\varphi\|_{C^{11}}
+ \quad\text{and}\quad L(\varphi)=0\ \text{if $\varphi$ is constant near $U_0$}.
+\end{equation*}
+For every $\eta>0$ there is a finite list of smooth $E$-valued vector fields supported compactly in $U_1$ such that for every such $L$ some field $b$ in the list satisfies
+\begin{equation}\label{eq:correct}
+ \sup_{\|\varphi\|_{C^{12}}\le1}|L(\varphi)-\nu(b\cdot\nabla\varphi)|\le\eta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+These functionals form a totally bounded family in the norm of \eqref{eq:correct}. Indeed the $C^{12}$ unit ball is precompact in $C^{11}$ by Arzel\`a--Ascoli, and the restrictions to it have a common bound and modulus. For one functional $L$, take a smooth cutoff $\zeta$ equal to one near $U_0$ and supported in $U_1$, and fix $x_*\in U_1$. Then $L(\varphi)=L(\zeta(\varphi-\varphi(x_*)))$. Convolve $\varphi$ on the torus with a smooth approximate identity of radius $\delta$ in this formula, including the evaluation at $x_*$. This costs at most $C A_0\delta$ in the indicated norm. The result is integration against a smooth signed density supported in $U_1$ for sufficiently small $\delta$, with zero integral. This follows by applying $L$ to the translated convolution kernel times $\zeta$ and subtracting the corresponding evaluation term. By the fundamental theorem of calculus on the segments from $x_*$ to the support, its action is uniformly approximable on the test ball by finite linear combinations of evaluations of $\nabla\varphi$ in $U_1$. In detail, subtract $\varphi(x_*)$, integrate $(x-x_*)\cdot\nabla\varphi(x_*+s(x-x_*))$ over $0\le s\le1$, and approximate the resulting finite vector measure by finitely many masses, using the common Lipschitz bound on the gradients. Each evaluation can be approximated by a nonnegative smooth bump of $\nu$-integral one in a small ball about that point, since $\nu$ has full support there. This gives the desired approximation for one $L$. Use a finite net of the family for the uniform assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:recover}
+For every $\eps>0$ there are measurable $w=w(g)\in\Omega_N$ with $\nrm{w-y}\le t^{1/4}$ such that
+\begin{equation}\label{eq:recover}
+ \liminf_{t\downarrow0}\liminf_{N\to\infty}\inf_{1\le m\le H}\frac{\wE(F_W(w)-F_W(y))}{t}\ge\tr M-\eps .
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+Take $w$ to maximize $F_W$ over the indicated neighborhood of $y$ in $\Omega_N$. The value is continuous in the center by compactness and by approximating a feasible point with a strict one on the segment toward the center. Measurability follows as in Section~\ref{sec:prediction}. In particular the gain is nonnegative. We prove a lower bound in probability by constructing competitors.
+
+\smallskip
+\noindent\emph{Step 1. The displacement and its two corrections.}
+Choose $Q_y$ by Lemmas~\ref{lem:mask} and \ref{lem:adaptive} with error $\eps/2$, and let $v^0:=-\sqrt2\, Q_y g$. Its nonzero sites lie in an inner ball $U_0$ as in Lemma~\ref{lem:correct}. Choose $U_1$ there and a compact inner ball $U$ containing its closure in its interior. Fix a sufficiently small $\rho>0$ so that the $\rho$-neighborhood of $U_0$ lies in $U_1$. Replace $v^0_i$ by zero if $|v^0_i|>\rho/\sqrt t$ and call the resulting array $v$. By \eqref{eq:UI},
+\begin{equation}\label{eq:truncate}
+ \nrm{v-v^0}=o_{\Pp}(1)\quad\text{and}\quad
+ \frac1{N\sqrt t}\sum_i|v_i-v_i^0|\le\frac1{N\rho}\sum_i |v_i^0|^2\ind_{\{\sqrt t|v_i^0|>\rho\}}=o_{\Pp}(1).
+\end{equation}
+Consider the two functionals
+\begin{equation*}
+ L_1(\varphi):=-t^{-1/2}\av{v}{\nabla\varphi(y)}
+ \quad\text{and}\quad L_2(\varphi):=-\tfrac12\av{v}{\nabla^2\varphi[y]v}.
+\end{equation*}
+Both vanish on functions constant near $U_0$. Their norms on $C^{11}$ are tight by \eqref{eq:linear}, \eqref{eq:truncate} and boundedness in probability of $\nrm v$. Fix a permissible failure probability $\delta>0$ and take $A_0$ large so that these norms and $\nrm v+\nrm g$ are at most $A_0$ except with upper limiting probability at most $\delta$. The bound on $\nrm g$ follows also from the Gaussian norm tail and \eqref{eq:diff}. On this event use Lemma~\ref{lem:correct} with accuracy $\eta>0$ to get $b,c$ for $L_1,L_2$, respectively. The finite list depends on $\delta,\eta$ but is fixed in the sequential limits. We may replace $\nu$ by $L_y$ in \eqref{eq:correct} with additional error $o_{\Pp}(1)$, since the gradients times any fixed field form a precompact family of continuous functions. In particular each field may be chosen adaptively from the list.
+
+For $-1\le s\le1$ put
+\begin{equation}\label{eq:move}
+ y(s):=y+s\sqrt t\,v+t\big(sb(y)+s^2c(y)\big).
+\end{equation}
+For sufficiently small $t$ and large $N$ this stays in $\Omega_N$, changes sites only inside $U$ and has $\nrm{y(s)-y}\le t^{1/4}$ on the event above. Taylor expansion, uniformly in $s$ and the test ball, gives
+\begin{equation}\label{eq:weakmove}
+ \sup_{|s|\le1}\sup_{\|\varphi\|_{C^{12}}\le1}
+ t^{-1}|(L_{y(s)}-L_y)(\varphi)|\le 2\eta+o_{\Pp}(1).
+\end{equation}
+Indeed the coefficients of $s,s^2$ after division by $t$ are $\av{b(y)}{\nabla\varphi(y)}-L_1(\varphi)$ and $\av{c(y)}{\nabla\varphi(y)}-L_2(\varphi)$. The mixed quadratic terms with the corrections tend to zero because the list is fixed. The remaining Taylor error divided by $t$ is bounded by $C N^{-1}\sum_i|v_i|^2\min(1,\sqrt t|v_i|)+o_{\Pp}(1)$, which vanishes by first truncating at a fixed height and then using \eqref{eq:UI}. The error for $R-P$ in \eqref{eq:weakmove} divided by $t$ is at most $C_U'\eta+o_{\Pp}(1)$ by \eqref{eq:weak}.
+
+\smallskip
+\noindent\emph{Step 2. Identifying the quadratic cost.}
+Apply \eqref{eq:field} to each field $c$ on the finite list, using Lemma~\ref{lem:tilt}. Extend $\ell$ smoothly by a cutoff agreeing with it on $U$. The test of $L_2$ against this extension gives
+\begin{equation}\label{eq:cgain}
+ \beta\av{Wy}{c(y)}
+ =\nu(\nabla\ell\cdot c)+o_{\Pp}(1)
+ =-\tfrac12\av{v}{\nabla^2\ell[y]v}+O_U(\eta)+o_{\Pp}(1).
+\end{equation}
+In particular the constant in $O_U(\eta)$ is independent of the choice of list. Set
+\begin{equation*}
+ \mathcal B(s):=t^{-1}\big(F_W(y(s))-F_W(y)+\sqrt{2t}\av{g}{y(s)-y}\big).
+\end{equation*}
+By maximality at $y$ we have $\mathcal B(s)\le0$. Expanding the quadratic energy and using \eqref{eq:weakmove} and \eqref{eq:cgain} yields uniformly for $|s|\le1$
+\begin{equation}\label{eq:quadr}
+ \mathcal B(s)=sA-\tfrac{s^2}2\av{v}{H_yv}+O_U(\eta)+o_{\Pp}(1),
+ \qquad A:=\frac{\beta}{\sqrt t}\av{Wy}{v}+\beta\av{Wy}{b(y)}+\sqrt2\av{g}{v}.
+\end{equation}
+The field against either order-$t$ correction is $o_{\Pp}(1)$ after division by $t$, by the fixed list and the bound on $\nrm g$. All estimates with the exceptional event excluded mean that the positive part of the error beyond the displayed bound tends to zero in probability there.
+
+\smallskip
+\noindent\emph{Step 3. Using both signs at the maximum.}
+On the event in Step 1, $|\av{v}{H_yv}|\le C A_0^2$. Evaluating \eqref{eq:quadr} at both signs of a fixed $h\in(0,1]$ gives
+$|A|\le C A_0^2 h+C_U'\eta/h+o_{\Pp}(1)$.
+Now test $s=1$ and remove the Gaussian term. From \eqref{eq:truncate} and \eqref{eq:gain} we obtain
+\begin{align*}
+ (F_W(w)-F_W(y))/t
+ &\ge -\sqrt2\av{g}{v}-\tfrac12\av{v}{H_yv}-C A_0^2 h-C_U''\eta/h-o_{\Pp}(1)\\
+ &\ge \tr M-\eps/2-C A_0^2 h-C_U''\eta/h-o_{\Pp}(1).
+\end{align*}
+For each $\delta$ choose $A_0$, then $h$, then $\eta$ to make the two deterministic errors at most $\eps/4$ in sum. After the sequential limits let $\delta\downarrow0$. The nonnegative gain of the chosen $w$ proves \eqref{eq:recover}.
+\end{proof}
+
+\section{Integrating in the mass}\label{sec:integration}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $k>0$ let $B_N(t,m):=(F_N(t,m)-p)/t-md-\tr M$. By \eqref{eq:loss} and Proposition~\ref{prop:recover}, for each $H<\infty$,
+\begin{equation}\label{eq:joint}
+ \liminf_{t\downarrow0}\liminf_{N\to\infty}\inf_{1\le m\le H}
+ \left\{(l+D_g)/t-m^2d-\tr M\right\}\ge0 .
+\end{equation}
+Here we use a competitor for each $\eps>0$ and send $\eps\downarrow0$ after the limits. For every $N,t,m$ the expression inside the braces equals
+\begin{equation}\label{eq:transport}
+ B_N+2t\partial_t B_N+m(m-1)\partial_m B_N
+\end{equation}
+by \eqref{eq:diff}. Thus there is no need to differentiate a limit of maximizing profiles.
+
+Fix $1<m_0<H$ and $s>0$. Write $u(m):=1-1/m$ and $t(m):=s u(m)^2/u(m_0)^2$. Then $t'(m)=2t(m)/(m(m-1))$ and
+\begin{equation*}
+ \frac{\mathrm d}{\mathrm dm}\big(u(m)B_N(t(m),m)\big)=m^{-2}\big(B_N+2t\partial_t B_N+m(m-1)\partial_m B_N\big)(t(m),m).
+\end{equation*}
+Integrate from $m_0$ to $H$. For fixed $s>0$ the endpoint terms converge by \eqref{eq:env}. To justify the lower bound on the integral, fix $\eps>0$. For all sufficiently small $s>0$, \eqref{eq:joint} gives a lower limit in $N$ of the integrand at least $-\eps/m^2$ at each $m$. The integrands at fixed $s$ are bounded below uniformly in $N,m$ by $-C_H(1+1/s)$ since $F_W$ is bounded and $D_g\ge0$. Fatou's lemma therefore gives
+\begin{equation*}
+ u(m_0)\limsup_{s\downarrow0} B(s,m_0)
+ \le u(H)\limsup_{s\downarrow0} B(s,H)
+\end{equation*}
+after sending $\eps\downarrow0$ and using the constant rescaling of $s$ at $H$. By \eqref{eq:tail} the left side is nonpositive. H\"older's inequality gives $F(t,1)\le F(t,m_0)$, so $\limsup_{t\downarrow0}B(t,1)\le(m_0-1)d$. Send $m_0\downarrow1$ and use \eqref{eq:lowergrid}. Section~\ref{sec:classical} yields the claimed minimum and terminal law. Substituting the value in \eqref{eq:pressure} gives \eqref{eq:main}. For $D=0$ the selection at $\nu=\delta_0$ in \textup{[\BookPlace{O014-s1}{O014}, Section~1]} has $\nabla f(0)=0$ and $-I(0)=f(0)$, and the only path is zero. The same conclusion follows directly.
+\end{proof}
+
+\begin{corollary}\label{cor:slope}
+Under the same inputs,
+\begin{equation*}
+ \lim_{t\downarrow0}(F(t,m)-p)/t=md+\tr M,\qquad m\ge1 .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+For each fixed $m$ test the law $\nu$ and use the larger-probe supporting slope as in Step 3 of Lemma~\ref{lem:envelope}, placing the probe at $m$. The rescaling in Section~\ref{sec:classical} supplies the formula on grids containing $m$. The lower limit is at least $md+\tr M$ by \eqref{eq:escape} and nonnegativity of the trace deficit. The opposite bound was proved for every $m$ in the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+
+\section{Dependence on the earlier arguments}\label{sec:inputs}
+
+The statements above are implications under the stated inputs. We give a separate deduction of \textup{(R)} to specify how much of the parent problem is used. In particular its conditional path is at a general parent law and is distinct from the classical path at the optimizer in Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:weak}
+Suppose the metric bound and upper weight derivative of \textup{[\BookPlace{O068-s5}{O068}, Section~5]} hold at interior finite parent laws at zero source, with the single-spin representation of the scores there. Assume the physical trace approximation, compactness of the physical kernels with bounded mass, strict positive field Hessian and convergence of the finite-step recursions in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]} and \textup{[\BookPlace{O078-s6}{O078}, Section~6]}. Then \eqref{eq:weak} holds.
+\end{proposition}
+\begin{proof}
+At points of differentiability of $R((1-u)\mu+u\mu')$ in $0<u<1$, the upper weight derivative assumption represents the derivative by $(\mu'-\mu)(k_{P,r})$ for a score
+\begin{equation*}
+ k_{P,r}(x)=-f_{P,r}^*(x)-\tfrac{\beta^2}2 x\topT\left(M_P-\int_0^1 r(v)\dd v\right)x,
+\quad f_{P,r}(h)=\cR_r\big(z\mapsto\log Z_0(\beta^2 B'/2,h+\beta z)\big).
+\end{equation*}
+Here $P=B'+\Delta$, $M_P=\int_0^1 P(v)\dd v$, $B'$ is physical, and $r$ is increasing with $r(1)=\Delta\succeq0$ and masses in $[0,1]$. In this section the notation $P$ in a score is unrelated to the targeting penalty. The masses of $B'$ and traces of $\Delta$ are bounded uniformly by the spin norms in \textup{[\BookPlace{O078-s1}{O078}, Section~1]}. The metric bound gives Lipschitz continuity in $u$ for each fixed pair, by coupling only the changed mass. Thus it suffices to bound the $C^{12}$ norms of these scores on any slightly enlarged compact inner ball uniformly in the selection.
+
+Here are details of the derivative bounds, following the disk argument of \textup{[\BookPlace{O059-s1}{O059}, Section~1]}. For a finite auxiliary trace and a unit real direction $v$, the trace at complex displacement $zv$ from a real field, divided by the original trace, differs from one by at most $e^{|z|/2}-1$. Indeed in the ordered expansion in $z$ each inserted mark has operator norm $1/2$ and the product of the Schatten norms of the Gibbs factors at times summing to one is one after normalization. The estimate passes to the physical trace by approximation and local boundedness. The log difference has modulus at most $1/2$ on a fixed small disk. The bound survives each Gaussian recursion. For $0<u\le1$ the image of $|w|\le1/2$ under $e^{uw}$ is convex, since the simple boundary curve has tangent angle with strictly positive derivative $1+(u/2)\cos\theta$. The ratio of the two expectations is a convex average of these exponentials under the real tilt. Taking the branch of the logarithm from one and dividing by $u$ preserves the disk bound. At $u=0$ one averages the differences. Finite-step approximation and Cauchy estimates therefore give bounded derivatives of every positive order, including mixed derivatives by polarization, for the recursions at real fields. Local uniform convergence on real fields and the same bounds give convergence of derivatives on compact sets.
+
+The functions $f_{P,r}$ differ from $|h|/2$ by a uniform constant by \textup{[\BookPlace{O078-s6}{O078}, Section~6]}, so on any compact inner ball the conjugating fields have uniformly bounded norm. The initial log trace has strictly positive Hessian on bounded field sets uniformly over the physical kernels by compactness and \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}. For a finite-step path the Hessian of the recursion dominates the tilted expected final Hessian by the conditional covariance identity. The tilted field increments have sums with bounded second moments uniformly, since their total covariance and their first mass moment are bounded, and the drift from each step is bounded by $\beta u\|\Delta r(u)\|_{\op}/2$ as in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. Thus a fixed bounded terminal field ball has probability at least $1/2$ when the initial field is bounded. This gives a common positive lower Hessian bound, also after passing to general paths. Differentiating the inverse gradient identity repeatedly now bounds the derivatives of the field conjugate up to order twelve on the chosen compact set. Restrict to $E$ and multiply by a fixed smooth cutoff equal to one on $U$. The resulting torus functions have uniformly bounded $C^{12}$ norm. Since the difference measure is supported on $U$, integrating the derivative along the segment proves \eqref{eq:weak}.
+\end{proof}
+
+For \textup{(P)}, the uniform sample statements are the hard profile and classical orbit comparisons of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Section~4.2]} combined with the convergence claimed in \textup{[\BookPlace{Ch04-s4.1}{Chapter~4}, Section~4.1]}. The entropy argument above uses the original cap before applying any pinning. For \textup{(S)} the hypotheses correspond to the common selection of \textup{[\BookPlace{O014-s1}{O014}, Section~1]}, including its inputs on the field law and absolute continuity. For \textup{(G)} the one-jump classical formula is the specialization of \textup{[\BookPlace{O096-s2}{O096}, Section~2]} used in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. This includes the constrained classical formula and the convexity of its corrected initial term. The escape and path conclusions used in Section~\ref{sec:classical} depend on the arguments in \textup{[\BookPlace{O014-s3}{O014}, Section~3]}. Proposition~\ref{prop:weak} retains the packet and finite auxiliary comparison hypotheses stated in \textup{[\BookPlace{O068-s1}{O068}, Section~1]} and \textup{[\BookPlace{O078-s1}{O078}, Section~1]}. No claim of an independent proof of these hypotheses is made here.
+
+
+\end{document}

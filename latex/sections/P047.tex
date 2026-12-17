@@ -1,0 +1,331 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\allowdisplaybreaks
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\fA}{\mathcal A}
+\newcommand{\bS}{\boldsymbol\sigma}
+\newcommand{\name}[1]{\texttt{Heisenberg\_#1.tex}}
+\title[Observable deletion scores]{Observable deletion scores and the invariant classes of the quantum Heisenberg glass}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P047}\par\smallskip
+{\raggedright\Large\bfseries Observable deletion scores and the invariant classes of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We express the distribution of the ergodic row speed of an unperturbed limiting Gibbs array in terms of finite deletion experiments. The score is observable from either a single random deletion or the conditional mean over all deletions at fixed disorder. We give a finite Gaussian projection estimate and identify a necessary size scale for the disorder fluctuations if different speeds persist. Mixed first derivatives on distinct rows, evaluated at the final weights, factor conditionally on the entire array. A uniform bound on the antisymmetric part of the row transition suffices to prevent broadening of the speed distribution in the auxiliary selection. The conclusions use ordered limits, with the thermodynamic limit first for each fixed number of deletions.
+\par\endgroup\smallskip
+
+
+\section{The deletion experiment}
+
+At size $N$ let $G=(G_{ij})_{i<j}$ have independent standard Gaussian entries, use Pauli matrices $\bS$, and let $g=\beta/4>0$. Write
+\[
+ P_N=\log\Tr\exp\left\{\frac g{\sqrt N}
+                    \sum_{i<j}G_{ij}\bS_i\cdot\bS_j\right\}.
+\]
+For $S\subset\{1,\ldots,N\}$ with $|S|=m<N$, write $P_{-S}$ for the same log trace on the sites outside $S$, with the same entries among those sites and denominator $\sqrt{N-m}$. Let $P_{-S}^{[N]}$ instead denote the log trace there with denominator $\sqrt N$. Take $S$ uniformly among the subsets of size $m$, independently of the disorder, and set
+\[
+ X_{N,m}=\frac{P_N-P_{-S}}m,\qquad
+ D_{N,m}=\E_S X_{N,m},\qquad
+ U_{N,m}=\E_S\frac{\E[P_N\mid G_{-S}]-P_{-S}}m .
+\]
+The average $\E_S$ acts only on the subset at fixed $G$ and $N$. The conditional expectation in $U_{N,m}$ integrates the Gaussian entries incident to $S$ at fixed $S,N$. In the same notation $G_{-S}$ denotes the remaining entries.
+
+Use the size window of \textup{[\BookPlace{P225-t1.1}{P225}, Theorem 1.1]}. Thus
+\[
+ F(\tau,g)=\lim_{j\to\infty}\frac{\E P_{\lfloor e^\tau n_j\rfloor}}{\lfloor e^\tau n_j\rfloor}
+\]
+is a locally uniform subsequential profile, evaluated at a point of existence of both partial derivatives. The random $N$ is uniform on a window starting at $\lfloor e^\tau n_j\rfloor$, independent of the Gaussians, of length tending to infinity with vanishing relative width and with profile errors negligible compared to that relative width. Extract a subsequence with the thermal mixture and array limit $\Lambda$ of \textup{[\BookPlace{P225-s2}{P225}, Sections 2 and 5]}. This is the law \emph{before} auxiliary reweightings.
+
+A state $s$ is the conditional array distribution given a directing measure $\eta$, so is intrinsic to the Gram representation. Denote its stationary law by $\pi$. A row update samples an independent isonormal field on the label Hilbert space and replaces $\eta$ by $Z\eta/\eta(Z)$ as in \textup{[\BookPlace{P225-s1}{P225}, Section 1]}. Specifically, at a label $(B,X)$ use the normalized one-spin trace
+\[
+ Z=Z_g(B-X^*X,gX^*W).
+\]
+The transition of states is denoted by $T$. It depends only on $s$, as in \textup{[\BookPlace{P225-s7}{P225}, Section 7]}. The joint law of the next state and the log normalizer also depends only on $s$, by the reconstruction argument there. Define
+\[
+ f(s)=\E[\log\eta(Z)\mid s],\qquad
+ \psi=\operatorname{proj}_{\ker(I-T)} f
+       \quad\text{in }L^2(\pi),\qquad
+ \mathcal V(\Lambda)=\var_\pi\psi .
+\]
+The log normalizer has all finite moments by the bounds on the labels and the Gaussian field. From \textup{[\BookPlace{P225}{P225}]},
+$\E_\pi\psi=\E_\pi f=F+F_\tau-\log 2+g F_g/2$.
+
+\begin{theorem}\label{thm:main}
+For each choice
+$A_{N,m}=X_{N,m}, D_{N,m}, U_{N,m}$, and every continuous function $\phi$ on $\R$ of at most polynomial growth,
+\begin{equation}\label{eq:law}
+ \lim_{m\to\infty}\limsup_{j\to\infty}
+ \left|\E\phi(A_{N,m})-
+        \E_\pi\phi\big(\log2+\psi-g F_g/2\big)\right|=0 .
+\end{equation}
+Also,
+\begin{align}
+ \lim_{m\to\infty}\limsup_{j\to\infty}
+ \E\,\var_S(X_{N,m}\mid N,G)&=0,\label{eq:spatial}\\
+ \E_G |D_{N,m}-U_{N,m}|^2&\le 9g^2/m
+    \qquad\text{at each }1\le m<N .\label{eq:finite}
+\end{align}
+In particular the iterated variance of the deletion score equals $\mathcal V(\Lambda)$. The result neither asserts the vanishing of this variance nor identifies it with the variance after taking a weak limit of auxiliary tilts.
+\end{theorem}
+
+\section{Joint rows}
+
+For independent row fields $W^1,\ldots,W^m$ define
+\[
+ Y_m=\log\int\prod_{v=1}^m Z_g(B-X^*X,gX^*W^v)\dd\eta(B,X).
+\]
+For a subset $J$ of the row indices write $Y_J$ for the analogous variable using just that subset.
+
+\begin{lemma}\label{lem:speed}
+With initial state sampled from $\pi$,
+\[
+ Y_m/m\longrightarrow\psi(s)\quad\text{in }L^2,
+ \qquad \psi(s')=\psi(s)\quad\text{almost surely under a row transition}.
+\]
+The convergence also holds in every finite $L^p$.
+\end{lemma}
+\begin{proof}
+The state transition is a contraction preserving $\pi$. For a fixed function $q=Tq$, stationarity gives
+$\E(q(s')-q(s))^2=2\|q\|_2^2-2\langle q,Tq\rangle=0$.
+The same fixed space is obtained from the adjoint, either by reversing the stationary transition or by equality in the contraction bound. Thus the closure of the range of $I-T$ is the orthogonal complement of the fixed functions. The average along the chain of $h-Th$ tends to zero in $L^2$, by telescoping $h$ and adding an average of square-integrable martingale differences. Approximation in $L^2(\pi)$ proves convergence of the average of $f$ to its projection. The log normalization $Y_m$ telescopes into successive one-row log normalizations. Each has conditional expectation $f$ at the incoming state. The remaining martingale differences again vanish after averaging. Uniform boundedness in every finite moment follows by Jensen from the corresponding one-row bound and stationarity. This gives the $L^p$ assertion by interpolation.
+\end{proof}
+
+\begin{lemma}\label{lem:joint}
+Let $m,r$ be fixed and draw $S_1,\ldots,S_r$ independently and uniformly at size $N$. Write $X_{N,m}^{(i)}=(P_N-P_{-S_i})/m$. Partition $\{1,\ldots,rm\}$ into fixed disjoint sets $J_i$ of size $m$, and put $J=\bigcup_i J_i$. Then jointly, with convergence of every fixed moment,
+\begin{equation}\label{eq:joint}
+ (X_{N,m}^{(i)})_{i\le r}
+ \ \longrightarrow\
+ \left(\log2-\tfrac g2 F_g+
+          \frac{Y_J-Y_{J\setminus J_i}}m\right)_{i\le r}
+\end{equation}
+as $j\to\infty$. All row weights on the right are on the same old directing measure.
+\end{lemma}
+\begin{proof}
+The probability of any intersection is $O_{m,r}(1/N)$. At fixed $m$ the differences $P_N-P_{-S}^{[N]}-m\log2$ have bounded moments of all fixed orders, uniformly over the choices of $S$. They are nonnegative by convexity at zero added couplings. Their exponentials have bounded moments by the fixed-row Wick estimate in \textup{[\BookPlace{P225-s3}{P225}, Section 3]}, with the number of row insertions at each order carrying the additional factor $m$ per insertion. The finitely many mutual couplings among added spins cost at most $3g\sum_{i<l\in S}|G_{il}|/\sqrt N$ in log trace. The denominator change costs at most $O_m(1)$ times the norm of the normalized Gaussian matrix of the remaining sites, with bounded fixed moments. Thus intersections can be discarded also for joint moments.
+
+Condition on disjoint sets. By exchangeability take $N-rm$ as the common old size. With the original denominator the old coupling is $g\sqrt{(N-rm)/N}$. The old mixture needed for fixed ordered lists is unchanged by the window shift and $O_{m,r}(N^{-1})$ coupling replacement in \textup{[\BookPlace{P225-s5}{P225}, Section 5]}. For the real-time observations in the row reconstruction, a relative change of the exponent by $O_{m,r}(1/N)$ also rescales each fixed real time by that factor. The word continuity estimate of \textup{[\BookPlace{O046-t2.2}{O046}, Theorem 2.2]} gives the same limits. In detail, a difference of real-time spin marks on a fixed list is bounded in the averaged word by its integrated real-time derivative. The uniform fixed-list estimates in the proof of that theorem bound this integral by a constant times the time difference. The change in the state at fixed marks has vanishing mean trace distance by the spectral concentration estimate in \textup{[\BookPlace{P225}{P225}]}.
+
+Remove the mutual couplings among the $rm$ new rows, at vanishing cost in fixed log moments. Simultaneous row reconstruction as in \textup{[\BookPlace{P229-t3.1}{P229}, Lemma 3.1]} gives the joint limits of the log normalizations for $J$ and the subsets $J\setminus J_i$. More explicitly, evaluate the same old observations for all row fields, with one noisy Gaussian vector per old label and row. Gaussian pairs form separately within each row. The mixed calculation for the numerator and the squared error of approximation by the noisy observations holds for every subset, using just the fields in that subset. All finitely many approximants can be taken on the same observations. The normalized ratios are bounded below by one, so the logarithms are approximated in $L^2$ by the same procedure. The fixed exponential bounds give joint moment convergence. Subtracting these log ratios yields the row differences at the denominator $\sqrt N$.
+
+Finally for each $i$ let $k=N-m$ and write $K_k$ for the ordinary size-$k$ exponent at $g$. In the Gibbs state at this exponent the expectation of
+$\exp\{k(\sqrt{k/N}-1) K_k/k\}$ has log equal to $P_{-S_i}^{[N]}-P_{-S_i}$. Since $k(\sqrt{k/N}-1)\to-m/2$, the spectral concentration and exponential bounds of \textup{[\BookPlace{P225-s5}{P225}, Section 5]} show convergence to $-mgF_g/2$ in probability and in every finite moment. This gives \eqref{eq:joint}.
+\end{proof}
+
+\section{Proof and a test by support size}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First take $r=1$ in Lemma~\ref{lem:joint}. Lemma~\ref{lem:speed} proves \eqref{eq:law} for $X_{N,m}$. At $r=2$ each of the two limiting random increments without the deterministic terms is computed by applying its $m$ rows after the other $m$. Their common initial state is stationary. By Lemma~\ref{lem:speed}, $\psi$ is unchanged by the other rows, in either order. Thus each increment differs from the \emph{same} initial $\psi$ in $L^2$ by exactly $\|Y_m/m-\psi\|_2$. The mean square of the difference therefore tends to zero in the two limits. At finite size this mean square is exactly twice the left-hand expectation in \eqref{eq:spatial}. This proves \eqref{eq:spatial} and gives \eqref{eq:law} for the conditional average $D_{N,m}$.
+
+For \eqref{eq:finite}, expand $P_N$ in the orthonormal product Hermite basis of the Gaussian edges at fixed $N$. For a multi-index $\alpha$ denote by $d(\alpha)$ the number of vertices incident to edges whose degree in $\alpha$ is positive. Write $c_\alpha$ for the coefficient. The operator $P_N\mapsto\E_S\E[P_N\mid G_{-S}]$ has eigenvalue
+\[
+ \binom{N-d(\alpha)}m\big/\binom Nm
+\]
+on this basis element, with the usual zero convention. Thus the squared multiplier in $D_{N,m}-U_{N,m}$ is at most
+\[
+ m^{-2}\min(1,m d(\alpha)/N)^2
+ \ \le\ d(\alpha)/(mN)\le 2|\alpha|/(mN).
+\]
+The Gaussian gradient identity and the derivative bound on $P_N$ give
+\[
+ \sum_\alpha |\alpha|c_\alpha^2=\E|\nabla_G P_N|^2
+ \le\frac{9g^2}N\binom N2 .
+\]
+This proves \eqref{eq:finite}. In fact the difference has uniformly bounded moments in the iterated limits of any fixed order. For this claim $U_{N,m}$ is an average of conditional expectations of $X_{N,m}$ at fixed $S$. Jensen's inequality for both averages and the moment convergence for $X_{N,m}$ suffice. Consequently the $L^2$ errors transfer the asserted convergence against all continuous functions of polynomial growth.
+\end{proof}
+
+The next estimate localizes a failure of equality of speeds. It addresses disorder fluctuations separately from deterministic variations with size. Given $N$, let $\mathsf P_{\le d}^{+}$ denote projection onto the Hermite terms with vertex support between one and $d$ inclusive.
+Use $\mathsf P_{>d}$ for projection onto the terms with support greater than $d$. The threshold may be real. Set $V_{N,m}=\E_S P_{-S}$ as a random variable at fixed $G$.
+\begin{corollary}\label{cor:support}
+For every $R>0$ and each $m<N$,
+\begin{equation}\label{eq:tail}
+ \E_G\left|
+   \frac1m\,\mathsf P_{>R N/m^2}(P_N-V_{N,m})
+             \right|^2\le 36g^2/R .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:criterion}
+\begin{split}
+ \mathcal V(\Lambda)
+  =\lim_{R\to\infty}\limsup_{m\to\infty}\limsup_{j\to\infty}
+ \bigg\{&\var_N\big(\E_G D_{N,m}\big)\\
+ &+\frac1{m^2}\E\big|
+   \mathsf P_{\le R N/m^2}^{+}(P_N-V_{N,m})\big|^2\bigg\}.
+\end{split}
+\end{equation}
+Here $\var_N$ denotes variance over the random size alone, while the outer expectation of the projected square averages both size and disorder.
+\end{corollary}
+\begin{proof}
+As above, $\sum_\alpha d(\alpha)c_\alpha^2\le9g^2N$. The same estimate holds for $V_{N,m}$ by Jensen applied to the Gaussian gradient, since $P_{-S}$ is an ordinary size-$(N-m)$ log trace on the retained edges. The corresponding sum of weighted squares for the difference is at most $36g^2N$. This proves \eqref{eq:tail}. At each $(j,m)$ the total variance of $D_{N,m}$ is exactly the sum in braces in \eqref{eq:criterion} plus the expectation of the left side of \eqref{eq:tail} over $N$. Apply Theorem~\ref{thm:main} to the first and second moments and then send $R$ to infinity.
+\end{proof}
+
+An example of a sufficient condition is the conjunction of vanishing iterated size variance in \eqref{eq:criterion} and bounded window averages of the disorder variance of the total log traces at $N$ and $N-m$, with the bounds uniform in fixed $m$ after taking the window limit. Indeed the whole projected square is bounded by twice the sum of those disorder variances by Jensen. No such bounded-variance estimate is assumed for the Heisenberg glass. In particular an $o(N)$ upper bound on the disorder variance alone does not suffice in this order of limits.
+
+\section{What passes to reweighted laws}
+
+For clarity let the starting law be any invariant array law in the compact set of \textup{[\BookPlace{P225-s6}{P225}, Section 6]}. If $\Lambda'$ is obtained from a single bounded positive reweighting of the type there, then
+\begin{equation}\label{eq:finitew}
+ \operatorname{law}_{\pi'}\psi'=\operatorname{law}_\pi\psi.
+\end{equation}
+Indeed use the same $m$ row fields on the original and reweighted measure. Commutation gives, for the reweighted log normalization,
+\[
+ Y'_m-Y_m=\log\eta_m(w)-\log\eta(w),
+\]
+where $\eta_m$ is the measure after $m$ rows in the original process. Both terms are uniformly bounded in $m$ for a weight bounded above and away from zero. Apply Lemma~\ref{lem:speed}. The same reasoning gives \eqref{eq:finitew} for finite iterations, and finite convex mixtures of their laws have the same speed distribution.
+
+For weak limits of such mixtures, the following weaker comparison holds. For every continuous convex $\Phi$ of at most polynomial growth,
+\begin{equation}\label{eq:convexorder}
+ \E_\pi\Phi(\psi)\le \E_{\pi_*}\Phi(\psi_*)
+ .
+\end{equation}
+Here $\pi_*$ is the stationary state law induced by the weak limit, and $\psi_*$ is its invariant row speed. For each $m$, the expectation of $\Phi(Y_m/m)$ is continuous on the compact set by the same denominator recovery as in \textup{[\BookPlace{P229-t3.1}{P229}, Lemma 3.1]}, including its uniform moment bounds. By stationarity, invariance of $\psi$ along the row chain and orthogonal projection,
+\[
+ \E[Y_m/m\mid\psi]=\psi .
+\]
+Indeed bounded functions of $\psi$ are themselves fixed, so the projection of $f$ onto functions of $\psi$ is $\psi$. Thus Jensen's inequality bounds $\E\Phi(\psi)$ above by every $\E\Phi(Y_m/m)$, with equality in the limit $m\to\infty$. For a sequence of finite mixtures with unchanged speed distribution, passing to the weak limit for each fixed $m$ and then letting $m\to\infty$ gives
+\[
+ \E_\pi\Phi(\psi)\le\E_{\pi_*}\Phi(\psi_*) .
+\]
+This comparison applies in particular to the simultaneous fixed point selected by the commuting compactness argument. In a synchronized law the speed equals the class value $\mathsf R_{g^2Q}\log Z_g(B-D,\cdot)$ by the conditional law of large numbers for cascade log normalizations in \textup{[\BookPlace{C003}{C003}]}. Consequently equality of all synchronized class values would imply zero variance in the finite deletion test. The converse would require control of possible broadening in the weak limit. No assertion here requires interchanging the system size with the row count.
+
+\section{A sufficient criterion for equality under closure}\label{sec:sector}
+
+We isolate a possible obstruction to reversing \eqref{eq:convexorder}. It can be tested entirely on stationary chains started at the original law. Let $w$ range over finite products of the allowed bounded positive weights, using independent fields. For each $w$, retain its values as an extra scalar mark on the labels and run the row chain with this fixed mark. Write $s^w$ for this augmented state, namely the conditional law of the infinite labeled array including the marks. Use $T_w$ for its row transition and $\pi_w$ for its stationary law. This is different from updating the weights of the labels by $w$. In this paragraph the sampling measure of the marked array is still $\eta$.
+
+For detail, the joint law of the Gaussian row field on any finite set of sampled labels is determined by their Gram entries and the recovered diagonal. Empirical averages recover the new normalized conditional law, testing it on disjoint tuples of samples with the appropriate products of the row weights. This defines the transition on the augmented states, as in \textup{[\BookPlace{P225-s7}{P225}, Section 7]}. The unused $w$ fields are independent of the row update, and their finite laws on the updated labels are the same ones constructed from the updated array. For the smoothed weight the labelwise conditional Gaussian evaluation uses the diagonal reconstructed under the equivalent updated label measure. Thus row invariance of $\Lambda$ gives stationarity of this marked chain. Put
+\[
+ C_w(s^w)=\log\eta(w),\qquad
+ \mathcal E_w(h)=\langle h,(I-T_w)h\rangle
+                 =\tfrac12\E_{\pi_w}(h(s_1^w)-h(s_0^w))^2 .
+\]
+All Hilbert spaces in the following test are real. There is a uniform bound $\mathcal E_w(C_w)\le K_g$ independent of the finite product. Indeed the one-step difference is $Y'_1-Y_1$ by the cocycle identity. Each log normalizer is nonnegative with bounded second moment uniformly over all label measures. This follows by Jensen for the square of the unlogged integral, the Gaussian exponential bound at a single label, and $\log x\le x$ for $x\ge1$.
+
+\begin{theorem}\label{thm:sector}
+Suppose there is a finite $K$ independent of $w$ such that
+\begin{equation}\label{eq:sector}
+ |\langle h,(I-T_w) C_w\rangle|\le K\sqrt{\mathcal E_w(h)}
+ \qquad(h\in L^2(\pi_w)).
+\end{equation}
+Then every weak limit of finite convex combinations of the reweighted laws has exactly the original speed distribution. In particular this holds if the augmented row chains are reversible. Conversely, strict broadening in \eqref{eq:convexorder} requires that for a sequence of finite products and test functions the ratio in \eqref{eq:sector} is unbounded. In that case also the ratio with $I-T_w$ replaced by $T_w-T_w^*$ is unbounded.
+\end{theorem}
+
+\begin{proof}
+We give a stationary-chain estimate to keep the criterion explicit. Suppress $w$ in the notation. Write $S=(T+T^*)/2$, $f=(I-T)C$ and $h=(m^{-1}I+I-S)^{-1}f$ for an integer $m\ge1$. By \eqref{eq:sector},
+\[
+ m^{-1}\|h\|_2^2+\mathcal E(h)=\langle h,f\rangle\le K\sqrt{\mathcal E(h)}.
+\]
+Thus $\mathcal E(h)\le K^2$ and $\|h\|_2\le K\sqrt m$. For any $q$ put $q_i=q(s_i)$. The forward differences $h_{i+1}-(Th)_i$ and the backward differences $h_{i-1}-(T^*h)_i$ are martingale differences in their respective time directions. Their squared expectations are each at most $2\mathcal E(h)$ by conditional projection. For the sum over $i=1,\ldots,m$ of $(I-S)h(s_i)$ use half the sum of these two families plus the endpoint term
+$(h_1+h_m-h_0-h_{m+1})/2$.
+It follows that
+\[
+ \left\|\sum_{i=1}^m f(s_i)\right\|_2
+ \le \sqrt{2m}\,K+3K\sqrt m ,
+\]
+where we also included the term $m^{-1}\sum_{i=1}^m h_i$.
+Finally, $C_{m+1}-C_1$ is the forward martingale sum for $C$ minus $\sum_{i=1}^m f(s_i)$. Stationarity gives
+\begin{equation}\label{eq:sqrt}
+ \|C_m-C_0\|_2\le
+ \sqrt m\,\big(\sqrt{2K_g}+(\sqrt 2+3)K\big).
+\end{equation}
+In particular the bound concerns changes of the log weight, with no uniform assumption on $\|C\|_2$.
+
+By the cocycle, the original and the reweighted $m$-row speeds on this common probability space have $L^2$ distance bounded by the right side of \eqref{eq:sqrt} divided by $m$. The estimate passes to finite mixtures by first sampling the index of the weight. For each fixed $m$, pass to a weak limit against bounded Lipschitz tests of the speed by the continuity used in \eqref{eq:convexorder}. Then let $m\to\infty$ and apply Lemma~\ref{lem:speed} on both sides. This proves equality in distribution. For reversible chains, \eqref{eq:sector} follows by Cauchy--Schwarz for $I-S$ and the bound on $\mathcal E(C)$. In general the symmetric part has this same bound. Subtracting it proves the assertion about $T-T^*$.
+\end{proof}
+
+This criterion is conditional. Stationarity alone does not assert reversibility of the directed operation of adding a site. Even in a model with reversible disorder resampling, that resampling is a different operation from a forward row insertion.
+
+\begin{corollary}\label{cor:slow}
+If $\mathcal V(\Lambda_*)>\mathcal V(\Lambda)$ for a weak limit as in \eqref{eq:convexorder}, there are constants $a>0$ and $C<\infty$ with the following property for every sufficiently large $m$. Some finite product $w$ admits a test $q_m$ of the augmented state with
+\begin{align*}
+ \|q_m\|_\infty&\le C,\qquad
+ \|(I-T_w)q_m\|_\infty\le C/m,\qquad
+ \mathcal E_w(q_m)\le C/m,\\
+ \big|\langle q_m,(I-T_w)C_w\rangle\big|&\ge a .
+\end{align*}
+Thus a strict increase in variance requires bounded almost invariant tests that retain a nonvanishing correlation with the one-step drift of the log weight.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:speed} at the original and limiting array laws. For each large $m$ the $L^2$ norms of the centered $m$-row speeds differ by a fixed positive amount, with the larger norm at the limiting law. The means agree by the pressure constraint. At fixed $m$ approximate the second moment of the limiting law by a finite convex combination, and choose a constituent attaining at least the mean second moment. Coupling that constituent to the original as in Theorem~\ref{thm:sector}, we obtain
+$\|C_m-C_0\|_2\ge a_0 m$ for a constant $a_0>0$, where we again suppress $w$.
+
+Set $\chi=(T-I)C$. This function is uniformly bounded, since it is the difference of the two conditional mean one-row log normalizations, each bounded uniformly over all label measures by Gaussian integration and Jensen. The martingale difference sum for $C$ has $L^2$ norm at most $\sqrt{2mK_g}$. Hence
+\[
+ \E\left|\frac1m\sum_{i=0}^{m-1}\chi(s_i)\right|^2
+ \ge a_0^2/4
+\]
+for large $m$. Expand the left-hand side by stationarity. With
+$q_m=m^{-1}\sum_{j=0}^{m-1}(1-j/m)T^j\chi$, it equals
+$2\langle\chi,q_m\rangle-\|\chi\|_2^2/m$. The uniform bound on $\chi$ and the contraction on bounded functions give the first bound. Telescoping gives $\|(I-T)q_m\|_\infty\le 2\|\chi\|_\infty/m$, and the bound on the quadratic form follows. This proves all the assertions.
+\end{proof}
+
+\section{A common conditional bond derivative}\label{sec:bond}
+
+There is a further identity that uses every row at the same final Gibbs weights. It applies to the starting array law and to the weakly closed convex hull of its finite bounded auxiliary tilts. Let the $m$ fixed rows have separately variable strengths $t_v$, keeping the old labels and row fields fixed. Write
+\[
+ Y(\mathbf t)=\log\int\prod_{v=1}^m
+        Z_{t_v}(B-X^*X,t_v X^*W^v)\dd\eta(B,X),\qquad
+ R_v^\partial=\partial_{t_v}Y(\mathbf t)\big|_{\mathbf t=g\mathbf 1}.
+\]
+Write $\fA_{\rm post}$ for the infinite array drawn conditionally iid from the final label measure at $\mathbf t=g\mathbf1$, and $e=2F_g$.
+
+\begin{theorem}\label{thm:bond}
+For every nonempty subset $I$ of the $m$ rows,
+\begin{equation}\label{eq:mixedbond}
+ \E\left[\prod_{v\in I}R_v^\partial\ \middle|\ \fA_{\rm post}\right]
+      =e^{|I|}\qquad\text{almost surely}.
+\end{equation}
+There is a finite constant $C_g$ independent of $m$ and of the bounded auxiliary tilts such that
+\begin{equation}\label{eq:meanbond}
+ \E\left|\frac1m\sum_{v=1}^m R_v^\partial-e\right|^2\le C_g/m .
+\end{equation}
+In particular this derivative concentrates even when the limiting row speed is not known to be constant.
+\end{theorem}
+\begin{proof}
+We first record a joint form of the marked equations. Under the final sampling, at each of any number of distinct rows take one normalized pair of marks, either within one label or across two different sampled labels. The conditional mean given $\fA_{\rm post}$ of the product of all these pairs is the product of the corresponding array entries, namely $B_i(t)$ or $R_{ij}=X_i^*X_j$ in the notation of \textup{[\BookPlace{P225}{P225}]}. For within-label kernels the version integrated against time tests suffices. At the starting law use the simultaneous row reconstruction in \textup{[\BookPlace{P229-t3.1}{P229}, Lemma 3.1]}. Move the pairs to distinct old sites in the exchangeable enlarged system, exactly as for one row in \textup{[\BookPlace{P225-s4}{P225}, Section 4]}. The missing mutual bonds can be put back with vanishing error for fixed lists. The resulting tests are precisely products of the array entries against arbitrary finite array tests. Under a bounded independent auxiliary tilt, apply it after the row updates. The test on $r$ sampled labels is multiplied by the product of the $r$ weights over the $r$th power of their mean in the final measure. Approximate the inverse by polynomials and use extra labels for the powers of the mean. After averaging the auxiliary randomness this is an array test, as in \textup{[\BookPlace{P225-s6}{P225}, Section 6]}. Thus the joint identities persist. Their integrated versions are continuous affine conditions by \textup{[\BookPlace{P229-t3.1}{P229}, Lemma 3.1]}, giving the claim on the whole indicated closure. Products and pairings with the observed $B_i$ can also be taken by approximating the compact kernel set uniformly by finite-dimensional projections in $L^2$. The conditional identities in \textup{[\BookPlace{P225-t1.1}{P225}, Theorem 1.1]}, in particular
+\begin{equation}\label{eq:ggbond}
+ [B_i,B_i]+\sum_{l\le r,\ l\ne i}|R_{il}|^2
+    -r\,\E[|R_{i,r+1}|^2\mid\fA_r]=e/g ,
+\end{equation}
+hold on this same closure.
+
+Fix a bounded test of finitely many final labels, and sample one further distinct replica index $i_v$ for each $v\in I$. These indices can have coinciding label values. The product of row derivatives against the test is evaluated by inserting for $i=i_v$ in row $v$ the single-label derivative
+\begin{equation}\label{eq:dv}
+ d_i^v=g[B_i-D_i,T_i^v]+(X_i^*W^v)\cdot m_i^v .
+\end{equation}
+Here $D_i=X_i^*X_i$, and $T_i^v,m_i^v$ are the two- and one-mark responses at the parameters of the specified row. This follows by differentiating the ordered pair series and the field. Process the rows of $I$ once each, by integration by parts in their independent Gaussian fields. If there are currently $r$ sampled labels, the effect on \eqref{eq:dv} is to replace it by
+\begin{equation}\label{eq:insert}
+ g\left([B_i,T_i^v]+
+    \sum_{l\le r,\ l\ne i} R_{il}:(m_i^v(m_l^v)^\top)
+    -r\,R_{i,r+1}:(m_i^v(m_{r+1}^v)^\top)\right),
+\end{equation}
+where the last term alone requires an additional sampled label. The colon is entrywise contraction. Indeed the derivative on the marked numerator in the same label inserts the integrated pair contracted with $D_i$ and restores $B_i$ in the first term. Derivatives on other numerators give the sum and the derivative of the normalizer gives the additional label. At fixed unweighted labels the remaining rows' marked factors have no dependence on $W^v$. For a justification in the Hilbert representation, first integrate by parts on a finite number of coordinates of $W^v$ in the displayed linear field term, leaving the actual weights unchanged. The contracted Grams of the projected columns converge to the indicated ones. The Gaussian exponential bounds and the normalizer lower bound one allow dominated moment convergence at this fixed $m,r$, including the limit of the linear term by Gaussian isometry and Cauchy--Schwarz.
+
+After all these integrations each row has exactly one marked pair. Apply the joint identity to replace each by its array entry. In \eqref{eq:insert} the first term becomes $[B_i,B_i]$, and each cross term becomes the squared Frobenius norm of its cross matrix. Process the expansions now in reverse order. All factors preceding the last insertion are tests of its then-current $r$ labels. Equation \eqref{eq:ggbond} therefore replaces that insertion by $e$. Continuing backwards gives $e^{|I|}$ times the original array-test expectation. This proves \eqref{eq:mixedbond} by bounded approximation on the whole array.
+
+The law of a single $R_v^\partial$ can be computed by inserting row $v$ last, with initial law unchanged by the other rows. It has bounded second moment uniformly by \eqref{eq:dv}, the normalizer lower bound, the bounded marks, and Gaussian exponential integrability on one row. The cross terms in the variance vanish by \eqref{eq:mixedbond} with one and two indices. This proves \eqref{eq:meanbond}.
+\end{proof}
+
+The derivative is taken at fixed old labels and measures. Equation \eqref{eq:meanbond} is not a statement that the derivative of the ergodic speed along a varying family of invariant laws has been computed. In particular, common derivatives at one strength do not imply common values.
+
+
+\end{document}

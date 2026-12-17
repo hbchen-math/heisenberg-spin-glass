@@ -1,0 +1,230 @@
+\chapter{Minimizing the Gaussian masses}\label{ch:22}
+
+In a Gaussian recursion two lists are needed. The covariance increments say how large the Gaussian fields are. The masses say how strongly each stage tilts the law of the preceding fields. Suppose the increments have been proposed and one is free to choose the masses so as to obtain the smallest value. Can the resulting value still serve in an upper comparison?
+
+For prescribed masses there is a useful sign identity. It converts a difference of two squares into terms of one sign by testing the susceptibility at the last increment. A minimizing mass, even a unique one, can require two different pressure responses. We shall derive the exact additional term in this case and give a Pauli example showing why the averaged initial susceptibility alone cannot suffice.
+
+\section{Two orders of optimization}
+
+\symdef{22:clock}Fix $g=\beta/4>0$, $T=g^2$, $h=1/g$, $0<\alpha<1$ and an integer $r\ge1$. Write
+\begin{equation*}
+ \mathcal M=\{m:\alpha\le m_1\le\cdots\le m_r\le1\},\qquad
+ P(v)=\sum_{m_j\le v}J_j,\quad D=\sum_j J_j,\quad J_j\succeq0 .
+\end{equation*}
+We call $m$ the clock. The increments are in Pauli units. A jump at mass one contributes to $D$ and is invisible to the $L^2$ norm of $P$. Use $\mathcal B_h$ for the real physical kernels $B$ of matrix mass at most $I$ with $\bar B=\int_0^1 B(t)\dd t\preceq hI$. Denote both integrated Frobenius norms by $\|\cdot\|$ and the real integrated inner product by $\langle\cdot,\cdot\rangle$.
+
+For a covariance path $A$ let $\mathsf R_A f$ be the Gaussian log recursion evaluated at field zero. At a mass $v$ of covariance increment $K$ the update is $f\mapsto v^{-1}\log\E e^{v f(\cdot+G_K)}$, $G_K\sim\mathcal N(0,K)$, applied from the largest mass to the smallest, with expectation at zero mass. The one-spin trial value is
+\symdef{22:trial}
+\begin{equation*}
+ \mathscr J(B,J,m)=\mathsf R_{TP}\phi_{TB}
+             -\frac T4\big(\|B+D\|^2-\|P\|^2\big),
+\end{equation*}
+where $\phi_{TB}$ has pair coefficient $TB/2$ in the ordered Pauli trace.
+
+\begin{proposition}[Prescribed masses]\label{22:fixed}
+For each $m\in\mathcal M$,
+\begin{equation*}
+ p(\beta)\le\max_{B\in\mathcal B_h,\,J_j\succeq0}\mathscr J(B,J,m).
+\end{equation*}
+The maximum can be restricted to $|D|\le2\sqrt3/\alpha$.
+\end{proposition}
+
+\begin{proof}
+Apply \BookPlace{A060-t1.1}{[A060, Theorem~1.1, proved in Sections~2--3]}. In the total-kernel coordinates of that proof the arguments at zero interpolation time are $T(B+D)$ and $TP$. Subtraction of the final covariance leaves $TB$ as required in $\mathscr J$. Equal consecutive masses merge by the Gaussian semigroup property. At mass one this operation integrates the final Gaussian inside the trace, which is Lemma~\ref{05:split} in reverse. At the opposite end of the interpolation the upper limit of expected pressures equals $p(\beta)$ by Chapter~\ref{ch:04}.
+\end{proof}
+
+Taking an infimum of these bounds over lists of arbitrary length offers no improvement over the best single mass. Each list permits setting all but one increment to zero. Conversely lists of length one are allowed. The potentially stronger inequality is
+\begin{equation}
+ p(\beta)\ \le\ \max_{B,J}\min_{m\in\mathcal M}\mathscr J(B,J,m).
+ \label{22:goal}
+\end{equation}
+We develop a sufficient condition for \eqref{22:goal}. The usual minimax inequality points in the wrong direction to deduce it from Proposition~\ref{22:fixed}.
+
+\section{A supporting plane through the minimum}
+
+\symdef{22:pressure}Let $F(s,L,R)$ be the limiting expected pressure with bond coefficient $\sqrt{s/N}$, total thermal input $L$ and exterior covariance path $R$. At each site one inserts the raw ordered pair kernel $(L-R(1))/2$. The Gaussian fields are independent between sites and the recursion acts on the log trace before division by $N$. We retain a final jump at one, which could equally be integrated inside the trace. For $0\le s\le T$ set $k=T-s$. To allow variations in both directions choose a fixed physical kernel $W$ with positive weights on a countable collection of modes spanning a dense subspace of the real symmetric even kernel space. For $\delta,\gamma>0$ set
+\begin{align*}
+ K_j&=kJ_j+\delta I,\quad R(v)=\sum_{m_j\le v}K_j,\quad
+ U=kB+\delta W,\quad L=U+R(1),\\
+ G(s,B,J,m)&=F(s,L,R)+c(m),\\
+ c(m)&=-\frac k4\big(\|B+D\|^2-\|P\|^2\big)+\frac\gamma2|m|^2,
+ \qquad V(s)=\max_{B,J}\min_{m\in\mathcal M}G(s,B,J,m).
+\end{align*}
+Only $F$ sees the added covariance. The quadratic penalty selects a unique minimizing mass list for each trial.
+
+Fix a differentiability point $s\in(0,T)$ of $V$, a maximizing trial $(B,J)$ and its minimizing $m_*$. Use $x$ for finitely many local coordinates varying time, the symmetric increments and finite signed combinations of the modes in $W$, with $x=0$ the chosen trial. Temporarily denote the objective by $G(x,m)$. Let $\mathcal D$ consist of limits of $\nabla_m G(0,m)$ at differentiability points in the strict interior tending to $m_*$. Define
+\begin{equation*}
+ \mathcal N_*=\{p:p\cdot(m-m_*)\ge0\text{ for all }m\in\mathcal M\}.
+\end{equation*}
+Here the letter $p$ in a mass gradient denotes a vector.
+
+\begin{proposition}[Simultaneous pressure supports]\label{22:contact}
+The pressure limit above exists, $V$ is Lipschitz on $[0,T]$, and $G(0,\cdot)-\gamma|\cdot|^2/2$ is convex and Lipschitz on $\mathcal M$. The set $\operatorname{conv}\mathcal D$ meets $\mathcal N_*$. For each $p_i\in\mathcal D$ one can choose a response $C_i=X_i+\mathrm iY_i,Q_i$ at the common data $s,L,R$ of $m_*$ with a lower support
+\begin{equation}
+ G(x,m')\ge G(0,m_*)+\ell_i x+p_i\cdot(m'-m_*)
+          -C\big(|x|^2+|x|\,|m'-m_*|\big).
+ \label{22:support}
+\end{equation}
+Write
+\symdef{22:normal}
+\begin{equation*}
+ n_i=X_i-B-D,\qquad E_i=Q_i-P,\quad\text{and}\quad
+ S_i(v)=\int_v^1 E_i(w)\dd w-\bar n_i .
+\end{equation*}
+Here $:$ denotes the Frobenius product on real matrices. The time and spatial coefficients of this same support are
+\begin{align*}
+ 4\ell_{i,s}&=\|n_i\|^2-\|Y_i\|^2-\|E_i\|^2,\\
+ \ell_{i,B,J}(\dot B,\dot J)&=\frac k2\left(
+ \langle n_i,\dot B\rangle-\sum_j S_i(m_{*,j}):\dot J_j\right).
+\end{align*}
+The $Q_i$ are increasing positive semidefinite paths, $X_i(0+)=I$, and $C_i-Q_i(1-)$ is physical. The maximizing trials can be restricted to a uniformly bounded set as $\delta,\gamma\downarrow0$, and the values converge uniformly to their unregularized counterparts.
+\end{proposition}
+
+\begin{proof}
+For the pressure limit use \BookPlace{P185-t1.1}{[P185, Theorem~1.1]}, absorbing a jump at one before applying it. Thus the upper limit in \BookPlace{N007-t1.1}{[N007, Theorem~1.1]} is the same $F$. At fixed masses the pressure gain from $J=0$ is at most $k\tr D/2$ by the Gaussian covariance derivative in \BookPlace{A060-s2}{[A060, Section~2]}. The corresponding cost increase being subtracted is at least $k\alpha|D|^2/4$ since $\bar B:D\ge0$ and $P=0$ below $\alpha$. Hence the same radius $2\sqrt3/\alpha$ suffices even after minimizing the masses. At $k=0$ the objective is independent of $B,J$. On the resulting compact set the continuity and time Lipschitz estimates of \BookPlace{P183-s2}{[P183, Section~2]} give the claims on values, including uniform removal of both reserves.
+
+For the remaining assertions apply \BookPlace{N007-t2.1}{[N007, Lemma~2.1 and Section~3, proof of Theorem~1.1]}. Lemma~2.1 gives the joint lower support at an interior mass differentiability point for \emph{every} fixed-mass lower supporting differential. The error constant is uniform in that mass on each fixed coordinate box. The separation argument in Section~3 gives the intersection with $\mathcal N_*$. Along the defining sequence for each $p_i$ one keeps the same response for the time and spatial coefficients and passes to a subsequence for all countably many directions. The identity $\partial_s L=-(B+D)$ and its path counterpart $\partial_s R=-P$ give the stated squares. In particular the minus sign on $\|Y_i\|^2$ comes from the bilinear thermal square.
+\end{proof}
+
+The precise error in \eqref{22:support} makes the argument work. At fixed increments the quadratic path cost is affine in ordered masses because
+\begin{equation*}
+ \|P\|^2=\sum_j(1-m_j)
+ \left(\left|\sum_{a\le j}J_a\right|^2-
+       \left|\sum_{a<j}J_a\right|^2\right).
+\end{equation*}
+In the Brownian control representation of \BookPlace{A078-s2}{[A078, Section~2]}, a frozen adapted control $b_j$ adds the field $K_j^{1/2}(W_j(1)+m_j\int_0^1 b_j(t)\dd t)$ at stage $j$, with cost $m_j\int_0^1|b_j|^2/2$. Here the Brownian motions and fields have one block per site. At fixed $x$ these are affine in $m_j$. Taking the supporting plane to the convex terminal log trace and varying $K_j^{1/2}$ produces the mixed error $O(|x|\,|m'-m_*|)$. There is no pure quadratic mass error. Such an error could dominate $|x|$ when the minimizer moves slowly.
+
+Take a convex combination $\sum_i w_i p_i\in\mathcal N_*$, with at most $r+1$ terms by Carath\'eodory's theorem. Indicate its averages by hats. At $x$ choose a minimizing $m'$. It tends to $m_*$ by compactness and uniqueness. Average \eqref{22:support} and discard the nonnegative normal term. The remaining error is $o(|x|)$. Varying $s$ in both directions gives equality with $V'(s)$ because the fixed trial touches the maximum. For the spatial variables use feasible one-sided directions at the maximum. The dense signed directions suffice by the pressure Lipschitz bound in the thermal input, as in \BookPlace{N007-s3}{[N007, Section~3]}. Testing increases of $J_j$ and then setting it to zero gives
+\begin{align}
+ \langle\hat n,B'-B\rangle&\le0\qquad(B'\in\mathcal B_h),\nonumber\\
+ \hat S(m_{*,j})&\succeq0,\qquad \hat S(m_{*,j}):J_j=0,\nonumber\\
+ 4V'(s)&=\sum_i w_i\big(\|n_i\|^2-\|Y_i\|^2-\|E_i\|^2\big).
+ \label{22:normals}
+\end{align}
+The normals are averaged before testing. The squares in the time slope are averaged after squaring.
+
+\section{The endpoint and the loss identity}
+
+\symdef{22:cut}Put $u=m_{*,r}$ and $A=D-\int_0^1P=\sum_j m_{*,j}J_j$. At a retained endpoint $Q_{f,i}\succeq Q_i(1-)$ use $Q_i^+$ for the path equal to $Q_i$ before one and $Q_{f,i}$ thereafter. Extend $R$ constantly beyond one.
+
+\begin{proposition}[Calibration of the selected response]\label{22:calibration}
+The contacts in Proposition~\ref{22:contact} can be chosen with $C_i-Q_{f,i}$ physical and with
+\begin{equation*}
+ f_i=\phi_{U+s(C_i-Q_{f,i})},\qquad
+ A_i=R+sQ_i^+,\qquad
+ F(s,L,R)=\mathsf R_{A_i}f_i-\frac s4([C_i,C_i]-\|Q_i\|^2).
+\end{equation*}
+The square $[C_i,C_i]$ is bilinear without conjugation. The uncentered pair and conditional mean second moments of this recursion give $C_i,Q_i^+$. For every increasing positive semidefinite path $q$ reaching $Q_{f,i}$ by some $b\ge1$ and constant thereafter,
+\begin{equation*}
+ \mathsf R_{R+s q}f_i-\mathsf R_{A_i}f_i+
+ \frac s4\int_0^b (|q|^2-|Q_i^+|^2)\dd v\ge0.
+\end{equation*}
+Moving the whole joint jump of $A_i$ at a listed mass $v$ and its active path cost together, holding $C_i,Q_{f,i},f_i$ fixed, gives score derivative $\sum_{j:m_{*,j}=v}(p_{i,j}-\partial_j c(m_*))$, from the left at one.
+\end{proposition}
+
+\begin{proof}
+This is \BookPlace{N008-t1.1}{[N008, Theorem~1.1]} applied to the defining sequence for each $p_i$. The simultaneous assertion uses Lemma~2.1 there, which starts with the calibrated fixed-mass contact and retains its lower differentials. In Sections~3--4 of that proof each external increment is first spread over a short interval. One passes to the zero-width limit at an interior differentiability point before sending that point to $m_*$. The joint bound \eqref{22:support} is retained since its error is independent of the particular differential. The resulting profiles in \BookPlace{N009-t1.1}{[N009, Theorem~1.1]} include the retained endpoint and its cut moments. The area identity in Proposition~4.1 there and the vanishing of the intervening areas in \BookPlace{N008-t4.1}{[N008, Lemma~4.1 and the proof of the mass formula]} give the sum of slopes. For coincident masses the derivatives of $c$ are taken in its polynomial expression on the ordered simplex.
+
+The two comparisons have different admissible variations. The minimum varies the active path at fixed exterior covariance. The mass derivative moves a joint jump. Neither comparison substitutes the endpoint of a different contact.
+\end{proof}
+
+We first prove the sign when one contact suffices in \eqref{22:normals}. Suppress its label. Between listed masses $S'=P-Q$ decreases in matrix order, and before the first mass $S'=-Q\preceq0$. Hence $S\succeq0$ throughout $[0,u]$. Let $H_0$ be the initial field Hessian and $H_u$ the mean Hessian after all increments through $u$. The differentiated Gaussian recursion gives
+\begin{equation*}
+ H_0=\bar X-\int_0^1 Q=\bar B+A-S(0),\qquad
+ H_u=\bar X-uQ^+(u)-\int_u^1 Q .
+\end{equation*}
+For $u=1$ the last reveal includes $s(Q_f-Q(1-))$ in addition to the final exterior covariance. This term enters the Hessian even though it is invisible in the path norm.
+
+For clarity, reveal a covariance $K$ at mass $v$ in fractions indexed by $t$. If $L_t$ is the random Hessian of the remaining log recursion and $H_t=\E L_t$, the conditional gradient is a martingale with diffusion $L_t K^{1/2}$. Thus its second moment grows at rate $\E L_t K L_t$ and
+\begin{equation*}
+ -\partial_t H_t=v\E L_t K L_t\succeq vH_t K H_t,\qquad
+ \partial_t H_t^{-1}\succeq vK .
+\end{equation*}
+The Hessians here are positive definite. Positivity and passage by approximation preserving the cut are the susceptibility estimates in \BookPlace{A023-t2.1}{[A023, Lemma~2.1, Section~2]}. Summing the first equality with the terminal pair identity gives the displayed cut formulas. Integrate the inverse inequality through $u$ and drop the positive reserve to obtain
+\begin{equation}
+ H_u^{-1}\succeq H_0^{-1}+kA+s(H_0-H_u).
+ \label{22:inverse}
+\end{equation}
+Indeed $\int_{[0,u]}v\,\mathrm dQ^+(v)=H_0-H_u$. Since $H_0\preceq hI+A$, evaluation in a unit eigenvector of $H_u$ of eigenvalue $a$, with initial quadratic form $b\ge a$, gives
+\begin{equation*}
+ \frac{b-a}{ab}\ge k(b-h)+s(b-a)=T(b-a)+k(a-h).
+\end{equation*}
+We used the lower bound $1/b$ on the inverse quadratic form. If $a>h$, the left coefficient $(ab)^{-1}$ is smaller than $T=h^{-2}$, a contradiction. Thus $H_u\preceq hI$.
+
+For the general finite law let $D'$ be the mean of $\hat Q$ over $[u,1)$ if $u<1$, and $\sum_i w_iQ_{f,i}$ if $u=1$. Let $Q'$ equal $\hat Q$ before $u$ and $D'$ thereafter. Use $\Var_w X=\sum_i w_i\|X_i-\hat X\|^2$ and likewise for $Q$.
+
+\begin{theorem}[The clock sign test]\label{22:sign}
+At the selected maximum of the minimum,
+\begin{align}
+ 4V'(s)&=\langle\hat n,\hat X-D'-B\rangle
+       -\sum_i w_i\|Y_i\|^2-\|\hat Q-Q'\|^2\nonumber\\
+ &\qquad-\int_{[0,u]}\hat S(v):\mathrm dQ'(v)
+       +\Var_w X-\Var_w Q .
+ \label{22:test}
+\end{align}
+For a single contact $V'(s)\le0$. For a general law, sufficient conditions are $\overline{\hat X}-D'\preceq hI$ and $\Var_w X\le\Var_w Q$.
+\end{theorem}
+
+\begin{proof}
+The preceding concavity argument applies to $\hat S$. The Stieltjes integral in \eqref{22:test} is therefore nonnegative. The last-interval averaging preserves every tail integral starting before $u$ and makes $\hat Q-Q'$ orthogonal to $Q'-P$. Complementarity and Fubini give
+\begin{align*}
+ \int_{[0,u]}\hat S:\mathrm dQ'
+ &=\int_{[0,u]}\hat S:\mathrm d(Q'-P)\\
+ &=\|Q'-P\|^2-\overline{\hat n}:(D'-D).
+\end{align*}
+Here both paths start at zero just before mass zero. The terminal atoms count in $D'-D$. Expanding both real squares in \eqref{22:normals} about their means proves \eqref{22:test}.
+
+The kernel $\hat X-D'$ is real physical by centering each response at its terminal moment, taking real parts, and restoring nonnegative constant kernels if $u<1$. Its matrix mass is at most $I$. The asserted cap makes it an admissible thermal test. For a single contact the cap follows from $\bar X-D'=H_u-u(D'-Q(u))\preceq H_u$ when $u<1$, and from $\bar X-D'=H_u$ when $u=1$. Both variances then vanish.
+\end{proof}
+
+The identity is \BookPlace{N007}{[N007, equation~(4.1)]}. At fixed masses the pressure support can be chosen with the individual normals at a maximum, as proved in \BookPlace{A060-t2.1}{[A060, Lemma~2.1 and Proposition~3.1]}. This is why that order of optimization gives an unconditional upper bound.
+
+
+\section{A two-label obstruction}
+
+Averaging \eqref{22:inverse} and replacing each Hessian by its mean would be convenient. The following example, from \BookPlace{N016-t1.1}{[N016, Theorem~1.1 and Sections~2--3]}, shows why the common pressure input is indispensable.
+
+\begin{example}\label{22:counter}
+Take $1/3<h<1$ and $s=k=1/(2h^2)$. There exist two static Pauli recursions with distinct total thermal inputs and a common increment $A\succ0$ at mass one, each satisfying \eqref{22:inverse}, such that for their equal mixture
+\begin{equation*}
+ \E H_0\preceq hI+A\quad\text{and}\quad \E H_1\npreceq hI .
+\end{equation*}
+\end{example}
+
+\begin{proof}
+Use the reflected inputs of \BookPlace{N016-t1.1}{[N016, Theorem~1.1, Sections~2--3]}. In its notation $H^+$ is $H_1$ here, and its common matrix $A$ contributes covariance $kA$. For clarity the two initial Hessians have the form
+\[
+ H_{0,\pm}=h(I\pm\eta F_0-\eta^2ww^{\mathsf T})+A,\qquad
+ F_0=\begin{pmatrix}1&1/5&0\\1/5&0&-1/5\\0&-1/5&-1\end{pmatrix},
+ \qquad w=(1,2,1)^{\mathsf T}.
+\]
+Take $A=ha\,\diag(1/100,1,1/100)$. The inverse function argument and small field expansion in Section~2 there realize these Hessians with positive thermal inputs and a retained moment $Q^+_\pm=H_{0,\pm}-H_{1,\pm}$. Each individual inverse inequality is \eqref{22:inverse}. The initial mean satisfies the cap directly. In the direction $v=(-1,1,-1)^{\mathsf T}$ one has $v^{\mathsf T}w=0$, so the strict discrepancy of the final mean is the second-order term computed in Section~3 there,
+\[
+ v^{\mathsf T}(\E H_1-hI)v
+ =ha\big((712/625)\eta^2+O(\eta^3)\big)+O(a^2).
+\]
+Choose $\eta>0$ small first and then $a>0$ small depending on $\eta$. The expression is positive.
+\end{proof}
+
+Even the variance difficulty is visible here. At mass one both paths vanish below one. For the Pauli pair $C_\omega$, $\bar C_\omega=H(U_\omega)$, so $\Var_w X$ in \eqref{22:test}, computed for the real thermal outputs, is at least $h^2\eta^2|F_0|^2$, whereas $\Var_w Q=0$. The two inputs $U_\omega$ were chosen separately. Example~\ref{22:counter} thus refutes the averaged inverse implication with those hypotheses and leaves the common-input problem open.
+
+\section{The remaining comparison}
+
+When $r=1$, a minimum at either endpoint admits an individual normal gradient by convexity. An interior minimum does also if either one-sided slope vanishes. Only a strict corner
+\begin{equation*}
+ d_-=\partial_{m,-}G<0<\partial_{m,+}G=d_+
+\end{equation*}
+can require two contacts. Their respective weights must be $w_-=d_+/(d_+-d_-)$ and $w_+=-d_-/(d_+-d_-)$. Their variance contribution is
+\begin{equation*}
+ w_-w_+\big(\|X_--X_+\|^2-\|Q_--Q_+\|^2\big).
+\end{equation*}
+The elementary function $|x-m|+m^2/2$ at $x=0$ already shows how a unique minimizing $m$ can leave two different slopes. For the pressure, the path minimum in Proposition~\ref{22:calibration} compares paths at each label's own endpoint. It cannot exchange those endpoints.
+
+\begin{question}\label{22:next}
+For a strict corner in one mass, is the full right side of \eqref{22:test} nonpositive for the two calibrated contacts obtained by approach from the two sides of this same minimizing mass at the same maximizing trial?
+\end{question}
+
+There are two useful partial conclusions. Commutation of $A$ with each initial Hessian suffices for the averaged cap by \BookPlace{N007-t4.1}{[N007, Proposition~4.1]}. Also for fixed $g,\alpha,r$ the sign holds on an initial time interval independent of $0<\delta,\gamma\le1$ by Corollary~4.2 there. On this interval the full response map at the common input has Lipschitz constant at most $Cs<1$ in the two response variables, so all selected responses agree.
+
+Finally, if the sign in \eqref{22:test} holds at almost every differentiability time for some indicated law at a maximizing trial, along a sequence $\delta,\gamma\downarrow0$, then $V(T)\le V(0)$ by integration. At $T$ removal of the reserves leaves the unmodified pressure. At zero the sites factorize, so removal gives the right side of \eqref{22:goal}. This proves the conditional upper comparison. Identifying it with the thermodynamic value would still require a matching lower bound.
+

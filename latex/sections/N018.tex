@@ -1,0 +1,234 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pa}{\partial}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ath}{arctanh}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\title[Positive diagrams for the Heisenberg glass]{Positive coefficients from connected diagrams for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N018}\par\smallskip
+{\raggedright\Large\bfseries Positive coefficients from connected diagrams for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a positive expansion of the quenched pressure using a rational table of connected diagrams. The table uses one-qubit traces and is independent of temperature. After a change of variable its columns give moments of positive measures on the unit interval. A sum of positive parts approximates the pressure on $n$ sites with error at most $C(1+\beta)/n$. Given existence of the pressure limit, the atomic measures in these sums converge weakly to the distributional second derivative of the limiting pressure. The diagram orders required can grow exponentially in $n^{3/2}$.
+\par\endgroup\smallskip
+
+
+\section{The formula}\label{sec:formula}
+
+For $n\ge2$ set $d=n(n-1)/2$, $a_n=d/\sqrt n$ and $\tau_n=2^{-n}\Tr$. Let $\sigma^1,\sigma^2,\sigma^3$ be the Pauli matrices. Given independent standard real Gaussians $G_{ij}$ for $i<j$, put
+\begin{equation*}
+ A_{ij}=\sum_{\alpha=1}^3\sigma_i^\alpha\sigma_j^\alpha,\qquad
+ H(G)=\sum_{i<j}G_{ij}A_{ij},\qquad
+ p_n(\beta)=\frac1n\E\log\Tr\exp\left(\frac{\beta H(G)}{4\sqrt n}\right).
+\end{equation*}
+Thus $S=\sigma/2$ and the three axes share one Gaussian on each edge. Our only thermodynamic input is the existence of $p(\beta)=\lim_n p_n(\beta)$ for each $\beta\ge0$ from \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}. All finite estimates below are independent of this input.
+
+\subsection{A table of integers}\label{sec:table}
+For $j\ge1$ consider all pairings of the ordered set $\{1,\ldots,2j\}$. Each pair has two endpoint slots. Partition the $2j$ slots into $v$ unlabelled blocks, called vertices, with the two slots of each pair at different vertices. Each occurrence $i$ in a pair acquires the edge of this pair. Distinct pairs may acquire the same edge.
+
+Independently partition the $2j$ occurrences into $b$ unlabelled blocks, called replicas, of size at least two. Assign an axis $\alpha_i\in\{1,2,3\}$ to each occurrence. At each vertex in each replica, multiply the matrices $\sigma^{\alpha_i}$ of the incident occurrences of that replica in increasing order of $i$. Take half the trace, with value one for the empty product. Multiply these numbers over all vertices and replicas. Let $C_{j,v,b}$ be the sum over the pairings, both partitions and all axis assignments. A local product with nonzero trace is a scalar times the identity, with scalar in $\{1,-1\}$ for even length and $\{\mathrm i,-\mathrm i\}$ for odd length. The total length is $4j$, so the sum is an integer.
+
+Write $(n)_v=n(n-1)\cdots(n-v+1)$. Define
+\begin{equation}\label{eq:L}
+ L_{j,v}=\sum_{b=1}^j(-1)^{b-1}(b-1)!\,C_{j,v,b},\qquad
+ D_j(n)=\sum_{v=2}^{j+1}(n)_v L_{j,v}.
+\end{equation}
+As proved in Section~\ref{sec:wick}, only connected graphs are needed for $D_j$. For instance $D_1(n)=3(n)_2$ and $D_2(n)=-36(n)_2-48(n)_3$. Define the rational numbers
+\begin{equation}\label{eq:b}
+ b_{n,k}=\sum_{j=1}^k
+ \frac{D_j(n)\,[z^{2k-1}](\ath z)^{2j-1}}
+ {(8d)^j (2j-1)!\prod_{l=0}^{j-1}(d+2l)}
+ \qquad(k\ge1).
+\end{equation}
+Here $[z^m]$ extracts the coefficient of $z^m$ and $\ath z=\sum_{l\ge0} z^{2l+1}/(2l+1)$. In particular $b_{n,1}=3/(4d)$. Some individual contractions are negative, for example $\tau_3(A_{12}A_{23}A_{12}A_{23})=-3$.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge2$ the sequence $(b_{n,k})_{k\ge1}$ is a summable Hausdorff moment sequence. In particular $b_{n,k}\ge0$. The finite positive measure
+\begin{equation}\label{eq:measure}
+ \nu_n=\frac{a_n}{2n}\sum_{k\ge1} b_{n,k}\,\delta_{(\log k)/a_n}
+\end{equation}
+has total mass at most one and first moment at most $\log2$. For every $\beta\ge0$,
+\begin{equation}\label{eq:approx}
+ \left|p_n(\beta)-\log2-\int(\beta-x)_+\,\nu_n(\mathrm dx)\right|
+ \le \beta\sqrt{\frac2d}+\frac{1+\log4}{a_n}.
+\end{equation}
+Consequently at every finite inverse temperature
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle p(\beta)=\log2+\lim_{n\to\infty}
+ \frac1{2n}\sum_{1\le k\le \exp(a_n\beta)}
+ b_{n,k}\big(a_n\beta-\log k\big).}
+\end{equation}
+The measures $\nu_n$ converge weakly on $[0,\infty)$ to the unique finite positive measure $\nu$ satisfying $p(\beta)=\log2+\int(\beta-x)_+\,\nu(\mathrm dx)$. Its mass is $\lim_{\beta\to\infty}p(\beta)/\beta$.
+\end{theorem}
+
+At positive $\beta$ the free energy per spin is $-p(\beta)/\beta$. The formula yields an entire curve from a single sequence of tables. It does not supply a rate for $p_n\to p$ or select a physical overlap path. The size parameter in \eqref{eq:b} enters only through elementary factors. The growing cost lies in the diagram orders in \eqref{eq:answer}.
+
+\section{The connected coefficients}\label{sec:wick}
+
+All coefficient extractions in this section are formal at finite order. In particular, averaging over the unbounded Gaussian radius need not preserve an analytic germ of the logarithm.
+
+\begin{lemma}\label{lem:wick}
+For $j\ge1$ we have $L_{j,v}=0$ for $v>j+1$ and
+\begin{equation}\label{eq:log}
+ \E\, [s^{2j}]\log\tau_n e^{sH(G)}
+ =\frac{D_j(n)}{2^j(2j)!}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a positive integer $r$, expand the trace on $r$ tensor copies with a sum of $r$ Hamiltonians using the same $G$. In the term of order $2j$, Wick pairing forces the two edges in each pair to coincide. Their axes and replica labels remain independent choices. Orienting each of the $j$ paired edges gives $2^j$ choices, even when edges repeat. The endpoint partition with $v$ blocks has $(n)_v$ injections into the sites. A replica with a single occurrence has a single Pauli matrix at either endpoint, hence zero trace. The other replica partitions have $(r)_b$ injections. Thus
+\begin{equation*}
+ 2^j(2j)!\,\E\,[s^{2j}](\tau_n e^{sH(G)})^r
+ =\sum_{v=2}^{2j}\sum_{b=1}^j (n)_v(r)_b C_{j,v,b}.
+\end{equation*}
+Both sides are polynomials in $r$, using $\exp(r\log\tau_n e^{sH(G)})$ on the left. Comparing the linear terms gives \eqref{eq:log} with $v$ up to $2j$.
+
+To reduce the range, give each edge its own variable $x_e$ in $\log\tau_n\exp(\sum_e x_e A_e)$. If the support of a monomial is disconnected, setting all other variables to zero makes the logarithm additive over the components. Thus this monomial has coefficient zero. After Gaussian expectation each occupied edge has even multiplicity, so at degree $2j$ at most $j$ edges occur. The connected support then uses at most $j+1$ vertices. Its coefficient is independent of the unused sites by trace normalization. Summing over embeddings makes the answer a polynomial in $n$ of degree at most $j+1$. Uniqueness in the falling factorial basis proves the assertion.
+\end{proof}
+
+\section{A positive transform of the energy}\label{sec:pick}
+
+Write $G=R\theta$, where $R$ has the chi distribution with $d$ degrees of freedom and $\theta$ is independent and uniform on the unit sphere, including the two points when $d=1$. Put $B_\theta=H(\theta)/(2\sqrt d)$. Since $A_{ij}$ equals twice the exchange minus the identity, its spectral diameter is four. Hence the spectrum of $B_\theta$ has diameter at most $2\sum_e|\theta_e|/\sqrt d\le2$. Write
+\begin{equation*}
+ U(t)=\E_\theta\log\tau_n e^{tB_\theta},\qquad
+ G_n(z)=U'(\ath z).
+\end{equation*}
+The letter $G_n$ denotes a scalar function. The vector of bond variables is $G$. The symmetry of $\theta$ makes $U$ even.
+
+\begin{lemma}\label{lem:pick}
+There is a finite positive measure $\rho_n$ on $[0,1)$ such that
+\begin{equation}\label{eq:pick}
+ G_n(z)=\int_{[0,1)}\frac{z}{1-qz^2}\,\rho_n(\mathrm dq)
+ =\sum_{k\ge1} b_{n,k}z^{2k-1}\qquad (|z|<1).
+\end{equation}
+Moreover $\sum_k b_{n,k}=\int(1-q)^{-1}\rho_n(\mathrm dq)=\E_\theta\lambda_{\max}(B_\theta)\le1$.
+\end{lemma}
+\begin{proof}
+First compute the germ at zero. Homogeneity at order $2j$, Lemma~\ref{lem:wick} and $\E R^{2j}=\prod_{l=0}^{j-1}(d+2l)$ give
+\begin{equation*}
+ [t^{2j}]U(t)=\frac{D_j(n)}
+ {(8d)^j (2j)!\prod_{l=0}^{j-1}(d+2l)}.
+\end{equation*}
+Differentiation and substitution give exactly \eqref{eq:b}.
+
+For fixed $\theta$ let $\lambda,\lambda'$ be independent draws from the normalized eigenvalue counting measure of $B_\theta$, and write $M(t)=\E_\lambda e^{t\lambda}$. On the strip $|\Im t|<\pi/2$, rotating $M(t)$ by the phase of the spectral midpoint with opposite sign gives real part at least $\cos(\Im t)M(\Re t)>0$. Thus the logarithmic derivative is holomorphic there with bounds uniform on compact sets, since $\|B_\theta\|\le3/2$. For $t=u+\mathrm i v$ with $0<v<\pi/2$,
+\begin{equation*}
+ \Im\frac{M'(t)}{M(t)}
+ =\frac{\E_{\lambda,\lambda'} e^{u(\lambda+\lambda')}
+   (\lambda-\lambda')\sin(v(\lambda-\lambda'))}{2|M(t)|^2}\ge0.
+\end{equation*}
+The last sign follows from $|\lambda-\lambda'|\le2$. The map $\ath z=\tfrac12\log((1+z)/(1-z))$ with the principal logarithm maps the upper half-plane into this half-strip. Therefore $G_n$ is holomorphic with nonnegative imaginary part there, and real analytic on $(-1,1)$.
+
+We include the representation argument. For $|w|<1$ set $h(w)=-\mathrm i G_n(\mathrm i(1+w)/(1-w))$. It has nonnegative real part and $h(\bar w)=\overline{h(w)}$ by oddness and real symmetry. The measures $\Re h(r e^{\mathrm i t})\dd t/(2\pi)$ have mass $h(0)$ and are invariant under conjugation. Passing to a weak limit $\sigma$ as $r\uparrow1$ and using the Poisson formula on the disk of radius $r$ gives
+\begin{equation*}
+ h(w)=\int_{|\xi|=1}\frac{\xi+w}{\xi-w}\,\sigma(\mathrm d\xi).
+\end{equation*}
+Indeed the real parts agree and the imaginary constants vanish at zero. On compact arcs mapped by $\lambda=\mathrm i(1+\xi)/(1-\xi)$ into $(-1,1)$ the real part tends uniformly to zero, so $\sigma$ gives no mass there. Inverting the change of variable gives the integrand $(1+\lambda z)/(\lambda-z)$ for $G_n(z)$, with value $z$ at infinity. Averaging the values at $\lambda$ and $-\lambda$ gives $z(1+\lambda^{-2})/(1-\lambda^{-2}z^2)$. This proves \eqref{eq:pick} initially with a measure on $[0,1]$, obtained by weighting $\sigma$ by $1+\lambda^{-2}$ and mapping to $q=\lambda^{-2}$.
+
+As $z\uparrow1$, bounded convergence gives $G_n(z)\to \E_\theta\lambda_{\max}(B_\theta)$, which is at most one by symmetry and the diameter bound. Monotone convergence in the integral and the series gives the claimed mass identity and excludes an atom at one.
+\end{proof}
+
+For example when $n=2$, $B_\theta=\pm A_{12}/2$ with equal probabilities. For the plus sign the two eigenvalues $1/2,-3/2$ have weights $3/4,1/4$. Averaging the two logarithmic derivatives gives $G_2(z)=3z/(4-z^2)$ and $b_{2,k}=3/4^k$.
+
+\section{Recovery of the pressure and the energy}\label{sec:recovery}
+
+Set $m_n=\nu_n([0,\infty))$. Lemma~\ref{lem:pick} gives
+\begin{equation}\label{eq:mass}
+ m_n=\frac{\sqrt d}{4n\sqrt n}\E_\theta\lambda_{\max}(H(\theta)).
+\end{equation}
+For each fixed axis the summands in $H(G)$ commute. Their signed sums in the joint eigenbasis are centered Gaussians with variance $d$. Bounding the expected maximum of the absolute values by the exponential moment bound over $2^{n+1}$ choices gives $\E\|H(G)\|\le3\sqrt{2d(n+1)\log 2}$. Since $\E R\ge \E\sum_e |G_e|/\sqrt d=\sqrt{2d/\pi}$, independence and \eqref{eq:mass} imply
+\begin{equation*}
+ m_n\le\frac34\sqrt{\frac{\pi\log2}{2}(1-n^{-2})}<1.
+\end{equation*}
+
+\begin{lemma}\label{lem:cut}
+For every $s\ge0$,
+\begin{equation}\label{eq:cut}
+ 0\le\sum_{k\ge1} b_{n,k}(s-\log k)_+-2U(s/2)
+ \le(1+\log4)\sum_{k\ge1} b_{n,k}.
+\end{equation}
+The middle expression is nondecreasing in $s$.
+\end{lemma}
+\begin{proof}
+Write $w=\tanh^2(s/2)$. Integrate \eqref{eq:pick} after division by $1-z^2$ from $0$ to $\sqrt w$, using nonnegativity. We get
+\begin{equation}\label{eq:tail}
+ 2U(s/2)
+ =\sum_{k\ge1} b_{n,k}\sum_{j\ge k}\frac{w^j}j
+ =\int\log\left(1+(1-q)\sinh^2(s/2)\right)\frac{\rho_n(\mathrm dq)}{1-q}.
+\end{equation}
+For $s\ge\log k$ the inner sum is at least $-\log(1-w)-\sum_{j<k}1/j\ge s-\log4-1-\log k$. For smaller $s$ the inner sum is nonnegative. This proves the upper bound.
+
+To prove monotonicity fix $q\in[0,1)$ and write $h=1-q$. For $s>0$ off the countable set of breakpoints, let $K=\lfloor e^s\rfloor$. Then
+\begin{align*}
+ \frac{\mathrm d}{\mathrm ds}\log\left(1+h\sinh^2(s/2)\right)
+ &=\frac{h(e^s-e^{-s})}{4-2h+h(e^s+e^{-s})}\\
+ &\le\frac{h e^s}{2+h e^s}
+ \le\frac{hK}{1+hK}
+ \le1-q^K
+ =\frac{\mathrm d}{\mathrm ds}\sum_{k\ge1}h q^{k-1}(s-\log k)_+ .
+\end{align*}
+We used $2K\ge e^s$ and $(1-h)^K\le(1+hK)^{-1}$. The two functions vanish at zero and are locally absolutely continuous. Integrating their differences against $\rho_n(\mathrm dq)/(1-q)$ gives the assertion by \eqref{eq:tail} and $b_{n,k}=\int q^{k-1}\rho_n(\mathrm dq)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $s=a_n\beta$ in \eqref{eq:cut} and divide by $2n$. This approximates $U(a_n\beta/2)/n$ by the integral in \eqref{eq:approx} from above with error at most $(1+\log4)m_n/a_n$. The trace on $2^n$ states gives
+\begin{equation*}
+ \beta m_n-\log2\le U(a_n\beta/2)/n\le\beta m_n .
+\end{equation*}
+Consequently $\int\min(\beta,x)\,\nu_n(\mathrm dx)\le\log2$, which proves the first moment bound by monotone convergence.
+
+It remains to restore the random radius. By \eqref{eq:pick}, $0\le U'(t)\le 2n m_n/a_n$ for $t\ge0$. Since $\E(R^2-d)^2=2d$, we obtain
+\begin{align*}
+ \left|p_n(\beta)-\log2-\frac1n U(a_n\beta/2)\right|
+ &=\frac1n\left|\E_R U\left(\frac{\beta a_n R}{2\sqrt d}\right)-U(a_n\beta/2)\right|\\
+ &\le\beta m_n\E\left|\frac R{\sqrt d}-1\right|
+ \le\beta m_n\sqrt{2/d}.
+\end{align*}
+This proves \eqref{eq:approx} and hence \eqref{eq:answer}.
+
+The mass and first moment bounds give tightness. Every weak limit $\nu$ integrates the bounded continuous functions $x\mapsto(\beta-x)_+$ to $p(\beta)-\log2$. Right differentiation gives $\nu([0,\beta])=p'_+(\beta)$, so this determines the measure uniquely. Dividing by $\beta$ and sending $\beta\to\infty$ gives the mass by dominated convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:energy}
+At every differentiability point $\beta>0$, with $K_n=\lfloor\exp(a_n\beta)\rfloor$,
+\begin{equation*}
+ p'(\beta)=\lim_{n\to\infty}\frac{a_n}{2n}\sum_{k=1}^{K_n}b_{n,k},\qquad
+ p(\beta)-\beta p'(\beta)=\log2-\int_{[0,\beta]}x\,\nu(\mathrm dx).
+\end{equation*}
+On $(0,\infty)$ the measure $\nu$ is the distributional second derivative of $p$. The ground energy magnitude is $\lim_n m_n$ and the entropy at zero temperature, interpreted through differentiability points, is $\log2-\int x\,\nu(\mathrm dx)$.
+\end{corollary}
+\begin{proof}
+Weak convergence applies to $[0,\beta]$ at a continuity point of the limiting distribution function. The entropy formula follows by subtraction. For the ground energy use \eqref{eq:mass} and $\E R/\sqrt d\to1$. At positive temperature the finite pressure derivatives converge at differentiability points by squeezing between the two secants of the convex functions $p_n$. The last claim follows by monotone convergence. Convergence of the first moments of $\nu_n$ is not required.
+\end{proof}
+
+\section{Scope of the expansion}\label{sec:scope}
+
+The linear coefficient in Lemma~\ref{lem:wick} is extracted from a polynomial at fixed degree. This operation retains all connected correlations, including signs of Pauli words. The step at zero replica number does not use an analytic continuation of the limiting integer powers in \textup{[\BookPlace{O046}{O046}, Section on the annealed pressure and all positive integer moments]}. The positive transform in Lemma~\ref{lem:pick} applies to the finite spectrum in a fixed direction, before integrating the Gaussian radius. The diameter bound and the strip map yield the sign even without any restriction to imaginary zeros of a partition function.
+
+There is a precise obstruction to using only small orders. For any $K_n\ge1$ with $\log K_n=o(a_n)$,
+\begin{equation*}
+ \lim_{n\to\infty}\frac{a_n}{2n}\sum_{k\le K_n}b_{n,k}=0 .
+\end{equation*}
+Indeed, for a Hermitian matrix $A$, the second derivative of $\log\Tr e^{B+tA}$ is at most $\|A\|^2$ by the integral derivative formula and the arithmetic mean bound on the logarithmic mean. Explicitly, in an eigenbasis of the density matrix with weights $p_i$ the positive term is $\sum_{i,j}|A_{ij}|^2\int_0^1 p_i^s p_j^{1-s}\dd s\le\sum_i p_i(A^2)_{ii}$. Gaussian integration by parts in each bond then gives $p_n'(\beta)\le 9d\beta/(16n^2)$, so $p'_+(0)=0$ by integration. For any $\delta>0$ the upper limit in the claim is at most $\limsup_n \nu_n([0,\delta])\le\nu([0,\delta])$. Send $\delta$ to zero and use $\nu(\{0\})=p'_+(0)$. In particular, such a truncation yields only $\log2$ at each fixed temperature. An estimate of the tail in $n$ is a separate question.
+
+
+\end{document}

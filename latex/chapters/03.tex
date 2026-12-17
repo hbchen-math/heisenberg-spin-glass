@@ -1,0 +1,193 @@
+\chapter{Pressure, disorder and temperature}\label{ch:03}
+
+Can one replace the random pressure by its expectation? Can one change the distribution of the bonds? The answers are particularly useful together. We may use Gaussian integration by parts throughout the existence proof and still conclude almost sure convergence for bonds without a third moment. The estimates behind these assertions concern a finite system. They also illustrate a distinction between a statement about the pressure and a statement about the Gibbs state.
+
+\section{The cost of replacing a state}
+\symdef{03:entropy}For density matrices $\rho,\omega$ on the same finite-dimensional space define
+\begin{equation*}
+ \mathcal S(\rho)=-\Tr\rho\log\rho,\qquad
+ \mathcal D(\rho\mid\omega)=\Tr\rho(\log\rho-\log\omega).
+\end{equation*}
+We use $0\log0=0$ and take the second quantity to be $+\infty$ if the support of $\rho$ is not contained in that of $\omega$. If $\rho$ has eigenbasis $v_i$ with eigenvalues $s_i$, concavity of the scalar logarithm gives
+\begin{equation*}
+ \mathcal D(\rho\mid\omega)\ge\sum_{i:s_i>0}s_i\log\frac{s_i}{(v_i,\omega v_i)}\ge 0.
+\end{equation*}
+Indeed the first inequality is Jensen's inequality in the spectral measure of $\omega$ at $v_i$, and the second follows from $\log u\le u-1$. Equality requires that these spectral measures be point masses at $s_i$ for all $s_i>0$. By the trace condition this gives $\omega=\rho$. Taking $\omega$ proportional to the identity yields $0\le\mathcal S(\rho)\le\log\dim\mathscr H$. Taking it proportional to $e^K$ gives a useful exact formula.
+
+\begin{proposition}[Gibbs variational principle]\label{03:gibbs}
+For any Hermitian $K$ put $\omega_K=e^K/\Tr e^K$. Then
+\begin{equation}\label{03:gap}
+ \log\Tr e^K-\mathcal S(\rho)-\Tr\rho K=\mathcal D(\rho\mid\omega_K).
+\end{equation}
+In particular $\omega_K$ is the unique maximizer of $\mathcal S(\rho)+\Tr\rho K$.
+\end{proposition}
+\begin{proof}
+Substitute $\log\omega_K=K-(\log\Tr e^K)I$ in the definition.
+\end{proof}
+
+The formula implies $|\log\Tr e^K-\log\Tr e^{K'}|\le\|K-K'\|_{\op}$ by using each optimizer as a trial state in the other problem. It also implies convexity as a supremum of affine functions. An extensive normalization of \eqref{03:gap} loses some of its power. On $N$ independent unpolarized spins, forcing the first spin to point up costs $\log 2$ and changes a local mean by one in Pauli units. The cost per spin tends to zero. In Chapter~\ref{ch:13} we shall need a stronger form of approximation to recover replica statistics.
+
+\begin{lemma}[Discarding a subsystem]\label{03:processing}
+Let $\Phi(\rho)=\sum_j V_j\rho V_j^*$, with $\sum_j V_j^*V_j=I$. Then
+\begin{equation*}
+ \mathcal D(\Phi(\rho)\mid\Phi(\omega))\le\mathcal D(\rho\mid\omega),
+ \qquad \|\rho-\omega\|_1^2\le 2\mathcal D(\rho\mid\omega),
+\end{equation*}
+where $\|X\|_1=\Tr\sqrt{X^*X}$. Entropy is subadditive. For a finite mixture $\bar\rho=\sum_j p_j\rho_j$,
+\begin{equation*}
+ 0\le\mathcal S(\bar\rho)-\sum_jp_j\mathcal S(\rho_j)\le-\sum_jp_j\log p_j .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+First let $\Phi$ be partial trace from $A\otimes B$ to $A$ and take positive definite states. On the Hilbert space of matrices with inner product $(X,Y)=\Tr X^*Y$ set
+\begin{equation*}
+ \Delta X=\omega X\rho^{-1},\qquad
+ \Delta_A X=\omega_A X\rho_A^{-1}.
+\end{equation*}
+Left and right multiplications commute. Diagonalizing them gives
+$\mathcal D(\rho\mid\omega)=-(\rho^{1/2},(\log\Delta)\rho^{1/2})$.
+The map
+\begin{equation*}
+ JX=((X\rho_A^{-1/2})\otimes I_B)\rho^{1/2}
+\end{equation*}
+is an isometry, sends $\rho_A^{1/2}$ to $\rho^{1/2}$ and satisfies $J^*\Delta J=\Delta_A$. For the last identity, the quadratic form at $X$ on either side equals $\Tr_A(\rho_A^{-1/2}X^*\omega_A X\rho_A^{-1/2})$.
+For any strictly positive operator $L$ we have $(J^*LJ)^{-1}\preceq J^*L^{-1}J$. Indeed, in
+\begin{equation*}
+ (JX,L^{-1}JX)=\sup_Y\{2\operatorname{Re}(JX,Y)-(Y,LY)\}
+\end{equation*}
+restrict $Y$ to the range of $J$. Apply this with $L=\Delta+tI$ and integrate using
+\begin{equation*}
+ -\log u=\int_0^\infty\big((u+t)^{-1}-(1+t)^{-1}\big)\dd t .
+\end{equation*}
+This proves the first inequality for partial trace. Replacing each state by its mixture with a fraction $\epsilon$ of the tracial state and letting $\epsilon\downarrow0$ handles singular states. In the spectral basis of the second state, the zero eigenvalues contribute terms $O(\epsilon|\log\epsilon|)$ when supports are nested and give divergence otherwise.
+
+For general $\Phi$ the map $v\mapsto\sum_jV_jv\otimes e_j$ is an isometry. Relative entropy is unchanged by this embedding, and tracing out the basis $(e_j)$ gives $\Phi$. In particular measure the positive spectral projection of $\rho-\omega$ and its complement, recording the two probabilities as a diagonal matrix. Their first coordinates $u,v$ differ by $\|\rho-\omega\|_1/2$. Binary relative entropy as a function of $u$ has minimum zero at $v$ and second derivative $1/(u(1-u))\ge4$ in the interior. This proves the second inequality, with boundary values obtained by limits.
+
+Subadditivity follows by comparison with the product of the marginals. The entropy gain in a mixture equals $\sum_{j:p_j>0}p_j\mathcal D(\rho_j\mid\bar\rho)$. Each relative entropy is at most $-\log p_j$ by $\bar\rho\succeq p_j\rho_j$ and monotonicity of the matrix logarithm. The latter follows from the integral formula above since inversion reverses the positive definite order, as seen from the same quadratic supremum. Add $\epsilon I$ on both sides before taking logarithms if necessary.
+\end{proof}
+
+\section{Bounds uniform in the volume}
+\symdef{03:sample}Write $P_N(\beta;G)=N^{-1}\log Z_N$ and $p_N(\beta)=\E P_N(\beta;G)$. For the moment the bonds are Gaussian. We have $P_N(0;G)=\log2$, $P_N'(0;G)=0$ by tracelessness, and $P_N$ is nondecreasing on the positive half-line by convexity. Its derivative at $\beta$ is $\langle-H_N\rangle/N$. Differentiation under the expectation is justified by $\|H_N\|_{\op}/N\in L^1$.
+
+\begin{proposition}\label{03:bounds}
+For $\beta\ge0$,
+\begin{align}
+ p_N'(\beta)
+ &=\frac{\beta}{N^2}\sum_{i<j}\E\big[(B_{ij},B_{ij})_\rho-\langle B_{ij}\rangle_\rho^2\big],
+ \qquad \rho=\rho_{N,G},\label{03:ibp}\\
+ 0&\le p_N'(\beta)\le\frac{9\beta}{32},\qquad
+ \log2\le p_N(\beta)\le\log2+\frac{9\beta^2}{64}.\label{03:unif}
+\end{align}
+Moreover $\Var P_N\le9\beta^2/(32N)$ and for $\beta>0$,
+\begin{equation*}
+ \P(|P_N-p_N|\ge u)\le2\exp\left(-\frac{16Nu^2}{9\beta^2}\right),\quad u>0.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+In each term $\E[G_{ij}\langle B_{ij}\rangle_\rho]$ differentiate the expectation in the indicated coordinate by Gaussian integration by parts. Formula~\eqref{02:kubo} gives \eqref{03:ibp}. Since $\|B_{ij}\|_{\op}=3/4$, \eqref{02:convex} and integration give \eqref{03:unif}. Each coordinate derivative of $P_N$ is bounded in absolute value by $3\beta/(4N^{3/2})$. The squared Euclidean norm of its gradient is at most $9\beta^2/(32N)$. Apply the Gaussian Poincar\'e and Lipschitz concentration inequalities.
+\end{proof}
+
+Here is a short derivation of the Gaussian estimates used in this proof and later in the chapter on prescribed means. For independent standard Gaussian vectors $G,G'$ let $G_t=tG+\sqrt{1-t^2}G'$ for $0\le t\le1$. Differentiation and integration by parts in both vectors give
+\begin{equation}\label{03:cov}
+ \Cov(F(G),H(G))=\int_0^1\E\big[\nabla F(G)\cdot\nabla H(G_t)\big]\dd t.
+\end{equation}
+Indeed the two terms containing second derivatives of $H$ cancel in the derivative of $\E F(G)H(G_t)$. This first applies to smooth functions with derivatives of at most exponential growth. Taking $H=F$ and applying Cauchy--Schwarz gives $\Var F\le\E|\nabla F|^2$. For $F$ with Lipschitz constant $L$, take $H=\exp(sF)$ for $s>0$. Dividing by $\E H$ gives
+\begin{equation*}
+ \frac{\mathrm d}{\mathrm d s}\log\E e^{s(F-\E F)}\le sL^2 .
+\end{equation*}
+Integration and Markov's inequality, with $s=u/L^2$ for $L>0$, give
+$\P(F-\E F\ge u)\le e^{-u^2/(2L^2)}$. Apply the same argument to $-F$. Smooth convolutions of a Lipschitz function keep its Lipschitz bound and can be taken to converge uniformly, so these conclusions extend to the nonsmooth maxima used below.
+
+One can see precisely what goes wrong with a calculation based on the ordinary variance of the bond. In Pauli units let $\Delta_{ij}=\langle D_{ij}^2\rangle_\rho-(D_{ij},D_{ij})_\rho\ge0$. By \eqref{02:flip} the expectation in \eqref{03:ibp} is
+\begin{equation*}
+ \frac1{16}\E\left[3-2\langle D_{ij}\rangle_\rho-\langle D_{ij}\rangle_\rho^2-\Delta_{ij}\right].
+\end{equation*}
+The terms linear and quadratic in the static two-site function have interpretations through total spin and $M_N$ by \eqref{02:sum} and \eqref{02:M}. Even if these two terms are known, the sum of the deficits still has to be evaluated. Chapter~\ref{ch:23} studies it by an experiment with a single interchange.
+
+\section{Replacement under a second moment assumption}\label{03:replacement}
+
+For classical replacement arguments see Carmona and Hu \cite{CH} and Chatterjee \cite{Chat}. Crawford \cite[Theorem~2.1 and Remark~2.2]{Cr} proved a quantum comparison under a third moment assumption, covering Heisenberg interactions. Here a truncation permits a second moment. Existence for Gaussian bonds is a separate step.
+Let $\xi=(\xi_{ij})_{1\le i<j<\infty}$ be an independent identically distributed array with $\E\xi_{12}=0$ and $\E\xi_{12}^2=1$. Write $H_N(\xi)$ and $P_N(\beta;\xi)$ for the Hamiltonian and pressure with this disorder. A direct use of the variance estimate alone leaves an almost sure convergence issue.
+
+\begin{theorem}\label{03:universality}
+Suppose $p_N(\beta)$ converges for all $\beta\ge0$ to $p(\beta)$. For each $b<\infty$,
+\begin{equation*}
+ \sup_{0\le\beta\le b}|P_N(\beta;\xi)-p(\beta)|\longrightarrow0
+ \qquad\text{almost surely and in }L^1 .
+\end{equation*}
+At each $\beta>0$ where $p$ is differentiable,
+\begin{equation}\label{03:entropyformula}
+ \frac{\langle-H_N(\xi)\rangle}{N}\longrightarrow p'(\beta),
+ \qquad \frac{\mathcal S(\rho_{N,\xi})}{N}\longrightarrow p(\beta)-\beta p'(\beta)
+\end{equation}
+in the same two senses. The hypothesis on the Gaussian means is proved in Theorem~\ref{04:limit}.
+\end{theorem}
+\begin{proof}
+Fix $\beta$. Regard $P_N$ as a function $F(t)$ of one unscaled bond with the other bonds frozen. Lemma~\ref{02:ordered} and the ordered expansion \eqref{02:dyson} imply
+\begin{equation}\label{03:smooth}
+ |F^{(j)}(t)|\le c_j\beta^j N^{-1-j/2}\qquad(1\le j\le3).
+\end{equation}
+In fact $Z^{(j)}/Z$ is bounded by $(3\beta/(4\sqrt N))^j$, since the ordered simplex has volume $1/j!$. Each product arising from a logarithmic derivative has the same total number of insertions.
+
+Expand $F(t)$ to order two at zero. By the second and third derivative bounds the remainder is bounded by
+\begin{equation*}
+ C_\beta N^{-2}t^2\min(1,|t|/\sqrt N).
+\end{equation*}
+The first bound follows by retaining the quadratic term in the remainder estimate after a linear expansion. The expectation of the quadratic polynomial is the same for $G_{ij}$ and $\xi_{ij}$. For either choice of $t$ the expected remainder is $o(N^{-2})$ by dominated convergence, uniformly in the frozen bonds. Summing the costs of single replacements gives convergence of the means. By the first derivative bound, independent resampling of one bond changes $P_N$ by at most $C_\beta N^{-3/2}|\xi_{ij}-\xi'_{ij}|$. The variance is bounded by the sum of the expected squared changes, by conditioning successively on the bonds. Hence $\Var P_N(\beta;\xi)=O_\beta(N^{-1})$.
+
+For almost sure convergence truncate at $N$, replacing $t$ by $t\1_{\{|t|\le N\}}$. Since
+$\sum_{j\ge1} j\,\P(|\xi_{12}|>j)<\infty$, almost surely only finitely many pairs $i<j$ have $|\xi_{ij}|>j$. Eventually no bond is changed among the first $N$ sites. The change in expectation is at most
+\begin{equation*}
+ C_\beta\sqrt N\,\E[|\xi_{12}|\1_{\{|\xi_{12}|>N\}}]=o(1).
+\end{equation*}
+Reveal the truncated bonds in a fixed order. Each martingale difference $D$ for the truncated pressure has $|D|\le C_\beta N^{-1/2}$ and conditional second moment at most $C_\beta N^{-3}$. The latter follows by comparing the conditional function of the new bond with its value at zero in \eqref{03:smooth}. With $t=c\sqrt N$ for $c>0$ sufficiently small, $|tD|\le1$. Taylor's formula bounds the conditional mean of $e^{\pm tD}$ by $\exp(C_\beta t^2N^{-3})$. Iterating and using Markov's inequality gives a bound $2\exp(-cu\sqrt N+C_\beta c^2)$ for deviations larger than $u>0$. It is summable.
+
+Work on the event of convergence at all nonnegative rational $\beta$. The limit is continuous by \eqref{03:unif}. Monotonicity bounds the error between neighboring mesh points by the larger endpoint error plus the oscillation of $p$ there. This argument with a finite mesh gives both assertions of uniform convergence. The derivative is bounded above and below by the forward and backward difference quotients. First let $N$ increase at fixed spacing and then send the spacing to zero. The two bounds converge to the same number at a differentiability point, also giving $L^1$ convergence by bounding the two positive parts of the error. Apply \eqref{03:gap} at equality to finish.
+\end{proof}
+
+
+\section{Cooling the system}
+\symdef{03:cold}Put $e_{0,N}(\xi)=-N^{-1}\lambda_{\min}(H_N(\xi))$. We use the convention that favorable energies are positive. For $\beta>0$ the simple estimate
+\begin{equation}\label{03:cool}
+ e_{0,N}(\xi)\le \frac{P_N(\beta;\xi)}{\beta}
+ \le e_{0,N}(\xi)+\frac{\log2}{\beta}
+\end{equation}
+follows by bounding the trace from below by its largest summand and from above by $2^N$ times that summand.
+\begin{corollary}\label{03:ground}
+Under the hypotheses of Theorem~\ref{03:universality} we have
+\begin{equation*}
+ e_{0,N}(\xi)\longrightarrow e_0=\inf_{\beta>0}\frac{p(\beta)}\beta
+ =\lim_{\beta\to\infty}\frac{p(\beta)}\beta
+\end{equation*}
+almost surely and in $L^1$. Moreover $0\le p(\beta)-\beta e_0\le\log 2$.
+\end{corollary}
+\begin{proof}
+The derivative of $P_N/\beta$ is $-\mathcal S(\rho_{N,\xi})/(N\beta^2)$, hence the limit ratio is nonincreasing. It is nonnegative and finite. Use \eqref{03:cool} first at a fixed positive integer $\beta$, then let this integer increase. The error incurred by replacing the ground energy by the pressure ratio is uniform in both $N$ and the disorder.
+\end{proof}
+
+\section{The first crossing of two bonds}
+Here is a check of the normalization which detects noncommutativity. All derivatives in the following computation are taken at fixed $N$. Write $[\,\beta^j\,]$ for the derivative at zero divided by $j!$.
+\begin{proposition}\label{03:fourth}
+For Gaussian bonds,
+\begin{align*}
+ [\,\beta^2\,]p_N&=\frac{3(N-1)}{64N},\\
+ [\,\beta^4\,]p_N&=-\frac{18\binom N2+12N(N-1)(N-2)}{24\cdot256\,N^3}
+ \ \longrightarrow\ -\frac1{512}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $A=A_N$ and abbreviate $\tau=\tau_N$. Tracelessness makes the two coefficients
+$\E\tau(A^2)/(2N^2)$ and
+$\E[\tau(A^4)-3\tau(A^2)^2]/(24N^3)$. The derivatives may pass through expectation because the $j$th derivative is bounded at fixed volume by a constant times $\|A\|_{\op}^j$. The Pauli expansion gives $\tau(B_eB_f)=3\1_{\{e=f\}}/16$. For the fourth coefficient apply the three Gaussian pairings. Each ordered pair $e,f$ contributes
+\begin{equation*}
+ 2\tau(B_e^2B_f^2)+\tau(B_e B_f B_e B_f)
+ -3\tau(B_e^2)\tau(B_f^2)-6\tau(B_e B_f)^2.
+\end{equation*}
+For $e=f$, $\tau(B_e^4)=21/256$ by the singlet and triplet eigenvalues, giving $-18/256$. Disjoint bonds give zero by factorization. When the two bonds meet in one site, tracing out the outer spins gives $256\tau(B_e^2B_f^2)=9$ and
+\begin{equation*}
+ 256\tau(B_eB_fB_eB_f)=\sum_{a,b}\tau_1(\sigma^a\sigma^b\sigma^a\sigma^b)=3-6=-3.
+\end{equation*}
+There are $N(N-1)(N-2)$ ordered pairs of the last kind. This proves the formula.
+\end{proof}
+The crossing survives at order one per spin. Computing a finite number of coefficients gives no license to exchange a power series with the thermodynamic limit. We shall use a different argument to construct that limit.
+

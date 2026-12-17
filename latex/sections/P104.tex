@@ -1,0 +1,351 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Real}{\operatorname{Re}}
+\title[Local selection in the glass]{A local selection theorem on the glass side of the quantum Heisenberg transition}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P104}\par\smallskip
+{\raggedright\Large\bfseries A local selection theorem on the glass side of the quantum Heisenberg transition\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We compare two rotations of a stationary thermal kernel and a matrix overlap path. With the total kernel held fixed the rotation of the path has nonnegative curvature under the stability inequalities at the cuts. Equivalently, the thermal Hessian must be nonnegative on commutators with the total kernel. Near the annealing transition we prove strict negativity on nonzero thermal directions. Consequently all real candidates whose values are near the annealed value have scalar total kernel and scalar path below mass one. A common scalar endpoint, using an ordered trace which need only have a nonnegative time kernel, gives a local saddle formula. It selects a unique value without invoking continuity of the static spectral atom. For the quenched pressure the application assumes the real path representation and stability inputs specified below.
+\par\endgroup\smallskip
+
+
+\section{The candidates and the result}\label{sec:intro}
+Use Pauli units throughout this section. The spin glass has exponent $g\sum_{i<j}g_{ij}\s_i\cdot\s_j/\sqrt N$ with one independent standard Gaussian per bond. Thus $g=\beta/4$ for spin $\s/2$. Write $\la=g^2$. We work on the real Hilbert space of symmetric, even matrix kernels on the unit circle, using the $L^2$ norm $\|\cdot\|$ and the Frobenius inner product $U:V$. A matrix is identified with its constant kernel. We call a kernel physical if it is of the form
+\begin{equation}\label{eq:physical}
+ C(t)=\int_{[0,\infty)} k_\omega(t)b(\mathrm d\omega),\qquad
+ k_\omega(t)=\frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)}
+\end{equation}
+for a finite positive semidefinite real matrix measure. Denote by $\cR_{\le1}$ the scalar mixtures in \eqref{eq:physical} of mass at most one.
+
+Let $\phi_{g,B}(h)$ be the log of the ordered trace at field $h\cdot\s$ and pair coefficient $\la B/2$, abbreviated to $\phi_B$ at fixed $g$. As in \textup{[\BookPlace{P163-s1}{P163}, Section 1]}, integrate each Pauli pair at $u,v$ with factor $\la B^{ij}(u-v)/2$ against Lebesgue measure on the unit square and sum the indices. Order the marks, place $\exp(l h\cdot\s)$ in each gap of length $l$, take the ordinary trace and sum over the number $k$ of pairs with weights $1/k!$. This defines the trace for all kernels in the Hilbert space. We use the real logarithm where it is positive.
+
+A path $Q$ is a right-continuous nondecreasing symmetric matrix function on $[0,1]$, starting at $Q(0-)=0$ and ending at $Q(1)=D$. Monotonicity means positive semidefinite increments. At mass $a$, an increment $U$ acts by
+\begin{equation*}
+ \HH_{U,a} f(h)=a^{-1}\log\E\exp\big(a f(h+g U^{1/2}Z)\big),\qquad Z\sim\mathcal N(0,\Id),
+\end{equation*}
+using expectation at $a=0$. Denote the reverse recursion from the terminal payoff, evaluated at zero, by $\mathsf R_{g,Q}$. The tilted field is sampled in forward order, with each Gaussian increment tilted by the exponential in its recursion and normalized conditionally on the preceding increments. Write $F_a$ for the remaining function after all increments through $a$, $H_a$ for the field there, $m_a=\nabla F_a(H_a)$ and $L_a=\nabla^2 F_a(H_a)$. We include one-sided limits at cuts. The extension to general paths is given in Section~\ref{sec:regularity}. Define
+\begin{align}
+ \PP_g(C,Q)&=\mathsf R_{g,Q}\phi_{g,C-D}-\frac\la4\left(\|C\|^2-\int_0^1 |Q(a)|^2\dd a\right),\label{eq:P}\\
+ \mathcal A_g(C)&=\phi_{g,C}(0)-\frac\la4\|C\|^2,\qquad
+ A(g)=\max\{\mathcal A_g(C): C\text{ physical},\ \tr C(0)\le3\} .\label{eq:A}
+\end{align}
+The value $A(g)$ is the limiting annealed pressure by \textup{[\BookPlace{P061-t1.1}{P061}, Theorem 1.1 and Appendix A]}.
+
+\begin{definition}\label{def:candidate}
+A real candidate at $g>0$ is a pair $(C,Q)$ satisfying the following conditions, all at the same parameters.
+\begin{enumerate}
+\item $C(0)=\Id$ and $B=C-D$ is physical.
+\item $Q$ minimizes \eqref{eq:P} among matrix paths at the same $C$ and endpoint $D$.
+\item $\mathrm D_C\PP_g(C,Q)=0$ on the real Hilbert space.
+\item At the cuts, including $1$,
+\begin{equation}\label{eq:cuts}
+ \E m_a m_a\topT=Q(a)\quad\text{and}\quad
+ \la\E\tr(Y L_a Y L_a)\le |Y|^2\quad(Y=Y\topT).
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+Thermal stationarity means that $C$ is the tilted average of the uncentered real two-mark response. Indeed a real symmetric even direction inserts a pair and pairs against that projection, with factor $\la/2$. By the endpoint moment this also follows from the corresponding connected equation for $B$. The candidate definition does not require a minimum at any enlarged endpoint.
+
+Denote the critical point of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]} by $g_c$, so $3/2<g_c<7/4$. For $0<g\le7/4$, let $r_g$ be the unique scalar solution in that theorem. Thus $r_g\Id$ is the unique real maximizer in \eqref{eq:A} by \textup{[\BookPlace{P163-t1.1}{P163}, Theorem 1.1]} and \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Write $c_*=r_{g_c}$ and $C_*=c_*\Id$. In particular $g_c\int c_*=1$.
+
+For $\delta>0$ let $\mathcal U_\delta$ be the nondecreasing measurable functions $u:[0,\delta]\to[0,1]$, identified up to null sets. Their scalar paths are $Q_u(a)=|\{t\in[0,\delta]:u(t)\le a\}|\Id$ with Lebesgue measure. Put
+\begin{equation}\label{eq:trial}
+ \mathcal S_g(c,u)=\PP_g(c\Id,Q_u),\qquad
+ \mathcal B_\eta=\{c\in\cR_{\le1}:\|c-c_*\|\le\eta\}.
+\end{equation}
+Although $c\Id$ is physical, the terminal kernel $(c-\delta)\Id$ in this definition need not be physical.
+
+\begin{theorem}\label{thm:saddle}
+For all sufficiently small fixed $\eta,\delta>0$, there exist $\epsilon,\zeta>0$ with the following property. Let $|g-g_c|<\epsilon$ and let $(C,Q)$ be a real candidate of value at least $A(g)-\zeta$. Then $C=c\Id$ with $c\in\mathcal B_\eta$, $Q(a)$ is scalar at all $a<1$ and $Q(1-)=d\Id$ with $0\le d<\delta$. Absorb the final jump at one and append the scalar increment $(\delta-d)\Id$ at one. The resulting inverse mass $u$ and the kernel $c$ form the unique saddle of \eqref{eq:trial}. In particular,
+\begin{equation}\label{eq:saddle}
+ \PP_g(C,Q)=\max_{\tilde c\in\mathcal B_\eta}\ \min_{\tilde u\in\mathcal U_\delta}\mathcal S_g(\tilde c,\tilde u)
+ =\min_{\tilde u\in\mathcal U_\delta}\ \max_{\tilde c\in\mathcal B_\eta}\mathcal S_g(\tilde c,\tilde u).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:pressure}
+Assume the quenched pressure exists and has the value of some real candidate of Definition~\ref{def:candidate} for each $g$ in a right neighborhood of $g_c$. Then \eqref{eq:saddle} identifies the pressure on a possibly smaller right neighborhood. Equivalently, the value there is the largest value of a real candidate. In this interval a path with a positive value below mass one is required.
+\end{corollary}
+\begin{proof}
+The pressures are continuous at $g_c$ under these hypotheses. For example, the finite-volume quenched pressures are convex, between $\log 2$ and a locally uniform quadratic upper bound by Gaussian integration by parts and the trace power inequality. Their slopes on compact intervals in $(0,\infty)$ are uniformly bounded. The annealed pressure is continuous by \eqref{eq:A} and the uniform paired series bounds. At $g_c$ the quenched and annealed values agree by \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}. Thus the hypothesis on the value in Theorem~\ref{thm:saddle} holds for the pressure selection near $g_c$. Any candidate with a larger value would meet the same test, so none exists. If $Q$ vanished below one, the static pairing identity in Section~\ref{sec:regularity} and stationarity would give the scalar zero-field equation for $c$, hence value $A(g)$. That contradicts the strict gap from \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}.
+\end{proof}
+
+The implication for the pressure is conditional on the stated representation. Section~\ref{sec:inputs} records how the hypotheses relate to the proofs in these volumes. There is no presumption that the maximizing laws at zero source and the limits of the laws at differentiability points agree. Theorem~\ref{thm:saddle} is a deterministic comparison of candidates.
+
+
+\section{Regularity, approximation and the endpoint}\label{sec:regularity}
+
+\subsection{Ordered traces}\label{sec:traces}
+For bounded $g$ and bounded kernel norms, derivatives of the trace in the field and kernel of any fixed orders are bounded by a constant times $e^{|h|}$ times the product of the norms of the kernel directions. Indeed bound the norm of every Pauli mark by one and sum the absolute integrated coefficients, using $\int\sum_{ij}|B^{ij}|\le3\|B\|$. A field derivative inserts one integrated mark and a kernel derivative one integrated pair. Real symmetric even inputs give real traces, by reversing time and taking adjoints. Spin reversal also gives evenness in $h$.
+
+For physical $B$, the auxiliary realization in \textup{[\BookPlace{P155-s2}{P155}, Section 2]} gives a trace at least $2\cosh |h|$, by convexity in the coupling and vanishing linear term after division by the free auxiliary trace. The same realization gives $|\nabla\phi_B|\le1$ and convexity in $h$. We recall strict positivity of the Hessian. For a unit $v$, $|v\cdot\nabla\phi_B(h)|<1$. Otherwise convexity and the slope bound force an affine ray for $\phi_B(h+t v)$, hence by real analyticity an affine line, impossible since $\phi_B(h+t v)=|t|+O(1)$ in both directions. The connected two-mark function of the mark $v\cdot\s$ is pointwise nonnegative in the finite realizations by the eigenbasis formula for the centered mark. Its limit is continuous at zero by the ordered expansion and dominated convergence, with value $1-(v\cdot\nabla\phi_B(h))^2>0$ there by the Pauli identity. Its integral is the directional Hessian by inserting two integrated marks, proving strict positivity. These arguments apply uniformly on bounded parameter sets for derivative upper bounds by the paired series. The lower bound on the trace and the same series give a common neighborhood in kernel norm in which the real logarithm is defined for all $h$, with all positive-order derivatives, including mixed ones, uniformly bounded in the indicated operator norms. We do not assume convexity in $h$ for general signed inputs in this neighborhood.
+
+The static heat identity for constants $V\succeq0$ is
+\begin{equation}\label{eq:heat}
+ \HH_{V,1}\phi_B=\phi_{B+V}.
+\end{equation}
+It holds whenever the traces involved are positive and follows by Gaussian pairing. The expectation and the differentiated traces are absolutely integrable by the preceding estimates. The identity also holds to any finite order in an arbitrary symmetric variation of $V$ at zero as a formal heat expansion. Indeed the derivatives of the trace in a constant direction $Y$ are obtained by applying $(\la/2)Y:\nabla^2$ in $h$ once per derivative. This follows directly by placing an integrated pair with that constant matrix. We use \eqref{eq:heat} to remove jumps at one and also for derivatives, always specifying when a covariance change is only formal.
+
+For a nonnegative scalar input $b\Id$ the loop expansion of \textup{[\BookPlace{P221-s2}{P221}, Section 2]} gives
+\begin{equation}\label{eq:radial}
+ \frac{\exp\phi_{b\Id}(h)}{\exp\phi_{b\Id}(0)}=\E\exp(|h|X),\qquad
+ X=\sum_i x_i\epsilon_i ,
+\end{equation}
+where $x_i$ are the loop lengths and $\epsilon_i$ are independent symmetric signs given the loops. In fact the field exponential follows the spin index, and each loop gives the normalized trace $\cosh(x_i |h|)$. The event of no swaps has positive probability. It follows that the radial payoff is strictly convex with positive definite Hessian, has gradient of norm at most one and differs from $|h|$ by a bounded function. For the tangential eigenvalues use that the radial derivative is strictly positive at positive radius. This argument requires only a pointwise nonnegative scalar kernel.
+
+\subsection{Path continuity}\label{sec:paths}
+Here are details of the continuity properties we use, following \textup{[\BookPlace{O071-s3}{O071}, Section~3]}. Parametrize the matrix covariance curve by trace time $t$ from zero to $\tr D$, filling in jumps by line segments. Its derivative $V(t)$ is positive semidefinite of trace one almost everywhere. The mass $u(t)$ is nondecreasing in $[0,1]$, constant on a filled jump. In this paragraph $u$ denotes the mass on the matrix curve. The remaining function $F$ and tilted field $H$ obey
+\begin{align}
+ -\partial_t F&=\tfrac\la2 V(t):(\nabla^2 F+u(t)\nabla F\nabla F\topT),\qquad F_{\tr D}=\phi_B,\label{eq:pde}\\
+ \dd H_t&=g V(t)^{1/2}\dd W_t+\la u(t)V(t)\nabla F_t(H_t)\dd t,\qquad H_0=0 .\label{eq:process}
+\end{align}
+Here $W$ is standard Brownian motion in three dimensions. The cut for $Q(a)$ is taken at time $\tr Q(a)$. For step masses, exponentiation gives the heat equation and the Gaussian change of measure gives \eqref{eq:process}, also for varying $V$ within a step. Covariances at a common mass combine. The gradient along the field is a martingale by differentiating \eqref{eq:pde}.
+
+The following bounds justify approximation and differentiation. They apply to the physical terminal functions, to \eqref{eq:radial} with bounded parameters and to their small kernel variations where the normalized derivatives are bounded. Include additional real derivative parameters for kernel directions, each of norm at most one. The gradient in all these variables after one backward step is the tilted average of the next gradient. The Hessian is the average of the next Hessian plus the mass times the tilted covariance of that gradient. Thus the first derivative bounds persist, and the sum of the covariance terms in the Hessian is bounded by the second moment of the terminal gradient by the martingale identity. This argument works also for extra parameters with no diffusion. For derivatives of order $j\ge3$, differentiating \eqref{eq:pde} and transporting by \eqref{eq:process} gives a drift linear in order $j$ with bounded coefficients from the Hessian, plus products of bounded lower derivatives. Conditional expectation and Gronwall, inductively, give uniform bounds at every fixed order on bounded trace time intervals. These calculations are first for step masses, where each fixed convolution is smooth.
+
+Changing $u$ by $\widetilde u-u$ at fixed $V$ changes the value uniformly by at most $K\int|u-\widetilde u|$. In the difference equation transport by the drift with the average of the gradients and use the bounded forcing from the mass change. A uniform change in the terminal value adds at most its sup norm. Derivative convergence on compact parameter sets follows by finite differences and the higher bounds, uniformly over unit kernel directions for estimates uniform in these parameters. A change in the diffusion strength $\la$ gives the same type of estimate by the bounded Hessian and gradient. For fixed $V$ the fields coupled by the same Brownian motion then converge in mean square uniformly in time by the drift bound, the Hessian bound and Gronwall. This proves the approximation and the equations above by rounding masses to a grid, and gives continuity in trace time of the functions, their fixed derivatives and the fields in mean square. In particular rounding the masses upward with mesh $\kappa$ changes the values by $O(\kappa)$, uniformly in $V$ on bounded trace intervals. When comparing cut fields, one uses the rounded curve at the original trace time, including only the portion of the rounded increment through that cut.
+
+If $Q_n\to Q$ at continuity masses and at $1$, and the terminal kernels converge in $L^2$ with physical limits, the values and derivatives and the cut laws converge at continuity masses and at $1$. Indeed use finite mass grids whose interior points are continuity points and which contain the particular cut for comparison. Assign masses in each successive interval to its right endpoint, including zero in the first interval if necessary. Then the rounded covariance increments converge in the finite recursion. Its Gaussian expectations converge by continuity of the positive square root and domination by exponentials of linear growth. For the fields this also follows by iterating the finite tilted kernels on bounded continuous tests, first on compact sets and using the uniform second moment bounds outside them. Now remove the rounding by the estimates just proved. When a cut itself is a right boundary of a rounding interval, the field there is exactly the field of that rounded recursion after this interval. A zero total covariance is allowed throughout.
+
+Two derivative consequences will be convenient. For fixed $Q$ and a kernel direction $U$, let $\xi=\mathrm D_B\phi_B(H_1)[U]$ and $\zeta=\mathrm D_B^2\phi_B(H_1)[U,U]$. Differentiation twice and the weighted covariance formula imply
+\begin{equation}\label{eq:var}
+ 0\le \mathrm D_C^2\mathsf R_{g,Q}\phi_{C-D}[U,U]-\E\zeta\le\Var(\xi) .
+\end{equation}
+The first derivative equals $\E\xi$. The inequalities pass from each step approximation just described. This derivative bound requires only the regularity of the log trace on the stated neighborhood. Also $\E |H_1|^2\le K(\tr D+(\tr D)^2)$ by \eqref{eq:process}. Finally, for the physical terminal payoff the spatial Hessian stays positive definite. It dominates the conditional expectation of the terminal Hessian, as follows by the same covariance formula.
+
+
+\section{A rotation test for the total kernel}\label{sec:rotation}
+For skew $A$ let $O_\theta=\exp(\theta A)$. Write $Q_\theta=O_\theta Q O_\theta\topT$, $D_\theta=O_\theta D O_\theta\topT$ and $C_\theta=O_\theta C O_\theta\topT$. The notation $[A,U]$ means the pointwise commutator $AU-UA$.
+
+\begin{proposition}\label{prop:rotate}
+Whenever $B=C-D$ is physical and \eqref{eq:cuts} holds at almost every $a<1$, one has
+\begin{align}
+ \left.\frac{\mathrm d^2}{\mathrm d\theta^2}\PP_g(C_{-\theta},Q)\right|_{\theta=0}
+ &\ge \frac\la2\int_0^1\left(|K_a|^2-\la\E\tr(K_a L_a K_a L_a)\right)\dd a\ge0,
+ \qquad K_a=[A,Q(a)].\label{eq:rot}
+\end{align}
+At a real candidate the left side equals $\mathrm D_C^2\PP_g(C,Q)[[A,C],[A,C]]$.
+\end{proposition}
+
+\begin{proof}
+The essential identity is
+\begin{equation}\label{eq:opposite}
+ \PP_g(C_{-\theta},Q)=\PP_g(C,Q_\theta).
+\end{equation}
+It follows by conjugating all Pauli marks by the spin rotation, and rotating the Gaussian fields. Both sides are defined for small $\theta$ by Section~\ref{sec:traces} even when $C-D_\theta$ is not physical. The two penalty terms are invariant under the respective rotations. We differentiate the right side along a rotating path with a changing terminal payoff. We give the calculation to address the endpoint issue in applying \textup{[\BookPlace{O071-s2}{O071}, Section~2]}.
+
+For a step path let $f_\theta$ be the remaining function at a mass $a$ between increments, and set $Q=Q(a)$ in the next calculation only. Form the degree-two Taylor expansion in $\theta$ of
+\begin{equation*}
+ G_\theta=\HH_{Q_\theta-Q,a} f_\theta .
+\end{equation*}
+For a signed covariance difference $U$ this means applying $1+(\la/2)U:\nabla^2+(\la^2/8)(U:\nabla^2)^2$ to $\exp(a f_\theta)$ and taking $a^{-1}$ times the formal logarithm, with the limit at $a=0$. No signed Gaussian is sampled. Write $\eta,\zeta$ for the first two derivatives of $G_\theta$ at zero, $m=\nabla f_0$, $L=\nabla^2 f_0$, $K=[A,Q]$, $J=[A,K]$ and $s_0=\la/2$. For $P_Y(f)=s_0(Y:\nabla^2 f+a\nabla f\topT Y\nabla f)$ denote its linearization by $\mathcal D_Y$. Then
+\begin{equation*}
+ \eta=\dot f+P_K(f_0)\quad\text{and}\quad
+ \zeta=\ddot f+P_J(f_0)+2\mathcal D_K\dot f+\mathcal D_K P_K(f_0).
+\end{equation*}
+On this interval $f_\theta$ does not vary with $a$. Differentiation gives
+\begin{align*}
+ \partial_a\eta&=s_0 m\topT K m,\\
+ \partial_a\zeta&=s_0m\topT Jm+4s_0 m\topT K\nabla\eta+2s_0^2\tr(KLKL).
+\end{align*}
+Indeed $\mathcal D_K v=s_0(K:\nabla^2v+2a m\topT K\nabla v)$ and $\mathcal D_K(s_0 m\topT K m)=2s_0^2\tr(KLKL)+2s_0m\topT K\nabla P_K(f_0)$. Since $\partial_a\nabla\eta=2s_0 LK m$, the quantity $W=\zeta-\nabla\eta\topT L^{-1}\nabla\eta$ satisfies
+\begin{equation}\label{eq:between}
+ \partial_a W=s_0m\topT Jm+2s_0^2\tr(KLKL).
+\end{equation}
+
+Across an actual increment $U$ at mass $a$, the two formal expansions obey $G_{-,\theta}=\HH_{U,a}G_{+,\theta}$ to order two. Indeed the combined heat covariance on the left is $(Q_{-,\theta}-Q_-)+(Q_{+,\theta}-Q_{-,\theta})=U+Q_{+,\theta}-Q_+$. The derivative of the actual Gaussian integral under rotation is obtained by integration by parts in a standard Gaussian, valid also for singular $U$. Two differentiations, including spatial derivatives, now give
+\begin{equation*}
+ \begin{pmatrix}\zeta_-&\nabla\eta_-\topT\\ \nabla\eta_-& L_-\end{pmatrix}
+ =\E_+\begin{pmatrix}\zeta_+&\nabla\eta_+\topT\\ \nabla\eta_+& L_+\end{pmatrix}
+ +a\Cov_+\binom{\eta_+}{m_+}
+\end{equation*}
+where $\E_+$ uses the original tilt. Testing on $(1,v)$ and minimizing over $v$ gives $W_-\ge \E_+ W_+$, since allowing $v$ to depend on the increment can only reduce the minimum. One may add $\varepsilon\Id$ to both $L$ blocks before this step. Then \eqref{eq:between} has the extra term $4s_0m\topT K\varepsilon(L+\varepsilon\Id)^{-1}\nabla\eta$, which tends to zero by positivity of $L$ and dominated convergence for a fixed grid. The derivatives on that grid are bounded by the differentiated finite Gaussian integrals, with at most polynomial growth in the field.
+
+At the upper endpoint the corrected terminal function has the expansion
+\begin{equation*}
+ \HH_{D_\theta-D,1}\phi_{C-D_\theta}=\phi_{C-D}\quad\bmod O(\theta^3).
+\end{equation*}
+This is precisely the formal version of \eqref{eq:heat}, including both derivatives of $D_\theta$. Thus $W$ is zero there. At the lower endpoint before the first increment the correction vanishes, so $W$ is at most the second derivative of the recursion. Summing \eqref{eq:between} forward, the expected change across each jump is nonpositive. Hence the second derivative is at least
+\begin{equation*}
+ -s_0\int_0^1\left([A,K_a]:\E m_a m_a\topT+\la\E\tr(K_a L_a K_a L_a)\right)\dd a .
+\end{equation*}
+For general paths round the masses as in Section~\ref{sec:paths}. On the left use \eqref{eq:opposite} so that only the terminal kernel is differentiated and the derivatives converge by the bounds there. On the right pass by convergence at continuity masses and uniform bounds. Finally use \eqref{eq:cuts} and $[A,K_a]:Q(a)=-|K_a|^2$. This proves \eqref{eq:rot}. The chain rule and thermal stationarity remove the second derivative of $C_{-\theta}$, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:rot}
+If the hypotheses of Proposition~\ref{prop:rotate} hold and $C$ is scalar, then $Q(a)$ is scalar at every $a<1$.
+\end{corollary}
+\begin{proof}
+We give the strictness argument of \textup{[\BookPlace{O071-s3}{O071}, Section~3]} with the endpoint made explicit. The left side of \eqref{eq:rot} vanishes. Sum the three nonnegative integrands for the coordinate plane generators. The sum is invariant under orthogonal change of basis, so at any given mass we may diagonalize $Q(a)$. For eigenvectors $v,w$ with eigenvalues $\lambda_v,\lambda_w$ the term is
+\begin{equation*}
+ (\lambda_v-\lambda_w)^2
+ \left(2-\la\E\tr(Y L_a Y L_a)+\la\E(v\topT L_a v-w\topT L_a w)^2\right),
+ \qquad Y=vv\topT+ww\topT .
+\end{equation*}
+The first difference is nonnegative by \eqref{eq:cuts}. Suppose $\lambda_v>\lambda_w$. At the cut the field has full support on $\operatorname{ran}Q(a)$, since the drift in Brownian coordinates in \eqref{eq:process} is bounded and a change of measure gives equivalence to the driftless Gaussian law. Thus vanishing of the last expectation forces equality of the two directional Hessians of $F_a$ at all $h=t v$, $t>0$.
+
+To contradict this equality, write $C=c\Id$ and $e=\|D\|_{\op}$. Since $C-D$ is physical, the weight at frequency zero in $c$ is at least $e$. Indeed the spectral measure is unique by extending the kernel to $1/2+\ii t$ and using uniqueness of the cosine transform after division by $\cosh(\omega/2)$. Append $e\Id-D$ at mass one with terminal payoff $\phi_{(c-e)\Id}$. Equation \eqref{eq:heat} preserves all remaining functions and field laws below one. This is a radial convex payoff whose radial derivative tends to one by its linear growth. Starting at $tv$, the terminal field has probability at least $1/2$ of lying within a fixed radius of $tv$, uniformly in $t$, by \eqref{eq:process}. On that ball the terminal Hessian in direction $w$ is at least a positive constant times $1/t$ for large $t$, by the tangential eigenvalue of a radial function. The conditional lower bound after \eqref{eq:var} now gives a divergent integral of $w\topT\nabla^2 F_a(tv)w$ from one to infinity. The corresponding integral for $v$ is finite by the bounded gradient and convexity. This contradiction excludes unequal eigenvalues almost everywhere. Right continuity proves the assertion.
+\end{proof}
+
+
+\section{Localization at the transition}\label{sec:local}
+
+\subsection{The scalar inverse mass}\label{sec:inverse}
+For a scalar path ending at $l\Id$ use covariance time $t\in[0,l]$, so that $V=\Id$ in \eqref{eq:pde}--\eqref{eq:process}. Its inverse mass $u\in\mathcal U_l$ is the generalized inverse of the path value. Equivalently the pushforward of Lebesgue measure on $[0,l]$ under $u$ is the Stieltjes measure of the scalar path. The squared path penalty has the useful form
+\begin{equation}\label{eq:linear}
+ \int_0^1 |Q_u(a)|^2\dd a=6\int_0^l t(1-u(t))\dd t .
+\end{equation}
+Indeed write the square of the scalar path as the integral of $2t$ over $[0,Q_u(a)_{11}]$ and use Fubini.
+
+For a fixed strictly convex terminal function with positive definite Hessian and the regularity above, the recursion plus the penalty is strictly convex in $u$ up to almost everywhere equality. We recall the control proof. The value at zero equals the supremum over bounded progressively measurable vector controls $z$ of
+\begin{equation}\label{eq:control}
+ \E\left[\phi\left(gW_l+\la\int_0^l u(t)z_t\dd t\right)
+ -\tfrac\la2\int_0^l u(t)|z_t|^2\dd t\right].
+\end{equation}
+It\^o's formula in \eqref{eq:pde} along the controlled process with drift $\la u z$ leaves the nonnegative loss $\la\E\int u|z-\nabla F|^2/2$. The feedback $z_t=\nabla F_t(H_t)$ attains equality. The calculation passes from step masses by the estimates in Section~\ref{sec:paths}. At the midpoint of two masses $u_1,u_2$ use its optimal control in both other trials. Convexity follows, and equality forces $\int_0^l(u_1-u_2)z_t\dd t=0$ almost surely by strict terminal convexity. Now $\dd z_t=g\nabla^2 F_t(H_t)\dd W_t$ by differentiating \eqref{eq:pde} and using \eqref{eq:process}. Stochastic Fubini and It\^o isometry after centering give
+\begin{equation*}
+ 0=\la\int_0^l\left(\int_t^l(u_1-u_2)(w)\dd w\right)^2\E|\nabla^2 F_t(H_t)|^2\dd t .
+\end{equation*}
+The expected squared norm is positive by the terminal Hessian lower bound. Hence $u_1=u_2$ almost everywhere. The penalty is affine by \eqref{eq:linear}.
+
+We will also use the directional derivative of \eqref{eq:P} with $C$ and $l$ fixed, in the direction $\widetilde u-u$. Put $m_t=\nabla F_t(H_t)$, $L_t=\nabla^2 F_t(H_t)$ in covariance time and $G(t)=\E|m_t|^2-3t$. Then
+\begin{align}
+ \partial_{\widetilde u-u}\PP_g(C,Q_u)&=\tfrac\la2\int_0^l(\widetilde u-u)(t)G(t)\dd t,\label{eq:massder}\\
+ G'(t)&=\la\E |L_t|^2-3,\nonumber\\
+ G''(t)&=\la^2\E\left(|\nabla^3 F_t(H_t)|^2-2u(t)\tr(L_t^3)\right)\quad\text{a.e.}\label{eq:gpp}
+\end{align}
+The first formula follows by differentiating the backward equation, transporting with \eqref{eq:process} and adding \eqref{eq:linear}. It also follows by subtracting the two equations and transporting by the average drift before passing to the derivative. For the second use the martingale differential of $m_t$. The Hessian along the field has differential $g\nabla^3 F_t(H_t)[\dd W_t]-\la u(t)L_t^2\dd t$ by a second spatial derivative of the equation. The square rule gives \eqref{eq:gpp}. These identities, with absolutely continuous $G'$, pass by the same uniform bounds and mass approximation.
+
+\subsection{No large endpoint can remain}\label{sec:noendpoint}
+Suppose $g_n\to g_c$ and real candidates $(C_n,Q_n)$ have values differing from $A(g_n)$ by $o(1)$. Let $D_n=Q_n(1)$. Then
+\begin{equation}\label{eq:localize}
+ C_n\longrightarrow C_* \ \text{in }L^2,\qquad D_n\longrightarrow0 .
+\end{equation}
+Indeed testing the single jump at one and using \eqref{eq:heat} gives
+\begin{equation*}
+ \PP_{g_n}(C_n,Q_n)\le\mathcal A_{g_n}(C_n)\le A(g_n).
+\end{equation*}
+The real physical class with bounded trace mass is compact in $L^2$ when loss of mass is allowed, by compactifying frequency with $k_\infty=0$ as in \textup{[\BookPlace{P163}{P163}, proof of Theorem 1.2]} and treating the matrix weights by polarization. Continuity and uniqueness of the annealed maximizer at $g_c$ give the first conclusion. As $\tr D_n=\E |m_1|^2\le1$, pass to a subsequence $D_n\to D$, $Q_n\to Q$ at continuity points by Helly selection on quadratic forms and polarization, with $Q(1)=D$. The limit $C_*-D$ is physical by the same compactness. By Section~\ref{sec:paths} the moments and stability pass at continuity masses and at the terminal point. The limit path minimizes at $D$. To verify this, write a competing path $Q'=D^{1/2}V D^{1/2}$ with $V(1)=\Id$, using the inverse on the range and adding the complementary projection at one. Then $D_n^{1/2}V D_n^{1/2}$ are competitors at $D_n$ with converging values.
+
+By Corollary~\ref{cor:rot}, $Q$ is scalar below one. Set $Q(1-)=l\Id$. Absorb $D-l\Id$ at one by \eqref{eq:heat}, obtaining the same value with endpoint $l\Id$ and payoff $\phi_{C_*-l\Id}$. The new path minimizes at this smaller endpoint, since every competitor there can be padded at one by the removed jump. Its value equals $\mathcal A_{g_c}(C_*)$, which is also attained by the path with only a jump to $l\Id$ at one. If $l>0$ the two scalar inverse masses differ on a set of positive measure, contradicting strict convexity in Section~\ref{sec:inverse}. It follows that $Q$ vanishes below one.
+
+Finally, at such a single jump the terminal moment equation says that the mean outer product under the Gaussian tilt with covariance $g_c^2D$ and trace $\exp\phi_{C_*-D}$ is $D$. This is impossible for $D\ne0$ by \textup{[\BookPlace{P148}{P148}, proof of Theorem 1.2, scalar converse]}. Explicitly the moment increases in the positive semidefinite order by conditioning on part of the increment and taking conditional variance. For $w=\|D\|_{\op}>0$ the increment $w\Id$ is feasible since the scalar zero-frequency weight of $C_*$ is at least $w$. Its moment is scalar with trace strictly less than $3g_c^2(\int c_*)^2w=3w$ by the strict radial estimate used there. Thus the moment at $D$ cannot have eigenvalue $w$. This proves $D=0$ on every subsequence. No identification of the atom with a maximal displacement is needed for \eqref{eq:localize}.
+
+\subsection{Strict thermal curvature}\label{sec:negative}
+At $(g_c,C_*,Q=0)$ there is a constant $\kappa>0$ such that
+\begin{equation}\label{eq:neg}
+ \mathrm D^2\mathcal A_{g_c}(C_*)[U,U]\le -2\kappa\|U\|^2 .
+\end{equation}
+For scalar $U$ this follows from \textup{[\BookPlace{P221-s6}{P221}, Section 6, strong concavity estimate]}. For pointwise traceless $U$ of unit norm use the two-pair bound in \textup{[\BookPlace{P163-t3.1}{P163}, Proposition 3.1, equation for $C_2$]}. In the notation there, $M=\int c_*=1/g_c$ and the linear term of the partition function ratio vanishes. Thus
+\begin{equation*}
+ \mathrm D^2\mathcal A_{g_c}(C_*)[U,U]\le
+ \frac{g_c^2}{2}\left(g_c^2\big(.406/g_c+.027(1-1/g_c)\big)-1\right)<0 .
+\end{equation*}
+The two-mark alternation bound in that proof applies to any symmetric traceless $L^2$ perturbation, with no fixed point hypothesis on the perturbation. The mixed term between scalar and traceless directions vanishes by averaging the latter over rotations. This proves \eqref{eq:neg}.
+
+In a sufficiently small neighborhood of $g_c,C_*$ and with $\tr D$ sufficiently small we therefore have
+\begin{equation}\label{eq:uniformneg}
+ \mathrm D_C^2\PP_g(C,Q)[U,U]\le-\kappa\|U\|^2 .
+\end{equation}
+In fact the bounds on the differentiated paired series give convergence of the second derivative of the terminal payoff to that at $C_*,0$ in operator norm after averaging over $H_1$. For unit $U$ the error is bounded by $K(|g-g_c|+\|C-C_*\|+|D|+\E|H_1|)$. In \eqref{eq:var} the variance is at most $K\E|H_1|^2$ by subtracting the value at zero field. Both errors tend to zero. This proof is uniform over the path and permits signed changes of the terminal kernel in the neighborhood where the trace stays positive.
+
+
+\section{A common endpoint and the saddle formula}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:saddle}]
+First choose $\eta,\delta$ small. On $\mathcal B_\eta$ the functions $c$ have a common strictly positive lower bound. For example $\int c_*=1/g_c>4/7$, so for small $\eta$ we have $\int c>1/2$. For frequencies $\omega\ge8$ the mode integral is at most $1/4$, so at least $1/3$ unit of mass is on $[0,8]$. This gives $c(t)\ge1/(3\cosh4)$ everywhere. Choose $\delta$ below this bound. Then \eqref{eq:radial} applies to every terminal payoff at endpoint $\delta\Id$ in \eqref{eq:trial}. Decrease the two constants so that \eqref{eq:uniformneg} holds throughout this domain for $g$ sufficiently close to $g_c$. The choices below will only require the constants to be sufficiently small.
+
+By \eqref{eq:localize}, for $\epsilon,\zeta$ sufficiently small every candidate in the theorem has $\|C-C_*\|<\eta$ and $\tr D<\delta$. Otherwise a sequence with $\epsilon,\zeta\downarrow0$ would contradict that assertion. Proposition~\ref{prop:rotate} and \eqref{eq:uniformneg} force $[A,C]=0$ for all skew $A$. Thus $C=c\Id$ with $c\in\mathcal B_\eta$, and Corollary~\ref{cor:rot} gives scalarity at masses below one.
+
+As in Section~\ref{sec:noendpoint}, remove the entire jump at one. This preserves minimality at the resulting endpoint $d\Id=Q(1-)$ and preserves stationarity in $C$ because \eqref{eq:heat} holds for all nearby kernels. The moment and stability estimates at this endpoint hold by taking left limits in \eqref{eq:cuts}. Append the scalar covariance $(\delta-d)\Id$ at one, thus taking inverse mass $u=1$ on $(d,\delta]$. By \eqref{eq:heat} the enlarged trial has the original value and the same thermal differential. We still have to prove its minimality at $\delta$.
+
+For any competitor $\widetilde u$ the directional derivative \eqref{eq:massder} over $[0,d]$ is nonnegative by the old minimum, since the appended portion restores the original remaining payoff at covariance $d\Id$. At that cut $G(d)=0$, and $G'(d)\le0$ by \eqref{eq:cuts} with $Y=\Id$. The case $d=0$ uses the pre-jump zero field. On $[d,\delta]$ the remaining function is exactly $\phi_{(c-t)\Id}$ at covariance time $t$ by \eqref{eq:heat}. We claim $G''(t)<0$ almost everywhere on the appended portion, uniformly for sufficiently small neighborhoods. Indeed $u=1$ there, the fields have second moments $O(\delta)$, and the third derivative of the limiting even terminal function at zero vanishes. Its Hessian there equals $(\int c_*)\Id=\Id/g_c$ by the scalar fixed point equation. By the uniform mixed derivative bounds of Section~\ref{sec:traces}, the expectation in \eqref{eq:gpp} tends uniformly to $-6/g_c^3$ as $\eta,\delta,|g-g_c|$ decrease to zero. This proves the claim. Hence $G(t)\le0$ for $t\ge d$, and the integral of $(\widetilde u-u)G$ there is nonnegative. By convexity the extended mass minimizes on $\mathcal U_\delta$, uniquely by Section~\ref{sec:inverse}.
+
+At this fixed mass, stationarity in $C$ and \eqref{eq:uniformneg} on the convex ball of scalar trials give the strict maximum in $c$. These are the two saddle inequalities. They yield \eqref{eq:saddle} and uniqueness of the saddle, since the crossed evaluations of any two saddles must attain equality in both inequalities. The scalar domain $\mathcal B_\eta$ is compact by the frequency compactification in Section~\ref{sec:noendpoint}. The inverse masses are compact in $L^1$ by monotonicity. All extrema exist by continuity, using \eqref{eq:pde} and \eqref{eq:linear} for the mass variable.
+\end{proof}
+
+\begin{remark}\label{rem:drop}
+The saddle supplied by a real candidate has $c(0)=1$. In that case restriction of the scalar domain in \eqref{eq:saddle} to probability mixtures preserves both values, with the inner maximization on the right interpreted as a supremum. The saddle inequalities are unchanged.
+\end{remark}
+
+The endpoint rule in \eqref{eq:trial} is essential. In \textup{[\BookPlace{O056-s1}{O056}, Section~1]} the trial restricts all subtractions to the static spectral atom, which can disappear under arbitrarily small $L^2$ perturbations. Our endpoint is independent of that atom. The extension uses a scalar ordered trace with a nonnegative time kernel and the derivative test on the added interval. We have no such argument for an arbitrary large endpoint or for global optimization outside the neighborhood of \eqref{eq:uniformneg}.
+
+\section{Inputs for the pressure application}\label{sec:inputs}
+We specify the conditional use of this work. A sufficient input to Corollary~\ref{cor:pressure} is the conclusion of \textup{[\BookPlace{O014-s1}{O014}, Section~1]} for the limit through differentiable positive static sources, including the accompanying field and susceptibility assertions, and the propagation of terminal stability in \textup{[\BookPlace{O028-s1}{O028}, Section~1]}. The conversion from that notation is
+\begin{equation*}
+ g=\beta/4,\qquad C=4(B_{\rm spin}+D_{\rm spin}),\qquad Q=4q_{\rm spin}\quad\text{and}\quad h=h_{\rm spin}/2 ,
+\end{equation*}
+where $h_{\rm spin}$ multiplies $\s/2$. Thus the field covariance is $g^2\Delta Q$, the Pauli mean is twice the spin mean and the Pauli field Hessian is four times the spin field Hessian. The terminal covariance of the conditional means, the thermal equation and the terminal stability test are at the same selection. The ordered Pauli anticommutator gives $C(0)=\Id$. The minimizing path and value at fixed endpoint are \textup{[\BookPlace{O014-s1}{O014}, Section~1]}. Reality in that result is available here by restricting $g$ to a neighborhood with $4g<8$. No largest-second-moment assertion is needed.
+
+To apply \textup{[\BookPlace{O028}{O028}]} one needs the span condition in addition to the moment identities. For two ordered cuts with distinct covariances, the later conditional gradient minus the earlier has mean outer product equal to their covariance difference by the martingale property. The projection perpendicular to the range of the difference therefore vanishes almost surely. Given the earlier field, the later field has full support on the translate of that range by the bounded drift change of measure. Thus the perpendicular projection of the later gradient is constant on this affine space. Along any diverging ray there, the gradient converges to the unit ray direction by convexity, unit slope bound and $F(h)=|h|+O(1)$, so the perpendicular projection is zero. The covariance range of the later gradient is therefore contained in the increment range, and the reverse containment follows by monotonicity. This verifies the span hypothesis and the cut stability test of Definition~\ref{def:candidate}.
+
+The inputs of \textup{[\BookPlace{O014-s1}{O014}, Section~1]} themselves include the prescribed-law convergence theorem, thermal source and targeting estimates, the field volume argument, a classical constrained formula with its initial convexity input, and a reality estimate. We have not rederived that chain here. Accordingly \eqref{eq:saddle} at a real candidate and the conditional pressure statement were separated. In particular a thermal fixed point alone, without the same path minimum, moment and stability identities, does not meet the hypotheses.
+
+
+\end{document}

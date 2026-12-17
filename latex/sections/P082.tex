@@ -1,0 +1,878 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\C}{\mathbb C}
+\newcommand{\bS}{\boldsymbol S}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\su}{\mathsf s}
+\newcommand{\crs}{\mathsf c}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\I}{\mathrm I}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ttt}{^{*}}
+\newcommand{\al}{\alpha}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\len}[1]{\left\|#1\right\|}
+\allowdisplaybreaks
+\raggedbottom
+\title[Thermal modes from shared qubits]{Tests of individual thermal modes by pairing private qubits}
+\date{}
+
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P082}\par\smallskip
+{\raggedright\Large\bfseries Tests of individual thermal modes by pairing private qubits\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a pair perturbation that tests individual nonzero time frequencies in two independent quantum spin blocks. Each block retains its full marginal auxiliary covariance. At the product point the first derivative vanishes. The second derivative can measure a product of any two specified real Fourier entries with either sign, including the entries arising from the imaginary parts of the time kernels. A separate free block supplies a linear test. This gives a centered quadratic test at any prescribed coefficient. We give a consequence at a pressure contact, and a finite matrix criterion for keeping the same perturbations available when correlations among earlier auxiliaries are present. For correlated systems we prove a second-order expansion for random collective directions. With suitable private lists the coefficient gives an ordered second moment at a prescribed Fourier entry with either sign. The associated covariance is nonnegative. Missing a sublinear number of channel directions has vanishing effect on this test, even with arbitrary one-site fields. Repeated orthogonal proposals have an entropy cost bounded linearly in their number. A conditional comparison uses upper classical fields to obtain concentration on the upper side and requires only first moments on the lower side. The necessary reserves need not follow from positivity and the marginal variances, so we do not obtain an all-temperature formula.
+\par\endgroup\smallskip
+
+
+\section{Thermal kernels and the sign of a pair perturbation}
+
+For a finite system with Hermitian exponent $H$ and $X=e^H/\Tr e^H$, the Hermitian marks $A^1,\ldots,A^d$ of norm at most one have thermal kernel
+\begin{equation}\label{eq:kernel}
+ C^{ac}(t)=\Tr X^{1-t} A^a X^t A^c,\quad
+ C_n=\int_0^1 C(t)e^{-2\pi\mathrm i nt}\,\dd t .
+\end{equation}
+An average of kernels under any probability law is also allowed. The entries of $C_n$ are real and $C_{-n}=C_n^{\topT}$, since $\overline{C(t)}=C(t)^{\topT}=C(1-t)$. The term at $n=0$ is the time integral. In particular it is different from the equal-time kernel $C(0+)$. Use a second independent system with marks $B^1,\ldots,B^d$ and kernel $D$. Zero marks may be included.
+
+There is a simple finite identity illustrating the sign that is useful here. On the tensor product let $H_1,H_2$ be the two exponents on their respective factors and put $S=\sum_a A^a B^a$. Define
+\[
+ L(q)=\log\Tr\exp(e^{\mathrm i q S} H_1 e^{-\mathrm i qS}+H_2).
+\]
+Then
+\begin{equation}\label{eq:twist}
+ L'(0)=0,\qquad L''(0)=-\int_0^1\sum_{a,c}(C^{ac})'(t)(D^{ac})'(t)\,\dd t .
+\end{equation}
+Indeed the first two terms in the differentiation of each rotated exponent are $\mathrm i[S,H_j]$ and $-[S,[S,H_j]]$. Both first derivatives of the log trace are zero by cyclicity at the product state. With both rotations present the log trace is a function of the difference of the angles, by simultaneous conjugation. Its mixed derivative is therefore $-L''(0)$. The mixed derivative is the integrated two-mark contraction of $\mathrm i[S,H_1]$ with $\mathrm i[S,H_2]$. For $C'(t)$ insert $[A^a,H_1]$ at the first mark. For $D'(t)$ insert $-[B^c,H_2]$ at the second. This proves \eqref{eq:twist}. With scalar marks this form is nonpositive on two identical copies. The operation rotates one entire exponent, which can include field and bath terms that are unavailable as deterministic graph perturbations. We next give a different operation on the auxiliary qubits alone.
+
+\section{A perturbation with fixed marginal covariance}
+
+For $w>0$ write
+\begin{equation}\label{eq:mode}
+ G_w(t)=\frac{\cosh(w(1/2-t))}{\cosh(w/2)},\qquad
+ H_w(t)=\mathrm i\frac{\sinh(w(1/2-t))}{\cosh(w/2)},\qquad 0<t<1 .
+\end{equation}
+Extend periodically. These are the $XX$ and $XY$ kernels of the Pauli marks on a free qubit of exponent $wZ/2$. Use $K$ with any finite real linear combinations of these functions as entries. Assume throughout
+\begin{equation}\label{eq:zero}
+ K_0=0 .
+\end{equation}
+
+For each elementary summand $cG_w$ or $cH_w$ in $K^{ab}$ reserve two private channels of positive weights $l,r$. The first couples to $A^a$ and the second to $B^b$. In a finite realization use two lists of $m$ free qubits each of exponent $wZ/2$ and add to the exponent
+\begin{equation}\label{eq:realize}
+ \frac{\sqrt l}{\sqrt m} A^a\sum_{h=1}^m X_h
+ +\frac{\sqrt r}{\sqrt m} B^b
+        \sum_{h=1}^m\big(\xi P_h+\sqrt{1-\xi^2}\,X'_h\big),
+ \qquad \xi=\frac{\lambda c}{\sqrt{lr}} .
+\end{equation}
+Use $P_h=X_h$ for $G_w$ and $P_h=Y_h$ for $H_w$. Different summands use different lists. All weights may be arbitrarily small and fixed. Work on an open $\lambda$ interval about zero where every $|\xi|<1$. Subtract all free log traces. In the limit $m\to\infty$ the marginal pair coefficients are $l G_w/2$ on the first mark and $r G_w/2$ on the second. The cross coefficient of $A^a(u) B^b(v)$ is $\lambda c G_w(u-v)$ or $\lambda c H_w(u-v)$, respectively. There is no factor $1/2$ in the cross coefficient. Reversing the two marks gives the transpose at reversed time difference, including for $H_w$.
+
+Here and below $C,D$ at the product point include the reserved channels at $\lambda=0$. Denote the limiting normalized log trace with the two systems by $F(\lambda)$, subtracting only the free normalizations of the added lists. Each system may also have an independent finite Gaussian field recursion at masses in $[0,1]$. This means that after the ordered log trace, the maps $f\mapsto u^{-1}\log\E e^{uf}$ are applied successively in decreasing order of mass $u$, using ordinary expectation at zero. The fields are independent across the two blocks at all masses and independent of the new qubits. For these recursions $C,D$ include the corresponding tilted expectations at the product point.
+
+\begin{theorem}\label{th:formula}
+The limiting construction above exists. Its first and second derivatives are
+\begin{align}
+ F'(0)&=0,\nonumber\\
+ F''(0)&=\sum_{n\ne0}\sum_{a,b,c,d'}
+ K_n^{ab} K_{-n}^{cd'} C_{-n}^{ac} D_n^{bd'} .           \label{eq:curv}
+\end{align}
+The sum converges absolutely. The formula remains true along limits of product systems whose two averaged kernels converge in $L^2$ and whose log traces after the free normalizations have a limit near zero. More precisely, on a fixed sufficiently small interval the quadratic expansion has a uniform cubic error, with constant depending only on $K$ and the number of marks.
+\end{theorem}
+
+\begin{proof}
+We give details of the pairing limit. Expand at fixed terminal fields in the interactions with the new qubits, relative to the product exponent without these interactions. In an ordered list any auxiliary index occurring an odd number of times gives zero by conjugation by its $Z$. For order $2j$ the remaining index choices are bounded by pairing the positions with equal indices and choosing an index for each pair. For fixed finitely many lists, amplitudes and bounded $\xi$ the sum of absolute normalized terms is at most $(2j-1)!!\,c_0^{2j}/(2j)!$, with $c_0$ independent of $m$ and the terminal fields. Indeed the powers of $m^{-1/2}$ absorb the $m$ choices per pair, and normalized ordered products are bounded by products of norms by trace H\"older. For each fixed order, choices with any repeated pair index give $O_j(m^{-1})$. The remaining terms factor over the paired qubits and give exactly the marginal and cross coefficients just stated on integrating ordered times. The arguments hold also with any fixed number of marked insertions. The normalized unmarked partition function is at least one relative to the system without the new interactions, by the Gibbs variational principle at the product with the free qubits. Hence normalized words converge, with the same trace bounds as before.
+
+Regroup the absolutely convergent series by the number of cross pairs. The marginal terms are precisely those of the two independent systems at zero. The unmarked ratio to that product is the series of ordered insertions of
+\[
+ \lambda\sum_{a,b}\int_{[0,1]^2} K^{ab}(u-v)\, A^a(u) B^b(v)\,\dd u\,\dd v.
+\]
+Here and in the products the notation denotes ordered marks, with no operator norm asserted for a single mark at an imaginary time. The term with $k$ cross pairs is bounded in absolute value by
+$|\lambda|^k(\sum_{ab}\|K^{ab}\|_1)^k/k!$. The first coefficient vanishes by \eqref{eq:zero} since the separate one-mark words are independent of their times. Thus the second derivative of the logarithm agrees with that of the ratio, with a uniform cubic error. Its integral for fixed terminal fields is
+\begin{equation}\label{eq:quad}
+ \sum_{a,b,c,d'}\int_{[0,1]^4}
+ K^{ab}(u-v)K^{cd'}(u'-v')
+ C^{ac}(u-u')D^{bd'}(v-v')\,\dd u\,\dd v\,\dd u'\,\dd v'.
+\end{equation}
+The order at coincident times has no effect. For a finite recursion the first derivative remains zero at every level and the second derivative is averaged under the tilt. At the product point the tilted law is a product. To check the uniform error independent of depth, a bounded terminal increment $h$ changes the value of a recursion by its tilted expectation plus an error bounded by $\|h\|_\infty^2/2$. Indeed along the segment the second derivative is the sum of the tilted conditional variances of the successive conditional expectations of $h$, each multiplied by its mass. They sum to at most its tilted variance by the martingale variance identity. The error for the $O(\lambda^2)$ increment is therefore $O(\lambda^4)$. This argument can be applied after the pairing limit because the convergence of terminal log trace differences is uniform and the recursion is nonexpansive in the supremum norm.
+
+Expanding in Fourier series gives \eqref{eq:curv}. This is immediate for trigonometric polynomials. Approximate each $K$ in $L^2$ in \eqref{eq:quad} using boundedness of the kernels $C,D$, and use Cauchy--Schwarz on the two $K$ sequences in \eqref{eq:curv}. The coefficients of $C,D$ are bounded by one. This proves absolute convergence, the limiting assertion and the formula.
+\end{proof}
+
+\section{Individual Fourier entries}
+
+For any $n>0$ the two real matrices $K_n,K_{-n}$ can be set independently, up to arbitrarily small error outside this pair of frequencies.
+
+\begin{lemma}\label{le:filter}
+For $k\ge1$ and real $d$ by $d$ matrices $P,R$, there exists a sequence of finite kernels of the form \eqref{eq:mode}, satisfying \eqref{eq:zero}, with
+\[
+ K_k=P,\qquad K_{-k}=R,\qquad
+ \sum_{n\notin\{-k,k\}}\|K_n\|_{\rm F}^2\longrightarrow0 .
+\]
+The frequencies can be chosen in $[2\pi,2\pi\sqrt 2]$.
+\end{lemma}
+\begin{proof}
+With $x_n=2\pi n$, the coefficients of $G_w,H_w$ are respectively
+\[
+ \frac{2w\tanh(w/2)}{w^2+x_n^2},\qquad
+ \frac{2x_n\tanh(w/2)}{w^2+x_n^2}.
+\]
+Choose distinct $\alpha_j\in[1,2]$. For integers $m\ge k$ put
+\[
+ R_m(y)=\frac{\prod_{1\le l\le m,\,l\ne k}(y-l^2)}
+                 {\prod_{j=1}^{m+1}(y+\alpha_j)}.
+\]
+The even sequence $n^2R_m(n^2)$ and odd sequence $nR_m(n^2)$ belong respectively to the two real spans, by partial fractions at $w_j=2\pi\sqrt{\alpha_j}$. Both vanish at zero. Divide each by its value at $k$. For $|n|>m$ the original absolute values are bounded by $|n|^{-2}$ and $|n|^{-3}$, respectively. Furthermore
+\[
+ |R_m(k^2)|^{-1}
+ \le\frac{2k^2 (k^2+2)^{m+1}}{(m-k)!(m+k)!}.
+\]
+This tends to zero. Multiply the normalized even sequence by $(P+R)/2$ and the normalized odd one by $(P-R)/2$ and add. The vanishing of the remaining coefficients up through $m$ proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{co:entry}
+For given $k\ge1$ and entries $ca,bd'$ the number
+\[
+ \pm C_k^{ca}D_k^{bd'}
+\]
+is approximated arbitrarily closely, uniformly in all product kernels with the stated mark bounds, by $F''(0)/2$. The positive and negative signs are available separately. In particular, on two identical copies one obtains the negative of the square of a specified entry. On pairing the first with a fixed free qubit one obtains either sign of a nonzero constant times that entry. Consequently finite sums of tests on separate products can approximate a centered negative square up to its constant term. These assertions apply to the entries of the nonsymmetric real Fourier matrices as well.
+\end{corollary}
+\begin{proof}
+Use $P=e_a e_b^{\topT}$ and $R=\pm e_c e_{d'}^{\topT}$ in Lemma~\ref{le:filter}. The two terms at $k,-k$ in \eqref{eq:curv} are equal and give the indicated result. The remaining error is at most $d^2\sum_{|n|\ne k}\|K_n\|_{\rm F}^2$ in $F''(0)$. For the linear test the $X$ mark of a free qubit with positive gap has strictly positive $k$th coefficient. One can also allow it its own small fixed reserve, retaining strict positivity by continuity. The magnitudes can be adjusted by rescaling $K$.
+\end{proof}
+
+For precision, a list of tests referring to the same product kernels can be supported by separate reserves for every elementary summand of every test. The sum of their positive weights can be made as small as desired, since each test only needs some nonzero interval of $\lambda$. For countably many tests take summable weights. This last convention is justified by the pairing series, since a change of total marginal mass $\delta$ changes the normalized ordered ratios by at most $e^{c\delta}-1$ at the product point, by expanding the additional pairs. For a fixed finite system without a recursion it gives continuity also of every normalized word. One can equivalently work with only one finite list at a time. The upper bound on $|\lambda|$ and the cubic error coefficient need not be uniform as the frequency resolution is increased.
+
+\section{A contact test}
+
+We isolate the sign implication needed in the block comparison of \textup{[\BookPlace{P019}{P019}, \BookPlace{P020}{P020}, \BookPlace{P191}{P191}]}. This implication is conditional on access to the perturbation at a product point. Let $C_*,C$ be thermal kernels of the same dimension with bounded physical mass. The lower kernel $C$ may be random. Write $Q(u)$ for a random increasing positive semidefinite path, $0\le u<1$, with $Q(u)\preceq C_0$. Here again $C_0$ denotes the time integral, as in \eqref{eq:kernel}. Set $m_Q=\int_0^1Q(u)\,\dd u$ and assume
+\begin{equation}\label{eq:order}
+ \E(C_0-m_Q)\succeq C_{*,0}.
+\end{equation}
+Use the bilinear contraction $[C,C]=\int_0^1\sum_{a,c} C^{ac}(v)^2\dd v$. Write
+\[
+ 2H_*=[C_*,C_*],\qquad
+ 2H=[C,C]-\int_0^1\|Q(u)\|_{\rm F}^2\dd u .
+\]
+
+\begin{proposition}\label{pr:contact}
+If
+\begin{equation}\label{eq:diagonal}
+ \Tr(C_{*,k}^2)\le \E\Tr(C_k^2)\qquad(k\ge1),
+\end{equation}
+then $H_*\le\E H$. In particular it suffices to have, on products of two copies with the same lower phase, the comparison $F_*''(0)\le\E F''(0)$ for the tests approaching $C_k^{ca}C_k^{ac}$ of Corollary~\ref{co:entry}, for every $a,c,k$. If $H_*-\E H\ge\gamma>0$, a finite test detects a strictly positive violation of this second derivative comparison. The list can be chosen uniformly for kernels in an $L^2$ compact set.
+\end{proposition}
+\begin{proof}
+At frequency zero one has
+\begin{align*}
+ \Tr(C_0^2)-\int_0^1\Tr(Q(u)^2)\,\dd u
+ &=\Tr((C_0-m_Q)^2)
+    +\Tr((C_0-m_Q)m_Q)\\
+ &\quad+\int_0^1\Tr((C_0-Q(u))Q(u))\,\dd u .
+\end{align*}
+The last two terms are nonnegative. Hence the expectation on the left dominates $\Tr(C_{*,0}^2)$ by Jensen's inequality and \eqref{eq:order}. At the remaining frequencies use Parseval in the form
+\[
+ [C,C]=\Tr(C_0^2)+2\sum_{k\ge1}\Tr(C_k^2).
+\]
+This proves the first two assertions. With the positive gap, truncate the sum so that the tails in the difference contribute less than $\gamma/2$ to $H_*-\E H$. Uniform truncation holds on compact sets by the $L^2$ Fourier projections, since $|\Tr(C_k^2)|\le\|C_k\|_{\rm F}^2$. At least one of the finitely many differences of products is then bounded below by $\gamma/(2d^2 L)$ with $L$ the truncation index. Corollary~\ref{co:entry} gives the conclusion.
+\end{proof}
+
+The use of the same lower phase on the two factors in this argument is essential. The comparison needed for a single entry concerns the expectation of a product, not the product of the expectations.
+
+\section{Available covariance directions}
+
+Here is a finite constraint on retaining the tests after earlier correlations have been introduced. At one gap let $A,B$ be Hermitian positive semidefinite matrices of channel weights in two old blocks. The complex weights are allowed because each real and imaginary part of a polarization can couple respectively to $X,Y$ of a private qubit. Equivalently, a positive semidefinite Gram realization gives the real coefficients of the two transverse Pauli matrices, with the sign of one axis chosen in the convention of \eqref{eq:mode}. Consider a joint weight with the same two marginals and cross block $\lambda Z$.
+
+\begin{lemma}\label{le:support}
+The joint weight is positive semidefinite for all sufficiently small $|\lambda|$ if and only if
+\begin{equation}\label{eq:support}
+ Z=P_A Z P_B,
+\end{equation}
+where $P_A,P_B$ project onto the respective ranges. More precisely the condition at nonzero $\lambda$ is \eqref{eq:support} and
+\[
+ |\lambda|\cdot\|A^{\dagger/2} Z B^{\dagger/2}\|_{\op}\le1 ,
+\]
+where $\dagger$ denotes the Moore--Penrose inverse. For $Z=u v^*$ with both vectors nonzero this gives the available radius
+\[
+ \big((u^*A^\dagger u)(v^*B^\dagger v)\big)^{-1/2}
+\]
+when \eqref{eq:support} holds, and zero otherwise.
+\end{lemma}
+\begin{proof}
+An element of the kernel of either diagonal block has zero quadratic form when embedded into its own summand. It must be in the kernel of the joint positive semidefinite matrix. This proves necessity of \eqref{eq:support}. On the two ranges renormalize the diagonal blocks to the identity. The criterion there is the elementary contraction criterion for positivity of a two by two block matrix with identity diagonal.
+\end{proof}
+
+This criterion allows arbitrary correlations inside a block and does not require a separate copy of the desired site channel to be completely unused. Nevertheless a radius bound cannot follow from the diagonal alone. On $m$ sites take
+\[
+ A_\epsilon=\epsilon I+(1-\epsilon)\mathbf1\mathbf1^{\topT},
+ \qquad 0\le\epsilon\le1 .
+\]
+At $\epsilon=0$ and $m\ge2$ every isolated coordinate is unavailable. At positive $\epsilon$ each inverse diagonal is $(1-1/m)/\epsilon+1/(m(\epsilon+m(1-\epsilon)))$. For two such blocks the available radius for a single coordinate pair is at most $\epsilon/(1-1/m)$. Coupling through $A^{1/2} O B^{1/2}$ with a contraction $O$ does satisfy positivity, but then in general the measured marks are linear combinations on each block. Their thermal matrices can contain correlations between distinct sites, which are absent from the average of the single-site kernels in Proposition~\ref{pr:contact}.
+
+In the sparse comparison the tested product is charged for its size and an insertion generally has to be repeated. A pointwise radius at a single fixed cutoff does not control the loss in this argument. The estimates above do not imply the comparison of curvatures for original pressure contacts.
+
+
+\section{Collective directions with a common spectral subspace}\label{sec:collective}
+
+The isolated-coordinate criterion above can be substantially weakened if a test of the \emph{average} of the thermal kernels suffices. At fixed dimension the choice of a collective direction presents no difficulty. Uniformity in the number of spins requires an estimate since a unit vector of coefficients can give a spin operator of norm of order $\sqrt N$.
+
+Take two independent blocks with $n$ and $m$ positions and marks $A_j^a,B_l^b$ of norm at most one for each position and axis. The old marginal channels, before the cross perturbation, may be jointly correlated within either block. Suppose that for each elementary summand of $K$ there is a reserved positive matrix on the first block dominating $lP$, and one on the second dominating $rQ$, acting on the coefficients of the indicated axes. Here $P,Q$ are real orthogonal projections on the respective position spaces, the same for all summands, and $l,r$ are fixed positive numbers that can vary with the summand. The reserves for different summands must be simultaneously available. For instance, at each gap the original matrix can dominate the sum of the required reserves on their indicated axes. Additional terms in the positive matrices need not be independent from site to site.
+
+For independent uniform real unit vectors $v,w$ on the two position spaces, use
+\[
+ A^a(v)=\sum_j(Pv)_j A_j^a,\qquad B^b(w)=\sum_l(Qw)_l B_l^b .
+\]
+Use the same $v,w$ in all summands. Reserve the rank-one channel $l(Pv)(Pv)^{\topT}$ for $A^a$ and $r(Qw)(Qw)^{\topT}$ for $B^b$. The old marginal covariance matrices are exactly preserved in \eqref{eq:realize} since the residues are positive. Thus the systems at $\lambda=0$ used to evaluate any mark are independent of the random vectors. The pairing argument of Theorem~\ref{th:formula} applies to the enlarged list of old marks. Let $C^{ac}_{ij}(t)$ be the old thermal kernel with first position $i$ and second position $j$, and similarly for $D$. Write
+\[
+ C^{P,ac}(t)=\frac1n\sum_{i,j}P_{ij}C^{ac}_{ij}(t),
+ \qquad D^{Q,bd'}(t)=\frac1m\sum_{i,j}Q_{ij}D^{bd'}_{ij}(t).
+\]
+
+\begin{theorem}\label{th:collective}
+For the described perturbation one has
+\begin{align*}
+ \E_{v,w}\big(F_{v,w}(\lambda)-F_{v,w}(0)\big)
+ &=\frac{\lambda^2}2
+ \sum_{h\ne0}\sum_{a,b,c,d'}
+ K_h^{ab}K_{-h}^{cd'} C^{P,ac}_{-h}D^{Q,bd'}_h
+ +O(|\lambda|^3) .
+\end{align*}
+The interval and error bound depend only on the finite filter and the reserved weights. They are uniform in the old Hamiltonians, the dimensions, the number of positions and the finite recursions. In particular no uniform operator norm for the collective marks is assumed.
+
+Also, for any orthonormal systems $(v_j)_{j\le k},(w_j)_{j\le k}$ and signs, all $k$ proposed cross channels with those signs are simultaneously feasible on the same interval. The expansion asserted above concerns a single proposal at the independent product, without any statement of independence after inserting earlier proposals.
+\end{theorem}
+
+\begin{proof}
+For the assertion about feasibility, $\sum_j(Pv_j)(Pv_j)^{\topT}\preceq P$ and similarly for $Q$. Allocate these channels separately and apply \eqref{eq:realize} to each pair.
+
+For the estimate first fix the terminal fields. We record the moment bound behind the uniformity. With $E_h=\sum_i P_{ih} A_i^a$ for one axis,
+\[
+ \sum_h E_h^2\preceq nI,
+\]
+since on a vector the sum is the squared norm of the projection of the vector of $A_i^a$ applied to it. Thus the row and column operators of $E_h/\sqrt n$ have norm at most one. For $2q$ occurrences of $A^{a_j}(v)$ in normalized ordered words at arbitrary times, possibly in several replicas at the same $v$, the absolute value of the expectation over $v$ is at most $(2q-1)!!$. Indeed the spherical moment formula sums the pairings of equal indices with coefficient
+\[
+ (n(n+2)\cdots(n+2q-2))^{-1}\le n^{-q}.
+\]
+This follows by separating the length and direction of a standard Gaussian. To bound the contraction of any one pairing, tensor the replicas, using identities on unused factors. The tensor products of their traces can be read as one ordered trace on the tensor product, merging their ordered times. It suffices first to take gap powers with nonnegative real parts summing to one and just one gap with real part one. All the other factors from imaginary powers are unitary. At each first encounter of a paired index while acting on a vector use the corresponding column operator, retain its index as a separate tensor factor, and contract it by the row operator at its next encounter. Permuting the retained tensor factors is isometric. Cyclically moving the gap with real part one to the outside then gives the norm bound one after scaling each occurrence by $n^{-1/2}$. The same bound holds on the entire simplex of real gap lengths, by the three-lines theorem on its segments. Explicitly the bound at a convex combination of two gap vectors holds when it holds on both of their imaginary translates with total imaginary part zero, by interpolating the complex powers on that segment. Induction from the vertices gives the claim. These arguments also cover the limiting private lists by passing from finite approximations at each fixed order.
+
+Let $R$ be the terminal ratio, and let $a_q$ be the coefficient of $\lambda^q$ in its cross-pair expansion. The squared absolute value of a term of order $q$ uses $2q$ marks on each block. The conjugated words can be read in reverse order. Applying the last estimate twice and integrating yields
+\[
+ \|a_q\|_{L^2(v,w)}
+ \le\frac{(2q-1)!!}{q!}\Big(\sum_{ab}\|K^{ab}\|_1\Big)^q
+ \le\Big(2\sum_{ab}\|K^{ab}\|_1\Big)^q.
+\]
+The constant and linear coefficients are $1$ and $0$. It follows that $\|R-1\|_2=O(\lambda^2)$ and $\|R-1-\lambda^2a_2\|_2=O(|\lambda|^3)$ on a common interval.
+
+We give a lower bound on $\log R$ for the exceptional directions where $R$ may be small. At the finite auxiliary realization use the old Gibbs state as a trial for the new exponent in \eqref{eq:realize}. Its first-order contribution tends to zero after summing all channels. This follows either by differentiating the pairing series at zero or by the product computation with $K_0=0$. The remaining change in the exponent for each summand is the loss $1-\sqrt{1-\xi^2}$ times the old interaction of $B^b(w)$ with its own private qubits. The old mean of this interaction in the pairing limit equals
+\[
+ r\int_0^1G_w^{\rm gap}(t)\,
+      \Tr X_2^{1-t}B^b(w)X_2^t B^b(w)\,\dd t ,
+\]
+where $G_w^{\rm gap}$ denotes \eqref{eq:mode} at that summand's gap, $w$ inside $B^b(w)$ denotes the random direction, and $X_2$ is the old terminal state on the second block, with private lists understood by limits. This formula follows by differentiating the pairing formula with respect to the amplitude of that list before taking the normalization. The differentiated series has the same convergence at fixed dimensions by the extra linear factor in the pair count. By spectral expansion and $0\le G_w^{\rm gap}\le1$, the expression is bounded above by $r\Tr X_2 B^b(w)^2$. Thus
+\[
+ \log R\ge -C\lambda^2 L(w),\qquad
+ L(w)=\sum_b\Tr X_2 B^b(w)^2,\qquad \E_w L(w)^2\le C'
+\]
+by the four-mark estimate. The constants are uniform in the terminal fields. On $|R-1|\le1/2$ we have
+$0\le R-1-\log R\le 2(R-1)^2$. On its complement the probability is $O(\lambda^4)$, so the lower bound and Cauchy--Schwarz give
+\[
+ \E_{v,w}|R-1-\log R|=O(\lambda^4).
+\]
+
+For a finite recursion let $\widehat{\E}$ use the old product tilt. The value difference lies between $\widehat{\E}\log R$ and $\log\widehat{\E}R$. Indeed the change at each level applies the log moment map of that mass under the corresponding old tilt to the change below it. For masses from zero to one this map is between expectation and log exponential expectation. The bounds iterate in both directions. The two estimates just proved, together with $\log x\le x-1$, give the claimed uniform expansion upon taking the vector expectation. Finally $\E (Pv)(Pv)^{\topT}=P/n$ and the same identity on the second block give the asserted quadratic coefficient.
+\end{proof}
+
+\section{A quantitative loss from omitted directions}
+
+Here we state an explicit way to measure the effect of a small exceptional subspace. Take site marks supported on their separate sites, and assume the terminal exponents satisfy the bound
+\begin{equation}\label{eq:current}
+ \widehat{\E}\Tr X [A^a(z),[A^a(z),H]]\le L|z|^2,
+ \qquad A^a(z)=\sum_i z_i A_i^a ,
+\end{equation}
+for all real $z$ and each axis. In this section the argument $z$ is used without any preliminary projection. This is a nonnegative quadratic form by spectral expansion. For example, if the sum of the norms of the terms of a Hamiltonian meeting any given site is at most $J$ and each term meets at most $d_0$ sites, one may take $L=4Jd_0$. Indeed the double commutator with a term on $I$ costs at most $4\|H_I\|(\sum_{i\in I}|z_i|)^2$, and summation gives the claim. No such local norm estimate is assumed for the original dense spin glass.
+
+\begin{proposition}\label{pr:omitted}
+Under \eqref{eq:current}, with $x_h=2\pi |h|$ for $h\ne0$, one has
+\[
+ \big|C_h^{I,ac}-C_h^{P,ac}\big|
+ \le\frac{\operatorname{rank}(I-P)}{n}
+       \left(\frac{2}{x_h}+\frac{2L}{x_h^2}\right) .
+\]
+In particular a common subspace containing all but a vanishing fraction of the directions recovers the site averages at every fixed nonzero mode under a uniform bound in \eqref{eq:current}.
+\end{proposition}
+\begin{proof}
+Decompose $I-P$ into orthogonal unit vectors $z$. For the two collective marks $U=A^a(z),V=A^c(z)$ at one such vector, the endpoint jump of their kernel $k(t)$ has magnitude at most two since $[U,V]=\sum_i z_i^2[A_i^a,A_i^c]$. The total absolute integral of its second derivative is at most $L$ after the old tilt. Indeed in an eigenbasis of $X$ the integral of the positive coefficient at $(i,j)$ in the second derivative is
+$(p_i-p_j)(\log p_i-\log p_j)$ for eigenvalues $p_i,p_j$. Its sum against $|U_{ij}|^2$ is exactly the double commutator in \eqref{eq:current}, and likewise for $V$. Use Cauchy--Schwarz with these weights also over the tilt. The endpoint difference of $k'$ is bounded by the same integral. Two integrations by parts now give the estimate for a single unit vector. Sum and divide by $n$.
+\end{proof}
+
+For finitely many positive reserve matrices one can take the intersection of their spectral subspaces above a common positive threshold. The codimension is bounded by the sum of the individual codimensions. Thus a failure of the collective test in the presence of \eqref{eq:current} cannot be inferred solely from one small eigenvalue with a delocalized eigenvector. A positive fraction of missing directions, an unavailable common weight, or a failure to control the pressure along further insertions would require additional analysis.
+
+
+\section{Arbitrary one-site fields}\label{sec:large}
+
+We prove a stronger bound for spin systems. There is no uniform bound on the enforcing fields of a block close to the boundary of the spin ball, and \eqref{eq:current} can then fail. Moment bounds on the fields coming from other spins and the auxiliary qubits suffice.
+
+Use Pauli matrices $\sigma_i^a$ on $n$ qubits. Let $H_{\rm b}$ be an exponent on a separate space and consider
+\begin{align}
+ H=H_{\rm b}+\sum_i h_i\cdot\boldsymbol\sigma_i
+  +\frac12\sum_{ia,jb}J_{ia,jb}\sigma_i^a\sigma_j^b
+  +\sum_{ia}\sigma_i^a F_i^a.                          \label{eq:large}
+\end{align}
+Here $J$ is real symmetric with its diagonal site blocks zero and $F_i^a$ are Hermitian operators on the separate space. In $C^{P,ac}$ take the marks $\sigma_i^a$ or their translates by scalar constants. The translates have no effect at nonzero modes. All constants called numerical in this section are independent of the dimensions.
+
+\begin{theorem}\label{th:large}
+There is a numerical $c$ such that for every real orthogonal projection $P$ on the position space of \eqref{eq:large} and every nonzero integer $k$,
+\begin{equation}\label{eq:large-error}
+ |C_k^{I,ac}-C_k^{P,ac}|
+ \le c(1+L)\sqrt{\frac{\operatorname{rank}(I-P)}{n}},
+ \qquad L^2=\|J\|_{\op}^2+\frac1n\sum_{ia}\Tr X(F_i^a)^2 .
+\end{equation}
+There is no restriction on the vectors $h_i$. The estimate holds after any averaging with $L$ replaced by its mean. For auxiliary qubits of arbitrary gaps,
+\begin{equation}\label{eq:bath}
+ H_{\rm b}=\sum_\alpha \omega_\alpha Z_\alpha/2,\qquad
+ F_i^a=\sum_\alpha (U_{ia,\alpha}X_\alpha+V_{ia,\alpha}Y_\alpha)
+\end{equation}
+in the Pauli notation of \eqref{eq:mode}, one can use
+\[
+ L\le\|J\|_{\op}+c\big(1+\|U\|_{\op}^2+\|V\|_{\op}^2\big).
+\]
+In particular the estimates apply to the private-list limits with uniformly bounded coefficient matrix norms.
+\end{theorem}
+
+\begin{proof}
+We first work at fixed fields and omit scalar translates. For Hermitian $A,B$ write $c_k(A,B)$ for the Fourier coefficient \eqref{eq:kernel} and $p(A)=(\Tr X A^2)^{1/2}$. With $x=2\pi |k|$,
+\begin{equation}\label{eq:direct}
+ |c_k(A,B)|\le \frac2x p(A)p(B).
+\end{equation}
+Indeed the coefficient multiplying $A_{ij}B_{ji}$ in an eigenbasis is bounded in absolute value by $(p_i+p_j)/x$, where $p_i,p_j$ are eigenvalues of $X$. Use Cauchy--Schwarz and Hermiticity. Differentiation of the first mark and integration by parts give
+\begin{equation}\label{eq:ibp1}
+ |c_k(\mathrm i[H,A],B)|
+ \le |\Tr X[A,B]|+x|c_k(A,B)|.
+\end{equation}
+
+Let $z_\ell$, $1\le\ell\le r$, be an orthonormal basis of the range of $I-P$, assume $r>0$, and set $M=\sqrt{n/r}$. For a unit axis vector $a$ decompose
+\[
+ a\cdot\boldsymbol\sigma_i=T_i^a+U_i^a .
+\]
+If $|h_i|\le M$, use $T_i^a=a\cdot\boldsymbol\sigma_i$. Otherwise use for $T_i^a$ its longitudinal component along $h_i$. Thus the remaining $U_i^a$ can be written
+$\mathrm i[h_i\cdot\boldsymbol\sigma_i,Z_i^a]$ for a linear combination of the Pauli matrices of norm at most $1/(2M)$, by the Pauli commutator identity. Use $Z_i^a=0$ in the first case. The superscripts on $Z_i^a$ distinguish these matrices from the Pauli coordinates on the private qubits. For a site list $W_i$ put $W_\ell=\sum_i z_{\ell i}W_i$ when the index $\ell$ labels this basis. Then
+\begin{equation}\label{eq:decomp}
+ U_\ell^a=\mathrm i[H,Z_\ell^a]-R_\ell^a,\qquad
+ R_i^a=\mathrm i\left[\sum_b \sigma_i^b K_i^b,Z_i^a\right],
+ \quad K_i^b=F_i^b+\sum_{jc}J_{ib,jc}\sigma_j^c.
+\end{equation}
+In particular each $K_i^b$ commutes with the spin at $i$. Applying $J$ to the vector of the $\sigma_j^c$ in the Hilbert norm $p$ gives
+\begin{equation}\label{eq:local}
+ \sum_{ib}p(K_i^b)^2\le c n L^2 .
+\end{equation}
+The orthogonal projection in the site index is contractive in the sum of squared $p$ norms. Hence
+\[
+ \sum_\ell p(Z_\ell^a)^2\le n/(4M^2),\qquad
+ \sum_\ell p(R_\ell^a)^2\le c n L^2/M^2 .
+\]
+The sum for a site list of contractions is at most $n$. In particular for such a list $B_i$ supported on its own sites, \eqref{eq:direct}--\eqref{eq:decomp} and Cauchy--Schwarz show
+\[
+ \sum_\ell|c_k(U_\ell^a,B_\ell)|
+ \le r/M+c n(1+L)/M .
+\]
+The commutator in \eqref{eq:ibp1} contributes at most $1/M$ per vector since marks at different sites commute. The same estimate holds for a high transverse part in the second argument by reversing the frequency. It remains to bound the pairing of two $T$ lists.
+
+Write $D(W)=\Tr X[W,[W,H]]$. We claim
+\begin{equation}\label{eq:rank-D}
+ \sum_\ell D(T_\ell^a)\le c\big(Mr+L\sqrt{nr}+Lr\big).
+\end{equation}
+In the terms with both commutators at site $i$, the one-site field contributes at most $4M$ times $z_{\ell i}^2$ since the high longitudinal part commutes with the field. The remaining cost is bounded by
+$c z_{\ell i}^2\sum_b p(K_i^b)$. Sum over $\ell,i$ using
+$0\le\sum_\ell z_{\ell i}^2\le1$, its sum $r$, and \eqref{eq:local}. The cross terms involve only $J$. For each $\ell$ they are bounded by $\|J\|_{\op}$ times the sum of squared norms of
+$z_{\ell i}\mathrm i[T_i^a,\sigma_i^b]$ in the same Hilbert space. Indeed the two commutators on distinct sites commute with each other, and the entries of the resulting quadratic form are their scalar products up to a common sign. This costs at most $12\|J\|_{\op}$ per $\ell$. The claim follows.
+
+Two integrations by parts as in Proposition~\ref{pr:omitted} bound the sum of absolute values of the remaining coefficients by
+\[
+ \frac{2r}{x}+
+ \frac{2}{x^2}
+   \left(\sum_\ell D(T_\ell^a)\sum_\ell D(T_\ell^c)\right)^{1/2}.
+\]
+Combining the bounds and dividing by $n$ proves \eqref{eq:large-error}.
+
+For completeness we verify the bath estimate without assuming bounds on the number of private qubits. Put $K=1+\|U\|_{\op}^2+\|V\|_{\op}^2$, $W=\sum_{ia}(F_i^a)^2$, and $\alpha=1/(16K)$. Write $H_{\rm s}$ for the pure spin part of \eqref{eq:large}, and $X_0$ for the Gibbs state of $H_{\rm s}+H_{\rm b}$. We have
+\begin{equation}\label{eq:mgf}
+ \log\Tr\exp(\log X_0+\alpha W)\le c n .
+\end{equation}
+In fact $W\preceq 2(W_X+W_Y)$, the latter two sums of squares using the $U$ and $V$ terms separately. By monotonicity and convexity of log trace it suffices to bound the two log traces using $4\alpha W_X$ and $4\alpha W_Y$. For the former, Golden--Thompson bounds the trace by $\Tr X_0 e^{4\alpha W_X}$. The simultaneous $X$ coordinates on the auxiliary system have independent uniform signs in $X_0$ since its free auxiliary factors are diagonal in $Z$. With $G$ a standard real Gaussian vector in dimension $3n$ this gives
+\[
+ \E_\epsilon e^{4\alpha |U\epsilon|^2}
+ =\E_{G,\epsilon}e^{\sqrt{8\alpha}\,G^\top U\epsilon}
+ \le \E_G e^{4\alpha|U^\top G|^2}\le 2^{3n/2}.
+\]
+Use $\cosh x\le e^{x^2/2}$ and $8\alpha\|U\|_{\op}^2\le1/2$. The other term is identical.
+
+Let $T=\Tr X W$. By the Gibbs variational principle and \eqref{eq:mgf},
+\[
+ \alpha T-c n\le \Tr X(\log X-\log X_0)
+ \le \Tr X\sum_{ia}\sigma_i^a F_i^a \le \sqrt{3nT}.
+\]
+For the middle inequality the interaction expectation under $X_0$ is zero, so its inclusion cannot decrease the log trace. The displayed quadratic inequality gives $\sqrt{T/n}\le c K$, as asserted.
+\end{proof}
+
+
+\section{Testing two time frequencies on an interacting block}
+
+The preceding collective estimates also control a four-mark problem in a single interacting system. Products of two bilocal insertions need not factor. We give a positivity result at total frequency zero and a vanishing result at nonzero total frequency, using a fixed finite list of weak private qubits. The probes must be present before taking the thermodynamic limit. No assertion of continuity of a selected phase on removing all probes at once is needed.
+
+At each position let $Y_i^a$ be a real linear combination of the Pauli matrices and identity on that site, with coefficients bounded by one. For $n,m\in\mathbb Z$ put
+\[
+ P_{nm}^{ab}=\frac1N\sum_{i=1}^N
+   \int_{[0,1]^2} e^{2\pi\mathrm i(nu+mv)}
+            Y_i^a(u)Y_i^b(v)\,\dd u\,\dd v .
+\]
+The notation inside $\Gamma$ always means the normalized chronologically ordered trace, averaged afterwards under any law of the terminal parameters. In particular $\Gamma(P_{nm}^{ab}P_{rs}^{cd})$ uses one ordered trace of four marks and a single terminal parameter. The number $q=n+m$ is the total frequency of the first insertion. By cyclicity its expectation vanishes unless $q=0$, and $\Gamma P_{n,-n}^{ab}=C^{I,ab}_{-n}$.
+
+Add private qubits indexed by a finite list of pairs $(b,w)$, with an independent copy at every site, and with terms
+\begin{equation}\label{eq:one-probe}
+  \tfrac w2 Z_{i,b,w}+eY_i^b X_{i,b,w}.
+\end{equation}
+There are no other interactions with these qubits. Other than these terms the exponent may be any \eqref{eq:large} on $N$ sites, with $\E L$ bounded independently of $N$ at fixed list and $e$. It may additionally contain bounded on-site terms with other private systems, with a common norm bound at fixed list. Take limits with $N\to\infty$ first, then $e\downarrow0$ and the lists increasing, including successively all positive integer gaps at each of the required marks. Equivalently a diagonal choice with the errors below tending to zero suffices.
+
+\begin{theorem}\label{th:harmonic}
+In these successive limits,
+\begin{align}
+ \Gamma(P_{nm}^{ab}P_{rs}^{cd})&\longrightarrow0
+   &&\text{if }n+m\ne0,                                    \label{eq:off}\\
+ \liminf\Rea\big(\Gamma(P^2)-(\Gamma P)^2\big)&\ge0
+   &&\text{for every finite real linear combination }
+        P=\sum \alpha_{abn}P_{n,-n}^{ab}.                   \label{eq:psd}
+\end{align}
+The imaginary part of the expression inside the real part in \eqref{eq:psd} tends to zero. The same assertions allow bounded real weights in the site sums, and arbitrary mixtures of terminal systems satisfying the stated mean bound. No restriction on the real spin fields $h_i$ is imposed.
+\end{theorem}
+
+\begin{proof}
+We first give the extension of \eqref{eq:large-error} needed for the probes. For uniformly bounded local Hermitian marks $W_i$ on the spin and the finitely many private qubits, and any fixed nonzero $q$,
+\begin{equation}\label{eq:rankone}
+ \left|\,\frac1{N^2}\sum_{i,j}c_q(W_i,W'_j)\right|
+ \le C(1+L)/\sqrt N .
+\end{equation}
+Here $C$ may depend on the fixed local terms. To check this, use $z_i=N^{-1/2}$ and $r=1$ in the proof of Theorem~\ref{th:large}. On a high-field site decompose $W_i$ into its two diagonal spin blocks in the field basis and the two off-diagonal blocks. The latter are $\mathrm i[h_i\cdot\boldsymbol\sigma_i,Z_i]$ for a Hermitian $Z_i$ of norm at most $\|W_i\|/(2\sqrt N)$ by division by the two signed eigenvalue differences. On the other sites take the whole $W_i$ in the low part. The bounded local terms in \eqref{eq:decomp} then cost at most a constant times $\|Z_i\|$, and in \eqref{eq:rank-D} at most a constant times $z_i^2$. The outside fields $K_i^b$ still commute with the local marks. The cross terms use the scalar products of $\mathrm i[T_i,\sigma_i^b]$ as before. The bounds \eqref{eq:direct} and \eqref{eq:ibp1} apply unchanged, proving \eqref{eq:rankone}.
+
+First replace $e^{-2\pi\mathrm i m(u-v)}$ in
+$e^{2\pi\mathrm i q u} e^{-2\pi\mathrm i m(u-v)}$ by one of $G_w(u-v),H_w(u-v)$, possibly with a sign. Call the resulting insertion $P'$ and use the corresponding qubit of \eqref{eq:one-probe}. Define a Hermitian mark $W_i$ on that site to be $Y_i^a X_{i,b,w}$ for the even kernel, and $-Y_i^a Y_{i,b,w}$ for the odd kernel, where the last $Y_{i,b,w}$ denotes the Pauli coordinate on the private qubit. The mixed free kernel with the interaction's $X$ is then $H_w$. Write
+\[
+ V_q=N^{-1}\sum_i\int_0^1 e^{2\pi\mathrm i q u}W_i(u)\,\dd u .
+\]
+With analogous notation for a second insertion and with bounded constants at fixed tests,
+\begin{align}
+ \Gamma V_q&=e\Gamma P'+O(e^3),\nonumber\\
+ \Gamma(V_q\widetilde V_{q'})
+    &=e^2\Gamma(P'\widetilde P')+O(e^4+N^{-1}).
+                                                            \label{eq:readboth}
+\end{align}
+To prove this at two different sites, remove only their two indicated interactions, holding all other terms and the terminal parameters fixed. In the expansion of the numerator each indicated interaction must occur an odd number of times, by conjugation by its free $Z$. The first term uses one of each and has precisely the two stated kernels. The next terms cost $O(e^4)$ by trace H\"older. The denominator differs from one by $O(e^2)$ and is bounded away from zero for small $e$. Restoring the interactions in the spin word changes it by $O(e^2)$ by the same parity. At coincident sites the trivial bound costs $O(N^{-1})$ after averaging. The single-mark statement is the same argument with just one interaction. All these conclusions hold under the actual terminal law, without varying that law.
+
+If $q+q'\ne0$, time translation forces both joint expectations to vanish. Otherwise for $q\ne0$ the left side of the second identity is $O((1+\E L)/\sqrt N)$ by \eqref{eq:rankone}, since its time integral is exactly a nonzero Fourier coefficient. For $q=q'=0$ and identical Hermitian test lists, the real Duhamel variance of $N^{-1}\sum_i W_i$ is nonnegative, including after averaging over terminal parameters. This also holds for every fixed real linear combination. Subtracting the corresponding first moments in \eqref{eq:readboth} proves the two conclusions at the stated accuracy for the chosen kernels.
+
+Finally the real span of the $G_w$ at positive integer $w$ is dense among symmetric functions in $L^1(0,1)$, and that of $H_w$ is dense among imaginary antisymmetric functions. For the first assertion use the polynomials $\cosh(wz)$ in $\cosh z$ with $z=1/2-t$. To include the missing constant, one can use the odd $w$ alone, since their span contains $\cosh z$ times every polynomial in $\cosh^2z$ and $\cosh z$ is bounded away from zero. For the second use $\sinh z$ times polynomials in $\cosh z$, first approximating away from $z=0$. This approximates every required factor $e^{-2\pi\mathrm i m(u-v)}$. The error in all the ordered words is bounded by constants times the $L^1$ errors, by the normalized mark bounds. For each desired tolerance first fix finite linear combinations, then use sufficiently large lists and small $e$, and finally sufficiently large $N$. This proves \eqref{eq:off} and \eqref{eq:psd}.
+\end{proof}
+
+\section{A signed square under a new proposal}
+
+Here is an application of Theorem~\ref{th:harmonic} to a single perturbation, including when the old state is correlated. Take the system of the last section with two separate sets of full reserves $P=Q=I$ as in Theorem~\ref{th:collective}. Use the first set on a uniform real unit vector $v$ and the second on an independent one $w$, now on the \emph{same} $N$ sites. Let $F_{v,w}(\lambda)$ be the log trace with fixed terminal fields or a Gaussian recursion as before. In the recursion case take $\Gamma$ to use the original tilt. All old private qubits in \eqref{eq:one-probe} remain separate from the reserves. The following estimate does not use a product assumption.
+
+\begin{proposition}\label{pr:one}
+For fixed finite $K$ of zero static coefficient, the uniform upper estimate is
+\begin{align}
+ \E_{v,w}\big(F_{v,w}(\lambda)-F_{v,w}(0)\big)
+ &\le\frac{\lambda^2}2
+    \sum_{h\ne0}\sum_{a,b,c,d}
+      K_h^{ab}K_{-h}^{cd}\,
+      \Gamma(P_{h,-h}^{ac}P_{-h,h}^{bd})\nonumber\\
+ &\quad+\lambda^2 o(1)+O_K(|\lambda|^3).
+                                                     \label{eq:signed}
+\end{align}
+Here $o(1)$ is in the successive limits of Theorem~\ref{th:harmonic}, and the interval for $\lambda$ depends on the fixed filter and reserve weights. In particular for every $k\ne0$ and $a,c$ one can use filters for which the coefficient of $\lambda^2$ on the right is at most
+\[
+ -(\Gamma P_{k,-k}^{ac})^2+\eta+o(1)
+\]
+for any prescribed $\eta>0$, with the real part understood. At an independent product one has the two-sided calculation of Theorem~\ref{th:collective} instead.
+\end{proposition}
+
+\begin{proof}
+Write $R$ for the terminal ratio. The upper recursion bound from Theorem~\ref{th:collective} is at most $\widehat{\E}(R-1)$, with equality of the linearizations at $R=1$. The linear coefficient averages to zero over the two independent centered directions. The moment estimate for the expansion of order $j$ applies unchanged. In the squared absolute value there are $2j$ marks involving $v$ and $2j$ involving $w$. Their contractions may now interlace, but the row and column argument allows any order in the same word. In particular the tail from order three is $O_K(|\lambda|^3)$.
+
+For a finite Fourier sum, averaging the two copies of each vector by their covariance $I/N$ gives the terms
+\[
+ K_h^{ab}K_l^{cd}
+     \Gamma(P_{h,l}^{ac}P_{-h,-l}^{bd}).
+\]
+The only terms surviving by \eqref{eq:off} have $l=-h$. Approximate a general fixed filter in $L^2$ by finite Fourier sums. Before using \eqref{eq:off} the four time integrals and the norm bounds on the site marks control the error by the $L^1$ errors times the sums of the $L^1$ norms. After \eqref{eq:off} use Cauchy--Schwarz on the Fourier sequences. This gives \eqref{eq:signed}.
+
+For the last assertion take $K_k=e_a e_c^{\topT}$ and $K_{-k}=-e_c e_a^{\topT}$ with the other coefficients small as in Lemma~\ref{le:filter}, reversing the signs of the frequency indices in that lemma if needed. The two leading terms coincide by interchanging the times in a bilocal insertion. They give $-\Gamma((P_{k,-k}^{ac})^2)$ after division by two. Apply \eqref{eq:psd} and bound the tails as in Corollary~\ref{co:entry}.
+\end{proof}
+
+In \eqref{eq:signed} the sign of the square is important. A positive square in place of the negative one would need an upper bound on the ordered variance, which Theorem~\ref{th:harmonic} does not give. The negative square can be combined with a linear test on a separate free qubit as in Corollary~\ref{co:entry}. Neither test supplies the required reserves at a pressure contact. Controlling the fraction of unavailable directions in old blocks, preserving the tests for later insertions and comparing with the corresponding lower estimate for the upper pressure are separate questions.
+
+
+\section{Omitting a small subspace from a four-mark test}
+
+The bound in Theorem~\ref{th:large} has an extension to ordered four-mark expressions. It applies, for example, if a sublinear number of directions in a family of orthogonal proposals are no longer free. Here no empirical concentration hypothesis, weak probes or independence of spatial blocks are required.
+
+For a real orthogonal projection $P$ write $P_{nm}^{ab}(P)$ for the bilocal insertion in the preceding section with the sum over $i$ replaced by
+$\sum_{ij}P_{ij}Y_i^a(u)Y_j^b(v)$, still divided by $N$. Thus $P_{nm}^{ab}(I)=P_{nm}^{ab}$. We work with the Hamiltonians in Theorem~\ref{th:large}, allowing the bounded local terms used in Theorem~\ref{th:harmonic}. Assume $\E L$ uniformly bounded. The site marks are real linear combinations of the spin and identity at their own site with uniformly bounded coefficients.
+
+\begin{theorem}\label{th:omit4}
+For arbitrary real orthogonal projections $P,Q$ on the site indices, if $\operatorname{rank}P=o(N)$ and $n\ne0$, then
+\begin{equation}\label{eq:omit4}
+ \Gamma\big(P_{nm}^{ab}(P)P_{kl}^{cd}(Q)\big)=o(1)
+\end{equation}
+for every fixed $m,k,l$. It suffices that either frequency of the first bilocal be nonzero. Consequently in Proposition~\ref{pr:one} one may use independent spherical directions in two subspaces of codimension $o(N)$ in place of the full spaces, if the needed channel weights are available there. In this assertion the spherical directions in each subspace are of norm one.
+\end{theorem}
+
+\begin{proof}
+We give the estimates at fixed terminal fields with $L$ bounded. For the averaged assertion restrict first to a large fixed bound and use the uniform word bound below on its complement.
+
+Choose real orthonormal bases $z_\alpha$ and $y_\beta$ for the ranges of $P$ and $Q$. For four lists of local marks use $U_\alpha=\sum_i z_{\alpha i}U_i$, $V_\alpha=\sum_i z_{\alpha i}V_i$, $B_\beta=\sum_i y_{\beta i}B_i$ and $E_\beta=\sum_i y_{\beta i} E_i$. The ordered traces to be estimated, before the time integrations, pair $U_\alpha,V_\alpha$ and $B_\beta,E_\beta$ and sum over $\alpha,\beta$, divided by $N^2$. We may assume the local marks are contractions by a constant rescaling.
+
+\smallskip\noindent
+\emph{Step 1. Bounds on the simplex.}
+For each list both the row and the column operators have norm at most $\sqrt N$. The norm bound remains under a common real-time translation of the list by
+$\tau_t(W)=e^{\mathrm i tH}W e^{-\mathrm i tH}$.
+The row and column argument of Theorem~\ref{th:collective} therefore bounds the absolute value of the normalized sum of traces by one on each ordered simplex, including all imaginary translates of the gaps with total imaginary part zero. This uses no commutation of the two different lists.
+
+We need a smallness version of that assertion. Suppose that in the first slot a list $D_\alpha$ has row and column norms at most $c\sqrt N$ for a fixed $c$ and
+\[
+ \frac1N\sum_\alpha\big(\Tr X D_\alpha^*D_\alpha+
+                              \Tr X D_\alpha D_\alpha^*\big)\le\epsilon .
+\]
+Whenever a gap of length $b>0$ touches that slot the sum is bounded by $C\epsilon^{b/2}$ for $\epsilon\le1$. Indeed at the vertex with that gap of length one take the first list adjacent to $X$, and apply Cauchy--Schwarz to its index and the Hilbert--Schmidt inner product with $X^{1/2}$. The other three lists have row or column bound $N^{3/2}$ after contracting the $\beta$ pair and retaining the free $\alpha$ index. This follows by using the row and column operators in order as in Theorem~\ref{th:collective}. The vertex bound is therefore $C\sqrt\epsilon$, also with arbitrary imaginary gap translates. Interpolate between that vertex and its opposite face. If the first slot is a sum or integral of uniformly bounded translated lists, the same assertion applies using the row and column norms of the resulting list.
+
+\smallskip\noindent
+\emph{Step 2. Low and high parts.}
+If $r=\operatorname{rank}P$ is positive take $M=\sqrt{N/r}$. Split $U_i=T_i+U_i^\perp$ as in Theorem~\ref{th:large}, absorbing the scalar term into $T_i$. For the low and longitudinal part, \eqref{eq:rank-D} gives
+\[
+ \frac1N\sum_\alpha\Tr X[T_\alpha,[T_\alpha,H]]=o(1).
+\]
+At every bounded real time $t$ the difference $\tau_t(T_\alpha)-T_\alpha$ has the smallness property of Step 1, uniformly on bounded intervals. To see this in the spectral sum use
+\[
+ 2(1-\cos(tu))\le c_T u\tanh(u/2)\qquad(|t|\le T,\ u\in\R).
+\]
+Multiplying by $p_i+p_j$ for $u=\log(p_i/p_j)$ gives the double commutator weights. The inequality follows by the quadratic bound at zero and the linear growth on the right at infinity.
+
+For the high transverse part set $\delta=M^{-1/2}$. We claim that
+\[
+ D_\alpha=\delta^{-1}\int_0^\delta
+                 \tau_t(U_\alpha^\perp)\,\dd t
+\]
+has the same smallness property. In fact, by \eqref{eq:decomp},
+\[
+ D_\alpha=\frac{\tau_\delta(Z_\alpha)-Z_\alpha}{\delta}
+     -\delta^{-1}\int_0^\delta\tau_t(R_\alpha)\,\dd t .
+\]
+Time invariance of $X$ and the summed squared estimates following \eqref{eq:local} give an upper bound $C((\delta M)^{-2}+(1+L^2)/M^2)$ for the smallness parameter. The row and column bounds use the average of the original $U_\alpha^\perp$ translates, so no operator norm estimate on the fields $F_i^a$ is used here.
+
+\smallskip\noindent
+\emph{Step 3. Varying a single time.}
+Fix distinct times of the other three marks in the open circle. Between consecutive fixed times let $f(u)$ denote the normalized sum of traces with first time $u$, keeping the order in that interval. We can also split the interval at the time origin. This is analytic in the strip over the interval and bounded up to its two boundaries as in Step 1. The value $f(u+\mathrm i t)$ translates the first mark by the real time $t$ or $-t$, according to the time convention. Either sign gives the estimates of Step 2. In the interior, replacing $f(u)$ by its average on $u+\mathrm i[0,\delta]$ costs $o(1)$ by the Cauchy derivative bound on any disk inside the strip. The high transverse contribution to this average tends to zero by Steps 1 and 2. Thus it tends to zero at each interior point.
+
+For the low part the difference $f(u+\mathrm i t)-f(u)$ tends to zero uniformly on the closed interval and $|t|\le1$, since at least one adjacent gap is at least half the interval length. At the endpoints use the one-sided ordered values. The derivative with respect to $u$ of $\int_0^1 f(u+\mathrm i t)\,\dd t$ is $(f(u+\mathrm i)-f(u))/\mathrm i$ in the interior. This proves that the oscillation of the low part on the closed interval tends to zero.
+
+\smallskip\noindent
+\emph{Step 4. Ties.}
+At a tie with $V_\alpha$, interchanging the two marks in the low part costs $O(r/N)$ since
+$\sum_\alpha[T_\alpha,V_\alpha]=\sum_iP_{ii}[T_i,V_i]$ has norm at most $2r$. At a tie with the other pair, for example with $B_\beta$, use
+\[
+ K_{\alpha\beta}=[T_\alpha,B_\beta]
+   =\sum_i z_{\alpha i}y_{\beta i}[T_i,B_i] .
+\]
+As a matrix of operators from the $\beta$ space to the $\alpha$ space its norm is at most two, by factorization through a diagonal operator matrix. The transpose has the same bound by the corresponding factorization. As one row or column with the joint index $(\alpha,\beta)$ it has norm at most $2\sqrt N$, by projecting the list of local commutators embedded on the diagonal of the product index space. At a simplex vertex with only one gap of length one, the contraction of $K_{\alpha\beta}$ with $V_\alpha,E_\beta$ is consequently bounded by $2N^{3/2}$ before normalization. If $K$ is in the middle use the operator matrix bound, and if it is at either end use the joint row or column bound. Imaginary powers in the gaps are unitary. Interpolation again gives the estimate at all real gap lengths. This tie thus costs $O(N^{-1/2})$ after normalization. Cyclicity identifies the endpoint values across the time origin.
+
+It follows that the low part differs from a constant in $u$ by $o(1)$ for the chosen other times. That constant integrates to zero against $e^{2\pi\mathrm i n u}$. The high part tends to zero away from the ties and all sums are bounded, so dominated convergence gives \eqref{eq:omit4}. Interchanging the two marks gives the assertion for a nonzero second frequency.
+
+For the last assertion of the theorem the spherical covariance of a unit vector on the retained subspace is its projection divided by its rank. The moment bound of Proposition~\ref{pr:one} changes by at most a factor $(N/(N-o(N)))^{2j}$ at order $j$, which is harmless on a smaller fixed interval. In the quadratic coefficient expand each retained projection as the identity minus its omitted projection. For each finite Fourier truncation every error term vanishes by \eqref{eq:omit4}, since $K_0=0$. Step 1 supplies the same uniform bound needed for the time-kernel approximation, and the rank normalization tends to the original one. This proves the result.
+\end{proof}
+
+
+\section{Two-sided expansion and entropy cost of repeated proposals}
+
+We improve the estimate in Proposition~\ref{pr:one}. We continue to use the indicated boundedness of $\E L$ at fixed list and $e$. The order of the limits is unchanged.
+
+\begin{theorem}\label{th:two}
+The inequality in \eqref{eq:signed} may be replaced by equality with the same error convention. This holds also on the subspaces in Theorem~\ref{th:omit4}. In particular one may use it at successive steps from two independent random orthonormal frames, for $o(N)$ insertions, provided that the remaining old systems satisfy the uniform hypotheses above.
+\end{theorem}
+\begin{proof}
+We use the spatial matrix $M_k=(C_{ij,k}^{ab})_{i,j=1}^N$ at fixed terminal fields for two specified marks, $k\ne0$. For bounded local terms as above, with constants allowed to depend on them and on the bounds for the marks, we have
+\begin{equation}\label{eq:spatial}
+ \|M_k\|_{\op}\le C(1+L)\sqrt N,\qquad
+ \|M_k\|_1\le C N/(2\pi |k|),
+\end{equation}
+where $\|\cdot\|_1$ denotes the sum of singular values. For the first assertion take any two real unit vectors as coefficients of the two lists of marks. Repeat the rank-one argument of Theorem~\ref{th:large}, using a different unit vector for each list. The endpoint commutator bound still follows since $\sum_i|v_i w_i|\le1$. All the other estimates are separate bounds on the two lists followed by Cauchy--Schwarz. The matrix is real, so this bounds its operator norm. For the second assertion expand in the eigenbasis as in \eqref{eq:direct}. Each term is an outer product of vectors of matrix elements, one entry per site, with coefficient bounded by $(p_i+p_j)/(2\pi |k|)$ for the two eigenvalue indices $i,j$. Use the trace norm of the outer product and sum by Cauchy--Schwarz with these weights. The sum of the weighted squared lengths on each side is bounded by $C N/(2\pi|k|)$ using the local norm bounds. In particular $\|M_k\|_{\HS}^2\le C(1+L)N^{3/2}/(2\pi|k|)$.
+
+The first coefficient $a_1$ of the terminal ratio is a sum over entries and frequencies of bilinear forms of these matrices between the two random directions, weighted by $K_k^{ab}$. For two independent spherical directions on subspaces of dimensions at least $N/2$, the expected square of the absolute value of one bilinear form is at most $4\|M_k\|_{\HS}^2/N^2$. Each fixed filter satisfies $\sum_{k\ne0}\|K_k\|_{\rm F}|k|^{-1/2}<\infty$ by \eqref{eq:mode}. We conclude that
+\[
+ \widehat{\E}\E_{v,w}|a_1|^2\le C_K(1+\widehat{\E}L)/\sqrt N.
+\]
+Pass to any fixed private-list limits using the uniform bounds \eqref{eq:spatial}. In this calculation the old Hamiltonian in the pairing limit is independent of the new directions. In particular, if old rotations have been performed already, only the unused lists are resolved in the new directions. The pairing formula on them depends just on their original remaining covariance.
+
+As in the proof of Theorem~\ref{th:collective}, the Gibbs trial now gives
+$\log R\ge\lambda a_1-C\lambda^2 L_0$ with a nonnegative $L_0$ of uniformly bounded second moment. The loss is the same sum of estimates on the second list amplitudes, and the linear term no longer vanishes at fixed directions. For the second moment of $L_0$ use the spherical contraction estimate with the reduced dimension, as in Theorem~\ref{th:omit4}. In the joint expectation of the old tilt and the two vectors,
+\[
+ \E|R-1|^2\le o(1)\lambda^2+C\lambda^4 .
+\]
+On $|R-1|\le1/2$ this also bounds $\E(R-1-\log R)$ up to a factor two, with the indicator included. On the complement use
+\[
+ R-1-\log R\le |R-1-\lambda a_1|+C\lambda^2 L_0 .
+\]
+Its contribution is at most $C\lambda^2(o(1)|\lambda|+C\lambda^2)$ by Cauchy--Schwarz and the ratio expansion from Proposition~\ref{pr:one}. Thus the two recursion bounds used in that proposition yield equality up to the asserted error. For successive insertions each next pair of directions is conditionally independent and uniform on the two remaining subspaces. When only $o(N)$ directions are used, Theorem~\ref{th:omit4} applies to the quadratic term at each step. Uniformity for all such steps follows by applying these estimates to any sequence of steps.
+\end{proof}
+
+A sparse family of these rotations has an entropy estimate even though taking the norm of the change of exponent can be expensive. We state it at the ordinary trace, with no assumptions on interaction norms, external fields or thermal concentration.
+
+\begin{proposition}\label{pr:cost}
+In a system with the full reserves of Proposition~\ref{pr:one}, draw two independent real orthonormal frames of length $j\le N/2$, uniformly by successive spherical sampling. For each new pair use \eqref{eq:realize}, with the same finite filter throughout, on the two corresponding directions. At finite auxiliary multiplicity use the initial and final exponents on the same lists and call their Gibbs states $\rho_0,\rho_j$. For a sufficiently small interval of $\lambda$ depending on the filter and positive weights,
+\begin{equation}\label{eq:entropy}
+ \limsup_{\text{multiplicity}\to\infty}
+     \E\Tr \rho_j(\log\rho_j-\log\rho_0)\le C j\lambda^2 .
+\end{equation}
+The constant is uniform in $N$ and in the initial spin exponent. At fixed frames one realizes the untouched part of the reserves by completing those frames to orthonormal bases. The expectation in \eqref{eq:entropy} is over the two frames.
+\end{proposition}
+\begin{proof}
+At finite multiplicity let $V$ be the change of exponent, $H_0$ the original one and $f(a)=\log\Tr\exp(H_0+aV)$. Convexity gives
+\[
+ \Tr \rho_j(\log\rho_j-\log\rho_0)
+   =f'(1)-f(1)+f(0)\le f(2)-2f(1)+f(0).
+\]
+We bound the expectations of the two differences with $f(0)$ in the pairing limit. For fixed $N$ convergence can be taken under the frame expectation since the pairing estimates are uniform on the compact frame spaces at that size.
+
+For the lower bound on $f(1)-f(0)$ use the Gibbs trial at $H_0$. After taking the auxiliary limit, each linear variation averages to zero since its two directions are centered and independent and the old spin words do not depend on the frames. The loss from the second amplitude of each list is bounded by $C\lambda^2$ in expectation, exactly as in the one-step estimate with the old thermal second moment of that mark. The mean of this moment over a uniform direction is the site average and is bounded by the squared mark norm. This yields the desired lower bound $-Cj\lambda^2$.
+
+For $f(2)-f(0)$ use successive insertions in the pairing limit, now with twice the change of exponent. Besides the cross coefficient $2\lambda K$, the second list at a summand of gap $\omega$ has squared amplitude multiplied by
+\[
+ (2\xi)^2+(2\sqrt{1-\xi^2}-1)^2=1+4(1-\sqrt{1-\xi^2}).
+\]
+Thus each step also has an additional marginal pair of size $O(\lambda^2)$ on the second direction with kernel $G_\omega$. Its expected ratio is bounded by $1+C\lambda^2$ uniformly, conditionally on the preceding proposals. To verify this directly, a total of $h$ new pairs gives $2h$ occurrences of the two directions. Odd occurrences vanish by symmetry. For even counts the two spherical pairing numbers have product at most $(2h-1)!!$, since these are among all pairings. The row and column argument bounds the averaged absolute contribution after taking the direction expectation inside each integrated word by
+\[
+ \frac{(2h-1)!!}{h!}
+      \left(C(|\lambda|+\lambda^2)\right)^h ,
+\]
+with the change of dimension absorbed using $N/(N-j)\le2$. At $h=1$ the cross contribution vanishes, leaving $O(\lambda^2)$. For $h\ge2$ sum the displayed estimates on a small fixed interval. The logarithm of the ratio is bounded above by the ratio minus one. Summing over $j$ gives the upper bound $C j\lambda^2$ and proves \eqref{eq:entropy}.
+\end{proof}
+
+In \eqref{eq:entropy} the initial realization at finite multiplicity may depend on the frames, while its limiting spin and field words depend only on the original covariance. No relation between the probability of an arbitrary event in a perturbed state and that in the old state is asserted beyond the stated entropy estimate.
+
+\section{Reading fixed Gaussian private lists directly}
+
+There is a variant of Theorem~\ref{th:harmonic} in which one need not take the strength of a private probe to zero. It is useful when a common positive diagonal reserve is already present for the required gaps. Keep a portion of this reserve independent on the sites. In the pairing limit one only needs its weight, which may be fixed and small. No additional perturbation of the system or its terminal law is necessary.
+
+Replace each indicated probe in \eqref{eq:one-probe} by a private list at that gap, with exponent
+\[
+ \frac w2\sum_{j=1}^M Z_{ij}+d_{b,w}Y_i^b B_i^x,
+ \qquad
+ B_i^x=\frac1{\sqrt M}\sum_{j=1}^M X_{ij},\qquad
+ B_i^y=\frac1{\sqrt M}\sum_{j=1}^M Y_{ij},
+\]
+where the superscripts $x,y$ on $B$ specify the Pauli coordinates of the private list, and $d_{b,w}>0$. Indices $b,w$ on these private qubits are suppressed. Lists are independent from all other terms except for the displayed interactions. As before, the law of the terminal parameters is arbitrary subject to the bound on $\E L$. Take $M\to\infty$ at each fixed $N$. The lists used for reading are distinct from any channels being rotated.
+
+\begin{theorem}\label{th:read}
+With these hypotheses, the conclusions of Theorem~\ref{th:harmonic} hold on increasing lists of gaps, taking $N\to\infty$ at fixed list first. It suffices to have available each fixed integer gap and axis eventually with $d_{b,w}$ bounded above and away from zero for that gap and axis, with no uniform lower bound in the gap. Consequently the same replacement of the weak probes is possible in Proposition~\ref{pr:one} and Theorem~\ref{th:two}.
+\end{theorem}
+
+\begin{proof}
+Write $B_i$ for one chosen coordinate $B_i^x$ or $B_i^y$ and $d$ for its interaction amplitude. With $p$ as in \eqref{eq:direct}, for a fixed reading list all moments of any single $B_i$ are uniformly bounded at every multiplicity, independently of the fields and of the other lists. Indeed, remove its one interaction and expand the ordered trace of an even power $B_i^{2r}$ in that interaction. An odd occurrence count at any private index vanishes by conjugation by the corresponding $Z$. Pair counting and trace H\"older as in Theorem~\ref{th:formula} bound the absolute sum by
+\[
+ \sum_{j\ge0}
+    \frac{(2j+2r-1)!!}{(2j)!}
+           (|d|\|Y_i^b\|)^{2j}<\infty .
+\]
+The ratio in the denominator is at least one by the product Gibbs trial.
+
+Use $W_i=Y_i^a B_i^x$ or $W_i=-Y_i^a B_i^y$, according to the desired kernel. Let $V_q$ and $P'$ be as in the proof of Theorem~\ref{th:harmonic}. In the pairing limit one has
+\begin{align*}
+ \Gamma V_q&=d\,\Gamma P',\\
+ \Gamma(V_q\widetilde V_{q'})
+    &=d\widetilde d\,\Gamma(P'\widetilde P')+O(N^{-1}).
+\end{align*}
+In fact each marked $B_i$ must pair either with a private interaction in the same list, yielding exactly the kernel with coefficient $d$, or with the other marked coordinate in the same list at the same site. The latter terms cost $O(N^{-1})$. The former terms leave the original ordered spin words including all unmarked pairs. The argument by expansion and passage to the limit with marked coordinates is justified by the same summable bounds just used, expanding in the at most two indicated lists. In particular no subtraction or extrapolation at zero weight is involved. The zero-frequency Duhamel positivity argument is unchanged.
+
+We verify the required nonzero-frequency vanishing. At finite multiplicity replace each $B_i$ in the reading mark by $f_R(B_i)=R\sin(B_i/R)$ for $R\ge1$. The resulting error in $p$ is $O(R^{-2})$ by $|s-f_R(s)|\le |s|^3/(6R^2)$ and the sixth moment bound. By the triangle inequality, the same is true of the site averages, and \eqref{eq:direct} controls the error of their nonzero-frequency coefficients. It thus suffices to obtain \eqref{eq:rankone} for the truncated marks, with constants depending on $R$ and the fixed reading list, uniformly in $M$.
+
+Here are details for the additional local terms in that estimate. Put $H_i^0=(w/2)\sum_j Z_{ij}$. Then
+\[
+ p([H_i^0,B_i])\le C_w,\qquad
+ \|[B_i,[H_i^0,B_i]]\|\le 2w,\qquad
+ \|[B_i^x,B_i^y]\|\le2 ,
+\]
+where in these bounds $p(A)^2=\Tr XA^*A$ for a general matrix $A$. The first assertion follows from the second moment estimate on the other coordinate. Differentiating $e^{\mathrm i tB_i}$ gives
+\[
+ p([H_i^0,e^{\mathrm i t B_i}])
+ \le |t|p([H_i^0,B_i])+w t^2 .
+\]
+Unitary left multiplication preserves $p$. In the integral formula the operators\[e^{-\mathrm i sB_i}[H_i^0,B_i]e^{\mathrm i sB_i}\]differ from $[H_i^0,B_i]$ in operator norm by at most $2w|s|$. Thus $p([H_i^0,f_R(B_i)])$ and $\|[B_i^x,f_R(B_i)]\|$ are uniformly bounded. A truncated mark on a site or its low or high spin component has the form $D_i f_R(B_i)$, with a bounded spin matrix $D_i$. For the high-field inverse commutator used in \eqref{eq:decomp} the spin factor instead has norm $O(N^{-1/2})$. In all cases,
+\[
+ p([H_i^0+dY_i^b B_i^x,D_i f_R(B_i)])
+ \le C_R\|D_i\| .
+\]
+For the interaction use $B_i^x f_R(B_i)=f_R(B_i) B_i^x+[B_i^x,f_R(B_i)]$ and the second moment bound. The other private lists at that site couple only through the spin and have the same bounds without the last commutator. This proves the required bounds on the high-field remainders. In \eqref{eq:rank-D} the terms with both commutators at this site cost at most a constant times $z_i^2$, by Cauchy--Schwarz for the expectation of the product of the bounded low mark and its commutator. No cross term between sites arises from these interactions. The external $F_i^a$ in this argument exclude the reading lists, and commute with the truncated marks. These facts prove \eqref{eq:rankone} as claimed. One now passes to the pairing limit, sends $N$ to infinity and then $R$ to infinity.
+
+For each fixed finite set of reading kernels divide the two identities by the corresponding amplitude factors. The approximation by the integer gaps in Theorem~\ref{th:harmonic} then gives the result. The nonzero-frequency spatial estimates needed for Theorem~\ref{th:two} and the omitted directions use only the spin marks. For these estimates all reading interactions can be included in the external $F_i^a$ using the same moment bounds at fixed list. Scalar spin components of the coupling enter $H_{\rm b}$, which is arbitrary in \eqref{eq:large}.
+\end{proof}
+
+This argument uses the diagonal lists at every site for fixed gaps, with no lower bound needed across different gaps. It leaves open whether such lists and the rotating reserves can be maintained at the optimizing blocks in a comparison.
+
+\section{A comparison using fields on the upper classical tags}
+
+We give a conditional application to the sparse comparison. The hypotheses below include an inequality for every partial history of a test, with the upper classical fields free to vary. The resulting comparison requires no variance hypothesis for the classical tags on the lower side. The assumptions on which histories are legal remain substantive.
+
+At each site use the classical tags $T_{id}=\pm1$ of \textup{[\BookPlace{P191-s1}{P191}, Section 1]}. For clarity, each has its own qubit of gap $w$, a field $z_{id}T_{id}$ and a term
+\[
+ e\ind_{\{T_{id}=1\}}
+    \big((u\cdot Y_i) X_{id}+(v\cdot Y_i) Y_{id}^{\rm aux}\big).
+\]
+Here $Y_i$ is the list of real Pauli marks with the identity appended, $u,v$ are arbitrary fixed real vectors, and $X_{id},Y_{id}^{\rm aux}$ denote the first two coordinates of the private qubit. The coupling $e$ is common. Take increasing finite lists containing eventually the rational $u,v$ and nonnegative integer gaps, with $e\downarrow0$. All limits in $N$ are taken at fixed list, $e$ and field charge parameter $\delta>0$ first. The latter may decrease to zero with the lists, and $\delta\le1$. The weak probes of Theorem~\ref{th:harmonic} can be included separately, with the indicated limits, or one may use Theorem~\ref{th:read}. None of the rotations changes a classical tag coupling.
+
+Write $f_j^*(z)$ for the upper ordinary log trace at the fixed spin fields and upper tag fields $z$ after $j$ proposed rotations. Write $f_j(y)$ for the lower recursion at fixed spin fields, with lower tag fields $y$, possibly including also other bounded observables in the field list. Lower systems are indexed by a phase, with a bar denoting phase average. Let
+\[
+ R_j=\inf_y\{f_j(y)+\|y\|^2/(2\delta)\},
+ \quad y_j=\arg\min_y\{f_j(y)+\|y\|^2/(2\delta)\},
+ \qquad z_0=\delta\nabla f_0^*(z_0).
+\]
+The lower minimizer exists and is unique by strong convexity. The upper equation is an assumption. The fields enter linearly in the exponents. Free normalizations of auxiliary systems can be removed throughout.
+
+Use two sorts of histories. The first consists of successive proposals as in Theorem~\ref{th:two} with a fixed filter $K$. The second uses one uniform direction in the remaining spin subspace and a fresh independent reference system at every proposal. It has a single $X$ mark on a qubit with positive gap and a private list of small fixed weight for each summand of the chosen filter. These weights are fixed so its specified diagonal Fourier entry is positive as in Corollary~\ref{co:entry}. The second system has no varying fields and its full log trace at the product point is subtracted. The reference is the same in upper and lower systems and phases. This test uses Theorem~\ref{th:collective} conditionally on the previous proposals, with a uniform independent sign for the single reference mark. It permits both signs of the linear response. Its quadratic coefficient uses the original spatially averaged kernel of the current spin system, up to $o(1)$ by Theorem~\ref{th:large} and the factor from the dimension of the available subspace.
+
+\begin{theorem}\label{th:comparison}
+Suppose the original upper thermal kernel $C_*^{(N)}$ tends to $C_*$ and the original lower kernels $C^{(N)}$ tend in law to $C$, in $L^2$ in the ordered limits. Use a fixed list of spin axes for these kernels. The original fields are $z_0,y_0$. Suppose the following are possible for every fixed test of either sort above and all sufficiently small nonzero $\lambda$.
+\begin{enumerate}
+\item There are $m=o(N)$ successive proposals on common available reserves as above, $m\ge1$. The initial subspace codimensions are $o(N)$, and the reserve weights can be chosen fixed for that test, independently of the increasing tag and probe lists. The bounds on the systems in the preceding theorems hold uniformly at fixed lists through the histories at the indicated fields, including the lower minimizers. Spin marks can be uniformly bounded translates of the indicated axes. The original tag fields have absolute values at most one.
+\item For every $0\le j\le m$ and every $\|z-z_0\|_\infty\le1$ the following inequality holds for each history:
+\begin{align}
+ f_j^*(z)-f_0^*(z_0)
+  -\frac{\|z\|^2-\|z_0\|^2}{2\delta}
+  -\overline{R_j-R_0}\le B_N ,                         \label{eq:fusion}
+\end{align}
+where $B_N\ge0$ and $B_N/(m\lambda^2)\to0$ in the ordered limits. In particular we assume $B_N=o(N)$ at each fixed list.
+\end{enumerate}
+Then $C_k=C_{*,k}$ almost surely for every $k\ne0$. Thus under the order assumption \eqref{eq:order} and $0\preceq Q(u)\preceq C_0$, an inequality $H_*-\E H>0$ is impossible.
+\end{theorem}
+
+\begin{proof}
+We write $\E_{\rm dir}$ for the expectation over the proposal directions. We begin with estimates uniform in the list at fixed $K$, amplitudes and allowed $\lambda$. For each $j$ and fixed initial fields,
+\begin{align}
+ \E_{\rm dir}( f_j(y_0)-f_0(y_0))&\le C j\lambda^2,
+ &\E_{\rm dir}( f_j^*(z_0)-f_0^*(z_0))&\ge -C j\lambda^2 .
+                                                        \label{eq:increments}
+\end{align}
+The first bound follows by telescoping the upper recursion bound with the ratio series, as in Proposition~\ref{pr:one}. The first coefficient averages to zero by the sign symmetry of each proposal and all higher orders are bounded by the spherical moment estimate. For the second use the old Gibbs trial on the initial system with all lists resolved in the chosen frames, as in Proposition~\ref{pr:cost}. Both arguments apply to the single reference as well. An initial proper subspace of dimension at least $N/2$ changes the constants by a bounded factor.
+
+On the lower side the same trial and convexity give
+\begin{equation}\label{eq:movemin}
+ \E_{\rm dir}\|y_j-y_0\|^2\le C\delta j\lambda^2.
+\end{equation}
+Indeed the recursion, as a function of the full perturbing exponent, is convex by the increasing convex log moment maps and convexity of log trace. Its supporting affine function at the old system gives the old tilted expectation of the joint change in the exponent. At finite auxiliary multiplicity use the change of amplitudes on the same lists, then pass to the pairing limit. The term linear in $y_j-y_0$ cancels the first-order change of the quadratic penalty by stationarity. The remaining amplitude term is a sum of the old tilted interaction means from the Gibbs trial in \eqref{eq:increments}, with expectation bounded below by $-Cj\lambda^2$. This gives
+\[
+ \E_{\rm dir}(R_j-R_0)
+ \ge -Cj\lambda^2+(2\delta)^{-1}\E_{\rm dir}\|y_j-y_0\|^2.
+\]
+For the upper bound use $y_0$ as trial and \eqref{eq:increments}. The tangent argument does not require independence of $y_j$ and the directions. The pairing limit may be taken for each history, since the fields are finite at fixed size and the original tilted derivatives converge by the marked expansion. This proves \eqref{eq:movemin}. In particular the original and new vector of tag expectations differ in expected squared norm by at most $Cj\lambda^2/\delta$, by the equations for the lower minimizers.
+
+For the upper system put
+\[
+ D_j=B_N+\overline{R_j-R_0}-(f_j^*(z_0)-f_0^*(z_0)).
+\]
+It is nonnegative by \eqref{eq:fusion} and $\E_{\rm dir}D_j\le B_N+Cj\lambda^2$ by \eqref{eq:increments}. For any one tag type, deterministic real weights $|a_i|\le1$, and $|t|\le1$, vary just that field by $t a_i$ in \eqref{eq:fusion}. Because these tags commute with the whole exponent one obtains
+\[
+ \log\Gamma_j^*\exp\left(t\sum_i a_i(T_{id}-\Gamma_0^* T_{id})\right)
+ \le D_j+Nt^2/(2\delta).
+\]
+Here $\Gamma_j^*$ uses $z_0$ throughout. At fixed list, $D_j/N\to0$ in probability, uniformly in the choice of $j\le m$. For any $0<r<1$ set $t=\delta r$ and use both signs. When $D_j/N\le\delta r^2/4$, the conditional probability that the absolute centered average exceeds $r$ is at most $2\exp(-N\delta r^2/4)$. Hence
+\begin{equation}\label{eq:upperbits}
+ \E_{\rm dir}\Gamma_j^*
+ \left(N^{-1}\sum_i a_i(T_{id}-\Gamma_0^* T_{id})\right)^2=o(1)
+\end{equation}
+at each fixed list. No concentration estimate is used on the lower side.
+
+We spell out the information about the thermal coefficients. For a tag write $b_i$ for the hyperbolic tangent of its current field and $P_{id}$ for the ordered two-spin insertion with the free private qubit kernel of its coupling. Then
+\begin{align*}
+ \Gamma(T_{id}-b_i)&=e^2(1-b_i^2)\Gamma P_{id}/4+O(e^4),\\
+ \Gamma((T_{id}-b_i)(T_{lf}-b_l))
+  &=e^4(1-b_i^2)(1-b_l^2)\Gamma(P_{id}P_{lf})/16+O(e^6),
+    \qquad i\ne l .
+\end{align*}
+In the second line $b_l$ refers to tag $f$. Indeed remove only the indicated interactions and expand as in \textup{[\BookPlace{P191-s2}{P191}, Section 2]}. A nonzero term needs two such marks at each site by parity and centering. Each bit supplies $(1-b_i^2)/2$ and the second-order term another $1/2$. Restoring the interactions in the spin words has error $O(e^2)$. All constants depend only on the specified tag types. These identities hold at every fixed terminal field and therefore under the current tilted law.
+
+Apply the first identity to the lower minimizers using \eqref{eq:movemin}, the stationarity equation, and the Lipschitz property of the hyperbolic tangent. Both the fields and the expectations of each fixed tag differ from the original ones by $o(1)$ in averaged absolute value at fixed list. The factors $1-b_i^2$ are bounded below since the tag fields are at most $\delta$ in absolute value. We obtain agreement of the site averages of $\Gamma P_{id}$ up to $o(1)$ in the ordered limits, in mean absolute value over directions and phases. On the upper side use \eqref{eq:upperbits} with the factors $(1-b_i^2)^{-1}$ absorbed into the weights by a constant rescaling. The two identities and Cauchy--Schwarz now yield both agreement of first moments and factorization of the averages of $\Gamma_j^*(P_{id}P_{lf})$ into the original averages of the separate insertions. The diagonal costs $O(1/(Ne^4))$. The estimates are uniform over the step index in expectation.
+
+The tag kernels span approximations to each fixed $P_{k,-k}^{ac}$. Indeed expand in $u,v$ and polarize. This gives a symmetric coefficient on the two axes times $G_w$ and an antisymmetric coefficient times $H_w$. Reversing the two marks reverses their time difference, so these suffice by the density argument in Theorem~\ref{th:harmonic}. Uniformly bounded scalar translates do not affect the nonzero individual frequencies. Trace H\"older bounds the errors of finite approximations in the single and double insertions by the corresponding $L^1$ errors times fixed norm bounds. In particular on the upper side the ordered second moment of a fixed entry converges to the square of the original entry. On the lower side its first moment agrees with the original entry in averaged absolute value. Its ordered second moment is at least the square of that first moment up to $o(1)$ by Theorem~\ref{th:harmonic}, applied at each phase and history. This last conclusion also follows on averaging the error bounds, using the uniform moment hypotheses and conditioning before applying the Duhamel inequality.
+
+Use $z=z_0$ in \eqref{eq:fusion}. Telescope the upper increment at these fields, and bound each lower increment above by using $y_{j-1}$ as trial for the next minimization. Conditionally on the history up to step $j-1$ the old systems are independent of the new directions. The estimates just proved apply at these old systems. Divide by $m\lambda^2$, pass to the ordered limits, then let $\lambda\to0$ at fixed filter. For a linear test the expansions of Theorem~\ref{th:collective} and the positive reference entry give both signs of
+\[
+ (C_{*,k})_{ac}-\E(C_k)_{ac}\le0
+\]
+up to arbitrarily small approximation error. Here one first fixes the approximation accuracy, using Corollary~\ref{co:entry} and rescaling by the fixed reference entry. For instance the reference weights can always be chosen small enough to retain at least half its free entry. Thus the difference is zero. For a negative square use Proposition~\ref{pr:one} for the lower estimate on the second moment with its negative coefficient, and Theorem~\ref{th:two} with the upper factorization for the upper system. This gives, on sending the filter error to zero,
+\[
+ -(C_{*,k})_{ac}^2+\E((C_k)_{ac}^2)\le0.
+\]
+The equal means force equality almost surely. There are only countably many entries and frequencies to test. Proposition~\ref{pr:contact} concludes the proof.
+\end{proof}
+
+The field charge in \eqref{eq:fusion} can arise by maximizing the difference of block profiles with an extra upper field $z$ and subtracting $\|z\|^2/(2\delta)$ per block before dividing by the block size. At an interior maximizing field, differentiation gives $z_0=\delta\nabla f_0^*(z_0)$ in the upper system when the field derivative is given by that system. Even a box $|z_i|\le 2$ is sufficient for the displayed tests. Maximizing the linear bound $\sum_i |z_i|$ minus that charge costs at most $\delta/2$ per tag. The lower profile can retain the negative class penalty of \textup{[\BookPlace{P191}{P191}]}. A proof that the requisite rotations, the charge bound and the simultaneous selection principle hold for a suitable class of optimizing blocks is still needed. In particular the existence of a positive diagonal reserve on singleton blocks does not imply the subspace hypothesis of Theorem~\ref{th:comparison} after arbitrary prior fusions.
+
+
+\end{document}

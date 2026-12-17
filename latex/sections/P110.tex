@@ -1,0 +1,602 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Id}{\mathrm{Id}_3}
+\newcommand{\D}{\mathrm D}
+\newcommand{\la}{\lambda}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\KL}{K_*}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Idm}{\mathrm{Id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ac}{\mathrm{in}}
+\newcommand{\sm}{\sigma}
+\title[The matrix saddle near the transition]{Uniqueness of stable matrix paths and the Heisenberg saddle at general small pair sources}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P110}\par\smallskip
+{\raggedright\Large\bfseries Uniqueness of stable matrix paths and the Heisenberg saddle at general small pair sources\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove that close to the zero-source transition the real Heisenberg equations have a unique candidate of maximal value for every sufficiently small physical pair source. The overlap increments and the source matrices need not commute. The value has a saddle formula with a fixed endpoint and a cubic correction given by the positive spectrum of a susceptibility matrix. The key estimate is a positive fourth variation of an integrated cut susceptibility. It implies strict convexity of the objective on every segment joining two stable paths, even though the path objective need not be convex on its entire domain. For existence we construct a fixed point using two endpoint variables, keeping the centered thermal response in its physical cone. The theorem concerns the deterministic equations. The identification of a quantum pressure still requires a representation or comparison.
+\par\endgroup\smallskip
+
+
+\section{Results}\label{sec:main}
+
+Use Pauli units, with spin matrices $\s/2$, $g=\beta/4>0$ and $\la=g^2$. The random exponent is $\beta N^{-1/2}\sum_{i<j}g_{ij}(\s_i/2)\cdot(\s_j/2)$ with independent standard Gaussian coefficients. Take the real Hilbert space $\cH$ of even symmetric matrix kernels on the unit circle, with norm $\|\cdot\|$ and pairing $\ip\cdot\cdot$ from $L^2$ and the Frobenius norm $|\cdot|$ of matrices. Use $X:Y=\tr(XY)$ on symmetric matrices. A kernel is physical if it has the form
+\begin{equation}\label{eq:physical}
+ B(\tau)=\int_{[0,\infty)}\frac{\cosh((1/2-\tau)\omega)}{\cosh(\omega/2)}\,\mu(\dd\omega)
+\end{equation}
+for a finite positive semidefinite matrix measure $\mu$. Identify each matrix with its constant kernel. Let $S$ be any physical pair source.
+
+As in \textup{[\BookPlace{P109-s1}{P109}, Section 1]}, $\phi_{g,B}(h)$ is the ordered one-spin log trace with field $h\cdot\s$ and pair coefficient $\la B/2$. Each pair inserts two Pauli marks $\sigma^i,\sigma^j$ at times $u,v$ summed and integrated with coefficient $\la B^{ij}(u-v)/2$. Take the ordinary trace in decreasing time order with $e^{l h\cdot\s}$ in each gap of length $l$. Sum over $k$ pairs with factor $1/k!$ before taking the logarithm. For an increasing right-continuous matrix path $Q$ on $[0,1]$ in the positive semidefinite order with $Q(0-)=0$, $Q(1)=D$, put
+\begin{equation}\label{eq:trial}
+ \PP_{g,S}(C,Q)=\mathsf R_{g,Q}\phi_{g,C+S-D}
+ -\tfrac\la4\left(\|C\|^2-\int_0^1|Q(a)|^2\dd a\right).
+\end{equation}
+The recursion at zero field uses smaller masses outside. An increment $V$ at mass $a$ acts by
+\begin{equation}\label{eq:rec}
+ \HH_{V,a}f(h)=a^{-1}\log\E e^{a f(h+gV^{1/2}Z)},\qquad Z\sim\mathcal N(0,\Id),
+\end{equation}
+with ordinary expectation at zero mass. General paths are obtained by approximation at continuity masses and at the endpoint.
+
+For a given terminal function write $F_a$ for the remaining function at the cut just after mass $a$, $H_a$ for the field there under the successive normalized exponential tilts, and
+\begin{align}
+ m_a(h)&:=\nabla F_a(h),\qquad L_a(h):=\nabla^2 F_a(h),\nonumber\\
+ P_a&:=\E m_a(H_a)m_a(H_a)\topT,\qquad
+ \Gamma_a(Y):=\la\E L_a(H_a)Y L_a(H_a).\label{eq:cuts}
+\end{align}
+A cut is stable if $Y:\Gamma_a(Y)\le|Y|^2$ for all symmetric $Y$. It satisfies the moment equation if $P_a=Q(a)$. We also use the left limits and the cut before the first increment, denoted by $\ac$ with mass zero.
+
+\begin{definition}[{\textup{[\BookPlace{P109-t1.1}{P109}, Definition 1.1]}}]\label{def:real}
+A real candidate at $(g,S)$ is a pair $(C,Q)$ with $C(0)=\Id$, $C-D$ physical and $\D_C\PP_{g,S}(C,Q)=0$ on $\cH$, which minimizes \eqref{eq:trial} in the matrix path at its own $C,D$. The moment equation and stability hold at every cut, including the terminal cut, with terminal function $\phi_{g,C+S-D}$.
+\end{definition}
+
+Let $g_c\in(3/2,7/4)$ be the zero-source transition of \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]}, $C_*:=r_{g_c}\Id$ its scalar zero-field solution and $\eta:=|g-g_c|+\|S\|$. For $e,r>0$ put $E=e\Id$ and
+\begin{equation*}
+ \cB_r:=\{K\in\cH:\|K-C_*\|\le r\},\qquad
+ \cQ_E:=\{q:q\text{ a matrix path ending at }E\}.
+\end{equation*}
+No physicality condition is imposed in $\cB_r$. The logarithm in \eqref{eq:trial} is defined on the resulting small signed neighborhood by \textup{[\BookPlace{P104-s2}{P104}, Section 2]}.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently small $e>0$, then small $r>0$, and $\eta$ sufficiently small, there is a unique real candidate $(C,Q)$ of largest value. Every other real candidate has value smaller by at least a fixed $\zeta>0$. We have $Q(1-)=D\prec E$. If $Q^+$ agrees with $Q$ below one and ends at $E$, then $(C+S,Q^+)$ is the unique saddle in
+\begin{align}
+ V(g,S):=\PP_{g,S}(C,Q)
+ &=\max_{K\in\cB_r}\min_{q\in\cQ_E}\PP_{g,S}(K-S,q)\nonumber\\
+ &=\min_{q\in\cQ_E}\max_{K\in\cB_r}\PP_{g,S}(K-S,q).\label{eq:saddle}
+\end{align}
+The kernel and path optimizers against this saddle are unique. The candidate depends continuously on the parameters, with convergence of kernels in $L^2$ and of paths at continuity masses and at the endpoint.
+\end{theorem}
+
+In particular all conclusions of \textup{[\BookPlace{P109-t1.2}{P109}, Theorem 1.2]} on the cubic gap apply to $V$. With $C^{\rm a}$ maximizing $\cA_{g,S}(C)=\phi_{g,C+S}(0)-\la\|C\|^2/4$ on physical $C$ with $C(0)\preceq\Id$, put $R=\la(\nabla^2\phi_{g,C^{\rm a}+S}(0))^2-\Id$. Then
+\begin{equation}\label{eq:gap}
+ \cA_{g,S}(C^{\rm a})-V(g,S)=\tfrac1{48}\tr(R_+^3)+O(\eta|R_+|^3),
+\end{equation}
+and $D=0$ exactly when $R\preceq0$. Here $R_+$ is the positive spectral part. The theorem and \eqref{eq:gap} are deterministic. They identify a pressure if it is represented by a real candidate whose value is continuous at $(g_c,0)$ and agrees there with the annealed value. We do not establish that representation.
+
+The proof uses a comparison at fixed total kernel $K=C+S$. Define the path objective at $E$ and its terminal function by
+\begin{equation}\label{eq:J}
+ \JJ_K(q):=\mathsf R_{g,q}f+\tfrac\la4\int_0^1|q(a)|^2\dd a,\qquad
+ f:=\phi_{g,K-E}.
+\end{equation}
+When necessary use $\Gamma_{q,a}$ for \eqref{eq:cuts}.
+
+\begin{theorem}\label{thm:path}
+There are $\epsilon,c>0$ with the following property. Assume $|g-g_c|+\|K-C_*\|+e\le\epsilon$ and $f$ in \eqref{eq:J} has positive definite Hessian. Suppose $q^0,q^1\in\cQ_E$ are stable at almost every mass below one. Then, with $q^\theta=(1-\theta)q^0+\theta q^1$,
+\begin{equation}\label{eq:convex}
+ \frac{\dd^2}{\dd\theta^2}\JJ_K(q^\theta)
+ \ge c\theta(1-\theta)\int_0^1|q^1(a)-q^0(a)|^4\dd a
+ \qquad(0<\theta<1)
+\end{equation}
+in the distributional sense. In particular two paths stable and satisfying the moment equation almost everywhere below one coincide.
+\end{theorem}
+
+This is a comparison on the linear segment of matrix paths. It does not assert convexity between arbitrary paths. At a stable path with the moment equations below one the first derivative vanishes along every feasible segment with fixed endpoint, by \textup{[\BookPlace{P161}{P161}, Equation (3.3)]}. Equation \eqref{eq:convex} then excludes a second such path by testing the segment in both directions and using right continuity.
+
+\section{Derivatives with respect to a matrix path}\label{sec:calculus}
+
+Let $s:=\la/2$. We first use paths on a common finite mass grid, allowing zero increments. The variation is along a linear interpolation, with
+\begin{equation*}
+ k_a:=q^1(a)-q^0(a),\qquad k_{\ac}=k_1=0,\qquad
+ d:=\left(\int_0^1 |k_a|^2\dd a\right)^{1/2},\qquad d_a:=|k_a|+d .
+\end{equation*}
+A dot denotes a derivative in $\theta$. At a cut $a$ define $T_{a,b}\psi(h)$ for $b\ge a$ as the expected value of $\psi(H_b)$ given $H_a=h$ under the normalized tilts, using the transition from that initial point also off the support. Write $m_a,L_a$ for the functions in \eqref{eq:cuts}. We use the two operators
+\begin{equation}\label{eq:ops}
+ B_a=k_a:(L_a+a m_am_a\topT),\qquad
+ \mathcal D_a\psi=k_a:\nabla^2\psi+2a\,m_a\topT k_a\nabla\psi .
+\end{equation}
+They vanish at the pre-initial cut. In integrals from this cut the lower limit is zero.
+
+\begin{lemma}\label{lem:variation}
+With $\eta_a:=\dot F_a+s B_a$ one has
+\begin{equation}\label{eq:eta}
+ \eta_a=-s\int_a^1 T_{a,c}(m_c\topT k_c m_c)\dd c .
+\end{equation}
+For a smooth bounded test $\psi_b$ at $b$, set $\psi_a=T_{a,b}\psi_b$ for $a\le b$. Then
+\begin{align}
+ \dot\psi_a+s\mathcal D_a\psi_a+a\psi_a\eta_a
+ &=T_{a,b}\big(\dot\psi_b+s\mathcal D_b\psi_b+b\psi_b\eta_b\big)\nonumber\\
+ &\quad-\int_a^b T_{a,c}\left(2s\,m_c\topT k_c\nabla\psi_c+
+   \psi_c\eta_c+sc\,\psi_c m_c\topT k_c m_c\right)\dd c .\label{eq:transport}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $T$ denote the normalized transition at a jump of mass $a$, using $-$ and $+$ for the two sides. Both sides of the jump use the same mass in the correction \eqref{eq:ops}. For variation of the increment the Gaussian heat derivative is $s(k_+-k_-):\nabla^2$. The covariance identity for consecutive heat operators at equal mass gives
+\begin{equation*}
+ \eta_-=T\eta_+,\qquad
+ \dot\psi_-+s\mathcal D_-\psi_-=T(\dot\psi_++s\mathcal D_+\psi_+)
+                  +a\Cov_T(\psi_+,\eta_+).
+\end{equation*}
+For instance differentiate the identity $\HH_{V,a}\HH_{U,a}=\HH_{V+U,a}$ first in a covariance and then in the terminal function along $\psi_+$. The latter derivative of a log average is the normalized transition, and its derivative as a transition includes the displayed covariance. The identities hold also for singular increments at an interior interpolation parameter by restricting to their combined range, or by Gaussian differentiation and passage to the limit. At mass zero the transform is linear and the covariance term is absent. Adding $a\psi_-\eta_-$ on the left converts the covariance term into the expectation of $a\psi_+\eta_+$. Thus both corrected quantities propagate by ordinary conditional expectation across a jump.
+
+Between jumps $F_a,\psi_a,k_a$ are constant in $a$. The mass derivative of $\eta_a$ is $s m_a\topT k_a m_a$, and that of the corrected test on the left in \eqref{eq:transport} is the integrand before applying the transition. Integrating backwards through all intervening masses proves \eqref{eq:transport}, and gives \eqref{eq:eta} since $\eta_1=0$.
+\end{proof}
+
+\subsection{Uniform derivative estimates}\label{sec:bounds}
+
+We compare all equations with their values at $g_c,C_*,q=0,E=0$. Put
+\begin{equation*}
+ f_*=\phi_{g_c,C_*},\qquad \delta:=|g-g_c|+\|K-C_*\|+e .
+\end{equation*}
+At this reference point every $F_a$ is $f_*$ and every transition is the identity. The reference variations in a given direction $k$ on the same grid are defined algebraically by \eqref{eq:eta}--\eqref{eq:transport} and differentiation of these formulas. No feasibility of $k$ at the zero path is needed. Below we compute these expressions using feasible paths with a moving upper endpoint.
+
+For bounded functions use the $C^j$ norm $|\cdot|_j$ including derivatives of orders zero through $j$ in the field. By the signed ordered series bounds and \textup{[\BookPlace{P161-s2.2}{P161}, Section 2.2]}, for each fixed $j$ and sufficiently small $\delta$ the positive-order derivatives of the remaining functions are bounded uniformly over all grids. Moreover
+\begin{equation}\label{eq:basebounds}
+ |F_a-f_*|_j\le C_j\delta,\qquad
+ |T_{a,b}\psi|_j\le C_j|\psi|_j,\qquad
+ |(T_{a,b}-\Idm)\psi|_j\le C_j e|\psi|_{j+2}.
+\end{equation}
+Indeed the trace clock has length $3e$ with positive semidefinite velocities of trace one. The backward equation on this clock has bounded right side in $C^j$. For the transitions differentiate the driven field with respect to its initial point. The drift and all its spatial derivatives of fixed order are bounded, so all positive-order flow derivatives are uniformly bounded by Gronwall's inequality. Integration of the generator applied to $\psi$ along this flow gives the last estimate on differentiating under the expectation. These arguments also apply with vanishing increments.
+
+\begin{lemma}\label{lem:error}
+Use a subscript $*$ on a variation for its reference evaluation just described. Uniformly over all grids, paths, directions and $a<1$, for every symmetric $Y$,
+\begin{equation}\label{eq:comparison}
+ \left|Y:\left(\ddot\Gamma_{q^\theta,a}-\ddot\Gamma_{*,a}\right)(Y)\right|
+ \le C\delta |Y|^2 d_a^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For clarity we give the derivative estimates leading to \eqref{eq:comparison}. Each bound below remains valid for the difference from the reference value with an additional factor $\delta$. The constants may depend on $j$ but are independent of the grid and in particular of the total variation of $k$.
+
+First, \eqref{eq:eta} and \eqref{eq:basebounds} give
+\begin{equation*}
+ |\eta_a|_j\le C_jd,\qquad |\dot F_a|_j\le C_j d_a .
+\end{equation*}
+For the difference estimates, replace one factor at a time by its difference from the reference. The transition difference uses two additional field derivatives of the test, which are bounded here by $C_j |k_c|$. Next apply \eqref{eq:transport} with $\dot\psi_b=0$. The terms outside the integral are bounded by $C_j(d_a+d_b)|\psi_b|_{j+2}$ and those inside by $C_jd_c|\psi_b|_{j+2}$ before integration. Using \eqref{eq:basebounds} for differences as well, we obtain the bound
+\begin{equation*}
+ |\dot T_{a,b}\psi|_j\le C_j(d_a+d_b)|\psi|_{j+6}
+\end{equation*}
+and its difference version. Indeed each term has at most two nested transitions and at most two explicit spatial derivatives. Differentiate \eqref{eq:eta} once more. Before integration the resulting terms are bounded by $C_j(d_a+d_c)|k_c|$, with the extra factor $\delta$ for differences. Since $\int_0^1d_c^2\dd c\le4d^2$,
+\begin{equation*}
+ |\dot\eta_a|_j\le C_j d_a d,\qquad |\ddot F_a|_j\le C_j d_a^2 .
+\end{equation*}
+Finally differentiate \eqref{eq:transport} with the terminal test still fixed. Use the first variation estimate on the transitions, including those in $\psi_c=T_{c,b}\psi$. The endpoint terms are bounded by $C_j(d_a+d_b)^2|\psi|_{j+16}$ and the integrand by $C_j(d_a+d_b+d_c)^2|\psi|_{j+16}$. The same product rule with one difference and \eqref{eq:basebounds} gives the extra factor $\delta$ throughout. This proves
+\begin{equation*}
+ |\ddot T_{a,b}\psi|_j\le C_j(d_a+d_b)^2|\psi|_{j+16}
+\end{equation*}
+with the claimed difference version. The derivative orders here can be increased freely. All products use bounded functions, since $F$ itself occurs only through a positive-order spatial derivative or a parameter variation. Apply these estimates to the second derivative of
+\begin{equation*}
+ Y:\Gamma_{q^\theta,a}(Y)=\la\left(T_{\ac,a}\tr(Y L_a Y L_a)\right)(0).
+\end{equation*}
+The pre-initial correction is zero and $d_{\ac}=d\le d_a$. This gives \eqref{eq:comparison}.
+\end{proof}
+
+\section{Curvature of the susceptibility at the reference point}\label{sec:reference}
+
+Write $\lambda_*=g_c^2$, $\chi=1/g_c$. The zero-field two-mark equation gives $\nabla^2 f_*(0)=\chi\Id$. The fourth derivative has the isotropic form
+\begin{equation}\label{eq:tensor}
+ \Phi_{ijkl}:=\partial_{ijkl} f_*(0)
+ =\alpha(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}),
+ \qquad \alpha<0 .
+\end{equation}
+Indeed the swap expansion of \textup{[\BookPlace{P104-s2.1}{P104}, Section 2.1]}, as in \textup{[\BookPlace{P117-s3.1}{P117}, Section 3.1]}, gives $e^{f_*(l v)-f_*(0)}=\E e^{l X}$ for every unit $v$, with $X$ a sum of signed loop lengths, $|X|\le1$ and $\E X^2=\chi$. The directional fourth derivative is $\E X^4-3\chi^2\le\chi-3\chi^2<0$.
+
+\begin{lemma}\label{lem:positive}
+For some $c_0>0$, at the reference point, for every grid and every direction $k$ one has
+\begin{equation}\label{eq:positive}
+ k_a:\ddot\Gamma_{*,a}(k_a)\ge c_0 |k_a|^4\qquad (a<1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\noindent\emph{Step 1. Evaluating formal variations by actual paths.}
+First take an increasing step function $k_a\succeq0$ on the grid below one, now with $k_1=k_{1-}$, and take path $\theta k$ for $\theta\ge0$ small. Move the terminal function to $\phi_{g_c,C_*-\theta k_1}$. The heat identity at one gives
+\begin{equation*}
+ \dot F_1=-\tfrac{\lambda_*}2 k_1:(L_1+m_1m_1\topT).
+\end{equation*}
+Thus $\eta_1=0$ identically, just as at a fixed endpoint. The formulas of Lemma~\ref{lem:variation} and their derivatives at every $a<1$ are unchanged, since $k_1$ never appears in the mass integrals or the transports to a cut below one. Their reference evaluations at $\theta=0$ are polynomial expressions in the grid values of $k$ below one. Equalities obtained for all strictly positive definite increments therefore extend to arbitrary symmetric grid values by polynomial identity. We use this extension only after computing the equalities.
+
+In the next two steps unmarked functions of the field such as $m=\nabla f_*$ and $L=\nabla^2 f_*$ refer to the reference point. Put
+\begin{equation*}
+ \bar k=\int_0^1 k_b\dd b,\qquad U_a=\int_a^1 k_b\dd b,\qquad Z_a=U_a+a k_a .
+\end{equation*}
+Let $\bar L_a=\E L_a(H_a)$ for the path $\theta k$ started at the zero field. A prime below denotes differentiation in $\theta$ evaluated at zero. We will prove
+\begin{align}
+ \bar L_a'&=-\lambda_*\chi^2 Z_a,\label{eq:mean1}\\
+ \bar L_a''&=2\lambda_*^2\chi^3 Z_a^2
+       -\lambda_*^2\chi\int_0^1\Phi[k_b^2]\dd b ,\label{eq:mean2}
+\end{align}
+where $\Phi[A]_{ij}=\sum_{p,q}\Phi_{ijpq}A_{pq}$.
+
+\smallskip\noindent\emph{Step 2. The initial Hessian.}
+At arbitrary starting field $h$, let $P_b(h)$ denote the moment in \eqref{eq:cuts} with this starting point. The cut martingale gives
+\begin{equation}\label{eq:Pstart}
+ P_b(h)=\nabla F_{\ac}(h)\nabla F_{\ac}(h)\topT
+     +\theta\lambda_*\int_{[0,b]}\E_h L_r(H_r)\dd k_r L_r(H_r),
+\end{equation}
+where the integral through a jump uses linear subdivision, integrating the Hessian at each fraction of that jump. Formula \eqref{eq:eta} at the initial cut gives
+\begin{equation*}
+ \dot F_{\ac}(h)=-\tfrac{\lambda_*}2\int_0^1 k_b:P_b(h)\dd b .
+\end{equation*}
+At the reference point $P_b(h)=m(h)m(h)\topT$, hence $\nabla F_{\ac}'=-\lambda_* L\bar k m$. Differentiating \eqref{eq:Pstart} there yields
+\begin{equation*}
+ P_b'(h)=\lambda_*(L k_b L-L\bar k m m\topT-m m\topT\bar k L) .
+\end{equation*}
+Thus
+\begin{equation*}
+ F_{\ac}''(h)=\lambda_*^2 m\topT \bar k L\bar k m
+       -\tfrac{\lambda_*^2}2\int_0^1\tr(k_b L k_b L)\dd b .
+\end{equation*}
+Taking two spatial derivatives at zero, using evenness of $f_*$, proves \eqref{eq:mean1} and \eqref{eq:mean2} at the initial point where $Z_{\ac}=\bar k$.
+
+\smallskip\noindent\emph{Step 3. Propagating to a cut.}
+In the rest of this proof $P_a=P_a(0)$. The Hessian drift in \textup{[\BookPlace{P109}{P109}, Equation (2.6)]} is minus the mass times the drift of the moment. Thus
+\begin{equation}\label{eq:mean}
+ \bar L_a=\nabla^2 F_{\ac}(0)-aP_a+\int_0^a P_b\dd b .
+\end{equation}
+The same identity holds partway through a jump using the intermediate $P_a$ in the middle term. As $P_a'=\lambda_*\chi^2 k_a$, this gives \eqref{eq:mean1} there too. For $P_a''$ use \eqref{eq:Pstart} at zero, where the first term vanishes by parity. The first variation of $\E L_r(H_r)Y L_r(H_r)$ at the reference point is $\chi(\bar L_r'Y+Y\bar L_r')$ because $L_r(H_r)-\chi\Id$ is $O(\theta)$ in mean square norm by \textup{[\BookPlace{P109}{P109}, Equation (2.5)]}. We obtain, writing $\{X,Y\}=XY+YX$,
+\begin{align}
+ P_a''&=-2\lambda_*^2\chi^3\int_{[0,a]}\{Z_r,\dd k_r\}\nonumber\\
+ &=-2\lambda_*^2\chi^3\left(\{U_a,k_a\}+a k_a^2+\int_0^a k_b^2\dd b\right).\label{eq:Psecond}
+\end{align}
+For the last equality use $\dd Z_r=r\dd k_r$, integration by parts in $\{Z_r,k_r\}$ and the linear traversal of each jump. The integral in $b$ of the parentheses in \eqref{eq:Psecond} from zero to $a$ is
+\begin{equation*}
+ \bar k^2-U_a^2+a\int_0^a k_b^2\dd b
+\end{equation*}
+by $(U_b^2)'=-\{U_b,k_b\}$ with derivative here in $b$. Inserting into \eqref{eq:mean} gives \eqref{eq:mean2}.
+
+\smallskip\noindent\emph{Step 4. Hessian fluctuations.}
+Couple the field $H_a$ to the Gaussian noise $g_c\sqrt\theta\,\xi$ with $\xi\sim\mathcal N(0,k_a)$. Their difference is $O(\theta^{3/2})$ in every fixed finite moment norm by the small trace length, the bounded drift and $|m_r(h)|\le C|h|$ by parity. The bounded spatial derivatives, the $O(\theta)$ closeness of the remaining functions to $f_*$ in each fixed derivative norm, and evenness then give
+\begin{equation}\label{eq:random}
+ L_a(H_a)-\bar L_a
+ =\tfrac{\theta\lambda_*}2\Phi[\xi\xi\topT-k_a]+O_{L^2}(\theta^2).
+\end{equation}
+Indeed the quadratic term follows by Taylor expansion at zero, and the next error is bounded by a constant times the fourth moment norm of $|H_a|^2$ squared, of order $\theta^2$. The expectations in \eqref{eq:Pstart} and the derivatives just computed at zero can equally be read as right Taylor coefficients. The finite-grid identities of Lemma~\ref{lem:variation} give continuous derivatives to this boundary by Gaussian convergence.
+
+Take $Y=k_a$ and use an orthonormal eigenbasis of $Y$ with eigenvalues $y_i$. Decompose $Y:\Gamma_a(Y)$ into the mean contribution $\lambda_*\tr(Y\bar L_aY\bar L_a)$ and the centered contribution. By \eqref{eq:random} and the Gaussian fourth moment, the second derivative of the latter at zero is
+\begin{equation}\label{eq:fluct}
+ \lambda_*^3 \sum_{i,j,p,q}\Phi_{ijpq}^2 y_i y_j y_p y_q .
+\end{equation}
+For example the variance of the $ij$ entry of $\Phi[\xi\xi\topT]$ equals $2\sum_{p,q}\Phi_{ijpq}^2y_py_q$. This expression for the derivative extends to signed $Y$ by Step 1, since it is the contraction of two copies of $\Phi$ against four copies of $Y$. By \eqref{eq:tensor} all nonzero terms in the sum are nonnegative even when some $y_i$ are negative. The terms with all four indices equal give a lower bound $9\lambda_*^3\alpha^2\sum_i y_i^4$.
+
+The second derivative of the mean contribution, by \eqref{eq:mean1} and \eqref{eq:mean2}, is
+\begin{align*}
+ &2\lambda_*^3\chi^4\left(2\tr(Y^2 Z_a^2)+\tr(YZ_aYZ_a)\right)\\
+ &\hspace{12mm}-2\lambda_*^3\chi^2\int_0^1 \tr\big(Y^2\Phi[k_b^2]\big)\dd b .
+\end{align*}
+Both lines are nonnegative for every symmetric direction. For the first use $|\tr(YZ_aYZ_a)|\le\tr(Y^2 Z_a^2)$, and for the second use $\Phi[X]=\alpha(\tr(X)\Id+2X)$ with $\alpha<0$. Combining with \eqref{eq:fluct} proves \eqref{eq:positive}.
+\end{proof}
+
+\section{Comparison of stable paths}\label{sec:comparison}
+
+At fixed $K$ define
+\begin{equation*}
+ \mathcal I(\theta)=\int_0^1 k_a:\Gamma_{q^\theta,a}(k_a)\dd a .
+\end{equation*}
+For step paths, Lemmas~\ref{lem:error} and \ref{lem:positive} give, for sufficiently small $\delta$,
+\begin{equation}\label{eq:I}
+ \mathcal I''(\theta)\ge \tfrac{c_0}2\int_0^1 |k_a|^4\dd a .
+\end{equation}
+Indeed $\int |k_a|^2 d_a^2\dd a\le4\int |k_a|^4\dd a$. The next bound is the path part of the rotation calculation in \textup{[\BookPlace{P104-t3.1}{P104}, Proposition 3.1]}, here for a linear segment at fixed endpoint.
+
+\begin{lemma}\label{lem:schur}
+If the terminal Hessian is positive definite, on a finite common grid
+\begin{equation}\label{eq:schur}
+ \frac{\dd^2}{\dd\theta^2}\JJ_K(q^\theta)
+ \ge\tfrac\la2\left(\int_0^1 |k_a|^2\dd a-\mathcal I(\theta)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the first corrected variation $\eta_a$ in Lemma~\ref{lem:variation}. For the second corrected variation take
+\begin{equation*}
+ \zeta_a=\ddot F_a+2s\mathcal D_a\dot F_a+s^2\mathcal D_a B_a .
+\end{equation*}
+These are precisely the first and second derivatives at $z=0$ of the formal heat adjustment $\HH_{zk_a,a} F_a^{\theta+z}$, where a signed covariance denotes the second-order formal Taylor expansion. The jump identities of \textup{[\BookPlace{P161-s4}{P161}, Section 4, Step 1]} give, with $T$ denoting the normalized transition at a jump of mass $a$,
+\begin{equation*}
+ \begin{pmatrix}\zeta_-&\nabla\eta_-\topT\\ \nabla\eta_-&L_-\end{pmatrix}
+ =T\begin{pmatrix}\zeta_+&\nabla\eta_+\topT\\ \nabla\eta_+&L_+\end{pmatrix}
+     +a\Cov_T\binom{\eta_+}{m_+}.
+\end{equation*}
+Indeed the correction before the jump plus the varied increment equals the original increment plus the correction after it. Twice differentiating in the variation and the initial field gives the displayed identity. This argument uses no rotation of the path. Between jumps $\partial_a\nabla\eta_a=2sL_a k_a m_a$ and $\partial_a\zeta_a=4s m_a\topT k_a\nabla\eta_a+2s^2\tr(k_a L_a k_a L_a)$, by the definitions.
+
+The Hessians remain positive definite under every step by conditional differentiation of the log average. For $\rho>0$ put $W_a=\zeta_a-\nabla\eta_a\topT(L_a+\rho\Id)^{-1}\nabla\eta_a$. Testing the block identity after adding $\rho\Id$ to the lower diagonal blocks and minimizing over the last three coordinates gives $W_-\ge T W_+$. Between jumps
+\begin{equation*}
+ \partial_a W_a=2s^2\tr(k_a L_a k_a L_a)
+    +4s m_a\topT k_a\rho(L_a+\rho\Id)^{-1}\nabla\eta_a .
+\end{equation*}
+The second term tends to zero by dominated convergence on the fixed grid as $\rho\downarrow0$. The terminal correction vanishes and $W_{\ac}(0)\le\ddot F_{\ac}(0)$. Summing backwards and taking expectations therefore bounds $\ddot F_{\ac}(0)$ below by $-\la\mathcal I(\theta)/2$. The penalty adds $\la\int |k_a|^2\dd a/2$, proving \eqref{eq:schur}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+For any two paths approximate by steps on common grids converging at continuity masses and at one. Each interpolant has the same convergence at common continuity masses. The values and the operators in \eqref{eq:cuts} converge at these cuts for every $\theta$ by \textup{[\BookPlace{P161-s2.2}{P161}, Section 2.2]}. Uniform bounds on the Hessians permit dominated convergence in both mass and interpolation parameter. Thus \eqref{eq:schur} passes in distributions. Integrate \eqref{eq:I} on the finite grid and take limits directly to obtain
+\begin{equation*}
+ \mathcal I(\theta)\le(1-\theta)\mathcal I(0)+\theta\mathcal I(1)
+ -\tfrac{c_0}4\theta(1-\theta)\int_0^1|k_a|^4\dd a .
+\end{equation*}
+We do not need the approximants to satisfy the cut tests. The two endpoint stability assumptions give $\mathcal I(0),\mathcal I(1)\le\int |k_a|^2\dd a$. This proves \eqref{eq:convex}. The first derivative of \eqref{eq:J} at any point on a segment is
+\begin{equation}\label{eq:first}
+ \tfrac\la2\int_0^1 k_a:(q^\theta(a)-P_a)\dd a ,
+\end{equation}
+by \eqref{eq:eta} and the same approximation, using continuity in $\theta$ by cut convergence. Vanishing of this derivative at both endpoints forces $k=0$ almost everywhere by \eqref{eq:convex}. This implies equality everywhere by right continuity and the prescribed endpoint.
+\end{proof}
+
+\section{Minimizers at a common endpoint}\label{sec:cap}
+
+In this section let $K$ be close to $C_*$ and suppose
+\begin{equation}\label{eq:lower}
+ K(\tau)\succeq b_0\Id\qquad(0\le\tau\le1)
+\end{equation}
+for a fixed $b_0>0$, with $K$ continuous. We will take $K$ to be the sum of a physical kernel $B$ of mass $B(0)\preceq\Id$ close to $C_*$ and other physical kernels. Then \eqref{eq:lower} holds with $b_0=1/(3\cosh4)$. Indeed the integral of $v\topT B v$ over time is at least $1/2$ for every unit vector $v$ since $1/g_c>4/7$. Frequencies at least eight have mode integral at most $1/4$, so the mass on $[0,8]$ is at least $1/3$ in this direction.
+
+Take $e>0$ sufficiently small and then $|g-g_c|+\|K-C_*\|$ sufficiently small depending on $e$. By \textup{[\BookPlace{P015-t2.1}{P015}, Lemma 2.1]}, $f=\phi_{g,K-E}$ has positive definite Hessian, bounded positive-order derivatives, unit slope bound and growth $|h|+O(1)$. That lemma requires only closeness in $L^2$ and a pointwise positive lower bound, here $b_0/2$ for $K-E$. In particular no static spectral atom of size $E$ is needed.
+
+\subsection{A bound valid for every path}
+
+For a path of endpoint $D$ use the trace parameter $t\in[0,T]$ with $T=\tr D$, covariance $X_t$ filled linearly on jumps, $V_t=X_t'\succeq0$, $\tr V_t=1$, and nondecreasing mass $u_t$ corresponding to each increment. For terminal function $\phi_{g,K-D}$, write $\widehat L_t$ for the Hessian on the forward field in this clock, and $\widehat P_t$ for its gradient moment. We record the estimates needed here with $d_K:=|g-g_c|+\|K-C_*\|$ and $\cL_K:=\nabla^2\phi_{g,K}(0)$:
+\begin{align}
+ Z_t&:=D-\int_t^T u_r V_r\dd r,\nonumber\\
+ \widehat P_T
+ &=\la\cL_K D\cL_K
+   -g_c\int_0^T\{Z_t,V_t\}\dd t+O((d_K+T)T^2) .\label{eq:momentexp}
+\end{align}
+This is \textup{[\BookPlace{P109-t4.1}{P109}, Lemma 4.1]} and integration of the gradient martingale identity, with reference Hessian taken at the actual $K$. For clarity, uniformly in the path one has
+\begin{equation*}
+ \E\widehat L_t=\cL_K-\la\cL_K Z_t\cL_K+O(T^2),
+ \qquad \E|\widehat L_t-\cL_K|^2=O(T^2).
+\end{equation*}
+The second estimate uses evenness and the fourth moment $O(T^2)$ of the forward field. For the first at $T$, use the heat identity
+\begin{equation}\label{eq:pair}
+ \HH_{D,1}\phi_{g,K-D}=\phi_{g,K}.
+\end{equation}
+Taking two derivatives at zero gives the tilted mean terminal Hessian under the Gaussian step plus the mean outer product of the terminal gradient. The latter is $\la\cL_K D\cL_K+O(T^2)$ by Taylor expansion at zero. Removing the normalized tilt from the Hessian costs $O(T^2)$ since both the centered Hessian and the density minus one have $L^2$ norms $O(T)$. Replacing the Gaussian by the actual field costs $O(T^2)$ by coupling the noise and using the $O(T^{3/2})$ mean square norm of the drift integral and the vanishing third derivative at zero. The Hessian drift then gives the formula earlier, and $\widehat P_T=\la\int_0^T\E\widehat L_tV_t\widehat L_t\dd t$ gives \eqref{eq:momentexp}. These arguments apply also when $K-D$ is in the signed neighborhood, since \eqref{eq:pair} follows by Gaussian pairing of the absolutely convergent series and the derivative bounds there are uniform.
+
+For $D=E=e\Id$, Fubini gives
+\begin{equation*}
+ \int_0^T\{Z_t,V_t\}\dd t
+   =2E^2-\int_0^T u_t\,\dd(X_t^2)\succeq E^2 .
+\end{equation*}
+Indeed integration by parts gives $\int_0^T u_t\,\dd(X_t^2)\preceq E^2$ since the mass is nondecreasing, $u_t\le1$ and $X_t^2\succeq0$. No monotonicity of $X_t^2$ is asserted. Thus
+\begin{equation}\label{eq:slack}
+ P_1=\widehat P_T\preceq E-g_c e^2\Id+O(d_K e+e^3)\Id\prec E
+\end{equation}
+for the specified order of choices, since $\cL_K=\Id/g_c+O(d_K)$.
+
+\begin{proposition}\label{prop:minimum}
+Under \eqref{eq:lower} and the smallness conditions above, $\JJ_K$ has a unique minimum $q$ on $\cQ_E$. It satisfies both cut tests below one, at their limits and at the pre-initial cut. It has no jump at zero. Writing $D'=q(1-)$, one has $q(a)=D'$ for $1/2\le a<1$. The minimum and the minimizing path, including $D'$, depend continuously on $g,K$ in these ranges.
+\end{proposition}
+\begin{proof}
+A minimum exists by Helly selection and continuity of the recursion. At any minimum, $a\mapsto P_a$ is increasing by the gradient martingale. By \eqref{eq:slack} the path equal to $P_a$ for $a<1$ and ending at $E$ is admissible. The derivative toward it in \eqref{eq:first} is $-\la\int_0^1|q(a)-P_a|^2\dd a/2$, so $P_a=q(a)$ below one, using right continuity.
+
+Apply \textup{[\BookPlace{P161-t3.1}{P161}, Lemma 3.1]} to obtain stability at every cut below one and their limits. We specify the hypotheses of that argument because the lemma is formulated there for a joint minimizer. Its path proof needs the equation $P_a=q(a)$ below one, $P_1\preceq E$, a positive definite endpoint, the regularity and convexity properties of $f$ given above, and path minimality at fixed terminal function. It first uses conditional support and the unit slope limit along rays to identify the ranges of increments, then splits jumps or takes cut secants to obtain the stability test, passing to the orthogonal complement by the Hessian martingale. No further variation of the terminal parameter enters that lemma. Thus it applies here. By \textup{[\BookPlace{P012-t3.2}{P012}, Lemma 3.2]} evenness and the moment after any initial jump imply $q(0)=0$. This gives the tests at the pre-initial cut too. Theorem~\ref{thm:path} proves uniqueness.
+
+Remove the last jump, retaining the path $Q$ below one and ending it at $D'$. Gaussian pairing changes the terminal function to $\phi_{g,K-D'}$ without changing any of the earlier processes. At this endpoint both tests hold by the left limit at one. Thus \textup{[\BookPlace{P109-t3.1}{P109}, Lemma 3.1]} gives $u_t\le C_0\tr D'$ on the reduced trace clock. Indeed its proof uses only the two cut tests, evenness and the small-neighborhood estimates for the terminal trace. In detail, for any covariance velocity $V$ of trace one on a jump at mass $a$, the second derivative of $V:(\widehat P_t-X_t)$ along the jump is at most $C_1\tr D'-c_1 a$ by the Hessian drift, the evenness estimate on third derivatives and proximity to the critical Hessian. The moments and left stability exclude a strictly negative second derivative. At almost every accumulating cut, the derivative of the susceptibility operator paired with the velocity twice vanishes by the two tests, giving the same mass bound. The small-neighborhood estimates hold also for the signed terminal function as noted after \eqref{eq:momentexp}. Since $\tr D'\le3e$, all increments of $Q$ occur below mass $1/2$ by decreasing $e$. In particular $D'=q(1/2)$. Uniqueness and compactness yield continuity at continuity masses, by taking subsequences and testing fixed competitors. Mass $1/2$ is a continuity point for every such minimum, giving the stated continuity of $D'$.
+\end{proof}
+
+\section{A fixed point in the physical cone}\label{sec:existence}
+
+We must still ensure a physical centered kernel at the saddle. In Proposition~\ref{prop:minimum} the subtraction of the endpoint need not preserve physicality, so a direct average at the signed terminal function does not give the required self-map. Instead we use the reduced path chosen by that proposition and evaluate it once more at a physical terminal kernel.
+
+Take $e$ as above. For a small radius $r_0>0$ consider the compact convex set
+\begin{equation}\label{eq:domain}
+ \cK_{r_0}:=\{(B,D): B\text{ physical},\ B(0)\preceq\Id,\ D\succeq0,\
+                        \|B-C_*\|+|D|\le r_0\}.
+\end{equation}
+Compactness uses $L^2$ for kernels, by compactifying the mode curve \eqref{eq:physical} at infinity by the zero function as in \textup{[\BookPlace{P109-s2}{P109}, Section 2]}. For $(B,D)\in\cK_{r_0}$ set
+\begin{equation*}
+ K=B+D+S .
+\end{equation*}
+With $r_0$ and then $\eta$ sufficiently small, Proposition~\ref{prop:minimum} applies uniformly since $d_K\le r_0+\eta$ and \eqref{eq:lower} follows from $B$. Denote the reduced minimizing path there by $Q$ and its endpoint by $D'$. This path with terminal function $\phi_{g,K-D'}$ satisfies both cut tests. Now use the same path $Q$ with the physical terminal function
+\begin{equation*}
+ \phi_{g,B+S}=\phi_{g,K'-D'},\qquad K':=B+D'+S .
+\end{equation*}
+Write $P'$ for the new terminal second moment of the gradient and $M'$ for the new tilted terminal average of the real symmetric even uncentered two-mark function. The mapping of interest is
+\begin{equation}\label{eq:map}
+ (B,D)\longmapsto(M'-P',D') .
+\end{equation}
+By \textup{[\BookPlace{P161-t6.1}{P161}, Lemma 6.1]}, $M'-P'$ is physical with mass $\Id-P'\preceq\Id$. Indeed the response minus the outer product of the mean is physical at every entering field, and averaging preserves this property. The map is continuous, also along parameter sequences $g\to g_c$, $S\to0$. Use Proposition~\ref{prop:minimum}, cut convergence for the second evaluation and bounded continuous dependence of the response in $L^2$ on the field. For the last step the response is the kernel derivative multiplied by $2/\la$ and the derivative bounds hold uniformly on bounded norm neighborhoods. Its expectation converges in norm by tightness and uniform finite-dimensional approximation of the response on compact field sets.
+
+At an actual fixed point, $D=D'$, the two evaluations agree, $P'=D'$ and $C:=B+D=M'$. Thus $C(0)=\Id$, $C-D$ is physical and $\nabla_C\PP_{g,S}(C,Q)=\la(M'-C)/2=0$. Every competitor at $D'$ lifts by a final increment at one to $E$ without changing its value by Gaussian pairing. This proves minimality at $D'$ by Proposition~\ref{prop:minimum}. Its cut tests give the rest of Definition~\ref{def:real}. We now prove existence of a fixed point.
+
+\subsection{Projection to a small ball}
+
+At $g_c$, define $M_0(K)$ to be the normalized uncentered real symmetric even two-mark function at kernel $K$ and zero field. It is defined on the same small signed neighborhood by the log trace derivative. Put
+\begin{equation}\label{eq:T}
+ \cT:=\D M_0(C_*).
+\end{equation}
+The operator $\cT$ is self-adjoint since $M_0(K)=(2/\lambda_*)\nabla_K\phi_{g_c,K}(0)$. Also $M_0(C_*)=C_*$. By strict thermal curvature in \textup{[\BookPlace{P104-s4.3}{P104}, Section 4.3]} there are $M>0$ and $0<\kappa<1$ such that
+\begin{equation}\label{eq:spectrum}
+ -M\Idm\preceq\cT\preceq(1-\kappa)\Idm
+\end{equation}
+in operator order on $\cH$. We need no smallness assumption on $M$. Set
+\begin{equation}\label{eq:psi}
+ \psi(\theta):=\frac{(1+M)\theta}{1+M\theta},\qquad 0\le\theta\le1.
+\end{equation}
+Compose \eqref{eq:map} with the following projection to $\cK_{r_0}$. For an output $(\widetilde B,\widetilde D)$ take the largest $\theta\in[0,1]$ with
+\begin{equation*}
+ \theta\|\widetilde B-C_*\|+\psi(\theta)|\widetilde D|\le r_0 .
+\end{equation*}
+Use the pair $((1-\theta)C_*+\theta\widetilde B,\psi(\theta)\widetilde D)$. This operation is continuous by strict increase of the left side unless both norms vanish, in which case the projection is the identity nearby. It preserves the physical and matrix conditions. By Schauder's theorem the composite has a fixed point.
+
+\begin{lemma}\label{lem:boundary}
+Take $e$ sufficiently small and then $r_0$ sufficiently small. For all sufficiently small $\eta$ the composite has no fixed point on $\|B-C_*\|+|D|=r_0$.
+\end{lemma}
+\begin{proof}
+Suppose there are such fixed points with $\eta\to0$. Take a convergent subsequence and pass to the limit by continuity. At $g=g_c$, $S=0$ the equations at the boundary then read
+\begin{equation}\label{eq:proj}
+ B=(1-\theta)C_*+\theta(M'-P'),\qquad
+ D=\psi(\theta)D',\qquad K=B+D,\qquad K'=B+D'
+\end{equation}
+for some $0\le\theta\le1$. Recall that the two evaluations on $Q$ have different terminal functions until $D=D'$.
+
+\smallskip\noindent\emph{Step 1. The second evaluation.}
+Put $z=|D'|\le\sqrt3 e$, $h=\|K'-C_*\|$. Uniformly for small $e,r_0$ we have
+\begin{equation}\label{eq:second}
+ M'=M_0(K')+O(z^2),\qquad P'=D'+O((h+z)z).
+\end{equation}
+The first estimate follows from \textup{[\BookPlace{P109-t3.2}{P109}, Lemma 3.2]} at kernel $K'$ comparing the thermal derivatives with and without a path, since the response is the derivative of the recursion times $2/\lambda_*$. It uses no cut condition. For the second use \eqref{eq:momentexp} for the second evaluation with reference kernel $K'$ and $\cL_{K'}=\Id/g_c+O(h)$. Thus \eqref{eq:proj} and Taylor expansion of $M_0$ give
+\begin{equation*}
+ (\Idm-\theta\cT)(K'-C_*)=(1-\theta)D'+O((h+z)^2).
+\end{equation*}
+The inverse on the left has norm at most $1/\kappa$ by \eqref{eq:spectrum}. As $h\le r_0+z$, the bound $h\le C(z+(h+z)^2)$ implies $h\le C' z$ for our choices. Subtract $(1-\psi(\theta))D'$ to obtain
+\begin{equation}\label{eq:resolve}
+ K-C_* = p_\theta(\cT)D'+O(z^2),\qquad
+ p_\theta(x)=\frac{1-\theta}{1-\theta x}-\frac{1-\theta}{1+M\theta}.
+\end{equation}
+The choice of the two projection factors ensures that $0\le p_\theta(x)\le1$ on the entire interval $[-M,1-\kappa]$. By spectral calculus,
+\begin{equation}\label{eq:contract}
+ \ip{\cT(K-C_*)}{D'}\le(1-\kappa)z^2+O(z^3).
+\end{equation}
+This uses the identification of $D'$ with a constant kernel of norm $z$.
+
+\smallskip\noindent\emph{Step 2. The first evaluation.}
+For the first evaluation at total kernel $K$, the terminal moment of $Q$ is exactly $D'$ and every mass on the trace clock of $Q$ is at most $C_0\tr D'$ by Proposition~\ref{prop:minimum}. Thus with $D'$ in place of $D$ in \eqref{eq:momentexp} one has $Z_t=D'+O(z^2)$, and taking the trace gives
+\begin{equation*}
+ 0=(\lambda_*\cL_K^2-\Id):D'-2g_c z^2+O(z^3),
+\end{equation*}
+since $\|K-C_*\|=O(z)$. Two constant-field derivatives at zero give $\cL_K=\int_0^1 M_0(K)(t)\dd t$ by cyclic time translation and parity. Hence
+\begin{equation*}
+ (\lambda_*\cL_K^2-\Id):D'=2g_c\ip{\cT(K-C_*)}{D'}+O(z^3).
+\end{equation*}
+By \eqref{eq:contract} we have $2g_c\kappa z^2\le C z^3$. This forces $z=0$ for sufficiently small $e$. All constants used here are uniform for the original small neighborhood, independent of the final choices of $e,r_0$ and $\theta$. At $z=0$ the estimate $h=O(z)$ and \eqref{eq:proj} give $B=C_*$, $D=0$, contradicting the boundary condition.
+\end{proof}
+
+It follows that the fixed point from Schauder is interior to the ball, so the projection has no effect and \eqref{eq:map} has a fixed point. The resulting real candidate is in an arbitrarily small fixed neighborhood of $(C_*,0)$ by our choice of $r_0$. In particular \textup{[\BookPlace{P109-t1.2}{P109}, Theorem 1.2]}, using its local alternative, gives \eqref{eq:gap} for this candidate, so its value is within any prescribed fixed positive tolerance of the annealed value for all sufficiently small $\eta$.
+
+\section{The common saddle}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $e$ be as above and take $r$ small enough that the common signed extension on $\cB_r\times\cQ_E$ has strictly negative thermal Hessian,
+\begin{equation}\label{eq:thermal}
+ \D_K^2\PP_{g,S}(K-S,q)[A,A]\le-\kappa_0\|A\|^2
+\end{equation}
+for some $\kappa_0>0$. This is \textup{[\BookPlace{P015-t3.1}{P015}, Lemma 3.1]}, whose proof uses only proximity to the zero-source transition and the thermal Hessian at the scalar kernel, with no symmetry requirement on $S$ or $q$. In fact the shift by $S$ does not change the Hessian of the penalty. Use $r_0$ sufficiently small in Section~\ref{sec:existence}, and then take $\eta$ sufficiently small.
+
+For any real candidate in the value range of \textup{[\BookPlace{P109-t1.2}{P109}, Theorem 1.2]} we have $\|C-C_*\|+\tr D=O(\eta)$, $D=Q(1-)$ and $D\prec E$. Put $K=C+S$, interior to $\cB_r$. Condition \eqref{eq:lower} holds using the physical kernel $C$ of mass $\Id$. By pairing, extension of $Q$ to $Q^+$ at $E$ preserves its value, thermal derivative and all cut tests below one. Proposition~\ref{prop:minimum} gives a unique path minimizer at $K,E$ satisfying these tests as well. Theorem~\ref{thm:path} forces that minimizer to equal $Q^+$. Stationarity and \eqref{eq:thermal} give the strict maximizing property in $K$ at $Q^+$.
+
+Existence of a candidate in this range follows from Section~\ref{sec:existence}. We thus have a saddle with strict inequalities in both variables. For the inner extrema in \eqref{eq:saddle} use compactness of matrix paths and continuity in the recursion for the minimum, and weak compactness of the ball and weak upper semicontinuity by norm continuity and concavity for the maximum. The two saddle inequalities prove \eqref{eq:saddle}. Any two saddle pairs have equality in the crossed comparisons, so strictness gives uniqueness. Every real candidate in the value range gives this same saddle, and its original endpoint is recovered as the left limit at one. As the candidate value tends to the annealed value by \eqref{eq:gap}, there is a fixed positive gap to all other candidates, by decreasing the parameter neighborhood.
+
+Finally for a converging parameter sequence take convergent subsequences of thermal kernels and paths. By \textup{[\BookPlace{P109-t2.1}{P109}, Lemma 2.1 and its proof]} and \textup{[\BookPlace{P161-t8.1}{P161}, Lemma 8.1]} any limit is a real candidate. It remains in the value range by \eqref{eq:gap}, so uniqueness proves continuity. This also proves continuity at the original endpoint since it is attained by mass $1/2$ throughout the neighborhood.
+\end{proof}
+
+\section{Dependence on a general source}\label{sec:regularity}
+
+\begin{theorem}\label{thm:regularity}
+Take two parameter pairs $(g_i,S_i)$, $i=0,1$, in the neighborhood of Theorem~\ref{thm:main} and let $(C_i,Q_i)$ be the maximizing candidates, with $D_i=Q_i(1)$. Write $x:=\|S_1-S_0\|$, $y:=|g_1-g_0|$. There is a uniform $C_0$ such that
+\begin{align}
+ \|C_1-C_0\|&\le C_0(x+y^{2/3}),\label{eq:Creg}\\
+ \left(\int_0^1|Q_1-Q_0|^4\dd a\right)^{1/4}+|D_1-D_0|
+   &\le C_0(x^{1/2}+y^{1/3}).\label{eq:Qreg}
+\end{align}
+The differential of the value along differentiable curves of these parameters is
+\begin{equation}\label{eq:differential}
+ \dd V=\left(\tfrac14\|C\|^2-\tfrac14\int_0^1|Q(a)|^2\dd a
+                      +\tfrac12\ip{C}{S}\right)\dd\la+\tfrac\la2\ip{C}{\dd S}.
+\end{equation}
+For fixed $g$ the function $V(g,S)+\la\|S\|^2/4$ is convex in physical sources in the neighborhood.
+\end{theorem}
+\begin{proof}
+\noindent\emph{Step 1. Crossing the two saddle inequalities.}
+Write $\cF_i(K,q)=\PP_{g_i,S_i}(K-S_i,q)$, $K_i=C_i+S_i$, $q_i=Q_i^+$, $h=\|K_1-K_0\|$ and $z=(\int_0^1|q_1-q_0|^4\dd a)^{1/4}$. Put
+\begin{align*}
+ A&=\cF_0(K_0,q_1)-\cF_0(K_0,q_0)+\cF_1(K_1,q_0)-\cF_1(K_1,q_1),\\
+ B&=\cF_0(K_0,q_0)-\cF_0(K_1,q_0)+\cF_1(K_1,q_1)-\cF_1(K_0,q_1).
+\end{align*}
+We have $A\ge0$ and $B\ge\kappa_0 h^2$ by the saddle inequalities, stationarity and \eqref{eq:thermal}. The sum is $(\cF_0-\cF_1)(K_0,q_1)-(\cF_0-\cF_1)(K_1,q_0)$, hence
+\begin{equation}\label{eq:cross}
+ 0\le A+\kappa_0 h^2\le C\big((x+y)h+yz\big).
+\end{equation}
+For this bound, vary $K$ first. The thermal derivative of the difference has norm at most $C(x+y)$ uniformly on the ball. Next vary $q$. By \eqref{eq:first} the path derivative is bounded by $Cy\int_0^1|q_1-q_0|\dd a$ because the pair source at fixed $K$ occurs only in the thermal penalty.
+
+We justify the uniform parameter estimates used here and below. At a fixed path the remaining functions in bounded spatial derivative norms, including derivatives with one thermal direction, vary by at most a constant times the change in $(g,K)$. For the terminal payoff this follows from the log trace bounds. For the recursion one can differentiate the backward equation on the trace clock. For a parameter derivative the linearized drift is $\la u V\nabla F$ and the forcing for variation of $g$ is a bounded multiple of $V:(\nabla^2 F+u\nabla F\nabla F\topT)$, with bounded fixed-order spatial derivatives. Integrating against the forward transitions, with the flow derivative estimates of \eqref{eq:basebounds}, gives the stated bound. A further kernel derivative has the same argument with products of already bounded mixed derivatives. These computations hold first for step paths and pass as estimates by approximation. The coupled field difference on this same clock has mean square norm at most $C(|\Delta g|+\|\Delta K\|)$ by the noise isometry and Gronwall's inequality on the drift. Thus the moments $P_a$ and the operators $\Gamma_a$ in \eqref{eq:cuts} are Lipschitz in these parameters uniformly over paths and cuts.
+
+\smallskip\noindent\emph{Step 2. The stability error.}
+At the parameters $(g_0,K_0)$, the first path is stable. The second satisfies $Y:\Gamma_{q_1,a}(Y)\le(1+C(h+y))|Y|^2$ for $a<1$ by its own stability and the preceding estimates. Thus the proof of Theorem~\ref{thm:path} gives
+\begin{equation*}
+ \frac{\dd^2}{\dd\theta^2}\cF_0(K_0,(1-\theta)q_0+\theta q_1)
+ \ge c\theta(1-\theta)z^4-C\theta(h+y)z^2
+\end{equation*}
+in distributions. Indeed the excess in $\mathcal I(1)$ is bounded by $C(h+y)\int_0^1|q_1-q_0|^2\dd a$. The derivative at zero vanishes by the cut equations. Integration and the nonnegativity of the other path loss give
+\begin{equation*}
+ A\ge c' z^4-C'(h+y) z^2 .
+\end{equation*}
+Using \eqref{eq:cross} first gives $h^2+A\le C(x^2+y^2+yz)$. Then the lower bound for $A$ and Young's inequality give $z^4\le C(x^2+y^2+yz)$, absorbing part of $z^4$ in bounding $(h+y)z^2$. Absorb $yz$ at cost $C y^{4/3}$ to obtain $z\le C(x^{1/2}+y^{1/3})$ and $h\le C(x+y^{2/3})$. The interval $[1/2,1)$ has $q_i=D_i$, so $|D_1-D_0|\le2^{1/4}z$. This proves \eqref{eq:Creg} and \eqref{eq:Qreg}.
+
+\smallskip\noindent\emph{Step 3. The differential.}
+We use the parameter rescaling from \textup{[\BookPlace{P015-t4.1}{P015}, Corollary 4.1]}, which does not require axial symmetry once the saddle is known. For $\lambda_i=g_i^2$ set $Y_i=\lambda_i K_i$ and $p_i=\lambda_i Q_i$. Define
+\begin{equation*}
+ \mathcal W_i(Y,p)=\mathsf R_{1,p}\phi_{1,Y-p(1)}
+  -\frac{\|Y-\lambda_i S_i\|^2}{4\lambda_i}
+  +\frac1{4\lambda_i}\int_0^1|p(a)|^2\dd a .
+\end{equation*}
+For nearby parameters the cross trials $Y_j/\lambda_i,p_k/\lambda_i$ are admissible after extending the path by a final increment to $E$. The kernels are interior and the reduced endpoints attain at most $E/2$ by decreasing the neighborhood. The heat identity preserves these evaluations. Writing $V_i=V(g_i,S_i)$, the saddle inequalities give
+\begin{equation*}
+ (\mathcal W_1-\mathcal W_0)(Y_0,p_1)
+ \le V_1-V_0\le(\mathcal W_1-\mathcal W_0)(Y_1,p_0).
+\end{equation*}
+The recursions cancel. Differentiation of the explicit penalties at fixed $Y,p$, together with convergence of the optimizing arguments, gives \eqref{eq:differential}. Finally adding $\la\|S\|^2/4$ to \eqref{eq:saddle} at fixed $g$ gives the supremum over $K$ of affine functions of $S$, since the term $\la\ip{K}{S}/2$ is independent of $q$. This proves convexity.
+\end{proof}
+
+
+\end{document}

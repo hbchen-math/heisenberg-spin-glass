@@ -1,0 +1,661 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\Ge}{\Gamma}
+\newcommand{\Gz}{\Gamma^0}
+\newcommand{\RM}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\HS}{\mathcal S}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\score}{\mathsf p}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Dg}{\mathfrak D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Mat}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dg}{\mathfrak d}
+\newcommand{\Di}{\mathcal L}
+\newcommand{\OO}{\mathbf O}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\UpsilonO}{\Upsilon}
+\newcommand{\avl}[1]{\langle #1\rangle}
+\newcommand{\Aold}{A}
+\newcommand{\newA}{\widetilde A}
+\newcommand{\scoretag}{\mathcal S}
+\newcommand{\raw}{\mathcal R}
+\newcommand{\avphase}[1]{\overline{#1}}
+\newcommand{\Zeta}{\mathcal Z}
+\title[Collective tag penalties]{Calibration of binary tags under collective quadratic penalties}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P033}\par\smallskip
+{\raggedright\Large\bfseries Calibration of binary tags under collective quadratic penalties\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+In the block comparison for the quantum Heisenberg pressure the unresolved term is a thermal four-mark average. We allow a positive semidefinite quadratic cost on all the auxiliary bits of a block. The conditional fields need no pointwise bound. A trace bound on the cost matrix gives a linear reading of the thermal marks in the presence of bounded spectators. A rank update at each sparse proposal can then suppress the four-mark error. We quantify exactly where the argument requires an additional bound, namely on the old matrix along finitely many deterministic weighted averages. We verify the enlarged tests for the block profiles. A failure of comparison forces a positive fraction of sites into blocks with large eigenvalues and gives a lower bound on the increase of a variational maximum as the norm cap is relaxed. A binary example shows why this bound alone does not contradict boundedness. The result is conditional and does not prove uniqueness.
+\par\endgroup\smallskip
+
+
+\section{Classical registers and a trace estimate}
+Use spins $\bS=\s/2$ and the private tests of \textup{[\BookPlace{P191-s1}{P191}, Section 1]}. At each of $N$ sites there are $k\ge1$ ordinary bits $T_{jd}=\pm1$, $1\le d\le k$, and a further bit $T_{j0}=\pm1$. Write $T$ for the column of these $(k+1)N$ bits. Include in the exponent
+\begin{equation}\label{eq:exponent}
+ \sum_{j,d\ge1} (e\ind_{\{T_{jd}=1\}}+w_{jd})W_{jd}
+      +e^2\sum_jT_{j0}+\sum_{\alpha}z_\alpha T_\alpha
+      -\tfrac12 T^\top \newA T ,
+ \qquad \newA\succeq0,\quad |z_\alpha|,|w_{jd}|\le 3\delta\le e^2 .
+\end{equation}
+Here $\alpha=(j,d)$, the matrices are real symmetric, $e>0$ is small, and all bit observables are diagonal in their displayed basis. The private qubit of tag $jd$, $d\ne0$, has free exponent $\omega_d Z/2$ and
+\[
+ W_{jd}=(u_d\cdot \bS_j+q_d I)X+(v_d\cdot \bS_j+r_d I)Y ,
+\]
+where the real vectors have norm at most one, the real scalars have modulus at most one and $X,Y,Z$ are the Pauli matrices on that qubit. No other terms involve the bits or these private qubits. In particular the last bit has no qubit. All other terms in the exponent can be arbitrary, and may depend on Gaussian increments. Define $\Gamma$ as the expected normalized trace at these fixed terminal increments averaged against any distribution of the increments, for instance the tilted law of \textup{[\BookPlace{P020}{P020}]}. Throughout a chronological product uses the same terminal increment and the same trace. The usual ordered gaps have sum one.
+
+Let $P_\alpha$ for $d\ne0$ be the two-mark insertion of \textup{[\BookPlace{P191-s2}{P191}, Section 2]}. It consists of the two enlarged spin marks $(\bS_j,I)$ integrated over the time square against the free two-mark kernel of the coefficients of $W_{jd}$. More explicitly, in the sum over the pairs of entries $p,q$ of the enlarged spin, multiply by the normalized free qubit trace of the ordered pair of corresponding coefficients
+$(u_d,q_d)_p X+(v_d,r_d)_p Y$ and $(u_d,q_d)_q X+(v_d,r_d)_q Y$ at those times. Set
+\[
+ D_{jd}=P_{jd}/4\quad (d\ge1),\qquad D_{j0}=1.
+\]
+These marks have uniformly bounded normalized ordered words, also in products of any fixed number of them, by trace H\"older. The matrix $\newA$ does not occur in $D$ itself.
+
+\begin{lemma}\label{lem:read}
+Let $B$ be any bounded ordered spectator on spin factors only. More precisely, permit arbitrary linear combinations and integrals of ordered words, with the sum or integral of the absolute coefficients times the products of mark norms at most a common $C_B$. In particular $B=1$ and any fixed $P_\beta$ are permitted. For arbitrary bounded deterministic complex weights $|a_\alpha|\le1$,
+\begin{equation}\label{eq:read}
+ \left|\frac1N\sum_\alpha a_\alpha\,
+    \Gamma\big(((I+\newA)T)_\alpha B-e^2D_\alpha B\big)\right|
+ \le C C_B\left((k+1)(e^4+\delta)+\frac{\Tr\newA}N\right)
+\end{equation}
+with a numerical $C$. The same bound holds if each spectator $B$ depends on $\alpha$ with the same bound and each $B_\alpha$ uses no bits or private probe qubits. No norm bound is imposed on $\newA$.
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+ l_\alpha=e^2\ind_{\{d=0\}}+z_\alpha,\qquad
+ h_\alpha=l_\alpha-(\newA T)_\alpha+\newA_{\alpha\alpha}T_\alpha,\qquad
+ m_\alpha=\tanh h_\alpha .
+\]
+Both $h_\alpha$ and $m_\alpha$ are functions of the other bits only. Fix the terminal increments and the other bits. For $d\ne0$ temporarily remove the $\alpha$ interaction in \eqref{eq:exponent}. The conditional bit bias is then $m_\alpha$. Expand the numerator and denominator in the removed interaction relative to that system. Each odd term vanishes by conjugation with $Z$ on its qubit. Since the spectator does not use the bit or qubit, the conditional mean of $(T_\alpha-m_\alpha)B$ in the actual system is
+\begin{equation}\label{eq:cond}
+  \frac{e^2}{4}(1-m_\alpha^2)
+   \Gamma(P_\alpha B\mid T_{\ne\alpha},\text{increments})
+  +O(C_B (e^4+e\delta)).
+\end{equation}
+Indeed the free bit factor is $(1-m_\alpha^2)/2$, and the Taylor coefficient adds $1/2$. Replacing the unperturbed normalized two-mark word by the actual one costs $O(C_B e^2)$ by the same parity. The shift $w_{jd}$ changes the leading coefficient by $O(e\delta)$ since the two amplitudes are $e+w_{jd}$ and $w_{jd}$. All bounds follow from trace H\"older with the removed interaction bounded, uniformly in the remaining exponent. For $d=0$ the conditional expectation on the left is zero. We use these calculations by averaging in the actual law.
+
+Put $\chi(t)=\min(t^2,|t|)$. We claim
+\begin{equation}\label{eq:field}
+ \sum_\alpha \Gamma\chi(h_\alpha)
+ \le C\left(\Tr\newA+(k+1)Ne^4\right).
+\end{equation}
+By \eqref{eq:cond} the conditional mean of $T_\alpha$ differs from $m_\alpha$ by at most $Ce^2$. Consequently
+\[
+ \Gamma(h_\alpha T_\alpha)\ge
+   \Gamma(h_\alpha\tanh h_\alpha)-C e^2\Gamma |h_\alpha|
+ \ge c\Gamma\chi(h_\alpha)-C'e^4
+\]
+for some $c>0$ and small $e$, using $t\tanh t\ge(\tanh1)\chi(t)$. On the other hand, pointwise
+\[
+ \sum_\alpha h_\alpha T_\alpha
+  =l^\top T-T^\top\newA T+\Tr\newA\le l^\top T+\Tr\newA.
+\]
+Since $|l_\alpha|\le2e^2$ and $|\Gamma T_\alpha|\le\Gamma|\tanh h_\alpha|+Ce^2$, the linear term in expectation is bounded by $\tfrac c2\sum_\alpha\Gamma\chi(h_\alpha)+C(k+1)Ne^4$. This proves \eqref{eq:field}.
+
+Finally $((I+\newA)T)_\alpha=T_\alpha-m_\alpha+(m_\alpha-h_\alpha)+l_\alpha+\newA_{\alpha\alpha}T_\alpha$. The two errors $|\tanh t-t|$ and $\tanh^2t$ are at most $C\chi(t)$. In the presence of a spectator their absolute contributions are bounded by $C C_B\Gamma\chi(h_\alpha)$ since these functions are classical. Now \eqref{eq:cond} and \eqref{eq:field} prove \eqref{eq:read}. The argument uses neither a variance expansion of the pressure in the matrix entries nor a division by the conditional probability of either bit value.
+\end{proof}
+\section{Directions and quadratic updates}\label{sec:directions}
+Use the notation of \textup{[\BookPlace{P191-s1}{P191}, Sections 1--4]} with the extra terms in \eqref{eq:exponent}. A product of original blocks has a block diagonal bit matrix $A\succeq0$. Let $\Gamma_*^0$ denote its original upper expectation at zero path, with the enforcing fields at the prescribed means and no auxiliary penalty, so that $z=w=0$. Lower systems may have a nonzero path and fields $z,w$ given by minimizing a quadratic as in \BookPlace{P191}{P191}. All systems have the same $A$. Write
+\[
+ \Delta_A=(k+1)(e^4+\delta)+\Tr A/N .
+\]
+We work on sequences for which $e\to0$, $(k+1)e\to0$ and $\Delta_A=o(e^2)$. All parameters and all finite lists of tests will be fixed before sending the product sizes to infinity, and we can then pass to a diagonal sequence. In particular we may let the probe lists exhaust the rational tests with nonnegative integer frequencies.
+
+Fix a finite list of pairs $(d,a)$, each $1\le d\le k$ and $a=(a_j)_{1\le j\le N}$ real with $|a_j|\le1$. Define a column $u$ on all the bits by $u_{jd}=a_j$, $u_{j0}=-c$, zero otherwise. Choose
+\[
+ c=\frac{\sum_j a_j\Gamma_*^0((I+A)T)_{jd}}{\sum_j\Gamma_*^0((I+A)T)_{j0}} .
+\]
+By Lemma~\ref{lem:read} the denominator is at least $Ne^2/2$ eventually, and $|c|$ is bounded by a numerical constant. Write $U$ for the matrix of all these columns, $p$ for its column count, and define
+\begin{equation}\label{eq:U}
+ Y=\frac1N U^\top (I+A)T,\qquad
+ R=\frac1N U^\top(I+A)U,\qquad
+ \Gamma_*^0Y=0 .
+\end{equation}
+Here $Y$ is a vector of classical registers and is distinct from the spin marks $Y_j=\bS_j-x_j$ of \textup{[\BookPlace{P191}{P191}]}. Only the new matrix $U$ uses the upper states. It is fixed before sampling any graph proposals or signs.
+
+For a coefficient $\lambda>0$ and an integer $r\in[0,m]$ introduce the additional cost $r\lambda |Y|^2$. This leaves the form \eqref{eq:exponent} with
+\begin{align}
+ A_r&=A+\frac{2r\lambda}{N^2}(I+A)UU^\top(I+A)\succeq0,\label{eq:update}\\
+ \frac1N U^\top(I+A_r)T&=(I+(2r\lambda/N)R)Y.\label{eq:factor}
+\end{align}
+We record the trace and upper variance bounds explicitly. If $M$ bounds the size of each old block, then
+\begin{align}
+ \Tr(A_r-A)&\le C p\, (r\lambda/N)(1+\|A\|_{\op})^2,\label{eq:tr}\\
+ \Gamma_*^0 |Y|^2 &\le C p (k+1)(M/N)(1+\|A\|_{\op})^2 .\label{eq:var}
+\end{align}
+The first follows from $\|U\|_{\rm F}^2\le Cp N$. For the second, decompose each column into its original blocks. In each block the absolute value of $u^\top(I+A)T$ is at most $C\sqrt{k+1}(1+\|A\|_{\op})$ times its size, by Cauchy--Schwarz. Centering each contribution inside that block, its variance is bounded by the square of this bound. Different blocks are independent and the column means sum to zero. This proves \eqref{eq:var}. For example, if $\|A\|_{\op}\le M^q$ with a fixed $q>0$, $N\ge M!\,\zeta^{-2}$ and $0<\zeta\downarrow0$, the right side in \eqref{eq:var} is $o(1)$ and that in \eqref{eq:tr} is $o(m)$ for each fixed list and $\lambda$, with no restriction on $M$ as a function of $\zeta$.
+
+We next turn smallness of these observables into a four-mark estimate. Let $\Gamma$ use any $A_r$ and arbitrary spin interactions as above, with the same bounds on $z,w$. Suppose, along the given diagonal sequence, that
+\begin{equation}\label{eq:small}
+ \frac{\Tr(A_m-A)}{N}=o(e^2),\qquad
+ \left(1+\frac{2m\lambda}N\|R\|_{\op}\right)^2 \Gamma |Y|^2=o(e^4).
+\end{equation}
+For a column associated with $(d,a)$ and any spectator $B$ in Lemma~\ref{lem:read}, \eqref{eq:factor} and Cauchy--Schwarz give
+\[
+ \left|\Gamma\left(\frac1N u^\top(I+A_r)T\,B\right)\right|=o(e^2)C_B.
+\]
+Indeed the factor multiplying $B$ is classical so one first bounds the normalized ordered word at each fixed bit vector and field. Lemma~\ref{lem:read} applied at $A_r$ then gives
+\[
+ \Gamma\left(\bigg(\frac1{4N}\sum_j a_j P_{jd}-c\bigg)B\right)=o(1)C_B.
+\]
+With $B=1$ and $B=N^{-1}\sum_l b_l P_{lf}$ for arbitrary real $|b_l|\le1$, subtract to get
+\begin{equation}\label{eq:joint}
+ \frac1{N^2}\sum_{j\ne l}a_j b_l
+  \left(\Gamma(P_{jd}P_{lf})-\Gamma P_{jd}\,\Gamma P_{lf}\right)=o(1).
+\end{equation}
+The diagonal costs $O(N^{-1})$ by the bounded ordered-word estimate. In particular no bound on high moments of $((I+A)T)_\alpha$ is needed.
+
+The readout of the first moments can be kept separate. Include $W_{jd}$ itself among the observables of the lower class penalty in \textup{[\BookPlace{P191}{P191}, Eq.~(1.2)]}, with the same squared coefficient $\delta$. Then the shift $w_{jd}=-\delta\Gamma W_{jd}$ satisfies the bound in \eqref{eq:exponent}, since $\|W_{jd}\|_{\op}\le3$. For any fixed bit value the expansion at zero amplitude gives
+\[
+ \Gamma(W_{jd}\mid T,\text{increments})
+   =(e\ind_{\{T_{jd}=1\}}+w_{jd})
+      \Gamma(P_{jd}\mid T,\text{increments})+O(e^3).
+\]
+Indeed fixing the time of one mark gives the same free two-mark integral as integration over both times, by cyclicity. The normalized denominator and the cost of restoring the interaction in the two-mark word contribute $O(e^3)$ after multiplication by the amplitude. Conditioning on the remaining bits and using \eqref{eq:cond} with $B=P_{jd}$ gives
+\begin{equation}\label{eq:probe}
+ \frac1N\sum_j\left|\Gamma W_{jd}-\frac e2\Gamma P_{jd}\right|
+ \le C\left(\delta+e^3+e\left((k+1)e^4+\frac{\Tr A_r}N\right)^{1/2}\right).
+\end{equation}
+For the $m_\alpha$ term we used \eqref{eq:field} and Cauchy--Schwarz. If $\Gamma^0$ is the original lower state with $A$ and its original auxiliary shifts, then
+\begin{equation}\label{eq:first}
+ \frac1N\sum_j|\Gamma W_{jd}-\Gamma^0 W_{jd}|^2=o(e^2)
+ \quad\Longrightarrow\quad
+ \frac1N\sum_j|\Gamma P_{jd}-\Gamma^0 P_{jd}|=o(1)
+\end{equation}
+under the trace bound in \eqref{eq:small}, even if the second bound in \eqref{eq:small} is dropped. This step does not multiply the changes in the class observables by $I+A$.
+
+\section{Consequences for the bond square}
+Let $x_j$ be the prescribed means of the two initial systems. In each lower phase use the original spin fields $h_j$, and, at each update, reoptimize the coefficients of all original class observables. The physical spin interactions are the old edges of degree at most $D$ and strengths $\pm\theta$, augmented by a partial matching of centered exchange terms with $0<\theta\le1$. Here $D,\theta$ stay fixed, the physical time parameter $b=\sqrt{2s}$ stays in a compact positive interval, and the bath and field path are those of \textup{[\BookPlace{P020}{P020}]}. Use the finite approximations there if necessary. Denote by $C^\Gamma,Q^\Gamma$ the average centered thermal kernel and the conditional second moment path at $\Gamma$ and by $C^0,Q^0$ the original ones. The fixed path used in the recursion is $Q$. Enlarge the column list in \eqref{eq:U} with the probe list so as eventually to include each fixed probe paired with all the following weights, for every positive rational $\nu<1/2$:
+\begin{equation}\label{eq:columns}
+ \ind_{\{|x_j|\le1/2-\nu\}} a_j,\qquad
+ a_j\in\{1,\ x_j^p,\ x_j^p x_j^q:1\le p,q\le3\}.
+\end{equation}
+The symbols $p,q$ inside this set are spin coordinates. The number of weights at each stage is finite.
+
+\begin{proposition}\label{prop:bond}
+Let the lists and parameters tend to their limits as in Section~\ref{sec:directions}, with $\Delta_A=o(e^2)$ and \eqref{eq:small}. Let the matching have $o(N)$ edges. For the full vector $O$ of unscaled original observables of \textup{[\BookPlace{P191}{P191}, Eq.~(1.2)]}, enlarged by the $W_{jd}$ and the dummy bits, assume
+\begin{equation}\label{eq:mean}
+ \frac1N\sum_\alpha|\Gamma O_\alpha-\Gamma^0 O_\alpha|^2=o(e^2).
+\end{equation}
+Then
+\begin{align}
+ \|C^\Gamma-C^0\|_2&=o(1),&
+ \int_0^1 Q(u):(Q^\Gamma(u)-Q^0(u))\dd u&=o(1),\label{eq:path}\\
+ \frac1{N^2}\sum_{j\ne l}\widehat{\E}\int_0^1\Tr\rho^{1-t}V_{jl}\rho^t V_{jl}\dd t
+ &=[C^\Gamma,C^\Gamma]+o(1).\label{eq:duhamel}
+\end{align}
+Here $\widehat{\E}$ is the current tilted expectation of terminal states $\rho$, $V_{jl}=(\bS_j-x_j)\cdot(\bS_l-x_l)$, and the pairing is bilinear as in \textup{[\BookPlace{P191}{P191}]}.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:first} the two-mark tests agree in averaged absolute value. Thus the compactness and spectral separation proof in \textup{[\BookPlace{P191-s3}{P191}, Section 3]} applies. The extra terms from $A_r$ and the dummy fields are functions only of classical bits. They commute with every spin operator, do not enter its double commutator, and leave all estimates of local moments unchanged. The $W$ shifts have total strength at most $3k\delta$ per site. The bath expansion and the Gaussian integration by parts there use only that the deterministic coefficients are held fixed in averaging the fields, which holds also after the reoptimization. Consequently the local energy identity, the endpoint derivative argument and the field pairing in that section give \eqref{eq:path}. In particular for the large old fields one still has
+\begin{equation}\label{eq:pol}
+ \tfrac12-\Gamma^0(n_j\cdot\bS_j)\le C/|h_j|,\qquad n_j=h_j/|h_j|,
+\end{equation}
+by replacing the spin at that site by a top eigenline. This trial leaves the bit law unchanged.
+
+To apply \textup{[\BookPlace{P191-s4}{P191}, Section 4]}, first restrict the sites to $|x_j|\le1/2-\nu$. Equation \eqref{eq:pol} implies $|h_j|\le C/\nu$ on this set, since the original means are $x_j$. All real-time commutation estimates of that proof hold as stated. In the algebra of operators diagonal on the bits the quadratic term is central, so it drops out of the real dynamics. Only the bounded-degree graph controls propagation of the spin marks, including their private registers. The common tilted marginal and KMS strip arguments in that section then give translation invariance of each limiting pair word and continuity at equal lags. After expanding the $Y_j=\bS_j-x_j$ in the restricted bond square, the two-mark and four-mark tests needed for the difference word use exactly the weights \eqref{eq:columns}. Equation \eqref{eq:joint} gives zero difference in these tests, using both signs of every imaginary direction. The tensor product polynomial density argument there proves the restricted version of \eqref{eq:duhamel}.
+
+For clarity, the discarded set may also contain sites with moderate $|h_j|$. On it take $n'_j=x_j/|x_j|$, $P_j$ the top eigenprojection of $n'_j\cdot\bS_j$, and $d_j=\Tr\rho(I-P_j)$. Then
+\[
+ \frac1N\sum_{|x_j|>1/2-\nu}\widehat{\E}d_j
+ \le \nu+\frac1N\sum_j|\Gamma\bS_j-x_j|=\nu+o(1)
+\]
+by \eqref{eq:mean}. Compression on that site gives $\|P_j Y_j^p P_j\|_{\op}\le\nu$. At a lag $t\in[\epsilon,1-\epsilon]$, $0<\epsilon<1/2$, insertion of $I-P_j$ on either side of one bond mark costs at most $C d_j^\epsilon$ by the trace interpolation estimate of \textup{[\BookPlace{P191-s4}{P191}, Section 4]}. The same estimate holds for its separate two-mark word. The total discarded contribution is therefore bounded by $C(\epsilon+\nu+(\nu+o(1))^\epsilon)$. Send the sizes and lists to their limits, then $\nu$ to zero and finally $\epsilon$ to zero. This proves \eqref{eq:duhamel}.
+\end{proof}
+\section{A contact obstruction in finitely many directions}
+We specify a conditional application of the preceding estimates. It separates the required control of the bit matrices from all trace and sign bookkeeping. We do not assume that arbitrary classes with a bound on their trace obey the required directional estimate.
+
+Take the tests of \textup{[\BookPlace{P191-s5}{P191}, Section 5]} with the added bit data above. Use only the following conclusions of that contact construction. Suppose that for some $\gamma>0$ the products, upper and lower selections, and charges below exist for all sufficiently late lists. Choose $\epsilon>0$ with $5\epsilon<\gamma$. Take $\theta$ sufficiently small for the upper trial of \textup{[\BookPlace{P189-t1.2}{P189}, Theorem 1.2]} at accuracy $\epsilon$ and for the uniform cubic error of \textup{[\BookPlace{P190-t1.2}{P190}, Theorem 1.2]} divided by $\theta^2$ to be at most $\epsilon$. Take $\eta/\theta^2<\epsilon$, degree $D$ large and fixed, and use the separated matching proposals in \textup{[\BookPlace{P191-s5}{P191}, Section 5]}. For every list there is a sequence $\zeta\downarrow0$, with $M$ the preliminary size cutoff, $N\ge M!\,\zeta^{-2}$ and the following properties.
+\begin{enumerate}
+\item Each original block has size at most $M$, maximum degree $D$, and a positive semidefinite bit matrix of norm at most $M^q$ for some fixed $q>0$. The original data satisfy $\Delta_A=o(e^2)$ in the successive product and list limits. The upper selection has zero path. Its original product obeys the ensemble inequality of \textup{[\BookPlace{P189-t1.1}{P189}, Definition 1.1]} with $c>0$ fixed and vanishing normalized error. For a lower probability of phases, write a bar for the phase average. The original product averages approximate their selected $C_*,C,Q$ in $L^2$ with vanishing mean square errors, also averaged over phases. The selected time slopes
+\[
+ H_*=[C_*,C_*]/2,\qquad H=([C,C]-\|Q\|_2^2)/2
+\]
+satisfy $H_*-\overline H\ge\gamma$. Here $C_*$ is the upper kernel. The degree exclusion costs at most $\epsilon$ on the scale of the normalized upper gain, as obtained by the average edge count bound in \textup{[\BookPlace{P191-s5}{P191}, Section 5]}.
+\item Take any fixed $\lambda>0$, any $m\le N$ with $m/N\to0$ and $\zeta N/m\to0$, and use the deterministic matrices $A_r$ of \eqref{eq:update}, $0\le r\le m$. Assume a comparison at every partial matching with $r$ proposals or $r-1$ proposals completed, using $A_r$ in either case. More precisely if $J$ denotes the resulting spin perturbation, let $\Delta_*(J,r)$ be the upper log trace increment at the original fields including the cost $r\lambda|Y|^2$. Let
+\[
+ \raw(J,r)=\inf_v\{f(h,v;J,r)+|v|^2/(2\delta)\}
+\]
+be the lower pressure at the original spin fields, using $A_r$ and only the original auxiliary observable list of Proposition~\ref{prop:bond}. Here the exponent contains $v\cdot O$, so in particular the bit and $W$ fields of \eqref{eq:exponent} are among these entries. Require
+\begin{align}
+ \Delta_*(J,r)-\overline{\raw(J,r)-\raw(0,0)}
+ &\le \eta m+\zeta N +L_0\Tr(A_r-A)
+ \label{eq:test}
+\end{align}
+for a fixed $L_0$ at each list, independent of the preliminary cutoff. This follows from the all-block score inequality of \textup{[\BookPlace{P191-s5}{P191}, Section 5]} if the enlarged graph is allowed and the only additional cost is $L_0$ times the trace of its bit matrix. Indeed retain the original spin fields and optimize all original auxiliary fields on the lower side, set the trial fields of new edge observables to zero, and test the new means at the old upper fields. The quadratic remainder has the same favorable sign. Section~\ref{sec:extension} supplies these tests for a concrete extension of the profiles.
+\end{enumerate}
+The contact inputs above are for each fixed list. None of the product statistics used to define $R$ in \eqref{eq:U} depend on the number $m$ of proposals. The two additional weights in the second condition are the size charge and a possible trace charge.
+
+\begin{theorem}\label{thm:stiff}
+Under these hypotheses at least one fixed finite list, with its fixed $e,\delta$, has
+\begin{equation}\label{eq:stiff}
+ \liminf_{\zeta\downarrow0}\zeta\|R\|_{\op}>0 .
+\end{equation}
+In particular some unbounded growth is required on the finite-dimensional space spanned by the deterministic columns of \eqref{eq:columns} and the dummy column.
+\end{theorem}
+
+\begin{proof}
+Suppose that along all late lists one may take $\zeta\downarrow0$ with $\zeta\|R\|_{\op}\to0$. At a fixed list choose
+\[
+ t=\sqrt{\frac{\zeta}{1+\|R\|_{\op}}},\qquad
+ m=\lceil tN\rceil .
+\]
+Then $m/N\to0$, $\zeta N/m\to0$, and $(m/N)\|R\|_{\op}\to0$. In particular for every fixed $\lambda$ the factor $1+(2m\lambda/N)\|R\|_{\op}$ tends to one. The two bounds \eqref{eq:tr} and \eqref{eq:var} give $L_0\Tr(A_m-A)=o(m)$ and $\lambda\Gamma_*^0 |Y|^2=o(1)$. We will choose $\lambda$ increasingly large with the list, before passing to sufficiently late products at each list.
+
+At each partial history the original upper product gives
+\begin{equation}\label{eq:rough}
+ \Delta_*(J,r)\ge -r\lambda\Gamma_*^0|Y|^2=-o(m),
+\end{equation}
+since every centered spin bond connects distinct original blocks. For the full matching we have the sharper estimate
+\begin{equation}\label{eq:sharp}
+ \frac{\E\Delta_*(J,m)}{m\theta^2}\ge H_*-2\epsilon-o(1).
+\end{equation}
+We justify both uses of the deterministic matrices in this claim. First, adding the old $-T^\top A T/2$ on each original block does not change the proof of \textup{[\BookPlace{P189-t1.2}{P189}, Theorem 1.2]}. In the algebra of operators diagonal on all bits it commutes with the entire Hamiltonian and all physical marks. Real-time filters, their local truncations and the rotation generators used there belong to that algebra. Locality is therefore exactly that for the original spin graph. Relative entropy and the ensemble inequality use the actual original product density, with its bit matrix. Second, the trial before the rotations in \textup{[\BookPlace{P189-s3}{P189}, Section 3]} has the original density as its exact barycenter under the tilted signs. The rotations commute with $Y$. Hence the tilted average cost of adding $m\lambda|Y|^2$ is exactly $m\lambda\Gamma_*^0|Y|^2=o(m)$. The change of one sign still costs at most $6\theta$ because the penalty is fixed. This is the same barycenter argument as in \textup{[\BookPlace{P209-s2}{P209}, Section 2]}. The remaining good-endpoint average is the product kernel square as in \textup{[\BookPlace{P191-s5}{P191}, Section 5]}, with error at most $\epsilon$ from degree exclusions and $o(1)$ from distance and equal-block exclusions. This proves \eqref{eq:sharp}. All these calculations may first be carried out with finite baths and step paths. At every fixed product size one can approximate all the finitely many partial histories to arbitrary accuracy as in \textup{[\BookPlace{P191-s1}{P191}, Sections 1 and 5]}.
+
+For the lower side let $\Gamma_{J,r}$ denote the tilted state at the unique minimizer $v_{J,r}$ in $\raw(J,r)$. Since $v_{J,r}=-\delta\Gamma_{J,r}O$, strong convexity at this minimizer and trial with $v_{0,0}$ imply
+\begin{align}
+ \frac{\delta}2\sum_\alpha|\Gamma_{J,r}O_\alpha-\Gamma^0O_\alpha|^2
+ &\le \raw(0,0)+3\theta m-\raw(J,r) .\label{eq:convex}
+\end{align}
+Indeed the new deterministic cost is nonnegative as an operator, and $J$ has norm at most $3\theta m$. From \eqref{eq:test} and \eqref{eq:rough} we get
+\begin{equation}\label{eq:means2}
+ \frac1N\overline{\sum_\alpha|\Gamma_{J,r}O_\alpha-\Gamma^0O_\alpha|^2}
+ \le C\,m/(\delta N).
+\end{equation}
+This estimate is uniform over the histories. It uses no norm bound on the new deterministic cost.
+
+At proposal $r$ with previous matching $J$ first change the matrix from $A_{r-1}$ to $A_r$. Joint convexity gives
+\begin{equation}\label{eq:secant}
+ \raw(J,r)-\raw(J,r-1)\le-\lambda\Gamma_{J,r}|Y|^2 .
+\end{equation}
+Indeed the log recursion with $v\cdot O-r\lambda|Y|^2$ in its exponent plus $|v|^2/(2\delta)$ is jointly convex in $(v,r)$. Its supporting plane at $(v_{J,r},r)$ has zero $v$ component and $r$ component $-\lambda\Gamma_{J,r}|Y|^2$. Evaluate this plane at $(v_{J,r-1},r-1)$ to obtain \eqref{eq:secant}.
+
+Next make a fresh uniform proposal and fair sign at fixed $A_r$. Use $v_{J,r}$ as trial for both new infima. By the bounded cubic expansion of \textup{[\BookPlace{P190-t1.2}{P190}, Theorem 1.2 and Section 4]}, the expected gain at this step, conditional on the past and including \eqref{eq:secant}, is at most
+\begin{equation}\label{eq:gain}
+ -\lambda\Gamma_{J,r}|Y|^2+
+       \tfrac{\theta^2}2\left(B_{J,r}-D_{J,r}\right)+C\theta^3 ,
+\end{equation}
+where $B_{J,r}$ is the left side of \eqref{eq:duhamel}, and $D_{J,r}\ge\|Q^{\Gamma_{J,r}}\|_2^2-O(1/N)$ by the conditional Gram bound there. The full quadratic coefficient is nonnegative for each proposed pair at the fixed fields, so restoring rejections gives an upper bound. It is also bounded by a numerical constant. In particular averaging and telescoping \eqref{eq:gain}, then using \eqref{eq:test} and \eqref{eq:rough}, yields
+\begin{equation}\label{eq:cost}
+ \frac1m\sum_{r=1}^m \E\overline{\Gamma_{J,r}|Y|^2}
+ \le C/\lambda .
+\end{equation}
+No Taylor estimate was taken in the large deterministic cost.
+Choose $\lambda$ so that $\lambda e^4\to\infty$ along the lists. At each list take sufficiently late products so that all errors estimated above vanish, including $m/(\delta N)=o(e^2)$, the trace bound in \eqref{eq:small}, and $(m\lambda/N)\|R\|_{\op}=o(1)$. Now sample uniformly a proposal index, also sampling the previous history and the lower phase. By \eqref{eq:cost}, \eqref{eq:means2} and the original product approximations, all the hypotheses of Proposition~\ref{prop:bond} and the approximation of $C^0,Q^0$ by the selected $C,Q$ hold in probability, in the sense that the corresponding error ratios tend to zero in probability. The conclusion follows in probability by the sequential criterion, or by passing to a further almost sure subsequence in a joint coupling. In particular
+\[
+ B_{J,r}=[C,C]+o(1),\qquad
+ D_{J,r}\ge 2\int Q:Q^{\Gamma_{J,r}}-\|Q\|_2^2-O(1/N)
+          =\|Q\|_2^2+o(1)
+\]
+in probability. All these terms are uniformly bounded. Drop the nonpositive first term of \eqref{eq:gain}, telescope and average. We get
+\[
+ \frac{\E\overline{\raw(J,m)-\raw(0,0)}}{m\theta^2}
+ \le \overline H+\epsilon+o(1).
+\]
+Together with \eqref{eq:test} and \eqref{eq:sharp} this gives $\gamma\le4\epsilon$ in the limit, a contradiction.
+\end{proof}
+
+The matrix obstruction \eqref{eq:stiff} concerns old blocks before any new links. A trace bound on those blocks alone is insufficient. For example on $M$ bits the rank-one matrix $A=M^{1/2}uu^\top/M$ with $u=(1,\ldots,1)^\top$ has $\Tr A/M=M^{-1/2}$, but $u^\top A u/M=M^{1/2}$. The factor in \eqref{eq:factor} is precisely the obstruction to inferring a small four-mark error from \eqref{eq:cost} in that regime. There is no assertion that this example occurs at a pressure contact.
+
+\section{Enlarged graphs at a pressure contact}\label{sec:extension}
+Here we verify the hypotheses of Theorem~\ref{thm:stiff} for the size envelopes in \textup{[\BookPlace{P028}{P028}, \BookPlace{P020}{P020}]} if they differ on a singleton law. The same argument applies to any proposed comparison families with the corresponding extension properties of \textup{[\BookPlace{P191-s1}{P191}, Section 1]}. We give the construction because deleting a pure spin does not in general separate its private bits from the other sites.
+
+\subsection{Retained registers}
+Let a block $a$ have $n_a\ge1$ live spin sites and $g_a\ge0$ additional positions carrying only registers. Its total size is $b_a=n_a+g_a$. At each live site use the probes and bits of \eqref{eq:exponent}. At an additional position use the same registers with $\bS_j$ replaced in $W_{jd}$ by a fixed real vector $y_j$ of length $1/2$. A real matrix $A_a$ on the $(k+1)b_a$ bits is allowed whenever
+\[
+ A_a\succeq0,\qquad \|A_a\|_{\op}\le b_a^q
+\]
+for a fixed $q>0$. Use the common exponent \eqref{eq:exponent} with $\newA=A_a$, $z=w=0$, the private free exponents and the signed exchange graph of \textup{[\BookPlace{P191}{P191}]} on the live sites only. Subtract free log traces identically in the two profiles. The lower class penalty uses the marks of Proposition~\ref{prop:bond} on live sites and live edges only. Its squared coefficient is $\delta$. These are compact continuous families of block data at any fixed cutoff $b_a\le B$. All site proportions, time derivatives, pressure normalizations, and prescribed means still count live sites only. The letter $b$ without a subscript continues to denote $\sqrt{2s}$.
+
+The estimates in Sections 1--4 remain valid when a product has $G$ additional positions with $G/N\le C_0$ and each original block has $b_a\le M$. Here and below $C_0$ is a fixed bound independent of the lists. To see this, in Lemma~\ref{lem:read} include the additional coordinates in the proof of \eqref{eq:field}, keeping $z=w=0$ there. The conditional expansion is identical with constant spin marks, and $(k+1)N$ is replaced there by $(k+1)(N+G)$. The constant in \eqref{eq:read} now depends on $C_0$. The columns of $U$ are extended by zeros on these positions, also for their bits of bias $e^2$. The estimate \eqref{eq:tr} is unchanged. In \eqref{eq:var} each block contributes at most $C p(k+1)b_a^2(1+\|A\|_{\op})^2/N^2$ and $\sum_a b_a^2\le M(N+G)$, where the sum counts occurrences. Thus only its constant changes. All spin commutators remain unchanged by the new diagonal interactions. The extra private qubits have no coupling to the live sites except through the classical registers, so that the proof of locality in the diagonal algebra applies as before. The ensemble inequality is on arbitrary states of a whole block, including the retained registers.
+
+\subsection{Deletion inequality}
+Use the upper envelope $F$ without the class penalty and the lower envelope $G_{\rm low}$ with it, over all translated profiles and their compact closure as in \textup{[\BookPlace{P020}{P020}]}. For clarity let $\mu$ denote a site-weighted law of block types and put $U_0=F-G_{\rm low}$ in this section. By \textup{[\BookPlace{P028-t5.1}{P028}, Proposition 5.1]}, at time zero $U_0\le a_0$ and on bounded time intervals $U_0\le C+a_0$, where
+\[
+ a_0=C'\delta(1+D+k)
+\]
+with a sufficiently large numerical constant $C'$. The absolute bound on the random spin interaction is independent of $A_a,g_a$ and of the deterministic terms that are common. There is no lower penalty at the retained positions.
+
+Replace each live site having a pure prescribed mean by a retained position with that mean as its vector $y_j$. Delete every incident edge, leave $A_a$ unchanged up to permutation of its indices, and remove the deleted site's class marks and the incident edge marks. When some spins remain in the block the total size stays the same. Delete the whole block if no spins remain. Write $p$ for the fraction of remaining live spins and $\mu^\circ$ for their renormalized law when $p>0$. Then
+\begin{equation}\label{eq:del}
+ U_0(s,\mu)\le p U_0(ps,\mu^\circ)+(1-p)a_0,
+\end{equation}
+with the first term omitted when $p=0$.
+
+Indeed the compression rule in \textup{[\BookPlace{P028-t5.1}{P028}, Proposition 5.1]} is exact for the common exponent. An edge to a deleted spin becomes a physical linear field or a scalar. At prescribed means its value is the same on both sides, so it is removed. The bit matrix need not be separated into pieces. Compression produces precisely the retained private systems just defined. For the class terms, dropping a mark of norm $C$ on $m$ occurrences changes the exponent by at most $\delta m C^2/2$ in norm. The number of dropped marks per deleted site is at most $C(1+D+k)$. Compression of the square terms on the same occurrence has only the vanishing size error proved in \textup{[\BookPlace{P028}{P028}]}. Empty blocks differ by at most this same per-deleted-site bound by the common finite-block variational problem. The statement follows for finite laws after undoing labels on identical compressed types, then for all laws by approximation separately on the strata of pure positions. The size parameter in the compression is translated by $\log p$ and is absorbed into the envelopes. In particular \eqref{eq:del} requires no smallness of any row sum of the bit matrix.
+\subsection{The contacts and their products}
+We now give the resulting necessary condition. The singleton difference in the statement refers to one live spin, no other registers after removing the probes, and zero bit matrix and deterministic exponent.
+
+\begin{corollary}\label{cor:contact}
+Assume the inputs of \textup{[\BookPlace{P020}{P020}]}. Suppose the unprobed singleton upper envelope exceeds the unprobed singleton lower envelope at a law and a positive time. Then there are fixed probe parameters, a finite list including the weights \eqref{eq:columns} at finitely many cutoffs, fixed graph parameters, and a sequence of contact products with retained registers for which \eqref{eq:stiff} holds. These are the contacts described below with trace charge and charge on the additional positions. In particular the direction bound of Theorem~\ref{thm:stiff} is necessary even though the allowed matrices have polynomially bounded norm in the total block size.
+\end{corollary}
+
+\begin{proof}
+Take the choices of $\kappa>0$, $\gamma>0$, the barrier $\psi(s)=\gamma s+\gamma/(S-s)$ and a positive strict margin as in \textup{[\BookPlace{P191-s5}{P191}, Section 5]}. More explicitly, writing $d(\mu)$ for the mean squared length of a prescribed spin, choose them so that the unprobed value of $U_0+\kappa d-\psi$ at the indicated singleton law exceeds $\kappa/4+4c_0$ for some $c_0>0$. Fix $0<\eta_g<c_0$. Use the choices of $\epsilon,\theta,\eta,D$ of Section 4. For each finite list, take $e,\delta>0$ sufficiently small that the same singleton gap with probes and zero matrix exceeds $\kappa/4+3c_0$ and $a_0<c_0$. This follows from the operator norm bounds on the interactions and penalty on singleton blocks. Along the lists require $(k+1)e\to0$, $(k+1)\delta=o(e^2)$ and $3\delta\le e^2$. Give the bit matrix a trace charge $L_0=e^{-4}$.
+
+For a preliminary cutoff $M$ and larger cutoff $B$ maximize
+\begin{align}
+ U_0(s,\mu)+\kappa d(\mu)-\psi(s)
+ -\mu\!\left(\frac{\eta e_a+\eta_g g_a+L_0\Tr A_a}{n_a}\right)
+ -\zeta\mu(b_a>M)
+ \label{eq:max}
+\end{align}
+over $0\le s<S$ and laws supported on $b_a\le B$. Here $e_a$ counts the live edges. Choose $M$ so the uncharged-in-size supremum there is within $\zeta^2$ of the corresponding supremum over all finite cutoffs. Use
+\[
+ N=\lceil\zeta^{-2}\rceil M!,\qquad B=NM.
+\]
+By continuity and compactness a maximizer exists. The charge above the preliminary cutoff is paid on at most $\zeta$ of the site mass. All the nonnegative terms in the expectation in \eqref{eq:max} have sum bounded by a fixed constant $C_1$, independent of the list and the cutoffs, by the uniform bound preceding \eqref{eq:del}. This bound also justifies the earlier degree choice, taking $D$ large in terms of $C_1,\eta,\epsilon$, exactly as in \textup{[\BookPlace{P019-s3}{P019}, Section 3]}. The constant $C_1$ can be chosen first using only the time interval, $\kappa$ and $c_0$.
+
+The maximizing value $V$ is greater than $\kappa/4+3c_0$. It is attained at positive time bounded away from zero by the uniform time estimate in \textup{[\BookPlace{P019-s3}{P019}, Section 3]} with initial error $a_0$. At a deletion, the number of additional positions increases by at most the number of deleted spins. Edge count, total-size charge and trace charge can only decrease before renormalization. Thus \eqref{eq:del} and maximality would give
+\[
+ V\le p V +(1-p)(a_0+\kappa/4+\eta_g)
+\]
+if $p<1$, a contradiction. The resulting law is interior. On a martingale refinement of the prescribed means all charges stay unchanged. Therefore \textup{[\BookPlace{P020-t1.1}{P020}, Theorem 1.1]} and \textup{[\BookPlace{P028-t1.1}{P028}, Theorem 1.1]} exclude every positive upper path endpoint at this maximum.
+
+Apply the simultaneous score test of \textup{[\BookPlace{P019-s3.1}{P019}, Section 3.1]}. This uses only the interior gradient properties and compactness in \textup{[\BookPlace{P020}{P020}]}, with extension to the boundary by continuous scores. In passing to the contact, lower semicontinuity of the trace of the upper endpoint suffices because every upper selection at the limiting contact has zero endpoint. The resulting upper selection and probability on lower selections obey $H_*-\overline H\ge\gamma$ and
+\[
+ k_*(a,x)-\overline{k(a,x)}+\kappa|x|^2
+ \le n_a c+\eta e_a+\eta_g g_a+L_0\Tr A_a
+       +\zeta n_a\ind_{\{b_a>M\}}
+\]
+with equality on the support. All charges are independent of the prescribed means. The argument moving the means in \textup{[\BookPlace{P019-s3.2}{P019}, Section 3.2]}, with the Schur complement of \textup{[\BookPlace{P020-s6}{P020}, Section 6]}, gives $s(\overline M_{\rm low}-M_*)+\kappa I\succeq\kappa I$ for the integrated susceptibility matrices. In the ensemble bound of \textup{[\BookPlace{P189-s5}{P189}, Section 5]} use the original lower auxiliary fields as trial whenever the means change. This proves the required ensemble inequality with vanishing error under the finite approximations, just as in \textup{[\BookPlace{P191-s5}{P191}, Section 5]}.
+
+For the product, condition the maximizing law on $b_a\le M$, draw $\lceil\zeta^{-2}\rceil$ independent interior active blocks and repeat each draw $M!/n_a$ times. Every draw has the same live site weight. The thermal, path and degree averages have the mean square control of \textup{[\BookPlace{P019-s4}{P019}, Section 4]}. For the extra positions and trace use the first moment estimates only. Markov's inequality gives, simultaneously with probability bounded away from zero,
+\[
+ G/N\le 8C_1/\eta_g,\qquad \Tr A/N\le8C_1/L_0
+\]
+for small $\zeta$, with $G$ the number of retained positions. Choose a realization satisfying these estimates and the preceding product approximations with errors tending to zero. This avoids any second moment assumption on $g_a/n_a$ or $\Tr A_a/n_a$. In particular $\Delta_A=o(e^2)$ in the required limits.
+
+Finally all updated products are legal trial blocks for small $\zeta$ at each fixed list and $\lambda$. They have at most $NM$ positions because every original block has at most $M$ positions and at least one live site. Their matrices are positive semidefinite and
+\[
+ \|A_r\|_{\op}\le M^q+C p_{\rm col}\lambda(m/N)(1+M^q)^2\le N^q ,
+\]
+where $p_{\rm col}$ is the column count. The last inequality holds uniformly in $M$ for sufficiently small $\zeta$ because $(1+M^q)^2/(M!)^q$ is bounded. The new spin edges obey the graph restrictions. The number of retained positions is unchanged by fusion, and the charge for the change of matrix is at most $L_0\Tr(A_r-A)$. The simultaneous score inequality therefore gives precisely \eqref{eq:test} by the trial fields specified there. This verifies all the conditions of Theorem~\ref{thm:stiff} using the extension in the first paragraph of this section. That theorem proves the corollary.
+\end{proof}
+
+In this statement the failure hypothesis can be replaced by a failure for comparison families satisfying the same fixed-cutoff gradient, refinement, deletion, initial and uniform bounds and singleton continuity on the enlarged data. The argument has no estimate on how quickly the finite-cutoff optima approach their supremum. The conditional conclusion \eqref{eq:stiff} cannot be contradicted merely by choosing a large polynomial bound on the norm in each fixed cutoff.
+\section{Stationarity of the old matrix and omission of exceptional blocks}
+Two further consequences sharpen the obstruction. First the support of the old matrix can be identified through its second-moment condition. Second the directional growth in \eqref{eq:stiff} cannot be accounted for solely by a vanishing fraction of exceptional old blocks.
+
+\begin{proposition}\label{prop:matrix}
+At the contacts of Section~\ref{sec:extension} take $q=1$. Let $a$ be any interior active block of total size $b_a$. At the original enforcing fields of its selected phases define the real symmetric matrix on all its bits by
+\[
+ D_a=\overline{\Gamma^0_a(TT^\top)}-\Gamma_{*,a}^0(TT^\top) .
+\]
+At every sufficiently late list,
+\begin{align}
+ \Tr A_a&\le C(k+1)e^4 b_a/L_0,\label{eq:oldtrace}\\
+ D_a&\preceq2L_0 I,\qquad D_a A_a=2L_0 A_a .\label{eq:matrix}
+\end{align}
+The constant in \eqref{eq:oldtrace} is numerical. The rank of $A_a$ is at most $(k+1)b_a/(2L_0)$.
+\end{proposition}
+
+\begin{proof}
+Vary $A_a$ in the simultaneous score inequality of Section~\ref{sec:extension}, leaving the size, graph, prescribed means, and retained registers unchanged. Its charge has derivative $L_0\Tr X$ in a matrix direction $X$. The derivative of the upper score minus the averaged lower scores is $\Tr(D_a X)/2$. Indeed the extrema in the enforcing fields are unique, so differentiation uses the fields fixed, with the path and private bath of each selection also fixed. For finite approximations the derivative of the recursion is the tilted expectation of $-T^\top X T/2$. It passes by the bounded marked-word convergence of \textup{[\BookPlace{P020}{P020}]}. On each fixed block a bound on the operator norm of this insertion justifies integration over phases. Consequently, for a feasible right direction $X$,
+\begin{equation}\label{eq:direction}
+ \Tr((D_a-2L_0I)X)\le0 .
+\end{equation}
+
+Apply \eqref{eq:direction} to $X=-A_a$, which is feasible even at the norm cap. We obtain
+\begin{equation}\label{eq:oldA}
+ 2L_0\Tr A_a\le\overline{\Gamma^0_a(T^\top A_a T)}-\Gamma_{*,a}^0(T^\top A_a T)
+ \le\overline{\Gamma^0_a(T^\top A_a T)} .
+\end{equation}
+For each lower phase the proof of Lemma~\ref{lem:read} in fact bounds the last expectation before averaging by $\Tr A_a+C(k+1)b_a e^4$. To see this retain the negative term $-T^\top A_aT$ in the identity for $\sum_\alpha h_\alpha T_\alpha$. Its expectation on the left is at least $c\sum_\alpha\Gamma^0_a\chi(h_\alpha)-C(k+1)b_a e^4$, and that of the linear term on the right is at most $\tfrac c2\sum_\alpha\Gamma^0_a\chi(h_\alpha)+C(k+1)b_a e^4$. This proves \eqref{eq:oldtrace} by \eqref{eq:oldA}, since $L_0=e^{-4}$.
+
+In particular $\|A_a\|_{\op}<b_a$ for all sufficiently late lists, uniformly in size. Thus every positive semidefinite $X$ is a feasible right direction. Equation \eqref{eq:direction} yields the first inequality of \eqref{eq:matrix}. Together with \eqref{eq:oldA} it implies $\Tr((2L_0 I-D_a)A_a)=0$, which proves the matrix identity by positivity of both factors. On the range of $A_a$, the lower second moment matrix therefore dominates $2L_0 I$ as a quadratic form. Its full trace is $(k+1)b_a$, proving the rank estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:omit}
+Use the hypotheses of Corollary~\ref{cor:contact}, with $q=1$. For some fixed list there are constants $c_1,c_2>0$ such that on every sufficiently late product of that list a fraction at least $c_2$ of the live sites belongs to original blocks satisfying
+\begin{equation}\label{eq:big}
+ \|A_a\|_{\op}\ge c_1/\zeta .
+\end{equation}
+In particular these blocks have $b_a\ge c_1 L_0/(C(k+1)e^4\zeta)$, and the eigenvectors of $A_a$ with eigenvalue above the stated threshold lie in the $2L_0$ eigenspace of $D_a$. The assertion about a fraction of sites refers to the products realizing the contact approximations, with the bounded retained-register ratio of Section~\ref{sec:extension}.
+\end{proposition}
+
+\begin{proof}
+Suppose the conclusion fails for every sufficiently late list. At any such fixed list, by taking a subsequence of its products we can arrange that for some $\xi_\zeta\downarrow0$ the fraction $f_\zeta$ of sites in blocks with $\|A_a\|_{\op}>\xi_\zeta/\zeta$ tends to zero. Indeed successively take smaller positive thresholds and smaller exceptional fractions. Construct the columns in Section~\ref{sec:directions} using only the remaining blocks, setting their coefficients, including the compensating coefficient on the dummy bits, to zero on the omitted blocks. To keep the upper means exactly zero, use the ratio defining $c$ with both sums restricted to the remaining sites. The denominator is at least $Ne^2/3$ for late products and lists. This follows by applying \eqref{eq:read} with indicator weights, and the numerator has absolute value at most $CNe^2$ as before. Thus the columns remain uniformly bounded. The matrix $R$ computed from these columns has
+\[
+ \|R\|_{\op}\le C p_{\rm col}(1+\xi_\zeta/\zeta)
+\]
+by block diagonality and the column norm bound, so that $\zeta\|R\|_{\op}\to0$ at each fixed list.
+
+Repeat the proof of Theorem~\ref{thm:stiff} with the modified columns. All trial estimates remain valid, including \eqref{eq:test}, since these columns merely specify alternative allowed matrix updates. In \eqref{eq:joint} the weights at the first site are multiplied by the indicator of retained blocks. Restoring the omitted rows costs $O(f_\zeta)$ by the uniform bounds on all two-mark and four-mark words. The first-moment and field estimates continue to apply to all sites. Therefore Proposition~\ref{prop:bond} still holds, and the same contradiction follows. This proves \eqref{eq:big}. The remaining statements follow immediately from Proposition~\ref{prop:matrix}.
+\end{proof}
+
+The two matrix identities are local to the old active systems. They do not bound a second moment at a perturbed Gibbs state obtained after inserting links. Even on the old systems, the rank estimate permits one direction of growth per large block.
+\section{A necessary rate of approach for an arbitrary spectral charge}\label{sec:rate}
+There is another useful form of the obstruction, now with the norm of the physical bit matrix always less than one. It quantifies precisely how a hypothesized failure would have to evade every fixed attempt to restrict the approach of the matrices to the edge of this domain.
+
+Fix any continuous strictly increasing function $\Lambda:[1,\infty)\to[1,\infty)$ with $\Lambda(1)=1$ and $\Lambda(v)\ge v$. Put $g(M)=\Lambda^{-1}(M)$ and
+\begin{equation}\label{eq:charge}
+ \phi(t)=\int_0^t\Lambda\big(1/(1-u)\big)\dd u,\qquad 0\le t<1 .
+\end{equation}
+Thus $g$ can be prescribed as any continuous strictly increasing unbounded function with $g(1)=1$ and $g(M)\le M$. Use precisely the enlarged graphs and objectives of Section~\ref{sec:extension} except for two changes. Replace the polynomial norm cap and trace charge by
+\begin{equation}\label{eq:spec}
+ 0\preceq A_a\preceq \left(1-\frac1{b_a+1}\right)I,
+ \qquad L_0\Tr\phi(A_a),
+\end{equation}
+respectively. The matrix function in \eqref{eq:spec} is spectral. For each fixed list, define $V_M$ to be the maximum in \eqref{eq:max} with \eqref{eq:spec}, over laws of blocks with $b_a\le M$, omitting the final charge proportional to $\zeta$. Let $V_\infty=\sup_{M\ge1}V_M$, a finite number by the same bounds as before. We display neither the list nor $\Lambda$ in $V_M$.
+
+\begin{theorem}\label{thm:rate}
+Under the failure hypothesis of Corollary~\ref{cor:contact}, for every prescribed $\Lambda$ as above there is a fixed finite list and fixed choices of its other parameters for which
+\begin{equation}\label{eq:rate}
+ \liminf_{M\to\infty} g(M)\big(V_\infty-V_M\big)>0 .
+\end{equation}
+The conclusion holds also under the corresponding comparison-family hypotheses at the end of Section~\ref{sec:extension} on the graph class \eqref{eq:spec}.
+\end{theorem}
+
+\begin{proof}
+Suppose instead that every sufficiently late list admits cutoffs $M\to\infty$ along which $g(M)(V_\infty-V_M)\to0$. Fix one list and such a sequence. Write $\Delta_M=V_\infty-V_M$ and set
+\begin{equation}\label{eq:rates}
+ \zeta=\sqrt{\Delta_M/g(M)}+g(M)^{-2},\qquad
+ t=\sqrt{\zeta/g(M)} .
+\end{equation}
+Then $\Delta_M/\zeta\to0$, $\zeta g(M)\to0$, $\zeta/t\to0$ and $tg(M)\to0$. Choose $N$ a multiple of $M!$ sufficiently large that
+\[
+ N/M!\ge\zeta^{-2},\qquad
+ \frac{\Lambda(2g(M))}{N}\le\zeta^2.
+\]
+Take $B=NM$ and $m=\lceil tN\rceil$. The products use $N/M!$ independent draws instead of $\lceil\zeta^{-2}\rceil$. There is no upper restriction on $N$.
+
+Apply the optimization and contact argument of Section~\ref{sec:extension} with the new cap and charge at this $B$. Compactness at fixed cutoffs is unchanged. On deletion the total size $b_a$ stays the same unless the block is empty, so the norm cap is preserved. The spectral charge is independent of prescribed means, stays the same on retained blocks and is nonnegative. At the maximum the site mass above the preliminary cutoff is at most $\Delta_M/\zeta=o(1)$. This suffices for the entire construction in that section. Since $\phi(x)\ge x$, the average trace bound and the calibration estimates hold as before.
+
+In any original interior active block with $b_a\le M$, decrease a strictly positive eigenvalue $a'$ of its bit matrix in the direction $-vv^\top$, with $v$ a corresponding unit eigenvector. This is an allowed right direction, even at a repeated eigenvalue or the norm cap. The derivative of the trace term along it is $-L_0\phi'(a')$, as can also be seen by choosing an eigenbasis containing $v$. As in \eqref{eq:direction}, the score inequality gives
+\begin{equation}\label{eq:slack}
+ 2 L_0\Lambda\big(1/(1-a')\big)
+  \le v^\top D_a v\le(k+1)b_a .
+\end{equation}
+The last bound uses only the trace of a lower bit second-moment matrix. At late lists $k+1\le2L_0$. Thus every original matrix in the product obeys
+\[
+ \|A_a\|_{\op}\le1-1/g(M),
+\]
+also true if its matrix is zero. The same norm bound holds on their direct sum $A$. In particular $\|R\|_{\op}\le C p_{\rm col}$ in \eqref{eq:U}.
+
+For each fixed $\lambda$ the updates \eqref{eq:update} are positive semidefinite and, by \eqref{eq:tr}, satisfy
+\[
+ \|A_r-A\|_{\op}\le\Tr(A_r-A)\le C p_{\rm col}\lambda\,m/N=o(1/g(M)).
+\]
+They have norm at most $1-1/(2g(M))$ for large $M$ on this sequence. Since a fused block has at least $N$ positions, every such graph respects \eqref{eq:spec}. For the charge difference, order the eigenvalues of both matrices decreasingly. Each eigenvalue of $A_r$ is at least the corresponding one of $A$ by the variational characterization. On the common spectral interval the Lipschitz constant of $\phi$ is at most $\Lambda(2g(M))$. Therefore
+\begin{align*}
+ 0&\le L_0\big(\Tr\phi(A_r)-\Tr\phi(A)\big)\\
+  &\le L_0\Lambda(2g(M))\Tr(A_r-A)
+   \le C L_0 p_{\rm col}\lambda\,m\,\Lambda(2g(M))/N=o(m).
+\end{align*}
+Since trace of a spectral function is additive on direct sums, this is exactly the additional charge in the trial at the contact. Thus \eqref{eq:test} holds with its final term replaced by $o(m)$ uniformly in the histories.
+
+All the estimates from \eqref{eq:rough} to \eqref{eq:cost} now hold with $m=\lceil tN\rceil$, since $\zeta N/m\to0$ and $(m/N)\|R\|_{\op}\to0$ at each fixed list. Taking $\lambda e^4\to\infty$ along the lists and choosing sufficiently late products gives \eqref{eq:small} and \eqref{eq:mean} in probability as in that proof. The same final contradiction proves \eqref{eq:rate}.
+\end{proof}
+
+For example one can choose $g(M)=1+\log M$, or $g(M)=1+\log(1+\log M)$. A fixed-cutoff result that supplies $\liminf g(M)(V_\infty-V_M)=0$ for the required lists with one matching choice of $g$ would therefore complete the comparison. A diagonal choice of $g$ made after inspecting the convergence of $V_M$ for a different charge is not justified. The sequence $V_M$ itself depends on $g$ through \eqref{eq:charge}. In particular \eqref{eq:rate} alone does not contradict bounded monotone convergence.
+\section{A necessary increment in one scalar norm cap}\label{sec:cap}
+The preceding proof also gives a restriction on a single function, without changing any charge. Use the fixed linear trace charge $L_0\Tr A_a$ of Section~\ref{sec:extension}. For $u\ge0$ impose the absolute norm cap $0\preceq A_a\preceq u I$, and write
+\[
+ V(u)=\sup\bigg\{
+ U_0(s,\mu)+\kappa d(\mu)-\psi(s)
+ -\mu\!\left(\frac{\eta e_a+\eta_g g_a+L_0\Tr A_a}{n_a}\right)
+ \bigg\} .
+\]
+Take the supremum over all finite size cutoffs, laws in the indicated cap, and $0\le s<S$. At each list use a common extraction on all finite norm caps. This is possible by taking positive integer caps and using consistency on their intersections. It is important that $V$ is bounded and nondecreasing, and that its restriction to the original singleton law in the failure hypothesis can always use zero matrix.
+
+\begin{theorem}\label{thm:cap}
+Under the failure hypothesis of Corollary~\ref{cor:contact}, with the preceding cap classes available, there are one fixed finite list, its fixed parameters, and $c>0$ such that
+\begin{equation}\label{eq:cap}
+ V(v)-V(u)\ \ge\ c\left(\frac1{1+u}-\frac1{1+v}\right)
+ \qquad (0\le u<v<\infty).
+\end{equation}
+The constant is qualitative. The assertion holds for the corresponding comparison families when they are consistent over the absolute norm caps.
+\end{theorem}
+\begin{proof}
+We first claim that for one sufficiently late list
+\[
+ \inf_{u\ge0,\ 0<t\le1}
+   \frac{(1+u)^2}{t}\big(V(u+t)-V(u)\big)>0 .
+\]
+Otherwise at each late list choose a sequence $u,t$ making this ratio tend to zero. Put $d=t/(1+u)^2\in(0,1]$ and $\Delta=V(u+t)-V(u)$. Choose an additional number $\sigma\downarrow0$ along the sequence and set
+\[
+ \zeta=d\sqrt{\Delta/d+\sigma^2},\qquad
+ \rho=\sqrt{\zeta d}.
+\]
+Then $\Delta/\zeta\to0$, $\zeta/\rho\to0$, $\rho/d\to0$ and $\rho\to0$. Take a preliminary cutoff $M$ achieving the supremum defining $V(u)$ to within $\sigma^2 d$, and then $N$ a multiple of $M!$ as large as needed. In particular take
+\[
+ \frac{N}{M!}\ge\zeta^{-2},
+ \qquad \frac{(1+u)^2 M}N\le\zeta^2,\qquad
+ N\rho\ge1/\zeta .
+\]
+Set $B=NM$ and $m=\lceil \rho N\rceil$.
+
+At cutoff $B$ allow two discrete labels, one with cap $u$, the other with cap $u+t$. Charge $\zeta$ per live site on every block carrying the second label or having size greater than $M$, counting a block only once. This keeps the charges continuous on the resulting compact space and independent of the means. On pure-site compression preserve the label whenever a live site remains. On deleting the labels, identical copies of a type do not change the profiles by \textup{[\BookPlace{P028}{P028}]}. Equivalently for abstract comparison families use the larger cap profile evaluated on the law with labels forgotten. Its mixture tests on the labeled laws are obtained by restriction, and a refinement can be lifted by sampling the labels conditionally on the original types, independently of the child given the parent.
+
+Maximize the expression defining $V$ with that extra charge. The charged site fraction is at most $(\Delta+\sigma^2d)/\zeta=o(1)$. The contact and product arguments of Section~\ref{sec:extension} apply, drawing $N/M!$ samples from the uncharged part. The product meets the trace and additional-position bounds there. The matrix $A$ of the product satisfies $\|A\|_{\op}\le u$. Thus $\|R\|_{\op}\le C p_{\rm col}(1+u)$. For each fixed list and fixed $\lambda$,
+\begin{align*}
+ \frac{m\lambda}N\|R\|_{\op}
+   &\le C p_{\rm col}\lambda(\rho+N^{-1})(1+u)=o(1),\\
+ \Tr(A_m-A)&\le C p_{\rm col}\lambda(\rho+N^{-1})(1+u)^2=o(t).
+\end{align*}
+The norm of the positive semidefinite update is at most its trace. Every updated product therefore qualifies for the second label. The charge bound in \eqref{eq:test} holds since the label and size charges combined never exceed $\zeta N$, which is $o(m)$. The upper variance error in \eqref{eq:var} tends to zero by the choice of $N$. None of the local commutator or relative entropy estimates need a fixed upper bound on $u$. Only the displayed trace, calibration, and upper variance bounds are used for these classical matrix terms.
+
+Consequently \eqref{eq:rough}--\eqref{eq:cost} hold. As in Theorem~\ref{thm:stiff} choose $\lambda e^4\to\infty$ over the successive lists, taking sufficiently late products for all the required error bounds at each list. This is again incompatible with $H_*-\overline H\ge\gamma$. The claim follows.
+
+Let $c$ be a positive lower bound in the claim. For $t\in(0,1]$, $t/(1+u)^2$ dominates $(1+u)^{-1}-(1+u+t)^{-1}$. Subdivide any $[u,v]$ into intervals of length at most one and telescope. This proves \eqref{eq:cap}.
+\end{proof}
+
+A failure of comparison thus requires a definite response to the norm cap in the coordinate $u/(1+u)$ even at very large $u$. This is compatible with a bounded monotone function. To use the theorem for uniqueness one would need, for the required lists, a sequence in this coordinate on which the secant slopes tend to zero, or another argument excluding \eqref{eq:cap}.
+\section{A binary example for both rate restrictions}
+We finish with a check on interpretation. Both scalar inequalities \eqref{eq:rate} and \eqref{eq:cap} occur for a simple binary model with a rank-one cost. This is only an example for the estimates. It makes no claim about the failure hypothesis for the spin pressure.
+
+Let $m$ independent uniform bits $T_j=\pm1$ be given, put $U=\sum_j T_j$, and fix $h>0$. Define
+\[
+ p_{m,h}(a)=\frac1m\log\E\exp\{hU-aU^2/(2m)\},\qquad
+ d_m(a)=p_{m,0}(a)-p_{m,0}(0)-p_{m,h}(a)+p_{m,h}(0).
+\]
+Here $a\ge0$ is the unique possibly nonzero eigenvalue of the bit cost matrix. We can average the last two pressures over the fields $h,-h$ with equal weights without changing $d_m$. In that version each individual bit has mean zero on both sides after averaging the states.
+
+Write $I(x)=\tfrac12((1+x)\log(1+x)+(1-x)\log(1-x))$ on $[-1,1]$, with $0\log0=0$. Let
+\[
+ p_h(a)=\max_{-1\le x\le1}\{hx-a x^2/2-I(x)\}
+\]
+and define $d(a)$ from these limiting functions by the same combination as $d_m(a)$. The entropy variational principle gives
+\[
+ p_h(a)-\frac a{2m}\le p_{m,h}(a)\le p_h(a).
+\]
+For the upper bound use entropy subadditivity, convexity of $I$ at the average bit mean, and $\E U^2\ge(\E U)^2$ under any trial law. For the lower bound take independent bits with the optimizing mean, costing the additional variance term at most $a/(2m)$. These facts apply also at zero field. Thus $|d_m(a)-d(a)|\le a/(2m)$.
+
+The unique maximizing mean satisfies $x=\tanh(h-a x)$. It is zero at $h=0$, and for positive $h$ it obeys
+\[
+ \tanh h=\tanh(\operatorname{arctanh} x+a x)\le(1+a)x .
+\]
+By differentiating the variational value,
+\begin{equation}\label{eq:binary}
+ \frac{\tanh^2 h}{2(1+a)^2}\le d'(a)=x^2/2\le1/2 .
+\end{equation}
+For any $L\ge1$ the optimum with ordinary trace charge is
+\[
+ \sup_{m\ge1,\ 0\le a\le u}\{d_m(a)-La/m\}=d(u),
+\]
+using the finite-size upper bound and then $m\to\infty$ at $a=u$. This function satisfies \eqref{eq:cap} by \eqref{eq:binary}.
+
+For the charges in \eqref{eq:charge} define
+\[
+ V_M^{\rm bit}=\sup_{\substack{m\le M\\0\le a\le1-1/(m+1)}}
+       \{d_m(a)-L\phi(a)/m\}.
+\]
+Since $\phi(a)\ge a$, this is at most
+$\sup_{0\le a<1}\{d(a)-\phi(a)/(2M)\}$. The function in this last supremum decreases once $a>1-1/g(M)$ by \eqref{eq:charge} and the upper derivative bound in \eqref{eq:binary}. In particular $V_M^{\rm bit}\le d(1-1/g(M))$. Its limit is $d(1)$ by first fixing any $a<1$ and taking $m=M\to\infty$. Hence
+\[
+ V_\infty^{\rm bit}-V_M^{\rm bit}\ge \frac{\tanh^2 h}{8g(M)}
+\]
+by the lower derivative bound in \eqref{eq:binary}. This proves that the dependence on the spectral charge cannot be removed from the argument by a choice of growth rate alone. An exclusion in the quantum comparison would have to use additional structure of its selected systems.
+
+\end{document}

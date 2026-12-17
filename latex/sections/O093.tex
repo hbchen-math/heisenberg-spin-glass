@@ -1,0 +1,269 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cR}{\mathcal R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\allowdisplaybreaks\raggedbottom
+\numberwithin{equation}{section}
+\title[Small positive moments]{Small positive moments and the barycenters of optimizing laws in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O093}\par\smallskip
+{\raggedright\Large\bfseries Small positive moments and the barycenters of optimizing laws in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a classical Gaussian maximum over assignments of a prescribed vector law, we bound the initial slope of the normalized positive moments between one quarter of the fourth power of the barycenter and one quarter of its quadratic form against the second moment. We move the first part of the covariance path to the order of the moment and use Gaussian conditional expectation on the moved part. Applied to the quantum Heisenberg glass, the slope vanishes precisely when every optimizing law has barycenter zero. We also determine the local quadratic coefficient of the upper deviation rate in terms of this slope, including an infinite coefficient. The quantum conclusions use the prescribed-law convergence and upper deviation results of the preceding sections.
+\par\endgroup\smallskip
+
+
+\section{The classical comparison}
+Let $K=\{x\in\R^3:|x|\le1/2\}$, let $\nu\in\cP(K)$, and write
+\[
+ b=\int x\,\dd\nu(x),\qquad D=\int xx^{\mathsf T}\,\dd\nu(x).
+\]
+Matrix products $A:B$ and norms use the Frobenius inner product. For empirical laws $\nu_N$ of lists of length $N$ tending weakly to $\nu$ put
+\[
+ L_N=\max_{x:\,N^{-1}\sum_i\delta_{x_i}=\nu_N}
+ \frac1{\sqrt N}\sum_{i<j}g_{ij}x_i\cdot x_j
+\]
+with independent standard normal $g_{ij}$. Use
+\[
+ \psi_\nu(s)=\lim_{N\to\infty}\frac1{Ns}\log\E e^{s L_N}\quad(s>0),
+ \qquad e(\nu)=\psi_\nu(0)=\lim_N N^{-1}\E L_N .
+\]
+Existence, independence of the lists and continuity in the law at fixed $s$ follow from \textup{[\BookPlace{O096-t1.1}{O096}, Theorems 1.1 and 2.1]}. We use its classical single-site formula, including approximation on finite alphabets.
+
+\begin{theorem}\label{th:class}
+The function $\psi_\nu$ is convex on $[0,\infty)$. For $0<s\le1$,
+\begin{equation}\label{eq:small}
+ \frac{s}{4}|b|^4\ \le\ \psi_\nu(s)-e(\nu)\ \le\
+ \min\left\{\frac{s}{4}|D|^2,\ \frac{s}{4} b^{\mathsf T} D b+Cs^2\right\},
+\end{equation}
+where $C$ is numerical. In particular $\alpha(\nu)=\psi_\nu'(0+)$ exists and
+\[
+ \frac{|b|^4}4\le\alpha(\nu)\le\frac{b^{\mathsf T}Db}4 .
+\]
+The two bounds coincide whenever $b\cdot X$ is constant for $X\sim\nu$.
+\end{theorem}
+
+The first lower bound and first upper bound hold for all $s>0$. Indeed the projections of every candidate energy on the standard normal
+$\binom N2^{-1/2}\sum_{i<j}g_{ij}$ are the same. Their common coefficient is
+\[
+ c_N=\frac{N^2|b_N|^2-N\tr D_N}{2\sqrt{N\binom N2}},
+\]
+where $b_N,D_N$ are the empirical moments. The maximum is this common Gaussian term plus a function of the orthogonal coordinates. Jensen on the latter gives the lower bound since $c_N^2/(2N)\to |b|^4/4$. The squared Lipschitz constant of $L_N$ in the standard normals is at most $N|D_N|^2/2$, as follows by summing squared coefficients for a fixed assignment. Gaussian concentration gives the first upper bound.
+
+\paragraph{Convexity in the moment order.}
+For completeness, let $f$ be the maximum of a finite number of linear functions on Euclidean space, $G$ a standard Gaussian vector. For $s>0$,
+\begin{equation}\label{eq:control}
+ \frac1s\log\E e^{s f(G)}
+ =\sup_v\E\left[f\left(B_1+s\int_0^1v_t\,dt\right)
+                  -\frac{s}{2}\int_0^1|v_t|^2\,dt\right],
+\end{equation}
+where $B$ is standard Brownian motion and the controls are bounded progressively measurable processes. To verify this first replace $f$ by a smooth log-sum-exp approximation with bounded gradient and Hessian. Then
+$U(t,x)=s^{-1}\log\E\exp(s f(x+\sqrt{1-t}\,G))$ solves
+$U_t+\Delta U/2+s|\nabla U|^2/2=0$. It has bounded gradient and Hessian by differentiation. Apply It\^o's formula along $dX_t=dB_t+s v_t\,dt$, $X_0=0$. Subtracting the cost gives $U(0,0)$ minus $s/2$ times the expected integral of $|v_t-\nabla U(t,X_t)|^2$. The bounded Lipschitz feedback $v_t=\nabla U(t,X_t)$ attains equality. Uniform approximation proves \eqref{eq:control}. The right side is convex in $s$ by testing the same processes, and the value at zero is $\E f(G)$ by continuity. Apply this at each size and pass to the limit.
+
+\section{The first part of the covariance path}
+We prove the remaining upper bound in \eqref{eq:small}. Assume first that $\nu$ has finite support $\mathcal X$ with strictly positive weights there. A path $q$ is an increasing positive semidefinite matrix step function on $[0,\infty)$, equal to $D$ from some finite mass onward. Use right-continuous representatives and $q(0-)=0$. Its jumps are covariances of independent centered Gaussian field increments. For a payoff of their sum, $\cR_q$ denotes successive integration starting at the largest mass, using $m^{-1}\log\E\exp(m\,\cdot)$ at mass $m>0$ and expectation at zero. Define
+\begin{align*}
+ J(q,\ell)&=\cR_q\left(z\mapsto\max_{x\in\mathcal X}
+               (\ell_x+x\cdot z)\right)-\sum_x\nu(x)\ell_x,\\
+ \mathcal P(q,\ell)&=J(q,\ell)-\frac14\int_0^\infty (|D|^2-|q(u)|^2)\,du .
+\end{align*}
+Here $\nu(x)$ denotes the weight at $x$.
+
+\begin{lemma}\label{le:restrict}
+For every $s\ge0$,
+\[
+ \psi_\nu(s)=\inf\{\mathcal P(q,\ell):\ q=0\text{ on }[0,s),\ \ell\in\R^{\mathcal X}\}.
+\]
+\end{lemma}
+\begin{proof}
+In \textup{[\BookPlace{O096-t2.1}{O096}, Theorem 2.1]} take one class centered at zero with law $\nu$ and zero external field path. Quenched bond variance one gives $s=0$. For $s>0$ take quenched variance zero and annealed variance $s^2$ at mass one. The limiting value is $s\psi_\nu(s)$. For an ordinary trial path $r$ the field covariance in that formula is $s^2\one_{u\ge1}r(u)$. Rescale the field and multipliers by $s$ and divide the value by $s$. Each recursive mass $u$ becomes $su$, and the new field path is
+$q(v)=\one_{v\ge s} r(v/s)$. The integral correction and the terminal subtraction together become
+\[
+ -\frac14\int_s^\infty (|D|^2-|q(v)|^2)\,dv-\frac{s}4|D|^2.
+\]
+This is exactly the correction in $\mathcal P(q,\ell)$, and every restricted path is obtained in this way.
+\end{proof}
+
+\subsection{A minimizing path on a finite grid}
+Fix an arbitrary grid
+$0=m_0<\cdots<m_k<m_{k+1}=\Lambda$ containing $s\in(0,1]$ and with $\Lambda>s$. Put $w_j=m_{j+1}-m_j$. Use path values $q_j$ on $[m_j,m_{j+1})$ and the fixed value $q_{k+1}=D$ from $\Lambda$ onward. Replace the terminal maximum by
+\[
+ F(z)=\Lambda^{-1}\log\sum_{x\in\mathcal X}
+                          \exp(\Lambda(\ell_x+x\cdot z)).
+\]
+The resulting functional $\mathcal P^\Lambda$ differs from $\mathcal P$ by a quantity in $[0,\log|\mathcal X|/\Lambda]$, by monotonicity and translation of the recursive averages. Take a joint minimizer $(q,\ell)$ of the softened functional on this grid. Existence follows by compactness of the path variables and continuity. For the multipliers normalize $\max_x\ell_x=0$. The recursively averaged terminal function is at least zero by testing a maximizing letter and Jensen. Thus the positive weights bound all $\ell_x$ on a sublevel set.
+
+Write $z_j$ for increments of covariance $q_j-q_{j-1}$, with $q_{-1}=0$. The normalized tilt at each positive mass uses the exponential of that mass times the difference between the payoff before integration and its recursive average. Denote by $\EE$ the resulting hierarchical expectation. After drawing all increments, draw $X$ with probabilities proportional to $\exp(\Lambda(\ell_x+x\cdot\sum z_j))$. Let
+\[
+ v_j=\EE[X\mid z_0,\ldots,z_j],\qquad M_j=\EE v_jv_j^{\mathsf T}.
+\]
+Differentiation in $\ell$ gives $\mathcal L(X)=\nu$ under the tilted law, so $\EE X=b$, $\EE XX^{\mathsf T}=D$. In particular $0\preceq M_0\preceq\cdots\preceq M_k\preceq D$ by conditional Jensen.
+
+For clarity, the derivative of the recursive term in the covariance of $z_j$ is one half of the averaged conditional Hessian after integrating the later levels, plus $m_jM_j/2$. The Hessian recursion adds at level $j+1$ the conditional covariance of the gradient with coefficient $m_{j+1}$, and the gradients are $v_j$. Subtracting consecutive covariance derivatives gives $-w_jM_j/2$ in the cumulative coordinate $q_j$. These identities follow by Gaussian heat differentiation, valid along feasible segments even at a singular covariance by approximation, since the smoothed payoffs have bounded derivatives at fixed grid and $\Lambda$. Consequently the first variation of $\mathcal P^\Lambda$ along any feasible path increment $\dot q$ is
+\[
+ \frac12\sum_{j=0}^k w_j(q_j-M_j):\dot q_j .
+\]
+The segment from $q$ to $M$ with endpoint $D$ fixed is feasible. Its directional derivative is nonnegative at the minimum, yielding
+\begin{equation}\label{eq:fixed}
+ q_j=M_j\qquad(0\le j\le k).
+\end{equation}
+
+\subsection{Moving the initial covariances}
+At fixed $\ell$ define $q^\tau_j=\tau q_j$ for $m_j<s$ and $q^\tau_j=q_j$ elsewhere, $0\le\tau\le1$. This postpones the removed covariance to mass $s$. Use superscript $\tau$ for the tilted quantities. For $m_j<s$ we claim uniformly in the grid and multipliers that
+\begin{equation}\label{eq:ou}
+ M_j^\tau\preceq \tau M_j+(1-\tau)bb^{\mathsf T}+Cs I .
+\end{equation}
+
+To prove this estimate let $b_0$ be the index of mass $s$. The payoff left after integrating the levels strictly above $s$ is the same function $f$ of the accumulated field through $s$ for every $\tau$. Its gradient has norm at most $1/2$ by the recursion. Consider the remaining Gaussian increments through $s$ with their hierarchical tilt. Relative to their product Gaussian law the log density is
+\[
+ \sum_{i=1}^{b_0}m_i(F_i-F_{i-1})
+\]
+where $F_i$ denotes the payoff after all later levels have been integrated. The same formula restricted to $i>j$ gives the conditional density for the continuation through $s$ given any prefix through $j$. In both cases the sum of the absolute coefficients after telescoping is at most $2s$. Each $F_i$ is $1/2$-Lipschitz in its field, and the map from the standard normal coordinates to any prefix sum has norm at most $\|D\|_{\op}^{1/2}\le1/2$. The log density in standard coordinates is thus $Cs$-Lipschitz, including conditionally for every fixed prefix. Both laws differ in total variation from their untilted versions by at most $Cs$. Indeed if the log density $L$ has Lipschitz constant $a$ and $\E e^L=1$, then Gaussian concentration and Jensen imply $\E e^{2L}\le e^{2a^2}$, and one applies Cauchy--Schwarz to $e^L-1$.
+
+It follows that $v_j^\tau$ differs uniformly by $Cs$ from the ordinary Gaussian conditional expectation of $\nabla f$ at the total field through mass $s$ given its prefix. Also the expectation defining $M_j^\tau$ can be computed with the untilted prefix at cost $Cs$. Under the original untilted path let
+\[
+ g_j(y)=\E\nabla f(y+Z),\qquad Z\sim\mathcal N(0,q_{b_0}-q_j).
+\]
+For a standard three-dimensional Gaussian $G$, let $Y=g_j(q_j^{1/2}G)$. At $\tau=1$ the preceding estimates give $\E Y=b+O(s)$ and $\E YY^{\mathsf T}=M_j+O(s)$. For the adjusted path, the ordinary conditional expectation has the law of
+\[
+ \E_{G'}g_j\big(q_j^{1/2}(\sqrt\tau G+\sqrt{1-\tau}\,G')\big),
+\]
+where $G'$ is an independent copy. This follows by adding the missing covariance $(1-\tau)q_j$ to the remaining independent Gaussian continuation. For any scalar function of $G$ the variance of this Gaussian smoothing is at most $\tau$ times the original variance. Indeed the orthogonal Hermite components of positive degree $d$ are multiplied by $\tau^{d/2}$. Apply the inequality to every linear functional of $Y$ and restore the errors just estimated. This proves \eqref{eq:ou}.
+
+By the first variation formula and \eqref{eq:fixed},
+\begin{align*}
+ \mathcal P^\Lambda(q^0,\ell)-\mathcal P^\Lambda(q,\ell)
+ &=\frac12\int_0^1\sum_{m_j<s}w_j q_j:(M_j^\tau-\tau q_j)\,d\tau\\
+ &\le\frac14\sum_{m_j<s} w_j b^{\mathsf T}q_j b+Cs^2
+ \le\frac{s}{4} b^{\mathsf T}D b+Cs^2.
+\end{align*}
+Here $\sum_{m_j<s}w_j=s$, and the error uses $\tr q_j\le1/4$. The estimate does not use stationarity for any modified path.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:class}]
+Take an arbitrary finite step trial for $e(\nu)$ in Lemma~\ref{le:restrict}, choose $\Lambda$ larger than its final jump and include all its jumps and $s$ in the grid. The minimized softened value is at most the trial value plus $\log|\mathcal X|/\Lambda$. The modified path $q^0$ is feasible for $\psi_\nu(s)$ and its original value is no larger than its softened value. Send $\Lambda$ to infinity and take the infimum over the original trial. This proves \eqref{eq:small} for finite laws. The constants are independent of the alphabet. For each fixed $s$ the approximation in \textup{[\BookPlace{O096-s2}{O096}, Section 2]} gives the same inequality for every law on $K$ by continuity, since the moments converge as well.
+\end{proof}
+
+\section{Positive moments in the quantum problem}
+Let $J_{ij}=g_{ij}/\sqrt N$ for $i<j$, $J_{ji}=J_{ij}$ and $J_{ii}=0$. With the Pauli triple divided by two, put
+\[
+ H_J=\sum_{i<j}J_{ij}\Sop_i\cdot\Sop_j,\quad
+ P_N(T)=\begin{cases}
+ (T/N)\log\Tr e^{H_J/T},& T>0,\\
+ N^{-1}\lambda_{\max}(H_J),& T=0.
+ \end{cases}
+\]
+We assume the prescribed-law convergence of \textup{[\BookPlace{O111}{O111}, (1.2)]}. Explicitly, for each $T>0$ the expected constrained maximum per spin of
+\[
+ T\mathcal S(\rho)+\sum_{i<j}J_{ij}
+ (\Tr\rho\,\Sop_i\cdot\Sop_j-x_i\cdot x_j)
+\]
+converges uniformly over lists of prescribed means $x_i=\Tr\rho\Sop_i$ to a continuous function $r_T$ evaluated at their empirical law. Here $\mathcal S$ is von Neumann entropy and the off-site connected correlation tensor has Frobenius norm at most $N/\log N$. This is $r_T=T R_{1/T}$ in the pressure convention of the convergence section. The uniform entropy bound extends it to $T=0$ with the same convergence. Put
+\begin{align*}
+ p(T)&=\lim_N\E P_N(T)=\max_\nu\{r_T(\nu)+e(\nu)\},\\
+ \cO_T&=\arg\max_\nu\{r_T(\nu)+e(\nu)\},\qquad
+ m_T=\max_{\nu\in\cO_T}|b_\nu|,
+\end{align*}
+using the subscripts $b_\nu,D_\nu$ when the law varies. These extrema are taken over $\cP(K)$.
+
+\begin{corollary}\label{co:moment}
+For every $T\ge0$ and $s>0$,
+\begin{equation}\label{eq:moment}
+ \Phi_T(s):=\lim_N\frac1{sN}\log\E e^{sN P_N(T)}
+ =\max_\nu\{r_T(\nu)+\psi_\nu(s)\}.
+\end{equation}
+Set $\Phi_T(0)=p(T)$. Then $\Phi_T$ is convex, with
+\begin{equation}\label{eq:der}
+ \boxed{\displaystyle
+ \frac{m_T^4}4\le\alpha_T:=\Phi_T'(0+)
+ =\max_{\nu\in\cO_T}\alpha(\nu)
+ \le\frac14\max_{\nu\in\cO_T} b_\nu^{\mathsf T}D_\nu b_\nu
+ \le\frac{m_T^2}{16}.}
+\end{equation}
+In particular the slope at zero vanishes if and only if every maximizing law has zero barycenter.
+\end{corollary}
+
+\begin{proof}
+The positive moment comparison of \textup{[\BookPlace{O111-s4}{O111}, Section 4]} gives \eqref{eq:moment}. Indeed the classical energy there is evaluated on vectors scaled by $\sqrt s$, multiplying each energy by $s$. The independent Gaussian diagonal of variance $2/N$ in that reference changes the maximum by at most $\sum_i |W_{ii}|/8$ in absolute value before multiplication by $s$. This error is independent of the off-diagonal matrix and its log exponential moments of either fixed sign are $O_s(\sqrt N)$. Thus the same limit applies. The value at zero is the ordinary comparison of \textup{[\BookPlace{O111-s3}{O111}, Section 3]}, also obtained by Gaussian concentration and $s\downarrow0$ in \eqref{eq:moment}.
+
+Convexity follows from Theorem~\ref{th:class} by taking the maximum. For each $\nu\in\cO_T$, testing that law gives $\alpha_T\ge\alpha(\nu)$. Conversely take optimizers $\nu_s$ of \eqref{eq:moment} as $s\downarrow0$. Along a convergent subsequence the limit $\nu_*$ belongs to $\cO_T$ by the uniform bound $\psi_\nu(s)-e(\nu)\le s/64$. For each fixed $h>s$,
+\[
+ \frac{\Phi_T(s)-p(T)}s
+ \le\frac{\psi_{\nu_s}(s)-e(\nu_s)}s
+ \le\frac{\psi_{\nu_s}(h)-e(\nu_s)}h .
+\]
+Send $s\downarrow0$ along the subsequence by continuity at fixed $h$, then $h\downarrow0$. This proves the equality in \eqref{eq:der}. The remaining bounds follow from \eqref{eq:small} and $\tr D_\nu\le1/4$.
+\end{proof}
+
+The criterion has a formulation using only a uniform magnetic field. Write $p(T,h)$ for the limit of the expected value with $H_J$ replaced by $H_J+h\sum_i S_i^3$. Then
+\begin{equation}\label{eq:mag}
+ p(T,h)=\max_\nu\{r_T(\nu)+e(\nu)+h(b_\nu)_3\},\qquad
+ \partial_h p(T,0+)=m_T .
+\end{equation}
+For the first formula the mean-field term is fixed on each list and unchanged by permutation. In the pinning comparison of \textup{[\BookPlace{O111-s3}{O111}, Section 3]}, the expected loss in this term per spin is at most $|h|$ times the fraction of measured sites plus $|h|$ times the exceptional probability and the mean rounding error. All three tend to zero. The list comparison then adds exactly $h(b_\nu)_3$, including at $T=0$. For the derivative take the largest active slope by compactness, as in Corollary~\ref{co:moment}. Rotating the prescribed lists and conjugating the spin observables by the same rotation preserves both $r_T$ and $e$, giving the stated maximum. By field reversal the slope criterion is therefore equivalent to differentiability in the uniform field at zero. It concerns the thermodynamic field derivative, with the size limit taken first.
+
+\section{Local shape of the upper deviation rate}
+Use the result of \textup{[\BookPlace{O111-t1.1}{O111}, Theorem 1.1]} at one temperature, namely
+\[
+ I_T(y)=\lim_N-\frac1N\log\mathbb P\{P_N(T)\ge y\}
+       =\min_\nu\cI(\nu,y-r_T(\nu)),\qquad y>p(T).
+\]
+Here $\cI$ is the classical cost at a fixed law. For $\nu\ne\delta_0$ its dual from \textup{[\BookPlace{O111-s4}{O111}, Section 4]} is
+\begin{equation}\label{eq:dual}
+ \cI(\nu,z)=\sup_{s\ge0}\{sz-s\psi_\nu(s)\}.
+\end{equation}
+
+\begin{corollary}
+With $1/0=+\infty$,
+\[
+ \boxed{\displaystyle\lim_{\epsilon\downarrow0}
+ \frac{I_T(p(T)+\epsilon)}{\epsilon^2}=\frac1{4\alpha_T}.}
+\]
+Thus this ratio diverges exactly when every maximizing law has barycenter zero. When $m_T>0$ the limit belongs to $[4/m_T^2,1/m_T^4]$.
+\end{corollary}
+\begin{proof}
+For every $s>0$ the exponential Markov bound gives
+\[
+ I_T(p(T)+\epsilon)\ge s\epsilon-s(\Phi_T(s)-p(T)).
+\]
+Putting $s=c\epsilon$ for fixed $c>0$ yields a lower limit at least $c-\alpha_T c^2$. Taking the supremum proves the claim when $\alpha_T=0$ and gives the required lower bound otherwise.
+
+If $\alpha_T>0$, choose an active law $\nu$ with $\alpha(\nu)=\alpha_T$ by \eqref{eq:der}. It is nondegenerate. By convexity $\psi_\nu(s)\ge e(\nu)+s\alpha_T$ for every $s\ge0$. Testing this law and using \eqref{eq:dual} gives for all $\epsilon>0$
+\[
+ I_T(p(T)+\epsilon)
+ \le\cI(\nu,e(\nu)+\epsilon)
+ \le\sup_{s\ge0}(s\epsilon-\alpha_Ts^2)=\epsilon^2/(4\alpha_T).
+\]
+This proves the limit without requiring convexity of the minimum over laws.
+\end{proof}
+
+The vanishing of $\alpha_T$ concerns an infinitesimal positive moment. It does not imply equality of the tilted and ordinary values at a fixed positive order. The results also leave open whether $m_T=0$ at every temperature.
+
+
+\end{document}

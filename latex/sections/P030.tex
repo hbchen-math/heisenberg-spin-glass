@@ -1,0 +1,278 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Sym}{\operatorname{sym}}
+\newcommand{\one}{\mathbf 1}
+\title[Prescribed classical populations]{The constrained classical input for a selected Heisenberg path}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P030}\par\smallskip
+{\raggedright\Large\bfseries The constrained classical input for a selected Heisenberg path\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We derive the finite population formulas needed in the classical path argument, using the constrained convergence theorem of Chen, Ho and Issa. The convexity result of \BookPlace{C001}{C001} is unnecessary for this application. We give the covariance argument for a prescribed marginal by a differential inequality with the multinomial covariance as metric, and pass to a finite recursion by a tree of Gumbel variables. We specify the needed zero-temperature approximations and the normalization of the last jump.
+\par\endgroup\smallskip
+
+
+\section{The classical problem}\label{sec:intro}
+Let $K$ be the ball of radius $1/2$ in $\R^r$, $1\le r\le3$. For an empirical probability $\mu_N$ of $N$ elements write $\Omega_N(\mu_N)$ for the orbit of all lists $x=(x_1,\ldots,x_N)$ with that law. Let $D_\mu:=\int xx\topT\mu(\mathrm dx)$ for a law on $K$. Use independent standard Gaussians $g_{ij}$ and write $H_N(x)=N^{-1/2}\sum_{i<j}g_{ij}x_i\cdot x_j$. A covariance path $p$ has positive semidefinite matrix increments, starts at $p(0-)=0$ and is right continuous. For step paths $\mathsf R_p$ acts on a function of the sum of independent Gaussian increments with covariances $\Delta p(u)$ by integrating in reverse order, at mass $u$ by $u^{-1}\log\E\exp(u\,\cdot)$, using expectation at zero. With several columns the increments are independent between columns and integrated jointly. For $\beta>0$ and an external step path $b$ constant from mass one onwards, set
+\begin{equation}\label{eq:G}
+ G_N(\mu_N,b):=\frac1N\E_g\mathsf R_b\left(z\mapsto
+ \max_{x\in\Omega_N(\mu_N)}\left(\beta H_N(x)+\beta\sum_i z_i\cdot x_i\right)\right).
+\end{equation}
+We use only $b=0$ and a single increment at one, but intermediate formulas allow any such step path. Write $G_{N,\lambda}$ for the same expression with the maximum replaced by $\lambda^{-1}\log$ of the uniform orbit average of the exponential at parameter $\lambda>1$.
+
+For a finite law $\mu$ of support size $m$ define
+\begin{align}
+ \cL_{\mu,\lambda}(p)&:=\inf_h\left\{\mathsf R_p\left(z\mapsto
+ \lambda^{-1}\log\int e^{\lambda(\beta z\cdot x+h(x))}\mu(\mathrm dx)\right)-\mu(h)\right\},\label{eq:L}\\
+ \cG_{\mu,\lambda}(q,b)&:=\cL_{\mu,\lambda}(b+q)
+ -\frac{\beta^2}4\int_0^\lambda\big(|D_\mu|^2-|q(u)|^2\big)\dd u .\label{eq:J}
+\end{align}
+The tilt $h$ is arbitrary on the support. Here $p$ and $q$ are step paths constant from $\lambda$ onwards, allowing jumps at $\lambda$. An admissible $q$ has $q(\lambda)=D_\mu$. All matrix norms are Frobenius unless indicated, and the pairing is denoted by a colon.
+
+\begin{theorem}\label{thm:input}
+For each fixed grid including $0,\lambda$, the function $\cL_{\mu,\lambda}$ is concave in the cumulative covariances. Along any empirical lists converging to $\mu$ on its fixed finite support,
+\begin{equation}\label{eq:formula}
+ G_{\mu,\lambda}(b):=\lim_{N\to\infty}G_{N,\lambda}(\mu_N,b)
+ =\inf_q\cG_{\mu,\lambda}(q,b).
+\end{equation}
+Grid minima converge to this infimum as the mesh goes to zero. Also $G(\mu,b):=\lim_N G_N(\mu_N,b)$ exists, with
+\begin{equation}\label{eq:error}
+ G(\mu,b)-\frac{\log m}{\lambda}\le G_{\mu,\lambda}(b)\le G(\mu,b).
+\end{equation}
+The value $G(\mu,b)$ extends continuously to all laws on $K$ and is the limit for arbitrary empirical approximations. In particular $G(\mu,0)=\beta e(\mu)$ for the classical ground energy $e$ at the prescribed law.
+\end{theorem}
+
+The error $\log m/\lambda$ suffices for the grids of \textup{[\BookPlace{O014-s3}{O014}, Section~3]}, where $\log m=o(\lambda)$ can be imposed also after an injective displacement of the alphabet. No uniform estimate for the soft orbit average on arbitrary growing alphabets is needed. The only external spin glass theorem used is the finite-alphabet constrained convergence of \cite{CHI}, stated in the normalization needed in Section~\ref{sec:HJ}.
+
+\section{Concavity with a prescribed marginal}\label{sec:metric}
+We give a direct finite-dimensional argument. The divergence estimate in \textup{[\BookPlace{O019-sA}{O019}, Appendix~A]} treats a transitive index set. Here the tilt enforces the centering and no transitivity is required.
+
+\begin{lemma}\label{lem:finite}
+Let $Y\in\R^n$ have a log-concave law of finite first moment, let $Z_C$ be independent centered Gaussian of covariance $C$, and let $\pi_i>0$ sum to one. Then on $C\succeq0$ the following function is concave:
+\begin{equation}\label{eq:F}
+ C\longmapsto\inf_{h\in\R^n}
+ \left\{\E\log\sum_{i=1}^n\exp(h_i+Y_i+Z_{C,i})-\pi\cdot h\right\}.
+\end{equation}
+The same holds with the log sum replaced by the maximum of its arguments.
+\end{lemma}
+\begin{proof}
+We may assume $n>1$. For $C\succ0$ insert the compensation $-C_{ii}/2$ in each argument, which changes the infimum by the affine function $-\sum_i\pi_i C_{ii}/2$ by translation of $h$. Use
+\begin{equation*}
+ p_i(x)=\frac{e^{x_i}}{\sum_j e^{x_j}},\qquad H(x)=\diag(p)-pp\topT .
+\end{equation*}
+At fixed $C$ the tilt can be normalized by fixing its maximum at zero. The objective tends to infinity if its minimum tends to minus infinity by positivity of every $\pi_i$ and the lower bound from one maximizing index. Thus a minimizer exists. It is unique modulo constants by strict positivity of $H$ on $\one^\perp$, and satisfies $\E p=\pi$ at the compensated random arguments. It is smooth in $C$ on the normalization $\sum_i h_i=0$, by Gaussian differentiation and invertibility of $\E H$ there.
+
+Fix a symmetric direction $A$ of covariance change. For a simultaneous affine tilt change with velocity $k$, the differential operator on functions of the arguments is
+\begin{equation*}
+ \mathcal D:=\tfrac12 A:\nabla^2+\sum_i(k_i-A_{ii}/2)\partial_i .
+\end{equation*}
+It takes the log sum to $k\cdot p-p\topT A p/2$ and $p$ to $H(k-Ap)$ by commuting gradients. The derivatives of positive order are bounded. Let $\dd\gamma=e^{-V(x)}\dd x$ be the law of the compensated arguments at the optimum. Its density is smooth, positive and log-concave by convolution of the log-concave law with a nondegenerate Gaussian. At the actual tilt velocity $k$, stationarity gives $\int H(k-Ap)\dd\gamma=0$. The second derivative of the optimized value is
+\begin{equation}\label{eq:second}
+ \int (k-Ap)\topT H(k-Ap)\dd\gamma
+ -\tfrac12\int \tr(AHAH)\dd\gamma ,
+\end{equation}
+since the acceleration of the tilt is multiplied by $\E p-\pi=0$.
+
+Consider functions with values in the quotient $\R^n/\R\one$ and squared norm $\|f\|_H^2:=\int f\topT H f\dd\gamma$. Represent them by vectors in $\one^\perp$. The adjoint of $\partial_i$ in this metric on compactly supported smooth functions is
+\begin{equation*}
+ \partial_i^*=-\partial_i+V_i-H^{-1}\partial_i H ,
+\end{equation*}
+where $\partial_i H$ denotes the matrix derivative and the inverse is on $\one^\perp$. Put $L=\sum_i\partial_i^*\partial_i$. For constant $v$, modulo constants,
+\begin{equation*}
+ H^{-1}(\partial_i H)v=(e_i-p_i\one)\odot(v-(p\cdot v)\one),\qquad
+ [\partial_j,\partial_i^*]v=(V_{ij}+H_{ij})v+e_i(e_j\topT H v).
+\end{equation*}
+Here $\odot$ means entrywise multiplication. The first identity follows by differentiating the covariance of two coordinates under $p$ and centering both. The derivative in $j$ of the right side is $-H_{ij}v-e_i(e_j\topT Hv)$ modulo constants, proving the second identity.
+
+For a compactly supported smooth vector function $u$ write $U$ for the matrix with columns $\partial_i u$, and $D=H^{1/2}U H^{1/2}$. Integrating by parts twice gives
+\begin{align}
+ \|Lu\|_H^2
+ &=\sum_{i,j}\|\partial_i\partial_j u\|_H^2+
+ \sum_{i,j}\ip{\partial_j u}{[\partial_j,\partial_i^*]\partial_i u}_H \nonumber\\
+ &\ge\int\big(|D|^2+\tr(D^2)\big)\dd\gamma
+ =2\int|\Sym D|^2\dd\gamma ,\label{eq:bochner}
+\end{align}
+where $\Sym D=(D+D\topT)/2$. Indeed $\nabla^2 V\succeq0$ contributes a nonnegative term, the $H_{ij}$ term gives $\tr(U\topT H U H)$, and the last term gives $\tr(HUHU)$. On taking $f=Ap-k$, its derivative matrix is $AH$, so that
+\begin{equation*}
+ \ip f{Lu}_H=\int (H^{1/2}AH^{1/2}):\Sym D\dd\gamma .
+\end{equation*}
+By \eqref{eq:bochner} the square of this pairing is at most $\|Lu\|_H^2\int\tr(AHAH)\dd\gamma/2$.
+
+The closure of the range on these tests is the orthogonal complement of the constant functions in the metric. Indeed an orthogonal vector $v$ solves $\sum_i\partial_i(e^{-V}H\partial_i v)=0$ distributionally in $\one^\perp$. It is smooth locally. To see this, multiply by the smooth inverse of $e^{-V}H$ on compact sets, obtaining a Laplacian equal to a smooth combination of first derivatives. Starting with $v\in L^2_{\rm loc}$, localization gives $\Delta(\zeta v)\in H^{-1}$ for each smooth cutoff $\zeta$ and hence $\zeta v\in H^1$ by Fourier transformation. Iterating on compact subsets proves the assertion. Testing by $\zeta_R^2 v$ for a cutoff equal to one on the radius $R$ ball with $|\nabla\zeta_R|\le K/R$, Cauchy--Schwarz yields
+\begin{equation*}
+ \sum_i\int\zeta_R^2(\partial_i v)\topT H\partial_i v\dd\gamma
+ \le4K^2R^{-2}\|v\|_H^2 .
+\end{equation*}
+Thus $v$ is constant. Constants annihilate the range by integration by parts. Since $\int H f\dd\gamma=0$, take $Lu$ approaching $f$ to obtain $\|f\|_H^2\le\int\tr(AHAH)\dd\gamma/2$. This proves the sign of \eqref{eq:second}. Continuity up to the boundary follows by coupling the square roots, since the log sum is Lipschitz uniformly in $h$. Finally rescale the arguments and tilt by $s$, divide by $s$ and send $s\to\infty$. The approximation error is at most $(\log n)/s$ uniformly in the tilt. This gives the maximum assertion.
+\end{proof}
+
+
+\subsection{From a finite maximum to the recursion}\label{sec:tree}
+For \eqref{eq:L} absorb any last increment $J$ at $\lambda$ into the tilt. Gaussian integration adds $\lambda\beta^2 x\topT Jx/2$ to $h(x)$, so the optimized value adds $\lambda\beta^2 J:D_\mu/2$. It suffices to prove the assertion for the remaining masses, denoted by $0<u_1<\cdots<u_l<\lambda$, allowing zero covariance increments. The mass-zero increment at the root is common to all leaves.
+
+Use a regular tree of branching numbers $b_j$ at the $l$ positive masses. Place independent increments $\zeta$ at the root and on the edges, with the indicated covariances. The total at leaf $\alpha$ is denoted by $z_\alpha$. The Gaussian variables indexed by $(\alpha,x)$ are $\beta z_\alpha\cdot x$, with covariance affine in the cumulative covariances on this fixed grid. Independently add to every edge at level $j$ the mark $(Y-\log b_j)/u_j$, and at every pair $(\alpha,x)$ the mark $(Y+\log\mu(\{x\}))/\lambda$, with fresh standard Gumbel variables of distribution function $\exp(-e^{-y})$. The sum of the marks along a branch, including the last mark, is a log-concave random vector since the independent Gumbel densities are log-concave and the map is affine. Use Lemma~\ref{lem:finite} for the expected maximum with prescribed probabilities $\mu(\{x\})/\prod_j b_j$. Averaging the tilt over tree automorphisms can only decrease the objective by convexity in the tilt. This makes it a single $h(x)$ common to all leaves, with tilt cost $\mu(h)$.
+
+At the terminal level the maximum over $x$ equals in law the soft terminal function of \eqref{eq:L} plus an independent Gumbel divided by $\lambda$. At any previous positive level with mass $u$ and child values $a_i$, condition on these values. Then
+\begin{equation*}
+ \max_{i\le b}\{a_i+(Y_i-\log b)/u\}
+ \ \stackrel{\rm law}{=}\ \frac1u\log\left(\frac1b\sum_{i\le b}e^{u a_i}\right)+Y/u .
+\end{equation*}
+This follows by multiplying the distribution functions. Send branching numbers to infinity successively from the deepest level towards the root. At each step the conditional law of large numbers gives the logarithmic average of the child payoff plus a constant independent of the covariances and tilt, and a fresh Gumbel divided by $u$. In fact the child Gumbel at mass $v>u$ contributes $u^{-1}\log\E e^{uY/v}<\infty$. The conditional Gaussian payoff has at most linear growth. Convergence of expectations follows from $\log_+^2 x\le Kx$ and Jensen's lower bound of the log average by the average of the logs, giving uniform second moments at each limit. The earlier tree is still finite, so this convergence passes through earlier maxima by coupling with the fresh Gumbel variables. At the root the remaining Gaussian increment is integrated by ordinary expectation.
+
+After subtracting constants, these limits commute with the infimum over $h$. To check this, at each single branching limit the functions of $h$ are equi-Lipschitz before subtraction of $\mu(h)$. They converge uniformly on compact subsets. A lower bound is obtained by keeping just one spin label which maximizes $h$. For each such label the centered expected maximum at tilt zero has a finite limit by the same argument, with the deterministic $\log\mu(\{x\})/\lambda$ retained. Thus for $\max h=0$ the minimized objectives are bounded below by $-K-\mu(h)$, with $K$ uniform at this branching limit. Their values at zero are bounded, so the infima are attained in a common compact set. This proves convergence at each limit. Subtracting constants and taking pointwise limits preserves concavity. This proves the first assertion of Theorem~\ref{thm:input}.
+
+\section{Convergence and the grid formula}\label{sec:HJ}
+We detail the use of \cite{CHI} to avoid changing the constrained problem. Let $\mu_N$ have the same alphabet as $\mu$, allowing zero counts, and converge to $\mu$. Put $\xi(R)=|R|^2/2$ on $r$ by $r$ real matrices. The augmented Gaussian energy
+\begin{equation*}
+ H_N^+(x)=H_N(x)+(2N)^{-1/2}\sum_i g'_i |x_i|^2
+\end{equation*}
+with independent standard $g'_i$ has covariance $N\xi(N^{-1}\sum_i x_i y_i\topT)$, since the new term adds the omitted diagonal. Its expected supremum difference from $H_N$, divided by $N$, is $O(N^{-1/2})$. Thus $\xi$ satisfies the analytic covariance assumptions (1.1) there, and $K$ lies in the required unit ball.
+
+\subsection{The external finite-alphabet result}\label{sec:external}
+Here is the form of \cite[Theorem 5.7, (5.15), Definition 5.2 and (5.3)]{CHI} used below. For fixed $T\ge0$ and an increasing positive semidefinite step path $Q$ on $[0,1)$, take the negative of the expected log of the uniform orbit average, divided by $N$, with independent Gaussian increments in each column and masses as in $Q$. The log of the orbit average is the terminal payoff of the recursion. The exponent before the log is
+\begin{equation}\label{eq:chi}
+ \sqrt{2T}\,H_N^+(x)+\sqrt2\sum_i z_i\cdot x_i
+ -NT|D_{\mu_N}|^2/2-NQ(1-):D_{\mu_N}.
+\end{equation}
+The orbit probability convention is (2.12)--(2.13) there. Equation (2.1) and the finite-level specialization after it use the same recursion for step paths. For that specialization the equality of expected logs follows also by successive Poisson rescaling. At level $u\in(0,1)$ the points of intensity $u x^{-1-u}\dd x$ multiplied by independent positive marks $V$ become a Poisson process scaled by $(\E V^u)^{1/u}$, by change of variables in the intensity. Apply this from the last level upwards to each subtree partition sum, first conditioning on the preceding fields and the bonds. The reference subtree sum at the next mass $v>u$ has finite $u$th moment, since its Laplace transform is $\exp(-c s^v)$ by the Poisson formula and the integral of $(1-\exp(-c s^v))s^{-1-u}$ is finite. All sums have integrable log by this bound and the Laplace transform at infinity. The constants cancel against the normalization of the cascade. This leaves exactly the successive logarithmic averages, and expectation at the root.
+
+The result in \cite{CHI} gives a limit $f_\mu(T,Q)$ obtained on equal-cell grids by taking cell averages of $Q$ and letting the number of cells tend to infinity. On each grid, with the normalized integral inner product, the solution is the unique Lipschitz function increasing along the dual cone of the increasing positive semidefinite paths and solving $\partial_T f=\|\nabla_Q f\|_2^2/2$ in the viscosity sense in the interior, with initial value
+\begin{equation}\label{eq:phi}
+ \varphi^\mu(Q)=\sup_h\left\{\mu(h)-\mathsf R_Q\left(z\mapsto
+ \log\int e^{\sqrt2 z\cdot x-Q(1-):xx\topT+h(x)}\mu(\mathrm dx)\right)\right\}.
+\end{equation}
+In particular it is the initial condition (1.3) there, without a cost of imposing the law under an independent product prior. These statements use that the orbit is uniform. The reference measure with strictly positive weights in the finite-alphabet theorem can be $\mu$ itself.
+
+\subsection{Solving the finite grid problem}\label{sec:solve}
+Put $\cB_D:=\{r:0\preceq r\uparrow,\ r\preceq D\}$ on $[0,1)$, with $D=D_\mu$, and restrict to the chosen grid for now. The initial function \eqref{eq:phi} is convex by Section~\ref{sec:tree} with terminal mass one and field multiplier $\sqrt2$. The compensation term simply translates the tilt. Every point has a supporting slope in $\cB_D$. To see this at an interior point, take an optimizing tilt, which exists by the same normalization and coercivity as above. Under the successive exponential tilts and the final Gibbs draw, the resulting spin $X$ has law $\mu$ by the tilt equation. Write $v_j$ for its conditional mean through the increment at mass $s_j$ and $R_j=\E v_jv_j\topT$, with $s_0=0$ and $s_{l+1}=1$. The derivative of the positive recursion without compensation in increment $j$ at fixed translated tilt is
+\begin{equation*}
+ s_j R_j+\sum_{i=j+1}^{l+1}s_i(R_i-R_{i-1}),\qquad R_{l+1}=D .
+\end{equation*}
+Indeed the Gaussian derivative is half the tilted expectation of the Hessian plus the mass times the gradient outer product, and the next integrated Hessian contributes the next mass times the gradient covariance. The terminal Hessian is twice the Gibbs covariance. Subtracting successive derivatives and including the compensation gives the derivative of the negative expression \eqref{eq:phi} in the cumulative $Q_j$ equal to $(s_{j+1}-s_j)R_j$. Here the tilt held fixed on the translated coordinates is the tilt after absorbing $-Q(1-):xx\topT$, so the added compensation is $Q(1-):D$. The sign is positive at the last cell as well. The matrices $R_j$ are increasing and bounded by $D$ by the martingale property. The fixed translated tilt touches the convex supremum from below, so this grid gradient in the integral inner product supports it. For the boundary, take limits using continuity of the finite Gaussian averages and coercivity locally uniform in $Q$. The same computation on arbitrary grids gives the $L^1$ Lipschitz bound with constant $|D|$ by comparing two supports on their common refinement.
+
+Let $\varphi^*(r)=\sup_Q(\ip Qr-\varphi^\mu(Q))$ on the grid cone. The function
+\begin{equation}\label{eq:HJ}
+ \max_{r\in\cB_D}\left\{\ip Qr+\tfrac T2\|r\|_2^2-\varphi^*(r)\right\}
+\end{equation}
+has the stated initial value by the support property. It is Lipschitz and increasing along the dual cone. At an upper contact the derivative of the test function must agree with the derivative of each maximizing plane. At a lower contact it belongs to the convex hull of the slopes of these planes. Indeed the slope set is compact and the intercepts are upper semicontinuous, so the right directional derivative in any direction is the maximum over active slopes, by taking convergent subsequences of maximizing planes. Separation gives the convex hull assertion. The subsolution equality and supersolution inequality now follow from the slopes $(\|r\|_2^2/2,r)$ and convexity of the squared norm. Thus \eqref{eq:HJ} is the grid solution. It equals $\max_{r\in\cB_D}\{\varphi^\mu(Q+Tr)-T\|r\|_2^2/2\}$. In fact expand the initial condition in supported planes and use $\max_r(\ip rp-\|r\|_2^2/2)=\|p\|_2^2/2$ for $p\in\cB_D$. Approximating both paths by their cell averages preserves membership in the two cones and gives convergence in $L^2$. The $L^1$ bound just proved and comparison with the unrestricted supremum therefore give
+\begin{equation}\label{eq:Hopf}
+ f_\mu(T,Q)=\sup_{r\in\cB_D}\{\varphi^\mu(Q+Tr)-T\|r\|_2^2/2\},
+\end{equation}
+where step paths suffice on the right.
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:input}]
+Put $T=\lambda^2\beta^2/2$, $Q(s)=T b(\lambda s)$ and $S=b(1)$. Multiplying a payoff by $\lambda$ and dividing all masses by $\lambda$ multiplies the recursion by $\lambda$. Scaling the increments and using \eqref{eq:chi} thus gives
+\begin{equation*}
+ G_{\mu,\lambda}(b)=\lambda\beta^2(|D|^2/4+S:D/2)-\lambda^{-1}f_\mu(T,Q).
+\end{equation*}
+For $r\in\cB_D$ let $q(u)=r(u/\lambda)$ below $\lambda$ and $q(\lambda)=D$. The last increment $D-r(1-)$ in \eqref{eq:L} adds $\lambda\beta^2(D-r(1-)):D/2$ to the optimized value. Absorbing this term and the compensation in \eqref{eq:phi} gives
+\begin{equation*}
+ \lambda^{-1}\varphi^\mu(Q+Tr)=\lambda\beta^2(S+D):D/2-\cL_{\mu,\lambda}(b+q).
+\end{equation*}
+Substitution into \eqref{eq:Hopf} gives \eqref{eq:formula}. A sequence of grids of vanishing mesh allows approximation of any trial step path by moving jumps to the next grid point, including the last point. At fixed endpoint, continuity in $L^1$ follows by the compensation identity and the Lipschitz bound of Section~\ref{sec:solve}. This proves convergence of the grid minima. For fixed $m$ the pointwise difference between a maximum and its soft approximation is in $[0,N\log(m)/\lambda]$ by the orbit size bound. The same interval bounds the difference after the monotone recursion. Taking $N\to\infty$ and then $\lambda\to\infty$ proves convergence and \eqref{eq:error}.
+
+Finally compare two empirical lists by optimal matching and use the same permutation on both. The bond cost per spin is at most $K_\beta\|J\|_{\op}W_2$, where $J_{ij}=J_{ji}=g_{ij}/\sqrt N$ off the diagonal and $J_{ii}=0$. Its expected operator norm is bounded uniformly, for instance by the Gaussian net estimate. The field difference is bounded before the recursion by $\beta\sum_i |z_i||x_i-y_i|$ for some matched permutation. Cauchy--Schwarz gives the uniform upper bound $\beta\sqrt N W_2(\sum_i|z_i|^2)^{1/2}$. In the recursion interpolate between the two terminal maxima. The change is the tilted expectation of the difference integrated over the interpolation parameter. Each interpolated payoff is $\beta/2$-Lipschitz in each column, and so are all its intermediate functions. For an increment $\zeta$ of covariance $J_0$ in one column at mass $u\le1$, translation of the Gaussian gives the conditional estimate
+\begin{equation*}
+ \wE\big(e^{h\cdot\zeta}\mid\text{past}\big)
+ \le\exp(h\topT J_0h/2+\beta u |J_0h|/2).
+\end{equation*}
+By iteration the tilted second moments per column stay bounded in terms of $\beta,\tr S$. The expected field cost after division by $N$ is thus at most $K_{\beta,S} W_2$. This also justifies the interpolation. Approximating both laws by finite lists on a common fixed alphabet and using the continuity bound proves the assertion for arbitrary lists. On $K$ weak convergence implies $W_2$ convergence.
+\end{proof}
+
+\section{The two comparisons used at zero temperature}\label{sec:compare}
+For clarity we isolate the remaining applications to \textup{[\BookPlace{O014}{O014}]}. First, differentiating \eqref{eq:L} at its optimal tilt on an interior grid gives an upper supporting differential by concavity. With $u_0=0<\cdots<u_l=\lambda$ and $R(u_j)$ the conditional second moment of the mean after increment $j<l$, it is
+\begin{equation}\label{eq:inc}
+ \frac{\beta^2}2\left(u_jD+\int_{u_j}^\lambda(D-R(v))\dd v\right)
+\end{equation}
+in increment $j$, including $j=l$. This follows by the same Hessian calculation as in Section~\ref{sec:solve}, with the last increment absorbed in the tilt. The optimal tilt is unique modulo constants by positivity of the terminal Gibbs covariance on nonconstant functions of the alphabet and the nonnegative covariance terms in all preceding logarithmic averages. Equivalently the fixed tilt gives an upper support by taking the directional derivative of the touching majorant. Summing over increments of a change in $q$ with fixed endpoint gives the slope $-\beta^2 R/2$ in the integral pairing. Taking $R(\lambda)=D$, the trial $R$ is admissible by the martingale property. Thus
+\begin{equation*}
+ \cG_{\mu,\lambda}(R,b)\le\cG_{\mu,\lambda}(q,b)
+ -\frac{\beta^2}4\int_0^\lambda|R-q|^2\dd u .
+\end{equation*}
+The strictly positive increments of the probes in \textup{[\BookPlace{O014-s3}{O014}, Section~3]} ensure that $q+b$ is interior. This proves both the grid moment identity at minima and the quantitative inequality for displaced trials there.
+
+Second, for a continuous convex function $f$ on $\R^r$ with
+\begin{equation*}
+ |f(z)-\beta|z|/2|\le K_0,\qquad |\nabla f|\le\beta/2 ,
+\end{equation*}
+assume $f$ is differentiable and put $I(x)=\sup_z(\beta z\cdot x-f(z))$ for $x\in K$. For any law $\mu$ and step path $q$ eventually equal to $D_\mu$,
+\begin{equation}\label{eq:weak}
+ \beta e(\mu)-\mu(I)
+ \le\mathsf R_q f-\frac{\beta^2}4\int_0^\infty(|D_\mu|^2-|q|^2)\dd u .
+\end{equation}
+Indeed for a finite law test \eqref{eq:L} with $h=-I$. The soft terminal function is at most $f$ by the defining conjugacy. Use \eqref{eq:formula} and \eqref{eq:error} and send $\lambda$ to infinity. For arbitrary laws one may use $h_j(x)=\min_{|z|\le j}(f(z)-\beta z\cdot x)$ and payoff $\max_{x\in K}(\beta z\cdot x+h_j(x))$ instead. These $h_j$ are continuous and bounded uniformly, decrease to $-I$, and the payoffs agree with $f$ on $|z|\le j$ and have a common Lipschitz bound. Approximate $\mu$ by finite laws with exactly $D_\mu$, by matching the second moment on each cell of a finite partition of small diameter, using convex hulls of the closed cells. Pass to the limit at each $j$ and then let $j$ tend to infinity, using Gaussian exponential integrability at each step. This proves \eqref{eq:weak}. Approximation at a fixed endpoint and the tail bound in \textup{[\BookPlace{O014-s5}{O014}, Section~5]} give the same result for general paths of finite integrated trace deficit and smooth $f$ of bounded Hessian.
+
+For a single jump of the external path at one of size $tJ$ with $J\succeq0$, the limit $G(\mu,b)$ is continuous in $t\ge0$. Indeed the change of the unintegrated maximum per spin is bounded by $K|\sqrt t-\sqrt{t'}|$ times the average Euclidean norm of the standard Gaussian field columns. The preceding translation argument bounds its expectation under every interpolated tilt locally uniformly in $t,t'$. Consequently at each fixed probe size one may first approximate the law, then increase the soft parameter and refine the grid, making the errors smaller than any prescribed fraction of the probe size. Additional strictly positive grid increments of arbitrarily small weighted total trace are then allowed by finite-grid continuity. This supplies the hypotheses on classical approximations of \textup{[\BookPlace{O014-s3}{O014}, Section~3]} without using the convexity theorem of \BookPlace{C001}{C001}.
+
+\begin{thebibliography}{9}
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa, \emph{A formula for the free energy of non-convex vector spin glasses}, \href{https://arxiv.org/abs/2610.18744v1}{arXiv:2610.18744v1} (2026), Sections 2, 4 and 5.
+
+
+\end{thebibliography}
+\end{document}
+

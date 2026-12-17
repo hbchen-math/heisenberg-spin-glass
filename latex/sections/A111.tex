@@ -1,0 +1,457 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I_3}
+\DeclareMathOperator{\Tr}{tr}
+\newcommand{\D}{\mathrm D}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\up}{\sigma_+}
+\newcommand{\dn}{\sigma_-}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\whf}{\widehat f}
+\title[Conditioned flip bounds for odd variations]{Conditioned flip bounds for the odd response\\
+of a dynamic Heisenberg impurity}
+\date{}
+\raggedbottom
+\allowdisplaybreaks
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A111}\par\smallskip
+{\raggedright\Large\bfseries Conditioned flip bounds for the odd response of a dynamic Heisenberg impurity\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound the negative part of the logarithmic response to an
+imaginary skew pair by a multiple of the squared transverse field
+susceptibility at every nonnegative scalar pair kernel. A prescribed
+raising and lowering mark leaves a positive law of longitudinal spins.
+Its covariance is bounded by a geometric mean of two four-flip words.
+The row integral of one of these words suffices after a Cauchy
+inequality. We obtain explicit losses in both polarizations and a
+common three-mark term in two Ward identities. This excludes a
+linearized skew fixed point at sufficiently weak feedback, uniformly in
+temperature at a scalar candidate. The estimates do not yet reach
+unit feedback.
+\par\endgroup\smallskip
+
+
+\section{Setup}
+Use $\T=\R/\Z$ with Lebesgue probability measure. Write
+$X,Y,Z$ for the Pauli matrices, $\bm\sigma=(X,Y,Z)$,
+$\up=(X+\ii Y)/2$ and $\dn=(X-\ii Y)/2$.
+For a continuous even nonnegative kernel $z$ use the ordered
+trace $\ZZ(z,h)$ with field $h\cdot\bm\sigma$ and pairs
+\[
+        \tfrac12 z(x-u)\sum_{a=1}^3 \sigma_a(x)\sigma_a(u).
+\]
+Integrate both times of each pair, divide the term with $j$ pairs
+by $j!$, order the marks with the later ones on the left and insert
+the field exponentials in the gaps, each multiplied in its exponent
+by the length of the gap. Write $\obs{\cdot}$ for normalized
+ordered insertions with $h=r e_3$, $r\ge0$. We use
+\begin{align}
+ T_{xy}&=T(x-y)=\obs{\up(x)\dn(y)},\qquad
+ W_{xy;uv}=\obs{\up(x)\up(y)\dn(u)\dn(v)}, \notag\\
+ P&=T+T^{\rm rev},\qquad Q=T-T^{\rm rev},\qquad
+ T^{\rm rev}(t)=T(-t), \label{eq:two}\\
+ m&=\obs{Z},\qquad D(t)=\obs{Z(t)Z(0)}-m^2,\qquad B=P-D,\notag\\
+ v&=\int P=m/r,\qquad w=\int D=\partial_r m .\notag
+\end{align}
+In particular $P(x-y)=\obs{X(x)X(y)}=\obs{Y(x)Y(y)}$.
+At $r=0$ the quotient $m/r$ denotes its limit. Rotation
+invariance of the scalar pair, followed by field differentiation,
+gives the static identities. We have $0\le B\le m^2$ and
+$0<w\le v$ by \textup{[\BookPlace{P202}{P202}]} and the longitudinal sign expansion.
+
+Let $f\in L^2(\T)$ be real and odd. For $c=1,2,3$ add pairs with
+weight
+\[
+        \frac{\ii\eta}2 f(x-u)\sum_{a,b}\epsilon_{abc}
+                          \sigma_a(x)\sigma_b(u).
+\]
+Write $H_\parallel$ for the second derivative of $\log\ZZ$ at
+$\eta=0$ when $c=3$, and $H_\perp$ for that derivative when
+$c=1$ or $2$. The ordered series and all fixed derivatives
+converge absolutely by the operator norm bound and the
+exponential series in the integrated pair weights.
+The trace is positive at $\eta=0$ by the positive expansion
+in \textup{[\BookPlace{P202}{P202}]}. All estimates pass to $L^2$ by continuity.
+
+\begin{theorem}\label{th:initial}
+For $f\ne0$,
+\begin{align}
+ -H_\parallel&\le v^2\|f\|^2+2\|P*f\|^2
+                  \le 3v^2\|f\|^2,\label{eq:par}\\
+ -H_\perp&\le4\int_{\T} A(t) f(t)^2\dd t
+                  <2v^2\|f\|^2,\label{eq:perp}\\
+ A(x-u)&=\iint_{\T^2} W_{xu;yv}\dd y\dd v,\qquad
+ A(t)=\frac{m^2-B(t)}{2r^2}\quad(r>0).\label{eq:A}
+\end{align}
+The statement uses $*$ for convolution and $\|\cdot\|$ for
+the $L^2$ norm.
+\end{theorem}
+
+\begin{corollary}\label{co:feedback}
+Suppose a rotationally invariant tilted terminal field law
+$\gamma$ satisfies
+\[
+             g^2\E_\gamma(2v^2+w^2)\le3 .
+\]
+At the scalar bath, vary the pair by $\ii Y$ before the factor
+$1/2$, where $Y_{ab}=\sum_c\epsilon_{abc}f_c$ for a real
+odd vector function $f$. For a log trace recursed with
+nonnegative masses and fixed field increments, write $\Phi$
+for the result. Then
+\[
+        g^2 \D_f^2\Phi>-\tfrac72\|f\|^2
+                              \quad (f\ne0).
+\]
+Thus a linearized imaginary feedback with coefficient $g^2 a$
+is impossible if $0<a\le2/7$. More generally it is impossible
+when $7a g^2\E_\gamma v^2\le3$.
+\end{corollary}
+\begin{proof}
+The average over rotations of the field is one third the sum
+of the axial and two perpendicular quadratic forms, applied
+to each component. This follows by applying the rotation
+average to the spin indices of each polarized bilinear term.
+A recursion step of mass $p$ adds $p$ times a tilted variance
+to the tilted mean of the second derivative. The sign persists
+under approximation by finite steps whenever the recursed
+derivatives and terminal law pass to the limit. Consequently
+$g^2\D_f^2\Phi>-(7/3)g^2\E_\gamma[v^2]\|f\|^2$. For the
+linearized equation, the ordered pair derivative is
+$2\D_f\Phi=-\langle\Im C,Y\rangle$ in terms of the thermal
+response $C$. A fixed variation would require
+$\D_f\Im C=Y/(g^2a)$, hence
+$g^2\D_f^2\Phi=-\|Y\|^2/(2a)=-\|f\|^2/a$.
+This proves the claim.
+\end{proof}
+This is a local test in the skew variable with the other
+parameters held fixed. The bound on the averaged field
+Hessian is the terminal stability test in Pauli units
+$g=\beta/4$. In particular the corollary applies at a
+zero-source scalar candidate satisfying that test.
+The real-bath skew estimate for a constant kernel in \textup{[\BookPlace{A117}{A117}]}
+is sharper.
+
+\section{Conditioning on opposite flips}
+
+For $x\ne y$ add the two marks $\up(x),\dn(y)$ and divide by
+$T_{xy}$. On longitudinal marks this defines a probability law
+of signs, denoted by $\E_{xy}$ with variance $\Var_{xy}$.
+Indeed the interchange expansion of \textup{[\BookPlace{P202-s2}{P202}, Section 2]}
+has nonnegative weights in the $Z$ basis, the prescribed marks
+are nonnegative matrices, and a longitudinal mark reads the
+actual sign. The empty interchange configuration gives
+$T_{xy}>0$. For fixed $r,z$ the lower bound is uniform in
+$x\ne y$. Write $s(u)$ for the sign at $u$.
+
+\begin{lemma}\label{le:conditional}
+For distinct $x,y,u,v$ we have
+\begin{equation}\label{eq:cond}
+      T_{xy}\left|\Cov_{xy}(s(u),s(v))\right|
+           \le 2\sqrt{W_{xu;yv} W_{xv;yu}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The stable polynomial of \textup{[\BookPlace{P202-t1.1}{P202}, Theorem 1.1]} permits
+conditioning on the two marked flips by coefficient extraction.
+In detail, include slots $I+p\up(x),I-q\dn(y)$, take
+the coefficient of $pq$ and divide by $-T_{xy}$. This
+preserves real stability, since the polynomial is multiaffine
+and the new constant coefficient is one. For any $b,c\in\R$
+one may put
+\[
+ M_b=(I+b\dn)\up(I-b\dn)=\up-bZ-b^2\dn
+\]
+at $u$ and $M_c$ at $v$ in the polynomial with factors
+$I+\xi M_b$, $I+\zeta M_c$. The two conjugations are real
+specializations of auxiliary slots and one-sided coalescences,
+as in \textup{[\BookPlace{A107-t1.1}{A107}, Theorem 1.1]}. The limit is justified by
+domination of the ordered series. The bivariate Rayleigh
+inequality now gives $\Cov_{xy}(M_b(u),M_c(v))\le0$,
+using the conditioned ordered moments. Invariance around the
+field axis cancels every word of nonzero charge. Thus
+\[
+       bc\,T_{xy}\Cov_{xy}(s(u),s(v))
+                   \le c^2 W_{xu;yv}+b^2 W_{xv;yu}.
+\]
+Both four-flip words are nonnegative by the positive expansion.
+The discriminant gives \eqref{eq:cond}.
+\end{proof}
+
+Set $f_x(u)=f(x-u)$ and $S_x=\int f_x(u)s(u)\dd u$.
+\begin{proposition}\label{pr:variance}
+Define
+\[
+   M=\iint T_{xy}(\E_{xy}S_x)^2\dd x\dd y,\qquad
+   R=\iint T_{xy}\Var_{xy}(S_x-S_y)\dd x\dd y .
+\]
+Then
+\begin{align}
+ -H_\perp
+     &=2\iint T_{xy}\Var_{xy}(S_x)\dd x\dd y-2M-R
+                      \label{eq:variance}\\
+     &\le4\int A(t)f(t)^2\dd t-2M-R.\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+For $c=1$ the integrated pair is
+$\ii\int f(x-u)Y(x)Z(u)\dd x\dd u$ by oddness. The first
+derivative vanishes by charge. The product of two $Y$ marks
+with any longitudinal insertions leaves the sum of the two
+oppositely oriented words. Interchanging the two pair labels
+therefore gives
+\[
+        -H_\perp=2\iint T_{xy}\E_{xy}[S_x S_y]\dd x\dd y.
+\]
+Reflection of time around the midpoint, $u\mapsto x+y-u$,
+transposes the ordered word. It exchanges the raising and
+lowering marks and leaves the conditioned law invariant.
+Under reflection $S_x$ becomes $-S_y$. In particular their
+means are opposite and their variances equal. This proves
+\eqref{eq:variance}. For the inequality use Lemma~\ref{le:conditional}
+and twice the product bounded by the sum of squares:
+\begin{align*}
+ T_{xy}\Var_{xy}(S_x)
+   &\le2\iint |f_x(u)f_x(v)|\sqrt{W_{xu;yv}W_{xv;yu}}\dd u\dd v\\
+   &\le 2\iint f_x(u)^2 W_{xu;yv}\dd u\dd v .
+\end{align*}
+The use of the same anchor $x$ for both tests puts both
+squared terms on a pair of raising marks. This is what
+allows the row estimate of \textup{[\BookPlace{P202}{P202}]}. Integrating in $x,y$
+finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:perp} and \eqref{eq:A}]
+By \textup{[\BookPlace{P202-t1.1}{P202}, Theorems 1.1--1.2 and Section 4]}, $A(t)\le
+v^2/2$ and \eqref{eq:A} holds. We include a strictness
+argument because the row bound alone is weak on a general
+$L^2$ test. If $M=R=0$, then $S_x-S_y=0$ almost surely at
+almost every $x,y$, by the reflection identity for the means.
+The event of no interchanges has positive weight, and on it
+the sign is constant on each of the arcs between $x$ and $y$,
+with opposite values on the two arcs. Since $\int f=0$, this
+would imply
+\[
+        \int_y^x(f(x-u)-f(y-u))\dd u
+             =2\int_0^{(x-y)\bmod1} f(t)\dd t=0
+\]
+at almost every pair, integrating in positive orientation.
+Continuity of the primitive forces $f=0$. Proposition~\ref{pr:variance}
+now proves the strict inequality.
+\end{proof}
+
+\section{The common three-mark term}
+
+For a kernel $K_{xy}$ on two further time arguments, write
+$K_{xy}[a,b]$ for its real bilinear form and $K_{xy}[a]$ for
+$K_{xy}[a,a]$. Put
+\begin{align}
+ K_{xy}(u,v)&=T_{xu}T_{yv}+T_{xv}T_{yu}-W_{xy;uv},\qquad
+ b_{xy}=\int T_{xu}T_{yu}\dd u,\notag\\
+ L&=\iint K_{xy}[f_x]\dd x\dd y,\qquad
+ J=\iint K_{xy}[f_x-f_y]\dd x\dd y. \label{eq:K}
+\end{align}
+The Rayleigh argument in \textup{[\BookPlace{P202-t1.1}{P202}, Theorem 1.1]} and its
+diagonal evaluation in \textup{[\BookPlace{A042-t2.1}{A042}, Lemma 2.1]} give
+\begin{equation}\label{eq:Kbound}
+                0\le K_{xy}[a]\le2 b_{xy}\|a\|^2 .
+\end{equation}
+In particular $L,J\ge0$.
+
+\begin{proposition}\label{pr:ward}
+The exact parallel formula is
+\begin{equation}\label{eq:parallel}
+       -H_\parallel=\|P*f\|^2-\|Q*f\|^2+4 L-2J .
+\end{equation}
+The same number $L$ enters the perpendicular formula for $r>0$,
+\begin{equation}\label{eq:ward}
+       -H_\perp=
+          \frac1r\obs{Z(0) Z[f_0]^2}+4 L-4M-R,
+       \qquad Z[a]=\int a(u)Z(u)\dd u .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:Cauchy}
+         2r^2 L^2\le M\int P(t)f(t)^2\dd t .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the parallel perturbation the extra pair is, up to sign,
+$2 f(x-u)\up(x)\dn(u)$ by oddness. Using the definition of
+$K_{xy}$ in the second logarithmic derivative gives
+\[
+ \tfrac14 H_\parallel=
+     \Tr((T^*F)^2)-\iint K_{xy}[f_x,f_y]\dd x\dd y
+\]
+with $T,F$ the convolution operators of $T,f$.
+Since $f$ is odd and real,
+\[
+ \Re\,(\overline{\widehat T(n)}\whf(n))^2
+ =(|\widehat Q(n)|^2-|\widehat P(n)|^2)|\whf(n)|^2/4 .
+\] The integral of the bilinear form
+is $L-J/2$ by symmetry in $x,y$. This proves
+\eqref{eq:parallel}.
+
+We now take $r>0$. By conjugating $rZ$ to $r Z+\delta\up$
+by $I-\delta\up/(2r)$, or differentiating the ordered series
+in the field, we get
+\[
+   2r\int W_{xy;uv}\dd y
+      =\obs{\up(x)Z(u)\dn(v)}
+       +\obs{\up(x)\dn(u) Z(v)} .
+\]
+Indeed the scalar interaction is unchanged by simultaneous
+similarity at every pair and
+$[\up,\dn]=Z$. Integrating against $f_x(u)f_x(v)$
+annihilates the two product terms of $\int K_{xy}\dd y$.
+Consequently
+\begin{equation}\label{eq:L}
+      -r L=\iint T_{xy} f(x-y)\E_{xy}S_x\dd x\dd y
+          =\tfrac12\obs{Y(0)Y[f_0]Z[f_0]} .
+\end{equation}
+For the second equality, expansion of the $Y$ marks leaves
+the two opposite orientations. They are equal after reflection
+about time zero, since both integrated marks have odd weight.
+Cauchy--Schwarz in the first equality gives \eqref{eq:Cauchy}.
+
+Finally differentiate
+$\obs{Y(0)Z[f_0]^2}$ in the field direction $e_2$.
+The derivative by insertion is
+$2\iint T_{xy}\E_{xy}[S_x^2]\dd x\dd y$, with the two
+orientations equal by the same reflection. By rotation of
+the field the derivative is
+\[
+   \frac1r\left(\obs{Z(0)Z[f_0]^2}
+                    -2\obs{Y(0)Y[f_0]Z[f_0]}\right).
+\]
+Combining with \eqref{eq:L} and \eqref{eq:variance}
+proves \eqref{eq:ward}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:par}]
+Polarization using positivity of $K_{xy}$ gives
+\[
+ \iint K_{xy}[f_x,f_y]\dd x\dd y
+     \le\tfrac14\iint K_{xy}[f_x+f_y]\dd x\dd y
+     \le\tfrac12\iint b_{xy}\|f_x+f_y\|^2\dd x\dd y.
+\]
+Since $b$ is the kernel of $TT^*$ with row integral $v^2/4$,
+the right hand side is $v^2\|f\|^2/4+\|T^*F\|_{\rm HS}^2$.
+Now $4\|T^*F\|_{\rm HS}^2=\|P*f\|^2+\|Q*f\|^2$.
+Insert this estimate into the trace formula in the proof
+of Proposition~\ref{pr:ward}. The last inequality of
+\eqref{eq:par} follows from $P\ge0$ and $\int P=v$.
+\end{proof}
+
+For a physical bath $D$ is nonnegative as a function, by the
+centered spectral representation in \textup{[\BookPlace{A061-s1}{A061}, Section 1]}. The
+first term on the right of \eqref{eq:ward} is then bounded
+above by $w\|f\|^2/r$. Indeed $Z(0)\le1$ in the longitudinal
+sign expansion, and the expectation of $Z[f_0]^2$ is
+$\langle f,D*f\rangle$ because $f$ has mean zero. Using
+\eqref{eq:Cauchy} in the two independent perpendicular
+estimates gives the following additional comparisons.
+
+\begin{corollary}\label{co:joint}
+At a physical scalar bath and $r>0$ write $p_f=\int P f^2$,
+$d_f=\int D f^2$ and $U_f=\|P*f\|^2-\|Q*f\|^2$.
+Then
+\begin{align}
+ -H_\parallel-2 H_\perp
+ &\le U_f-2J-2R
+       +4v^2\|f\|^2-\frac{7p_f-8d_f}{2r^2},\label{eq:joint1}\\
+ -H_\parallel-2 H_\perp
+ &\le U_f-2J-2R+\frac{2w}r\|f\|^2
+                    +\frac{9p_f}{4r^2}.\label{eq:joint2}
+\end{align}
+\end{corollary}
+\begin{proof}
+For \eqref{eq:joint1} use \eqref{eq:parallel}, \eqref{eq:variance},
+\eqref{eq:A} and $4L-4M\le p_f/(2r^2)$ by completing the
+square. For \eqref{eq:joint2} use \eqref{eq:ward} and
+$12L-8M\le9p_f/(4r^2)$.
+\end{proof}
+
+\section{An odd convolution loss}
+The following estimate is useful when $f$ is concentrated near zero.
+It uses the whole susceptibility measure, including its atom at
+zero if present.
+\begin{lemma}\label{le:odd}
+For a physical scalar bath,
+\begin{equation}\label{eq:odd}
+        \|P*f\|^2\le v^2\int_{\T}(1-P(t))f(t)^2\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the positive spectral representation and $P(0)=1$,
+$P$ is a probability mixture of the functions
+$k_\omega(t)=\cosh(\omega(1/2-t))/\cosh(\omega/2)$,
+$\omega\ge0$. Write $v_\omega=\int k_\omega$.
+On $0<t,s<1/2$ the kernel of $P$ on odd functions is
+$P(t-s)-P(t+s)$ and is nonnegative because the circle
+distance of $t-s$ to zero is at most that of $t+s$.
+For the single mode the row integral of this kernel equals
+\[
+ v_\omega\left(1-\frac{\cosh(\omega(t-1/4))}
+                              {\cosh(\omega/4)}\right).
+\]
+This follows by integrating on both sides of $s=t$, with the
+continuous interpretation for $\omega=0$. The ratio in the
+parenthesis is at least $k_\omega(t)$, since
+$\cosh(\omega t)-\tanh(\omega/4)\sinh(\omega t)$
+dominates the expression with $\tanh(\omega/2)$.
+Both $v_\omega$ and $k_\omega(t)$ decrease in $\omega$.
+Their positive covariance under the mixing measure shows
+that the full row is bounded by $v(1-P(t))$.
+By Cauchy--Schwarz against this nonnegative symmetric kernel,
+using the bound $v$ on the first row factor and the sharper
+bound on the other, the square of the output norm on the
+half circle is at most $v^2\int_0^{1/2}(1-P)f^2$.
+Doubling gives \eqref{eq:odd}.
+\end{proof}
+
+For example, \eqref{eq:joint2} implies the desired comparison
+\[
+         -H_\parallel-2H_\perp<(2v^2+w^2)\|f\|^2
+\]
+for a given $f\ne0$ if
+\[
+ \left(\frac{9}{4m^2}-1\right)\frac{p_f}{\|f\|^2}
+            <1+(w/v)^2-\frac{2w}{m v}.
+\]
+This is a test at the specified radius. It cannot by itself
+cover the whole distribution of terminal fields. For small
+radii it loses the cancellations in the three-mark insertion.
+
+
+\end{document}

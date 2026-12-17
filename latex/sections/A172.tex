@@ -1,0 +1,225 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ipL}[2]{\langle #1,#2\rangle_{L^{-1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\bI}{\mathbf I}
+\newcommand{\bJ}{\mathbf J}
+\newcommand{\av}{\mathbb E_0}
+\DeclareMathOperator{\Var}{Var}
+\title[Small endpoint caps]{Failure of the matrix path minimax identity\\
+with a small prescribed endpoint cap}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A172}\par\smallskip
+{\raggedright\Large\bfseries Failure of the matrix path minimax identity with a small prescribed endpoint cap\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give one-spin Pauli examples with a positive definite matrix endpoint cap arbitrarily close to zero. A single physical thermal kernel can have more than one minimizing covariance path. For two thermal kernels the minimum of the larger path functional can strictly exceed the largest minimum of a mixture. Both statements hold with a strict upper bound on the input thermal mass, and persist under a small strictly increasing shift in the quadratic cost. The examples fix the cap in advance. They do not address optimization over the cap.
+\par\endgroup\smallskip
+
+
+\section{The capped path problem}
+Write $\cC_D$ for the set of nondecreasing right-continuous real symmetric matrix paths $q$ on $[0,1)$ such that $0\preceq q(u)\preceq D$, in dimension three. Use the Loewner order. For a real positive semidefinite constant kernel $B$ define
+\[
+  f_B(x)=\log \E\,2\cosh |x+G_B|,\qquad
+  G_B\sim \mathcal N(0,B).
+\]
+This is the Pauli log trace with constant thermal kernel $B$. Indeed $\tr e^{x\cdot \s}=2\cosh |x|$, and averaging the static Gaussian gives the ordered pairing with pair coefficient $B/2$.
+Let $F^D_B(q)$ be the backward Gaussian log recursion with terminal function $f_B$, starting at field zero. Use increments of $q$ with $q(0-)=0$, then reveal $D-q(1-)$ at mass one. For an increment of covariance $J$ at mass $u$ the update is
+\[
+   f_-(x)=u^{-1}\log \E e^{u f_+(x+G_J)}
+\]
+with ordinary expectation at zero mass. In total coordinates this is $\Psi(B+D,q)$, since the last update adds $D-q(1-)$ to $B$.
+For $k=2$ and a shift $\eta$ put
+\[
+  G^D_{B,\eta}(q)=F^D_B(q)+\frac1{4k}
+    \int_0^1\tr\big((q(u)-\eta(u))^2\big)\dd u .
+\]
+
+\begin{theorem}\label{thm:main}
+Choose $\rho>0$ so that
+\[
+ d(\rho)=\int_0^1 e^{-\rho(1-t^2)/2}\dd t=\frac23,
+ \qquad B_n=\rho nn^\top .
+\]
+Set $n_\pm=(\cos\theta,\pm\sin\theta,0)^\top$ and
+$D=\delta D_\tau$, where $D_\tau=\operatorname{diag}(1,6,\tau)$.
+Take $\eta=0$ or $\eta(u)=\delta^2 u I$. For sufficiently small fixed $\theta>0$, then sufficiently small fixed $\tau>0$, and all sufficiently small $\delta>0$, both conclusions hold.
+\begin{enumerate}
+\item For $B=B_{e_1}$ the minimum of $G^D_{B,\eta}$ over $\cC_D$ has at least two different minimizers.
+\item For $G_\pm=G^D_{B_{n_\pm},\eta}$ one has
+\begin{equation}\label{eq:gap}
+ \min_{q\in\cC_D}\max\{G_+(q),G_-(q)\}
+  >
+ \max_{0\le p\le1}\min_{q\in\cC_D}
+  \big(pG_+(q)+(1-p)G_-(q)\big).
+\end{equation}
+The difference in \eqref{eq:gap} is at least $c_{\theta,\tau}\delta^2$ for a constant $c_{\theta,\tau}>0$.
+\end{enumerate}
+\end{theorem}
+
+The number $\rho$ exists uniquely by strict decrease and the limits of $d$ at zero and infinity. The bound $e^{-v}\le 1-v+v^2/2$ for $v\ge 0$ gives $d(7/5)\le 83/125<2/3$. In particular $\rho<7/5<\sqrt{2}$. In the coordinates
+\[
+ s=0,\qquad T=k=2,\qquad
+ B_{\rm raw}=B_n/k,\quad D_{\rm raw}=D/k,\quad P=q/k ,
+\]
+we have $B_{\rm raw}\prec T^{-1/2}I$ and the input thermal mass is strictly below one. The thermal cost $-k\|B_{\rm raw}+D_{\rm raw}\|_{\rm F}^2/4$ is the same for the two reflected labels.
+ 
+The input bound does not imply the separate inverse susceptibility hypothesis on the initial averaged Hessian. In this example, as $\delta\downarrow0$ that Hessian tends to a matrix with largest eigenvalue one, whereas $T^{-1/2}I+D_{\rm raw}-\int_0^1P$ tends to $I/\sqrt{2}$.
+
+\section{An expansion uniform over covariance paths}
+
+The function $f_B$ is even and $1$-Lipschitz. It is smooth with bounded derivatives through order three. Indeed the derivatives of $\tr e^{x\cdot\s}$ of these orders are bounded by a constant times the function itself, by the Duhamel formula and Schatten H\"older inequality. The bounds pass first to the Gaussian average and then to its logarithm. For $B=B_n$ the Hessian at zero is
+\begin{equation}\label{eq:H}
+ H_n=nn^\top+d(\rho)(I-nn^\top).
+\end{equation}
+For the longitudinal eigenvalue, differentiating $\E\cosh(t+\sqrt{\rho}Z)$ twice at zero gives the denominator itself, for $Z$ standard normal. For a perpendicular direction the numerator is $\E[\sinh(\sqrt\rho Z)/(\sqrt\rho Z)]$ and the denominator is $\E\cosh(\sqrt\rho Z)$. The ratio equals $d(\rho)$ by writing $\sinh w/w=\int_0^1\cosh(t w)\dd t$.
+
+\begin{lemma}\label{lem:expansion}
+For $0\le\tau\le1$ and $P\in\cC_{D_\tau}$ one has
+\begin{equation}\label{eq:expansion}
+ F^{\delta D_\tau}_{B_n}(\delta P)- F^{\delta D_\tau}_{B_n}(0)
+ =-\frac{\delta^2}{4}
+   \int_0^1 \tr(H_n P(u)H_n P(u))\dd u+O(\delta^{5/2})
+\end{equation}
+as $\delta\downarrow0$, uniformly in $P,\tau,n$ for $|n|=1$.
+\end{lemma}
+
+\begin{proof}
+Start with a step path $q$. Write $0=u_1<\cdots<u_m=1$ for the masses, $J_j$ for the successive Gaussian covariances including the last one, and $f_j$ for the suffix function after increment $j$, so $f_m=f_{B_n}$. Write $X_j$ for the partial sums of the Gaussian increments, $X_0=0$. The tilted law has density
+\begin{equation}\label{eq:dens}
+ W=\exp\left(\sum_{j=1}^m u_j(f_j(X_j)-f_{j-1}(X_{j-1}))\right)
+\end{equation}
+with respect to the product Gaussian law. Each factor is normalized conditionally on the previous increments. Write $\E_W$ for tilted expectation. With $m_j=\nabla f_j(X_j)$ put
+\[
+ R_j=\E_W m_j m_j^\top,\qquad
+ A_j=\E_W\nabla^2 f_j(X_j).
+\]
+The field derivative makes $(m_j)_{j=0}^m$ a martingale with $|m_j|\le1$. A second derivative gives
+$A_{j-1}=A_j+u_j(R_j-R_{j-1})$. Gaussian covariance differentiation in increment $j$ gives the matrix gradient $(A_j+u_j R_j)/2$ of the initial value. Varying a path value on $[u_j,u_{j+1})$ changes two successive increments with opposite signs, so the difference of these gradients is $-(u_{j+1}-u_j)R_j/2$. Thus, along a segment with fixed total covariance,
+\begin{equation}\label{eq:diff}
+ 2\frac{\dd}{\dd\lambda}F^D_{B_n}(q_\lambda)
+   =-\int_0^1\tr(R_\lambda(u)\dot q_\lambda(u))\dd u ,
+\end{equation}
+where $R_\lambda=R_j$ on the indicated interval. These formulas follow first for positive definite increments. For arbitrary segments, adding a common $\varepsilon I$ to every increment at both endpoints, integrating in $\lambda$, and taking $\varepsilon\downarrow0$ gives the integrated identity by Gaussian continuity. The bound $\tr R_j\le1$ gives an $L^1$ Lipschitz constant $1/2$ independent of the grid for fixed $D$. This defines the continuous extension to general paths.
+
+Now take $q_\lambda=\lambda\delta P$, $0\le\lambda\le1$, and $D=\delta D_\tau$. Under the product law the random variable $M=\max_j |X_j|$ has a Gaussian tail at scale $\sqrt\delta$ uniformly in the grid. This follows from the scalar exponential martingale inequality on each coordinate and $\tr D\le 8\delta$. The suffix values $f_j(x)$ are between the ordinary expectation and the logarithm of the exponential expectation of $f_{B_n}(x+G)$ over the remaining Gaussian sum $G$. This follows from monotonicity of each update in the mass, setting all remaining masses equal to zero or one. The Lipschitz bound gives
+\[
+ \sup_{j,x}|f_j(x)-f_{B_n}(x)|\le C\sqrt\delta.
+\]
+Telescoping the exponent in \eqref{eq:dens} therefore gives
+$|\log W|\le 2M+C\sqrt\delta$. In particular, for the product law,
+$\|W-1\|_2=O(\sqrt\delta)$ by $|e^v-1|\le |v|e^{|v|}$. Consequently
+\begin{equation}\label{eq:mom}
+  \E_W M^4=O(\delta^2),\qquad
+  \E_W X_j X_j^\top=\lambda\delta P(u_j)+O(\delta^{3/2})
+       \quad (j<m).
+\end{equation}
+
+For the tilted transition at $j$ the conditional mean increment is
+$u_j J_j\E_W[m_j\mid X_1,\dots,X_{j-1}]$
+by Gaussian integration by parts. Summing bounds on the conditional means over the remaining increments gives
+$\big|\E_W[X_m-X_j\mid X_1,\dots,X_j]\big|\le\tr D$.
+Since $\nabla f_{B_n}(x)=H_nx+O(|x|^2)$, the martingale property and \eqref{eq:mom} now imply
+\[
+ m_j=H_n X_j+O_{L^2(W)}(\delta),\qquad
+ R_j=\lambda\delta H_n P(u_j)H_n+O(\delta^{3/2}),\qquad j<m .
+\]
+Integrating \eqref{eq:diff} gives \eqref{eq:expansion}. Step approximation preserves the uniform bound.
+\end{proof}
+
+\section{The two incomparable maximizers}
+
+For a symmetric matrix $A$ and a path $P$ set
+\[
+ J_n(A)=2\tr(H_n A H_n A)-\tr(A^2),\qquad
+ I_n(P)=\int_0^1J_n(P(u))\dd u .
+\]
+All sets $\cC_{D_\tau}$, $0\le\tau\le1$, are compact in $L^2$. Indeed one can extract a subsequence converging at almost every cut by scalar Helly selection for finitely many quadratic forms determining each matrix. The limit has a nondecreasing right-continuous representative in the same bounds. The compactness for a common upper bound also applies when $\tau$ varies. By Lemma~\ref{lem:expansion}, including either allowed choice of $\eta$,
+\begin{equation}\label{eq:cost}
+ G^D_{B_n,\eta}(\delta P)
+ =G^D_{B_n,\eta}(0)-\frac{\delta^2}{8}I_n(P)+O(\delta^{5/2}) .
+\end{equation}
+
+First take $n=e_1$, $\tau=0$. A feasible matrix $A$ has vanishing third row and column. Write $x=A_{11}$, $y=A_{22}$, $z=A_{12}$. Then
+\[
+ J_{e_1}(A)=x^2-y^2/9+2z^2/3,\qquad
+ z^2\le \min\{xy,(1-x)(6-y)\},\quad
+ 0\le x\le1,\quad 0\le y\le6 .
+\]
+At a maximum the bound on $z^2$ is attained. If $x<1-y/6$, increasing $x$ to $1-y/6$ while using the bound $z^2=xy$ strictly improves the value. If $x>1-y/6$, decreasing $y$ to $6(1-x)$ while using $z^2=(1-x)(6-y)$ strictly improves it as well. Thus $x=1-v$, $y=6v$, $z^2=6v(1-v)$, and
+\[
+ J_{e_1}(A)=1+2v-7v^2 .
+\]
+The maximizing matrices are exactly
+\[
+  A_\pm=\frac67(e_1\pm e_2)(e_1\pm e_2)^\top .
+\]
+
+Since constant paths are admissible, every maximizing path of $I_{e_1}$ takes values in this pair almost everywhere. The matrices are incomparable in the Loewner order, so each such path is constant. Conjugation by $S=\operatorname{diag}(1,-1,1)$ interchanges the two maximizers. Hence the maximum over $S$-invariant paths is strictly smaller by compactness.
+
+Write $I_\pm^\theta=I_{n_\pm}$ and $I^\theta_{\rm av}=(I_+^\theta+I_-^\theta)/2$. For fixed $\tau=0$ we claim that for all sufficiently small $\theta>0$,
+\begin{equation}\label{eq:angular}
+ \max_{P\in\cC_{D_0}}\min\{I_+^\theta(P),I_-^\theta(P)\}
+ <
+ \max_{P\in\cC_{D_0}} I^\theta_{\rm av}(P).
+\end{equation}
+Indeed, equality would give a maximizing path for the right side with $I_+^\theta(P)=I_-^\theta(P)$. If this occurred along a sequence $\theta\downarrow0$, any convergent subsequence of those paths would limit to one of the two constant maximizers above, by uniform convergence to $I_{e_1}$. However
+\[
+ \left.\frac{\partial}{\partial\theta}J_{n_+}(A)\right|_{\theta=0}
+  =\frac83 z(x+2y/3).
+\]
+This follows from \eqref{eq:H}, with $H'_{n_+}|_0=(e_1e_2^\top+e_2 e_1^\top)/3$.
+The difference quotients $(I_+^\theta-I_-^\theta)/(2\theta)$ converge uniformly to the integral of that derivative. The limiting integral is nonzero at both constant maximizers, giving the contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $\theta$ satisfying \eqref{eq:angular}. Each of the maxima in \eqref{eq:angular} with $D_\tau$ in place of $D_0$ converges to its value at $\tau=0$ by compactness on the nested domains. This applies also to the two maxima of $I_{e_1}$ with and without the symmetry constraint. Thus for sufficiently small fixed $\tau>0$ both gaps remain strictly positive.
+
+By \eqref{eq:cost}, for $\delta$ small enough the minimum of $G^D_{B_{e_1},\eta}$ over $S$-invariant paths is strictly larger than its global minimum. The functional is invariant under conjugation by $S$, so any global minimizer has a distinct reflected minimizer.
+
+For the two-label problem, conjugation by $S$ interchanges the functionals, in particular $G_+(0)=G_-(0)$. The minimized mixture on the right of \eqref{eq:gap} is concave in $p$ and symmetric about $1/2$, so it attains its maximum at $1/2$. Subtracting the expansions \eqref{eq:cost} gives the difference between the left and right sides of \eqref{eq:gap} as $\delta^2/8$ times the positive gap in \eqref{eq:angular} for $D_\tau$, up to $O(\delta^{5/2})$. This proves the result.
+\end{proof}
+
+\begin{remark}
+The obstruction concerns unrestricted noncommuting path directions at a prescribed anisotropic cap. The maximizing matrices in the leading expansion do not commute with this cap. Neither a scalar-cap analogue nor the failure of a variational formula at a cap selected by an outer optimization follows from these examples.
+\end{remark}
+\end{document}

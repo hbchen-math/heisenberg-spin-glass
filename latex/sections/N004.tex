@@ -1,0 +1,266 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\numberwithin{equation}{section}
+\title[Gaussian polynomials and the quenched pressure]{From annealed to quenched pressure by Gaussian polynomial compression}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N004}\par\smallskip
+{\raggedright\Large\bfseries From annealed to quenched pressure by Gaussian polynomial compression\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We represent the quenched pressure of the mean-field quantum Heisenberg glass by the logarithm of a positive matrix of annealed moments with one copy of the spin. Its invariant subspace has a basis of unlabeled multigraphs. Sublinear Gaussian polynomial degree gives the annealed pressure. A degree proportional to the volume suffices at any fixed accuracy, with a proportionality constant of order the squared logarithm of the inverse accuracy at fixed temperature. This dependence is sharp for general positive weights with Lipschitz logarithm. The proof combines Gaussian interpolation with finite propagation for the wave equation of the Ornstein--Uhlenbeck operator. An explicit truncation leaves just finite sums of one-qubit traces.
+\par\endgroup\smallskip
+
+
+\section{A matrix formula with one copy of the spin}\label{sec:model}
+Let $G_{ij}$, $i<j$, be independent standard real Gaussians. For Pauli matrices $\sigma^\alpha$ put
+\begin{equation}\label{eq:spin}
+ H_n=\frac1{\sqrt n}\sum_{i<j}G_{ij}\sum_{\alpha=1}^3\sigma_i^\alpha\sigma_j^\alpha
+ \qquad\text{and}\qquad Z_n=2^{-n}\Tr e^{gH_n},\qquad g=\beta/4 .
+\end{equation}
+The physical spin is $\sigma/2$ and there is a single Gaussian on each bond. Write $p_n(\beta)=\log 2+n^{-1}\E\log Z_n$. We use $p_n(\beta)\to p(\beta)$ for each finite $\beta\ge0$ only to give a name to the limit, as in \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]}. The physical free energy at $\beta>0$ is $-p(\beta)/\beta$.
+
+Let $\cP_D$ be the real polynomials of total degree at most $D$ in the bonds, with Gaussian inner product. Define the positive matrix $A_{n,D}$ by its bilinear form
+\begin{equation}\label{eq:form}
+ \langle P,A_{n,D} Q\rangle=\E[Z_n P Q]\qquad(P,Q\in\cP_D).
+\end{equation}
+All entries are ordinary annealed averages, linear in the partition function. Write $\1$ for the constant unit vector. Set
+\begin{equation}\label{eq:compressed}
+ q_{n,D}(\beta)=\log 2+\frac1n\langle\1,(\log A_{n,D})\1\rangle
+ \quad\text{and}\quad L=\max\{1,3g\sqrt{n/2}\}.
+\end{equation}
+The logarithm acts on the matrix before taking its entry. This order retains the information on the disorder that disappears at $D=0$.
+
+\begin{theorem}\label{thm:spin}
+For every $n$ and $D\ge0$,
+\begin{equation}\label{eq:lower}
+ p_n(\beta)\le q_{n,D+1}(\beta)\le q_{n,D}(\beta)\le q_{n,0}(\beta)
+ \le q_{n,D}(\beta)+\frac{\pi L\sqrt D}{n}.
+\end{equation}
+For every integer $J\ge0$ with $2^J\le L^2$, if $D\ge [16L(2J+13)]^2$, then
+\begin{equation}\label{eq:upper}
+ 0\le n(q_{n,D}(\beta)-p_n(\beta))
+ \le L^2 2^{-J}+4L+C\log(J+2)
+\end{equation}
+with an absolute constant $C$. In particular, at every fixed $\beta$,
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle
+ p(\beta)=\log 2+\lim_{n\to\infty}\frac1n
+ \langle\1,(\log A_{n,D_n})\1\rangle
+ \quad\text{if}\quad D_n/n\to\infty.}
+\end{equation}
+If $D_n/n\to0$, the limit instead equals the annealed pressure whenever the latter exists. In \eqref{eq:answer} the matrix can be replaced by the finite diagram matrix in Section~\ref{sec:graphs}.
+\end{theorem}
+
+Thus at temperatures with a strict annealed gap, no sublinear degree recovers the quenched value by this prescription. The transition result in \textup{[\BookPlace{P221-t1.1}{P221}, Theorem 1.1]} puts that gap at every $\beta>\beta_c$. The bounds \eqref{eq:lower} and \eqref{eq:upper} themselves use no transition theorem. They bound the cost of polynomial compression at the same size. They do not bound the distance of $p_n$ to its thermodynamic limit. The number of graph types can still be large.
+
+The analytic estimate underlying this formula is dimension free. For a standard Gaussian $X$ in any finite dimension, let $F$ be real and $L$-Lipschitz, with $L\ge1$, and write $\gamma$ for the Gaussian law. In \eqref{eq:form} replace $Z_n$ by $e^F$ and denote the resulting matrix by $A_D$. Put $a_D=\langle\1,(\log A_D)\1\rangle$ and $\mu=\E F$. We prove
+\begin{equation}\label{eq:general}
+ \mu\le a_{D+1}\le a_D\le a_0=\log\E e^F,\qquad
+ a_0-a_D\le\pi L\sqrt D .
+\end{equation}
+Under the degree condition of \eqref{eq:upper} we prove $a_D-\mu\le L^2 2^{-J}+4L+C\log(J+2)$. In \eqref{eq:spin} the derivative of $F=\log Z_n$ on each bond is bounded by $3g/\sqrt n$ since the exchange is twice a swap minus the identity. This verifies the choice of $L$ in \eqref{eq:compressed}.
+
+\section{The cost of a polynomial change of density}\label{sec:tilt}
+We use $\|\,\cdot\,\|_2$ for Gaussian $L^2$. The normalized Hermite polynomials $h_j$ in one variable are the coefficients of $t^j/\sqrt{j!}$ in $e^{tx-t^2/2}$. The Gaussian generating identity gives orthonormality, product polynomials give the multivariate basis and $h_j'=\sqrt j\, h_{j-1}$. Completeness follows since a Gaussian $L^2$ function perpendicular to all polynomials has an entire Laplace transform with every derivative zero at the origin. In particular
+\begin{equation}\label{eq:bern}
+ \E|\nabla P|^2\le D\E P^2,\qquad P\in\cP_D .
+\end{equation}
+
+\begin{lemma}\label{lem:tilt}
+For every nonzero $P\in\cP_D$,
+\begin{equation}\label{eq:tilt}
+ \left|\log\frac{\E[e^F P^2]}{\E e^F\,\E P^2}\right|\le\pi L\sqrt D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For independent standard Gaussian vectors $X,Y$ and $0\le s<1$, set $V_s=sX+\sqrt{1-s^2}Y$ and $b(s)=\E[e^{F(X)}P(V_s)^2]$. Gaussian integration by parts gives
+\begin{equation*}
+ b'(s)=2\E[e^{F(X)}P(V_s)\nabla F(X)\cdot\nabla P(V_s)] .
+\end{equation*}
+In fact the two terms from differentiating the polynomial gradient cancel between the $X$ and $Y$ integrations. The identity follows first for smooth $F$, then by smoothing with the same Lipschitz bound for the integrated estimates. At each fixed $X$, \eqref{eq:bern} in $Y$ implies
+\begin{equation*}
+ (1-s^2)\E_Y|\nabla P(V_s)|^2\le D\E_Y P(V_s)^2 .
+\end{equation*}
+Cauchy--Schwarz gives $|(\log b)'(s)|\le 2L\sqrt D/\sqrt{1-s^2}$. Integrate to $1$, using continuity there by Gaussian integrability.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:general}]
+Equation \eqref{eq:tilt} bounds all eigenvalues of $A_D$ below by $\E e^F\exp(-\pi L\sqrt D)$. For $t>0$, completing the square gives
+\begin{equation*}
+ \langle\1,(A_D+tI)^{-1}\1\rangle
+ =\max_{P\in\cP_D}\E[2P-(e^F+t)P^2]\le\E[(e^F+t)^{-1}] .
+\end{equation*}
+The left side increases with $D$. Integrate after subtracting from $(1+t)^{-1}$ and use the integral for the logarithm. For the scalar expectation, integrability follows from $\int_0^\infty |(1+t)^{-1}-(e^F+t)^{-1}|\dd t=|F|$ pointwise. This proves the other inequalities.
+\end{proof}
+
+We will also use $\Var F\le L^2$ and $\E e^{s(F-\mu)}\le e^{s^2 L^2/2}$ for real $s$. For completeness, represent $X$ as $B_1$ for standard Brownian motion. The martingale $\E[F(B_1)\mid B_t]$ is the heat extension at $B_t$ and has stochastic integrand bounded by $L$. It\^o isometry and the exponential martingale bound give the two assertions by taking $t\uparrow1$.
+
+\section{Approximation by a polynomial localized in the disorder}\label{sec:wave}
+Let $\cN$ be the nonnegative number operator, with eigenvalue $k$ on Hermite polynomials of total degree $k$ orthogonal to lower degrees. Its differential expression is $-\Delta+x\cdot\nabla$. Denote $W(t)=\cos(t\sqrt{\cN})$, a contraction on $L^2(\gamma)$.
+
+\begin{lemma}\label{lem:speed}
+If $f$ vanishes off a closed set $E$, then $W(t)f$ vanishes almost everywhere where $\dist(x,E)>|t|$.
+\end{lemma}
+\begin{proof}
+First take smooth compactly supported $f$. Its Hermite truncations $f_k$ converge to $f$ in the norm with square $\E(f^2+|\nabla f|^2)$. Indeed Gaussian integration by parts expresses the coefficient of $\partial_i f$ at index $\alpha$ as $\sqrt{\alpha_i+1}$ times the coefficient of $f$ at $\alpha+e_i$. For $u=W(t)f_k$ we have $u_{tt}=\Delta u-x\cdot\nabla u$ and $u_t(0)=0$. On a ball of radius $R-t$ with fixed center, the derivative of the integral of $(u_t^2+|\nabla u|^2)/2$ against $\gamma$ is the boundary integral of
+\begin{equation*}
+ u_t\partial_\nu u-(u_t^2+|\nabla u|^2)/2\le0
+\end{equation*}
+against Gaussian surface density. This is integration by parts with the shrinking boundary. On any initial ball disjoint from the support of $f$, the initial energy tends to zero. Integrating $u_t$ in time on a fixed smaller ball and using $f_k\to f$ proves the assertion there for $t<R$. Countably many balls suffice. Finally, truncate a general $f$ in space and approximate it by smooth functions supported in arbitrarily small neighborhoods of $E$. Contraction and then shrinking the neighborhoods prove the claim for $t\ge0$. Evenness gives the other sign.
+\end{proof}
+
+Fix $J$ as in Theorem~\ref{thm:spin}. Define $K=2J+12$, $r_j=2^{j-J}L$ and $m_j=\lceil L r_j\rceil$ for $0\le j\le K$. In particular $Lr_j\ge1$. Set
+\begin{equation}\label{eq:kernel}
+ k(t)=\prod_{j=0}^K \sinc(4t/r_j)^{2m_j}
+ \quad\text{and}\quad
+ T=\frac{\int_\R k(t)W(t)\dd t}{\int_\R k(t)\dd t},
+ \qquad \sinc u=\frac{\sin u}{u}
+\end{equation}
+with $\sinc 0=1$ and the integral taken in the strong sense. This product treats the distances between $2^{-J}L$ and $2^{J+12}L$ separately. Put $\Omega=\sum_{j=0}^K 8m_j/r_j\le16L(2J+13)$.
+
+\begin{lemma}\label{lem:kernel}
+The operator $T$ fixes constants, is a contraction on $L^2(\gamma)$ and maps into $\cP_{\lfloor\Omega^2\rfloor}$. If $f$ vanishes off $E$ as in Lemma~\ref{lem:speed} and $\|f\|_2\le1$, then
+\begin{equation}\label{eq:far}
+ \|\1_{\{\dist(x,E)\ge r_j\}}Tf\|_2\le 2\Omega r_j\,4^{-2m_j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The kernel $k$ is nonnegative, integrable and the characteristic function of a sum of independent uniforms on $[-4/r_j,4/r_j]$, with $2m_j$ summands at each $j$. This sum lies in $[-\Omega,\Omega]$. Fourier inversion gives zero multiplier on every Hermite degree with square root greater than $\Omega$. The other two operator properties follow from \eqref{eq:kernel}. On $|t|\le1/\Omega$ the characteristic function is at least $\cos 1>1/2$, so $\int k\ge1/\Omega$. For $|t|\ge r_j$, the $j$th factor is at most $(r_j/(4|t|))^{2m_j}$. Integrating and applying Lemma~\ref{lem:speed} proves \eqref{eq:far}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:spin}]
+Take $h\ge\mu$, $E=\{F\le h\}$ and $P=T\1_E$. The case of an empty $E$ allows $P=0$. We claim
+\begin{equation}\label{eq:weighted}
+ \|\1-P\|_2^2\le\PP(F>h)
+ \quad\text{and}\quad
+ \E[e^F P^2]\le B_J e^{h+Lr_0},\qquad B_J=10^5(J+2)^2 .
+\end{equation}
+The first inequality and $\|P\|_2\le1$ follow by contraction. For the second, on $F\le h+Lr_0$ the bound with prefactor one suffices. On $h+Lr_j<F\le h+2Lr_j$ for $0\le j<K$, use that $\dist(x,E)>r_j$. By \eqref{eq:far} the contribution divided by $e^h$ is at most
+\begin{equation*}
+ 4\Omega^2 r_j^2\exp\{2Lr_j-4m_j\log 4\}
+ \le4(\Omega/L)^2(Lr_j)^2 e^{-3Lr_j}.
+\end{equation*}
+The sum of $(Lr_j)^2 e^{-3Lr_j}$ is at most one since $Lr_j\ge 2^j$ and $x^2 e^{-3x}\le e^{-2x}$ for $x\ge1$. Finally the region $F>h+Lr_K$ contributes at most
+\begin{equation*}
+ e^{-h-Lr_K}\E[e^{2F}P^2]
+ \le \exp\{-h-Lr_K+2\mu+2L^2+2\pi L\Omega\}\le e^h
+\end{equation*}
+by Lemma~\ref{lem:tilt} at the actual degree of $P$, Gaussian concentration and $2^{J+12}\ge 2+32\pi(2J+13)$. These bounds imply \eqref{eq:weighted}.
+
+Write $\nu$ for the probability spectral measure of $\log A_D$ at $\1$. For the spectral projection $\Pi$ on $(u,\infty)$, since $P\in\cP_D$,
+\begin{equation*}
+ \nu((u,\infty))=\|\Pi\1\|_2^2
+ \le 2\|\1-P\|_2^2+2 e^{-u}\langle P,A_D P\rangle .
+\end{equation*}
+Choose $h=\mu+s$ and $u=\mu+Lr_0+\log B_J+2s$ for $s\ge0$. The bound is then $2\PP(F>\mu+s)+2e^{-s}$. Integrating the positive tail gives
+\begin{equation}\label{eq:final}
+ a_D\le\mu+L^2 2^{-J}+\log B_J+4\E(F-\mu)_++4
+ \le\mu+L^2 2^{-J}+\log B_J+4L+4 .
+\end{equation}
+This proves \eqref{eq:upper}. For fixed $g>0$, take the upper limit after division by $n$ with $J$ fixed and then let $J\to\infty$. At $g=0$, $A_{n,D}=I$. Together with \eqref{eq:general} this proves the limiting assertions.
+\end{proof}
+
+\section{A finite matrix of graphs}\label{sec:graphs}
+The disorder dimension in \eqref{eq:form} is $\binom n2$. The matrix commutes with every permutation of the $n$ sites and $\1$ is invariant. Consequently one can restrict to the invariant subspace before taking the matrix logarithm. The following prescription uses only integer combinatorics, univariate Gaussian moments and ordered $2$ by $2$ products.
+
+Index an orthonormal basis by unlabeled loopless multigraphs $\Gamma$ with at most $n$ vertices, no isolated vertices and at most $D$ edges counted with multiplicity. Include the empty graph. With $v$ vertices and multiplicities $m_{ij}$, set
+\begin{equation*}
+ \phi_\Gamma(G)=\frac{1}{\sqrt{(n)_v|\Aut\Gamma|}}
+ \sum_{\iota:V(\Gamma)\hookrightarrow[n]}
+ \prod_{i<j:\,m_{ij}>0} h_{m_{ij}}(G_{\iota(i)\iota(j)}),
+\end{equation*}
+where $(n)_v=n!/(n-v)!$ for $v\le n$, $(n)_v=0$ for $v>n$, $G_{ba}=G_{ab}$ and $\Aut\Gamma$ acts on vertices. This is the normalized sum over an orbit of the Hermite product basis. Each distinct product is counted $|\Aut\Gamma|$ times, which proves both orthonormality and the spanning assertion.
+
+Let $R$ be any even integer at least two. Define $A^{[R]}_{n,D}$ on this basis by replacing the exponential in \eqref{eq:spin} by $\sum_{k=0}^R (gH_n)^k/k!$. For each entry $\Gamma,\Lambda$ and each $k$ use the following rule.
+\begin{enumerate}
+\item Alongside disjoint abstract vertex lists of $\Gamma,\Lambda$ introduce two slots for each of $k$ ordered new edges. Partition all these symbols into $v'$ blocks so that each graph separately injects into the blocks and no new edge is a loop. Choose the new edges as ordered pairs and include the factor $2^{-k}$. The original graph edges have no such factor.
+\item For each unordered pair of blocks let $s,t$ be the multiplicities from $\Gamma,\Lambda$ respectively and $l$ the number of new edges on the pair. Multiply by $\E[h_s(X)h_t(X)X^l]$ for $X$ standard normal. These scalar moments are specified by $\E X^{2j}=(2j-1)!!$ and zero odd moments, with $\E1=1$.
+\item Assign one axis independently to each new edge, with the identical mark at both endpoints. On each block multiply its marks in edge order and take half the trace, with the empty word contributing one. Multiply over the blocks and sum over the axis choices. Multiply also by $(n)_{v'}$ and sum over partitions.
+\end{enumerate}
+Use the coefficient $(g/\sqrt n)^k/(2^k k!)$ including the orientation factor once, and divide by the two basis normalizers. Sum over $k$. Indeed, this grouping records exactly the coincidences in the two injections and the ordered expansion of the normalized trace. The rule uses every power, including odd powers when the graph marks allow them. The matrix entry of the logarithm at the empty graph is the quantity in \eqref{eq:answer}, up to the following error.
+
+\begin{proposition}\label{prop:cut}
+Both matrices on the invariant subspace dominate the identity. For $R$ even as above,
+\begin{equation}\label{eq:cut}
+ \|\log A_{n,D}-\log A^{[R]}_{n,D}\|_{\op}
+ \le 2^{-R}\exp(6gn+2L^2+2\pi L\sqrt D).
+\end{equation}
+In particular take the smallest even $R\ge2$ with
+$R\log 2\ge6gn+2L^2+2\pi L\sqrt D+n$.
+For $D$ proportional to $n$ at fixed $g$, this uses only $O(n)$ insertions.
+\end{proposition}
+\begin{proof}
+The even Taylor polynomial of the exponential is positive on the real line by the sign of the remainder at negative arguments and positivity of the terms at positive arguments. Its second derivative is again such a polynomial, including the constant one. Convexity and $\Tr H_n=0$ give the lower bound one on its normalized trace, also valid for the full exponential.
+
+The norm of $H_n$ has expectation at most $3n$, by diagonalizing each axis separately and bounding the expected maximum of the absolute values of $2^n$ centered Gaussians of variance $(n-1)/2$ by $\sqrt{(n^2-1)\log 2}$. The function $g\|H_n\|_{\op}$ is $L$-Lipschitz by the bond norm. The absolute scalar trace error is at most $2^{-R}\exp(2g\|H_n\|_{\op})$ by the exponential series. Against any $P^2$ with $\|P\|_2=1$ use Lemma~\ref{lem:tilt} and Gaussian concentration. This proves the right side of \eqref{eq:cut} for the matrix difference itself. The resolvent identity and $\int_0^\infty(1+t)^{-2}\dd t=1$ give the same estimate for the logarithms.
+\end{proof}
+
+\section{Sharpness in the Lipschitz class}\label{sec:sharp}
+
+The next example concerns the degree cost of this method. It is a single spin in one Gaussian field with strength depending on the scale. It does not assert an optimal rate for the Heisenberg model.
+
+\begin{proposition}\label{prop:sharp}
+Let $X$ be standard normal in one dimension, $L\ge1$, and $F(x)=\log\cosh(Lx)$. There are absolute constants $c,C>0$ such that for all $D\ge0$,
+\begin{equation}\label{eq:sharp}
+ a_D-\E F\ \ge\ c L^2 \exp(-C\sqrt D/L)-CL .
+\end{equation}
+In particular along $L\to\infty$ one cannot make the error $o(L^2)$ at a fixed bounded ratio $D/L^2$ uniformly over this class. For small fixed tolerance $\epsilon$ at scale $L^2$, the necessary order in the worst case as $L\to\infty$ is $L^2\log^2(1/\epsilon)$.
+\end{proposition}
+
+\begin{proof}
+Use the spectral measure of $\log A_D$ at $\1$, and let $b\ge0$ be a median. The spectral projection $\Pi$ on $[0,b]$ gives $P=\Pi\1/\|\Pi\1\|_2^2$, with
+\begin{equation*}
+ \E P=1,\qquad \E P^2\le2\quad\text{and}\quad \E[\cosh(LX)P^2]\le2 e^b.
+\end{equation*}
+There is $x_0\in[-4,4]$ with $|P(x_0)|\ge1/2$ by Cauchy--Schwarz on the complement. Write $\kappa(\mathrm d x)=\mathrm d x/(\pi(1+(x-x_0)^2))$. Factoring $P$ into linear terms gives
+\begin{equation}\label{eq:poisson}
+ -\log4\le\log |P(x_0)|^2\le\int\log |P(x)|^2\,\kappa(\mathrm d x).
+\end{equation}
+For a root $z$, the integral of $\log|x-z|$ is $\tfrac12\log((x_0-\Re z)^2+(1+|\Im z|)^2)$. This follows by differentiating in $|\Im z|>0$ and using the convolution of the Cauchy densities of scales $1$ and $|\Im z|$ (their Fourier transforms are $e^{-|t|}$ and $e^{-|\Im z||t|}$). The additive constant follows at infinity and the boundary value by local log integrability.
+
+Put $R=16+L+\sqrt D$. On $|x|\le R$ use $w(x)=1+e^{-b}\cosh(Lx)$. Then $\E[wP^2]\le4$. With $\varphi$ the standard Gaussian density, the integral of $\log(wP^2\varphi)$ over this region against $\kappa$ is bounded above by $4/\pi$ since $\log u\le u$ and the Cauchy density is at most $1/\pi$. The integral of $-\log\varphi$ there is at most $CR$. On $x\ge B:=8+2(b+\log 2)/L$, one has $\log w\ge Lx/2$. Thus the contribution of the central region to the right side of \eqref{eq:poisson} is at most $CR-cL\log_+(R/B)$, using the lower bound $c/x^2$ on the Cauchy density there. Here $\log_+u=\max(0,\log u)$.
+
+The integral over $|x|>R$ is bounded above by $CR$. Indeed, for $1\le j\le D$, Cauchy's coefficient estimate on the circle of radius $j/|x|$ applied to the Hermite generating function gives
+\begin{equation*}
+ |h_j(x)|\le\sqrt{j!}\,(|x|/j)^j e^{j+j^2/(2x^2)}
+ \le(e^{3/2}|x|/\sqrt j)^j .
+\end{equation*}
+The last bound increases in $j\le D$ there. Expanding $P$ and using $\E P^2\le2$ gives, for $D\ge1$, $\log |P(x)|^2\le C D(1+\log(|x|/\sqrt D))$. Integration against $C/x^2$ gives at most $C(D/R)(1+\log(R/\sqrt D))\le CR$. The constant case is immediate.
+
+Combining these estimates yields $B\ge R\exp(-CR/L)$, and hence $b\ge cL^2\exp(-C\sqrt D/L)-CL$. Since $\log A_D$ is nonnegative, $a_D\ge b/2$. Finally $\E F\le L$. This proves \eqref{eq:sharp}.
+\end{proof}
+
+
+\end{document}

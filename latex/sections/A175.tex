@@ -1,0 +1,259 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\Ge}{\Gamma}
+\newcommand{\Gz}{\Gamma^0}
+\newcommand{\RM}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\HS}{\mathcal S}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\score}{\mathsf p}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Dg}{\mathfrak D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Mat}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dg}{\mathfrak d}
+\newcommand{\Di}{\mathcal L}
+\newcommand{\bal}{\mathfrak b}
+\newcommand{\cl}{\mathfrak a}
+\newcommand{\Qobs}{\mathfrak q}
+\newcommand{\rcap}{\mathfrak r}
+\newcommand{\cE}{\mathcal E}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\e}{\mathcal E}
+\title[Unit-vector aggregate marks]{Unit-vector aggregate marks and the restoration term in the block comparison}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A175}\par\smallskip
+{\raggedright\Large\bfseries Unit-vector aggregate marks and the restoration term in the block comparison\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We replace the scalar collective observable of a block by a commuting vector of unit length, and use independent Gaussian bonds between all pairs of its components. This gives a deterministic lower bound on the auxiliary contribution to a block recursion, even after changing its physical Hamiltonian. For a variance normalized by the number of occurrences this lower bound pays the entire term from differentiation of the normalization. We compute the residual cost under regularization of the size proportions, with a uniform root estimate for the susceptibility. The remaining obstruction concerns the availability of a trial size with small active variance.
+\par\endgroup\smallskip
+
+
+
+\section{A deterministic estimate}\label{sec:commuting}
+Write $\Phi_{\mu,\nu}(f)=\mu^{-1}\log\int e^{\mu f}\dd\nu$ for $\mu>0$ and $\Phi_{0,\nu}(f)=\int f\dd\nu$. Recursions here compose these operators in order of nondecreasing mass $0\le\mu_1\le\cdots\le\mu_L\le1$, with smaller masses on the outside. The terminal value is the logarithm of a trace of an exponential. At each level we allow independent additional variables, included also in the recursion without the new marks. All statements can first be made with finite-dimensional terminal systems and finitely many levels.
+
+Suppose $R=(R^1,\ldots,R^k)$ consists of mutually commuting Hermitian matrices, commuting with every terminal exponent under consideration, with
+\begin{equation}\label{eq:unit}
+ \sum_{a=1}^k (R^a)^2=I.
+\end{equation}
+For instance let $T_j$ be classical bits at positions $1,\ldots,n$ of a spin block, $|a_j|\le 1$, and take
+\begin{equation}\label{eq:B}
+ B=\frac1{2n}\sum_{j=1}^n a_j T_j,\qquad R=(B,\sqrt{I-B^2}).
+\end{equation}
+The factor $1/2$ keeps the second coordinate uniformly Lipschitz in $B$ on its range. The bit operators may enter local couplings to a spin and private qubit. Exchange terms acting only on the spins still commute with the bits.
+
+Choose numbers $\Delta_l\ge0$ such that $q_{\rm e}=\sum_l\Delta_l\le1$. Let $q(u)=\sum_{\mu_l\le u}\Delta_l$, and write
+\begin{equation}\label{eq:M}
+ M=1-\int_0^1 q(u)\dd u=1-q_{\rm e}+\sum_l\mu_l\Delta_l.
+\end{equation}
+For $r\ge0$ add independent $k$-dimensional standard Gaussian variables $Z_l$ at their corresponding masses and add to the terminal exponent
+\begin{equation}\label{eq:add}
+ r \sum_l\sqrt{\Delta_l}\,Z_l\cdot R+
+ \frac{r^2}2(1-q_{\rm e})I.
+\end{equation}
+Denote the two values by $f_r$ and $f_0$. The last summand is the private bath term for commuting unit-vector marks with scalar thermal correlation one.
+
+\begin{theorem}\label{thm:bound}
+For every terminal exponent as above,
+\begin{equation}\label{eq:bound}
+ \frac{r^2}2 M\ \le\ f_r-f_0\ \le\
+ \frac{r^2}2 M+r\sqrt{kq_{\rm e}}.
+\end{equation}
+In particular for $0\le\theta\le1$,
+\begin{equation}\label{eq:restore}
+ f_r-f_0-\frac{\theta r^2}4\Big(1-\int_0^1 q(u)^2\dd u\Big)
+ \ \ge\ \frac{(1-\theta)r^2}2 M+
+ \frac{\theta r^2}4\int_0^1 (1-q(u))^2\dd u .
+\end{equation}
+These estimates add for any finite list of independent new Gaussian systems acting on distinct commuting marks. No factorization of the unperturbed recursion over those marks is needed.
+\end{theorem}
+\begin{proof}
+We use two elementary inequalities. For independent variables $X,Y$ and $0\le\mu\le\nu$,
+\begin{equation}\label{eq:move}
+ \Phi_{\mu,X}\Phi_{\nu,Y} f \ge \Phi_{\nu,Y}\Phi_{\mu,X} f.
+\end{equation}
+Here the subscripts denote the respective laws. For $\mu>0$ this follows from Minkowski's integral inequality in $L^{\nu/\mu}(Y)$ for $e^{\mu f}$, and at $\mu=0$ it follows by continuity or Jensen's inequality. The second inequality is the Gaussian exponential bound on a $D$-Lipschitz function $G$,
+\begin{equation}\label{eq:Gauss}
+ \Phi_{\mu,Z}(G)\le\E G+\frac{\mu D^2}2
+\end{equation}
+for a standard Gaussian $Z$.
+
+Diagonalize the commuting marks, writing the trace as $\sum_b \exp(F_b)$ on the joint eigenspaces, with eigenvalue vectors $R_b$ of length one. The $F_b$ are log traces on these spaces before \eqref{eq:add}. This log sum is an integration at mass one, up to a common additive normalization. Within each mass separate $Z_l$ from all other variables by Fubini. Starting with the last $Z_l$ and working backwards, move its integration through all later integrations, including the sum over $b$, by \eqref{eq:move}. This gives a lower bound. Each Gaussian can now be integrated at fixed $b$, adding exactly $\mu_l r^2\Delta_l/2$. Together with the scalar this proves the lower bound in \eqref{eq:bound}.
+
+For the upper bound majorize the linear part of \eqref{eq:add} by $G=r|\sum_l\sqrt{\Delta_l} Z_l|$. This separates from the entire old recursion. In $Z_l$ its Lipschitz constant is at most $r\sqrt{\Delta_l}$, still valid after averaging any later variables. Apply \eqref{eq:Gauss} from the last integration to the first, and use $\E G\le r\sqrt{k q_{\rm e}}$. The identity
+\begin{equation*}
+ 2M-\Big(1-\int_0^1 q(u)^2\dd u\Big)=\int_0^1(1-q(u))^2\dd u
+\end{equation*}
+then gives \eqref{eq:restore}. To include several independent systems apply the same estimates successively, keeping the others in the old exponent.
+\end{proof}
+
+The order in \eqref{eq:move} matters. Just averaging the linear term in \eqref{eq:add} would keep $1-q_{\rm e}$ instead of $M$ and need not pay the term in \eqref{eq:restore}. The proof of \eqref{eq:bound} permits further physical perturbations, even if they destroy independence of the old blocks, as long as they commute with the marks.
+
+\section{A choice of block normalization}\label{sec:norm}
+Here is the calculation for a proposed auxiliary Gaussian interaction. Class $a$ has block size $n_a$ and site mass $\lambda_a$, and $p_n=\sum_{n_a=n}\lambda_a$. At total system size $N$ let $m_n$ be the number of occurrences of size $n$, so $m_n n/N\to p_n$. Give each such occurrence $d$ a vector $R_d$ as in \eqref{eq:unit}. Take $\kappa_n\ge0$ and $g>0$. Independently at each size use the exponent
+\begin{equation}\label{eq:glass}
+ \frac{gn}{\sqrt{m_n+\kappa_n N/n}}
+  \sum_{\substack{d<d'\\n_d=n_{d'}=n}}
+  \sum_{i,j=1}^k G_{dd'}^{ij} R_d^i R_{d'}^j
+\end{equation}
+with all $G$ independent standard Gaussians, setting an empty sum to zero. All pairs of components have independent coefficients. The expectation of the operator norm of the sum of \eqref{eq:glass} over sizes is at most $C_k gN$ uniformly in the proportions and cutoffs. Indeed at each size use a symmetric $k m_n$ by $k m_n$ Gaussian matrix with the indicated off-diagonal blocks and zero diagonal blocks. Its expected norm is at most $C_k\sqrt{m_n}$ by the sphere net bound. The squared length of a joint eigenvalue vector of the marks at that size is $m_n$. The same estimate shows a uniform bound on the second moment after normalization by $gN$.
+
+For $p_n>0$ set
+\begin{equation}\label{eq:params}
+ \theta_n=\frac{p_n}{p_n+\kappa_n},\qquad
+ g_n=g\sqrt{\theta_n},\qquad r_n=n g_n .
+\end{equation}
+For $p_n=0<\kappa_n$ use zero for these three parameters. We describe explicitly the selection inputs for the following calculation. The calculations are conditional on obtaining these inputs together in a block selection.
+
+\begin{enumerate}
+ \item At a size of positive mass the scalar covariance path $q_n$ for the new marks is the occurrence average of the second moment of their conditional means at each cut. The thermal scalar is one by \eqref{eq:unit}. The incoming auxiliary fields have independent component covariances $r_n^2 q_n$, giving \eqref{eq:add} in the recursion.
+ \item With an additional positive independent root variance $\xi$ retained, the root integration on these marks is an untilted Gaussian with covariance $J_n I_k$, $J_n\ge r_n^2 q_n(0)+\xi$. All other exogenous fields are independent. The root equation bounds the occurrence average of the conditional variances of the vector means over these Gaussians by $q_n(0)$. The additional root variance is then taken to zero. The incoming law and response identities are understood at the unperturbed limit.
+ \item In the derivative of a variance coefficient in \eqref{eq:glass}, the averaged second derivative of the recursed log trace with respect to a single bond coefficient, summed over its component pairs, tends to $1-\int_0^1 q_n^2$. Equivalently the two prescribed occurrences give the product of their thermal and path observations with the common cut uniform on $[0,1]$.
+\end{enumerate}
+These are the analogues of the shared-field, path and two-occurrence rules in \textup{[\BookPlace{P020}{P020}, \BookPlace{P198}{P198}]}. The covariance factor in the first rule is immediate from $m_n g^2 n^2/(m_n+\kappa_n N/n)\to r_n^2$. We do not use or claim a selection theorem here.
+
+In the derivative with respect to occurrence count, keep the reference $N$ fixed, as appropriate to a composition differential preserving total size. The change in the variance on each old pair, per added occurrence of size $n$, is
+\begin{equation*}
+ -\frac{g^2 n^2}{(m_n+\kappa_n N/n)^2}.
+\end{equation*}
+There are $m_n(m_n-1)/2$ pairs. Thus the third input and Gaussian integration by parts give the following limiting subtraction from the insertion score,
+\begin{equation}\label{eq:sub}
+ D_n=\frac{\theta_n r_n^2}4\Big(1-\int_0^1 q_n(u)^2\dd u\Big).
+\end{equation}
+For an unused size with $\kappa_n>0$ there is no incoming field and the subtraction vanishes. We make no assertion of this kind at $p_n=\kappa_n=0$.
+
+\begin{proposition}\label{prop:root}
+At each occupied size let $A_a$ be the Hessian of the recursion with respect to a deterministic field on the vector $R_a$ at fixed other enforcing fields and fixed external marks. Write $\E_a$ for the average over these external marks and $\E_n=\sum_{n_a=n}(\lambda_a/p_n)\E_a$. Under the first two inputs,
+\begin{equation}\label{eq:root}
+ r_n^2\E_n\|A_a\|_{\rm F}^2\le 1,\qquad
+ M_n=1-\int_0^1 q_n(u)\dd u
+       =\E_n\tr A_a\le\frac{\sqrt k}{r_n}.
+\end{equation}
+If $R^1=B$ is as in \eqref{eq:B}, write $X_a=n(A_a)_{11}$ for the response of $\Gamma B$ to the exponent field $nB$. Then
+\begin{equation}\label{eq:sum}
+ \sum_a\lambda_a \E_a X_a^2
+ \le\frac{1+\sum_n\kappa_n}{g^2}.
+\end{equation}
+Moreover, for any terminal perturbation commuting with the marks, the contribution to its insertion score per site from the incoming auxiliary bath less \eqref{eq:sub} lies between $0$ and $3\sqrt k\,g_n/2$.
+\end{proposition}
+\begin{proof}
+Condition on the external marks. For the vector of means after the Gaussian root integration variable is drawn, its covariance with that variable is $J_n A_a$ by differentiation and integration by parts. The squared norm of the projection onto the linear Gaussian functions gives $q_n(0)\ge J_n\E_n\|A_a\|_{\rm F}^2$ after averaging at this size, with the same notation at positive $\xi$. Since $J_n>0$, this proves the first bound before removing the additional variance, and it passes to the limit. The trace of the deterministic Hessian is the equal-time second moment minus the integral of the path second moment, after averaging. To see this, at the terminal trace the Hessian is the covariance of the commuting marks, and each integration adds its mass times the conditional covariance of the next mean. The conditional second moments telescope, giving $M_n$. Apply Cauchy--Schwarz to the trace. Now $p_n n^2/r_n^2=(p_n+\kappa_n)/g^2$, so summation gives \eqref{eq:sum}. By Theorem~\ref{thm:bound} the normalized score contribution is nonnegative and at most
+\begin{equation*}
+ \frac{r_n^2}{2n} M_n+\frac{r_n\sqrt k}{n}
+ \le\frac32\sqrt k\,g_n .
+\end{equation*}
+The bound on $M_n$ comes from the old system. The estimate applies at the same incoming fields even for a new block of this size.
+\end{proof}
+
+For instance if the first component has an additional exponent $t v n B$ with $v$ independent uniform on $[-1,1]$ among the external marks, integration by parts in $v$ gives
+\begin{equation*}
+ \left|\sum_a\lambda_a\E_a(v\Gamma B)\right|
+ =\frac t2\left|\sum_a\lambda_a\E_a((1-v^2)X_a)\right|
+ \le \frac{t\sqrt{1+\sum_n\kappa_n}}{2g}
+\end{equation*}
+for $t>0$, provided the remaining data at fixed fields do not depend on $v$. This is the estimate sought in \textup{[\BookPlace{P002}{P002}]} for that bias.
+
+
+\section{A comparison for a fused trial}\label{sec:trial}
+The useful feature of \eqref{eq:restore} is the direction of the inequality. Consider an arbitrary product of old blocks $a$, with total size $N_0$. Use separate old auxiliary fields for these factors. Let $f^{\rm old}(J)$ denote the recursion on this product with any new exponent $J$ commuting with the marks and with all old auxiliary baths retained. At $J=0$ the recursions factor. Let $f^{\rm none}(J)$ use the same old physical fields but no auxiliary baths, and let $f^{\rm new}(J)$ use instead only the auxiliary bath of the single new size $N_0$. Assume that bath has the old input data at this size satisfying Proposition~\ref{prop:root}, or zero strength if $p_{N_0}=0<\kappa_{N_0}$. The letter $J$ can include changes of additional fields commuting with the marks.
+
+\begin{corollary}\label{cor:trial}
+With each $D_n$ from \eqref{eq:sub},
+\begin{multline}\label{eq:trial}
+ f^{\rm new}(J)-D_{N_0}-\sum_{a}\big(f^{\rm old}_a(0)-D_{n_a}\big)\\
+ \le f^{\rm old}(J)-f^{\rm old}(0)+\tfrac32\sqrt k\,g_{N_0}N_0 .
+\end{multline}
+Here the sum counts occurrences of old factors. The same estimate holds after an infimum over common additional trial fields if their costs are the same in the two expressions being minimized.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:restore} on all the old marks,
+$f^{\rm none}(J)\le f^{\rm old}(J)-\sum_aD_{n_a}$. The last bound of Proposition~\ref{prop:root} gives
+$f^{\rm new}(J)-D_{N_0}\le f^{\rm none}(J)+3\sqrt k\,g_{N_0} N_0/2$.
+Combine these inequalities and use additivity at zero.
+\end{proof}
+
+In particular comparison of the covariance matrices under projection of the new aggregate onto the old factors is not required. The independent old auxiliary fields remain in the increment on the right. This observation concerns only the deletion and restoration costs, and gives no concentration conclusion for the old product under $J$.
+
+\subsection{The size reserve}
+For a collection $\mathcal I$ of possible trial sizes with $\sum_{n\in\mathcal I}\kappa_n>0$, there exists $n\in\mathcal I$ with $\kappa_n>0$ and
+\begin{equation}\label{eq:reserve}
+ g_n\le g\sqrt{\frac{\sum_{l\in\mathcal I}p_l}{\sum_{l\in\mathcal I}\kappa_l}} .
+\end{equation}
+Indeed some $p_n/\kappa_n$ is at most the ratio in the display. A bounded total reserve together with \eqref{eq:sum} is thus compatible with a small cost in \eqref{eq:trial} if one can make the actual mass on these sizes sufficiently small relative to the reserve.
+
+Here is a limitation of a direct use of this estimate. At any size with $m$ occurrences, changing the coefficient in \eqref{eq:glass} from $\kappa_n=0$ to $\kappa_n>0$ costs at most
+\begin{equation*}
+ C_k g p_n\Big(1-\sqrt{\frac{p_n}{p_n+\kappa_n}}\Big)
+ \ \le\ C_k g\kappa_n
+\end{equation*}
+in normalized expected exponent norm in the size limit, by the Gaussian matrix bound. The same bound applies with $p_n$ replaced by the finite fraction before the limit. Thus if one adds a reserve of total mass $c$ only after choosing a preliminary size cutoff, the a priori error from the change is $O(g c)$. Under a price $\zeta$ per site above that cutoff, a comparison using only this bound and a preliminary optimization error $\delta$ yields at best a mass estimate of order $(g c+\delta)/\zeta$. This need not be $o(c)$ as $\zeta\downarrow0$ at fixed $g$. Nor does summability of fixed $\kappa_n$ ensure a favorable ratio on an arbitrary tail. For instance, for any probability vector of positive reserves one can have $p_n=\kappa_n$ at every size. A strict control of the reserve in the actual maximizing problem is still needed to use \eqref{eq:trial} for arbitrarily sparse proposals.
+
+
+\end{document}

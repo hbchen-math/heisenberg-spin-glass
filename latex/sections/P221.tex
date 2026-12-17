@@ -1,0 +1,357 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[A single annealing transition]{A single annealing transition in the quantum Heisenberg spin glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P221}\par\smallskip
+{\raggedright\Large\bfseries A single annealing transition in the quantum Heisenberg spin glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+There is a unique inverse temperature between six and seven through which the annealed formula gives the quenched pressure of the spin-$1/2$ quantum Heisenberg glass. Above it the quenched upper limit is strictly smaller than the annealed pressure. We characterize the transition by a scalar one-spin equation. The solution is unique in the entire interval and the integrated response multiplied by the coupling crosses one with strictly positive derivative. The proof uses a uniform one-sided estimate on the derivative of the scalar one-spin map. We obtain it from the spectrum of the alternation operator on chords, a truncated convolution inequality and a finite integer verification.
+\par\endgroup\smallskip
+
+
+\section{Statement and route to the proof}\label{sec:intro}
+Let $\bS=\s/2$ with $\s$ the Pauli matrices. Take independent standard real Gaussians $g_{ij}$ for $i<j$, use ordinary traces and define
+\begin{equation*}
+ Z_N=\Tr\exp\left(\frac{\beta}{\sqrt N}\sum_{i<j}g_{ij}\bS_i\cdot\bS_j\right),\qquad
+ p_N=\frac1N\E\log Z_N\quad\text{and}\quad A=\lim_{N\to\infty}\frac1N\log\E Z_N .
+\end{equation*}
+The limit defining $A$ is given by \textup{[\BookPlace{P061-t1.1}{P061}, Theorem 1.1 and Appendix A]}. Write $g=\beta/4$ and $\la=g^2$. For interactions written with $\s_i\cdot\s_j$ in the exponent, $g$ itself is the inverse temperature.
+
+Use the real Hilbert space $\cH$ of even $L^2$ functions on the unit circle. For $q\in\cH$ let $Z(q)$ be the trace with time-ordered pairs of Pauli marks with weight $q\Id/2$. Precisely, integrate each pair at positions $t,u$ over the unit square with weight $q(t-u)/2$ and a sum over a common axis in $\{1,2,3\}$, order all marks in decreasing time, take the trace and sum the terms with $j\ge0$ pairs with factor $1/j!$. When $Z(q)>0$, let $T(q)(t)$ be the same series with two further Pauli marks on a common fixed unit axis at $t,0$, divided by $Z(q)$. The answer is independent of the axis. Now define
+\begin{align}
+ \cR&:=\left\{r(t)=\int_{[0,\infty)}\frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)}\mu(\mathrm d\omega):\mu\text{ a probability measure}\right\},\label{eq:class}\\
+ F_g(r)&:=\log Z(g^2r)-\frac{3g^2}4\|r\|^2\quad\text{and}\quad A_{\rm sc}(g):=\max_{r\in\cR} F_g(r) .\label{eq:scalar}
+\end{align}
+The scalar maximum exists and for $g>0$ every maximizer satisfies $r=T(g^2r)$ by \textup{[\BookPlace{P163}{P163}, proof of Theorem 1.2]}. The norm here and below is the Hilbert norm in $\cH$.
+
+\newpage
+\begin{theorem}\label{thm:transition}
+For $0\le g\le7/4$ there is a unique solution $r(g)\in\cR$ of $r=T(g^2r)$. It is real analytic in $g$ with values in $\cH$, including local extensions through the endpoints. Put $m(g)=\int_0^1r(g)(t)\dd t$. There is exactly one $g_c\in[0,7/4]$ for which $g_c m(g_c)=1$. We have
+\begin{equation*}
+ \frac32<g_c<\frac74\quad\text{and}\quad
+ \left.\frac{\mathrm d}{\mathrm dg}(g m(g))\right|_{g=g_c}>0 .
+\end{equation*}
+For $\beta_c=4g_c$ the pressure satisfies
+\begin{align}
+ \lim_{N\to\infty}p_N&=A=A_{\rm sc}(\beta/4)=F_{\beta/4}(r(\beta/4)),&&0\le\beta\le\beta_c,\label{eq:p}\\
+ \limsup_{N\to\infty}p_N&<A, &&\beta>\beta_c .\label{eq:cold}
+\end{align}
+In particular the upper limit of the quenched pressure is not real analytic at $\beta_c$.
+\end{theorem}
+
+The last conclusion will use analyticity of $A$ near $\beta_c$. We do not assume existence of a quenched limit in the range \eqref{eq:cold}. The pressure identification in \eqref{eq:p} does not give its value in that range.
+
+Set $B_q:=\mathrm DT(q)$ and let $P$ be the orthogonal projection onto the zero-mean subspace $\cH_0$. For $u\in\cH$, $u\otimes u$ denotes the map $v\mapsto\ip{u}{v}u$. The main estimate is independent of the spin glass.
+\begin{theorem}\label{thm:hess}
+For every $q\in\cH$ nonnegative almost everywhere, $Z(q)>0$ and $B_q$ is a bounded self-adjoint operator. The following inequalities hold on $\cH$ and $\cH_0$, respectively.
+\begin{equation}\label{eq:est}
+ B_q\preceq .326\,\id \quad\text{and}\quad
+ P B_q P+\tfrac32(PT(q))\otimes(PT(q))\preceq .272\,\id.
+\end{equation}
+All terminating decimals denote exact rationals.
+\end{theorem}
+
+The first estimate yields uniqueness since $.326(7/4)^2<1$. The rank-one term controls the direction of the crossing. We prove the configuration bounds needed in \BookPlace{Ch07-t7.3.2}{Chapter~7, Proposition~7.3.2}. Section~\ref{sec:crossing} identifies their use in the scalar test.
+
+\section{The scalar derivative in the interchange representation}\label{sec:derivative}
+For the paired series and its derivative use \BookPlace{Ch07-s7.2}{Chapter~7, Section~7.2}, writing $q$ for its pair coefficient before division by two. In particular
+\begin{equation}\label{eq:grad}
+ \mathrm D\log Z(q)[f]=\tfrac32\ip{T(q)}f,\qquad f\in\cH ,
+\end{equation}
+where $Z(q)>0$. This proves self-adjointness of $B_q$.
+
+For $q\ge0$ use the positive loop law of \BookPlace{Ch07-s7.3}{Chapter~7, Section~7.3}. Write $\E_\ell$ for its expectation, $q_0=\int_0^1q$, $E_i$ for the time sets, $x_i$ for their lengths, $S_j=\sum_i x_i^j$ and $s=S_2$. In particular $S_1=1$.
+
+For a direction $f$ write $f(t,u)=f(t-u)$ in two-variable integrals. Define
+\begin{equation*}
+ I_{ij}(f)=\int_{E_i\times E_j} f(t,u)\dd t\dd u\qquad\text{and}\qquad J(f)=\sum_i I_{ii}(f).
+\end{equation*}
+Let $C_i$ be the integral operator on pairs on loop $i$ with kernel one if the endpoints of its two arguments alternate in the cyclic order of that loop and zero otherwise. Write $f_i$ for the restriction to $E_i^2$, using the length-preserving coordinate of arc length along the loop. The inner product in $\ip{f_i}{C_i f_i}$ uses ordinary area on this square.
+
+\begin{lemma}\label{lem:exact}
+For every $f\in\cH$,
+\begin{align}
+ \ip{T(q)}f &= \E_\ell J(f),\label{eq:mark}\\
+ \ip{f}{B_q f}
+ &=\tfrac32\Var_\ell J(f)+\E_\ell\left[\sum_{i\ne j} I_{ij}(f)^2-2\sum_i\ip{f_i}{C_i f_i}\right] .\label{eq:hessian}
+\end{align}
+In particular $\int_0^1 T(q)(t)\dd t=\E_\ell s=:M$. For $X=\sum_i x_i\epsilon_i$ with conditionally independent symmetric signs,
+\begin{equation}\label{eq:B00}
+ \ip{1}{B_q1}=\tfrac56\E X^4-\tfrac32 M^2,\qquad \E X^2=M\quad\text{and}\quad
+ \Pp(X^2=1)\ge e^{-q_0}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+These are the contraction and sign identities of \BookPlace{Ch07-t7.3.1}{Chapter~7, Lemma~7.3.1}. Each pair carries the multiplier $1/2$ before summation over its axis, and the sum over unequal loops is ordered.
+\end{proof}
+
+It suffices to consider
+\begin{equation}\label{eq:direction}
+ f=c+e v,\qquad c,e\ge0,\quad c+e=1,\qquad v\in\cH_0,\quad \|v\|=1 .
+\end{equation}
+Indeed we may change sign and scale, and for $e=0$ any such $v$ works. Fix
+\begin{equation}\label{eq:center}
+ t:=\min\{.504c,\ .430c+.035e,\ .350c+.108e\}.
+\end{equation}
+For a fixed loop configuration put
+\begin{equation}\label{eq:Phi}
+ \Phi(f)=\tfrac32(J(f)-t)^2+\sum_{i\ne j}I_{ij}(f)^2-2\sum_i\ip{f_i}{C_i f_i}.
+\end{equation}
+We will show $\Phi(f)\le .326(c^2+e^2)$ for every configuration, and $\Phi(v)\le .272$ when $c=0$. Then \eqref{eq:hessian} proves \eqref{eq:est} since replacing the variance by $\E_\ell(J(f)-t)^2$ is an upper bound, and for $c=0$ the added term is exactly $3\ip{T(q)}v^2/2$ by \eqref{eq:mark}. The center in \eqref{eq:center} allows the two parts of $f$ to be tested together.
+
+
+\section{The alternation operator}\label{sec:alt}
+Let $C_x$ denote the operator on a loop of length $x>0$ in arc length coordinates. It acts on the symmetric functions in $L^2([0,x]^2)$. Put
+\begin{equation}\label{eq:constants}
+ D=.271,\qquad d=1-D=.729\quad\text{and}\quad a=D+2/3 .
+\end{equation}
+
+\begin{lemma}\label{lem:operator}
+The operator $L_x=2C_x+D x^2\id$ is positive semidefinite. If $u$ is the relative oriented separation of the two arguments, then $L_x1=x^2(D+4u(1-u))$ and $\ip1{L_x1}=a x^4$.
+\end{lemma}
+\begin{proof}
+Use the eigenbasis calculation of \BookPlace{Ch07-s7.3}{Chapter~7, Section~7.3, equation (7.3.4)}. The least eigenvalue of $2C_x$ is $-8x^2/(3\pi^2)$. The constant-mode identities follow from $C_x1=2x^2u(1-u)$ by integration.
+\end{proof}
+
+Use $q_{ij}:=I_{ij}(v)$ and $W_{ij}:=\int_{E_i\times E_j}v(t,u)^2\dd t\dd u$. Then $q_{ij}^2\le x_i x_j W_{ij}$ and $\sum_j W_{ij}=x_i$. We have
+\begin{equation}\label{eq:cost}
+ \sum_{i\ne j}q_{ij}^2+D\sum_i x_i^2 W_{ii}\le d\sum_{i\ne j}q_{ij}^2+D S_3 .
+\end{equation}
+To see this use $x_i x_j\le (x_i^2+x_j^2)/2$ in the fraction $D$ of the first sum and sum the rows. In estimating the negative terms $-\ip{f_i}{L_{x_i}f_i}$ we can always use zero as upper bound. When a loop of length $x$ is large we will use
+\begin{equation}\label{eq:loss}
+ \ip{f_i}{L_x f_i}\ge
+ a\left(c x^2-e |q_{ii}|-\frac{.299}{a}e x^{3/2}\right)_+^2,\qquad x_i=x .
+\end{equation}
+Indeed by positive Cauchy--Schwarz the left side is at least $|\ip{f_i}{L_x1}|^2/(a x^4)$. Divide the numerator inside the absolute value by $x^2$ and apply Lemma~\ref{lem:operator}. The constant part of $D+4u(1-u)$ gives $a(c x^2+e q_{ii})$. The residual $4u(1-u)-2/3$ has squared integral $4/45$ on $[0,1]$, hence norm $\sqrt{4/45}\,x$ on the pair square. Since $W_{ii}\le x$, the remaining integral is bounded in absolute value by $.299e x^{3/2}$. This proves \eqref{eq:loss}.
+
+\section{Fourier bounds for the time sets}\label{sec:fourier}
+We include a proof of the circle inequality used here.
+
+\begin{lemma}\label{lem:pollard}
+Let $A,B$ be finite unions of intervals on the unit circle, of lengths $x\ge y$ with $x+y\le1$. For $R=\ind_A*\ind_B$,
+\begin{equation*}
+ \int_0^1 R(t)^2\dd t\le xy^2-y^3/3 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Use first the truncated representation bound of Pollard \cite{Pollard} on a cyclic group of prime order $p$. For sets of sizes $a\ge b$, write $r$ for the number of ordered representations of each group element as a sum. We prove
+\begin{equation}\label{eq:pollard}
+ \sum_z\min(r(z),j)\ge j\min(p,a+b-j),\qquad 1\le j\le b ,
+\end{equation}
+by induction on $b$. If $a+b\ge p+j$ then $r(z)\ge j$ for all $z$. If $j=b$ the sum is $ab$, covering $b=1$. Otherwise $a<p$ and $b>1$. Translate the second set so that its overlap with the first has size $0<l<b$. This is possible because if every translate meeting the first were contained in it, the first set would be invariant by a fixed nonzero difference of two elements of the second. That difference generates the group. Translation does not change the truncated sum.
+
+For the resulting sets $E,F$, the representation function is the sum of those for $(E\cup F,E\cap F)$ and $(E\setminus F,F\setminus E)$, by expanding the indicators and commuting convolution. If $l\ge j$ apply the induction hypothesis to the first pair. If $l<j$, the first representation count is at most $l$ at each point, so keep it in full and truncate the second at $j-l$. Induction on the second pair gives the lower bound
+\begin{equation*}
+ l(a+b-l)+(j-l)(a+b-l-j)=j(a+b-j),
+\end{equation*}
+since $a+b<p+j$. This proves \eqref{eq:pollard} in all cases.
+
+Sample $A,B$ on the mesh with denominator $p$. The normalized representation count at $k/p$ differs from $R(k/p)$ by $O(1/p)$ uniformly, since the intersection with a reflected translate has uniformly bounded number of interval components. Take $j/p\to h$ with $0<h<y$, divide \eqref{eq:pollard} by $p^2$ and let $p$ tend to infinity through primes. The convolution is continuous, and the two sizes divided by $p$ converge to $x,y$. We obtain $\int\min(R,h)\ge h(x+y-h)$. Since $0\le R\le y$ and $\int R=xy$, Fubini gives
+\begin{equation*}
+ \int R^2=2\int_0^y\left(xy-\int\min(R,h)\right)\dd h\le2\int_0^y(xy-h(x+y-h))\dd h=xy^2-y^3/3 .
+\end{equation*}
+The conclusion is immediate for $y=0$.
+\end{proof}
+
+Let $p_{in}:=|(\ind_{E_i})_n|^2$ with Fourier convention $w_n=\int_0^1 w(t)e^{-2\pi\ii nt}\dd t$. Put
+\begin{equation}\label{eq:qr}
+ R_{ij}:=\sum_{n\ne0}p_{in}p_{jn},\quad Q:=\sum_{ij}R_{ij},\quad R_*:=\sum_{i\ne j} R_{ij}\quad\text{and}\quad G(x):=2x/3-x^2 .
+\end{equation}
+Parseval and Cauchy--Schwarz give $q_{ij}^2\le R_{ij}$, $J(v)^2\le Q$ and $q_{ii}=\sum_{n\ne0}v_n p_{in}$. By Lemma~\ref{lem:pollard}, if $x=x_i\ge y=x_j$ and $x+y\le1$,
+\begin{equation}\label{eq:Rij}
+ R_{ij}\le xy^2-y^3/3-x^2y^2=xy\left(\frac{x+y}{3}-xy\right)-\frac{y(x-y)^2}{3}.
+\end{equation}
+The subtracted $x^2y^2$ is the constant coefficient's square. In particular $R_{ii}\le x_i^2 G(x_i)$ for $x_i\le1/2$. For $x_i\ge1/2$ the nonconstant indicator coefficients change only by sign on taking the complement, so $R_{ii}\le(1-x_i)^2G(1-x_i)$.
+
+
+\section{Reduction to two elementary bounds}\label{sec:reduce}
+We first combine the operator and Fourier estimates without restricting the lengths. Let $\sigma=S_3-s^2$. This is the variance of a random length that takes value $x_i$ with probability $x_i$. Put
+\begin{equation}\label{eq:h}
+ h=\tfrac32(cs-t),\qquad
+ \Gamma=\left|\sum_i (h-d c x_i^2)q_{ii}\right|+.708c\sigma .
+\end{equation}
+Using $\mathcal L=0$ or the lower bound in \eqref{eq:loss} on a single loop, we claim that
+\begin{align}
+ \Phi(f)\le{}&\tfrac23 h^2+\tfrac32 e^2 Q+c^2(s^2-d S_4)
+ +e^2(d R_*+D S_3)+2e\Gamma-\mathcal L .\label{eq:base}
+\end{align}
+In fact the constant terms in \eqref{eq:Phi}, after writing $-2C_i=D x_i^2\id-L_{x_i}$, give $3(cs-t)^2/2+c^2(s^2-S_4)+D c^2 S_4$ before subtracting the positive forms. For the terms quadratic in $v$ use \eqref{eq:cost} and \eqref{eq:qr}. The cross term divided formally by $2e$, or equivalently its coefficient, is
+\begin{equation*}
+ hJ(v)+c\sum_{i\ne j}x_i x_j q_{ij}+D c\sum_i x_i^2 q_{ii}
+ =\sum_i(h-d c x_i^2) q_{ii}+c\ip{w}{v*w},
+\end{equation*}
+where $w=\sum_i x_i\ind_{E_i}$. The Fourier multiplier of $v*$ has norm at most $1/\sqrt2$, since $v_0=0$, $v_{-n}=v_n$ and $\sum_n|v_n|^2=1$. It kills constants and $\|w-s\|^2=\sigma$. This proves \eqref{eq:base}. We now give explicit scalar upper bounds for the two ranges of the largest length.
+
+\subsection{Largest length at most one half}\label{sec:small}
+Here $0\le s\le1/2$, $0\le\sigma\le s(1/2-s)$ and
+\begin{equation}\label{eq:S4}
+ s^3+2s\sigma\le S_4\le s^3+(1/2+2s)\sigma .
+\end{equation}
+Indeed $S_4-s^3-2s\sigma=\sum_i x_i^2(x_i-s)^2$. In \eqref{eq:Rij} the smaller length $y$ is at least $2xy$. Since $\sum_{ij} x_i x_j (x_i-x_j)^2=2\sigma$, summing \eqref{eq:Rij} over all pairs and separately over distinct pairs gives
+\begin{align*}
+ Q&\le G(s)-4\sigma/3,\\
+ R_*&\le G(s)-4\sigma/3-2 S_3/3+S_4
+ \le(1-s)G(s)-(1.5-2s)\sigma .
+\end{align*}
+The subtraction in the second line removes the diagonal of the polynomial upper bound in the first line. Also $|q_{ii}|\le x_i\sqrt{G(x_i)}\le x_i/3$, giving
+\begin{equation*}
+ \Gamma\le |h|\sqrt{G(s)}+d c S_3/3+.708c\sigma .
+\end{equation*}
+Use these inequalities in \eqref{eq:base} with $\mathcal L=0$, the lower estimate in \eqref{eq:S4} for the term in $-S_4$, and $S_3=s^2+\sigma$. The coefficient of $\sigma$ in this upper bound is
+\begin{equation*}
+ V=(-2.8225+1.458s)e^2+1.902ce-1.458s c^2 .
+\end{equation*}
+It follows that $\Phi(f)\le U_1(s,c)$, where
+\begin{align}
+ U_1(s,c):={}&\tfrac23 h^2+\tfrac32 e^2G(s)+c^2s^2(1-ds)+e^2(d(1-s)G(s)+D s^2)\nonumber\\
+ &+2e|h|\sqrt{G(s)}+.486ce s^2+V_+s(1/2-s).\label{eq:U1}
+\end{align}
+
+\subsection{A loop of length at least one half}\label{sec:large}
+Choose a largest loop of length $x\in[1/2,1]$. Put $b=1-x$ and $s=x^2+b^2 y$, so $0\le y\le1$, taking $y=0$ at $b=0$. The remaining lengths have sum $b$ and sum of squares $b^2y$. Define
+\begin{align}
+ H_0&=b^3(2/3-b),\qquad H_1=b^3\left((8/3-2b)y-(b+2/3)y^2\right),\nonumber\\
+ Q^+&=H_0+H_1\quad\text{and}\quad S^+=x^3+b^3 y^{3/2} .\label{eq:largevars}
+\end{align}
+Then $S_3\le S^+$ by the $\ell^2$ bound on the remaining lengths, and $S_4\ge x^4$. The large diagonal entry of \eqref{eq:qr} is at most $H_0$. On the remaining square of indices sum the first term on the right of \eqref{eq:Rij} after the equality. This gives at most $2b^3 y/3-b^4 y^2$. The ordered pairs involving the large length and one other contribute at most
+\begin{equation*}
+ 2x b^3 y-\tfrac23\sum_{j\ \mathrm{other}}x_j^3\le 2x b^3 y-\tfrac23 b^3 y^2
+\end{equation*}
+by the first inequality in \eqref{eq:Rij} and Cauchy--Schwarz. Adding gives $Q\le Q^+$ and $R_*\le H_1$, where we included the small diagonal entries in the latter bound. Finally, the expression for $q_{ii}$ after \eqref{eq:qr}, positivity of $p_{in}$ and Cauchy--Schwarz show that
+\begin{equation*}
+ \left|\sum_i(h-d c x_i^2) q_{ii}\right|\le\max\{|h|,|h-d c x^2|\}\sqrt{Q^+}.
+\end{equation*}
+Substitute in \eqref{eq:base}, using \eqref{eq:loss} on the largest loop. We obtain $\Phi(f)\le U_2(x,y,c)$, where
+\begin{align}
+ U_2(x,y,c):={}&\tfrac23 h^2+\tfrac32 e^2 Q^++c^2(s^2-d x^4)+e^2(d H_1+D S^+)\nonumber\\
+ &+2e\max\{|h|,|h-d c x^2|\}\sqrt{Q^+}+1.416ce(S^+-s^2)\nonumber\\
+ &-a\left(c x^2-e\sqrt{H_0}-(.299/a)e x^{3/2}\right)_+^2 .\label{eq:U2}
+\end{align}
+
+\subsection{The integer certificate}\label{sec:integer}
+For \eqref{eq:U1} on $[0,1/2]\times[0,1]$ and \eqref{eq:U2} on $[1/2,1]\times[0,1]^2$, the verification script \texttt{verify\_transition.py} checks
+\begin{equation}\label{eq:goals}
+ U_i\le .326(c^2+e^2)\quad\text{and}\quad U_i|_{c=0}\le .272,\qquad i=1,2 .
+\end{equation}
+Here $e=1-c$, $t$ is given by \eqref{eq:center}, and $h$ by \eqref{eq:h}. We give the enclosure rules to specify the finite proof. Use interval arithmetic with denominator $10^9$ and outward rounding. The map $c\mapsto t$ is increasing, so an enclosure of $cs-t$ uses the separate endpoints of $cs$ and $t$. The minimum of $c^2+(1-c)^2$ uses the closest point to $1/2$. For \eqref{eq:U1} evaluate $G$ at its vertex clipped to the interval. In $V$ the coefficient of $e^2$ is negative and increasing in $s$. Use the lower bound on $e^2$ in this term.
+
+For \eqref{eq:U2}, both $s$ and $S^+$ increase in $x,y$, and $H_0,H_1$ increase in $b$. For $H_1$ the derivative in $b$ is $b^2y(8-8b-(2+4b)y)\ge0$. Use the upper endpoint of $b$ and the vertex of the concave quadratic in $y$ clipped to its interval. For each clipped vertex the script uses its lower grid neighbor, clipped to the same interval, and adds $10^{-9}$ to the upper bound. This covers the loss since the quadratic coefficients have absolute value at most one and the unclipped displacement is at most $10^{-9}$. All square roots used in upper bounds are rounded up by integer square root plus one in the last place. For the subtracted square, first bound the argument from below, then take the positive part, square and round the loss down.
+
+The functions \texttt{small} and \texttt{large} enclose the left side minus the first right side of \eqref{eq:goals} on a box. For $c=0$ add $.054$ to test the second bound. Bisect each undecided box along the largest weighted width, including the rounded midpoint in both children. The weights in the small case are equal, and in the large case they are $8,1,4$, setting the second weight to zero for boxes with $x\ge3/4$. The following counts and upper bounds, in units of $10^{-9}$ in the last column, result.
+\begin{center}
+\begin{tabular}{lrrr}
+Test & Terminal boxes & Greatest depth & Largest upper bound\\ \hline
+$U_1$ at $c=0$ & 4 & 3 & $-6232419$\\
+$U_2$ at $c=0$ & 7 & 4 & $-841237$\\
+$U_1$ for all $c$ & 3016 & 17 & $-371$\\
+$U_2$ for all $c$ & 9692 & 22 & $-376$
+\end{tabular}
+\end{center}
+This proves \eqref{eq:goals}. The deduction following \eqref{eq:Phi} completes the proof of Theorem~\ref{thm:hess}.\qed
+
+
+\section{A unique simple crossing}\label{sec:crossing}
+
+\subsection{Uniqueness and analyticity}\label{sec:unique}
+With \eqref{eq:est} now proved for all nonnegative inputs, \BookPlace{Ch07-t7.4.1}{Chapter~7, Proposition~7.4.1} applies. In particular for $0<g\le7/4$,
+\begin{equation}\label{eq:strong}
+ \mathrm D^2 F_g(r)[f,f]=\tfrac32\la\big(\la\ip{f}{B_{\la r} f}-\|f\|^2\big)
+ \le-\tfrac32\la(1-.326\la)\|f\|^2 .
+\end{equation}
+The coefficient is strictly negative. The proof there uses the scalar maximizer for existence and the same estimate for invertibility in the analytic implicit function theorem.
+
+\subsection{The derivative at a crossing}\label{sec:slope}
+For reference, the bounds used at the crossing in \BookPlace{Ch07}{Section~7.4} take the following form in the present notation. Put $m=m(g)=1/g$, $u=Pr$ and $B=B_{\la r}$. The atom in \eqref{eq:B00} has probability at least $e^{-g}>1/6$, since $e^{7/4}<6$ by summing the exponential series through degree six and bounding the tail by a geometric series of ratio $7/32$. Conditional Jensen gives
+\begin{equation}\label{eq:const}
+ 1+\la\ip{1}{B1}\ge1-\tfrac23\la m^2+\tfrac16\la(1-m)^2
+ =\tfrac13+(g-1)^2/6 .
+\end{equation}
+
+The Fourier estimates $r_1/n^2\le r_n\le .1592/n$ yield
+\begin{equation}\label{eq:dynamic}
+ \|u\|^2=2\sum_{n\ge1}r_n^2\le .0796(1-m)+2(.1592-.0796)r_1
+ \le .129(1-1/g).
+\end{equation}
+
+Differentiating the equation gives
+\begin{equation}\label{eq:slope}
+ \frac{\mathrm d}{\mathrm dg}(g r)=(2(\id-\la B)^{-1}-\id)r .
+\end{equation}
+The constant component in \eqref{eq:slope} is strictly positive by the Schur complement calculation of \BookPlace{Ch07}{Chapter~7, proof of Proposition~7.4.1}. Both \eqref{eq:const} and \eqref{eq:dynamic} refer to the same solution at the crossing.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:transition}]
+Apply \BookPlace{Ch07-t7.2.1}{Chapter~7, Propositions~7.2.1 and 7.4.1} for the two signs and the unique crossing. The cold exclusion beyond $g=7/4$ also follows directly from \textup{[\BookPlace{P031-t1.2}{P031}, Corollary 1.2]}. The annealed branch is analytic across the crossing, so equality on the left and strict inequality on the right preclude an analytic quenched pressure there.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+
+
+
+
+\bibitem{Pollard} J. M. Pollard, A generalisation of the theorem of Cauchy and Davenport, \emph{J. London Math. Soc.} (2) \textbf{8} (1974), 460--462. The inequality \eqref{eq:pollard} is proved here for completeness.
+\end{thebibliography}
+\end{document}

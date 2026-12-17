@@ -1,0 +1,379 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\V}{\mathcal V}
+\newcommand{\HS}{\mathsf S}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Diff}{\mathrm D}
+\newcommand{\avg}{\mathbb E_{\mathrm{unif}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Rho}{\mathcal R}
+\title[Sparse bonds and entropy of ensembles]{An extensive lower bound for sparse exchange bonds under an entropy inequality for spin means}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P189}\par\smallskip
+{\raggedright\Large\bfseries An extensive lower bound for sparse exchange bonds under an entropy inequality for spin means\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We study a block perturbation used to compare candidate pressure profiles for the quantum Heisenberg spin glass. A single weak exchange bond detects the required curvature. An extensive matching can lose this curvature even at bounded static susceptibility. We prove a uniform lower estimate for sufficiently sparse random matchings on product systems, under a bound on the information in ensembles of the original density matrices. The bound follows from a comparison test that allows changes of the prescribed spin means. We use a positive operator measurement for small energy differences and a unitary rotation for the remaining transitions. Conditioning on a measurement in another block controls the sign distribution. The estimate is uniform in the block sizes, the dimensions at individual sites and the strengths of on-site terms. We also give the exact additional upper estimate that would be needed in the competing phases.
+\par\endgroup\smallskip
+
+
+\section{Setting and result}\label{sec:theorem}
+Let $N$ sites be partitioned into blocks $a$. At each site there is one spin $\bS=\boldsymbol\sigma/2$ and there can be arbitrary finite-dimensional auxiliary registers. The exponent is a sum $K=\sum_a K_a$ on the blocks. Within each block use
+\begin{equation}\label{eq:graph}
+ K_a=\sum_{j\in a} L_j+\sum_{\{j,l\}\in E_a} L_{jl},
+ \qquad \|L_{jl}\|_{\op}\le J,\qquad \max_j \deg(j)\le D .
+\end{equation}
+Use self-adjoint terms supported on the indicated sites. The graphs are simple. The norms of the $L_j$ can be arbitrary. Set
+\begin{equation*}
+ R_a=\frac{e^{K_a}}{\Tr e^{K_a}},\qquad R=\bigotimes_a R_a,\qquad
+ x_j=\Tr R\bS_j,\qquad Y_j=\bS_j-x_j\mathbf 1 .
+\end{equation*}
+Use quantum relative entropy $\cD(\tau\mid R)=\Tr\tau(\log\tau-\log R)$ and entropy $\HS(\tau)=-\Tr \tau\log\tau$ on density matrices.
+
+\begin{definition}\label{def:info}
+Say that the ensemble inequality holds with $c>0$ and errors $b_a\ge0$ if for every finite ensemble $\sum_z p_z \tau_z=R_a$ of normalized density matrices on a block,
+\begin{equation}\label{eq:info}
+ c\sum_z p_z\sum_{j\in a}|\Tr \tau_z Y_j|^2
+ \le \sum_z p_z\cD(\tau_z\mid R_a)+b_a .
+\end{equation}
+Put $\bar b=N^{-1}\sum_a b_a$.
+\end{definition}
+
+The entropy term equals $\HS(R_a)-\sum_z p_z\HS(\tau_z)$ and is at most the Shannon entropy of the label. We will derive \eqref{eq:info} with zero error from the test in Section~\ref{sec:application}. The estimate excludes an obstruction in \textup{[\BookPlace{O015}{O015}]}. In that example take the Gibbs weights of the diagonal exponent $-n^2(I-P)$, where $P$ projects on $2n$ codewords. The eigenvector ensemble has entropy $\log(2n)+o(1)$ and its sum of squared mean changes is $n/4$. Thus \eqref{eq:info} with fixed $c$ and $b_a=o(n)$ fails for that example. We will need both the ensemble inequality and locality.
+
+For sites in distinct blocks define
+\begin{align}
+ V_{jl}&=\sum_{\alpha=1}^3 Y_j^\alpha Y_l^\alpha,\qquad
+ U_{jl}=\int_0^1\Tr R^{1-t}V_{jl} R^t V_{jl}\dd t,\label{eq:UV}\\
+ C_j^{\alpha\gamma}(t)&=\Tr R^{1-t}Y_j^\alpha R^tY_j^\gamma,\qquad
+ U_{jl}=[C_j,C_l],\qquad
+ [C,C']:=\int_0^1\sum_{\alpha,\gamma} C^{\alpha\gamma}(t)C'^{\alpha\gamma}(t)\dd t .
+ \nonumber
+\end{align}
+The last identity follows by independence. The pairing is bilinear, including for complex entries. We have $0\le U_{jl}\le9$ by the logarithmic mean bound and $\|V_{jl}\|_{\op}\le3$.
+
+Consider the following random experiment with $m\ge1$ proposals. Independently for each proposal choose an ordered pair of sites, each uniform on all $N$ sites. Retain a pair only if its sites belong to different blocks and both are at graph distance greater than $2R_0+2$ from all endpoints already retained. Distances between blocks are infinite. One may impose an additional deterministic eligibility condition on the endpoints. Index the proposals by $e$. Write $V_e,U_e$ for the values in \eqref{eq:UV} for retained pairs, and set both to zero for discarded pairs. Take independent fair signs $\xi_e$. Expectation over the proposals and the fair signs will be denoted by $\E$.
+
+\begin{theorem}\label{thm:gain}
+For every $\eps>0$ there is $\theta_0>0$ depending only on $\eps$, with the following property. Suppose \eqref{eq:graph} and \eqref{eq:info} hold. For any $D,J,c$ there exist an integer $R_0$ and a number $h_0>0$, depending on these bounds and $\eps$, such that for $0<|\theta|\le\theta_0$ and
+\begin{equation}\label{eq:small}
+ \bar b+(m+1)/N\le h_0
+\end{equation}
+one has
+\begin{equation}\label{eq:gain}
+ \E\left[\log\Tr\exp\left(K+\theta\sum_{e=1}^m \xi_e V_e\right)-\log\Tr e^K\right]
+ \ \ge\ \tfrac{\theta^2}2\E\sum_{e=1}^m U_e-\eps m\theta^2 .
+\end{equation}
+There is no dependence on the number of sites in a block or the norms of its single-site terms.
+\end{theorem}
+
+For example, take sufficiently many independent copies of any finite collection of blocks so the largest block has negligible relative size. First choose the edge strength, next the radius, and finally a small positive density of proposals. The mean right side per proposal then tests the independent pair average to arbitrary accuracy on the scale $\theta^2$. In particular the number of usable bonds can grow linearly in $N$. No bound on the rate of increase of the block sizes is required. The order of the choices allows the degree bound to be large at a given edge strength. The theorem concerns a log trace at fixed fields. Section~\ref{sec:application} explains how to use it at a comparison of scores with prescribed means.
+
+
+\section{A local approximation to the quadratic gain}\label{sec:local}
+Let $\alpha_t(W)=e^{\ii tK}W e^{-\ii t K}$ and $\ad_K W=[K,W]=KW-WK$, using the commutator of operators in this section. For a single retained proposal $V=V_e$, fix $L\ge1$ and define
+\begin{align}
+ T^0&=\frac1{2L}\int_{-L}^L\alpha_t(V)\dd t=f(\ad_K)V,\qquad f(u)=\frac{\sin(Lu)}{Lu},\quad f(0)=1,\label{eq:filter}\\
+ A^0&=-\int_0^L (1-t/L)\frac{\alpha_t(V)-\alpha_{-t}(V)}{2\ii}\dd t .
+ \label{eq:rotation}
+\end{align}
+Here $T^0$ is self-adjoint, $A^0$ is anti-self-adjoint, and
+\begin{equation}\label{eq:ad}
+ [K,A^0]=T^0-V,\qquad
+ \|T^0\|_{\op}\le3,\quad \|A^0\|_{\op}\le3L/2 .
+\end{equation}
+Indeed the multiplier in \eqref{eq:rotation} is $-(1-f(u))/u$, with value zero at zero.
+
+For such $A,T$ put
+\begin{align}
+ \mathcal B_K(V;A,T)
+ &:=\Tr R\big([V,A]+\tfrac12[[K,A],A]\big)\nonumber\\
+ &\hspace{8mm}+\Tr R^{1/2} T R^{1/2}(V+[K,A])-\tfrac12\Tr R T^2 .
+ \label{eq:B}
+\end{align}
+We will use the following estimate.
+\begin{lemma}\label{lem:B}
+For $U=\int_0^1\Tr R^{1-t} V R^t V\dd t$,
+\begin{equation}\label{eq:Bbound}
+ \mathcal B_K(V;A^0,T^0)\ge U/2-C/L^2
+\end{equation}
+with a numerical constant $C$.
+\end{lemma}
+\begin{proof}
+Diagonalize $R$ and denote its positive eigenvalues by $p_i$. For an ordered pair $i,j$ put $p=p_i$, $q=p_j$, $u=\log(p/q)$ and $\ell(p,q)=(p-q)/u$, continuously defined at equality. Then $U=\sum_{ij}\ell(p_i,p_j)|V_{ij}|^2$. Combining the two orientations in the first trace of \eqref{eq:B}, its symmetrized coefficient of $|V_{ij}|^2$ in the ordered sum equals
+\begin{equation*}
+ \ell(p,q)\left((1-f(u))-\tfrac12(1-f(u))^2\right)=\tfrac12\ell(p,q)(1-f(u)^2).
+\end{equation*}
+For example $\Tr R[V,A^0]=\sum_{ij}(p_i-p_j)V_{ij}A^0_{ji}$ gives the first summand and $[K,A^0]_{ij}=-(1-f(u))V_{ij}$ gives the second. The remaining two terms of \eqref{eq:B} have combined coefficient $(\sqrt{pq}-(p+q)/4) f(u)^2$. The loss compared with $\ell(p,q)/2$ is therefore at most
+\begin{equation*}
+ \left(\tfrac{p+q}{2}-\sqrt{pq}\right) f(u)^2
+ \le C(p+q)\min(u^2,1) f(u)^2\le C(p+q)/L^2 .
+\end{equation*}
+Use $\ell(p,q)\le (p+q)/2$, $2\sqrt{pq}/(p+q)=1/\cosh(u/2)$ and the definition of $f$. Summing proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+For fixed $L,D,J$ and any $\zeta>0$, there is a radius $R_0$ such that one can replace $A^0,T^0$ by operators $A,T$ supported on the balls of radius $R_0$ about the endpoints, with the same adjoint properties and norm bounds as in \eqref{eq:ad}, and with
+\begin{equation}\label{eq:error}
+ \|T-T^0\|_{\op}+\|A-A^0\|_{\op}
+      +\|[K,A]-[K,A^0]\|_{\op}\le\zeta .
+\end{equation}
+In particular for $\zeta\le1$ the norm of $[K,A]$ is at most seven and the change of $\mathcal B_K$ is bounded by $C_L\zeta$.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:filter}--\eqref{eq:rotation} with the exponent restricted to the two balls. We recall the finite-range propagation estimate in the form needed here. With $K'$ restricted to the balls, a single boundary interaction $B$ meeting a ball and its complement satisfies for $|t|\le L$,
+\begin{equation}\label{eq:LR}
+ \|[e^{\ii tK'}V e^{-\ii tK'},B]\|_{\op}
+ \le C\|B\|_{\op}\sum_{r\ge R_0}\frac{(C(1+D)(1+J)L)^r}{r!}
+\end{equation}
+for $R_0\ge1$. To see independence of the single-site terms go into the interaction representation of their sum. This rotates every edge term within its support, without changing its norm, and leaves local supports unchanged. For the resulting time-dependent edge evolution denote the supremum of the commutator norm with $B$ of evolved unit-norm operators initially on $X$ by $c_X(t)$. For positive time it satisfies
+\begin{equation*}
+ c_X(t)\le 2\|B\|_{\op}\ind_{\{X\cap\supp B\ne\varnothing\}}
+       +2J\sum_{e':\, e'\cap X\ne\varnothing}\int_0^t c_{e'}(s)\dd s.
+\end{equation*}
+Indeed for the Heisenberg evolution $\tau_t$ with $\partial_t\tau_t(O)=\ii\tau_t([H(t),O])$ only the terms of $H(t)$ meeting the original support enter. By the Jacobi identity the derivative of $[\tau_t(O),B]$ is a commutator of that quantity with the sum of the evolved incident terms plus the remainder bounded by the integrand. The first commutator generates norm-preserving conjugation. Integrate and take the supremum. The same bound applies at negative times. Starting at the two endpoints there are at most $2D$ choices at each iteration, and to reach $B$ requires at least $R_0$ steps. This proves \eqref{eq:LR} after multiplying by $\|V\|_{\op}$. The final free on-site rotations are harmless since the bound takes a supremum over the local operators.
+
+The number of boundary interactions is at most $C(1+D)^{R_0+2}$. Thus the sum of \eqref{eq:LR} tends to zero at fixed $D,J,L$. Duhamel's formula for the difference of the full and restricted evolutions gives a uniform norm error tending to zero on $[-L,L]$. This proves the first two estimates in \eqref{eq:error}. For the last one use $[K',A]=T-V$ and bound $[K-K',A]$ by integrating the boundary estimate. Finally use \eqref{eq:B} and trace H\"older. This last argument avoids multiplying the operator error by the norm of $K$.
+\end{proof}
+
+
+\section{A trial indexed by signs}\label{sec:trial}
+Condition first on all proposals. Let $A_e,T_e$ be the local operators of Lemma~\ref{lem:local}, zero on discarded proposals. Their supports together with one additional layer around each are pairwise disjoint. For $|\theta|\le1/6$ put
+\begin{equation*}
+ X_\xi=\prod_e(\mathbf 1+\theta\xi_e T_e),\quad
+ W_\xi=\prod_e e^{\theta\xi_e A_e},\quad
+ a_\xi=\Tr R X_\xi,\quad
+ \sigma_\xi=R^{1/2}X_\xi R^{1/2}/a_\xi,\quad
+ \omega_\xi=W_\xi\sigma_\xi W_\xi^* .
+\end{equation*}
+Since the factors commute, $X_\xi$ is strictly positive, $W_\xi$ is unitary, and $\avg X_\xi=\mathbf 1$ for the uniform sign law. The probabilities $\Q(\xi)=2^{-m}a_\xi$ sum to one. Thus $\sum_\xi\Q(\xi)\sigma_\xi=R$. These are the states obtained by making the positive operator measurement with effects $2^{-m}X_\xi$ transposed in an eigenbasis on a purifying copy.
+
+\begin{lemma}\label{lem:cost}
+With $\E_\Q$ denoting the tilted sign average, and $\zeta\le1$ in Lemma~\ref{lem:local},
+\begin{align}
+ &\E_\Q\left[\theta\sum_e \xi_e\Tr\omega_\xi V_e
+             -\cD(\omega_\xi\mid R)\right]\nonumber\\
+ &\hspace{12mm}\ge\theta^2\sum_e\mathcal B_K(V_e;A_e,T_e)
+          -C_L m|\theta|^3+\cD(\Q\mid\mathrm{unif}) .\label{eq:cost}
+\end{align}
+The constant depends only on $L$.
+\end{lemma}
+\begin{proof}
+First,
+\begin{equation}\label{eq:cq}
+ a_\xi\cD(\sigma_\xi\mid R)\le
+ \Tr R X_\xi\log X_\xi-a_\xi\log a_\xi .
+\end{equation}
+For a direct proof diagonalize $X_\xi$ in a basis $e_j$ with eigenvalues $x'_j>0$. The pure density matrices proportional to $R^{1/2}e_j e_j^*R^{1/2}$ mix to $R$ with weights $r_j=e_j^* R e_j$ and to $\sigma_\xi$ with weights $r_j x'_j/a_\xi$. Use relative entropy monotonicity under preparation of the states from the classical labels. The logarithm of the product $X_\xi$ is the sum of the logarithms of its factors. Averaging \eqref{eq:cq} and using independence under the uniform sign law and the scalar Taylor estimate for $(1+x)\log(1+x)$ therefore gives
+\begin{equation}\label{eq:cost1}
+ \E_\Q\cD(\sigma_\xi\mid R)
+ \le \tfrac{\theta^2}{2}\sum_e\Tr R T_e^2+C m|\theta|^3-\cD(\Q\mid\mathrm{unif}) .
+\end{equation}
+
+Unitary conjugation preserves the state entropy, so the further gain in the trial, including its bond term, is
+\begin{equation*}
+ \E_\Q\Tr\sigma_\xi
+ \left(W_\xi^*\Big(K+\theta\sum_e\xi_e V_e\Big)W_\xi-K\right).
+\end{equation*}
+The parenthesis is the sum of single-proposal terms. Indeed $[K,A_e]$ is supported within the one extra layer and commutes with all other rotations. At proposal $e$ the Taylor expansion gives
+\begin{equation*}
+ \theta\xi_e (V_e+[K,A_e])
+ +\theta^2\big([V_e,A_e]+\tfrac12[[K,A_e],A_e]\big)
+ +O_{\op}(C_L|\theta|^3).
+\end{equation*}
+All higher commutators needed for the remainder are bounded starting at $[K,A_e]$ by Lemma~\ref{lem:local}. Now $\E_\Q \xi_e\sigma_\xi=\theta R^{1/2}T_e R^{1/2}$ and $\E_\Q \sigma_\xi=R$. Substituting these identities and \eqref{eq:cost1} proves \eqref{eq:cost}.
+\end{proof}
+
+\section{Returning to fair signs}\label{sec:fair}
+Let $\E_{\rm p}$ denote the proposal average. The following information bound uses only the number of previous signs. In particular it remains useful if most of the edges in a large block are far from any fixed site but jointly reveal information about that site.
+\begin{lemma}\label{lem:fair}
+Under \eqref{eq:info},
+\begin{equation}\label{eq:fair}
+ \E_{\rm p}\cD(\Q\mid\mathrm{unif})
+ \le C m\theta^2\left(\zeta^2+\frac{\bar b+(m+1)/N}{c}\right)
+\end{equation}
+for a numerical constant $C$.
+\end{lemma}
+\begin{proof}
+For the signs strictly before proposal $e$ write $z$ for the observed string. The posterior $\sigma_z$ and its probability $p_z$ use the same formulas as $\sigma_\xi,\Q(\xi)$ with the product restricted to those earlier factors. This follows by summing over later fair signs in $2^{-m}X_\xi$. These posteriors depend only on the earlier proposals. The conditional mean of $\xi_e$ under $\Q$ is $\theta\Tr\sigma_z T_e$. The relative entropy of a binary law of mean $w$ relative to fair signs is at most $w^2$ for $|w|\le1/2$. By the entropy chain rule it suffices to bound
+\begin{equation}\label{eq:goal}
+ \E_{\rm p}\sum_z p_z |\Tr\sigma_z T_e|^2 .
+\end{equation}
+For retained proposals replace $T_e$ by the full filter $T_e^0$ with norm error at most $\zeta$, using $|a+b|^2\le2|a|^2+2|b|^2$. Drop the separation and eligibility tests in the resulting nonnegative bound, still requiring distinct blocks. By Jensen's inequality in \eqref{eq:filter}, it suffices for any $t\in[-L,L]$ and component $\alpha$ to bound
+\begin{equation}\label{eq:pair}
+ \frac1{N^2}\sum_{l=1}^N\sum_{j\notin a(l)}
+ \sum_z p_z
+   \left|\Tr\sigma_z\alpha_t(Y_j^\alpha)\alpha_t(Y_l^\alpha)\right|^2 ,
+\end{equation}
+where $a(l)$ is the entire block containing $l$. Here the present endpoints are fresh uniform choices independent of $z$ and its state. No locality bound is needed for the full filter at this step.
+
+Fix $l$. In state $\sigma_z$ measure $\alpha_t(Y_l^\alpha)$ by the two effects $(\mathbf 1\pm\alpha_t(Y_l^\alpha))/2$ in $a(l)$, writing $d=\pm1$ for the result. These are positive because $\|Y_l^\alpha\|_{\op}\le1$. Discard that block, and write $\tau_{zd}$ for the conditional state on the other blocks, $p_{zd}$ for the joint probability. Its ensemble mean is exactly the product of the remaining $R_a$ since $\sum p_z\sigma_z=R$. By conditional Jensen,
+\begin{equation*}
+ \sum_z p_z\left|\Tr\sigma_z\alpha_t(Y_j^\alpha)\alpha_t(Y_l^\alpha)\right|^2
+ \le\sum_{z,d}p_{zd}\left|\Tr\tau_{zd}\alpha_t(Y_j^\alpha)\right|^2 .
+\end{equation*}
+Indeed the conditional signed expectation with the sign $d$ on the right before squaring gives the product expectation on the left.
+
+Conjugate the remaining ensemble by the backward time evolution, preserving the product mean. Apply \eqref{eq:info} to its marginal on each remaining block and sum. The sum of marginal relative entropies to the product factors is at most the relative entropy to their product by subadditivity of entropy. Averaged over the label, the latter is at most its Shannon entropy, bounded by $(m+1)\log 2$. Hence the sum over $j\notin a(l)$ is bounded by
+\begin{equation*}
+ c^{-1}\big(N\bar b+(m+1)\log 2\big).
+\end{equation*}
+Substitute into \eqref{eq:pair}, sum the three component bounds with Cauchy--Schwarz, and return to \eqref{eq:goal}. This proves \eqref{eq:fair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gain}]
+Write $Z_\xi$ for the difference of log traces in \eqref{eq:gain}. The Gibbs variational inequality gives
+\begin{equation*}
+ Z_\xi\ge \theta\sum_e \xi_e\Tr\omega_\xi V_e-\cD(\omega_\xi\mid R).
+\end{equation*}
+The tilted average is thus bounded below by Lemma~\ref{lem:cost}. At fixed proposals a change in one sign changes $Z_\xi$ by at most $6|\theta|$ by the operator norm bound. The bounded differences exponential moment inequality gives
+\begin{equation*}
+ \log\avg\exp\big(r(Z_\xi-\avg Z_\xi)\big)\le C r^2 m\theta^2 .
+\end{equation*}
+Testing relative entropy at $r>0$ and optimizing yields $\E_\Q Z_\xi-\avg Z_\xi\le C|\theta|\sqrt{m\cD(\Q\mid\mathrm{unif})}$. Combining Lemmas~\ref{lem:B}--\ref{lem:fair}, dropping the favorable relative entropy term and using Jensen over the proposals gives \eqref{eq:gain} with error coefficient
+\begin{equation}\label{eq:rate}
+ C/L^2+C_L(\zeta+|\theta|)
+ +C\left(\frac{\bar b+(m+1)/N}{c}\right)^{1/2}.
+\end{equation}
+Choose first $L$, then $\zeta,\theta_0$, then the radius by Lemma~\ref{lem:local} and the density cutoff. This proves the theorem.
+\end{proof}
+
+
+\section{Use at a comparison of block scores}\label{sec:application}
+We give the assumptions for this application separately. They are motivated by \textup{[\BookPlace{O008}{O008}, \BookPlace{O007}{O007}]}. They are not asserted for every pressure profile in the quantum model.
+
+For a block $a$ of $n_a$ sites consider one upper index $*$ and a distribution on lower indices $i$, with average denoted by a bar. Let $f_{i,a}(h)$ be the one-block pressure in a field $h=(h_j)_{j\in a}$ coupling to the spins $\bS_j$. At the upper index it is an ordinary log trace. The exponent at its enforcing field $h_{*,a}$ is $K_a$ as in \eqref{eq:graph}. At a lower index allow the ordinary log trace with a private bath and Gaussian increments at prescribed path masses, integrated successively by logarithmic Gaussian averages as in \textup{[\BookPlace{O008-s1}{O008}, Section 1]}. In particular we work first in finite dimension and with step paths. Constant normalizations are immaterial. For $s>0$ and symmetric matrices $M_i$ write
+\begin{equation}\label{eq:score}
+ k_i(a,z)=\inf_h\{ f_{i,a}(h)-h\cdot z\}
+                   -s\sum_{j\in a} z_j\topT M_i z_j .
+\end{equation}
+Use the same formula for $*$. All the displayed averages are assumed finite. At the original prescribed means $x$ assume the enforcing fields attain the infima and the scores are differentiable with the corresponding envelope derivatives. Thus in particular $\nabla_h f_{i,a}(h_{i,a})=x$ for each index.
+
+\begin{proposition}\label{prop:mean}
+Suppose the test for changes of the prescribed means on each block is
+\begin{equation}\label{eq:contact}
+ k_*(a,z)-\overline{k_i(a,z)}+\kappa |z|^2
+ \le k_*(a,x)-\overline{k_i(a,x)}+\kappa |x|^2+b_a
+\end{equation}
+at every interior $z$, where $|\cdot|$ uses all sites of the block. Suppose also
+\begin{equation}\label{eq:C}
+ C=s(\overline{M_i}-M_*)+\kappa\Id\succeq c\Id,\qquad c>0 .
+\end{equation}
+Then \eqref{eq:info} holds with these $c,b_a$. In particular, for exact comparisons satisfying the average susceptibility order in \textup{[\BookPlace{O007-t1.1}{O007}, Theorem 1.1]} and $\kappa>0$, one can take $c=\kappa$.
+\end{proposition}
+\begin{proof}
+Given a block state $\tau$ with means $z$, the Gibbs variational inequality tested at every field in the upper infimum gives
+\begin{equation*}
+ k_*(a,z)-k_*(a,x)\ge
+ -h_{*,a}\cdot(z-x)-\cD(\tau\mid R_a)
+ -s\sum_{j\in a}\big(z_j\topT M_* z_j-x_j\topT M_*x_j\big).
+\end{equation*}
+At each lower index use the old enforcing field as a trial in the new infimum. This gives the reverse bound with $h_{i,a},M_i$ and no entropy term. Insert the two bounds in \eqref{eq:contact} and average over an ensemble of $R_a$. All linear terms in $z-x$ cancel by the barycenter condition. The result gives \eqref{eq:info} by \eqref{eq:C}. For boundary means first mix each ensemble member with a fixed small proportion of $R_a$ and then take the limit by finite-dimensional continuity of entropy.
+\end{proof}
+
+\subsection{The sign required of the competing phases}
+We specify precisely how Theorem~\ref{thm:gain} would test a difference of slopes. Suppose first $b_a=0$ in \eqref{eq:contact} and differentiation there gives
+\begin{equation}\label{eq:field}
+ h_{*,a}-\overline{h_{i,a}}=2(I_{n_a}\otimes C)x .
+\end{equation}
+This follows by differentiating the left side at its interior maximum, assuming the derivative can be averaged, as in the fixed-field test of \textup{[\BookPlace{O007}{O007}]}. On the product of all blocks use the same lower index for the full product. For any added accessible exponent $J'$ let $p_i(J')$ be the change of the full pressure at the original enforcing fields. For example $p_*(J')=\log\Tr e^{K+J'}-\log\Tr e^K$. Suppose the comparison also applies to this product with $J'$ added and any new prescribed means, relative to the original sum of block scores including the $\kappa$ terms, with slack $b_{\rm prod}$. Then
+\begin{equation}\label{eq:fixed}
+ p_*(J')-\overline{p_i(J')}\le b_{\rm prod}.
+\end{equation}
+Indeed take the new means $z$ from the upper system at its original field, which still attains the infimum for these means by convexity. Use the old fields in the lower infima. Products at zero perturbation are additive, by the tensor product rule and independent Gaussian increments for all sites in each logarithmic step. The comparison then bounds the left side of \eqref{eq:fixed} plus $\sum_j(z_j-x_j)\topT C(z_j-x_j)$ by $b_{\rm prod}$, using \eqref{eq:field}. This proves the assertion. For the bond in \eqref{eq:UV}, subtracting the fixed means in the marks only adds one-site terms and a constant to a spin exchange interaction.
+
+For a retained pair, write $U_{i,e}=\partial_t^2 p_i(tV_e)|_{t=0}$, zero for discarded pairs. This uses a single link in the entire original product. We recall its exact evaluation. At a site $j$ take $C_{ij}$ to be the lower tilted mean of the kernel in \eqref{eq:UV} computed at the terminal state, retaining the original $x_j$. For a path mass $u$ let $v_{ij}(u)$ be the conditional expectation of the terminal spin mean minus $x_j$ given the field increments through $u$, and $Q_{ij}(u)=\E_i v_{ij}(u)v_{ij}(u)\topT$, using the tilted recursion of that index. Then
+\begin{equation}\label{eq:lowerU}
+ U_{i,e}=[C_{ij},C_{il}]-\int_0^1 Q_{ij}(u):Q_{il}(u)\dd u
+\end{equation}
+for endpoints $j,l$, where the colon means Frobenius inner product. Indeed a logarithmic Gaussian step of mass $u$ takes the tilted mean of the second derivative and adds $u$ times the conditional variance of the next first derivative. Starting at the terminal Duhamel square minus the squared mean, telescoping thus subtracts the mass integral of the squared conditional mean of $V_e$. Independence at zero coupling factors both the Duhamel and conditional terms between distinct blocks. This proves \eqref{eq:lowerU}, as in \textup{[\BookPlace{O008-t2.1}{O008}, Theorem 2.1]}. In particular $|U_{i,e}|\le18$.
+
+For clarity, the additional estimate one could use is
+\begin{equation}\label{eq:need}
+ \E\overline{p_i\left(\theta\sum_e\xi_e V_e\right)}
+ \le \tfrac{\theta^2}2 \E\sum_e\overline{U_{i,e}}+\eps m\theta^2 .
+\end{equation}
+In the presence of \eqref{eq:fixed} for these links, \eqref{eq:need} and Theorem~\ref{thm:gain} imply
+\begin{equation}\label{eq:slopes}
+ \frac1{2m}\E\sum_e (U_e-\overline{U_{i,e}})
+ \le 2\eps+\frac{b_{\rm prod}}{m\theta^2}.
+\end{equation}
+To relate this to the slope, define $P_i=N^{-1}\sum_j C_{ij}$, $r_i=N^{-1}\sum_j Q_{ij}$, $P_*=N^{-1}\sum_j C_j$, $r_*=0$, and $H_i=([P_i,P_i]-\int_0^1 |r_i(u)|^2\dd u)/2$, also for $*$. For completely independent endpoint sampling the bilinear expressions on the right in \eqref{eq:lowerU} and \eqref{eq:UV} average to $2H_i$ and $2H_*$ respectively. The expressions are used here even for endpoints in the same block, without interpreting those terms as derivatives. A union bound thus gives
+\begin{equation}\label{eq:remove}
+ H_*-\overline{H_i}\le 2\eps+\frac{b_{\rm prod}}{m\theta^2}
+   +C'\left(\max_a n_a/N+\delta_{\rm ex}+\frac{m}{N}\,\mathfrak b(D,2R_0+2)\right),
+\end{equation}
+where $\delta_{\rm ex}$ is the probability a fresh pair fails the extra eligibility condition and $\mathfrak b(D,r)=\sum_{k=0}^r (1+D)^k$. Indeed at most $2m$ balls are forbidden for either endpoint. The omitted expressions are uniformly bounded by the mark norms. This establishes the conditional reduction including its error terms.
+
+\subsection{Quantifiers and limitations}
+One can restrict the extra links to endpoints of degree strictly below a cap $D$. With average original degree at most $D_1$ this excludes at most $2D_1/D$ of proposals, and the new graph still has degree at most $D$. A comparison penalty $\eta$ per existing edge would charge at most $\eta m$ for this change. Thus in this lower estimate one can first fix $\theta$, then take $\eta$ small compared with $\theta^2$, then choose $D$ large compared with the resulting average degree bound, then take the density small at this fixed $D$. The strength cutoff in Theorem~\ref{thm:gain} is independent of $D$. An additional product slack $\delta N$ can be tolerated only when $\delta$ is small compared with $(m/N)\theta^2$. Taking many copies of the original product can make $\max_a n_a/N$ small and does not change the averages $P_i,r_i$.
+
+The preceding statements are implications at given block data. They do not assert that a maximum producing such data is attained. In particular, one must justify the enlarged test \eqref{eq:fixed} and any selection identities for its slopes. There is also no proof of \eqref{eq:need} here. A uniform upper Taylor bound for unrestricted exponents can fail by the example in \textup{[\BookPlace{O007-s2}{O007}, Section 2]}. In that example a second sector can dominate after the perturbation. The present lower construction uses only the upper density at zero perturbation. It has no corresponding argument preventing a lower phase from changing under the extensive perturbation. Inequality \eqref{eq:need} need only be proved at the comparison data, or replaced there by a bound with errors vanishing in the order of limits in \eqref{eq:remove}.
+
+
+\end{document}

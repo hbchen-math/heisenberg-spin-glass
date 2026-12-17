@@ -1,0 +1,206 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\newcommand{\Id}{I}
+\newcommand{\F}{\mathrm F}
+\newcommand{\Var}{\operatorname{Var}}
+\title[Row conditioning in the Heisenberg glass]{Negative moments at every temperature by successive observation of Gaussian rows}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T015}\par\smallskip
+{\raggedright\Large\bfseries Negative moments at every temperature by successive observation of Gaussian rows\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the common-bond Heisenberg glass we identify the quenched pressure by negative powers after observing finitely many blocks of Gaussian rows. A deterministic choice of the observed blocks is sufficient. The error after the volume limit is bounded by a constant times the absolute power divided by the number of steps, with an arbitrarily small extra quantization error. At speed proportional to volume, a lower deviation of any prescribed cost therefore requires atypical observations in an explicit finite list. The proof uses colored Gaussian polynomials and a trace budget for mutually orthogonal projections of the spin Gram matrix. There is no hypothesis on the total spin.
+\par\endgroup\smallskip
+
+
+\section{The representation}
+Use the Gaussian orthogonal ensemble $W=(G+G^\top)/\sqrt{2n}$, with all entries of $G$ independent standard normal. For any real symmetric $A$ put
+\[
+ X_g(A)=\log\Tr\exp\!\left(\frac g2\sum_{i,j} A_{ij}
+                   \sum_{a=1}^3\sigma_i^a\sigma_j^a\right),\qquad g=\beta/4.
+\]
+The extra diagonal contributes $3g\Tr A/2$, which for $W$ is centered Gaussian of bounded variance. Thus $n^{-1}\E X_g(W)\to P(g)$, the desired common-bond pressure by \textup{[\BookPlace{Ch04}{Chapter~4}]}. All powers below are applied to the ordinary trace, with the negative power written $-s$, $s>0$.
+
+Here is a finite recipe for deterministic matrices. Fix an integer $k\ge1$ and $\eta>0$. Start with a single color and let $V_0$ be the constants in $\R^n$, $V_{-1}=0$. Write $P_i$ for projection onto $V_i$ and $Q_i=P_i-P_{i-1}$. At step $i=0,\ldots,k-1$ choose an orthonormal basis matrix $U_i$ for the range of $Q_i$, of dimension $d_i$, using the existing ordered colors only. For example apply Gram--Schmidt to the projected color indicators in order, omitting dependent columns. The following refinement determines $V_{i+1}$.
+
+
+\begin{enumerate}
+ \item Choose finitely many atoms with positive weights in $\R^{d_i}$ whose probability law has quadratic Wasserstein distance $<\eta/(8k)$ to the standard Gaussian there. Subdividing a large cube and merging the tail suffices. Fix the choices independently of $n$ and use at least two atoms.
+ \item In each color split the sites in these proportions using deterministic rounding, and form $Z_i$ with the assigned atom as each row, divided by $\sqrt n$. Let $V_{i+1}$ be all vectors constant on each resulting child color. For fixed $k,\eta$ all colors have asymptotically positive proportions. Take $n$ sufficiently large throughout.
+ \item Set $B_i=(I-P_i)Z_i$ and define
+ \[
+ A_r=\sum_{i=0}^{r-1}(B_iU_i^\top+U_iB_i^\top),
+ \quad R_r=I-P_{r-1},\qquad 0\le r\le k .
+ \]
+\end{enumerate}
+Rows of $B_i$ are centered within the parent colors. Up to simultaneous permutation the choice of sites in each child is immaterial. For an independent copy $W'$ put
+\[
+ m_{r,n}(s)=-\frac1{sn}\log\E\exp\{-sX_g(A_r+R_rW'R_r)\}.
+\]
+In particular $m_{0,n}$ is the unconditioned negative moment pressure. The other levels keep a prescribed finite collection of rows and randomize the complementary block.
+
+\begin{theorem}\label{th:main}
+At every fixed finite $g\ge0$ and every $s>0$,
+\begin{equation}\label{eq:avg}
+ \limsup_{n\to\infty}
+ \left|\frac1k\sum_{r=0}^{k-1}m_{r,n}(s)-P(g)\right|
+ \le\frac{9s g^2}{2k}+\frac{3g}2\eta .
+\end{equation}
+The same upper bound holds for the maximum over these $k$ levels in place of the average. No convergence assumption for any one deformed model is used.
+\end{theorem}
+
+Thus, for example, choose $\eta=1/k$ and $s=\sqrt k$. Either inner limit superior or inner limit inferior followed by $k\to\infty$ gives the physical pressure. The cost of specifying the colors can grow extremely fast. The error here is in the number of observations after taking size limits. There is no bound on the error from finite size to infinite volume in this theorem.
+
+
+\section{The conditional variance estimate}
+Let $V$ be the span of the color indicators in a fixed finite partition with sizes at least $cn$ for $c>0$. Denote its orthogonal projection by $P$. Equip random matrix fields with the $L^2$ Frobenius inner product. We give the required extension of the leaf argument of \textup{[\BookPlace{O053}{O053}, \BookPlace{P105}{P105}]}. The constant on the first term below must be independent of the number and sizes of the colors.
+
+\begin{lemma}\label{lem:colors}
+Suppose $F(G)$ is smooth and invariant under simultaneous permutations of rows and columns preserving colors. Suppose
+\[
+ \nabla_G F=\frac{g}{\sqrt{2n}}\,T,\qquad T\succeq0,\qquad \Tr T\le3n
+\]
+pointwise. For a fixed integer $m\ge1$ one has
+\begin{equation}\label{eq:var}
+ \frac{\Var F}{n}
+ \le \frac{3g^2}{n}\E\Tr(PT)+\frac{9g^2}{2(m+1)}+o(1).
+\end{equation}
+The last term tends to zero for fixed $g,m,c$ and number of colors, uniformly in the remaining data.
+\end{lemma}
+\begin{proof}
+The squared gradient integrated over $G$ is at most $9g^2n/2$, so by the Hermite derivative identity the variance above degree $m$ is bounded by $9g^2 n/(2(m+1))$. At fixed positive degree through $m$ there are finitely many monomial orbits under the color permutations. These are directed multigraphs on colored vertices without isolated vertices, allowing loops. The monomials are products of orthonormal univariate Hermites, with degree in each entry given by its edge multiplicity. For an orbit $\mathcal O$ denote by $c_{\mathcal O}$ the coefficient of $F$ along its normalized sum. By invariance the individual coefficients are $c_{\mathcal O}/\sqrt{|\mathcal O|}$.
+
+If the graph has a leaf, choose an incident directed edge with one leaf distinguished, breaking ties on the abstract graph before averaging over all injective labelings. If no leaf exists choose an edge on an undirected cycle, allowing a loop and a pair of parallel or oppositely directed edges. Let $b$ be the multiplicity of its directed entry. Define the random matrix field $D_{\mathcal O}$ by averaging over labelings the matrix unit at that directed edge times the Hermite product with one copy removed, and multiplying by $\sqrt{|\mathcal O|/b}$. Then
+\[
+ \langle\nabla F,D_{\mathcal O}\rangle_{L^2}=c_{\mathcal O},
+ \qquad \|D_{\mathcal O}\|_{L^2}\le1 .
+\]
+Indeed for each monomial the possible distinguished entries appear with probabilities summing to one and the derivative coefficient is multiplied by $\sqrt b$. Different full monomials give disjoint supports in the basis of matrix units times Hermite products, since reinserting the distinguished entry recovers the monomial. Thus the $D_{\mathcal O}$ over all these degrees are mutually orthogonal.
+
+
+For a leaf in the row position, drop the condition that its label avoid the other labels, retaining the normalization. The resulting field has rows constant within each color. For a leaf in the column position the analogous assertion holds for columns. The change is $O(n^{-1/2})$ in $L^2$. Indeed if there are $v$ vertices the normalization per injection is $O(n^{-v/2})$ and at most $O(n^{v-1})$ added terms have a collision. Each matrix entry and remaining Hermite monomial have bounded multiplicity because all labels other than the ends of the chosen edge still occur. These bounds may depend on $m,c$. Therefore for the orthogonal projection
+\[
+ \Pi T=T-(I-P)T(I-P)
+\]
+the fields $D_{\mathcal O}$ of leaf graphs have $\|(I-\Pi)D_{\mathcal O}\|_{L^2}=o(1)$. Applying Bessel's inequality \emph{before} estimating the projected gradient gives
+\begin{align*}
+ \sum_{\mathcal O\ \mathrm{with\ leaf}} |c_{\mathcal O}|^2
+ &\le\|\Pi\nabla F\|_{L^2}^2+o(n)
+ \le\frac{g^2}n\E\Tr(PT^2)+o(n)
+ \le 3g^2\E\Tr(PT)+o(n).
+\end{align*}
+Both endpoints are allowed in the projection. This accounts for the factor two in the squared norm bound.
+
+For a graph without a leaf, the remaining graph has a path between the distinguished vertices if they are distinct, and no isolated vertices except possibly the vertex of a removed loop. Expand $\E\Tr((D_{\mathcal O}D_{\mathcal O}^\top)^2)$. There are four copies with endpoint labels $(i,j),(l,j),(l,h),(i,h)$. Each remaining directed entry must recur in another copy for a nonzero expectation. Every vertex label thus occurs at least twice, including an isolated marked vertex by the trace constraints. A loop forces a label in all four copies. For distinct endpoints, if there were $2v$ different labels each would occur exactly twice. Following the remaining path from $i$ to $j$ in the first copy forces each successive edge to recur in the fourth copy, contradicting the two occurrences of $j$ already in the first and second. With at most $2v-1$ free labels and normalization $O(n^{-2v})$ the expectation is $O(n^{-1})$. Thus $\E\|D_{\mathcal O}\|_{\op}=o(1)$ and $|c_{\mathcal O}|=o(\sqrt n)$ by the trace bound. Summing finitely many such estimates proves the result.
+\end{proof}
+
+\section{Successive rows and the trace budget}
+Use the same basis rule as in the recipe, but choose child colors using the observed matrix. At step $i$ observe
+\[
+ U_i^\top WU_i,\qquad Y_i=(I-P_i)W U_i .
+\]
+Within each parent assign its prescribed numbers of children to minimize $\|Y_i-(I-P_i)Z_i\|_{\F}$, with deterministic tie breaking. All the spaces up to $V_i$ are measurable before this observation. Let $\mathcal F_r$ record steps $i<r$. In the resulting site order define
+\[
+ \widehat A_r=W-R_r W R_r,\qquad
+ \mathcal E_r=\{\|\widehat A_j-A_j\|_{\op}\le\eta\text{ for }0\le j\le r\}.
+\]
+Here and below the recipe is transported to the observed color labels. The deterministic deformation in the resulting order is identical up to permutation to the original one. The events belong to $\mathcal F_r$.
+\begin{lemma}\label{lem:reveal}
+Conditionally on $\mathcal F_r$ the full matrix has the law of
+$\widehat A_r+R_rW'R_r$, and $\Prob(\mathcal E_k)\to1$.
+\end{lemma}
+\begin{proof}
+The conditional assertion follows by induction from the independent diagonal and rectangular blocks of an orthogonally invariant Gaussian ensemble on the residual space, using the basis chosen before the next observation. In particular the diagonal block of dimension $d_i$ tends to zero in operator norm, and $Y_i$ has the conditional law of $(I-P_i)$ times a matrix of independent $N(0,1/n)$ entries. Each parent has a diverging number of sites. Its empirical law of the unscaled independent rows converges in quadratic Wasserstein distance to the Gaussian law, by truncation and the law of large numbers. The rounded cloud of atoms converges to the prescribed discrete law. Quadratic transport of two clouds of the same size is a matching, by decomposition of a doubly stochastic matrix into permutations. Projection only decreases the cost. Thus with probability tending to one at every step $\|Y_i-B_i\|_{\F}\le\eta/(4k)$. Adding the diagonal blocks and both off-diagonal blocks over the finitely many observations proves the assertion.
+\end{proof}
+
+Let $f(A)$ be the matrix with entries $\sum_a\langle\sigma_i^a\sigma_j^a\rangle_A$ in the state defining $X_g(A)$. It is positive semidefinite by the Gram identity, has diagonal three, and gives the differential $g f/2$. In particular
+\begin{equation}\label{eq:Lip}
+ |X_g(A)-X_g(B)|\le (3gn/2)\|A-B\|_{\op}.
+\end{equation}
+At step $r$, condition on $\mathcal F_r$. Average
+\[
+ X_g(\widehat A_r+R_r\pi W'\pi^\top R_r)
+\]
+over permutation matrices $\pi$ preserving each color of $V_r$ and call the resulting function of $G'$ by $F_r$, with $W'=(G'+G'^\top)/\sqrt{2n}$. This is an average of log traces. It is convex, smooth and color invariant. Its conditional mean is exactly the conditional mean of the original log trace. On $\mathcal E_r$ it differs from $X_g(A_r+R_rW'R_r)$ by at most $3gn\eta/2$ pointwise, since $A_r$ is invariant under the permutations.
+
+
+Let $T_r$ be the matrix $T$ of Lemma~\ref{lem:colors} for this function. It is the average of $R_r\pi^\top f(\widehat A_r+R_r\pi W'\pi^\top R_r)\pi R_r$, so it satisfies the lemma and
+\[
+ \E_{G'}\Tr(P_r T_r)=\E[\Tr(Q_r f(W))\mid\mathcal F_r].
+\]
+In particular it is the \emph{original} Gram matrix that occurs after expectation. The successive projection spaces are random but orthogonal on each realization. Hence
+\[
+ \sum_{r=0}^{k-1}\E\Tr(Q_r f(W))\le3n.
+\]
+Using the variance lemma at each level, taking $n\to\infty$ first and then $m\to\infty$, gives
+\begin{equation}\label{eq:budget}
+ \limsup_n\frac1n\sum_{r=0}^{k-1}\E\Var_{G'} F_r\le9g^2.
+\end{equation}
+Rounding the Hamiltonian before taking the gradient would leave different Gibbs states in this sum and would not give the displayed trace budget.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For a smooth convex Lipschitz function $F$ of a standard Gaussian vector we use the inequality from \textup{[\BookPlace{P078-s4}{P078}, Section 4]}
+\[
+ \E F-\tfrac s2\Var F\le -s^{-1}\log\E e^{-sF}\le\E F .
+\]
+For completeness, for the measure with density proportional to $e^{-sF(W_1)}$ relative to Brownian law, the endpoint has the form $\widetilde W_1+\int_0^1 v_t\dd t$, with $\widetilde W$ Brownian under the new measure and entropy $\frac12\E_{\rm new}\int_0^1|v_t|^2\dd t$. Indeed the density martingale is the heat extension of the density at $W_t$, so its logarithmic gradient is bounded and is exactly the drift by Girsanov's theorem. Use the entropy identity for the log integral, linearize $F$ from below at $\widetilde W_1$, and complete the square against $\E_{\rm new}[\nabla F(\widetilde W_1)\mid\mathcal F_t^{\rm Br}]$ in the Brownian filtration of the construction. Its integrated mean square is $\Var F$ by the heat martingale representation, since future increments of $\widetilde W$ are independent of that filtration. The upper bound is Jensen's inequality.
+
+
+Apply this conditionally to $F_r$. The conditional mean divided by $n$ tends in $L^1$ to $P(g)$, by conditional expectation and the ordinary Lipschitz concentration estimate for the full pressure. On $\mathcal E_r$ the normalized negative moment differs from the deterministic $m_{r,n}(s)$ by at most $3g\eta/2$. Integrate only on this event and divide by its probability, which tends to one. For fixed $k$ the resulting bounds are
+\[
+ P(g)-\frac{3g\eta}2-\frac{s}{2n}\E\Var_{G'}F_r-o(1)
+ \le m_{r,n}(s)\le P(g)+\frac{3g\eta}2+o(1).
+\]
+Here the variance divided by $n$ is uniformly bounded by Gaussian Poincar\'e. Average and use \eqref{eq:budget}. The maximum is bounded below by the average and above by the same upper estimate.
+\end{proof}
+
+\section{A lower-tail consequence}
+\begin{corollary}\label{cor:tail}
+For every $a>0$, $s>0$ and the preceding observations,
+\[
+ \limsup_n\frac1n\log\Prob\left\{X_g(W)/n\le P(g)-a,\ \mathcal E_k\right\}
+ \le -sa+3sg\eta+\frac{9s^2g^2}{2k}.
+\]
+At $g>0$ and $\eta\le a/(6g)$ the right side optimized in $s$ is at most $-ka^2/(72g^2)$. The same holds for the exponent with the scalar diagonal term omitted.
+\end{corollary}
+\begin{proof}
+For each $n$ fix an index attaining the maximum of the deterministic $m_{r,n}(s)$. On $\mathcal E_r$ the actual conditional log trace, without permutation averaging, differs from the deterministic deformation in the same coordinates by at most $3gn\eta/2$, by \eqref{eq:Lip}. Use the exponential Markov bound conditionally on $\mathcal F_r$ and $\mathcal E_k\subseteq\mathcal E_r$, then apply Theorem~\ref{th:main}. For deleting the diagonal change $a$ by an arbitrarily small fixed amount, use the Gaussian tail at order $n$ of the trace and then let the change go to zero.
+\end{proof}
+
+For instance let $\nu_n$ be arbitrary laws absolutely continuous with respect to GOE with relative entropies at most $Bn$ for fixed $B$. If under $\nu_n$ every fixed finite observation event above still has probability tending to one, then
+\[
+ \nu_n\{X_g(W)/n\le P(g)-a\}\longrightarrow0 .
+\]
+Indeed the binary entropy bound on the intersection gives limiting upper probability at most $72Bg^2/(ka^2)$ for every $k$. The case $g=0$ is direct. In particular this conclusion requires no assumption about which spin sectors maximize. Conversely this argument alone does not imply a superexponential bound for the unconditional lower tail. A biased disorder law can spend entropy in the observed rows themselves.
+
+
+\end{document}

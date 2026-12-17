@@ -1,0 +1,523 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\title[A rotation estimate through $\beta=6$]{A four-point rotation estimate and the annealed Heisenberg pressure through $\beta=6$}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P155}\par\smallskip
+{\raggedright\Large\bfseries A four-point rotation estimate and the annealed Heisenberg pressure through $\beta=6$\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound the second variation in a real rotation of the one-spin thermal kernel by using the same autocorrelation in the estimates for disjoint, nested and alternating pairs of marks. A finite integer certificate proves a norm bound of $443/1000$ under a second spectral moment bound. It follows that all real zero-field solutions are scalar and strictly stable for $0<\beta\le6$. Under the real path selection hypotheses of the contact argument, the quenched pressure is therefore the scalar annealed maximum on this interval. For the pressure implication we give a comparison for partial static increments which avoids identifying the conserved algebra of an infinite bath.
+\par\endgroup\smallskip
+
+
+\section{Statement}\label{sec:intro}
+We use $S^a=\sigma^a/2$, where $\sigma^a$ are the Pauli matrices. Consider
+\begin{equation*}
+ p_N(\beta):=\frac1N\E\log\Tr\exp\left(\frac{\beta}{\sqrt N}\sum_{i<j}g_{ij}\sum_{a=1}^3 S_i^a S_j^a\right),
+ \qquad s:=\frac{\beta^2}{2},\qquad \lambda:=\frac{\beta^2}{16}.
+\end{equation*}
+There is one independent standard real Gaussian $g_{ij}$ per unordered pair. We use the ordinary trace.
+
+Let $\mathcal K$ consist of kernels $K:[0,1]\to\R^{3\times3}$ of the form
+\begin{equation}\label{eq:physical}
+ K(t)=\int_{[0,\infty)}k_\omega(t)\,b(\mathrm d\omega),
+ \qquad k_\omega(t):=\frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)}
+\end{equation}
+with $b$ a positive semidefinite real matrix measure of trace mass at most $3/4$. Put $\bar K:=\int_0^1K(t)\dd t$ and $\|K\|_2^2:=\int_0^1|K(t)|^2\dd t$ for the Frobenius norm $|\cdot|$. For a physical pair coefficient $A$, let $Z(A,z)$ be the ordered trace of one spin with Pauli field $z\cdot\boldsymbol\sigma$ and pair weight $A$ in spin units. More explicitly, integrate $n$ pairs of marks $S^a(t)S^b(u)$ with factor $A^{ab}((t-u)\bmod1)$ over the unit square for each pair. Sum the axes and take the ordinary trace in decreasing time order with factors $e^{l z\cdot\boldsymbol\sigma}$ in the gaps of lengths $l$. Sum over $n\ge0$ with coefficients $1/n!$. The normalized two-mark function at zero field is denoted $T(A)$, with the two extra marks $S^a(t),S^b(0)$. Define
+\begin{equation}\label{eq:annealed}
+ F(K):=\log Z(sK,0)-\tfrac s2\|K\|_2^2,\qquad
+ p_{\rm an}:=\max_{K\in\mathcal K} F(K).
+\end{equation}
+We call $K=T(sK)$ the zero-field equation. It has no overlap or random terminal field in its definition.
+
+\begin{theorem}\label{thm:rotation}
+For $0<\beta\le6$, every $K\in\mathcal K$ satisfying $K=T(sK)$ is scalar and $\beta\|\bar K\|_{\op}<1$. In particular, every maximizer in \eqref{eq:annealed} has these properties.
+\end{theorem}
+
+\begin{theorem}\label{thm:annealing}
+Assume the pressure and real selection inputs stated in Section~\ref{sec:contact}. Then, for $0\le\beta\le6$,
+\begin{equation}\label{eq:pressure6}
+ \lim_{N\to\infty}p_N(\beta)
+ =\max_{c\id_3\in\mathcal K}\left\{\log Z(sc\id_3,0)-\frac{3\beta^2}{4}\int_0^1 c(t)^2\dd t\right\}.
+\end{equation}
+At zero source and $0<\beta\le6$ every real selection satisfying those hypotheses has $D=0$ and the zero path.
+\end{theorem}
+
+The value at $\beta=0$ is $\log 2$. Theorem~\ref{thm:rotation} does not assume the pressure comparison or the existence of a limit of $p_N$. Theorem~\ref{thm:annealing} uses the path inputs, as did the interval $0\le\beta\le5.18$ in \textup{[\BookPlace{O004-s4}{O004}, Section~4]}. For a separate proof of \eqref{eq:pressure6} with no path hypotheses see Corollary~1.2 of \BookPlace{P217-t1.2}{P217}. It uses only Theorem~\ref{thm:rotation} and Lemma~\ref{lem:radial} below from this section. 
+
+\section{Physical trace estimates}\label{sec:auxiliary}
+
+It is convenient to use Pauli kernels $R=4K$. The coefficient of a Pauli pair is then $\lambda R/2$. We recall the auxiliary construction, including the moment estimate on the chord where the input kernel need not equal its response.
+
+\begin{lemma}\label{lem:moment}
+For every real physical $K$, $Z(sK,0)>0$, the one-spin mean is zero, and $T(sK)\in\mathcal K$ with $4T(sK)(0)=\id_3$. If $R:=4K$ satisfies $R(0)=\id_3$, then the normalized autocorrelation $d_P(t)$ for every Pauli mark $P=e\cdot\boldsymbol\sigma$, $|e|=1$, has a representation by \eqref{eq:physical} with probability measure $\mu_P$ and
+\begin{equation}\label{eq:moment}
+ \int\omega^2\,\mu_P(\mathrm d\omega)\le 8\lambda(1+\lambda).
+\end{equation}
+For a scalar solution $4K(t)=r(t)\id_3$, put $I_r:=\int_0^1 r(t)^2\dd t$ and let $\mu$ be the probability measure of $r$. We have
+\begin{equation}\label{eq:scalarmom}
+ \int\omega\tanh(\omega/2)\,\mu(\mathrm d\omega)=4\lambda I_r
+ \quad\text{and}\quad
+ \int\omega^2\,\mu(\mathrm d\omega)\le8\lambda+8\lambda^2 I_r^{3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Realization by finite systems.}
+For a finite sum $R=\sum_\alpha c_\alpha v_\alpha v_\alpha\topT k_{\omega_\alpha}$ take $l$ auxiliary qubits for each $\alpha$, with free exponent $\omega_\alpha\sigma^3/2$ on each. Denote the free sum by $G_0$. With superscripts on the auxiliary Pauli matrices and indices for their positions, put
+\begin{equation*}
+ Y:=\sum_{\alpha,j\le l}\sqrt{c_\alpha/l}\,v_\alpha\,\sigma^1_{\alpha,j},
+ \qquad G:=G_0+\sqrt\lambda\sum_{a=1}^3\sigma^aY_a .
+\end{equation*}
+The sum in $Y$ is over all modes and $1\le j\le l$ for each. The three $Y_a$ commute at equal times. Divide traces by the auxiliary free trace. At any fixed number of prescribed physical marks, the ordered expansion converges as $l\to\infty$ to the corresponding one-spin expansion. Indeed each auxiliary index must occur an even number of times, and at multiplicity two gives $k_{\omega_\alpha}$. Terms with repeated pairs on a common index are $O(1/l)$ at each fixed order. Pairing the occurrences leaves the factor $1/(2^n n!)$ for $2n$ integrated marks. With $j_0$ additional prescribed field marks $Y_a$, the degree $n$ terms are bounded in sum by $C^{n+j_0+1}(n+j_0-1)!!/n!$ for even $n+j_0$, by summing over pairings of equal indices and using Schatten H\"older in the free trace. Thus the same convergence holds for $j_0=1,2$. For a general measure first approximate by finite modes preserving its total matrix mass, by partitioning the frequency axis and decomposing each matrix weight. Dominated convergence in the ordered series gives the corresponding limits. This is the construction in \textup{[\BookPlace{O046-s4}{O046}, Section~4]} applied to one spin.
+
+Convexity in the interaction amplitude gives an unmarked normalized trace at least two, since the free first derivative is zero. Time reversal on the spin together with conjugation by the product of the auxiliary $\sigma^3$ matrices and complex conjugation in the auxiliary basis preserves $G$ and reverses all spin marks. Thus the one-spin expectations vanish and two-mark traces are real. For a finite density $\rho=e^G/\Tr e^G$ the autocorrelation is $\Tr \rho^{1-t} P\rho^t P$. In an eigenbasis with eigenvalues $p_i$ the measure at $|\log(p_i/p_j)|$ has weights $(p_i+p_j)|P_{ij}|^2/2$ summed over ordered pairs. Its mass is one by unitarity. Polarization gives a real positive semidefinite matrix measure by time reversal and the Pauli anticommutator. The measure passes to the limit by tightness as shown next. Uniqueness follows by continuation to the line $\Re t=1/2$ and uniqueness of the Fourier transform of the symmetrized measure divided by $\cosh(\omega/2)$.
+
+\smallskip
+\noindent\emph{Step 2. Moments with different input and output kernels.}
+Choose the first spin axis along $e$. Write $\langle\cdot\rangle$ for the Gibbs expectation at $G$. By the eigenbasis formula the two moments on the left of \eqref{eq:scalarmom} in a finite realization are
+\begin{align*}
+ \langle G-PGP\rangle&=2\sqrt\lambda\sum_{j=2}^3\langle\sigma^jY_j\rangle ,\\
+ \langle[G,P]^*[G,P]\rangle&=4\lambda\sum_{j=2}^3\langle Y_j^2\rangle .
+\end{align*}
+The commutation of the $Y_j$ and the anticommutation of the Pauli matrices cancel the cross terms. Let $R':=4T(sK)$ be the output. With $*$ denoting matrix convolution on the circle, pairing the extra marks as in Step 1 gives
+\begin{equation}\label{eq:wick}
+ \lim\langle\sigma^jY_j\rangle=\sqrt\lambda\,(R*R')_{jj}(0),\qquad
+ \lim\langle Y_j^2\rangle=R_{jj}(0)+\lambda(R*R'*R)_{jj}(0).
+\end{equation}
+Indeed each extra mark pairs with an integrated field, leaving the corresponding spin mark at its time. The direct pairing of two extra marks gives the first term in the second formula. The remaining integral has integrand $\sum_{a,c}R_{ja}(-u)R'_{ac}(u-v)R_{cj}(v)$. The normalized marked traces are bounded in modulus by one, so this calculation already gives a uniform second moment bound at bounded total mass. It proves tightness in Step 1 and passes the first moment by uniform integrability. The second moment passes as an upper bound by lower semicontinuity.
+
+For $R(0)=\id_3$ each Fourier coefficient of $R$ and $R'$ is positive semidefinite and their respective sums over $\mathbb Z$ are $\id_3$. Indeed the coefficient at $n$ of $k_\omega$ is $2\omega\tanh(\omega/2)/(\omega^2+4\pi^2 n^2)$ for $\omega>0$, and the zero-frequency mode is the constant one. The coefficients sum to one by the continuous Fourier series for each finite $\omega$. Thus
+\begin{equation*}
+ (R*R'*R)(0)=\sum_n\wh R(n)\wh R'(n)\wh R(n)
+ \preceq\sum_n\wh R(n)^2\preceq\id_3 .
+\end{equation*}
+This proves \eqref{eq:moment}. In the scalar fixed-point case the first convolution in \eqref{eq:wick} is $I_r\id_3$ and the second is $\sum_n\wh r(n)^3\id_3\preceq I_r^{3/2}\id_3$ by Parseval. This proves \eqref{eq:scalarmom}.
+\end{proof}
+
+\section{A common autocorrelation for four marks}\label{sec:common}
+
+First work in any finite system with a distinguished qubit and a faithful density $\rho$. A normalized cyclic trace of Pauli marks with gaps $t_j\ge0$ of sum one is $\Tr\prod_j(P_j\rho^{t_j})$. Its modulus is at most one by Schatten H\"older. For each short separation $0<u<1/2$ choose two Pauli matrices $P_u,Q_u$ along measurable orthogonal unit axes. Use a signed pair with marks $P_u,P_u$ of coefficient $1/2$ and $Q_u,Q_u$ of coefficient $-1/2$. Take two such pairs with independent uniform starting points on the time circle and short lengths $u,v$. Write $F_4(u,v)$ for the average of the real part of the cyclic trace including these coefficients. Denote by
+\begin{equation}\label{eq:du}
+ d_u(t):=\tfrac12\Tr\rho^{1-t}(P_u\rho^t P_u+Q_u\rho^t Q_u)
+ \quad\text{and}\quad D_u(t):=1-d_u(t)
+\end{equation}
+the common autocorrelation and deficit for the frame at $u$. In particular the subscript fixes the axes while the argument varies. Put
+\begin{equation}\label{eq:AB}
+ A(u):=d_u(2u)-d_u(u)^2,\qquad
+ B(u):=\min\{1,2^{2u}(1-u)D_u(u)/u\}.
+\end{equation}
+For $0\le w\le u\wedge v$ put $c:=\min(1/4,u-w,1-u-v+w)$. Fix $r_0:=4/5$, and define
+\begin{equation}\label{eq:C}
+ C(u,v):=2r_0^{v-1/2}\int_0^{u\wedge v}
+ \left(\tfrac12 d_u(2c)+v d_u(w/v)+(1/2-v)r_0\right)\dd w .
+\end{equation}
+This term uses the frame at $u$ only.
+
+\begin{proposition}\label{prop:four}
+For $u\ge v$ in $(0,1/2)$ we have
+\begin{equation}\label{eq:four}
+ F_4(u,v)\le (1-u-v)\sqrt{A(u)A(v)}
+ +(u-v)2^{v-u-1}\sqrt{B(u)}+\sqrt{C(u,v)C(v,u)} .
+\end{equation}
+The bound for $u<v$ follows by symmetry. The same assertion holds for limits of the finite realizations in Lemma~\ref{lem:moment}.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Disjoint arcs.}
+Write $D^{(u)}_t:=(P_u\rho^tP_u-Q_u\rho^tQ_u)/2$. On an arc with no other marks this is the signed operator between the endpoints, also when we use the complementary arc. The probability of disjoint short arcs is $1-u-v$. Given disjointness the intervening gaps divide this length in uniform proportions $a,1-a$. The resulting trace is the Hilbert--Schmidt pairing of
+\begin{equation*}
+ V_u(a):=\rho^{a(1/2-u)}D^{(u)}_u\rho^{(1-a)(1/2-u)}
+ \quad\text{and}\quad V_v(a).
+\end{equation*}
+The order of the two intervening gaps can be reversed by replacing $a$ by $1-a$. For a single $P=P_u$ the squared norm of $\rho^{a(1/2-u)}P\rho^uP\rho^{(1-a)(1/2-u)}$ is at most $d_P(2u)$, by the weighted arithmetic-geometric mean on the two eigenvalues of $\rho$ in the entry sum and Hermiticity of $P\rho^uP$. The same holds for $Q_u$. Their half-sum has component $d_u(u)$ along the unit vector $\rho^{1/2}$. By the parallelogram identity $\|V_u(a)\|_2^2\le A(u)$. Cauchy--Schwarz gives the first term of \eqref{eq:four}.
+
+\smallskip
+\noindent\emph{Step 2. A bound for the long arc.}
+Use $\|\cdot\|_p$ for Schatten norms. For positive density matrices $X,Y$, $0<u\le1/2$, we claim
+\begin{equation}\label{eq:power}
+ \|X^{1-u}-Y^{1-u}\|_{1/(1-u)}
+ \le 2(1-u)\|\sqrt X-\sqrt Y\|_2.
+\end{equation}
+In the left and right eigenbases with eigenvalues $x_i,y_j$, the divided difference of the first pair of powers by the square roots is at most
+$2(1-u)((x_i+y_j)/2)^{1/2-u}$.
+Indeed integrate the derivative of $t^{2(1-u)}$ between the two square roots, use concavity of $t^{1-2u}$, and bound the arithmetic mean of the square roots by their quadratic mean. Cauchy--Schwarz against a dual matrix $Z$ reduces the claim to
+\begin{equation*}
+ \sum_{ij}((x_i+y_j)/2)^{1-2u}|Z_{ij}|^2\le\|Z\|_{1/u}^2 .
+\end{equation*}
+At exponent zero the sum is the Hilbert--Schmidt norm squared and at exponent one it is bounded by $\|Z\|_{\op}^2$, by summing rows and columns. For completeness normalize $\|Z\|_{1/u}=1$, use polar decomposition $Z=U|Z|$ and interpolate the matrix entries
+$((x_i+y_j)/2)^{z/2}(U|Z|^{(1-z)/(2u)})_{ij}$
+on $0\le\Re z\le1$ in Hilbert--Schmidt norm, using zero on the null space. The norm is at most one on both boundary lines by these two estimates. The three-lines theorem applied against any fixed unit vector gives the assertion at $z=1-2u$. This proves \eqref{eq:power}.
+
+Put $P=P_u$, $Q=Q_u$, $R=\mathrm iPQ$. At lag $1/2$ the conjugations by $P,Q$ are commuting orthogonal involutions on the Hilbert--Schmidt space with product conjugation by $R$. On their four joint eigenspaces, $\id-\operatorname{Ad}_R\preceq(\id-\operatorname{Ad}_P)+(\id-\operatorname{Ad}_Q)$. Testing on $\sqrt\rho$ gives
+$1-d_R(1/2)\le2D_u(1/2)$.
+Apply \eqref{eq:power} to $X=P\rho P$, $Y=Q\rho Q$. Since $\|\sqrt X-\sqrt Y\|_2^2=2(1-d_R(1/2))$, we obtain
+\begin{equation}\label{eq:nested}
+ \|D^{(u)}_{1-u}\|_{1/(1-u)}^2
+ \le4(1-u)^2D_u(1/2)\le(1-u)D_u(u)/u .
+\end{equation}
+The last inequality follows from $1-k_\omega(u)\ge4u(1-u)(1-k_\omega(1/2))$ by the power series of $\cosh$, and then integration. Only lag $1/2$ was used in the Hilbert--Schmidt projection.
+
+For $0<t<1$, also $\|D^{(u)}_t\|_{1/t}\le2^{t-1}$. Indeed the positive eigenvalues of a difference of two positive matrices are bounded in order by those of the first matrix, and the negative ones in modulus by those of the second. Each conjugate of $\rho^t$ has Schatten $1/t$ norm one. Combining with \eqref{eq:nested} bounds the long arc by $2^{-u}\sqrt{B(u)}$. The shorter arc of length $v$ lies in the longer arc of length $u$ with probability $u-v$. Use the complement of the latter and the empty short arc of length $v$, and apply Schatten H\"older to these two operators and the remaining powers of $\rho$. This gives the second term of \eqref{eq:four}.
+
+\smallskip
+\noindent\emph{Step 3. Alternating marks.}
+The two remaining ranges have equal real integrals by reversal of the circle and Hermiticity. For one range the four gaps in cyclic order after marks of the first, second, first and second pair are
+\begin{equation*}
+ a:=u-w,\qquad w,\qquad v-w,\qquad b:=1-u-v+w,\qquad 0<w<u\wedge v .
+\end{equation*}
+Fix a choice $P$ from the first pair and a choice $Q$ from the second. The same $P$ occurs at the first and third marks. Since $a+b=1-v\ge1/2$, choose $a'\le a,b'\le b$ nonnegative with $a'+b'=1/2$ and $\min(a',b')=c$. In the product
+$\Tr(\rho^b P\rho^a Q\rho^w P\rho^{v-w}Q)$
+use Hilbert--Schmidt norm on $\rho^{b'}P\rho^{a'}$, Schatten $1/v$ norm on $\rho^wP\rho^{v-w}$ and H\"older on the remaining factors. The modulus is bounded by
+\begin{equation*}
+ d_P(2c)^{1/2}\,d_P(w/v)^v .
+\end{equation*}
+In fact the first factor is the indicated norm. For the other, interpolate $T(z)=\rho^{zw/(2v)}P\rho^{z(v-w)/(2v)}$ between operator norm one on the left and Hilbert--Schmidt norm $d_P(w/v)^{1/2}$ on the right. The three-lines estimate at $2v$ for the Schatten $1/v$ norm follows also by testing against $D^{1-z/2}U^*$ with $T(2v)=U|T(2v)|$ and $D=|T(2v)|^{1/v}/\Tr|T(2v)|^{1/v}$.
+
+For $X,Y\ge0$, weighted arithmetic-geometric means give
+$X^{1/2}Y^v\le r_0^{v-1/2}(X/2+vY+(1/2-v)r_0)$.
+Average over the two choices in each pair, taking absolute values of their coefficients. The integral over both crossing ranges is at most $C(u,v)$ and, by the same argument interchanging the pairs, at most $C(v,u)$. Its upper bound by the geometric mean gives \eqref{eq:four}. All the estimates use finite normalized traces and pass to the limits in Lemma~\ref{lem:moment} by dominated convergence.
+\end{proof}
+
+
+\section{An integer certificate for the four-point bound}\label{sec:integer}
+
+\begin{proposition}\label{prop:certificate}
+Suppose the functions $d_u$ in \eqref{eq:du} are mixtures of $k_\omega$ with probability measures of second moment at most $117/2$. Then for every nonnegative $g\in L^2[0,1]$,
+\begin{equation}\label{eq:operator}
+ \int_0^1\int_0^1g(x)g(y)F_4(x/2,y/2)\dd x\dd y
+ \le \tfrac{443}{1000}\int_0^1g(x)^2\dd x .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We reduce the proof to finitely many rational operations. The file \texttt{rotation\_weights.txt} contains the data. The program \texttt{verify\_rotation\_bound.py} implements the bounds below. Neither a quadrature assumption nor an accuracy assumption on the weights is needed.
+
+\smallskip
+\noindent\emph{Step 1. Row estimates.}
+Write $x=2u$, $y=2v$. For each fixed row $x$ use $d=d_{x/2}$ and $D=1-d$. Let $z:=\min(x,y)$ and set
+\begin{align*}
+ I_d(t)&:=\int_0^t d(a)\dd a, \qquad T_d(t):=I_d(t\wedge\tfrac12)-(t\wedge\tfrac12)d(1/2),\\
+ J_d(x,y)&:=zd(1/2)+T_d(x)-T_d(x-z)+T_d(2-x-y+z)-T_d(2-x-y).
+\end{align*}
+Then $C(x/2,y/2)$ in \eqref{eq:C} equals
+\begin{equation}\label{eq:cross}
+ C_d(x,y):=\tfrac12 r_0^{(y-1)/2}\left(r_0(1-y)z+J_d(x,y)+y^2 I_d(z/y)\right)
+\end{equation}
+with the continuous convention at $y=0$. In fact, after the substitution $a=2w$, the first autocorrelation is $d(\min(1/2,x-a,2-x-y+a))$. The last two arguments sum to $2-y\ge1$. At most one of them is below $1/2$, giving the formula for $J_d$ after integration.
+
+For $t\in[-1,1]$ let $N(t):=\max(0,t)2^{-t/2}/4$. Take four positive continuous weights $w_d,w_s,w_l,w_c$ on $[0,1]$, where the subscript $d$ on $w_d$ denotes disjoint arcs. Write
+\begin{align*}
+ d_0(x)&:=\frac{\int_0^1(1-(x+y)/2)w_d(y)\dd y}{w_d(x)},&
+ e(x)&:=\frac{\int_0^1N(x-y)w_s(y)\dd y}{w_l(x)},\\
+ f(x)&:=\frac{\int_0^1N(y-x)w_l(y)\dd y}{w_s(x)},&
+ L_d(x)&:=\int_0^1 C_d(x,y)w_c(y)\dd y .
+\end{align*}
+The left side of \eqref{eq:operator} is bounded by the integral of $g(x)^2$ times
+\begin{equation}\label{eq:row}
+ d_0(x)A(x/2)+e(x)B(x/2)+f(x)+L_d(x)/w_c(x).
+\end{equation}
+Indeed, for disjoint arcs apply $2ab\le a^2+b^2$ with $a=g(x)\sqrt{A(x/2)w_d(y)/w_d(x)}$ and the transposed choice for $b$. For nested arcs use both orders together on $x>y$, with $a=g(x)\sqrt{B(x/2)w_s(y)/w_l(x)}$ and $b=g(y)\sqrt{w_l(x)/w_s(y)}$. For alternating marks use $a=g(x)\sqrt{C_d(x,y)w_c(y)/w_c(x)}$ and its transpose, with the frame for $b$ taken at $y/2$. These give \eqref{eq:row} by Proposition~\ref{prop:four}. It suffices to bound this expression uniformly in $x$ and in the probability measure of $d$. We can thus \emph{keep $d$ fixed throughout interpolation in both variables}, even for measurable choices of the two axes.
+
+\smallskip
+\noindent\emph{Step 2. A discrete moment constraint.}
+For even $j\ge0$ put
+\begin{equation}\label{eq:polys}
+ d_j^*(t):=\frac{(3-2t)^j+(1+2t)^j}{3^j+1}
+ \quad\text{and}\quad
+ a_j:=\frac{4j(j-1)(3^{j-2}+1)}{3^j+1}.
+\end{equation}
+There are probabilities $p_j$ such that $d=\sum_j p_j d_j^*$ and $\sum_j p_j a_j\le117/2$. Indeed multiply both parts of the quotient $k_\omega$ by $\cosh\omega$ and expand the product of the two hyperbolic cosines. For $r=\omega/2$ the coefficient of $d_j^*$ is $(3^j+1)r^j/(2j!\cosh r\cosh(2r))$. The sum is one by evaluation at zero. For each finite $\omega$, differentiating the entire series twice at zero gives $\omega^2$ as the weighted sum of the $a_j$. Integrate the two nonnegative sums against the spectral measure. Also, $d_j^*(t)$ is decreasing in $j$ on $[0,1]$ in the weak sense. For $b=|1-2t|$, the ratio of successive numerators at integer powers $j+1,j$ equals $2+b\tanh(j\operatorname{arctanh}(b/2))$. This is increasing in $b$, so it is at most its value for the denominator, at $b=1$.
+
+\smallskip
+\noindent\emph{Step 3. Interpolation of the numerators.}
+Use the grid of step $h=1/n$, $n=256$. The four weights are linear on each grid interval, with values in $(0,1]$ as given by columns one to four of the data file divided by $10^7$. For a grid function $v$ denote its linear interpolant by $[v]$. If $\eta_i$ is the hat function at $i/n$, write $H_i(w):=\int_0^1\eta_i w$. For the linear weights this is $(w_{i-1}+4w_i+w_{i+1})/(6n)$ at an interior knot. At an endpoint use twice that endpoint value plus its neighbor, divided by $6n$. Denote by $\mathcal I(G,w)$ the affine interpolation in $x$ of the knot values $\sum_iG(x,i/n)H_i(w)$.
+
+The numerator of $d_0$ is given exactly by $\mathcal I(1-(x+y)/2,w_d)$. The numerators of $e,f$ are bounded above by $\mathcal I(N(x-y),w_s)+h^2/4$ and $\mathcal I(N(y-x),w_l)+h^2/4$, respectively. Indeed $N''\ge-1$ in the sense of distributions, by differentiation off zero and the upward derivative jump. A function with second derivative at least $-b$ is bounded above by its chord plus $bh^2/8$ on each interval, by adding a quadratic. Use this first in one variable and then the other.
+
+For the crossing term we claim that
+\begin{equation}\label{eq:interperror}
+ L_d(x)\le\mathcal I(C_d,w_c)(x)+5h^2 .
+\end{equation}
+The moment assumption gives $0\le d\le1$, $|d'|\le\sqrt{117/2}<8$ and $0\le d''\le117/2$. In either variable separately off the diagonal $x=y$, $J_d$ has first derivative bounded in modulus by $5$ and second derivative bounded below by $-16$. In fact $T_d$ is concave with first derivative between zero and one and second derivative between $-8$ and zero, and its affine arguments have slopes of modulus at most one. For $H:=y^2 I_d(z/y)$ on $x<y$, writing $t=x/y$, we have
+\begin{equation*}
+ H_{xx}=d'(t)
+ \quad\text{and}\quad H_{yy}=2I_d(t)-2td(t)+t^2d'(t).
+\end{equation*}
+On $x>y$ we have $H=y^2I_d(1)$. Thus in both regions the first derivatives of $H$ are bounded by $3$ in modulus and the pure second derivatives by $-10$ from below. The bracket in \eqref{eq:cross} is nonnegative with first derivatives bounded by $10$ in modulus and pure second derivatives at least $-28$. Its prefactor is bounded by $.56$, with first derivative of modulus at most $.064$ and nonnegative second derivative. It follows that $C_d$ has pure second derivatives at least $-18$ off the diagonal. Across the diagonal either first derivative can jump down by at most $1.12$. This follows by differentiating in the upper integration limit $z$ with $x,y$ fixed. The corresponding derivative of \eqref{eq:cross} is at most $.56(r_0(1-y)+1+y)\le1.12$.
+
+For the integral in $y$, the distributional second derivative of $L_d$ in $x$ is therefore at least $-18\int w_c-1.12w_c(x)\ge-20$. Its chord interpolation costs at most $20h^2/8$. At a knot in $x$, interpolation in $y$ costs at most $18h^2/8$ since the diagonal is then a knot in $y$ as well. This proves \eqref{eq:interperror}. Here the error is for the mixture $d$, as are the derivative bounds.
+
+\smallskip
+\noindent\emph{Step 4. Each subinterval gives a finite linear problem.}
+Subdivide each grid interval into $48$ equal parts. On each such part $[l,r]$, bound $d_0$ between $d_-$ and $d_+$, and bound $e,f$ from above by $e_+,f_+$, using the numerator bounds just proved. Each ratio of affine functions with positive denominator has its extrema at endpoints. Choose $q_*,r_*\in[0,1]$ from the last two columns of the table by linear interpolation at the midpoint and rounding down to a multiple of $10^{-11}$. We have $r_*=0$ on the first part. Use
+\begin{align*}
+ A(x/2)&\le q_*^2+2(1-q_*)D(x/2)-D(x),\\
+ B(x/2)&\le1-r_*+r_* (2-x)2^x D(x/2)/x .
+\end{align*}
+The first bound follows by subtracting $(D(x/2)-q_*)^2$ from the right side to recover $A(x/2)$. The second bounds the minimum by a convex combination. Since $(2-x)2^x/x$ is decreasing on $(0,1]$, put
+\begin{equation*}
+ b_*:=2(1-q_*)d_++r_*e_+(2-l)2^l/l,\qquad
+ a_*:=d_+q_*^2+(1-r_*)e_++f_++117 b_* h^2/64 ,
+\end{equation*}
+omitting the term with $1/l$ when $l=0$. In \eqref{eq:row} the coefficient of $D(x/2)$ is bounded above by $b_*$, and that of $D(x)$ by $-d_-$. Concavity of $D$ bounds $D(x)$ from below by its interpolant. Apply the chord bound from Step 3 to $D(x/2)$ with $b=117/8$. This accounts for the last term of $a_*$.
+
+Let $D_j^*:=1-d_j^*$. Group even degrees $j=0,2,\ldots,96$ separately. For larger degrees start with $k=96$, use the group $(k,k']$ for $k'=2\lfloor .56k\rfloor$, and replace $k$ by $k'$ until $k\ge3000$. Use $(k,\infty)$ as the final group. For a singleton take $k=k'=j$. Each group $G$ is assigned the column
+\begin{align}
+ v_G&:=\max_{x\in\{l,r\}}\left(b_*[D_{k'}^*(\cdot/2)](x)-d_-[D_k^*](x)\right)\nonumber\\
+ &\qquad+\max_{x\in\{l,r\}}\frac{\mathcal I(C_{d_{k\wedge96}^*},w_c)(x)+5h^2}{w_c(x)} .\label{eq:column}
+\end{align}
+Use $D_\infty^*=1$ here. By Step 2 the deficits increase with degree while the crossings decrease, by the original positive integral \eqref{eq:C}. Step 3, linearity in the probability mixture, and affine interpolation thus give \eqref{eq:row} at most $a_*+\sum_G p(G)v_G$, where $p(G)=\sum_{j\in G}p_j$. In particular the two error allowances in \eqref{eq:column} and $a_*$ are used only once.
+
+Assign each group a lower cost $c_G$ given by $a_j$ for a singleton and $4k(k-1)/9$ otherwise, rounded down to a multiple of $10^{-6}$. This is a lower bound by \eqref{eq:polys}. The probability vector lies in $\sum_G p(G)c_G\le117/2$. At a vertex of this finite polytope either a single feasible group has probability one, or two groups of costs $c_1\le117/2<c_2$ have second probability $(117/2-c_1)/(c_2-c_1)$ and first probability its complement. Indeed, three positive entries admit a nonzero perturbation preserving both linear equalities, and with slack in the constraint two positive entries admit a perturbation of sum zero. It suffices to test the displayed upper bound at the listed vertices.
+
+\smallskip
+\noindent\emph{Step 5. Integer evaluation.}
+For clarity, the verifier uses for $0\le t\le1$ the upper bounds below.
+\begin{align*}
+ 2^{-t/2}&\le\sum_{j=0}^4(-.3465t)^j/j!,\\
+ (5/4)^{t/2}&\le1+.11158t+.00650t^2,\\
+ 2^t&\le\sum_{j=0}^4(.694t)^j/j!+(.694t)^5/106 .
+\end{align*}
+For $z=(a-1)/(a+1)$ use the series $\frac12\log a=\sum_{j\ge0}z^{2j+1}/(2j+1)$. Keeping five terms with a geometric tail gives $.693<\log 2<.694$ and $\frac12\log(5/4)<.11158$. For the first exponential use Taylor's remainder with its sign. For the other two, majorize the tails from degrees two and five by geometric series of ratios $.11158/3$ and $.694/6$.
+
+The routines \texttt{correlation} and \texttt{primitive} floor $10^{11}$ times \eqref{eq:polys} and its integral from zero, respectively. A unit added to either floor gives an upper bound in the same units. With $p=j+1$ the integral at $t$ has numerator $3^p-1-(3-2t)^p+(1+2t)^p$ and denominator $2p(3^j+1)$. The routine \texttt{crossed} evaluates \eqref{eq:cross} and the hat sums with these bounds, using the upper bound for $T_d$ in positive terms and the lower bound in negative terms. The routine \texttt{other\_integrals} uses the same hat sums for disjoint and nested arcs. The errors of Step 3 are added to the knot numerators. The remaining arithmetic uses integer products and quotients, taking ceilings for upper bounds and floors for lower bounds in units of $10^{-11}$ unless evaluating the costs. The lower deficit is clipped at zero \emph{at knots} before interpolation. The input tests check both positivity of the weights and all bounds imposed on the table. The finite evaluation is reproduced with \texttt{python3 verify\_rotation\_bound.py} alongside its data. The counts and maximum are
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Subintervals & $12\,288$\\
+Degree groups & $82$\\
+Feasible singletons per subinterval & $6$\\
+Two-group tests per subinterval & $456$\\
+Largest upper bound & $44\,226\,736\,275/10^{11}$\\
+Subinterval attaining it, counted from zero & $1611$\\
+\hline
+\end{tabular}
+\end{center}
+This is less than $443/1000$. This proves the uniform bound on \eqref{eq:row} and hence \eqref{eq:operator}.
+\end{proof}
+
+
+\section{Rotation of a zero-field solution}\label{sec:rotation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rotation}]
+\emph{Step 1. Stationarity and a chord.}
+The set $\mathcal K$ is compact in $L^2$. Indeed the map $\omega\mapsto k_\omega$ extends continuously in $L^2$ to the one-point compactification with $k_\infty=0$, by dominated convergence. Take a weakly convergent subsequence of the matrix measures there and approximate this continuous $L^2$-valued map uniformly by finite sums of continuous functions times fixed vectors. Any mass at infinity can be discarded. This proves compactness. The ordered trace series and its derivatives converge locally uniformly in the pair coefficient for the $L^1$ norm by summing absolute values. In particular $F$ has a maximum. By inserting a pair in the ordered expansion, its derivative on a real physical segment in direction $H$ is $s\langle T(sK)-K,H\rangle_{L^2}$. Since $T(sK)\in\mathcal K$, testing towards $T(sK)$ shows that every maximizer solves the zero-field equation.
+
+Now fix any solution $K$. For a rotation $O$ through $\pi$ about an arbitrary axis, $OKO\topT$ is also a solution by conjugation of the spin. Put $L:=OKO\topT-K$ and $K_a:=K+aL$, $0\le a\le1$. Both endpoint derivatives of $F(K_a)$ vanish. The input satisfies $4K_a(0)=\id_3$ along the chord. In the splitting of $\R^3$ into the axis and its orthogonal plane, $L(t)$ has zero diagonal blocks. Thus its eigenvalues are $|L(t)|/\sqrt2,-|L(t)|/\sqrt2,0$. Choose orthonormal axes for the first two eigenvalues measurably, with any frame at a zero. For instance when the vector in the off-diagonal block is nonzero use the normalized sum and difference of the rotation axis and that unit vector.
+
+\smallskip
+\noindent\emph{Step 2. Two marked pairs.}
+The extra pair for $L(t)$ is $|L(t)|/\sqrt8$ times the signed pair in Section~\ref{sec:common}, since $S^a=\sigma^a/2$. The lag and the starting point are independent uniform variables on the circle. The two lags $u,1-u$ give the same average for a signed pair, since each summand uses equal marks and $L$ is symmetric under time reversal. Thus the short lag is distributed as $x/2$ for $x$ uniform on $[0,1]$. Write $g(x):=|L(x/2)|$. In the logarithmic second derivative, the subtracted square of the first normalized insertion is nonnegative. The remaining two insertions give
+\begin{equation*}
+ \frac{\mathrm d^2}{\mathrm da^2}F(K_a)
+ \le\frac{s^2}{8}\int_0^1\int_0^1g(x)g(y)F_4(x/2,y/2)\dd x\dd y-s\|L\|_2^2 .
+\end{equation*}
+Here $F_4$ is computed at $sK_a$. By Lemma~\ref{lem:moment} the moment bound is $8\lambda(1+\lambda)\le117/2$. Apply Proposition~\ref{prop:certificate} and use $\int g^2=\|L\|_2^2$ to bound the right side by $-s(1-443\lambda/1000)\|L\|_2^2$. The coefficient in parentheses is at least $13/4000>0$. The endpoint derivatives imply $L=0$. The kernels are continuous, so this holds pointwise for each axis. Commuting with every such rotation makes every axis an eigendirection, and hence $4K=r\id_3$.
+
+\smallskip
+\noindent\emph{Step 3. Scalar stability.}
+Write $m:=\int_0^1r(t)\dd t$, so that $4\bar K=m\id_3$. For $\omega\ge0$, with the value at zero taken by continuity,
+\begin{equation}\label{eq:spectral}
+ 1-2\tanh(\omega/2)/\omega\ge .16\,\omega\tanh(\omega/2)-.01\,\omega^2 .
+\end{equation}
+Indeed with $a=\omega/2$ multiply the difference by $\cosh a$. The result is $(1+.04a^2)\cosh a-(1/a+.32a)\sinh a$. For every even $j\ge0$ the coefficient of $a^j$ multiplied by $j!$ is $j(1/(j+1)-.36+.04j)$, nonnegative by checking $j=0,2,4$ and monotonicity of the parenthesis for $j\ge4$. Integrate \eqref{eq:spectral} using \eqref{eq:scalarmom} to obtain
+\begin{equation*}
+ 1-m\ge .64\lambda I_r-.08\lambda-.08\lambda^2 I_r^{3/2}.
+\end{equation*}
+The right side is increasing in $I_r\in[0,1]$ for $\lambda\le9/4$. If $\lambda<1$ we have $\sqrt\lambda m<1$ directly. Otherwise $m\ge1/\sqrt\lambda$ would imply $I_r\ge m^2\ge1/\lambda$ and
+\begin{equation*}
+ 0\ge 1/\sqrt\lambda-1+.64-.08\lambda-.08\sqrt\lambda\ge 1/150 ,
+\end{equation*}
+where we used the value at $\lambda=9/4$. This proves $\beta\|\bar K\|_{\op}=\sqrt\lambda m<1$.
+\end{proof}
+
+\section{Pressure comparison at partial static increments}\label{sec:contact}
+
+We specify all pressure inputs. This separates the one-spin results from the variational construction of the thermodynamic limit. Write $\phi(A,z):=\log Z(A,z)$ and $y(A,z):=\nabla_z\phi(A,z)$. The physical coefficient $A$ in the following identities can have arbitrary bounded trace mass. Denote by $\gamma_V$ the centered Gaussian law of covariance $V\succeq0$. Addition of a static matrix to a coefficient always means a constant kernel. Wick expansion of the Pauli field gives
+\begin{equation}\label{eq:gaussian}
+ \int Z(A,z+g)\,\gamma_V(\mathrm dg)=Z(A+2V,z).
+\end{equation}
+In fact each pair of Gaussian Pauli fields contributes $V/2$ in Pauli units and thus $2V$ in spin units. Absolute convergence follows from the bounded spin matrices and Gaussian exponential moments.
+
+We use the following regularity facts. The finite auxiliary construction of Lemma~\ref{lem:moment} also works with a real field $z$, which is reversed by time reversal. Thus $\phi$ is even in $z$ and $|y|\le1$. For the latter bound use one unit Pauli mark in the normalized trace. All fixed positive orders of derivatives of $\phi$ in $z,A$ are uniformly bounded on physical coefficients and real fields, with $L^2$ norm in the coefficient directions. Indeed derivatives of the trace divided by the trace are normalized mark integrals bounded by products of operator norms by Schatten H\"older, with each pair direction costing at most a fixed constant times its $L^1$ norm. The bounds pass to the limit for each fixed field. Log derivatives are finite sums of such products. The trace is positive by convexity in the coupling to the auxiliaries. Time translation of two inserted marks gives $\nabla_z^2\phi(sK,0)=4\bar K$ at any solution. Derivatives in real kernel directions below are represented by their real symmetric even components.
+
+\subsection{Selection hypotheses}\label{sec:selection}
+Fix $0<\beta\le6$ and a maximizer $K$ of \eqref{eq:annealed}. For $0\le a\le s$ put $A_a:=(s-a)K$ and $b:=\sqrt{2a}$. We require a continuous pressure $P_a$ on this segment, with $P_0=\phi(sK,0)$ and $P_s=\lim_Np_N(\beta)$. For every $0<a\le s$ assume there is a selection as follows. Let $B$ be real physical, $D\succeq0$, $C:=B+D\in\mathcal K$ and $Q:=A_a+aB$. Let $q$ be a right-continuous increasing path of positive semidefinite matrices on $[0,1]$ with $q(0-)=0$, $q(1)=D$. Put
+\begin{equation*}
+ f(z):=\phi(Q,bz/2)\quad\text{and}\quad x(z):=y(Q,bz/2)/2 .
+\end{equation*}
+For a step path, write $\mathsf R_q f$ for the successive Gaussian averages of $f$ of the sum of the increments, with independent increments of covariances $\Delta q(u)$, starting with the last. At mass $u$ the average is $u^{-1}\log\E\exp(u\,\cdot)$ with expectation at zero. Sampling the increments in increasing order with their conditional exponential tilts by the remaining payoff gives the sum $Z_q$. For general paths use limits of step approximations preserving the endpoint, as in \textup{[\BookPlace{O014-s5}{O014}, Section 5]}. Require
+\begin{align}
+ P_a&=\mathsf R_q f-\tfrac a2\left(\|C\|_2^2-\int_0^1|q(u)|^2\dd u\right),\label{eq:pvalue}\\
+ D&=\E x(Z_q)x(Z_q)\topT,\qquad C=\E D_Q\phi(Q,b Z_q/2).\label{eq:therm}
+\end{align}
+For $J$ the path making just the jump $D$ at one, assume
+\begin{equation}\label{eq:jump}
+ \mathsf R_J f-\tfrac a2\|C\|_2^2-P_a\ge W_1(\cL(x(Z_q)),\cL(x(Z_J)))^2 .
+\end{equation}
+Here $W_1$ is the Euclidean Wasserstein distance of order one. These are a subset of the inputs in \textup{[\BookPlace{O020-s2}{O020}, Section~2]}, taken there from \textup{[\BookPlace{O014-t1.1}{O014}, Theorems 1.1 and 7.1 and Section 8]}. In fact for \eqref{eq:therm} the kernel equation will be needed only at $D=0$. The condition \eqref{eq:jump} may be weakened to a nonnegative excess controlling the distance by any modulus vanishing with the excess. The estimates below require these facts at the same selections, with no continuity of the selections in $a$.
+
+\subsection{A radial bound}\label{sec:radial}
+At a scalar solution write $4\bar K=m\id_3$. For $V\succeq0$ such that $sK-2V$ is physical, set
+\begin{equation*}
+ \pi_V(\mathrm dz):=\frac{Z(sK-2V,z)}{Z(sK,0)}\,\gamma_V(\mathrm dz),
+ \qquad R(V):=\int y(sK-2V,z)y(sK-2V,z)\topT\,\pi_V(\mathrm dz) .
+\end{equation*}
+
+\begin{lemma}\label{lem:radial}
+For $v=\|V\|_{\op}>0$ one has
+\begin{equation}\label{eq:covorder}
+ R(V)\preceq R(v\id_3)\preceq v m\max(m,2/3)\id_3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The spectral measure of $sK$ is scalar by uniqueness in Lemma~\ref{lem:moment}. Physicality of $sK-2V$ implies that its original mass at zero dominates $2V$, so it dominates $2v\id_3$ as well. To compare $V$ with any admissible $V'\succeq V$, tilt the product of $\gamma_V$ and $\gamma_{V'-V}$ by $Z(sK-2V',z+z')/Z(sK,0)$. By \eqref{eq:gaussian} and its field derivative the first marginal is $\pi_V$ and the conditional expectation of $y(sK-2V',z+z')$ given $z$ is $y(sK-2V,z)$. This proves the first order in \eqref{eq:covorder} by conditional variance, as in \textup{[\BookPlace{O006-s1}{O006}, Section~1]}.
+
+We give the radial argument for any admissible $v\id_3$, adapting \textup{[\BookPlace{O004-s2}{O004}, Section~2]}. Rotation covariance gives a radial function
+\begin{equation*}
+ F_v(r):=Z(sK-2v\id_3,z)/Z(sK-2v\id_3,0)=\int_{[0,1]}\cosh(\sqrt t\,r)\,\nu(\mathrm dt),
+ \qquad r:=|z| .
+\end{equation*}
+Here a direct argument by swaps suffices, as in \textup{[\BookPlace{O103-s2}{O103}, Section~2]}. The residual pair coefficient is $b(t)\id_3$ with $b\ge0$ by physicality. Choose the third axis for the field. Replace the two-mark tensor $\sum_j S^j\otimes S^j$ by $\tfrac12 P-\tfrac14\id$, with $P$ the swap. Identity pairs can be deleted since their two insertions just join neighboring free propagators. Summing their contributions gives the common factor $\exp(-\int_0^1 b(t)\dd t/4)$. The remaining pairs are swaps with nonnegative coefficient $b(t)/2$. For any fixed arrangement of these pairs, assign an up or down label to each gap between ordered times. The two outgoing labels at a swap equal the incoming labels in exchanged order. Thus each consistent labeling contributes $e^{rX}$, where $X$ is the signed sum of the gap lengths and belongs to $[-1,1]$. The weights are invariant under reversal of all labels. With $j$ swaps, the number of cycles of the resulting permutation is at most $j+1$, since each transposition changes it by one from the initial single circle. There are at most $2^{j+1}$ labelings. Absolute convergence follows with the exponential series bound. Normalize at zero to obtain a symmetric probability law of $X$ and use its pushforward by squaring. This proves the representation.
+
+Write $Y(r):=F_v'(r)/F_v(r)$, and $\E_v$ for expectation under $\pi_{v\id_3}$. By rotational invariance and Gaussian integration by parts,
+\begin{equation}\label{eq:radial}
+ R(v\id_3)=\tfrac13\E_v Y(r)^2\,\id_3
+ \quad\text{and}\quad \E_v rY(r)=3v m .
+\end{equation}
+Indeed the latter identity follows by taking the trace of the field Hessian in \eqref{eq:gaussian} at zero and using evenness and $\nabla_z^2\phi(sK,0)=m\id_3$. In particular $a_1:=\int t\,\nu(\mathrm dt)>0$ since $m>0$ by \eqref{eq:physical} and $4K(0)=\id_3$. The power series with $0\le t\le1$ gives
+\begin{equation*}
+ Y(r)/r\le1/3+(a_1-1/3)/F_v(r).
+\end{equation*}
+In fact in $F_v'(r)/r$ the constant coefficient is $a_1$, and for $j\ge1$ the coefficient at $r^{2j}$ is at most that in $F_v$ divided by $2j+1$. When $a_1\le1/3$, multiplication by $rY(r)$ and expectation suffice.
+
+Suppose $a_1>1/3$. Reweight the radial law by $rY(r)$ and normalize. Its density relative to the radius of a five-dimensional centered Gaussian of covariance $v\id_5$ is proportional to $F_v'(r)/r$, an increasing function by its series. Thus the mean of the decreasing function $1/F_v(r)$ can only decrease under this change from the five-dimensional law, by the covariance inequality for oppositely ordered functions. For $R_5$ the radius of a standard five-dimensional Gaussian put $w:=va_1$. Since $F_v(r)\ge1+a_1 r^2/2$, we get
+\begin{equation}\label{eq:ratio}
+ \frac{\E_v Y(r)^2}{\E_v rY(r)}
+ \le\frac13+(a_1-1/3)\E\frac1{1+w R_5^2/2}
+ \le\frac13+\frac{a_1-1/3}{1+3w/2}.
+\end{equation}
+The last inequality uses concavity of $h\mapsto h/(h+w/2)$ and $\E R_5^{-2}=1/3$ by the radial density.
+
+The three-dimensional Gaussian integral of $\cosh(\sqrt t\,r)$ is $(1+vt)e^{vt/2}$ by differentiating the one-dimensional Gaussian moment generating function twice. Differentiating by radial scaling and using \eqref{eq:radial} now gives
+\begin{equation*}
+ m=\frac{\int t(1+vt/3)e^{vt/2}\,\nu(\mathrm dt)}{\int(1+vt)e^{vt/2}\,\nu(\mathrm dt)}
+ \ge a_1 A_1(w),\qquad A_1(w):=\frac{1+w/3}{1+w}.
+\end{equation*}
+Indeed under the tilt $e^{vt/2}$ the first moment is at least $a_1$. Apply Jensen's inequality to the second moment and use monotonicity of $t(1+vt/3)/(1+vt)$. For fixed $w$ the last bound in \eqref{eq:ratio} is affine in $a_1$ with slope at most $A_1(w)$. At $a_1=(2/3)/A_1(w)$ it is at most $2/3$ since $1+4w/(3(1+w/3))\le1+3w/2$. Thus it is at most $\max(2/3,a_1 A_1(w))\le\max(2/3,m)$ for all $a_1$. This and \eqref{eq:radial} prove the second order in \eqref{eq:covorder}.
+\end{proof}
+
+
+\subsection{Proof of the pressure assertion}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:annealing}]
+For $\beta=0$ the assertion follows by direct evaluation. Take $0<\beta\le6$. Theorem~\ref{thm:rotation} gives $4\bar K=m\id_3$ with $\sqrt\lambda m<1$ for each maximizing $K$. In particular,
+\begin{equation}\label{eq:strict}
+ \lambda m\max(m,2/3)<1
+\end{equation}
+since $\sqrt\lambda\le3/2$. The following argument uses the contact comparison of \textup{[\BookPlace{O020-s3}{O020}, Section~3]}. We include it to specify the dependence on the paths.
+
+\smallskip
+\noindent\emph{Step 1. Consequences of a contact.}
+Let $L_a:=\phi(sK,0)-a\|K\|_2^2/2$. By \eqref{eq:jump} and \eqref{eq:gaussian},
+\begin{equation}\label{eq:contact}
+ P_a\le F_a(C):=\phi(A_a+a C,0)-\tfrac a2\|C\|_2^2
+ \le L_a-\tfrac a2(1-a/s)\|C-K\|_2^2 .
+\end{equation}
+Indeed the difference $F_a(C)-L_a$ equals $F(K+(a/s)(C-K))-F(K)-a(1-a/s)\|C-K\|_2^2/2$, and the convex combination is physical. If $P_s<L_s$, let $a_0$ be the infimum of the set of strict points. By continuity $a_0<s$ and $P_{a_0}=L_{a_0}$. Choose strict points $a_n\to a_0$ and use the index $n$ on their selected data.
+
+Suppose $a_0>0$. By \eqref{eq:contact} we have $C_n\to K$ in $L^2$. Take a subsequence with $D_n\to D_0$. Then $B_n\to K-D_0$ is physical by compactness. Let $V:=(a_0/2)D_0$. Thus $Q_n\to sK-2V$. The excess of the jump in \eqref{eq:jump} tends to zero. The squared-mean matrices of the two laws therefore have the same limit since the means lie in a bounded ball. With the jump, the argument $b_n Z_J/2$ has the Gaussian covariance $(a_n/2)D_n$ before tilting and is reweighted by $Z(Q_n,\cdot)$. In Gaussian coordinates using the positive square root, passage to the limit follows by dominated convergence with a bound by a constant times $e^{c|g|}$, using $|y|\le1$ and continuity at zero field. In view of \eqref{eq:therm} this gives
+\begin{equation}\label{eq:contactmoment}
+ D_0=R(V)/4\quad\text{and hence}\quad V=(a_0/8)R(V) .
+\end{equation}
+If $v:=\|V\|_{\op}>0$, Lemma~\ref{lem:radial} would give $v\le\lambda m\max(m,2/3)v$, contrary to \eqref{eq:strict}. Thus $D_n\to0$ and $Q_n\to sK$ on this subsequence.
+
+\smallskip
+\noindent\emph{Step 2. Infinitesimal overlaps.}
+For the tilted increments we have a coupling
+\begin{equation}\label{eq:drift}
+ Z_{q_n}=g_n+H_n,\qquad g_n\sim\gamma_{D_n},\qquad
+ |H_n|\le b_n d_n/2,\qquad d_n:=\Tr D_n .
+\end{equation}
+For a step path, represent an increment of covariance $J_0$ by $J_0^{1/2}W_1$ for standard Brownian motion $W$. With previous sum $z_0$ and remaining payoff $\psi$, the conditional density martingale is proportional to
+$\E[\exp(u\psi(z_0+J_0^{1/2}W_1))\mid W_t]$.
+All remaining payoffs have gradient bounded by $b_n/2$, by differentiating the exponential averages. Therefore Girsanov's formula gives a drift for the increment process equal to $uJ_0$ times a conditional average of the gradient, bounded by $b_n\Tr J_0/2$ since $0\le u\le1$. The density is a true martingale by Gaussian integrability. The new Brownian innovations have the standard conditional law at each step, hence are independent. Summing proves \eqref{eq:drift}. Tightness and the closed bound on $H_n$ pass the coupling to step limits.
+
+If $a_0=0$, boundedness of $B_n,D_n$ gives $Q_n\to sK$ and $b_nZ_{q_n}\to0$ in all finite moments by \eqref{eq:drift}. Evenness and \eqref{eq:therm} give $d_n\to0$. Thus in both cases we may assume $d_n\to0$ and $Q_n\to sK$. Along any subsequence with $d_n>0$ we obtain
+\begin{equation*}
+ x_n(Z_{q_n})=\tfrac{b_n m}{4}g_n+o_{L^2}(\sqrt{d_n}).
+\end{equation*}
+Indeed $\nabla_z^2\phi(Q_n,0)\to m\id_3$, the drift is $O(d_n)$ and the fourth moment of $Z_{q_n}$ is $O(d_n^2)$. The bounded third derivative gives the expansion. By \eqref{eq:therm}, $d_n=(a_0m^2/8+o(1))d_n$, impossible by \eqref{eq:strict}. Thus $D_n=0$ eventually.
+
+\smallskip
+\noindent\emph{Step 3. Purely thermal changes.}
+Now $q_n=0$ and $C_n=T(sK+a_n h_n)$ for $h_n:=C_n-K$ by \eqref{eq:therm}. In particular $h_n\to0$ also for $a_0=0$ by continuity and $K=T(sK)$. The first derivative of $F$ at $K$ along the physical segment towards $C_n$ vanishes. Since $K$ maximizes $F$, the one-sided second derivative is nonpositive. Hence $D_Q^2\phi(sK,0)[h_n,h_n]\le\|h_n\|_2^2/s$. Subtract $T(sK)$ in the kernel equation and pair with $h_n$. The uniform third derivative bound gives
+\begin{equation*}
+ \|h_n\|_2^2
+ =\langle h_n,T(sK+a_n h_n)-T(sK)\rangle_{L^2}
+ \le(a_n/s)\|h_n\|_2^2+O(\|h_n\|_2^3) .
+\end{equation*}
+Since $a_0<s$, we have $h_n=0$ eventually. Now \eqref{eq:pvalue} gives $P_{a_n}=L_{a_n}$, contradicting strict inequality. This proves $P_s=L_s=p_{\rm an}$. By Theorem~\ref{thm:rotation} this is \eqref{eq:pressure6}.
+
+For any selection at $a=s$, equality in \eqref{eq:contact} implies $C$ itself is a maximizer of $F$. Use this $C$ as the scalar solution in Lemma~\ref{lem:radial}. The excess in \eqref{eq:jump} vanishes, so \eqref{eq:contactmoment} holds directly with $a_0=s$ and $V=(s/2)D$. The same strict inequality \eqref{eq:strict} gives $D=0$. This proves the final assertion.
+\end{proof}
+
+
+
+\end{document}

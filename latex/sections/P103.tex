@@ -1,0 +1,295 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\up}{\sigma^+}
+\newcommand{\dn}{\sigma^-}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\obsr}[1]{\langle #1\rangle_r}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ttt}{\mathbb T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Hup}{\mathbb H}
+\newcommand{\bF}{\mathsf F}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\yy}{\mathsf Y}
+\newcommand{\zz}{\mathsf Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\aat}{\mathsf a}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\Pxy}{P}
+\newcommand{\Pz}{P_3}
+\newcommand{\Lt}{\mathcal L}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+
+\newcommand{\cI}{\mathcal I}
+\title[The largest static direction]{A scalar Gaussian observation and the largest static eigenvalue at a Heisenberg bath}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P103}\par\smallskip
+{\raggedright\Large\bfseries A scalar Gaussian observation and the largest static eigenvalue at a Heisenberg bath\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a symmetric bounded scalar variable with even moments dominated by the Gaussian of the same variance $u$, the variance of the posterior mean after observing the variable plus standard Gaussian noise is strictly less than $u^2/(1+2u/3)$ if $u>0$. We give a computer-assisted proof with integer verifiers. We apply the estimate when one direction maximizes the centered thermal kernel at every time separation and the field lies in the perpendicular plane. Under the static identity and terminal stability, that direction cannot carry the largest eigenvalue of a nonzero atom. Together with a weighted trace comparison, this leaves only a strict middle eigenvalue and a reversal of the ordering after subtraction.
+\par\endgroup\smallskip
+
+
+\section{A necessary ordering for a nonzero atom}\label{sec:application}
+We use the setting of \textup{[\BookPlace{P035-s1}{P035}, Section 1]}. In Pauli units let $\s$ be the three Pauli matrices and $\la=(\beta/4)^2>0$ for spins $\bS=\s/2$. For a real physical kernel $B$ write
+\begin{equation*}
+ B(t)=\int_{[0,\infty)}\frac{\cosh((1/2-t)r)}{\cosh(r/2)}\,\mu(\mathrm dr)\quad (0\le t\le1)
+ \qquad\text{and}\qquad J(B)=\mu(\{0\}),
+\end{equation*}
+with $\mu$ a finite real positive semidefinite matrix measure. The logarithm $\phi_B(h)$ of the ordered one-spin trace $\cZ(B,h)$ uses the exponent $h\cdot\s$ and pair coefficient $\la B^{ij}(t-s)/2$ multiplying $\sigma^i(t)\sigma^j(s)$. Use the exponential series in pairs integrated over the circle, the ordinary trace, decreasing time order and the field exponential in the gaps. Put $m_B=\nabla\phi_B$ and $C_B=\nabla^2\phi_B$. For $0\preceq U\preceq J(B)$ let
+\begin{align}
+ \pi_h(\mathrm dz)&=\frac{\cZ(B-U,h+z)}{\cZ(B,h)}\mathcal N(0,\la U)(\mathrm dz),\nonumber\\
+ R_h(U)&=\int\big(m_{B-U}(h+z)-m_B(h)\big)^{\otimes2}\pi_h(\mathrm dz).
+ \label{eq:tilt}
+\end{align}
+Gaussian pairing gives normalization and differentiation gives the indicated mean.
+
+Let $e$ be a common unit eigenvector for the largest eigenvalue of $B(t)$ at every $t$. We take $h\in E=e^\perp$ and $w(h)=e\topT C_B(h)e$. In the decomposition $E\oplus\R e$, suppose $U=U_E\oplus j$.
+\begin{theorem}\label{thm:comparison}
+If $j>0$ and $U_E\preceq j\id_E$, then
+\begin{equation}\label{eq:gain}
+ e\topT R_h(U)e<\la j w(h)^2\qquad(h\in E).
+\end{equation}
+No ordering of $B(t)-U$ is required.
+\end{theorem}
+
+\begin{corollary}\label{cor:middle}
+Suppose that for a probability law $\gamma$ on $E$ the static identity and the terminal stability test in direction $e$ hold at the same parameters,
+\begin{equation}\label{eq:inputs}
+ \int R_h(J(B))\,\gamma(\mathrm dh)=J(B)\quad\text{and}\quad \la\int w(h)^2\,\gamma(\mathrm dh)\le1 .
+\end{equation}
+If $J(B)\ne0$, then its eigenvalues satisfy $j_1>j_2>j_3\ge0$, $J(B)e=j_2e$ and for some $t$ and some unit $a\in E$,
+\begin{equation}\label{eq:reverse}
+ 0\le e\topT B(t)e-a\topT B(t)a< j_2-a\topT J(B)a\le j_2-j_3 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+By uniqueness of the spectral representation, $B$ having no cross term between $E$ and $e$ gives the same for $J(B)$. Indeed continuation to $1/2+\ii\R$ gives a vanishing cosine transform of the weighted cross measure. If $e$ carries the largest eigenvalue, integration of \eqref{eq:gain} contradicts \eqref{eq:inputs}. By \textup{[\BookPlace{P035-t1.3}{P035}, Corollary 1.3]}, under \eqref{eq:inputs} a nonzero $J(B)$ requires $e$ to cease to be a largest direction for $B(t)-J(B)$ somewhere. Its proof uses the comparison $\tr(MR_h(J(B)))<\la\tr(MJ(B))w(h)^2$ with $M=\Id-ee\topT/2$ whenever the largest direction is preserved. Thus there is a unit vector $a\in E$ for which the first strict inequality in \eqref{eq:reverse} holds, with $j_2$ there initially interpreted as $e\topT J(B)e$. This eigenvalue is strictly larger than the minimum, so it is the strict middle eigenvalue.
+\end{proof}
+
+The identity in \eqref{eq:inputs} is the input from \textup{[\BookPlace{O099-s1}{O099}, Section~1]}. It is separate from the Gaussian calculation below. The second inequality is the terminal test of \textup{[\BookPlace{O014-s1}{O014}, Section~1]} at $L=ee\topT$, with $B=4B_{\rm spin}$, $h=h_{\rm spin}/2$ and $C_B=4C_{\rm spin}$. In particular the corollary concerns a centered kernel rather than the total kernel that includes the overlap.
+
+\subsection{The scalar estimate}
+The following result supplies the denominator needed to integrate over an earlier Gaussian increment.
+\begin{proposition}\label{prop:scalar}
+Let $X$ be a bounded symmetric scalar random variable with $u=\E X^2>0$. Assume
+\begin{equation}\label{eq:moments}
+ \E X^{2k}\le (2k-1)!!\,u^k\qquad(k\in\{1,2,\ldots\}).
+\end{equation}
+For independent standard normal $Z$ and $Y=X+Z$, one has
+\begin{equation}\label{eq:scalar}
+ \E\big(\E[X\mid Y]^2\big)<\frac{3u^2}{3+2u}.
+\end{equation}
+\end{proposition}
+The proof in Sections~\ref{sec:scalar}--\ref{sec:certificate} adapts the plane calculation of \textup{[\BookPlace{P139-s3}{P139}, Sections 3--5]}. The Gaussian radius now gives a gamma variable of shape $1/2$. This changes the mixture weights, polynomial coefficients, moments and tail bound. We give the full test and two implementations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison} from Proposition~\ref{prop:scalar}]
+First let $U=jee\topT$ and $\alpha=\la j$. By \textup{[\BookPlace{P011-t1.1}{P011}, Theorem 1.1 and Section 3]}, the entire function $\cZ(B,h+t e)/\cZ(B,h)$ is of exponential type, has only imaginary zeros, and is the moment generating function of a symmetric law on $[-1,1]$. Here the real physical kernel is pointwise positive semidefinite, $e$ is a common largest direction and $h\perp e$. Symmetry follows also by transposition and reversal of time in the basis with imaginary Pauli matrix $e\cdot\s$. For $X$ with this law scaled by $\sqrt\alpha$, we have $u=\alpha w(h)>0$. Pairing opposite zeros in Hadamard factorization gives $\E e^{tX}=\prod_i(1+b_i t^2)$ with $b_i>0$ and $\sum_i b_i=u/2$. Thus the coefficient of $t^{2k}$ is at most $(u/2)^k/k!$, as required for \eqref{eq:moments}.
+
+Gaussian pairing gives the law representing the trace after the subtraction,
+\begin{equation*}
+ \frac{\cZ(B-jee\topT,h+\sqrt\alpha\,t e)}{\cZ(B,h)}=\E e^{tX-X^2/2}.
+\end{equation*}
+Indeed averaging a standard normal shift of $t$ multiplies the residual measure by $e^{X^2/2}$ and recovers the full trace. The measures are determined by their transforms since they are compactly supported. Hence $\sqrt\alpha\,Y e$ has law \eqref{eq:tilt}. The derivative in $t$ of the log ratio at $Y$ equals $\E[X\mid Y]$ by the conditional density. Since $e\cdot m_B(h)=0$, \eqref{eq:scalar} gives
+\begin{equation}\label{eq:one}
+ e\topT R_h(jee\topT)e<\frac{\alpha w(h)^2}{1+2\alpha w(h)/3}.
+\end{equation}
+
+For general $U$ subtract $U_E$ first, extended by zero on $e$, and then subtract $jee\topT$. Multiplication of the two conditional densities cancels the intermediate trace and recovers the law of the sum in \eqref{eq:tilt}. Throughout the first subtraction the field stays in $E$ and the $e$ component of the spin mean stays zero. For $0\le s\le1$ set $B_s=B-sU_E$, and start Brownian motion $H_s$ at $h$ with covariance rate $V=\la U_E$ on $E$. Tilt by $\cZ(B_1,H_1)/\cZ(B,h)$. The density at $s$ uses $B_s,H_s$ by Gaussian pairing. The drift under the tilt is $V m_{B_s}(H_s)$ by differentiation of the density. Put $W_s=e\topT C_{B_s}(H_s)e$. This is a martingale since Gaussian integration of the remaining increments gives the present Hessian in direction $e$ with zero mean correction. Its quadratic variation satisfies
+\begin{equation}\label{eq:variation}
+ \frac{\dd\langle W\rangle_s}{\dd s}\le\frac23\alpha W_s^3 .
+\end{equation}
+Indeed $e$ remains a largest direction for every $B_s(t)$, and \textup{[\BookPlace{P035-s3}{P035}, Section 3, equations (3.1)--(3.3)]} gives $dd\topT\preceq (2W_s^2/3)(W_s\id_E-K)$ for $d$ the field gradient in $E$ of this susceptibility and $K\succ0$ the compression of $C_{B_s}$ to $E$. By $V\preceq\alpha\id_E$, $d\topT Vd\le\alpha|d|^2\le2\alpha W_s^3/3$. This argument allows singular increments.
+
+For $c=2/3$, the drift of $W_s^2/(1+c\alpha s W_s)$ is at most
+\begin{equation*}
+ -\frac{c\alpha W_s^3}{(1+c\alpha s W_s)^2}+\frac{c\alpha W_s^3}{(1+c\alpha s W_s)^3}\le0
+\end{equation*}
+by \eqref{eq:variation}. The derivatives and $W_s$ are bounded by the physical one-spin estimates of \textup{[\BookPlace{P035-s2}{P035}, Section 2]}. Using \eqref{eq:one} conditionally at the end of the first increment therefore gives
+\begin{equation*}
+ e\topT R_h(U)e<\alpha\E\frac{W_1^2}{1+c\alpha W_1}\le\alpha w(h)^2 .
+\end{equation*}
+\end{proof}
+
+\section{The Gaussian observation}\label{sec:scalar}
+Let $X,Y,Z,u$ be as in Proposition~\ref{prop:scalar}. Put $L(y)=\E e^{yX-X^2/2}$ and denote standard normal measure by $\gamma_1$. The density of $Y$ relative to $\gamma_1$ is $L$, and $L'/L$ is the posterior mean. We need
+\begin{equation}\label{eq:I}
+ \cI:=\int\frac{L'(y)^2}{L(y)}\gamma_1(\mathrm dy)<\frac{3u^2}{3+2u}.
+\end{equation}
+At $u\ge3$ we have $\cI<u$ since the posterior has positive variance at every observation, giving \eqref{eq:I}.
+
+\subsection{Small variance}
+For $0<u\le1/8$, subtract the linear regression of $X$ on $Y$. Since $\E XY=u$ and $\E Y^2=1+u$, we obtain
+\begin{equation*}
+ D(y)=(1+u)L'(y)-uyL(y)\quad\Longrightarrow\quad
+ \int \frac{D^2}{L}\dd\gamma_1=(1+u)^2\cI-(1+u)u^2 .
+\end{equation*}
+For the Hermite coefficients, Gaussian translation and integration by parts give
+\begin{equation*}
+ \int D(y)e^{ty-t^2/2}\gamma_1(\mathrm dy)=\E Xe^{tX}-ut\E e^{tX}.
+\end{equation*}
+Thus the coefficient multiplying $t^{2k-1}/(2k-1)!$ is $\E X^{2k}-(2k-1)u\E X^{2k-2}$, zero at $k=1$ and bounded in absolute value by $(2k-1)!!\,u^k$ by \eqref{eq:moments}. Even coefficients vanish. The boundedness of $X$ gives exponential growth bounds ensuring the expansions and square integrability. Using $L\ge e^{-u/2}\ge1-u/2$ by Jensen, Hermite Parseval gives
+\begin{equation*}
+ \int \frac{D^2}{L}\dd\gamma_1
+ \le\frac{1}{1-u/2}\sum_{k\ge2}\frac{2k\binom{2k}{k}}{4^k}u^{2k}
+ \le\frac{(3/2)u^4+6u^6/(1-u^2)^2}{1-u/2}<\frac{u^3}3 .
+\end{equation*}
+The last inequality follows after division by $u^3$ and substitution of $1/8$ into the increasing bound. This suffices for \eqref{eq:I} since $(1+u)/(3+2u)\ge1/3$.
+
+\subsection{The rows for intermediate variance}
+Now $1/8\le u\le3$. Let $s=y^2/2$, $F(s)=L(y)$, $x=X^2/2$ and let $K$ conditional on $x$ be Poisson with mean $x$. With $c_n=\Pp(K=n)$ and $(1/2)_n=\prod_{i=0}^{n-1}(1/2+i)$, including $(1/2)_0=1$, we have
+\begin{align}
+ F(s)&=\E e^{-x}\cosh(2\sqrt{xs})=\sum_{n\ge0}c_n\frac{s^n}{(1/2)_n},\nonumber\\
+ \cI(F)&=\int_0^\infty 2s\frac{F'(s)^2}{F(s)}\frac{e^{-s}}{\sqrt{\pi s}}\dd s,\label{eq:gamma}\\
+ u&=2\E K\quad\text{and}\quad H:=\frac{384}{105}\E\binom K4=\frac{\E X^8}{105}\le u^4 .\nonumber
+\end{align}
+Here $\cI(F)=\cI$ and the bound uses \eqref{eq:moments}. For any probability vector $c$ use the same formulas to define $F,\cI(F),u,H$ from $c$, without assuming the last inequality. We will prove
+\begin{equation}\label{eq:major}
+ \cI(F)<B_0(u)+\frac{H}{8u(1+u)^2},
+ \qquad B_0(u):=\frac{3u^2}{3+2u}-\frac{u^3}{8(1+u)^2}
+\end{equation}
+for mixtures of the Poisson laws in \eqref{eq:gamma}. Then $H\le u^4$ proves \eqref{eq:I}. The function $B_0$ increases on $[0,3]$ since its derivative is $6u(3+u)/(3+2u)^2-u^2(3+u)/(8(1+u)^3)$.
+
+Set $N=24$. For every consecutive interval $[a,b]$ in the list $0,1,3,7,14,24$, take $N+1$ rows indexed by $j\in\{0,\ldots,N\}$ with probabilities
+\begin{equation}\label{eq:rows}
+ c_n^{(j)}\ \propto\ \frac{[t^n](1+at)^{N-j}(1+bt)^j}{\binom Nn\,n!},\qquad n\in\{0,\ldots,N\}.
+\end{equation}
+Shared endpoints count once, giving $121$ rows. Every Poisson law with mean $x\in[a,b]$ is a mixture of these rows and individual point masses at integers $n>N$. In fact take $N$ independent draws from $\{a,b\}$ with expectation $x$. Conditional on $j$ draws equal to $b$, the expected product of $n$ draws without replacement from the list is the numerator of \eqref{eq:rows} divided by $\binom Nn$. Its expectation is $x^n$. Thus the unnormalized rows span the truncated vector $x^n/n!$ by a nonnegative combination. Include the higher terms and normalize.
+
+For a point mass at $n>N$ or a Poisson law of mean $x>24$, denote the two parameters from \eqref{eq:gamma} by $u_i,H_i$. Then $u_i>3$ and
+\begin{equation}\label{eq:tail}
+ H_i\ge384\cI(F_i).
+\end{equation}
+Indeed the point mass gives $\cI(F_i)=4n^2/(2n-1)$ by integrating the gamma density and $H_i=16 n(n-1)(n-2)(n-3)/105$. Their ratio exceeds $384$ at $25$ and increases thereafter. For the Poisson law use $\cI(F_i)\le2x$ from the observation with $X=\pm\sqrt{2x}$ equiprobably, and $H_i=16x^4/105$.
+
+It remains to verify the following two finite assertions.
+\begin{enumerate}
+ \item Every row of \eqref{eq:rows} with $0<u_i\le3$ satisfies $\cI(F_i)<B_0(u_i)$. Both sides vanish at $u_i=0$.
+ \item Every mixture of two rows of \eqref{eq:rows} with mixed mean $u\in[1/8,3]$ satisfies \eqref{eq:major}.
+\end{enumerate}
+To check sufficiency, $\cI$ is convex by Cauchy--Schwarz for the square divided by a positive denominator, and the upper bound in \eqref{eq:major} is affine at fixed $u$. A probability mixture $\nu$ of rows with mean $u$ decomposes into mixtures of at most two rows at that same mean. Keep the part with $u_i=u$. If $A=\int (u-u_i)_+\nu(\mathrm di)>0$, take pairs $u_i<u<u_j$ with measure $(u_j-u_i)\nu(\mathrm di)\nu(\mathrm dj)/A$ and weights $(u_j-u)/(u_j-u_i)$ on $i$ and $(u-u_i)/(u_j-u_i)$ on $j$. Integration recovers $\nu$ because the two first deviations are equal. If $A=0$ there are only rows of mean $u$. In a pair with positive weight $\theta$ on a row $j$ of \eqref{eq:tail}, one has $u_i\le u$ and
+\begin{equation*}
+ \cI(F)\le (1-\theta)B_0(u_i)+\theta\cI(F_j)
+ < B_0(u)+\frac{\theta H_j}{8u(1+u)^2},
+\end{equation*}
+since $B_0(u)>0$ and $8u(1+u)^2\le384$. This proves the reduction.
+
+\section{Integer certificate}\label{sec:certificate}
+For the rows of \eqref{eq:rows} and their mixtures set $a_n=4^n c_n/\binom{2n}{n}$, so $F(s)=\sum_{n=0}^N a_n s^n/n!$. Put $a_n=0$ at higher indices. The bound $a_{n+1}\le48 a_n$ follows by taking one further draw in the sampling formula, with value at most $24$, and dividing by $n+1/2$. The programs also verify it directly. For $D=8$ or $15$ define
+\begin{equation}\label{eq:AB}
+ (A_k,B_k)=\sum_{n=0}^{\min(N,k)}\frac{\binom kn D^{k-n}}{(D+1)^k}(a_n,a_{n+1})\qquad(k\in\{0,1,\ldots\}).
+\end{equation}
+Then $A_k>0$ and $B_k\le48A_k$. For $p_k=e^{-(D+1)s}((D+1)s)^k/k!$, multiplication of the exponential series gives $e^{-s}(F,F')=\sum p_k(A_k,B_k)$. Applying Cauchy--Schwarz in this sum and integrating in \eqref{eq:gamma} gives
+\begin{equation}\label{eq:bound}
+ \cI(F)\le\sum_{k\ge0}W_k\frac{B_k^2}{A_k},\qquad W_k=\frac{2(1/2)_{k+1}}{k!(D+1)^{3/2}} .
+\end{equation}
+For $k\ge m$, where $(D,m)=(8,900)$ or $(15,1650)$, comparing coefficients of each $a_n$ in \eqref{eq:AB} gives $B_k/A_k\le DN/(k-N+1)<1$. If $c$ is a point mass at $n\le N$, substitution and the binomial series give
+\begin{equation*}
+ \sum_{k\ge0}W_k A_k r^k=\frac{(2n+1)r^n}{(D+1-Dr)^{n+3/2}}\qquad(0\le r<1+1/D).
+\end{equation*}
+The tail of \eqref{eq:bound} from $m$ is therefore bounded uniformly by $49\cdot 2^{26}r^{24-m}<10^{-12}$ at $r=1+1/(2D)$, checked by integer powers.
+
+For an interval of mixing probabilities in a fixed pair take $I$ to be the chord between the two computed upper bounds from \eqref{eq:bound} at the ends. This bounds the integral throughout by convexity. The two moments $u,H$ are affine. Multiplication by $8u(1+u)^2(3+2u)$ reduces the desired sign to positivity of
+\begin{equation}\label{eq:poly}
+ 24u^3(1+u)^2+(3+2u)\big(H-u^4-8u(1+u)^2 I\big).
+\end{equation}
+For the first test set $H=0$. Use the Bernstein basis of degree five on the interval. Positivity of all six coefficients suffices, since the basis functions are nonnegative and sum to one. If the test fails, bisect and repeat, discarding only intervals whose mean range misses $[1/8,3]$. The test covers every real mixing probability with the required mean.
+
+\subsection{Reproduction and rounding}
+Use the commands
+\begin{verbatim}
+python3 verify_line.py
+g++ -std=c++17 -O2 verify_line.cpp -lgmpxx -lgmp -o verify_line
+./verify_line
+\end{verbatim}
+The verifiers adapt the two checks accompanying \textup{[\BookPlace{P139}{P139}]}. Either suffices. Both use exact row moments. Given a scale $S$, round $SA_k$ down and $SB_k,SW_k$ up. After interpolation at a mixing probability $l/n$ use the same directions for the two interpolated entries, or retain the factor $n$ in the denominator. For $a,b$ the lower and upper integers at a common scale the quotient in that scale is bounded above by $\min(48b,\lceil b^2/a\rceil)$ when $a>0$, and by $48b$ when $a=0$. Multiply by the upper weights, sum, divide out the extra scale factors and round up, then add an upper bound for the tail.
+
+The Python verifier uses $(D,m)=(8,900)$, $S=10^{22}$ and unbounded integers. It computes the Bernstein coefficients by exact interpolation of \eqref{eq:poly} at six equally spaced points. The C++ verifier uses $(D,m)=(15,1650)$, $S=2^{52}$ and an extra $4504$ units of $1/S$ for the tail. It substitutes homogeneous coordinates for the two endpoints in \eqref{eq:poly} and tests the six coefficients of the resulting homogeneous quintic. Clearing each endpoint's positive denominator only multiplies each tested coefficient by a positive factor. All row and polynomial calculations use GMP. For the fixed width calculation in \eqref{eq:bound}, the verifier checks $0\le a,b\le10 S$ on the rows, the upper weight is at most $2 S$ and the mixing denominators do not exceed $2^{32}$. Thus interpolation, the numerator $b^2+a-1$ and the weighted sum bounded by $1650\cdot2 S\cdot480 S$ fit unsigned 128-bit integers. The counts are
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+ & Python & C++\\ \hline
+Rows &121&121\\
+Rows with $0<u_i\le3$ &30&30\\
+Pairs intersecting the mean range &3254&3254\\
+Intervals passing the coefficient test &5184&5115\\
+Largest depth of bisection &9&9\\ \hline
+\end{tabular}
+\end{center}
+The different coefficient estimates yield different subdivisions. These two finite tests imply \eqref{eq:major}, proving Proposition~\ref{prop:scalar} and hence Theorem~\ref{thm:comparison}.
+
+\paragraph{Remaining case.}
+The argument uses $\la U_E\preceq\alpha\id_E$ in \eqref{eq:variation}. In the geometry of Corollary~\ref{cor:middle}, the variance along one perpendicular direction is larger than $\alpha$, and the largest direction is lost after subtraction. Neither comparison covers that combination of hypotheses.
+
+
+\end{document}

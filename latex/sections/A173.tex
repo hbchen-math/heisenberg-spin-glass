@@ -1,0 +1,315 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\Ge}{\Gamma}
+\newcommand{\Gz}{\Gamma^0}
+\newcommand{\RM}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+\newcommand{\HS}{\mathcal S}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\score}{\mathsf p}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Dg}{\mathfrak D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Mat}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dg}{\mathfrak d}
+\newcommand{\Di}{\mathcal L}
+\newcommand{\bal}{\mathfrak b}
+\newcommand{\cl}{\mathfrak a}
+\newcommand{\Qobs}{\mathfrak q}
+\newcommand{\rcap}{\mathfrak r}
+\newcommand{\cE}{\mathcal E}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\e}{\mathcal E}
+
+\newcommand{\cC}{\mathcal C}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Hc}{\mathsf H}
+\newcommand{\mc}{\mathfrak m}
+\title[Balancing species variances]{A uniform test of the full conditional dispersion by balancing species variances}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A173}\par\smallskip
+{\raggedright\Large\bfseries A uniform test of the full conditional dispersion by balancing species variances\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+Consider a reversible positive semidefinite transition matrix giving the Gaussian bond variances in a model with finitely many species. We construct a second such matrix with transitions only between species having nearly equal prescribed responses. The squared change of the Gaussian amplitudes on moving a fraction $t$ toward the second matrix is at most $(m-1)t^2$, where $m$ counts bins in response space. There is no dependence on the number or the proportions of species. The same construction works after splitting each species according to an external observation. At a comparison with sufficiently many allowed changes of variance, the test bounds the signed dispersion of all the conditional thermal kernels and paths at once. We specify what must be held fixed in this application.
+\par\endgroup\smallskip
+
+
+\section{Balancing within bins}\label{sec:bins}
+
+Let $E$ be a finite set with probability weights $\pi_i>0$. Write $K$ for a transition matrix reversible with respect to $\pi$. Assume $K$ is positive semidefinite on $L^2(\pi)$. Its density with respect to $\pi$ in the second index is $k_{ij}=K_{ij}/\pi_j$, so $k$ is symmetric. For two transition matrices define
+\begin{equation}\label{eq:D}
+ \Dg(K,L)=\sum_{i,j}\pi_i\pi_j\big(\sqrt{k_{ij}}-\sqrt{\ell_{ij}}\big)^2
+        =\sum_{i,j}\pi_i\big(\sqrt{K_{ij}}-\sqrt{L_{ij}}\big)^2 .
+\end{equation}
+We use this quantity for Gaussian amplitudes. Entries of the density can be arbitrarily large.
+
+\begin{theorem}\label{thm:balance}
+Given a partition of $E$ into $m$ nonempty bins there is a positive semidefinite reversible transition matrix $R$ with stationary law $\pi$, satisfying $R_{ij}=0$ on pairs from different bins and on every zero of $K$. For $0\le t\le1$ it satisfies
+\begin{equation}\label{eq:gain}
+ \Dg\big(K,(1-t)K+tR\big)\le (m-1)t^2.
+\end{equation}
+In particular $R$ can be chosen without knowing $t$.
+\end{theorem}
+
+\begin{proof}
+Writing $\ip{\cdot}{\cdot}_\pi$ for the real inner product, one has
+\begin{equation}\label{eq:floor}
+  \ip{f}{Kf}_\pi\ge \ip{f}{\ind}_\pi^2
+\end{equation}
+by orthogonal decomposition along the constant function. Thus $K_{ii}\ge\pi_i$ for each $i$. In a bin $A$ choose real numbers $(u_i)_{i\in A}$ minimizing
+\begin{equation*}
+ \frac12\sum_{i,j\in A}\pi_i K_{ij}\exp(u_i+u_j)-\sum_{i\in A}\pi_i u_i .
+\end{equation*}
+The diagonal terms alone, together with the linear term, are coercive and strictly convex. All remaining terms are convex and nonnegative. Differentiating and writing $h_i=\exp u_i$ gives
+\begin{equation}\label{eq:scale}
+ h_i\sum_{j\in A} K_{ij}h_j=1,\qquad i\in A.
+\end{equation}
+Use these numbers on each bin. Set $R_{ij}=h_i K_{ij}h_j$ within the bins and zero elsewhere. This is a transition matrix by \eqref{eq:scale}, reversible by construction and positive semidefinite since its quadratic form is the sum over $A$ of $\ip{h f\ind_A}{K(h f\ind_A)}_\pi$.
+
+For a function $f$ supported in a bin $A$, \eqref{eq:floor} gives
+\begin{equation*}
+ \left(\sum_{i\in A}\pi_i f_i h_i\right)^2
+ \le \ip{f h}{K(f h)}_\pi=\ip{f}{Rf}_\pi\le\|f\|^2_{L^2(\pi)} .
+\end{equation*}
+The last inequality is the Markov contraction by Jensen's inequality and stationarity. Taking $f=h\ind_A$ gives $\sum_{i\in A}\pi_i h_i^2\le1$. Put $z_{ij}=R_{ij}/K_{ij}$, using zero at a zero of $K$. Hence
+\begin{equation}\label{eq:moment}
+ \sum_{i,j}\pi_i K_{ij} z_{ij}^2
+ =\sum_{i,j}\pi_i R_{ij} h_i h_j
+ \le \sum_i\pi_i h_i^2\le m,
+\end{equation}
+where we used the arithmetic mean of the squares and the two marginals of $\pi_i R_{ij}$. Since $\sum_{i,j}\pi_i K_{ij} z_{ij}=1$, we have
+\begin{equation*}
+ \Dg(K,(1-t)K+tR)
+ =t^2\sum_{i,j}\pi_i K_{ij}
+       \frac{(z_{ij}-1)^2}{(1+\sqrt{1-t+t z_{ij}})^2}
+ \le t^2(m-1).
+\end{equation*}
+This proves \eqref{eq:gain}.
+\end{proof}
+
+The bound \eqref{eq:moment} is attained for $K_{ij}=\pi_j$ for every partition. Indeed in a bin $A$ one has $h_i=1/\sqrt{\pi(A)}$. For this example $\Dg(K,(1-t)K+tR)/t^2\to(m-1)/4$ as $t\downarrow0$. The upper bound for this limit also follows in general by the proof of Theorem~\ref{thm:balance}.
+
+Taking $R$ to be the identity would give no such estimate independent of the number of species. For example on $D$ equally likely species, $K_{ij}=1/D$ and $R=I$ give $\Dg(K,(1-t)K+tR)\to t+(1-\sqrt{1-t})^2$ at fixed $t$ as $D\to\infty$. Balancing only within bins allows the size of the matrix to diverge at a fixed resolution of the responses.
+
+\section{A signed quadratic form}\label{sec:signed}
+
+Use a real Hilbert space $\cH$, a symmetric real bilinear form $\J$ of operator norm at most one, and a compact set $\cC\subset\cH$. For points $X_i\in\cC$ put
+\begin{equation}\label{eq:H}
+ \Hc_K(X)=\frac12\sum_{i,j}\pi_i K_{ij}\J(X_i,X_j).
+\end{equation}
+An example is the space of pairs $X=(C,Q)$ of square integrable thermal kernels and paths with
+\begin{equation*}
+ \J(X,X')=\int_0^1\sum_{p,q} C^{pq}(u){C'}^{pq}(u)\dd u
+           -\int_0^1 Q(u):Q'(u)\dd u .
+\end{equation*}
+Here the complex matrices of the first component are Hermitian, so the sum is real, and the second component uses the real Frobenius product. Use the ordinary Hilbert norms on both components. In the spin applications a uniform bound on physical spectral mass and on the terminal positive semidefinite path matrices gives relative compactness. Indeed the lag kernels are uniformly bounded on the closed interval and form a bounded analytic family in the open strip by their spectral representation. Compactness on closed interior intervals and the uniform bound imply $L^2$ precompactness. For the paths use scalar monotone compactness on finitely many quadratic forms determining the entries.
+
+Let $m(\delta)$ be the size of any finite cover of $\cC$ by sets of diameter at most $\delta>0$. We can take a Borel cover by closed balls of radius $\delta/2$.
+
+\begin{proposition}\label{prop:signed}
+Suppose that for every positive semidefinite reversible transition matrix $R$ with law $\pi$ supported on the support of $K$ one has
+\begin{equation}\label{eq:tangent}
+ t\big(\Hc_R(X)-\Hc_K(X)\big)
+ \le B\Dg\big(K,(1-t)K+tR\big)+\eta
+\end{equation}
+at a fixed $0<t\le1$, with $B,\eta\ge0$. Then
+\begin{equation}\label{eq:concl}
+ \frac12\sum_i\pi_i\J(X_i,X_i)-\Hc_K(X)
+ \le \frac{\delta^2}{4}
+   + B\big(m(\delta)-1\big)t+\frac{\eta}{t}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Group the indices by the first covering set containing $X_i$. Apply Theorem~\ref{thm:balance} and observe that
+\begin{equation}\label{eq:diag}
+ \frac12\sum_i\pi_i\J(X_i,X_i)-\Hc_R(X)
+ =\frac14\sum_{i,j}\pi_i R_{ij}\J(X_i-X_j,X_i-X_j)\le\frac{\delta^2}4 .
+\end{equation}
+Now use \eqref{eq:tangent}.
+\end{proof}
+
+\subsection{Adding a conditional label}
+
+Suppose that each species $a$ in a finite set with weights $p_a>0$ has an additional random variable $v$ of law $\nu_a$. Use a measurable response $X_a(v)\in\cC$, and put $\bar X_a=\int X_a\dd\nu_a$. For every $a$ take a finite measurable partition into cells $D_{a,c}$ of strictly positive $\nu_a$-mass up to null sets. Write $q_{a,c}=\nu_a(D_{a,c})$, and use the refined indices $i=(a,c)$ with
+\begin{align}
+ \pi_{a,c}&=p_a q_{a,c},&
+ K_{(a,c),(b,d)}&=K^0_{ab}q_{b,d},&
+ X_{a,c}&=\E_{\nu_a}[X_a(v)\mid D_{a,c}].\label{eq:lift}
+\end{align}
+Here $K^0$ is a reversible positive semidefinite transition matrix on the original indices with weights $p$. The lifted $K$ has the same properties on $L^2(\pi)$ by conditional expectation. The density $k_{(a,c),(b,d)}=K^0_{ab}/p_b$ is unchanged by the refinement. We have
+\begin{equation}\label{eq:exact}
+ \Hc_K(X)=\Hc_{K^0}(\bar X).
+\end{equation}
+Thus a split according to a conditional label can be used without a separate estimate on signed covariances within the original species.
+
+\begin{corollary}\label{cor:observe}
+Suppose that each $X_{a,c}$ belongs to a compact set $\cC'$ and that
+\begin{equation}\label{eq:err}
+ \sum_a p_a\sum_c\int_{D_{a,c}}\|X_a(v)-X_{a,c}\|^2\dd\nu_a(v)\le e.
+\end{equation}
+If \eqref{eq:tangent} holds on the refinement \eqref{eq:lift}, then
+\begin{multline}\label{eq:full}
+ \frac12\sum_a p_a\int\J(X_a(v),X_a(v))\dd\nu_a(v)-\Hc_{K^0}(\bar X)\\
+ \le \frac e2+\frac{\delta^2}{4}
+   +B\big(m'(\delta)-1\big)t+\frac{\eta}{t},
+\end{multline}
+where $m'(\delta)$ is a covering number as above for $\cC'$.
+\end{corollary}
+\begin{proof}
+Expand the first term at the conditional means, using \eqref{eq:err} for the remainder. Apply Proposition~\ref{prop:signed} and \eqref{eq:exact}.
+\end{proof}
+
+One may always use the closed convex hull of $\cC$ for $\cC'$. A finite net of $\cC$ approximates its convex hull by the convex hull of that net at the same resolution, and the latter set is totally bounded. A partition by the response cover itself gives $e\le\delta^2$. Alternatively, if a prescribed partition is needed, \eqref{eq:err} holds with the error of any approximation to the responses measurable on that partition, by the least squares property. In particular this applies when finite additional observations approximate the responses.
+
+For fixed $B$ and a fixed common compact set the right side of \eqref{eq:full} can be made arbitrarily small by first choosing $e,\delta$ small, then $t$ small at this $\delta$, then $\eta$ small compared with $t$. No condition involves the number of original species or the smallest nonzero variance.
+
+\section{The comparison of amplitudes}\label{sec:apply}
+
+We record the finite pressure estimate giving \eqref{eq:tangent}. The hypotheses on all other parts of the comparison matter when using a refined species.
+
+For $N$ sites with labels $a_j\in E$ consider a terminal exponent containing the sum
+\begin{equation}\label{eq:exp}
+ \sqrt{\frac{2s}{N}}\sum_{j<l} \sqrt{k_{a_j a_l}}\,G_{jl} W_{jl},
+ \qquad \|W_{jl}\|_{\op}\le L,\qquad s>0,
+\end{equation}
+where the $G_{jl}$ are independent standard Gaussians independent of the other data. Each $W_{jl}$ is Hermitian. Take a log trace, then a finite sequence of logarithmic integrations of independent variables at masses in $[0,1]$ in decreasing order, using ordinary expectation at mass zero. The labels are known before these integrations. All terms are assumed integrable with the required exponential moments. Denote by $f_N$ this recursed pressure, before averaging over the labels, the $G_{jl}$ and other quenched data. Write $P_N(K)=N^{-1}\E f_N$ and $\mathcal B_{jl}=\partial_{jl}^2 f_N$ at \eqref{eq:exp}, for differentiation in the additive coefficient of $W_{jl}$. Assume $N^{-1}\#\{j:a_j=i\}\to\pi_i$ in probability for all $i$.
+
+\begin{lemma}\label{lem:comparison}
+Suppose that for every real $b:E\to\R$ one has, on a common sequence,
+\begin{equation}\label{eq:words}
+ \frac s{N^2}\sum_{j<l}\E b(a_j)b(a_l)\mathcal B_{jl}
+ \longrightarrow
+ \frac s2\J\left(\sum_i\pi_i b(i)X_i,\sum_i\pi_i b(i)X_i\right).
+\end{equation}
+For any reversible transition matrix $R$ with law $\pi$ supported on the support of $K$, let $K_t=(1-t)K+tR$. Change only the variance density in \eqref{eq:exp}. Then
+\begin{multline}\label{eq:pressure}
+ \liminf_N \big(P_N(K_t)-P_N(K)\big)\\
+ \ge s t\big(\Hc_R(X)-\Hc_K(X)\big)
+        -\frac{s L^2}2\Dg(K,K_t).
+\end{multline}
+\end{lemma}
+\begin{proof}
+The log trace is convex in the additive coefficients. Convexity is preserved by a logarithmic integration by H\"older's inequality. Moreover $0\le\mathcal B_{jl}\le L^2$. At the terminal level the second derivative is a centered Duhamel product bounded above by the ordinary variance. This bound follows in a spectral basis by comparing the logarithmic mean with the arithmetic mean. Each logarithmic integration adds the conditional variance of the next first derivative times a mass at most one, retaining the upper bound by total variance.
+
+Use the supporting plane in the additive coefficients at the old ones and integrate by parts in each $G_{jl}$. For $i=a_j$, $i'=a_l$ the identity
+\begin{equation*}
+ 2\sqrt{k_{ii'}}\big(\sqrt{(k_t)_{ii'}}-\sqrt{k_{ii'}}\big)
+   =t(r_{ii'}-k_{ii'})-
+      \big(\sqrt{(k_t)_{ii'}}-\sqrt{k_{ii'}}\big)^2
+\end{equation*}
+gives
+\begin{equation*}
+ P_N(K_t)-P_N(K)
+ \ge \frac s{N^2}\sum_{j<l}\E
+  \left[
+  \left\{t(r_{ii'}-k_{ii'})-
+      \big(\sqrt{(k_t)_{ii'}}-\sqrt{k_{ii'}}\big)^2\right\}
+       \mathcal B_{jl}
+  \right] .
+\end{equation*}
+Here $r_{ii'}=R_{ii'}/\pi_{i'}$. The density difference is a real symmetric matrix, a linear combination of the weights $b(i)b(i')$. Thus \eqref{eq:words} gives the first term of \eqref{eq:pressure}. Use the uniform bound on $\mathcal B_{jl}$ and the convergence of site proportions for the last term. This is at fixed finite $E$, so all density entries are bounded in this limit.
+\end{proof}
+
+For example suppose that the old expected pressure is within $s\eta+o(1)$ of the supremum of the compared expected pressures on this sequence. Then \eqref{eq:tangent} holds with $B=L^2/2$. The same conclusion holds if the compared systems have extra costs provided their possible increases are included in $s\eta$. One takes the limit in Lemma~\ref{lem:comparison} at each fixed finite list before changing the number of species. The error \eqref{eq:gain} is uniform in this subsequent change. Only finitely many indicator functions and sums of two indicator functions need be used in \eqref{eq:words} at a fixed list.
+
+For a conditional label as in \eqref{eq:lift} one first samples the label from the original law and records its cell. The original coefficient in \eqref{eq:exp} is unchanged and the tested variance only uses the resulting finite refined index. In an application to block selections \eqref{eq:words} is the two-prescribed-occurrence input, as in \textup{[\BookPlace{P197-s1}{P197}, Section~1]}. The proof here permits the label in a test to be an additional recording of a local variable. It requires that testing the variance on that label be admitted without an uncontrolled change in the other terms. For instance, if an enforcing penalty is divided into finer classes on refinement, the resulting change must also be estimated. The statement does not assert such a bound or identify the pressure on unmarked singletons when a supremum over variance matrices is allowed.
+
+\section{The cost of changing deterministic centers}\label{sec:center}
+
+One possible change in applying the preceding comparison is a change of centering inside the bond Hamiltonian. Here is a bound for centers fixed before sampling the bond disorder. It does not require an estimate on the norm of the Gaussian matrix.
+
+Write $A_j$ for vectors of Hermitian operators at the sites, commuting between distinct sites, with $\|v\cdot A_j\|_{\op}\le D|v|$ for all real vectors $v$. Let $\Delta_j$ be real vectors prescribed by the labels and other quenched data independent of $G$, with a common bound on their lengths. In the trial at $K_t$ replace $A_j$ by $A_j-\Delta_j$, using $W_{jl}=A_j\cdot A_l$. Set
+\begin{equation*}
+ d=\limsup_N \frac1N\sum_j\E|\Delta_j|^2.
+\end{equation*}
+\begin{lemma}\label{lem:center}
+At fixed finite species data the resulting change of normalized expected pressure has absolute upper limit at most
+\begin{equation}\label{eq:shift}
+ \sqrt{2s}\left(D\sqrt d+\frac d2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $J$ be symmetric with zero diagonal and $J_{jl}=G_{jl}\sqrt{(k_t)_{a_j a_l}/N}$ for $j<l$. The difference of exponents is
+\begin{equation*}
+ \sqrt{2s}\sum_j (J\Delta)_j\cdot\left(-A_j+\tfrac12\Delta_j\right).
+\end{equation*}
+Uniformly over all integration variables its norm is at most
+$\sqrt{2s}\|J\Delta\|_{\rm F}(D\sqrt N+\|\Delta\|_{\rm F}/2)$, where the rows of $\Delta$ are the vectors $\Delta_j$. Each logarithmic integration preserves a uniform difference bound. Conditional on the labels and shifts,
+\begin{equation*}
+ \E_G\|J\Delta\|_{\rm F}^2
+  =\sum_l |\Delta_l|^2\sum_{j\ne l}\frac{(k_t)_{a_j a_l}}N .
+\end{equation*}
+At the fixed finite list the inner sums converge uniformly in $l$ to one in probability by stationarity and the hypothesis on the proportions. They are bounded there. Use boundedness of the shifts followed by Cauchy--Schwarz to obtain \eqref{eq:shift}.
+\end{proof}
+
+Thus a deterministic change of centering of mean square $o(t^2)$ costs $o(t)$ at bounded $s$. This rate concerns the order of limits after taking the size limit at fixed data. It does not address centering vectors chosen in response to $G$.
+
+
+\end{document}

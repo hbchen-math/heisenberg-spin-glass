@@ -1,0 +1,222 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T_g}
+\newcommand{\one}{\mathbf 1}
+\title{A uniform path variance estimate for bounded Fourier series at low temperature}
+\author{Research note}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A091}\par\smallskip
+{\raggedright\Large\bfseries A uniform path variance estimate for bounded Fourier series at low temperature\par}\medskip
+
+
+\begingroup\small\noindent\ignorespaces
+For the rescaled scalar candidate, we control the last part of the path contribution to the thermal Hessian for all kernels with bounded absolute Fourier sums. The proof combines a magnetic trace inequality, the vanishing of the terminal density times the magnetization at the origin and a positive derivative estimate for a heat average of the field density. One consequence is a uniform estimate on the last part of the mass integral weighted by the third power of the Hessian.
+\par\endgroup\smallskip
+
+\section{Notation and statement}
+Use the zero-source candidates and scaled notation of \textup{[\BookPlace{A011}{A011}, \BookPlace{A058}{A058}]}. Take $g=\beta/4\ge17/8$, time circle $\T=\R/(g\Z)$ with ordinary Lebesgue measure, thermal kernel $b(\tau)=c(\tau/g)-d$, and $\alpha(t)=g u(t)$ for $t<d$. Thus
+\[
+ -\partial_t F_t=\tfrac12(\Delta F_t+\alpha(t)|\nabla F_t|^2),\quad
+ F_d(y)=g^{-1}\Phi(b,y),\quad
+ \dd Y_t=\dd W_t+\alpha(t)\nabla F_t(Y_t)\dd t,\quad Y_0=0 ,
+\]
+where $\Phi$ is the log ordered Pauli trace in \textup{[\BookPlace{A061}{A061}]}. Let $p_t(r)$ be the density at radius $r$ in three-dimensional Lebesgue measure, $m_t(r)=F_t'(r)$, $v_t(r)=m_t(r)/r$ and $m=m_d$. We use the following estimates of \textup{[\BookPlace{A150}{A150}, \BookPlace{A052}{A052}, \BookPlace{A058}{A058}]}, with constants uniform over the candidates:
+\begin{align}
+ &d_*\le d\le1/3,\quad 0\le m_t\le1,\quad 0\le m_t'\le v_t,\quad
+ \alpha(t)+v_t(0)\le C/\sqrt{d-t}\quad(t<d),\label{eq:shape}\\
+ &\|p_t\|_\infty\le C,\quad p_t(r)e^{r^2/(2t)}\text{ nondecreasing in }r
+ \quad(d/2\le t\le d),\label{eq:den}\\
+ &\sup_{0<r\le a}p_d(r)m(r)=o(1)\qquad(a\downarrow0).\label{eq:prod}
+\end{align}
+The inequality $m_t'\le v_t$ implies $v_t$ is nonincreasing. The shape estimates other than the last hold at $d$ as well. Recall that $\alpha$ is nonnegative and nondecreasing up to its left limit.
+
+Let $T_y$ be the conditional centered two-mark kernel on $\T$. For real even $f$ with absolutely convergent Fourier series put
+\[
+ \|f\|_{\mathcal A}=\sum_{n\in\Z}|c_n|,\,
+ f(s)=\sum_{n\in\Z}c_n e^{2\pi\mathrm i ns/g},\,
+ A_f(y)=\int_{\T} f(\tau)\Tr T_y(\tau)\dd\tau,\,
+ M_t^f=\E[A_f(Y_d)\mid\mathcal F_t],
+\]
+where $\mathcal F_t$ is the Brownian filtration. In particular $A_{\one}=\Delta F_d$. In the notation of \textup{[\BookPlace{A011}{A011}]} the positive path term of the fixed trial is $\tfrac16\int_0^d\alpha(t)\dd\E|M_t^f|^2$.
+
+\begin{theorem}\label{th:main}
+Uniformly over the stated candidates,
+\begin{align}
+ &\sup_{\|f\|_{\mathcal A}\le1}
+ \int_{d-\epsilon}^d\alpha(t)\dd\E|M_t^f|^2=o(1),
+ \label{eq:variance}\\
+ &\int_{d-\epsilon}^d\alpha(t)^2\E\Tr[(\nabla^2F_t(Y_t))^3]\dd t=o(1)
+ \qquad(\epsilon\downarrow0).
+ \label{eq:mass}
+\end{align}
+Consequently, if $\|f\|_{\mathcal A}$ stays bounded along any sequence of candidates and $\E|A_f(Y_d)|^2\to0$, then
+\[
+ \int_0^d\alpha(t)\dd\E|M_t^f|^2\longrightarrow0,\qquad
+ \E\Delta A_f(Y_d)\longrightarrow0 .
+\]
+\end{theorem}
+
+\section{Magnetic derivative estimates}
+
+\begin{lemma}\label{le:field}
+For a piecewise continuous real vector field $V$ on $\T$ with $\|V\|_\infty\le1$, the ordered trace at field $y+zV$ has no zero in $|z|<r/2$ for $r=|y|>0$. Write $G(z)=g^{-1}\log Z(b,y+zV)$ for the analytic log pressure on that disk, real at zero. For $k\ge1$,
+\[
+ |G^{(k)}(0)|\le C_k\,m(r) r^{1-k}.
+\]
+The analogous estimate holds for mixed directional derivatives in such fields. For real even $f$ with $\|f\|_{\mathcal A}\le1$ and every integer $j\ge0$,
+\begin{equation}\label{eq:deriv}
+ \left|\partial_r^j A_f(r)\right|\le C_j m(r) r^{-1-j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rotate $y$ to $r e_3$. For $D=\sigma_3$ and $A=r\sigma_3+z V(s)\cdot\sigma$,
+\[
+ A^*D+DA=2(r+\Re z\,V_3)I_2+
+        \mathrm i\,\Im z\,[D,V_1\sigma_1+V_2\sigma_2]\succ0
+\]
+on the disk. Indeed the norm of the commutator is $2\sqrt{V_1^2+V_2^2}$. Thus every positive-length gap propagator preserves the strict disk cone of \textup{[\BookPlace{A089-s2}{A089}, Section 2]}, including for fields whose directions vary with time. Its bidisk polynomial has no zero on the closed bidisk. The same partial symmetrizations and slot contractions used there give the zero-free limit for piecewise constant $V$, then for piecewise continuous $V$ by approximation, absolute convergence and Hurwitz. The value at zero is positive.
+
+At a complex field we have
+\begin{equation}\label{eq:holder}
+ \Re G(z)\le\frac1g\int_{\T}F_d(y+\Re z\, V(s))\dd s .
+\end{equation}
+For a step field use a finite physical auxiliary realization of the thermal bath as in \textup{[\BookPlace{A200}{A200}]}. The full Hamiltonian in each constant block has the form $H+\mathrm iK$ with $H,K$ self-adjoint. In a block of length $l$ the Schatten norm of $e^{l(H+\mathrm i K)}$ at exponent $g/l$ is at most $(\Tr e^{gH})^{l/g}$ by the Lie product formula, unitary invariance and H\"older applied to the factors. Apply trace H\"older across the blocks and divide by the common auxiliary normalization. The finite-mode and finite-qubit limits used in \textup{[\BookPlace{A200}{A200}]} also hold with step fields, by the same absolutely convergent pairing expansion and a bound by the exponential of the integrated field norm. Passing to the limit gives \eqref{eq:holder}, then approximation gives the piecewise continuous version.
+
+The increase of the right side of \eqref{eq:holder} over $F_d(y)$ is at most $C|z|m(r)$, since $m(s)/s$ is nonincreasing and $s\le3r/2$. The Borel--Carath\'eodory inequality and Cauchy estimates give the required bound. Polarization gives the mixed estimates. Finally the scalar integral against $\cos(2\pi n\tau/g)$ of any diagonal entry of $T_y$ is the sum of two second derivatives of the normalized log pressure, along the cosine and sine fields on that axis. This follows from $\cos(a-b)=\cos a\cos b+\sin a\sin b$ and translation invariance. Further radial derivatives are constant-field differentiations. Summing these bounds gives \eqref{eq:deriv}.
+\end{proof}
+
+\section{A heat average of the terminal density}
+
+Put $N(r)=p_d(r)m(r)^2$. We will use
+\begin{equation}\label{eq:key}
+ \int_0^\epsilon \alpha(d-h)
+ \left[1+\int_{\sqrt h}^\infty \frac{N(r)}{r^2}\dd r\right]\dd h=o(1)
+ \qquad(\epsilon\downarrow0),
+\end{equation}
+uniformly over the candidates. The proof first controls the integrand at the inner scale $\sqrt h$.
+
+For a fixed $\lambda>1$ define $Q(h)=\int_{\R^3}p_{d-h}(|x|)\gamma_{\lambda h}(x)\dd x$ with $\gamma_s$ the density of the centered Gaussian of covariance $s I_3$. On $0<h<d/2$, with $t=d-h$, the forward density equation gives
+\begin{align}
+ Q'(h)
+ ={}&\tfrac{\lambda-1}{2}\int p_t \Delta\gamma_{\lambda h}
+       +\alpha(t)\int p_t(x)m_t(|x|)\frac{|x|}{\lambda h}\gamma_{\lambda h}(x)\dd x.
+ \label{eq:heat}
+\end{align}
+The first integral after integration by parts is $\int p_t'(|x|)|x|\gamma_{\lambda h}/(\lambda h)$. By \eqref{eq:den} it is bounded below by $-C Q(h)$ for sufficiently small $h$. To see this use $p_t'\ge-|x|p_t/t$ and the identity
+$\int |x|^2p_t\gamma_{\lambda h}/(\lambda h)=3Q(h)+\lambda h\int p_t\Delta\gamma_{\lambda h}$. Moving the last term to the left gives the asserted lower bound.
+
+There is a numerical $K\ge1$ such that
+\begin{equation}\label{eq:mcomp}
+ m_t(K\sqrt h)\ge c\,m(\sqrt h).
+\end{equation}
+Start the drifted field at $t$ on a ray of radius $K\sqrt h$. The norm of the displacement to time $d$ is at most $B_h=|W_d-W_t|+C\sqrt h$ by \eqref{eq:shape}. By the gradient martingale evaluate the projection of the terminal gradient on the same ray. On $B_h\le K\sqrt h/2$ this projection is at least $m(\sqrt h)/3$ for $K\ge2$. On the complement its absolute value is at most $(K+B_h/\sqrt h)m(\sqrt h)$ since $m(r)/r$ is nonincreasing. The Gaussian tail gives \eqref{eq:mcomp} for large $K$. Also, on $r\ge\sqrt h$ the same displacement argument gives
+\begin{equation}\label{eq:mupper}
+ m_t(r)\le C m(r).
+\end{equation}
+
+By \eqref{eq:den} the measure proportional to $p_t\gamma_{\lambda h}$ has a density ratio increasing in radius relative to the Gaussian of variance $(1/t+1/(\lambda h))^{-1}$. Thus a positive fraction of its mass lies at $|x|\ge K\sqrt h$ for each fixed $K,\lambda$ and small $h$. By \eqref{eq:mcomp} and monotonicity of $m_t$, \eqref{eq:heat} gives
+\begin{equation}\label{eq:qplus}
+ \widetilde Q'(h)\ge c\,\alpha(d-h)\,m(\sqrt h)Q(h)/\sqrt h,\qquad
+ \widetilde Q(h)=e^{C h}Q(h).
+\end{equation}
+All constants here may depend on the fixed $\lambda$.
+
+We next choose $\lambda$ large enough that
+\begin{equation}\label{eq:Qcomp}
+ p_d(\sqrt h)\le C Q(h),\qquad
+ \sup_{0<h\le\epsilon}m(\sqrt h)Q(h)=o(1).
+\end{equation}
+For the first inequality the ball $|Y_d|\le 2\sqrt h$ has probability at least $c h^{3/2}p_d(\sqrt h)$ by \eqref{eq:den}. Conditional on $Y_t=x$ the same probability is at most $C\exp(-|x|^2/(2\lambda h))$ by the displacement bound $B_h$ and the Gaussian tail, for any sufficiently large fixed $\lambda$. Integration proves the first assertion.
+For the second note that, for every $r\ge\sqrt h$ sufficiently small,
+\begin{equation}\label{eq:pcomp}
+ p_t(r)\le C p_d(C_1 r).
+\end{equation}
+Indeed the annulus $r\le |Y_t|\le2r$ has mass at least $c r^3 p_t(r)$ by \eqref{eq:den}. With conditional probability at least $1/2$ the displacement to time $d$ is at most $(C_1-2)r$ for a sufficiently large constant $C_1\ge2$. Bound the final ball probability by $C r^3 p_d(C_1r)$ using \eqref{eq:den} again. For $r<\sqrt h$ first compare $p_t(r)$ with $p_t(\sqrt h)$. In $m(\sqrt h)Q(h)$ restrict the Gaussian to $|x|\le L\sqrt h$ and apply \eqref{eq:pcomp}, monotonicity of $m$ and \eqref{eq:prod}. The complement is uniformly small for large $L$ by the global density bound. This proves \eqref{eq:Qcomp}.
+
+By \eqref{eq:qplus}--\eqref{eq:Qcomp},
+\[
+ \int_0^\epsilon \alpha(d-h)\frac{N(\sqrt h)}{\sqrt h}\dd h
+ \le C\int_0^\epsilon m(\sqrt h)\dd\widetilde Q(h)=o(1).
+\]
+For the last assertion, on $m(\sqrt h)\le\delta$ the integral is $O(\delta)$ since $\widetilde Q$ is bounded and nondecreasing. On the remaining set $\widetilde Q(h)$ is uniformly $o(1)/\delta$ by \eqref{eq:Qcomp}, so the derivative measure of this set is at most that quantity. Fix $\delta$ and send $\epsilon\downarrow0$ before $\delta\downarrow0$.
+
+On $[0,1]$, $\widetilde N(r)=e^{r^2/(2d)}N(r)$ is nondecreasing by \eqref{eq:den} and monotonicity of $m$. For $s\in(0,1)$,
+\[
+ \int_s^\infty \frac{N(r)}{r^2}\dd r
+ \le C+\frac{\widetilde N(s)}s+\int_{[s,1]}\frac{\dd\widetilde N(r)}r .
+\]
+Apply this at $s=\sqrt h$. The term involving $\widetilde N(\sqrt h)$ was just estimated. For the last term apply Tonelli and $\int_0^{\min(\epsilon,r^2)}\alpha(d-h)\dd h\le C\min(\sqrt\epsilon,r)$ to bound the integral by
+\[
+ C\int_0^1\min(1,\sqrt\epsilon/r)\dd\widetilde N(r)=o(1).
+\]
+Here \eqref{eq:prod} controls the total measure near zero and the integrand tends uniformly to zero away from zero. This proves \eqref{eq:key}.
+
+\section{The variance and the initial derivative}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We first show that for $t=d-h$ with $h>0$ small and $\|f\|_{\mathcal A}\le1$,
+\begin{equation}\label{eq:predict}
+ \E|M_d^f-M_t^f|^2
+ \le C\left[h+\int_0^\infty N(r)\min(1,h/r^2)\dd r\right].
+\end{equation}
+Use $A_f(Y_t)$ as a predictor of $A_f(Y_d)$, which can only increase the mean squared error. Write $r_t=|Y_t|$ and $s=\sqrt h$. Use the independent upper bound $B_h=|W_d-W_t|+C\sqrt h$ for the increment, taking $C\ge1$. On $r_t\ge2B_h$, \eqref{eq:deriv} and monotonicity of $m(r)/r$ bound the squared difference by $C B_h^2 m(r_t)^2/r_t^4$. Thus this part of the expectation is at most
+\[
+ C h\int_s^\infty p_t(r)m(r)^2\frac{\dd r}{r^2}
+ \le C h\left[1+\int_s^\infty N(r)\frac{\dd r}{r^2}\right]
+\]
+by \eqref{eq:pcomp} at small radii, a change of variables and the global density bound elsewhere.
+
+On $r_t<2B_h$ bound the square by twice the sum of the two squares. For $A_f(Y_t)$ on $r_t\le s$ use \eqref{eq:deriv}, \eqref{eq:pcomp} and $p_t(r)\le C p_t(s)$ on this interval. The upper bound is $C s\,p_d(C_1s)m(s)^2$. For sufficiently small $s$ this is bounded by the right side of \eqref{eq:predict}, by integrating $N(r)h/r^2$ on $[C_1s,2C_1s]$. On $r_t>s$ use $\mathbb P(2B_h>r_t\mid Y_t)\le C h/r_t^2$ and the preceding integral estimate. For the term $A_f(Y_d)$ on $|Y_d|\le s$ use \eqref{eq:deriv} directly to obtain $C\int_0^s N(r)\dd r$. On $|Y_d|>s$, its square is at most $C m(s)^2/s^2$. The probability of $r_t<2B_h$ on $r_t\le s$ is at most $C s^3p_d(C_1 s)$, already treated after multiplying by this bound. For $r_t>s$, use $\mathbb P(2B_h>r_t\mid Y_t)\le C h^2/r_t^4$ to get at most
+\[
+ C h m(s)^2\int_s^\infty p_t(r)\frac{\dd r}{r^2}
+ \le C h\left(1+\int_s^\infty N(r)\frac{\dd r}{r^2}\right)
+\]
+by \eqref{eq:pcomp} and monotonicity. This proves \eqref{eq:predict}.
+
+The function $V(h)=\E|M_d^f-M_{d-h}^f|^2$ is nondecreasing and zero at zero. The right side of \eqref{eq:predict} is a nondecreasing absolutely continuous majorant $B(h)$ also zero at zero. Testing their derivative measures on $[0,\epsilon]$ against the nonnegative nonincreasing function $\alpha(d-h)$ gives
+\[
+ \int_{d-\epsilon}^d\alpha(t)\dd\E|M_t^f|^2
+ =\int_0^\epsilon \alpha(d-h)\dd V(h)
+ \le\int_0^\epsilon \alpha(d-h)B'(h)\dd h=o(1)
+\]
+by \eqref{eq:key}, since $B'(h)=C[1+\int_{\sqrt h}^\infty N(r)\dd r/r^2]$. This proves \eqref{eq:variance}.
+
+For \eqref{eq:mass} use the identity from full support
+$2\alpha(t)\E\Tr[(\nabla^2 F_t)^3]=\E|\nabla^3 F_t|^2$
+along $Y_t$ and the estimate
+$|\nabla^3F_t(r)|^2\le15 v_t(r)^2/r^2$ from \textup{[\BookPlace{A052-s1}{A052}, Section 1]}. On $r\ge s$ use \eqref{eq:pcomp} and \eqref{eq:mupper} for small radii, and $v_t(r)\le1/r$ elsewhere. For $r<s$ use $p_t(r)\le C p_t(s)$ and $v_t(r)\le v_t(0)\le C v_t(s)$ by \textup{[\BookPlace{A052-t3.2}{A052}, Lemma 3.2]}. This bounds $\E|\nabla^3 F_t(Y_t)|^2$ by
+\[
+ C\left[1+\int_s^\infty N(r)\frac{\dd r}{r^2}+
+          \frac{p_d(C_1s)m(s)^2}{s}\right].
+\]
+The last term is bounded by a constant times the displayed integral on $[C_1s,2C_1s]$. Apply \eqref{eq:key} again.
+
+If $\E|A_f(Y_d)|^2\to0$ with bounded $\|f\|_{\mathcal A}$, the part of the variance on $[0,d-\epsilon]$ is at most $C\epsilon^{-1/2}\E|A_f(Y_d)|^2$ by \eqref{eq:shape}. Use \eqref{eq:variance} for the rest. To show the last claim note that for $a\le1$ the signed integral over the ball of radius $a$ is
+\[
+ \E[\Delta A_f(Y_d)\one_{\{|Y_d|\le a\}}]
+ =4\pi\left[p_d(a)a^2 A_f'(a)-\int_0^a p_d'(r)r^2 A_f'(r)\dd r\right].
+\]
+By \eqref{eq:deriv} its absolute value is at most $C(p_d(a)m(a)+a^2)$. Indeed $p_d'\ge-rp_d/d$, so $\int_0^a |p_d'|m\le m(a)(p_d(a)+Ca^2)$. This tends uniformly to zero by \eqref{eq:prod}. Outside a large ball use \eqref{eq:deriv} for uniform decay. On a fixed annulus $a\le r\le b$ the derivatives $A_f',A_f''$ can be approximated uniformly by forward differences of mesh $\eta>0$ with error $C_{a,b}\eta$ by the third derivative bound. The integrals in absolute value of each difference tend to zero for fixed $\eta$, since $p_d(r)\le C_{a,b}p_d(r+j\eta)$ for $j=0,1,2$ and $0<\eta\le1$ by \eqref{eq:den}. Send $\eta$ to zero to conclude.
+\end{proof}
+
+
+\end{document}

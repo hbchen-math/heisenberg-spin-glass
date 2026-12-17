@@ -1,0 +1,573 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\perm}{perm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\osc}{osc}
+\title[Inverting the scalar Pauli trace]{Recovery of a scalar thermal kernel from a single Pauli trace}
+\date{}
+\raggedbottom
+\allowdisplaybreaks
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A165}\par\smallskip
+{\raggedright\Large\bfseries Recovery of a scalar thermal kernel from a single Pauli trace\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We study the scalar exception in the inverse problem for the terminal
+field function. We prove recovery of a physical scalar kernel whose
+centered part has $L^2$ norm at most one, within that class. The
+constant part can be arbitrarily large. We also prove generic local
+recovery up to trace normalization in $L^2$, and show that the
+exceptional first variations at any fixed kernel form a
+finite-dimensional space. The proofs use a Fredholm equation for
+the density of down-spin occupation, a Volterra formula for adding
+a constant kernel, and positivity of a quadratic form associated
+to the first two numbers of down-spin intervals.
+\par\endgroup\smallskip
+
+
+\section{Problem and conclusions}
+Use $\T=\R/\Z$ and the Hilbert space $\Hh=L^2_{\mathrm{even}}(\T)$,
+real unless complexification is indicated. Write
+$\bar z=\int_\T z$ and $\|z\|=\|z\|_2$.
+Let $Z_z(r)$ be the ordinary ordered Pauli trace with constant
+field $r\sigma^3$ and pair term
+\[
+ \frac12\int_{\T^2}z(t-s)\sum_{a=1}^3
+                  \sigma^a(t)\sigma^a(s)\dd t\dd s .
+\]
+A word of $l$ pairs carries the reciprocal factorial $1/l!$,
+matrices ordered by decreasing times, with field propagators in
+the gaps. The expansion converges absolutely, locally uniformly
+in $r$ and $z$, by the bound
+$2\exp(|r|+3\|z\|_1/2)$ on the absolute series.
+In the normalization of \textup{[\BookPlace{P167}{P167}]}, $z=(\beta/4)^2 k$, including
+the coupling strength in the kernel.
+
+A physical scalar kernel is a mixture
+\begin{equation}\label{eq:physical}
+ z(t)=\int_{[0,\infty)}
+       \frac{\cosh(\omega(t-1/2))}{\cosh(\omega/2)}\nu(\dd\omega)
+ \quad (0\le t\le1)
+\end{equation}
+with finite nonnegative measure. In particular it is continuous
+and decreasing on $[0,1/2]$ in the weak sense.
+
+\begin{theorem}\label{thm:tube}
+Suppose $z_1,z_2$ are physical and
+$\|z_i-\bar z_i\|\le 1$ for $i=1,2$. If $Z_{z_1}(r)=Z_{z_2}(r)$
+for $r\ge0$, then $z_1=z_2$. At any such kernel $z$, if
+$D_f Z_z(r)=0$ for $r\ge0$ with $f\in\Hh$, then $f=0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:fredholm}
+There is an open dense set $\mathcal U\subset\Hh$ containing all
+constants, invariant under addition of constants, with these properties.
+\begin{enumerate}
+\item At $z\in\mathcal U$, the function $Z_z$ up to multiplication
+by a nonzero constant determines $z$ locally in $\Hh$.
+\item At $z\in\mathcal U$, $D_fZ_z=cZ_z$ implies $f=0$.
+At every $z\in\Hh$, the directions satisfying such an identity
+for some $c$ form a finite-dimensional subspace.
+\item On every real analytic curve from a constant kernel, membership
+in $\mathcal U$ fails at most at isolated parameter values. In
+particular $\mathcal U$ is dense even when restricted to physical
+kernels, in either the uniform or $L^2$ topology.
+\item The physical kernels with a given trace up to normalization
+form a compact set in the uniform topology. If this entire set is
+contained in $\mathcal U$, it is finite.
+\end{enumerate}
+\end{theorem}
+
+These tests use the entire terminal trace. They supplement
+\textup{[\BookPlace{P212}{P212}, \BookPlace{P167}{P167}]}, which treated recovery outside scalar symmetry and
+the first chain moments of scalar solutions. We make no inference
+that all stationary kernels belong to $\mathcal U$, or that the
+terminal trace is fixed when the covariance path is unknown.
+For the variance comparison in \textup{[\BookPlace{A102}{A102}]}, at a regular physical
+kernel every nonzero even direction has nonconstant radial first
+variation. For a mean-zero direction the same follows under
+Theorem~\ref{thm:tube}, since the constant $c$ in
+Theorem~\ref{thm:fredholm} must equal $\bar f/2$.
+
+\section{The occupation density}
+
+For a measurable set $D\subset\T$ put
+\[
+ U_D(z)=\int_{D\times D^c} z(t-s)\dd t\dd s,\qquad
+ U_x(z)=U_{[0,x]}(z),\qquad
+ M_z(x)=2e^{-2U_x(z)} .
+\]
+Set $m_D(t)=|D\cap(D^c+t)|$, so $U_D(z)=\int z m_D$.
+The argument of $M_z$ is in $[0,1]$ with periodic extension.
+
+Use $\Sigma_l(x)$ for the simplex of $l$ nonnegative lengths
+summing to $x$, integrating in the first $l-1$ coordinates.
+For $u\in\Sigma_l(x)$ and $w\in\Sigma_l(1-x)$ take successive
+arcs $[v_i,y_i]$ of lengths $u_i$ separated by gaps $w_i$.
+Here $v_1=0$, $y_i=v_i+u_i$ and $v_{i+1}=y_i+w_i$ for $i<l$.
+Write $D=\bigcup_i[v_i,y_i]$.
+Define
+\begin{equation}\label{eq:Pl}
+ P_l(z)(x)=\frac{2^l}{l}
+ \int_{\Sigma_l(x)\times\Sigma_l(1-x)}
+ e^{-2U_D(z)}\perm[z(y_i-v_j)]_{i,j=1}^l\,\dd u\dd w,\qquad
+ P(z)=\sum_{l\ge1}P_l(z).
+\end{equation}
+In particular $P_1(z)=M_z z$.
+
+\begin{lemma}\label{lem:occupation}
+The series defines an entire map on the complexified $\Hh$ and
+\begin{equation}\label{eq:trace}
+ e^{-\bar z/2} Z_z(r)=
+      2\cosh r+\int_0^1 e^{(1-2x)r}P(z)(x)\dd x .
+\end{equation}
+For continuous $z$, $P(z)$ is continuous with $P(z)(0)=2z(0)$.
+\end{lemma}
+
+\begin{proof}
+First take a continuous kernel. Use the down intervals as in
+\textup{[\BookPlace{P167-s2}{P167}, Section 2]}. The longitudinal marks have sign
+$1-2\ind_D$ and sum to the exponential of $\bar z/2-2U_D(z)$.
+The field contributes $e^{(1-2x)r}$. The first two Pauli matrices
+give transverse pairs joining a lowering and a raising endpoint
+with weight $2z(y_i-v_j)$. Indeed writing
+$\sigma^\pm=(\sigma^1\pm\ii\sigma^2)/2$, the two transverse
+products sum to twice the two opposite-sign products and exchanging
+the two integrated times makes their integrals identical. The
+transverse pairings give the permanent, with a factor $1/l!$
+when integrating over all labelled disjoint down intervals.
+Fix the first label and order the others cyclically, giving
+$(l-1)!$ choices. The common rotation integrates to one and the
+change to lengths, gaps and total occupation $x$ has unit Jacobian.
+The two configurations without flips give the atoms at $0,1$.
+This proves \eqref{eq:trace}. Interchanging up and down leaves
+the density invariant by evenness and transposition of the
+permanent. For $N=\|z\|_\infty$ the absolute value of the
+$l$th density is at most
+\begin{equation}\label{eq:sup}
+ e^{N/2}(2N)^l \frac{[x(1-x)]^{l-1}}{(l-1)!}.
+\end{equation}
+Integrate on the unit simplexes after rescaling to get continuity
+and the endpoint assertion.
+
+Here is a useful $L^2$ estimate. In \eqref{eq:Pl} replace the
+exponential by a weight of modulus at most one and the permanent
+by the symmetrized product of $l$ even functions $g_i$, with the
+same $l!$ summands as in a permanent. More precisely also average
+over the assignments of the $g_i$ to the rows. Then the norm
+of the density is bounded by
+\begin{equation}\label{eq:alt}
+ C_l\prod_i\|g_i\|,\qquad
+ C_l=\frac{2}{\sqrt l\, (l-1)!\,2^{(l-1)/2}} .
+\end{equation}
+By Cauchy--Schwarz the squared norm is bounded by
+\[
+ (2^l/l)^2\frac{4^{-(l-1)}}{((l-1)!)^2}(l!)^2
+ \int\operatorname{Avg}\prod_i |g_i(y_i-v_{\pi(i)})|^2
+                            \dd u\dd w\dd x ,
+\]
+where the average is over permutations and assignments.
+In this last integral restore the common rotation and use
+all labelled endpoints $v_i,y_i$ on the circle, imposing that
+the two types alternate. This multiplies the integral by
+$(l!)^2/l$ since the integrand is separately symmetric in the
+two sets of endpoints. For each matching independently interchange
+the ends of each matched pair. The product is unchanged by
+evenness and at most two of the $2^l$ orientations give alternation.
+Dropping the restriction after this averaging bounds the integral
+in the display by
+\[
+ \frac{l}{(l!)^2}2^{1-l}\prod_i\|g_i\|^2.
+\]
+This gives \eqref{eq:alt}.
+
+Since $|U_D(z)|\le\|z\|$, expanding its exponential costs at most
+$e^{2\|z\|}$ in the estimate, also for complex $z$. The resulting
+series of continuous homogeneous polynomials converges normally
+on bounded sets. This proves the analytic assertion and extends
+the trace identity by density to all of $\Hh$.
+\end{proof}
+
+By uniqueness of Laplace transforms on a compact interval,
+$Z_{z_1}=cZ_{z_2}$ is equivalent to
+\[
+ P(z_1)=P(z_2),\qquad c=e^{(\bar z_1-\bar z_2)/2}.
+\]
+The endpoint atoms give the second identity. Likewise
+$D_f Z_z=cZ_z$ is equivalent to $DP(z)f=0$ and $c=\bar f/2$.
+
+\begin{lemma}\label{lem:shift}
+For every constant $a$, on $0\le x\le 1/2$ we have
+\begin{equation}\label{eq:shift}
+ P(z+a)(x)= e^{-2a x(1-x)} P(z)(x)
+  +2a\left(1+\int_0^x(1-2t)e^{-2a t(1-t)}P(z)(t)\dd t\right).
+\end{equation}
+The identity holds almost everywhere for $\Hh$ inputs. Thus equality
+of the densities and equality of the kernels of the differentials
+are preserved under any common constant shift.
+\end{lemma}
+\begin{proof}
+For $a\ge0$, adding the constant is radial Gaussian convolution
+of the three-dimensional trace with component variance $a$, by
+pairing the additional field marks. This heat operator sends
+$\cosh(\lambda r)$ to
+\[
+ e^{a\lambda^2/2}\left(\cosh(\lambda r)
+                   +a\lambda\,\frac{\sinh(\lambda r)}r\right)
+\]
+by applying one-dimensional heat to $r\cosh(\lambda r)$ and
+dividing by $r$. Use \eqref{eq:trace} and
+$\sinh((1-2t)r)/r=2\int_t^{1/2}\cosh((1-2x)r)\dd x$.
+Uniqueness gives \eqref{eq:shift}. Analyticity extends the result
+to signed or complex shifts. The linear part is invertible, since
+it is an invertible multiplier plus a Volterra operator with bounded
+kernel on a finite interval. Equivalently use the same identity at
+$-a$ on differences and derivatives.
+\end{proof}
+
+\section{Local inversion and physical compactness}
+
+\begin{lemma}\label{lem:compact}
+The differential $DP(z)$ equals multiplication by $M_z$ plus
+a compact operator on $\Hh$. On uniformly bounded continuous
+kernels, $P(z)-M_z z$ is Lipschitz from $L^2$ to the uniform norm.
+\end{lemma}
+
+\begin{proof}
+For continuous $z$ with $\|z\|_\infty\le N$, differentiating the
+exponential in any term gives an integral operator with bounded
+kernel. Indeed the extra factor is $-2\int f(t)m_D(t)\dd t$,
+with $0\le m_D\le1$, and \eqref{eq:sup} is summable. The derivative
+of the permanent in the one-interval term gives the multiplier.
+
+For $l\ge2$ differentiate any selected entry of the permanent.
+The argument $t=y_i-v_j$ modulo one is a sum of $p$ consecutive
+down lengths and $p-1$ gaps for some $1\le p\le l$. If $p<l$,
+parameterize the simplex using an omitted down length outside
+this sum and change a down coordinate in the sum to $t$. The
+Jacobian is one. The remaining volume at each $t$ is at most
+\[
+ \frac{x^{l-2}(1-x)^{l-1}}{(l-2)!(l-1)!}.
+\]
+For $p=l$ the argument is one minus a gap and the same bound
+with $x$ and $1-x$ exchanged holds. Thus the derivative gives
+a bounded kernel with absolute bound at most
+\[
+ \frac{2^l}{l}e^{N/2}l\,l!N^{l-1}
+                    \frac{1}{(l-2)!(l-1)!}.
+\]
+The series converges. Hence the operator after subtracting the
+multiplier is Hilbert--Schmidt, and the bounds on the terms
+with $l\ge2$ give the Lipschitz assertion by the integral of the
+derivative along a segment. The continuous output justifies use
+of the supremum rather than essential supremum.
+
+For a general $L^2$ kernel, approximate by continuous kernels in
+$L^2$. The differential converges in operator norm by analyticity
+and the multipliers converge uniformly. Compactness follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fredholm}]
+The multiplier $M_z$ is bounded away from zero in modulus for
+each $z$. Thus $DP(z)$ is Fredholm of index zero. Define
+$\mathcal U$ by invertibility of this differential. The analytic
+inverse function theorem gives the local assertion, and the
+finite-dimensional kernel assertion follows from the Fredholm
+property. We have $DP(0)=2I$, and Lemma~\ref{lem:shift} gives
+invariance under constant shifts.
+
+For the assertion on curves, locally complexify the parameter
+and divide the differential by $M_z$. This gives an analytic
+family $I+K$ with $K$ compact. At each parameter approximate
+$K$ there by a fixed finite rank operator $A$ with error less
+than $1/2$ and shrink the neighborhood so that $I+K-A$ is
+invertible. The remaining test is the determinant of
+$I+A(I+K-A)^{-1}$ restricted to the fixed range of $A$. Thus
+invertibility fails either everywhere on the neighborhood or at
+isolated points. A chain of overlapping neighborhoods from the
+starting constant excludes the first alternative. Applying the
+result to segments from zero gives both density statements.
+
+Finally consider any sequence of physical kernels in one fiber
+of $P$. The common value at zero bounds their uniform norms by
+Lemma~\ref{lem:occupation} and monotonicity. A subsequence converges
+in $L^2$ by monotonicity on $[0,1/2]$ and bounded convergence.
+By Lemma~\ref{lem:compact} the remainders converge uniformly,
+and so do the multipliers, which are bounded away from zero.
+Therefore the inputs converge uniformly. The uniform limit is
+physical. Indeed the representing measures have bounded mass, so
+take a weakly convergent subsequence on $[0,\infty]$. Each kernel
+in \eqref{eq:physical} vanishes at infinite frequency at interior
+times and equals one at the endpoints. Continuity of the limit
+therefore excludes an atom of the limiting measure at infinity.
+This proves compactness. Isolation at every regular point proves
+the last assertion.
+\end{proof}
+
+\section{The normalized first-order term}
+
+For the remainder consider $z$ of the form
+$z=z_*-\bar z_*$ with $z_*$ physical. Use $f\in\Hh$ real and
+mean zero. Write $N=\|z\|$. For Fourier coefficients with basis
+$e^{2\pi\ii n t}$ put $b_n=\wh z_n$ and $a_n=\wh f_n$.
+These are real even sequences with $b_0=a_0=0$. For $n\ne0$,
+\begin{equation}\label{eq:b}
+ b_n=\int_{[0,\infty)}
+ \frac{2\omega\tanh(\omega/2)}{\omega^2+4\pi^2 n^2}
+ \nu(\dd\omega).
+\end{equation}
+In particular the $b_n$ are summable, decrease for $n\ge1$,
+and $n^2b_n$ increase for $n\ge1$.
+
+Consider the normalized differential
+\[
+ M_z^{-1}DP(z)f=f+L_z f+R_z f,
+\]
+where the term linear in $z$ is
+\begin{align}
+ (L_z f)(x)&=-2z(x)U_x(f)+(T_z f)(x),\label{eq:L}\\
+ (T_z f)(x)&=2(1-x)\int_0^x z(x-y)f(y)\dd y
+                +2x\int_x^1 z(y-x)f(y)\dd y . \label{eq:T}
+\end{align}
+In fact the first term in \eqref{eq:L} comes from differentiating
+the one-interval exponential. The second comes from differentiating
+the two-interval permanent and replacing the normalized exponential
+by one. With lengths $y,x-y$ and gaps $w,1-x-w$, the two products
+in the permanent are $z(y)z(x-y)$ and $z(w)z(1-x-w)$. The formula
+follows by symmetry and $f(1-w)=f(w)$.
+
+\begin{lemma}\label{lem:linear}
+For every such $z$ and $f$,
+\[
+ \ip{f}{L_z f}\ge
+ \left(\frac12-\frac{4+2\pi^2/3}{4\pi^2}\right)
+                       \sum_{n\ne0} b_n a_n^2\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Symmetrizing the triangle in \eqref{eq:T} gives
+\[
+ \ip f{T_z f}=\int_{[0,1]^2}
+      (1-|x-y|) z(x-y) f(x) f(y)\dd x\dd y .
+\]
+Put $G_n(s)=\int_0^s e^{2\pi\ii n x}f(x)\dd x$. The triangular
+factor is the length of the cuts $s$ leaving $x,y$ on the same side.
+Hence
+\begin{align*}
+ \ip f{T_z f}
+ &=\sum_n b_n\int_0^1(|G_n|^2+|a_n-G_n|^2)\dd s\\
+ &\ge\frac12\sum_n b_n a_n^2+
+           2\sum_{m\ne0}\frac{B_m}{(2\pi m)^2},\qquad
+ B_m=\sum_n b_n(a_{m-n}-a_n)^2 .
+\end{align*}
+The inequality follows by dropping the zero Fourier coefficient
+of $G_n-a_n/2$ in its squared norm. The coefficient at $m\ne0$
+is $(a_{m-n}-a_n)/(2\pi\ii m)$ by integration by parts.
+On the other hand
+\[
+ U_x(f)=-2\sum_{m\ne0}a_m\frac{1-\cos(2\pi m x)}{(2\pi m)^2}.
+\]
+Thus the contribution to the quadratic form from the first term
+of \eqref{eq:L} is
+\[
+ 4\sum_{m\ne0}\frac{a_m}{(2\pi m)^2}
+                     \sum_n b_n(a_n-a_{m-n}) .
+\]
+By symmetrizing under $n\mapsto m-n$ and Cauchy--Schwarz,
+\[
+ \left|\sum_n b_n(a_n-a_{m-n})\right|
+ \le\sqrt{D_m B_m/2},\qquad
+ D_m=\sum_n |b_n-b_{m-n}|.
+\]
+Indeed $(b_n-b_{m-n})^2/(b_n+b_{m-n})\le |b_n-b_{m-n}|$,
+with a zero quotient interpreted as zero.
+For $m>0$ replace the zero entry $b_0$ by $b_1$. This costs at
+most $2b_1$ in $D_m$. For the modified symmetric decreasing sequence
+the sum of the absolute differences is at most
+$2(b_1+2\sum_{j=1}^m b_j)$, by summing the differences on
+$n\le m/2$ and doubling. Consequently
+\[
+ D_m\le4b_1+4\sum_{j=1}^m b_j
+      \le (4+2\pi^2/3)m^2 b_m
+\]
+by \eqref{eq:b}. The same holds for $m<0$.
+Using $2B_m-4|a_m|\sqrt{D_m B_m/2}\ge -D_m a_m^2$
+proves the claim.
+\end{proof}
+
+\section{The remaining terms}
+
+For any $D$ of length $x$ the nonzero Fourier coefficients of
+$m_D$ are $-|\wh{\ind_D}(n)|^2$. Since
+$|\wh{\ind_D}(n)|\le \sin(\pi x)/\pi$ for $n\ne0$, Parseval gives
+\begin{equation}\label{eq:mD}
+ |U_D(f)|\le\frac{\sqrt{x(1-x)}\sin(\pi x)}{\pi}\|f\|
+               \le\frac1{2\pi}\|f\|.
+\end{equation}
+For the coefficient bound align the phase of the integral and
+select the largest $x$-fraction of the cosine. For an interval
+a sharper estimate follows since $m_{[0,x]}(t)=\min(t,1-t,x,1-x)$.
+Writing $u=\min(x,1-x)$, we get
+\begin{equation}\label{eq:d}
+ |U_x(f)|\le d(x)\|f\|,\qquad
+ d(x)^2=u^3(2/3-u),\qquad
+ \max d^2=1/48,\quad\int_0^1 d^2=1/120 .
+\end{equation}
+
+For the centered physical $z$ we have
+\begin{equation}\label{eq:rearrangement}
+ -Nd(x)\le U_x(z)\le U_D(z)\le0 .
+\end{equation}
+The last inequality uses $b_n\ge0$ in the Fourier formula.
+For the middle inequality an interval maximizes
+$\int_{D^2}z(t-s)\dd t\dd s$ at fixed length. Here is a proof
+on the circle. Let $I$ be the interval of length $x$ centered at
+zero. For each reflection $t\mapsto a-t$ move a lone occupied
+member of each reflected pair to the half circle bounded by the
+fixed points and containing zero. Ignore the null choices with
+zero on the boundary. For two points on this half circle their
+circular distance is at most the distance from one to the reflection
+of the other. Thus sorting the two indicators in each pair toward
+this half circle increases the double integral in the weak sense,
+by monotonicity of $z$ in circular distance. The gain in $|D\cap I|$
+averaged over uniform $a$ equals $|I\setminus D|\,|D\setminus I|$,
+since each point of $I\setminus D$ gains precisely when its
+reflection lies in $D\setminus I$, up to boundary null sets.
+Choose successive reflections gaining at least half this average.
+Then the symmetric difference from $I$ tends to zero, proving
+the assertion by boundedness of $z$.
+
+\begin{lemma}\label{lem:remainder}
+For the centered physical $z$ with $N\le1$ and mean-zero $f$,
+\[
+ \|R_z f\|\le .93\,N^2\|f\|.
+\]
+For any real even $v$ and mean-zero $f$ we also have
+$\|L_v f\|\le(1+1/\sqrt{12})\|v\|\|f\|$.
+\end{lemma}
+
+\begin{proof}
+For even $v,f$, the absolute integrals in \eqref{eq:T}
+with $z$ replaced by $v$ are bounded together by
+$\|v\|\|f\|$ pointwise. Indeed for $x\le1/2$ set
+$A_v=\int_0^x |v|^2$ and similarly $A_f$. The bound follows
+from Cauchy--Schwarz in the two integrals then in their sum,
+using
+\[
+ (1-x)A_v+x(\|v\|^2-A_v)\le\tfrac12\|v\|^2
+\]
+and the same for $f$. Reflect for $x>1/2$.
+This proves the assertion on $L_v$ by \eqref{eq:d}.
+
+For two intervals the
+normalized exponential is $E=\exp[-2(U_D(z)-U_x(z))]$.
+By \eqref{eq:rearrangement}, $0\le1-E\le2Nd(x)$.
+Thus the error in using $T_z f$ is bounded pointwise by
+$2N^2 d(x)\|f\|$, and in norm by $N^2\|f\|/\sqrt{30}$.
+For the exponential derivative in the same term, the normalized
+undifferentiated products in absolute value have integral at most
+$N^2/2$, by the preceding pointwise bound with $v=f=z$ and
+division by two. Equation~\eqref{eq:mD} bounds the cost of the
+exponential derivative in norm by
+\[
+ \frac{N^2\|f\|}{\pi}
+   \left(\int_0^1 x(1-x)\sin^2(\pi x)\dd x\right)^{1/2}
+ =\frac{N^2\|f\|}{\pi}\left(\frac1{12}+\frac1{4\pi^2}\right)^{1/2}.
+\]
+
+For $l\ge3$, the normalized exponential again has modulus at most
+one. Thus \eqref{eq:alt} applied to the differentiated products
+and \eqref{eq:mD} for the exponential derivative give a total at
+most
+\[
+ \sum_{l\ge3}\frac{C_l}2
+       (l N^{l-1}+N^l/\pi)\|f\|
+ \le .64\,N^2\|f\|.
+\]
+Indeed the first four coefficients $C_l(l+1/\pi)/2$ are bounded
+by $.479,.128,.025,.004$ respectively, and the successive ratios
+from $l=6$ on by $1/6$. Together the bounds sum to less than
+$.93 N^2\|f\|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tube}]
+By equality of the endpoint atoms in \eqref{eq:trace}, the means
+agree. By Lemma~\ref{lem:shift} subtract their common mean and
+continue to denote the inputs by $z_1,z_2$. Set
+\[
+ f=z_2-z_1,\quad h=\|f\|,\quad z_s=(1-s)z_1+sz_2,\quad
+ \rho_s(x)=\frac{M_{z_s}(x)}{\int_0^1 M_{z_t}(x)\dd t}.
+\]
+The fundamental theorem of calculus yields
+\begin{equation}\label{eq:secant}
+ 0=f+\int_0^1\rho_s(L_{z_s}f+R_{z_s}f)\dd s .
+\end{equation}
+For $a=U_x(f)$, $\rho_s$ is the normalized exponential of $-2as$.
+In particular
+\[
+ \int_0^1 \rho_s^2\dd s=a\coth a\le1+\frac{a^2}3,\qquad
+ \left|\int_0^1(s-1/2)\rho_s\dd s\right|
+           =\tfrac12|\coth a-1/a|\le |a|/6 ,
+\]
+with limits at zero. The scalar inequalities follow by expanding
+$(1+a^2/3)\sinh a-a\cosh a$ for $a\ge0$ in powers of $a$.
+By \eqref{eq:rearrangement}, both $U_x(z_i)$ belong to
+$[-1/\sqrt{48},0]$, so $a^2\le1/48$.
+Also $|a|\le h/\sqrt{48}$ by \eqref{eq:d}.
+
+Write $L_{z_s}=L_{z_{1/2}}+(s-1/2)L_f$.
+The first term after averaging has nonnegative quadratic form
+by Lemma~\ref{lem:linear}. The second applied to $f$ and averaged
+has norm at most
+\[
+ \frac{h}{6\sqrt{48}}(1+1/\sqrt{12})h^2<.032\,h^3
+ \quad\text{if }h>0 .
+\]
+For the remainder apply Cauchy--Schwarz in $s$ pointwise, and use
+$\|z_s\|^2\le1-s(1-s)h^2$. This gives
+\begin{align*}
+ \left\|\int_0^1\rho_s R_{z_s}f\dd s\right\|
+ &\le .93\sqrt{1+1/144}\left(\int_0^1\|z_s\|^4\dd s\right)^{1/2}h\\
+ &\le .94\sqrt{1-h^2/6}\,h
+ \le .94(1-h^2/12)h .
+\end{align*}
+If $h>0$ the inner product of \eqref{eq:secant} with $f$ is
+therefore strictly positive, a contradiction. This proves equality.
+
+In the differential assertion, $D_f Z_z=0$ implies
+$\bar f=0$ and $DP(z)f=0$. Shift $z$ by $-\bar z$ using
+Lemma~\ref{lem:shift}. Now Lemmas~\ref{lem:linear}
+and~\ref{lem:remainder} give
+$\ip{f}{M_z^{-1}DP(z)f}\ge .07\|f\|^2$ for the shifted kernel.
+This proves the remaining assertion.
+\end{proof}
+
+
+\end{document}

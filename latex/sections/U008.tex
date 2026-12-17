@@ -1,0 +1,340 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\N}{\mathcal N}
+\allowdisplaybreaks
+\title[Uniform analytic bounds]{Local quantum dynamics and equal-time tests for the two-size pressure comparison}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{U008}\par\smallskip
+{\raggedright\Large\bfseries Local quantum dynamics and equal-time tests for the two-size pressure comparison\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For a Gaussian two-body quantum glass with bounded variance row sums, we bound the thermal root mean square of the $k$-th commutator of a fixed local observable by $C^k k!$. This holds at every finite size, with no restriction on $k$ or on the largest interaction. We extend the simultaneous deletion bound to interleaved words and quantify the cost of reaching a specified site. A power of an ordinary real-time diagnostic bounds the two-size pressure error together with a static term. We reduce the same comparison to equal-time signed correlations involving finitely many commutators at each accuracy.
+\par\endgroup\smallskip
+
+
+\section{Result}
+On a tensor product of qubits take the Hermitian exponent
+\[
+ H=\sum_{i<j}\big(\sqrt{W_{ij}}G_{ij}L_{ij}+D_{ij}B_{ij}\big)+\sum_i U_i,
+ \quad Z=\Tr e^H,\qquad \rho=e^H/Z .
+\]
+Here the $G_{ij}$ are independent real standard Gaussians, $W,D$ are symmetric nonnegative matrices with zero diagonal and row sums at most one, and the indicated two-site or one-site operators are deterministic Hermitian matrices of norm at most $b\ge1$. The model with $S=\sigma/2$ and one real Gaussian on each bond has $L_{ij}=\beta S_i\cdot S_j$, $W_{ij}=1/N$ off the diagonal and $D=U=0$.
+
+\begin{theorem}\label{main}
+Let $A$ be a contraction supported on a specified set of $s\ge1$ spins. There is $C=C(b)$ such that for all $k\ge0$,
+\[
+ \big(\E\Tr\rho\,((\ad_H)^k A)^*((\ad_H)^k A)\big)^{1/2}
+ \le C^{s+k}k!.
+\]
+The constant is independent of the volume and of all entries of the two weight matrices subject to the row bounds.
+\end{theorem}
+
+\section{General active words}
+The starting point is the simultaneous deletion argument of \textup{[\BookPlace{O095-s1}{O095}, Section 1]}, which proves the exponential bound for one commutator chain with traceless Gaussian edges and a terminal thermal word. We give the details for several chains interspersed with gaps, possibly nontraceless Gaussian edges, and deterministic interactions. We also track the cost of reaching a specified site. The total-order factorial in this argument differs from the product of factorials studied in \textup{[\BookPlace{T013}{T013}, \BookPlace{T014}{T014}]}.
+
+Keep a subset $I$ of sites and omit every interaction outside $I$, on the original Hilbert space. Write $H_I,Z_I$ for the resulting exponent and partition function. Consider any ordered word $Y$ consisting of the following factors.
+\begin{itemize}
+\item Spectator contractions of arbitrary support and thermal factors $e^{xH_I}$, $x\ge0$, of total length $1/2$.
+\item Active expressions, each obtained from the identity by a fixed sequence of left and right multiplications by deterministic contractions and applications of $\ad_{H_I}$.
+\end{itemize}
+Let $k$ count all commutators, and $s$ bound the size of the combined supports of the active multipliers inside $I$. Spectator supports are unrestricted. The matrices in all multiplications are deterministic. Define
+\[
+ \N_I(Y)=\left(\E Z_I^{-1}\Tr Y^*Y\right)^{1/2}.
+\]
+Let $A_k(s)$ be the supremum over these choices for a fixed underlying system, including the choice of $I$. At fixed volume it is finite by trace H\"older and the Gaussian moments of the operator norm. We have $A_0(s)\le1$, $A_k(0)=0$ for $k>0$.
+
+\begin{lemma}\label{words}
+We have $A_k(s)\le C^{s+k}k!$. If $i\in I$ lies outside the active supports, let $Y^{\lnot i}$ be the word in which only the active commutators use $H_{I\setminus\{i\}}$, with unchanged exponentials. Writing $\delta=\max_{u\ne v}(W_{uv}+D_{uv})$, we have
+\[
+ \N_I(Y-Y^{\lnot i})\le \sqrt\delta\, C^{s+k} k!.
+\]
+\end{lemma}
+\begin{proof}
+Remove the union $F$ of the active supports in $I$, put $I'=I\setminus F$, $H_I=H_{I'}+V$, and write $Z_0=Z_{I'}$, $\rho_0=e^{H_{I'}}/Z_0$. The Gibbs variational inequality gives
+\[
+ Z_I\ge Z_0\exp\left(-2bs+\sum_{e\text{ touching }F}\alpha_e G_e\right),
+ \qquad \alpha_e=\sqrt{W_e}\Tr(\rho_0 L_e),\qquad \sum_e\alpha_e^2\le b^2 s.
+\]
+For each of the $k$ commutator slots choose $H_{I'}$ or $V$. The case where no $V$ is chosen vanishes when $k>0$, as the original active multipliers all commute with $H_{I'}$. If $r\ge1$ slots use $V$, replace those slots by left or right multiplications with signs, at a cost $2^r$. Expand the thermal factors by ordered Duhamel series about $H_{I'}$. At total order $n$ the sum of integration volumes is $2^{-n}/n!$, with $n$ new $V$ slots and exponentials of $H_{I'}$ of total length $1/2$.
+
+For fixed choices and times the integrand $P$ is a Hilbert--Schmidt valued polynomial of degree at most $q=r+n$ in the deleted Gaussian variables conditionally on the remaining disorder. Thus
+\begin{equation}\label{tilt}
+ \N_I(P)\le e^{Cs} C^q\N_{I'}(P)
+\end{equation}
+where the latter norm still averages all disorder. Indeed use Cauchy--Schwarz in the deleted variables against the exponential tilt, followed by the Gaussian polynomial estimate $\|f\|_4\le 2\cdot3^{q/2}\|f\|_2$ recorded below. For Hilbert values apply the scalar estimate to real coordinates and the triangle inequality in $L^2$ to the sum of their squares. This step also holds for restricted subsums and differences of integrands. No disorder-dependent marks from the denominator enter the next deletion.
+
+Now expand each $V$ into deterministic and Gaussian terms. In the $r$ active slots each interaction touches at most one site of $I'$. The other $n$ slots become spectators. After taking out scalar weights and operator norms, each coefficient has norm at most $A_{k-r}(r)$ under $\N_{I'}$, using the smaller active supports. Take the square before summing the Gaussian labels. In the two copies, if $2p$ of the $2q$ slots are Gaussian, Wick's formula gives $(2p-1)!!$ pairings, each pair summing to at most $s$ in variance weight. Odd numbers give zero. Each deterministic slot sums to at most $2s$ in scalar weights, including the one-site terms. Cauchy--Schwarz in the remaining disorder and trace bounds each coefficient pairing by $A_{k-r}(r)^2$. Up to $C^{2q}$ for operator norms and types, the scalar cost is bounded by
+\[
+ (2p-1)!!\,s^p(2s)^{2q-2p}\le e^{Cs}C^{2q}(q!)^2.
+\]
+Indeed $(2p-1)!!\le2^p p!$ and $s^{2q-p}\le e^s(2q-p)!$, while $p!(2q-p)!\le(2q)!$. For summability in $n$ we retain a scale parameter $L\ge1$ in this estimate. Use $s^{2q-p}\le e^{Ls}(2q-p)! L^{-(2q-p)}$ to gain $L^{-q}$ at cost $e^{Ls}$. Taking square roots and including \eqref{tilt}, the resulting bound is $e^{C_Ls}(C/\sqrt L)^q q! A_{k-r}(r)$ with $C$ independent of $L$. Since $(r+n)!\le 2^{r+n} r!n!$, choosing $L$ sufficiently large gives a summable geometric series after inclusion of the Duhamel volumes. These estimates justify the expansion in averaged norm as well as the finite-dimensional pointwise identity.
+
+It follows, after including the slot choices, that
+\[
+ A_k(s)\le e^{Cs}\sum_{r=1}^k\binom kr C^r r!\, A_{k-r}(r).
+\]
+Iterate over compositions of $k$. The total of successive support bounds is at most $s+k$, the factorials telescope to $k!$, and the number of compositions is at most $2^k$. This proves the first assertion.
+
+For the difference in the lemma couple the two expansions, using the same thermal slots. In the restricted word an active slot may not touch $i$. In a term where some current active $V$ slot touches $i$, the restricted contribution vanishes. The first expression is bounded as before with one extra restriction. In the squared norm at least one free deterministic weight or Gaussian pair weight must be on an edge from $F$ to $i$. Its sum is at most $s\delta$ instead of $2s$ or $s$. There are at most $2r$ choices of a witnessing active slot, giving an extra $\sqrt{2r\delta}$ after taking square roots. If no current active $V$ slot touches $i$, the remaining active multipliers still avoid $i$. The difference is then exactly the smaller difference with $I'$ in place of $I$, even though thermal slots may use $i$. Use Cauchy--Schwarz on these coefficient differences in both copies as above. Iterating the recursion thus marks one of the parts of the composition, with at most $k$ choices, and yields the factor $\sqrt\delta$ after absorbing polynomial factors into $C^k$. If no part is marked the final difference is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $Y=((\ad_H)^k A)e^{H/2}$ in Lemma~\ref{words}. More generally the lemma permits arbitrary interleavings of active expressions with spectators. Its factorial is for the \emph{total} order. Consequently it does not give a product of individual factorials with a uniform exponential prefactor for arbitrarily many active sites, as excluded by \textup{[\BookPlace{T014}{T014}]}.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}\label{tail}
+For a Hermitian contraction on $s$ sites, let $\lambda_i$ be the eigenvalues of $H$, $p_i=e^{\lambda_i}/Z$, and take entries in that eigenbasis. Then for some $c>0$ depending only on $b$,
+\[
+ \E\sum_{i,j}p_i |A_{ij}|^2 e^{c|\lambda_i-\lambda_j|}\le C^{s}.
+\]
+For fixed $s$, a thermal word of a fixed number of contractions on those sites, with nonnegative affine gap lengths of sum one and bounded slopes, has averaged derivatives bounded by $C_1 C_2^k k!$ uniformly up to the endpoints. The constants may depend also on the word length, $s$ and slope bound.
+\end{corollary}
+\begin{proof}
+The even moments of the first measure are bounded by $C^{2s+2k}(k!)^2$ by Theorem~\ref{main}. Apply the series for twice the hyperbolic cosine. For the second assertion move all differentiated exponents to one gap. The terms without commutators cancel since the slopes sum to zero. Each differentiation thus chooses a mark and commutes $H$ through it with coefficient bounded by the sum of absolute slopes. Cut the circle into halves of total exponential length $1/2$ and apply trace and expectation Cauchy--Schwarz and the word estimate. The two total-order factorials multiply to at most $k!$. At finite size the exchanges follow by Gaussian integrability.
+\end{proof}
+
+The next statement for uncentered exchange already follows from the stronger cut comparison of \textup{[\BookPlace{O095}{O095}]}. We include a short proof via the three-lines theorem.
+\begin{corollary}[Power comparison in operator norm]\label{comparison}
+Take $V_{ij}=S_i\cdot S_j$, $V_{ii}=3I/4$. Write $p_N(W,\beta)$ for the quenched log trace per spin with $L_{ij}=\beta V_{ij}$ and $D=U=0$. Diagonal entries of $W$ may now be included in the row bounds and are omitted in the Hamiltonian. For $0\le\beta\le B$ and any two admissible matrices,
+\[
+ |p_N(W,\beta)-p_N(W',\beta)|\le C_B\beta^2\|W-W'\|_{\op}^{\gamma_B}
+\]
+for some $\gamma_B>0$ independent of size. In particular on a deterministic $d$-regular multigraph with $\|A_G/d-\mathbf1\mathbf1^T/N\|_{\op}\le C_0/\sqrt d$, independent signs on edge copies with normalization $1/\sqrt d$ give an error $O_{B,C_0}(d^{-\gamma_B/2})$ from the dense Gaussian pressure at the same size.
+\end{corollary}
+\begin{proof}
+Use the linear interpolation of variances and put $D_*=W-W'$, $\delta=\|D_*\|_{\op}$. The pressure derivative in the direction $D_*$ is
+\[
+ \frac{\beta^2}4\left(\int_0^1 f(u)\,du-
+ \frac1N\sum_{i,j}(D_*)_{ij}\E(\Tr\rho V_{ij})^2\right),
+ \qquad
+ f(z)=\frac1N\sum_{i,j}(D_*)_{ij}\E\Tr\rho^{1-z}V_{ij}\rho^z V_{ij}.
+\]
+This follows by Gaussian integration by parts and the ordered derivative formula. Diagonal terms cancel. The static term is bounded by $C\delta$ because the unsquared matrix is a Gram matrix with bounded diagonal, as is its entrywise square. On $\Re z=1/2$ one has $|f(z)|\le C\delta$ by the Gram identity of \textup{[\BookPlace{O018}{O018}]}. Indeed at $z=1/2+it$ take the vectors $(S_i^a \rho^{1/2+it} S_i^b)_{a,b}$ with the Hilbert--Schmidt inner product. Their squared norms are $9/16$. On the larger strip $-c\le\Re z\le1+c$ one has $|f(z)|\le C_B$ by Corollary~\ref{tail}, the row bounds and cyclicity. The three-lines theorem on both sides of the middle line gives a uniform bound $C_B\delta^{c/(1/2+c)}$ throughout $[0,1]$ for $\delta\le1$. Larger $\delta$ is immediate. Integrate the derivative. For the graph split parallel Gaussian bonds into independent copies, then replace the Gaussians one at a time by signs. The first three moments agree and the fourth derivative of the normalized log trace per edge coordinate is bounded by $C\beta^4/(Nd^2)$ by the ordered derivative formula and trace H\"older. Thus replacement costs at most $C\beta^4/d$. Loops give centered scalars.
+\end{proof}
+
+\section{A short real-time condition for the two-size comparison}
+The following use of the estimates keeps the thermal words and the pressure derivative in the same system. Take $\beta,\kappa\ge0$. Use the soft packet model of \textup{[\BookPlace{T064}{T064}]}. There are $N=2n$ sites, two copies of a list of centers $x_i$ in the radius-$1/2$ ball in $\mathbb R^3$, with signs $\epsilon_i=+1,-1$ on the two copies. Put $Y_i=S_i-x_i I$, $A_{ij}=\sum_a Y_i^a Y_j^a$, $B=\sum_x |\sum_{i:x_i=x}Y_i|^2$ and $B_-=\sum_x |\sum_{i:x_i=x}\epsilon_iY_i|^2$. Use
+\[
+ H=\frac{\beta}{\sqrt N}\sum_{i<j}\sqrt{1+\lambda\epsilon_i\epsilon_j}\,G_{ij}A_{ij}
+ -\frac\kappa N(B+B_-),\quad
+ \mathcal A X=\int_0^1\E X\,d\lambda.
+\]
+All interactions obey the assumptions with $b$ depending only on $\beta,\kappa$. Write $S_{N,\kappa}$ for the expected log trace per site at $\lambda=0$ with the $B_-$ penalty omitted, and $S_{n,\kappa}$ for one half with size $n$ and the analogous normalization. For $r>0$ define
+\begin{align*}
+ \mathcal R&=\frac1{N^2}\sum_{i,j}\epsilon_i\epsilon_j\mathcal A(\Tr\rho A_{ij})^2,\qquad
+ \alpha_t(A)=\rho^{-it}A\rho^{it},\\
+ U_{t,s}^{ab}&=\frac1N\sum_i\epsilon_i
+ (\alpha_t(Y_i^a)-\alpha_{-t}(Y_i^a))\alpha_{-s}(Y_i^b),\\
+ J_r&=\frac1{(2r)^2}\int_{-r}^r\int_{-r}^r
+ \mathcal A\sum_{ab}\Tr\rho (U_{t,s}^{ab})^*U_{t,s}^{ab}\,ds\,dt.
+\end{align*}
+\begin{corollary}\label{packet}
+There are constants $C<\infty$ and $\theta>0$ depending on $r,\beta,\kappa$ such that
+\[
+ S_{2n,\kappa}-S_{n,\kappa}
+ \le \frac{6\kappa}N+\frac{\beta^2}4
+ \left(\mathcal R+9/N+C J_r^{\theta}\right).
+\]
+\end{corollary}
+\begin{proof}
+We give the details of the power improvement to \textup{[\BookPlace{T064}{T064}, \BookPlace{T066}{T066}]}. We first record a propagation observation for a scalar or Hilbert-valued analytic function $f$ along an interval $[0,L]$. Suppose its derivatives there satisfy $\|f^{(k)}\|\le M C^k k!$, and it has norm at most $\eta\le1$ in $[L/4,3L/4]$. Then $\sup_{[0,L]}\|f\|\le C'\eta^{\theta'}$ for some $C',\theta'>0$ depending only on $M,C,L$. Indeed take $w\le L/4$ with $2Cw\le1/4$. From an interval of length $w$ extrapolate onto an adjacent interval of length $w$ using $k$ equally spaced nodes in the first. The sum of absolute Lagrange weights is at most $(8e)^k$ by the factorial denominators. The error is at most $M4^{-k}$ by the real interpolation remainder, using real linear unit functionals. Choosing $k$ proportional to $\log(1/\eta)$ with a sufficiently small coefficient gives a positive power. Iterate finitely many times, shortening the final extension if necessary. Larger $\eta$ costs only an increased constant. Use a limit for $\eta=0$.
+
+Use a Hilbert space summing the nine Hilbert--Schmidt components with square averaging under $\mathcal A$ and uniform $t\in[-r,r]$. In the strip $0\le\Re z\le1/2$ set
+\[
+ B_{ab}(z)=\frac1{6N}\sum_i\epsilon_i
+ (\alpha_t(Y_i^a)-\alpha_{-t}(Y_i^a))\rho^zY_i^b\rho^{1/2-z}.
+\]
+Its norm is at most one by trace H\"older. On the boundary $z=is$ the average squared norm on $s\in[-r,r]$ is $J_r/36$. For any analytic function of norm at most one on this strip with left-edge mean square $x$ on that segment, the norm at $u\in[1/8,3/8]$ is at most $x^{c_r}$ with $c_r>0$. Indeed apply the subharmonic bound for the logarithm of the modulus to unit scalar tests and Jensen's inequality on the segment. The left-edge harmonic measure density is
+$\sin(2\pi u)/(\cosh(2\pi s)-\cos(2\pi u))$, uniformly bounded below there. For $B(z)$ the real-interval derivative estimate follows from Corollary~\ref{tail}. Explicitly the squared Hilbert--Schmidt norm for the differentiated factor is
+\[
+ \sum_{l,m}p_l^{2u}p_m^{1-2u}|\lambda_l-\lambda_m|^{2k}|(Y_i^b)_{lm}|^2.
+\]
+Bound the weight by $2up_l+(1-2u)p_m$ and use the theorem, with the translated factors on the left bounded in operator norm. Propagation now gives $\|B(1/2)\|\le C J_r^{\theta_1}$.
+
+Use the same two orderings as in \textup{[\BookPlace{T064}{T064}]},
+\begin{align*}
+ F(z)&=\frac1{N^2}\sum_{i,j}\epsilon_i\epsilon_j\mathcal A\Tr
+  \rho^{1/2-z}A_{ij}\rho^{1/2+z}A_{ij},\\
+ G(z)&=\frac1{N^2}\sum_{i,j,a,b}\epsilon_i\epsilon_j\mathcal A\Tr
+ Y_i^b\rho^{1/2-z}Y_i^a\rho^{2z}Y_j^a\rho^{1/2-z}Y_j^b .
+\end{align*}
+Both are bounded by nine on the strip. At $z=it$, these are the averaged squared norm of $M_t^{ab}=N^{-1}\sum_i\epsilon_i\alpha_t(Y_i^a)\sqrt\rho\,Y_i^b$ and its inner product with $M_{-t}^{ab}$, respectively, summed over axes. Thus the left-edge mean square of $(F-G)/18$ on the segment is at most $\|B(1/2)\|^2$ by Cauchy--Schwarz. Both orderings satisfy the derivative estimate of Corollary~\ref{tail}. Applying the same harmonic-measure and propagation argument yields $\sup_{[0,1/2]}|F-G|\le C J_r^\theta$. For real $u$, $G(u)$ is nonnegative by the squared norm of $N^{-1}\sum_i\epsilon_i\rho^uY_i^a\rho^{1/2-u}Y_i^b$. Finally Gaussian differentiation and the endpoint bound of \textup{[\BookPlace{T064-t1.1}{T064}, Theorem 1.1]} give
+\[
+ S_{2n,\kappa}-S_{n,\kappa}\le 6\kappa/N+
+ \frac{\beta^2}4\left(\mathcal R+9/N-2\int_0^{1/2}F(u)\,du\right).
+\]
+The preceding estimates imply the claim.
+\end{proof}
+
+\section{Reduction to equal-time local observables}
+We continue in the very same packet interpolation. Use $\langle T\rangle=\Tr\rho T$. Set
+\[
+ X_m^{ab}=\frac1{N m!}\sum_i\epsilon_i (\ad_H)^m(Y_i^a)Y_i^b,
+ \qquad
+ b_k=(-1)^k\sum_{a,b}\sum_{m=0}^k\mathcal A
+              \langle X_m^{ab}X_{k-m}^{ab}\rangle .
+\]
+The product is bilinear, without an adjoint. Each summand in a single $X_m$ is a sum of equal-time operators with at most $m+1$ sites in their support. Its coefficients may depend polynomially on the disorder. The expectation still uses the full interacting Gibbs density.
+
+\begin{theorem}\label{equal}
+There are explicit scalar weights $w_{k,K}$, independent of size, and constants $C<\infty$ and $0<q<1$ depending only on bounds for $\beta,\kappa$, such that for every $K\ge0$,
+\begin{align}
+ \bigg|\int_0^1 F(1/2-u)\,du
+       -\sum_{k=0}^K w_{k,K}\Re b_k\bigg|
+ &\le C q^K+C^{K+1}/\sqrt N .\label{equalbound}
+\end{align}
+In particular one may take $K$ proportional to $\log N$ with a sufficiently small coefficient to get a power error. The two-size upper estimate of Corollary~\ref{packet} holds with $C J_r^\theta$ replaced by
+\[
+ -\sum_{k=0}^K w_{k,K}\Re b_k+C q^K+C^{K+1}/\sqrt N.
+\]
+\end{theorem}
+\begin{proof}
+By cyclicity $f(u)=F(1/2-u)$ is the signed average of
+$\Tr\rho^{1-u} A_{ij}\rho^u A_{ij}$.
+Write $f(u)=\sum c_k u^k$ near zero. Differentiating gives
+\[
+ c_k=\frac{(-1)^k}{k!N^2}\sum_{ij}\epsilon_i\epsilon_j
+ \mathcal A\langle (\ad_H)^k(A_{ij})A_{ij}\rangle .
+\]
+Apply Leibniz to the first $A_{ij}$. To get $b_k$ we need only pass $(\ad_H)^{k-m}(Y_j^a)$ across $Y_i^b$. For $i\ne j$ the commutator is unchanged if we subtract from the differentiated mark its expression with site $i$ deleted. The latter commutes with $Y_i^b$. By Lemma~\ref{words} the resulting error in the trace before multiplication by the factorial coefficients is bounded by
+\[
+ C^{k+2} m! (k-m)!\sqrt\delta.
+\]
+Indeed use trace and expectation Cauchy--Schwarz with $(\ad_H)^m(Y_i^a)$ on one side and the commutator times $Y_j^b$ on the other, each with one thermal half. The undifferentiated marks are spectators. Here $\delta\le C/N$ with deterministic weights included, by expanding the two penalty squares. For $i=j$ discard the factor $\sqrt\delta$ and use the ordinary estimate. These diagonal terms have relative weight $1/N$. Thus
+\begin{equation}\label{cb}
+ |c_k-b_k|\le C^{k+1}/\sqrt N.
+\end{equation}
+
+For the scalar weights use the strip $-c<\Re u<1+c$ in which $|f|\le C$ by Corollary~\ref{tail}. Write $a=\pi/(2+4c)$ and set
+\[
+ z(u)=\frac{\tan(a(u-1/2))+\tan(a/2)}
+ {1+\tan(a/2)\tan(a(u-1/2))}.
+\]
+This conformally maps the strip onto the unit disk and sends zero to zero. Its inverse $u(z)$ maps $[0,q]$ onto $[0,1]$, with $q=z(1)<1$. Put
+\[
+ w_{k,K}=\sum_{l=k}^K [z^l]u(z)^k\int_0^1 z(t)^l\,dt .
+\]
+The Taylor coefficients of $f(u(z))$ are bounded by $C$ by Cauchy's inequality. The error of integrating its degree-$K$ truncation is at most $C q^{K+1}/(1-q)$. That integral equals $\sum_{k\le K} w_{k,K}c_k$ since $u(0)=0$. On $|z|=1/2$ the inverse map is bounded, so $|w_{k,K}|\le C^{K+1}$ for every $k\le K$. Use \eqref{cb} and take real parts. The final assertion follows by the endpoint estimate of Corollary~\ref{packet}.
+\end{proof}
+
+\subsection{The two lowest orders at large penalty}
+Let $d$ be the number of different centers. For fixed $\beta$ define
+\[
+ T(\kappa)=N^{-2}\mathcal A\langle B+B_-\rangle .
+\]
+The Pauli identity and the balance within each class give the exact equality
+\[
+ X_0^{ab}=\sum_x\left(
+ \frac{i}2\sum_c\varepsilon_{abc} M_x^c
+ -x^a M_x^b-x^b M_x^a\right),\qquad
+ M_x^a=N^{-1}\sum_{i:x_i=x}\epsilon_iY_i^a.
+\]
+Here $\varepsilon_{abc}$ is the alternating tensor. In particular $X_0$ has both right and left thermal mean-square norms bounded by $C_d T(\kappa)$, entrywise after squaring and averaging.
+
+\begin{lemma}\label{first}
+Uniformly in $N,\kappa$,
+\[
+ |b_0|\le C_d T(\kappa),\qquad
+ |b_1|\le C_{d,\beta}\big(\sqrt{T(\kappa)}+\kappa T(\kappa)+\kappa/N\big).
+\]
+If $1\le K_0<K_1$, then
+\[
+ \frac{1}{\log(K_1/K_0)}\int_{K_0}^{K_1}\kappa T(\kappa)
+ \frac{d\kappa}{\kappa}\le
+ \frac{C_\beta+C K_1/N}{\log(K_1/K_0)}.
+\]
+Thus the first two coefficients become small in logarithmic mean by taking size first and then letting $K_1/K_0$ grow. This does not bound the squared restoring force $\kappa^2 T(\kappa)$.
+\end{lemma}
+\begin{proof}
+For each $a,b$, write $X_1^{ab}$ as the sum of its Gaussian and penalty contributions. For the former let $J$ be the symmetric interaction matrix with entries $\beta\sqrt{1+\lambda\epsilon_i\epsilon_j}\,G_{ij}/\sqrt N$ off the diagonal. The contribution is a fixed sum of expressions
+\[
+ N^{-1}\sum_{i,j}J_{ij}\epsilon_i Z_i Y_j^c,
+ \quad Z_i=[S_i^c,Y_i^a]Y_i^b ,
+\]
+with uniformly bounded factors. The norm is at most $C\|J\|_{\op}$ by factoring through the column of $Y_j^c$ and row of $\epsilon_i Z_i$. The squared operator norm of $J$ has expectation at most $C\beta^2$, as follows by a $1/4$-net of at most $9^N$ unit vectors and the Gaussian variance bound $4\beta^2/N$ on each quadratic form.
+
+For the penalty contribution write $H_{\rm pen}=-\kappa N\sum_L L^2$, where $L$ runs over the components of $M_x$ and its unsigned counterpart. Each $[L,Y_i^a]$ is a one-site operator of norm $O(1/N)$. In
+$-\kappa\sum_{L,i}\epsilon_i\{L,[L,Y_i^a]\}Y_i^b$
+move $L$ to the extreme right or left. In either order the result is a sum of terms $\kappa Z_L L$ or $\kappa L Z'_L$ with bounded factors, plus an operator of norm $O_d(\kappa/N)$ by a second one-site commutator. Thus the left and right thermal root mean squares of $X_1^{ab}$ cost at most
+$C_{d,\beta}(1+\kappa\sqrt{T(\kappa)}+\kappa/N)$.
+The first claims follow by Cauchy--Schwarz with $X_0$, using also $T(\kappa)\le C$.
+
+Finally $T(\kappa)$ is the negative derivative of $N^{-1}\mathcal A\log\Tr e^H$ with respect to $\kappa$. At zero penalty this quantity is bounded by $C_\beta$ by the Gaussian operator bound above. A product trial with one-site means $x_i$ gives a lower bound $-C\kappa/N$ for the pressure because centered cross-site products have expectation zero. Integration proves the last estimate.
+\end{proof}
+
+\paragraph{First unresolved coefficient.}
+With the present convention the balanced limit removes $b_0,b_1$ in the stated logarithmic average. At the next order,
+\[
+ \Re b_2=\sum_{a,b}\mathcal A\left\langle
+ (\Re X_1^{ab})^2-(\Im X_1^{ab})^2+
+ \Re\{X_0^{ab},X_2^{ab}\}\right\rangle ,
+\]
+where $\Re X=(X+X^*)/2$, $\Im X=(X-X^*)/(2i)$ and the braces denote an anticommutator. The last term is retained because $X_2$ may itself grow with the penalty. This formula locates one loss in replacing real dynamics by static squared overlaps. No sign of $b_2$ or of any individual weighted coefficient is assumed. In particular the contour estimate has constants depending on the penalty and cannot be used uniformly as $K_1$ diverges.
+
+\begin{theorem}[The field in the second coefficient]\label{field}
+With $J$ as in the proof of Lemma~\ref{first}, for fixed $\beta,\kappa$ set $n_x=|\{i:x_i=x\}|$ and define three signed effective fields
+\[
+ P^c=\frac1N\sum_j\left((J\epsilon)_j-
+    \frac{2\kappa(n_{x_j}-2)}N\epsilon_j\right)Y_j^c .
+\]
+Then
+\[
+ \left|\sum_{a,b}\mathcal A\langle(\Im X_1^{ab})^2\rangle
+       -\frac18\sum_c\mathcal A\langle(P^c)^2\rangle\right|
+ \le C_{\beta,\kappa}\sqrt{\frac{\log(2N)}{N}}.
+\]
+Thus the negative square at this order uses three linear combinations of spins. The coefficients of these combinations depend on the same disorder as the state.
+\end{theorem}
+\begin{proof}
+At a site $i$ write $H=H_{\neg i}+\sum_c S_i^c h_i^c$, with all displayed coefficients independent of the spin at $i$ in the operator sense. Expanding the penalties and using $|S_i|^2=3I/4$ gives
+\[
+ h_i^c=\sum_{j\ne i}J_{ij}Y_j^c-
+ \frac{2\kappa}{N}\sum_{j\ne i:x_j=x_i}(1+\epsilon_i\epsilon_j)Y_j^c
+       +\frac{4\kappa}{N}x_i^c .
+\]
+Balance within classes yields $P^c=N^{-1}\sum_i\epsilon_i h_i^c$. By
+$\{S_i^d,S_i^b\}=\delta_{db}I/2$ we have exactly
+\[
+ \Im X_1^{ab}=\frac14\sum_c\varepsilon_{cab}P^c
+       +i[H,M^{ab}],\qquad
+ M^{ab}=\frac1N\sum_i\epsilon_i x_i^b S_i^a.
+\]
+
+For $M=M^{ab}$ use the double commutator bound
+\[\mathcal A\langle[M,[M,H]]\rangle\le C_{\beta,\kappa}/N.\]
+Indeed each deterministic interaction gains $C/N^2$ from the two commutators, summed against a total weight $O(N)$. For a Gaussian bond the same gain applies to its deterministic operator. Gaussian integration by parts on the remaining normalized state introduces a second factor of the coupling amplitude, since a derivative of the expectation is a Duhamel covariance bounded by twice the product of the mark norms. The total variance weight is $O(N)$.
+
+In an eigenbasis of $H$, the double commutator expectation is
+$\sum_{l,m}(p_l-p_m)(\lambda_l-\lambda_m)|M_{lm}|^2$.
+For $|\lambda_l-\lambda_m|\le R$ the symmetrized summands of
+$\langle(i[H,M])^2\rangle$ are bounded by $C(1+R)$ times the corresponding nonnegative summands here, by $x\coth(x/2)\le 2+x$ for $x>0$. For the tail, convexity of squared modulus bounds $|M_{lm}|^2$ by the average of the one-site squared matrix elements. Corollary~\ref{tail} gives an averaged tail $C e^{-cR}$. Choose $R=C'\log(2N)$ to get
+$\mathcal A\langle(i[H,M])^2\rangle\le C\log(2N)/N$.
+The thermal mean square of each $P^c$ is bounded at fixed parameters since $\|P^c\|_{\op}\le C(\|J\|_{\op}+\kappa)$. Apply Cauchy--Schwarz and sum the axes, using $\sum_{ab}\varepsilon_{cab}\varepsilon_{dab}=2\delta_{cd}$.
+\end{proof}
+
+\paragraph{Scope.} The power in Corollary~\ref{packet} concerns analytic propagation. We have not established any decay of $J_r$ or of $\mathcal R$. The bound retains the additional favorable term $-2\int_0^{1/2}G(u)\,du$ inside the parentheses if desired. The graph comparison in Corollary~\ref{comparison} treats one volume at a time. Distinct volumes still require an independent estimate.
+
+\paragraph{Polynomial estimate used in \eqref{tilt}.}
+For completeness, an unspecified exponential constant suffices in that step. For a single homogeneous Gaussian chaos $f=I_k(T)$ with symmetric coefficient tensor and $\E f^2=k!\|T\|^2$, expand $f^2$ by matching $j$ indices across the two factors. This follows by comparing coefficients of the Gaussian generating functions $e^{x\cdot G-|x|^2/2}$, whose product equals the generating function at $x+y$ times $e^{x\cdot y}$. Orthogonality follows by taking expectation. The $L^2$ norm of the degree $2k-2j$ term is bounded by $\binom kj^2 j!\sqrt{(2k-2j)!}\|T\|^2$ since contraction and symmetrization cost at most the product of the tensor norms. Dividing by $k!\|T\|^2$ gives at most $\binom kj 2^{k-j}$. Summing yields $\|f\|_4\le 3^{k/2}\|f\|_2$. For degrees through $D$ sum by Cauchy--Schwarz and orthogonality, giving $\|f\|_4\le 2\cdot 3^{D/2}\|f\|_2$, which also suffices.
+
+
+\end{document}

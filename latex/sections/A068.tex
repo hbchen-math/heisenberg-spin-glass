@@ -1,0 +1,589 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\title[A one-spin certificate for the pressure]{When the coupled one-spin upper bound identifies the quantum Heisenberg pressure}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A068}\par\smallskip
+{\raggedright\Large\bfseries When the coupled one-spin upper bound identifies the quantum Heisenberg pressure\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a sufficient test for equality in an all-temperature
+one-spin upper bound. It is enough to maximize a coupled
+functional of a real matrix-valued kernel at the desired scalar
+solution. The feedback from the thermal kernel to the Gaussian
+overlap path can be nonconstant near this solution. The proof
+derives the needed second variation along that graph. It does
+not require a separate curvature bound with the overlap path
+fixed, or exclusion of all other stationary values. The test
+holds on a right neighborhood of the annealing transition.
+The main probabilistic input for equality is the joint
+size and source support theorem of the related work.
+\par\endgroup\smallskip
+
+
+\section{Setting and criterion}
+We use Pauli matrices, $g=\beta/4>0$, $T=g^2$,
+and a single independent standard real Gaussian $G_{ij}$ per bond.
+The target is the limit of
+\[
+ p_N(g)=\frac1N\E\log\Tr\exp\left(
+   \frac g{\sqrt N}\sum_{i<j}G_{ij}\s_i\cdot\s_j\right).
+\]
+Use the notation of \textup{[\BookPlace{A040}{A040}]}, including $\cK_1$ and
+$\mathcal W_T$. Thus a real thermal kernel $B\in\cK_1$
+is a positive matrix mixture of
+$k_\omega(t)=\cosh((1/2-t)\omega)/\cosh(\omega/2)$
+with matrix mass at most $I$. Write $\bar B=\int_0^1B(t)\dd t$.
+For a path $p$ of nondecreasing positive semidefinite
+matrices on $[0,1)$ with endpoint $D=p(1-)$ put
+\begin{align*}
+ \mathcal W_T(B,p)
+  &=\Psi(T(B+D),Tp)-\frac T4(\|B+D\|^2-\|p\|^2),\\
+ \Psi(U,r)&=\cR_r\phi(U-r(1-),\cdot).
+\end{align*}
+Here $\phi$ is the log ordered one-spin trace (pair coefficient
+half the raw kernel), $\cR$ the successive Gaussian log
+integrations, and the norms are integrated Frobenius norms
+over lag or path mass. Use $[C,L]$ for the integrated
+\emph{bilinear} entrywise pairing on thermal kernels and
+$\ip pr$ for the real path pairing. Positive complex physical
+kernels are as in \textup{[\BookPlace{P072-s1}{P072}, Section 1]}. The one-site thermal
+and overlap responses $\cT,\cQ$ have derivatives
+$\D\Psi(U,r)[A,b]=[\cT,A]/2-\ip{\cQ}b/2$ along feasible
+segments. The pressure $F_N(a,U,r)$ has bond variance $a/N$,
+total input $U$, field covariance path $r$, and raw kernel
+$U-r(1-)$. The disorder average in the bonds is outside
+the recursion. These are the conventions of \textup{[\BookPlace{P183}{P183}]}.
+
+Take a scalar candidate $K=cI$, $q(v)=q_{\rm sc}(v)I$ of
+\textup{[\BookPlace{P072-s1}{P072}, Section 1]}. We use the following properties there:
+\begin{enumerate}
+\item $D_*=dI=q(1-)$, $B_*=K-D_*\in\cK_1$,
+$c(0+)=1$, and $e=\min c>d$.
+\item $(K,q)=(\cT,\cQ)(TK,Tq)$ and for every increasing
+positive matrix path $w$ with endpoint at most $eI$,
+\begin{equation}\label{eq:min}
+   \Psi(TK,Tw)+\tfrac T4\|w\|^2\ \ge\
+   \Psi(TK,Tq)+\tfrac T4\|q\|^2 .
+\end{equation}
+For this comparison the path is completed at mass one to
+$TeI$ and the common terminal kernel is $T(c-e)I$.
+\item The real and imaginary spectral directions of
+\textup{[\BookPlace{P072}{P072}, Lemma on signed source directions, Section 3]}
+are available in $B_*$. In particular the real symmetric
+even directions have dense span, and any finite collection
+is available with both signs by varying positive spectral
+weights. We can use these directions within $\cK_1$ when
+$d>0$, by the mass slack $dI$.
+\end{enumerate}
+We treat $d>0$ in the certificate. Write
+\[
+ b=\bar c-d,\quad h_*=\tfrac14(\|K\|^2-\|q\|^2),
+ \qquad \Pi(a)=\Psi(TK,Tq)-a h_*,\qquad v=\Pi(T).
+\]
+
+\begin{theorem}\label{thm:cert}
+Let $f_v$ be an admissible family in \textup{[\BookPlace{A040-t1.1}{A040}, Theorem 1.1]}
+with last mass $u$, and let $P_{\bar B}(v)=f_v(\bar B)$.
+Assume for some open interval about $b$ that
+\begin{equation}\label{eq:aff}
+ f_v(x)=q_{\rm sc}(v)+j_v(x-b),\qquad
+ j_v=j\quad(v\ge u),
+\end{equation}
+simultaneously for all $v$. Suppose also
+\begin{equation}\label{eq:global}
+ \mathcal W_T(B,P_{\bar B})\le v\qquad(B\in\cK_1).
+\end{equation}
+Then $p_N(g)\to v$ and, for $0\le a\le T$,
+\begin{equation}\label{eq:line}
+ F_N(a,(T-a)K,(T-a)q)\longrightarrow\Pi(a).
+\end{equation}
+The assertion uses \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1]} with its indicated
+array and cavity inputs. The hypothesis \eqref{eq:global} is
+solely a one-spin comparison. Maximizers need not be unique.
+\end{theorem}
+
+\begin{corollary}\label{cor:near}
+There is a $\delta>0$ such that for $g_c<g<g_c+\delta$
+the scalar solution satisfies this certificate, with a family
+constant in $x$ near $b$. Throughout this interval the
+infimum of the upper bounds in \textup{[\BookPlace{A040}{A040}]} equals the physical
+pressure, subject to the inputs above.
+\end{corollary}
+
+\section{A supporting inequality for every intermediate pressure}
+Write $k=T-a$. The proof of \textup{[\BookPlace{A040-t1.1}{A040}, Theorem 1.1]} gives
+under \eqref{eq:global}, with $F^+=\limsup_N F_N$,
+\begin{equation}\label{eq:inter}
+ F^+(a,k(B+D),kP_{\bar B})
+ \le v+\tfrac k4(\|B+D\|^2-\|P_{\bar B}\|^2),
+ \qquad D=P_{\bar B}(1-).
+\end{equation}
+Indeed integrate the nonpositive envelope slope with its
+$o_N(1)$ error only from zero to $a$. At $a$ take the specified
+$B$ and remove the tests. Jensen in the outer bond integration
+gives an upper bound on the ordinary disorder average with the
+prescribed field recursion. For a first jump at zero, replace the
+path by zero on $[0,p)$ before the volume limit, then send $p$
+to zero. Continuous families are treated by the same interval
+averages as in \textup{[\BookPlace{A040}{A040}]}. The error on the left is uniform in
+volume by the field derivative, bounded by a constant times the
+path $L^1$ error plus the endpoint error by \textup{[\BookPlace{P183-s2}{P183}, Section 2]}.
+For the approximating families the initial upper bound is their
+own maximum, which converges by uniform continuity.
+This proves \eqref{eq:inter} also at the indicated limits.
+
+Let $\cE$ be the real Hilbert space of symmetric even thermal
+kernels. For $L\in\cE$ put
+\[
+   G L=L+j\bar L,\qquad
+   (\Gamma L)(v)=\frac{j_v}{1+j}\bar L .
+\]
+As $j\ge0$, $G$ has bounded inverse. The divided difference
+condition of \textup{[\BookPlace{A040}{A040}]} yields
+\begin{equation}\label{eq:contract}
+ \|\Gamma\|_{\op}^2\le
+ \frac{\int_0^1 j_v^2\dd v}{(1+j)^2}
+ \le\frac{2j+(1-b)j^2}{(1+j)^2}<1.
+\end{equation}
+This follows also for the stated uniform limits by taking
+two distinct $x,y$ in the affine interval and then sending
+both to $b$. Here $b>0$. The positivity and monotonicity
+of $f_v(b\pm\delta)$ for small fixed $\delta>0$ mean positivity
+and monotonicity in $v$. Consequently
+\begin{equation}\label{eq:dom}
+      |\dd j_v|\le\delta^{-1}\dd q_{\rm sc}(v)
+\end{equation}
+as measures of increments, including any increment at zero.
+This permits path derivatives of both signs along $\Gamma L$.
+In particular, for a sufficiently small real change $L$ in
+$B_*$, the total thermal kernel and path become exactly
+$K+GL$ and $q+\Gamma GL$.
+
+At a putative end $a_0\in(0,T)$ of an initial interval of
+\eqref{eq:line}, consider solutions giving joint lower supports
+of \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1]} on translated profiles, near the
+center $(a_0,(T-a_0)K,(T-a_0)q)$. We include small imaginary
+thermal perturbations of the kind used in \textup{[\BookPlace{P072-s3}{P072}, Section 3]}
+and simultaneous real variations along a countable dense
+family of the available directions. In each real direction
+vary the path by \eqref{eq:aff} as well.
+These are allowed finite-dimensional
+families. For example an affine path on a small real box is
+a combination of the paths at its vertices with positive
+multilinear interpolation weights on a smaller box. For
+the thermal remainder use the finite spectral decomposition
+of \textup{[\BookPlace{P072-s3}{P072}, Section 3]}. The supports in any fixed finite
+collection have uniform quadratic constants on smaller boxes.
+
+\begin{lemma}\label{lem:touch}
+The above supporting pairs $(C,Q)$ converge to $(K,q)$ in
+$L^2$ as the perturbed base point tends to the center, uniformly
+over translated profiles. The supports here include the
+additional real directions, and convergence of base points
+is taken in any fixed finite family of the stated directions.
+\end{lemma}
+\begin{proof}
+By compactness take any limiting pair
+$C=K+X+\ii Y$, $Q=q+V$. The supported values at the base
+points tend to $\Pi(a_0)$ by uniform Lipschitz continuity
+and equality on the interval, also for all translates.
+The lower supports pass to $F^+$ at the center on each
+finite family. Indeed the limiting profiles are bounded
+above by $F^+$ at each comparison input. The negative
+time secant on the line and the joint slope formula give
+\[
+ 0\le \tfrac14(\|X\|^2-\|Y\|^2-\|V\|^2),
+\]
+since the right side is the supported time slope minus
+$\Pi'(a_0)$. On the other hand, at fixed $a_0$ the upper
+bound \eqref{eq:inter} is attained at $B_*$. Comparing the two
+derivatives on every signed real direction $L$ at $B_*$ gives
+\[
+ \ip X{GL}=\ip V{\Gamma GL}.
+\]
+The common positive factor $(T-a_0)/2$ cancels.
+The set of such $GL$ has dense span. Thus $X=\Gamma^*V$.
+By \eqref{eq:contract} all three deviations vanish.
+Every subsequential limit agrees, as claimed.
+\end{proof}
+
+\section{The second variation along the graph}
+We supply the local estimate that permits propagation through
+the contact. It uses only the one-site comparison at the
+proposed pair and its path minimum. For a perturbation
+$\ii Z$ in the allowed imaginary directions let
+\[
+ X=\Rea C-K,\quad Y=\Ima C,\quad V=Q-q,\quad U=aY+Z,
+ \quad W=q+\frac aT V.
+\]
+The pair solves
+\[
+ (C,Q)=(\cT,\cQ)(TK+aX+\ii U,TW).
+\]
+Set
+\begin{equation}\label{eq:score}
+ D_{\rm sc}=\Psi(TK+aX+\ii U,TW)
+  -\tfrac a4([C,C]-\|Q\|^2)-\Pi(a).
+\end{equation}
+
+\begin{lemma}\label{lem:lower}
+Fix $a_0\in(0,T)$. There is $c_0>0$ such that for each
+$\eps>0$ there is a neighborhood of $(a_0,K,q,0)$
+in $(a,C,Q,Z)$ and a finite constant $L_\eps$ on which
+\begin{equation}\label{eq:lower}
+ D_{\rm sc}\ge c_0(\|X\|^2+\|V\|^2)
+            -\eps\|Y\|^2-L_\eps\|Z\|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first justify the common domain and regularity. The endpoint
+of $W$ is uniformly strictly below $eI$ in a neighborhood.
+Indeed if $Q(1-)\to D'$ along a sequence tending to the center,
+compactness of physical measures gives $K-D'$ physical.
+Thus $D'\preceq eI$. Since $a_0<T$ and $d<e$, the assertion
+follows. Define $V_0=V-\Gamma X$.
+For small $X,L$ and $a$ near $a_0$ the path
+\begin{equation}\label{eq:path}
+   W_L=q+\tfrac aT(V_0+\Gamma L)
+\end{equation}
+is increasing, starts nonnegative, and ends below $eI$.
+Indeed $(1-a/T)q$ has enough increments for
+$(a/T)\Gamma(L-X)$ by \eqref{eq:dom}, and
+$(a/T)Q$ is increasing. This holds on a full small ball in
+$\cE$. In particular $W_X=W$.
+
+Complete the path at one and use the terminal trace at
+$T(c-e)I+H$ for small Hermitian perturbations $H$ in $L^2$.
+As in the local score lemma of \textup{[\BookPlace{P072-s2}{P072}, Section 2]}, its
+unperturbed value dominates a fixed positive multiple of
+$e^{|h|}$ at field $h$ by the positive swap expansion.
+The ordered series gives upper bounds by a constant times
+$e^{|h|}$ for the trace and all fixed-order derivatives, even
+with any fixed number of prescribed marks. Hence the trace
+remains positive in a common small ball and all marked ratios
+are uniformly bounded. The completion agrees with the
+physical formulas at feasible inputs by Gaussian pairing.
+For the overlap output this statement concerns cuts below one.
+The conditional mean through each such cut integrates the
+additional jump by the trace tilt at one.
+
+We detail why joint variations in $(H,\Gamma L)$ have the
+same local regularity used in \textup{[\BookPlace{P072}{P072}]} for thermal variations.
+Use the uniform cascade representation of the logarithmic
+recursion as in \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. A thermal derivative
+inserts a normalized marked ratio. Gaussian covariance
+differentiation at fixed completed endpoint inserts on two
+different samples a pair of field derivatives with coefficient
+$(\Gamma L)(U_{ij})$, with $U_{ij}$ their common mass.
+More explicitly, differentiate a normalized average with
+$j$ sampled labels by the quotient rule. Two differentiations
+act on the product of $j$ numerators and on the inverse
+$j$th power of their normalization. They introduce at most
+two additional samples, with derivatives on the same trace
+carrying only the diagonal covariance change, which vanishes.
+Different factors include different samples even if their
+labels agree.
+The final independent field at mass one
+can equivalently be integrated separately in each sampled
+trace. The derivative of its covariance then supplies the
+cancellation of the same-factor contributions. Starting
+with the first derivative formula for $\Psi$ and repeating
+the rule gives fixed finite sums of products of marked ratios
+and these bounded pair coefficients. This argument follows
+first on finite grids by truncating the number of labels,
+then by Gaussian integration and the uniform ratio bounds.
+For passing to general paths, the convergence argument of
+\textup{[\BookPlace{P183-s2}{P183}, Section 2]} applies with the fixed bounded factors
+$j_{U_{ij}}$ as well. Indeed use the same cascade and finitely
+many empirical samples, with covariance converging at all
+continuity cuts along a further subsequence. All off-diagonal
+cuts have uniform marginal before reweighting, hence avoid
+the countably many exceptional masses. Diagonal covariances
+are fixed, and empirical denominators are bounded below
+by a positive constant. Uniform Gaussian moments control the
+empirical error for the fixed number of ratios. The formula
+for derivatives follows also by passing their line integrals
+to the limit along the allowed segments.
+
+In particular the joint Hessian evaluated on directions
+$(L,\Gamma L)$ is continuous in operator norm as $H\to0$
+and $W_L\to q$ in $L^2$. For thermal entries use bounded
+convergence in the two lag variables with the marks left free,
+and for terms involving $\Gamma$ use its finite-dimensional
+range. The terms with one thermal lag use both arguments.
+Third derivatives along these directions and imaginary thermal
+directions are bounded. By spin time reversal and field reflection,
+$\Psi$ is even in the imaginary input for real base inputs.
+
+Write $H_\Gamma[L,L]=
+\D^2\Psi(TK,Tq)[(L,\Gamma L),(L,\Gamma L)]$.
+Second differentiation of \eqref{eq:global} on its accessible
+two-sided lines yields
+\begin{equation}\label{eq:hess}
+ T H_\Gamma[L,L]\le\tfrac12(\|L\|^2-\|\Gamma L\|^2)
+                    \qquad (L\in\cE).
+\end{equation}
+Indeed it holds first on the $G$-image of the real
+spectral variations, then by density. Consider now
+\begin{equation*}
+ F(L)=\Psi(TK+aL,TW_L)
+  -\tfrac a4\left(\|K+L\|^2-\|q+V_0+\Gamma L\|^2\right).
+\end{equation*}
+At the center $(a,V_0,L)=(a_0,0,0)$, \eqref{eq:hess}
+bounds the second differential above on $L'$ by
+\[
+  -\frac{a_0}2(1-a_0/T)
+      \big(\|L'\|^2-\|\Gamma L'\|^2\big).
+\]
+By \eqref{eq:contract} and continuity this yields a uniform
+strict negative bound on the segment from zero to $X$ near
+the center. The real differential of $F$ at $X$ would vanish
+with $\ii U$ added to the input of $\Psi$, by \emph{both}
+response equations. Thus evenness gives
+$\|\D F(X)\|\le C\|U\|^2$, so
+\begin{equation}\label{eq:real}
+ F(X)-F(0)\ \ge\ c_1\|X\|^2-C\|U\|^2\|X\| .
+\end{equation}
+The path comparison \eqref{eq:min} with $w=W_0$ gives
+\begin{equation}\label{eq:pathloss}
+ F(0)-\Pi(a)\ge\tfrac a4(1-a/T)\|V_0\|^2 .
+\end{equation}
+Finally put $b_1(U')=\Psi(TK+aX+\ii U',TW)$. Its first
+derivative at zero vanishes. Taylor's formula and the thermal
+equation at the actual input yield
+\[
+ b_1(U)-b_1(0)=\tfrac12\D b_1(U)[U]+O(\|U\|^3)
+    =-\tfrac a4\|Y\|^2-\tfrac14\ip YZ+O(\|U\|^3).
+\]
+The first term cancels the imaginary contribution of
+$-[C,C]$ in \eqref{eq:score}. Combine this with
+\eqref{eq:real}, \eqref{eq:pathloss} and
+$\|V\|\le\|V_0\|+\|\Gamma\|_{\op}\|X\|$. Shrinking the
+neighborhood and applying Young's inequality proves
+\eqref{eq:lower}.
+\end{proof}
+
+\section{Continuation and the transition}
+\begin{proof}[Proof of Theorem~\ref{thm:cert}]
+We give the propagation argument to make clear the roles
+of the size derivative and of the imaginary directions.
+The starting lemma of \textup{[\BookPlace{P072-s4}{P072}, Section 4]} gives
+\eqref{eq:line} on an interval of positive length from
+zero. It uses the one-site Lipschitz estimate to contract
+the response equations for small $a$. Equality is closed
+by the uniform Lipschitz estimates. If the maximal initial
+interval ends at $a_0<T$, Lemma~\ref{lem:touch} localizes
+all supporting solutions used below, with the same
+neighborhood for all size translates.
+
+Use finitely many allowed imaginary variations
+$Z(z)=\sum_l z_l L_l$ from \textup{[\BookPlace{P072-s3}{P072}, Section 3]}. They give
+on a small neighborhood
+\begin{equation}\label{eq:odd}
+ \|Y\|\le C\left(|z|+\max_l|\ip Y{L_l}|\right).
+\end{equation}
+Indeed the normalized nonzero imaginary responses with
+$\|Z\|=o(\|Y\|)$ are relatively compact by the compact
+thermal Hessian in the equation for the imaginary part,
+and the full family is dense.
+For an extracted size profile set
+\[
+ w(\tau,a,z)=
+ \lim_j F_{\lfloor e^\tau N_j\rfloor}
+      (a,(T-a)K+\ii Z(z),(T-a)q)-\Pi(a).
+\]
+These locally Lipschitz profiles have uniform constants on a
+small cylinder, for all $\tau\in\R$. At almost every point,
+\textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1]} gives a common solution with
+\begin{align}
+ D_{\rm sc}&\le w+w_\tau,\qquad
+ w_a=\tfrac14(\|X\|^2-\|Y\|^2-\|V\|^2),\qquad
+ w_{z_l}=-\tfrac12\ip Y{L_l}. \label{eq:slopes}
+\end{align}
+The first two statements also hold almost everywhere on
+the slice $z=0$ with the third read as a lower supporting
+slope, with uniform quadratic cost. Supports are taken
+jointly with the added real directions of
+Lemma~\ref{lem:touch}. Choose $B_0 c_0\ge1/2$ and then
+$\eps B_0\le1/8$ in Lemma~\ref{lem:lower}. Subtraction
+of $B_0D_{\rm sc}$ from the time slope yields
+\[
+     w_a-B_0 w_\tau+c_2|\nabla_z w|^2
+                \le B_0 w+C|z|^2
+\]
+almost everywhere, for $c_2>0$ small. Convolve on smaller
+cylinders and use convexity of the squared gradient. Starting
+at a fixed $a_-<a_0$ with $w(\tau,a_-,0)=0$, integrate on
+\[
+ t\longmapsto(\tau+B_0(a-t),t,(t-a_-)z/(a-a_-))
+\]
+for $a$ in a smaller interval about $a_0$. Use
+$p\cdot v-c_2|p|^2\le |v|^2/(4c_2)$ and pass to the
+limit in the convolution. This gives
+$w(\tau,a,z)\le C_1|z|^2$ uniformly.
+
+Let $G_0=-w(\tau,a,0)\ge0$. Compare the quadratic upper bound
+with the lower support at zero, choosing $z$ a small uniform
+positive multiple of the vector of supporting slopes.
+The slopes are bounded, and \eqref{eq:odd} gives
+$\|Y\|^2\le C_3G_0$ on this slice. From
+\eqref{eq:lower} and \eqref{eq:slopes},
+\[
+ c_0\|V\|^2\le -G_0-\partial_\tau G_0+\eps C_3 G_0,
+ \qquad
+ \partial_a G_0\le \tfrac14(C_3G_0+\|V\|^2).
+\]
+Thus $\partial_aG_0+(4c_0)^{-1}\partial_\tau G_0\le C_4G_0$
+almost everywhere. Integration on lines from $a_0$ gives
+$G_0=0$ on a larger interval, by convolution and continuity.
+The constants and enlargement are uniform. Since every sequence
+admits extraction, this contradicts maximality and proves
+\eqref{eq:line}. Its endpoint is the asserted identification.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:near}]
+Use the deterministic scalar solution and its identification
+with the scalar candidate near the transition from
+\textup{[\BookPlace{P135-s2}{P135}, Section 2]} and \textup{[\BookPlace{P117-t1.1}{P117}, Theorem 1.1]}. As $g\downarrow g_c$,
+\[
+ d\to0,\qquad u=1-\Pp\{q_{\rm sc}(U)=d\}\to0,
+ \qquad cI\to K_c,\qquad b\to m_c=1/g_c>0 ,
+\]
+where $U$ is uniform on $[0,1]$, $K_c$ is the critical
+annealed maximizer, and the convergence of kernels is in
+$L^2$. The inverse path $q_{\rm sc}$ is continuous, with
+$q_{\rm sc}(v)=d$ for $v\ge u$, since the overlap distribution
+has full support up to its terminal atom.
+Choose a fixed smooth nondecreasing cutoff $\chi$ equal to
+zero on $[0,m_c/4]$ and one on $[m_c/2,1]$. Put
+\[
+ f_v(x)=q_{\rm sc}(v)\chi(x).
+\]
+For $g$ sufficiently close, $2u<m_c/4$ and
+$d\|\chi'\|_\infty<2$, so these functions satisfy the
+conditions of \textup{[\BookPlace{A040}{A040}]}. Near $B_*$ the path is fixed equal
+to $q$, so \eqref{eq:aff} holds.
+
+Uniformly on $\cK_1$ the action converges to
+$\Psi(g_c^2B,0)-g_c^2\|B\|^2/4$ by bounded derivatives
+and the path bound $d$. The limiting functional has unique
+maximizer $K_c$ and strictly negative Hessian there, bounded
+above by a negative multiple of the identity in the real
+symmetric even space. These deterministic results are
+recorded in \textup{[\BookPlace{P080-s2}{P080}, Section 2]} with their inputs.
+Hence every maximizing kernel lies near $K_c$ by compactness,
+where $P_{\bar B}=q$ and $D=dI$. Along the segment from
+$B_*$ to such a maximizer the thermal Hessian remains
+uniformly strictly negative, by continuity in operator norm.
+For this continuity one may simply use the raw kernel $TB$
+and the field path $Tq$ tending to zero, with the bounded
+derivative argument in Lemma~\ref{lem:lower}. The first
+variation at $B_*$ vanishes by the response equation.
+Strict concavity on the segment proves \eqref{eq:global},
+with equality only at $B_*$. Apply Theorem~\ref{thm:cert}
+and the upper bound for every other family.
+\end{proof}
+
+The neighborhood in this proof is qualitative. It provides
+an independent check that the coupled bound can be sharp in
+a phase with a nonconstant path. The proof does not extend
+the previously certified numerical interval. An all-temperature
+application still requires finding a family passing through the
+scalar candidate and proving \eqref{eq:global}, or another
+way of obtaining the intermediate upper support.
+
+
+\end{document}

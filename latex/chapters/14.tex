@@ -1,0 +1,546 @@
+\chapter{A soluble model and tests for the pressure}\label{ch:14}
+
+Can the energy and entropy coordinates determine a replica law at a differentiability point of the pressure? We shall calculate the polynomial principle for a system in which the two coordinates are uniquely determined and the answer to the question is negative. The example also gives an explicit error bound for evaluating the outer optimization. We then return to the Gaussian Heisenberg model and ask what a comparable bound would have to control.
+
+\section{A field and a chain in the same spectrum}
+
+\symdef{14:example}For this section only, write $Z_i=\sigma_i^3$. Use the first spin to choose one of two interactions on sites $3,\ldots,n$, and the second spin to distinguish the two branches in the spectrum. For $n\ge2$ put
+\begin{align*}
+ B_+&=\sum_{i=3}^n Z_i,\qquad
+ B_-= Z_3+\sum_{i=4}^n Z_{i-1}Z_i,\qquad
+ \Pi_\pm=(I\pm Z_1)/2,\\
+ A_n^{\rm ex}
+ &=\sqrt n\,\eta\big[\Pi_+(B_++Z_2/4)+\Pi_-(B_-+3Z_2/4)\big],
+\end{align*}
+where $B_-=0$ for $n=2$ and $\eta$ is a common uniform sign. Set $A_0^{\rm ex}=A_1^{\rm ex}=0$. The sign allows us to absorb the sign of $w$ exactly as in Chapter~\ref{ch:11}. The physical exponent is $\beta A_n^{\rm ex}/\sqrt n$.
+
+\symdef{14:field}Under the uniform trace the signs $s_3,\ldots,s_n$ are independent. So are $s_3,s_3s_4,\ldots,s_{n-1}s_n$, since one list determines the other. Thus $B_+$ and $B_-$ have the same spectrum. Set
+\begin{equation*}
+ F(b)=\log\cosh b,\quad
+ C(b)=\tfrac12(\cosh(b/4)+\cosh(3b/4))
+     =\cosh(b/2)\cosh(b/4).
+\end{equation*}
+The excess pressure at count $n\ge2$ is $((n-2)F(b)+\log C(b))/n$. In particular the limiting excess is $F(b)$. We shall recover this answer by comparing every polynomial weight with the proposed value.
+
+\subsection{Computing the table}
+
+\symdef{14:table}For the example keep the law of $w,T,N$ but replace $A_N$ in \eqref{10:spec} by $A_N^{\rm ex}$. Odd moments vanish and for $k\ge1$ and $n\ge2$ the even moments are
+\begin{equation}\label{14:binomial}
+ m_{2k}=n^k(2k)!\,[z^{2k}](\cosh z)^{n-2} C(z).
+\end{equation}
+Each right hand side is polynomial in $n$, since only the first $k+1$ terms of the binomial expansion in $\cosh z-1$ can contribute. To evaluate a product of positive even moments times $w^{2l}$, expand its polynomial in falling factorials $(n)_v$ and replace each by $a_{l+v}$ of Chapter~\ref{ch:10}. The polynomial vanishes at zero. Subtract its value at one times
+\begin{equation*}
+ \E[w^{2l}\1_{\{N=1\}}]=\E[T^{l+1}e^{-T}]=2^{-l-3/2}a_{l+1}.
+\end{equation*}
+This accounts for the zero operator at one spin. The odd powers of $w$ give zero as before. This is a finite rule for the whole table $\mathcal W_{\rm ex}$.
+
+For $n\ge2$, \eqref{14:binomial} gives $m_2=n(n-27/16)$, and $\|A_n^{\rm ex}\|_{\op}\le n^{3/2}$. Consequently $\sqrt{m_2}$ has an exponential moment and all the spectral samples are bounded when $m_2$ is bounded. The proof of Theorem~\ref{10:density} applies. Use the score \eqref{11:trial} with this table and with penalty coefficient
+\begin{equation*}
+ K_q^{\rm ex}=2\sqrt{\mathcal W_{\rm ex}(q^4T(T^3+3T^2+T))}.
+\end{equation*}
+Indeed $\E[N^3\mid T]=T^3+3T^2+T$, so $\|q^2|w|\,\|A_N^{\rm ex}\|_{\op}\|_2\le K_q^{\rm ex}/2$. This proves the required penalty estimate, with room to spare. The same calculation as in Proposition~\ref{11:inner} gives $\mathcal V_q^{\rm ex}=\E_q g_\beta^{\rm ex}(T)$, where
+\begin{equation*}
+ g_\beta^{\rm ex}(t)=\E_t\!\left[
+  \frac{\1_{\{N\ge2\}}}t\big((N-2)F(\beta\sqrt{N/t})+\log C(\beta\sqrt{N/t})\big)\right].
+\end{equation*}
+
+\begin{proposition}\label{14:certificate}
+For every $q$ and $\beta\ge0$,
+\begin{equation}\label{14:bound}
+ F(\beta)-2 F(\beta)b_q\le\mathcal V_q^{\rm ex}\le F(\beta).
+\end{equation}
+Thus both outer optimizations give $F(\beta)$. In \eqref{11:upper} one can take $c=0$ and in \eqref{11:lower} one can take $c=2F(\beta)$.
+\end{proposition}
+
+\begin{proof}
+Put $G(z)=F(\beta\sqrt z)$ for $z\ge0$. It is increasing and concave because $\tanh v/v$ decreases for $v>0$. The function $zG(z)$ is convex, since its second derivative for $z>0$ is
+\begin{equation*}
+ \frac{3\beta}{4\sqrt z}\tanh(\beta\sqrt z)
+      +\frac{\beta^2}{4\cosh^2(\beta\sqrt z)} .
+\end{equation*}
+Use $0\le\log C(b)\le F(b)$. For the upper bound put weight $(N-1)_+/t$ on the Poisson probabilities. The resulting mass is at most one, and the first moment of $z=N/t$ is one by the second factorial moment. Add the missing mass at $z=0$. Since $G(0)=0$, Jensen's inequality gives
+\begin{equation*}
+ g_\beta^{\rm ex}(t)\le \E_t[(N-1)_+G(z)/t]\le G(1).
+\end{equation*}
+For the lower bound, under the original Poisson law,
+\begin{equation*}
+ g_\beta^{\rm ex}(t)\ge\E_t[zG(z)]-\tfrac2t\E_t G(z)
+                  \ge G(1)-\tfrac2t G(1).
+\end{equation*}
+Average against $\pi_q$. Finally $b_{T^l}\to0$, so both bounds give the claimed extremal values.
+\end{proof}
+
+The Jensen bounds exhibit the kind of information that can make the polynomial formula effective. The first estimate in \eqref{14:bound} is a statement about a supremum of scores. To turn it into individual trials, one can apply Theorem~\ref{10:approximation} to the explicit Gibbs density at the given $q$.
+
+\subsection{Two different meanings of optimality}
+
+\symdef{14:sector}The two branches of the spectrum are disjoint. For $n\ge2$, the distance of $x/\sqrt n$ from the lattice $n-2+2\Z$ is $1/4$ on the field branch and $3/4$ on the chain branch, independently of $\eta$. Moreover $m_2$ identifies $n$ on these counts. Thus we can condition the Gibbs density $u_\beta$ on either branch using only $(w,\nu,x)$. Use the constant density at $n=0,1$. At parameter $b=\beta\sqrt{n/t}$ the two Gibbs probabilities are
+\begin{equation*}
+ \alpha(b)=\frac{\cosh(b/4)}{\cosh(b/4)+\cosh(3b/4)}
+ \quad\text{and}\quad 1-\alpha(b).
+\end{equation*}
+Conditioning costs the negative logarithm of the chosen probability in relative entropy. It is at most $\log2+b$ in either case. Hence the loss per unit $T$ after averaging is at most $(\log2+\beta)b_q$, using $\E_t\sqrt{N/t}\le1$. For $q=T^l$ and $c=\sqrt l$ both choices approach the upper optimum. Theorem~\ref{10:approximation} gives polynomial trials with the same property and with vanishing mean total variation error in the normalized state. The energy and deficit for both tend to $\tanh\beta$ and $\beta\tanh\beta-F(\beta)$, respectively. Indeed the score at every other temperature is bounded by $F$ by \eqref{14:bound}, so the two secants around $\beta>0$ squeeze the energy to $F'(\beta)$. The score then fixes the deficit. At $\beta=0$ the conditional tracial laws on both branches have zero energy, by symmetry of each branch spectrum. The approximating energies converge to zero by construction.
+
+Consider two replicas in Pauli units. In the field branch the bulk signs have common mean $\pm\tanh b$ and are independent given the sample. The overlap tends to $\tanh^2\beta\, e_3e_3^{\mathsf T}$ under the weights above, by the conditional variance bound for an average of bounded independent variables and $N/T\to1$. In the chain branch the signs are successive products of independent signs of mean $\pm\tanh b$. For $3\le i\le j\le n$ their two-point expectation is $(\pm\tanh b)^{j-i}$. For independent replicas in this branch, the second moment of the average of products of their signs is therefore bounded by
+\begin{equation*}
+ \frac1n\left(1+2\sum_{k\ge1}|\tanh b|^{2k}\right)
+\end{equation*}
+on omitting the first two sites. This tends to zero uniformly for $b$ in a compact interval. With one replica in each branch replace $|\tanh b|^{2k}$ by $|\tanh b|^k$ in the bound. The measurement adds an error tending to zero in mean square, since given the diagonal spin configuration the outputs are independent across sites with conditional means $s_i e_3$. Thus the chain trial has zero limiting overlap. These conclusions pass to the approximating polynomial states by the total variation bound.
+
+For the true Gibbs law at fixed $\beta$, the two replicas choose the field branch independently with probability $\alpha(\beta)$. Hence the limiting expectation of $\|R_{12}\|_{\mathrm F}^2$ is
+\begin{equation*}
+ \alpha(\beta)^2\tanh^4\beta .
+\end{equation*}
+The calculation is stable under varying temperatures tending to finite $\beta$. The field and chain trials give $\tanh^4\beta$ and zero, respectively. If we replace $B_-$ by another copy of $B_+$, every entry of $\mathcal W_{\rm ex}$ and every score remains unchanged, while the physical answer becomes $\tanh^4\beta$. In particular the inserted measurements carry information absent from the unmarked table. The calculation also explains why the order of optimization in Theorem~\ref{13:readout} matters. A bounded relative entropy loss, invisible after division by the number of sites, was enough to choose a branch. The example makes no assertion of such a decomposition for the Heisenberg glass.
+
+\section{Uniform inequalities for the Heisenberg table}
+
+\symdef{14:cone}Return to the Gaussian bonds and $\mathcal W$ of Chapter~\ref{ch:10}. Here is a way of asking for a pressure bound by testing only polynomial inequalities. It complements the two-sided bound at the end of Chapter~\ref{ch:11}. Use the parameters of the quartic construction in Proposition~\ref{11:quartic}, but restrict each $v_i$ to a polynomial in $x$ alone. For $a\in\R$ form the polynomial
+\begin{equation*}
+ d=\mathcal M\!\left[\sum_i r_i v_i^2
+     \big\{\beta wx+T(2-h_i-aT-B)\big\}\right]-T,
+ \qquad B=\sum_i v_i^2,\quad r_i=(1+h_i/M)^M .
+\end{equation*}
+Let $\mathscr C_{\beta,a}$ consist of finite sums of terms $P^2d$, with $P\in\mathcal A$ and a separate choice of data for each summand.
+
+\begin{theorem}[Uniform inequality]\label{14:uniform}
+The excess pressure $f(\beta)$ is the infimum of $a$ such that some finite $C\ge0$ satisfies
+\begin{equation}\label{14:uniformineq}
+ \mathcal W(Tq^2 D)\le C\sqrt{\mathcal W(q^4)\mathcal W(D^2)}
+ \qquad(Q\ne0,\ D\in\mathscr C_{\beta,a}).
+\end{equation}
+The same infimum results from rational thresholds, integer $C$ and rational coefficients in all tests. Restricting either $Q$ to a fixed degree or $D$ to a fixed finite-dimensional subspace makes a finite constant possible at every $a$.
+\end{theorem}
+
+\begin{proof}
+We first identify the best constant. Put $\mathcal B=\{L_\beta>a\}$ in the auxiliary experiment. With $y=\beta x/w-aT$, the inequality $\log r_i\le h_i$ gives
+\begin{equation*}
+ \sum_i r_i v_i^2(2+y-h_i-B)
+ \le B e^{1-B}e^y\le e^y
+\end{equation*}
+by maximizing $r(2+y-\log r-B)$ over $r>0$. Thus $d\le0$ off $\mathcal B$. Conversely, at any sample of $\mathcal B$ use one Lagrange interpolation polynomial $v_i$ for each distinct atom $x_i$, so $B=1$ on the support. Choose rational $h_i$ close to $y(x_i)$ and $M$ large. The left side then approximates $e^y$ on the support, giving $d>0$. Strict positivity survives rational approximation of the coefficients. Hence $\mathcal B$ is the union of the positivity sets of a countable family $d_j$.
+
+Partition the event according to the first positive $d_j$, with parts $E_j$. For any nonnegative $L^2$ function $H$ supported on $\mathcal B$, the function $\1_{E_j}\sqrt{H/d_j}$, defined to be zero outside $E_j$, belongs to $L^4(d_j^2\mu)$. Approximate it there by polynomials $P\in\mathcal A$. The weighted assertion of Theorem~\ref{10:density} applies here. Thus $P^2d_j$ approximates $H\1_{E_j}$ in $L^2(\mu)$. Finite sums prove the desired approximation of $H$ by the cone.
+
+For fixed $Q$, Cauchy--Schwarz on $\mathcal B$ is consequently sharp by approximating $Tq^2\1_{\mathcal B}$. Writing $\theta(t)=\P(\mathcal B\mid T=t)$, the best nonnegative constant satisfies
+\begin{equation*}
+ C^2=\sup_{Q\ne0}\frac{\E[T^2Q(T)^4\theta(T)]}{\E Q(T)^4}
+     =\operatorname*{ess\,sup}_{t>0}t^2\theta(t).
+\end{equation*}
+For the second equality approximate indicators in $L^4((1+t^2)\lambda)$, as in Lemma~\ref{11:localize}.
+
+At fixed $T=t,N=n$ the mean of $L_\beta$ is $(n/t)f_n(\beta\sqrt{n/t})$ and its Gaussian Lipschitz constant is at most $3\beta n/(4\sqrt2\,t^{3/2})$. Given any $\eps>0$, for sufficiently small $\delta>0$ and large $t$ the mean differs from $f(\beta)$ by less than $\eps$ uniformly on $|n/t-1|\le\delta$, by the variance comparison of Lemma~\ref{11:poisson}. Gaussian concentration and the Poisson Chernoff bound therefore give an exponentially small probability of an error larger than $2\eps$ conditional on $T=t$. Thus $C<\infty$ if $a>f(\beta)$ and $C=\infty$ if $a<f(\beta)$. At $\beta=0$ the same conclusion is immediate from $L_0=0$. In particular the infimum can be taken over rational thresholds. Rounding $C$ up preserves the inequality, and continuity at fixed degrees permits testing rational coefficients only. At rational $\beta,a$ each test uses rational arithmetic by first checking the sign on the left and squaring only if it is positive. The argument gives $\limsup_n f_n(\beta)$ even before applying Theorem~\ref{04:limit}. For $a$ above that upper limit use the eventual uniform upper bound on the means. For $a$ below, take a subsequence $n_0$ with $f_{n_0}(\beta)>a+3\eps$. Lemma~\ref{11:poisson} and its variance comparison put the conditional means above $a+\eps$ on $|t/n_0-1|\le\delta$, $|n/t-1|\le\delta$ for small enough fixed $\delta$ and large $n_0$. Thus $\theta$ tends to one uniformly on these intervals of positive measure.
+
+For the first restriction write $d_0=\deg Q$. In the orthonormal Hermite basis for the law of $w$, multiplication by $w$ has coefficients $\sqrt{i/2},\sqrt{(i+1)/2}$ on the two adjacent indices at level $i$. These follow by integration by parts with the weight $e^{-w^2}$. On polynomials of degree at most $m$ the norm is therefore at most $\sqrt{2(m+1)}$ by the triangle inequality. Apply this twice to $q^2$ of degree $4d_0$ in $w$. Then
+\begin{equation*}
+ \|Tq^2\|_2/\|q^2\|_2\le 2\sqrt{(4d_0+1)(4d_0+2)}\le8d_0+4 .
+\end{equation*}
+For the other restriction, $\|TD\|_2/\|D\|_2$ on a fixed finite-dimensional space is bounded by equivalence of norms modulo null vectors. Either bound suffices by Cauchy--Schwarz on the full space.
+\end{proof}
+
+Even at $\beta=0$ and $a<0$ the linear order in $d_0$ is necessary. Use $v_1=1$, $h_1=0$, giving $d=-aT^2$. Set $P=w^{2j-1}$ and $Q(T)=T^j$, $j\ge1$. Then $D=-aT^{2j+1}$ and the ratio in \eqref{14:uniformineq} is $\sqrt{a_{4j+2}/a_{4j}}$, in the notation of Chapter~\ref{ch:10}.
+
+For a proposed excess pressure $a_*$ which is already a lower bound, it would suffice to prove \eqref{14:uniformineq} directly from the table at $a=a_*+\eps$ for every $\eps>0$, uniformly over both sets of polynomials. Passing all tests of any one fixed degree says nothing about that uniformity.
+
+\section{A critical exponent on a compact interval}
+
+\symdef{14:radial}One can also put the difficulty into a single scalar integrability question. A useful feature of this construction is the scale $\sqrt n$ in its proof. It is large enough to detect the typical value of the pressure, yet small enough to suppress exponentially rare disorder.
+
+Set
+\begin{equation*}
+ W(z)=\exp\!\left(\frac{z}{4(1-z)}\right)-1,\qquad
+ D=z\partial_z,\qquad D^{-1}u(z)=\int_0^z u(v)\frac{\dd v}{v}.
+\end{equation*}
+Repeated primitives are used only on functions vanishing at zero. Let $\psi$ be the period-four triangular function equal to $x$ for $|x|\le1$ and to $\operatorname{sgn}(x)(2-|x|)$ for $1\le |x|\le2$.
+
+\symdef{14:coeff}For $t\in\R^j$ form a polynomial $C_{k,v}^{(j)}(t)$ by the following variation of \eqref{10:table}. Take $2k$ ordered bond occurrences and perform the pairing, partition into $v$ vertices and axis choices as before. Assign each occurrence an additional label $i\in\{1,\ldots,j\}$ with weight $t_i$. For the word at each vertex and label retain the order of the occurrences. Sum the products of all weights and half traces, with empty contribution $C_{0,0}^{(j)}=1$. For instance $C_{1,2}^{(j)}=3\sum_i t_i^2$. Define
+\begin{align*}
+ K_j(t,z)&=\sum_{k\ge0}\frac{(-1)^k}{32^k(2k)!}
+          \sum_{v=0}^{2k}C_{k,v}^{(j)}(t)\,z^v\partial_z^v D^{-3k} W(z),\\
+ z_j(x)&=\exp\left(-j(1+\beta)+\beta\sum_{i=1}^j\psi(x_i)\right),\\
+ M_j&=\sum_{\ell\in\Z^j}4^{-j}\int_{[-2,2]^j}
+             e^{-\mathrm i\pi\ell\cdot x/2}K_j(\pi\ell/2,z_j(x))\dd x .
+\end{align*}
+The order of summation matters in the justification. Evaluate the series for $K_j$ before summing the Fourier integrals.
+
+\symdef{14:critical}\begin{theorem}[Critical integrability]\label{14:critical}
+There is a unique finite positive measure $\mu_\beta$ on $[0,e^{-1}]$ with $\int x^{j-1}\,\mu_\beta(\mathrm d x)=M_j$ for all $j\ge1$. It has no atom at zero. If
+\begin{equation*}
+ h_\beta=\inf\left\{a>0:\int_{(0,e^{-1}]}
+                x^{-1}e^{-a\sqrt{\log(1/x)}}\,\mu_\beta(\mathrm d x)<\infty\right\},
+\end{equation*}
+then $(1+\beta)^{-1/2}\le h_\beta\le1$ and $f(\beta)=1+\beta-h_\beta^{-2}$.
+\end{theorem}
+
+\begin{proof}
+Write $b_n=[z^n]W(z)$ for $n\ge1$. We need the estimate
+\begin{equation}\label{14:growth}
+ b_n>0,\qquad \log b_n=\sqrt n+o(\sqrt n).
+\end{equation}
+For the upper bound use positivity at $z=e^{-1/(2\sqrt n)}$ and $1/(e^u-1)\le1/u$. For the lower bound expand
+\begin{equation*}
+ b_n=\sum_{r=1}^n\binom{n-1}{r-1}4^{-r}/r! .
+\end{equation*}
+Keep $r=\lfloor\sqrt n/2\rfloor$ for large $n$. Expanding the numerator product in the binomial coefficient gives $(r-1)\log n+O(r^2/n)$ for its logarithm before division by $(r-1)!$. Stirling's formula gives $\log b_n\ge\sqrt n-O(\log n)$.
+
+Let $X_n=A_n/n^{3/2}$ and $\tau_n=2^{-n}\Tr$. For $0<z<1$ the diagram rule gives
+\begin{equation}\label{14:kernel}
+ K_j(t,z)=\sum_{n\ge1} b_n z^n\,\E\prod_{i=1}^j\tau_n e^{\mathrm i t_i X_n}.
+\end{equation}
+Indeed the product is the trace on $j$ tensor factors of the exponential of the sum, with identical bonds in the factors. Each occurrence at order $2k$ contributes $\mathrm i t_i/(4n^{3/2})$ besides its bond and Pauli matrices. Ordering the endpoints contributes the divisor $2^k$. Acting on $z^n$, $z^v\partial_z^v D^{-3k}$ contributes $(n)_v n^{-3k}$. At fixed $n$ the exponential series may be integrated term by term by Gaussian integrability. The absolute contribution after pairing at order $2k$ is at most
+\begin{equation*}
+ \frac1{k!}\left(\frac{9\|t\|_1^2}{64 n}\right)^k .
+\end{equation*}
+This follows from $(2k)!/(2^k k!)$ pairings, at most $(n^2/2)^k$ bond choices, and total absolute axis and label weight $(3\|t\|_1)^{2k}$. The bound justifies summing in $n$ at fixed $t,z$.
+
+The Fourier coefficients $c_\ell(s)$ of the period-four function $\exp(s\psi)$ at frequency $\pi\ell/2$ satisfy
+\begin{equation*}
+ |c_\ell(s)|\le 2(1+s)^2 e^s/(1+\ell^2)\qquad(s\ge0).
+\end{equation*}
+Indeed the second distributional derivative has total variation at most $4(s+s^2)e^s$ including the two jumps of the first derivative. Use two integrations by parts for $\ell\ne0$. Insert \eqref{14:kernel} at each fixed Fourier index, using $z_j(x)\le e^{-j}$ and unitarity. The resulting integrals have factors $e^{-jn(1+\beta)}\prod_i c_{\ell_i}(n\beta)$. By \eqref{14:growth} and the coefficient bound these terms, with weights $b_n$, are absolutely summable jointly in $\ell,n$. Fourier inversion in spectral calculus gives
+\begin{equation*}
+ M_j=\sum_{n\ge1} b_n\E Y_n^j,\qquad
+ Y_n=e^{-n(1+\beta)}\tau_n\exp\{n\beta\psi(X_n)\}.
+\end{equation*}
+Since $0<Y_n\le e^{-n}$, the measure $\sum_n b_n\E[Y_n\delta_{Y_n}]$ is finite with the asserted support and moments. Uniqueness follows by uniform polynomial approximation.
+
+Set $L_n=-n^{-1}\log Y_n$. To identify its typical value, diagonalize the interaction in each separate axis. Each diagonal entry of that axis of $X_n$ is Gaussian of variance at most $1/(32n)$. A union bound gives
+\begin{equation*}
+ \P(\|X_n\|_{\op}>1)\le6\exp\{-(16/9-\log2)n\}.
+\end{equation*}
+Outside this event $\psi(X_n)=X_n$. The normalized log trace $n^{-1}\log\tau_n e^{n\beta X_n}$ has Gaussian Lipschitz constant at most $3\beta/(4\sqrt{2n})$. Concentration and convergence of the mean therefore imply, for $\ell_*=1+\beta-f(\beta)$ and each $\eps>0$,
+\begin{equation*}
+ \P(|L_n-\ell_*|>\eps)\le C_{\eps,\beta}e^{-c_{\eps,\beta}n}.
+\end{equation*}
+In particular $1\le\ell_*\le1+\beta$, since $L_n\ge1$ and $f(\beta)\ge0$.
+
+The integrability test of the theorem is precisely convergence of
+\begin{equation*}
+ \sum_{n\ge1} b_n\E e^{-a\sqrt{nL_n}} .
+\end{equation*}
+The exceptional probabilities are summable even with the factor $b_n$. If $a>\ell_*^{-1/2}$, choose $\eps$ so that $a\sqrt{\ell_*-\eps}>1$. Then \eqref{14:growth} gives convergence on the remaining event. If $a<\ell_*^{-1/2}$, choose $\eps$ so that $a\sqrt{\ell_*+\eps}<1$. The terms on that event fail to tend to zero. Thus $h_\beta=\ell_*^{-1/2}$, as asserted.
+\end{proof}
+
+The exponent is determined by the behavior of the scalar measure close to zero. One can test its integral by taking the supremum over polynomial minorants of the integrand on $(0,e^{-1}]$. To prove this, cap the integrand at height $R$, extend it continuously at zero by $R$ and approximate the capped function uniformly from below. Then use monotone convergence. A finite list of moments evaluates the minorants up to a fixed degree. To control their supremum as the degree grows requires further estimates. The uniformity needed for the polynomial inequality in Theorem~\ref{14:uniform} appears here as control near one endpoint of a compact interval.
+
+\subsection{A positive series and an opposite threshold}
+
+There is a second way to use only the moments. Put
+\begin{equation*}
+ B_m=\sum_{j=1}^m(-1)^{j+1}\binom mj M_j,\qquad
+ d_m(a)=e^{-a\sqrt{\log m}}-e^{-a\sqrt{\log(m+1)}}.
+\end{equation*}
+Then $B_m=\int x^{-1}(1-(1-x)^m)\,\mu_\beta(\mathrm d x)>0$ and
+\begin{equation*}
+ h_\beta=\inf\{a>0:\ \textstyle\sum_{m\ge1}d_m(a)B_m<\infty\}.
+\end{equation*}
+Indeed, if $G_x$ is geometric on the positive integers with success probability $x$, the parentheses under the integral give $\P(G_x\le m)$. Tonelli's theorem and telescoping thus replace the exponential in the integral test by $\E e^{-a\sqrt{\log G_x}}$. Write $u=\log(1/x)$. This expectation is comparable to $e^{-a\sqrt u}$ uniformly for $u\ge1$. For the lower bound use $\P(G_x\le\lceil e^u\rceil)\ge1-e^{-1}$. For the upper bound use $\P(G_x<e^{u-(a+1)\sqrt u})\le e^{-(a+1)\sqrt u}$. On the complementary event $\sqrt{\log G_x}\ge\sqrt u-(a+1)$. The test makes no assertion about the boundary value $a=h_\beta$.
+
+To see which limit is used by the test, put $\ell_n=1+\beta-f_n(\beta)$. The exponential concentration above holds around $\ell_n$. The proof of Theorem~\ref{14:critical} gives $h_\beta^{-2}=\liminf_n\ell_n$ without assuming convergence. Use the eventual lower bound on $\ell_n$ for convergence of the series and a subsequence approaching the lower limit for divergence.
+
+\symdef{14:dual}For $b>0$ define $M_s[b]$ by inserting $e^{-b}z_s(x)$ for $z_s(x)$ in $M_s$, and $M_0[b]=W(e^{-b})$. Let $C=2(1+\beta)$ and set
+\begin{equation*}
+ M_j^\vee=\sum_{r\ge0}\binom{j+r-1}{r}
+             \sum_{s=0}^r(-1)^s\binom rs M_s[Cj]\qquad (j\ge1).
+\end{equation*}
+Each finite inner sum is nonnegative. Indeed $M_s[b]=\sum_n b_n e^{-bn}\E Y_n^s$ even for $s=0$, so summation first in $s$ produces $(1-Y_n)^r$. The negative binomial expansion then gives
+\begin{equation*}
+ M_j^\vee=\sum_n b_n\E (Y_n^\vee)^j,\qquad
+ Y_n^\vee=e^{-Cn}/Y_n\in[e^{-(1+2\beta)n},e^{-n}],
+\end{equation*}
+using the same interval bound on $Y_n$. Hence these moments define a second measure by the convention of Theorem~\ref{14:critical}. For its threshold $h_\beta^\vee$, concentration around $C-\ell_n$ gives
+\begin{equation*}
+ \liminf_n f_n(\beta)=(h_\beta^\vee)^{-2}-1-\beta .
+\end{equation*}
+Consequently convergence is equivalent to $h_\beta^{-2}+(h_\beta^\vee)^{-2}=2(1+\beta)$.
+
+For a single $M_j^\vee$, truncation after $r=R$ costs at most
+\begin{equation*}
+ 2^j\left(\frac{2\alpha}{e(R+1)}\right)^\alpha W(e^{-j/2}),
+ \qquad \alpha=\frac{j}{2(1+2\beta)}.
+\end{equation*}
+For $r>R$ bound one half power $(1-Y_n)^{r/2}$ by $e^{-(R+1)Y_n/2}$, then sum the other half against the binomial factor to at most $(2/Y_n)^j$. Use $e^{-u}\le(\alpha/(eu))^\alpha$ on the exponential, $Y_n^{-\alpha}\le e^{jn/2}$ and $(Y_n^\vee)^j\le e^{-jn}$.
+
+\subsection{One-dimensional quadrature}
+
+At $\beta=0$ we have $M_j=W(e^{-j})$. Suppose $\beta>0$. For a strictly proper rational function $Q(u)=\sum_{\rho,h}A_{\rho,h}(u-\rho)^{-h}$ with poles on the imaginary axis define
+\begin{equation*}
+ q_Q(s)=\sum_{\rho,h}A_{\rho,h}\frac{s^{h-1}e^{\rho s}}{(h-1)!},
+ \qquad \mathcal I_Q(z)=\int_0^\infty q_Q(s)W(ze^{-s})\dd s .
+\end{equation*}
+At $0<z<1$, $W(ze^{-s})\le e^{-s}W(z)$. Integration term by term shows that $\mathcal I_Q(z)=\sum_{n\ge1}b_nz^nQ(n)$.
+
+For a Fourier index $\ell\in\Z^j$ put $t=\pi\ell/2$ and
+\begin{equation*}
+ R_t(w)=2^{-j}\prod_{i=1}^j(e^{-\mathrm i t_i}w-e^{\mathrm i t_i}w^{-1}),
+ \qquad Q_{k,v,t}(u)=\frac{(u)_v}{u^{3k}}
+                \prod_{i=1}^j\frac{\beta u}{(\beta u)^2+t_i^2}.
+\end{equation*}
+Here $(u)_v$ is the falling factorial. Since $v\le2k$ and $j\ge1$, $Q_{k,v,t}$ is strictly proper. For this index the contribution to $M_j$ equals
+\begin{equation*}
+ \sum_{k\ge0}\frac{(-1)^k}{32^k(2k)!}
+ \sum_{v=0}^{2k}C_{k,v}^{(j)}(t)
+ \sum_{d=-j}^j [w^d]R_t(w)\,
+ \mathcal I_{Q_{k,v,t}}(e^{-j(1+\beta)+d\beta}).
+\end{equation*}
+Keep the finite Laurent sum grouped. To verify the formula, split the period of $\psi$ at the corners. On the decreasing pieces $e^{-\mathrm i t_i x}=(-1)^{\ell_i}e^{\mathrm i t_i\psi(x)}$, giving by integration
+\begin{equation*}
+ c_{\ell_i}(s)=\frac{s}{s^2+t_i^2}
+    \frac{e^{-\mathrm i t_i}e^s-e^{\mathrm i t_i}e^{-s}}2 \qquad(s>0).
+\end{equation*}
+Set $s=n\beta$ and multiply the $j$ expressions. The factor $(n)_v/n^{3k}$ comes from the differential operator in $K_j$. The order $2k$ bound in the proof of \eqref{14:kernel} permits this calculation at each fixed $t$.
+
+For truncation at $\|\ell\|_\infty\le L$, $L\ge1$, the error is bounded by
+\begin{equation*}
+ \frac{2^{j+1}j\,5^{j-1}}{L}
+   \left[(1+\beta D)^{2j}W(z)\right]_{z=e^{-j}} .
+\end{equation*}
+Apply the Fourier coefficient bound, using $\sum_{m\in\Z}(1+m^2)^{-1}\le5$ and $\sum_{|m|>L}(1+m^2)^{-1}\le2/L$. At each retained index the error after order $2K$ is at most
+\begin{equation*}
+ W(e^{-j}) e^{T(t)}\frac{T(t)^{K+1}}{(K+1)!},
+ \qquad T(t)=9\|t\|_1^2/64 ,
+\end{equation*}
+by summing the exponential remainder. Finally the integral beyond $S$ in $\mathcal I_Q$ is bounded in modulus by
+\begin{equation*}
+ W(z)e^{-S}\sum_{\rho,h}|A_{\rho,h}|\sum_{m=0}^{h-1}\frac{S^m}{m!}.
+\end{equation*}
+This follows by integrating $s^{h-1}e^{-s}$ by parts. On $[0,S]$ the derivative of the displayed integrand is bounded directly using $W(z)$ and $DW(z)$. These bounds suffice for each moment separately. Even the linear combination for $B_m$ can amplify the absolute error by $2^m-1$.
+
+
+\section{A single measure for all temperatures}
+
+Truncation of the spectral variable was useful for the Gaussian bonds. For a deterministic bound one can change the disorder. Let $\varepsilon_{ij}$ be independent fair signs, $V_{ij}=\sum_{a=1}^3\sigma_i^a\sigma_j^a$ and
+\begin{equation*}
+ J_n=\frac1{4\sqrt n}\sum_{i<j}\varepsilon_{ij}V_{ij},\qquad
+ A=\frac38,\qquad L_n=\log\tau_n e^{\beta J_n}.
+\end{equation*}
+Here $J_n$ denotes the favorable interaction. We use it to prove the properties of a second table with a different summation rule. The shift $A n^{3/2}$ is dictated by $\|J_n\|_{\op}\le A(n^{3/2}-\sqrt n)$.
+
+\begin{lemma}\label{14:sign}
+For fixed $\beta>0$,
+\begin{equation*}
+ q_n:=n^{-1}\E L_n=f_n(\beta)+O(\beta^4/n),\qquad
+ \P(|L_n/n-q_n|>\delta)\le2e^{-c_{\delta,\beta}n}\quad(\delta>0).
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Use the ordered trace estimate in \eqref{03:smooth} through order four. The absolute coefficients in the fourth logarithmic derivative sum to $1+4+3+12+6=26$, giving an upper bound $26(3\beta/(4\sqrt n))^4$ for the unnormalized derivative. Taylor expansion to degree three cancels on replacement since the first three moments match. Summing the fourth moment remainders over the bonds and dividing by $n$ proves the first assertion. Changing one sign moves $L_n$ by at most $3\beta/(2\sqrt n)$ by eigenvalue comparison. For the exposure martingale of $L_n$, the conditional exponential moment of each centered difference is bounded by $\exp(t^2(3\beta/(2\sqrt n))^2/8)$ by the two-point bound $\cosh x\le e^{x^2/2}$. Multiplication and optimization in $t$ give the tail bound.
+\end{proof}
+
+\subsection{The sign table}
+Define
+\begin{align*}
+ \varphi(t)&=\frac1{2\pi}\int_\R e^{-|y|^{3/2}-\mathrm i t y}\dd y,\qquad
+ H_0(z)=\frac z{e-z},\qquad H_{k+1}=D^{-1}H_k,\\
+ Q_{k,v}(b)&=(e-1)\int_\R\varphi(t)
+       \left[z^v\partial_z^v H_k(z)\right]_{z=\exp(\mathrm i b^{2/3}t)}\dd t,\qquad b\ge0.
+\end{align*}
+The function being transformed has integrable second weak derivative, so $\varphi(t)=O((1+|t|)^{-2})$. Expanding $H_k$ and applying Fourier inversion gives
+\begin{equation*}
+ Q_{k,v}(b)=(e-1)\sum_{n\ge1} e^{-n-bn^{3/2}}(n)_v/n^k.
+\end{equation*}
+Absolute integration follows from $\sum_n e^{-n}n^v<\infty$.
+
+In $2k$ ordered positions make two ordered endpoint slots per position. Partition the slots into $v$ vertices. Exclude loops and require every unordered bond to occur evenly. Choose an axis and a label $i\in\{1,\ldots,j\}$ independently at each position with weight $r_i$. Sum products of these weights and the ordered half traces at all vertices and labels, as for $C_{k,v}^{(j)}$, to obtain $E_{k,v}(\mathbf r)$. Here the averaging over signs imposes parity, so each admissible partition is counted once before assigning axes and labels. In particular $v\le2k$, $E_{0,0}=1$ and $E_{1,2}(\mathbf r)=6\sum_i r_i^2$. For unit weights the sums are integers since the total number of Pauli letters is even.
+
+\symdef{14:bernoulli}\begin{proposition}\label{14:shift}
+For $\beta>0$ the numbers $m_0=1$ and
+\begin{equation*}
+ m_j=\sum_{k\ge0}\frac{(\beta/8)^{2k}}{(2k)!}
+       \sum_{v=0}^{2k} E_{k,v}(\mathbf 1_j)Q_{k,v}(jA\beta)
+       \qquad(j\ge1)
+\end{equation*}
+are the moments of a unique probability $\gamma_\beta$ on $[0,1]$ with no mass at zero. The absolute contribution after $k=K\ge1$, even before cancellation of the traces, is at most
+\begin{equation*}
+ (e/4)^K+\exp(-\lfloor(K/(jA\beta))^{2/3}\rfloor).
+\end{equation*}
+Write $s_a(u)=\exp\{(\log u/(A\beta))^{2/3}+a(\log u/(A\beta))^{1/3}\}$ for $u\ge1$. Then
+\begin{equation*}
+ f(\beta)=\frac{9\beta}{16}\sup\{a\in\R:\ \textstyle\int s_a(1/x)\,\gamma_\beta(\mathrm d x)<\infty\}.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Take the mixture with weights $(e-1)e^{-n}$, $n\ge1$, of the laws of $X_n=e^{-A\beta n^{3/2}+L_n}$. These variables are positive and at most $e^{-A\beta\sqrt n}$. Expand the trace on $j$ copies as in \eqref{14:kernel}, using the same signs on all copies. At order $2k$ the orientations duplicate each list $2^{2k}$ times, giving $(\beta/8)^{2k}$ in the prescription. The vertex assignments contribute $(n)_v$, while the powers of $n^{-1/2}$ contribute $n^{-k}$. This proves the moment identity upon interchanging sums.
+
+For the interchange drop parity and use absolute trace bound one. At order $l$ the absolute contribution, including the shift and with $b=jA\beta$, is at most
+\begin{equation*}
+ \frac{e^{-bn^{3/2}}}{l!}\left(\frac{3j\beta}{4\sqrt n}\binom n2\right)^l
+ \le e^{-bn^{3/2}}\frac{(bn^{3/2})^l}{l!}.
+\end{equation*}
+For $n\le(K/b)^{2/3}$ the Poisson tail beyond $2K$ is at most $(e/4)^K$ by the exponential moment at $\log2$. The remaining geometric mass gives the other term. Polynomial approximation gives uniqueness.
+
+Since $L_n\ge0$, for $Y_n=-\log(X_n)/(A\beta)$ we have $0\le Y_n\le n^{3/2}$. Write $c_n=L_n/(A\beta n)$. Uniformly for bounded $c_n$,
+\begin{equation*}
+ -n+Y_n^{2/3}+aY_n^{1/3}
+ =\left(a-\tfrac23 c_n\right)\sqrt n+O(1),
+\end{equation*}
+by expansion in $c_n/\sqrt n$. On every event the left side is at most $|a|\sqrt n$. Let $q=\liminf q_n$. For $a<2q/(3A\beta)$ choose $\delta>0$ with $a<2(q-2\delta)/(3A\beta)$. On $|L_n/n-q_n|\le\delta$ the coefficient is eventually bounded above by a strictly negative constant, since $q_n$ is bounded. On the complementary event Lemma~\ref{14:sign} gives summable expectations even with $e^{|a|\sqrt n}$. For $a>2q/(3A\beta)$ choose $\delta$ with $a>2(q+2\delta)/(3A\beta)$ and take a subsequence with $q_n\le q+\delta$. On the same good events the exponential then grows without bound. This gives the asserted threshold since $q=f(\beta)$ by Theorem~\ref{04:limit}.
+\end{proof}
+
+For $a\ge0$ an equivalent test is
+\begin{equation*}
+ \sum_{l\ge1}(s_a(l+1)-s_a(l))\sum_{j=0}^l(-1)^j\binom lj m_j<\infty .
+\end{equation*}
+Take the supremum over the feasible nonnegative values together with zero. Indeed $s=s_a$ is increasing and submultiplicative by subadditivity of the two powers. For $0<x\le1$,
+\begin{equation*}
+ 1+\sum_{l\ge1}(s(l+1)-s(l))(1-x)^l\asymp_{a,\beta}s(1/x).
+\end{equation*}
+When $x\le1/2$ the first $\lfloor1/x\rfloor$ geometric factors are at least $1/4$, giving the lower bound by telescoping. For $x>1/2$ use the first term $1$. For an upper bound use $s(2/x)$ up to $1/x$. In the range $2^k/x<l\le2^{k+1}/x$ use $e^{-2^k}s(2^{k+2})s(1/x)$, summable over $k\ge0$. Integrate by Tonelli's theorem. The inner sum in the test is the nonnegative integral of $(1-x)^l$.
+
+\subsection{Recording the spectral measure}
+\symdef{14:alltemps}Let $\mathscr P$ be the compact space of probabilities on $[0,1]$. For a list $\mathbf r$ of positive integers, $R=\sum_i r_i$, prescribe a probability $\Pi$ on $\mathscr P$ by
+\begin{equation*}
+ \int\prod_i\left(\int x^{r_i}\,\xi(\mathrm d x)\right)\Pi(\mathrm d\xi)
+ =\sum_{k\ge0}\frac{8^{-2k}}{(2k)!}
+         \sum_v E_{k,v}(\mathbf r) Q_{k,v}(AR).
+\end{equation*}
+There is exactly one such law. The same expansion with the indicated weights constructs it as the law, at the same geometric random count, of the normalized spectral distribution of $\exp(J_n-A n^{3/2}I)$. The previous absolute bound applies with $b=AR$. Products of integer moments generate a separating algebra of continuous functions on $\mathscr P$, giving uniqueness by Stone--Weierstrass.
+
+Define
+\begin{align*}
+ L_\beta(\xi)&=-\frac1{A\beta}\log\int x^\beta\,\xi(\mathrm d x),&
+ L_\infty(\xi)&=-\frac1A\log\max\supp\xi,\\
+ \mathcal T(L)&=\sup\left\{a\in\R:\int\exp(L^{2/3}+aL^{1/3})\dd\Pi<\infty\right\}.
+\end{align*}
+The exceptional measure $\delta_0$ has zero probability, and the endpoint is measurable by testing rational intervals $(t,1]$. Then
+\begin{equation*}
+ f(\beta)=\frac{9\beta}{16}\mathcal T(L_\beta),\qquad
+ e_0=\frac9{16}\mathcal T(L_\infty).
+\end{equation*}
+For the first formula the pushforward by $\xi\mapsto\int x^\beta\,\xi(\mathrm d x)$ is $\gamma_\beta$. For the second, the log endpoint is $\lambda_{\max}(J_n)-A n^{3/2}$. By \eqref{03:cool} and Lemma~\ref{14:sign}, the expected favorable top energies per spin for signs and Gaussians have the same limit, since the error at inverse temperature $b$ is at most $(\log2)/b$ for either. A sign flip moves the top eigenvalue by at most $3/(2\sqrt n)$. Apply the concentration and expansion just proved with this eigenvalue in place of $L_n$ and $A$ in place of $A\beta$.
+
+\begin{lemma}\label{14:indeterminacy}
+For any fixed $J$, $\eta>0$ and $a_*\in\R\cup\{+\infty\}$ there exists a probability on $(0,1]$ within total variation $\eta$ of $\gamma_\beta$, with its first $J$ moments unchanged, whose critical supremum in Proposition~\ref{14:shift} equals $a_*$.
+\end{lemma}
+\begin{proof}
+The sign mixture has infinitely many distinct atoms since $0<X_n\le e^{-A\beta\sqrt n}$ and each count has finite support. Retain $J+1$ distinct atoms and remove the tail below a positive cutoff smaller than all of them. For $a_*$ finite add a small positive multiple of the probability on $e^{-A\beta m^3}$ with masses proportional to $e^{-m^2-a_*m}$ for $m\ge1$. Its integral is proportional to $\sum_{m\ge1}e^{(a-a_*)m}$. For $+\infty$ add nothing. Correct moments of orders zero through $J$ by adjusting the masses at the retained atoms. The Vandermonde matrix is invertible, so the adjustments tend to zero with the added mass and cutoff. The retained masses thus stay positive and the total variation can be made arbitrarily small. The remaining part supported above the cutoff and all finite corrections have finite integrals for every $a$.
+\end{proof}
+
+The modified probabilities need only satisfy positivity and the specified finite moment conditions. Further identities of the sign table could impose restrictions invisible in this comparison.
+
+
+\section{An exposed curve from one marked site}\label{14:rooted}
+
+The preceding measures encode spectra. There is another way to use sign replacement. Mark an interaction incident to a specified site and expand the logarithmic derivative of the trace. The mark can be observed by a time derivative at that site. To integrate the expansion out to arbitrary real coupling we first arrange a strip of analyticity whose width is known.
+
+\symdef{14:marked}Use Pauli coupling $g=\beta/4$. For $0<s\le1$ define
+\begin{equation*}
+ M_s=3s^{-3/2},\qquad
+ \eta(s)=\exp\left(2-4s+\frac{e^{-2s}-1}{s}\right).
+\end{equation*}
+In this section $M_s$ is a norm bound. Set $\eta(0)=1$. The coordinate decreases strictly since $(\log\eta)'=-4+\int_0^2 x e^{-sx}\dd x\le-2$.
+
+\subsection{The marked coefficients}
+For integers $1\le v\le k$ use vertices $0,1,\ldots,v$ with root $0$. Take all ordered lists of $2k$ unordered edges with distinct endpoints. Require a connected graph on these vertices, an initial edge touching the root and even multiplicity of each edge. Give each occurrence its own axis. For a subset $B$ of the occurrences let $T(B)$ be the product of the ordered half traces at the vertices averaged over the $|B|!$ orders of $B$. Define
+\begin{equation*}
+ D_{kv}=\frac1{v!}\sum_{\text{lists and axes}}
+ \sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}T(B)
+\end{equation*}
+where $\pi$ runs over partitions of all positions. Reversing an order conjugates the product, so the averaged traces are real and rational. Put
+\begin{align*}
+ a_k(s)&=\frac1{2(2k-1)!}\sum_{v=1}^k D_{kv}
+ s^{k-v}\exp\left(2k-2ks(1+v)+\frac{e^{-2ks}-1}{s}\right),\\
+ d_j(s)&=[w^j]\sum_{1\le k\le(j+1)/2}a_k(s)
+                   \left(\frac{\operatorname{arctanh}w}{M_s}\right)^{2k-1},\\
+ A_\ell&=\int_0^1 e^{-1/s^2}\eta(s)^\ell\dd s,\qquad A^+_\ell=A_{\ell+1},\\
+ B_\ell(g)&=\sum_{j\ge1}\int_0^1 e^{-1/s^2}\eta(s)^\ell d_j(s)
+              \left(\int_0^g \tanh(M_s x)^j\dd x\right)\dd s .
+\end{align*}
+For a sequence $h=(h_\ell)_{\ell\ge0}$ write $\mathcal H(h)\succeq0$ if $(h_{i+j})_{0\le i,j\le m}$ is positive semidefinite for every $m$.
+
+\begin{theorem}\label{14:hankel}
+All the series specifying $B_\ell(g)$ converge absolutely. For each $g\ge0$,
+\begin{align*}
+ f(4g)&=\inf\{a+b:\mathcal H(aA+bA^+-B(g))\succeq0\}\\
+      &=\sup\{a+b:\mathcal H(B(g)-aA-bA^+)\succeq0\}.
+\end{align*}
+Either real or rational pairs $(a,b)$ give these values. At any one fixed matrix size the infimum is $-\infty$ and the supremum is $+\infty$.
+\end{theorem}
+
+\begin{proof}
+For a Poisson count $N$ of mean $1/s$, set
+\begin{equation*}
+ c_s(N)=\sqrt s\,e^{1-sN},\qquad
+ K_N=c_s(N)\sum_{i<j}\varepsilon_{ij}V_{ij},\qquad
+ F_s(g)=s\,\E\log\tau_N e^{gK_N}.
+\end{equation*}
+Use the trivial system at zero. We have
+\begin{equation*}
+ \|K_N\|_{\op}\le\tfrac32s^{-3/2}(sN)^2 e^{1-sN}
+               \le(6/e)s^{-3/2}<M_s .
+\end{equation*}
+When $|\Im z|<\pi/(4M_s)$, the real part of $\tau_N e^{zK_N}$ is at least $2^{-1/2}\tau_N e^{(\Re z)K_N}$. Its logarithm is analytic in the strip, and differentiation under expectation gives $|F_s'(z)|\le\sqrt2 sM_s<5s^{-1/2}$ by spectral calculus. The uniform bound and the value zero at the origin justify the integration of the logarithm itself.
+
+For the marked experiment take $N=1+L$ with $L$ Poisson of mean $1/s$. Keep $c_s(1+L)$, label the extra site $0$, and define
+\begin{equation*}
+ C_a(g,t)=\frac{\tau_N(e^{(g-t)K_N}\sigma_0^a e^{tK_N}\sigma_0^a)}
+                         {\tau_N e^{gK_N}}\quad(0\le t\le g).
+\end{equation*}
+Let $K_*$ be the sum of terms in $K_N$ incident to the extra site. Then
+\begin{equation*}
+ F_s'(g)=\tfrac12\E\langle K_*\rangle_{gK_N}
+        =-\tfrac18\E\sum_{a=1}^3\partial_t C_a(g,0).
+\end{equation*}
+For the first equality, summing incident parts over sites counts each bond twice and $s\E[N h(N)]=\E h(1+L)$ in the original experiment. For the second, the negative derivative sums the expectations of $K_N-\sigma_0^a K_N\sigma_0^a$. Each incident Pauli letter changes sign under two conjugations. All expectations in this identity are in the state of the same marked system.
+
+The incident expectation equals $\partial_h\log\tau_N e^{gK_N+hK_*}|_{h=0}$. Take another $2k-1$ derivatives in $g$ at zero. In the exponential series, a mixed derivative on a subset of the resulting positions gives exactly the symmetrization $T(B)$. The logarithm expansion groups the positions into blocks, with $(-1)^{|\pi|-1}(|\pi|-1)!$ accounting for block orders and the logarithmic denominator. A disconnected list contributes zero since introducing separate variables for its positions gives an additive logarithm across its components. The sign average keeps only even bond multiplicities, hence at most $k$ edges and $k$ additional vertices. It also kills odd total orders. Derivatives at each order are integrable by the uniform norm bound, which holds as well for the sum of the term norms. The subsets of $v$ additional sites contribute $(L)_v/v!$. With the factorial in $D_{kv}$, the remaining factor is
+\begin{equation*}
+ \E[(L)_v c_s(1+L)^{2k}]
+   =s^{k-v}\exp\left(2k-2ks(1+v)+(e^{-2ks}-1)/s\right)
+\end{equation*}
+by the Poisson generating function. Thus $[g^{2k-1}]F_s'(g)=a_k(s)$ and the even coefficients vanish.
+
+For example $D_{11}=3$ and $D_{21}=21-3\cdot3^2=-6$ by the single bond spectrum. For adjacent distinct bonds $U,V$ the normalized traces of $U^2V^2$ and $UVUV$ are $9,-3$ respectively by Pauli conjugation at the shared site. Their symmetrized trace is $5$, giving mixed cumulant $5-9=-4$. There are six orders when the root is the center, three for each other center because of the initial mark. Division by $2!$ yields $D_{22}=-24$.
+
+The map $w\mapsto\operatorname{arctanh}(w)/M_s$ sends the unit disk into the strip. Cauchy's estimate for the composed derivative gives $|d_j(s)|\le5s^{-1/2}$. Substitution of $w=\tanh(M_s x)$ and integration recover $F_s(g)$ from the sum in $B_\ell(g)$. The absolute sum is bounded after integration by
+\begin{equation*}
+ 5g\int_0^1s^{-1/2}\exp(-1/s^2+6g s^{-3/2})\dd s<\infty.
+\end{equation*}
+For $g>0$ the portion up to $\delta\le\min(1,(12g)^{-2})$ is bounded by $10g\sqrt\delta\,e^{-1/(2\delta^2)}$. On $s\ge\delta$ truncation after $J$ costs at most $5g\delta^{-1/2}q^{J+1}/(1-q)$ with $q=\tanh(3g\delta^{-3/2})$. In particular $B_\ell(g)$ is the moment of $F_s(g)$ against $e^{-1/s^2}\eta(s)^\ell\dd s$.
+
+We need the behavior of these profiles at $s=0$. Write $\lambda(x)=\sqrt x\,e^{1-x}\le\sqrt{e/2}$ and $u_n(g)=n^{-1}\E\log\tau_n e^{4g J_n}$. The same size bias gives
+\begin{equation*}
+ F_s(g)=\E_L u_{1+L}\big(g\lambda(s(1+L))\big).
+\end{equation*}
+A uniform Lipschitz bound follows by diagonalizing one axis at a time. In each basis the $2^n$ entries of that component of $4J_n$ are centered sign sums with squared coefficient sum at most $n/2$. By the exponential moment bound, the expectation of their maximum absolute value is at most $\sqrt{n(n+1)\log2}$, optimizing the bound $(n+1)\log(2)/t+nt/4$. Thus $u_n$ has Lipschitz constant at most $3\sqrt{2\log2}$, and $F_s$ has constant at most $3\sqrt{e\log2}<5$. The functions are convex, nondecreasing for $g\ge0$ and vanish at zero by tracelessness and convexity of the logarithmic trace. As $s\downarrow0$, $1+L$ tends to infinity and $s(1+L)$ tends to one in probability. Lemma~\ref{14:sign} gives
+\begin{equation*}
+ F_0(g):=\lim_{s\downarrow0}F_s(g)=f(4g).
+\end{equation*}
+The convergence is locally uniform by the common Lipschitz bound. Continuity for $s>0$ follows by locally uniform convergence of the Poisson series.
+
+One further bound will be useful. Condition on all signs except one. Integrate the derivative of the thermal mean of $V_{ij}$ from sign $-1$ to $1$ and divide by two. The Duhamel variance is at most $9$ by \eqref{02:kubo} and \eqref{02:convex}, so $\E[\varepsilon_{ij}\langle V_{ij}\rangle\mid N]\le9g c_s(N)$. Thus
+\begin{equation*}
+ 0\le F_s'(g)\le 9g s\,\E\left[\binom N2 c_s(N)^2\right]
+       =\tfrac92 g\eta(s),\qquad 0\le F_s(g)\le\tfrac94g^2.
+\end{equation*}
+The second bound extends to $s=0$ by continuity.
+
+The upper Hankel test now reads
+\begin{equation*}
+ \int_0^1 e^{-1/s^2}\big(a+b\eta(s)-F_s(g)\big)P(\eta(s))^2\dd s\ge0
+\end{equation*}
+for all polynomials $P$. Since $\eta$ is a homeomorphism onto its image, uniform approximation of continuous bumps makes this equivalent to $a+b\eta(s)\ge F_s(g)$ everywhere, including $s=0$ by continuity. Conversely $F_0(g)+\eps+C(1-\eta)$ dominates the curve near $\eta=1$ for any $C\ge0$, and hence everywhere for $C$ large. This proves the infimum formula. Use $F_0(g)-\eps-C(1-\eta)$ for the supremum. Additional arbitrarily small vertical slack permits rational coefficients. For each fixed truncation the matrix for $A-A^+$ is positive definite since $1-\eta(s)>0$ on $(0,1]$. Thus an arbitrarily large multiple of $1-\eta$ with the appropriate sign can enforce the truncated test at any prescribed endpoint value.
+\end{proof}
+
+\subsection{The quadratic coefficient selects the endpoint}
+Consider pairs $(c,u)$ with $0\le c\le1$ and $u$ convex nondecreasing, vanishing at zero and $5$-Lipschitz on $[0,\infty)$. The argument below works unchanged with any larger Lipschitz bound. For all finite lists of nonnegative rational $g_i$ and rational coefficients $a,b,q_i$ impose
+\begin{equation*}
+ \mathcal H\Big(aA+bA^++\sum_i q_i B(g_i)\Big)\succeq0
+ \quad\Longrightarrow\quad a+bc+\sum_i q_i u(g_i)\ge0.
+\end{equation*}
+These conditions define a compact convex set in the topology of local uniform convergence. Its exact description is
+\begin{equation*}
+ \left\{\left(\int\eta\,\mathrm d\pi,\ \int F_s\,\pi(\mathrm d s)\right):
+                       \pi\text{ a probability on }[0,1]\right\}.
+\end{equation*}
+Indeed the displayed set is compact and convex by continuity of the profiles and weak compactness of probabilities. All its points satisfy the constraints by the polynomial bump argument. Any point outside can be separated already on a finite list of rational evaluations and the $c$ coordinate, since otherwise compactness would give a representing measure matching all rational evaluations, hence the entire curve. Strict separation in this projection survives rational approximation and gives a violated constraint.
+
+The face $c=1$ forces $\pi=\delta_0$, and so selects the single curve $f(4g)$. Moreover every curve in a pair satisfies
+\begin{equation*}
+ u(g)=\tfrac34 c g^2+o(g^2)\qquad(g\downarrow0).
+\end{equation*}
+For $s>0$ this follows from $a_1(s)=3\eta(s)/2$. For $s=0$ use Propositions~\ref{07:criterion} and~\ref{07:analytic} at the origin. There $r(0)=1$, the linear term of $\log Z(b)$ is $\tfrac32\int b$ by \eqref{07:grad}, and the penalty subtracts $\tfrac34 g^2\|r(g)\|_2^2$. The quadratic bound in the proof of Theorem~\ref{14:hankel} permits integration over $\pi$.
+
+Every extreme point is one of $(\eta(s),F_s)$, since conditioning a nonconstant $\eta$ on either side of a suitable threshold gives a nontrivial convex decomposition. Among these extreme points the selected curve alone loses analyticity at a positive coupling. This follows from the strip at each $s>0$ and Theorem~\ref{07:transition} at $s=0$. The analytic distinction plays no role in the Hankel tests. They use continuity at diverging Poisson intensity, which explains why accurate values of a finite number of entries leave both optimizations unbounded.
+

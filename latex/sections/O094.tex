@@ -1,0 +1,426 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Tree states and erasure codes]{A variational formula for the Heisenberg glass using tree states and quantum erasure codes}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O094}\par\smallskip
+{\raggedright\Large\bfseries A variational formula for the Heisenberg glass using tree states and quantum erasure codes\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We define a capacity of invariant states on the signed regular tree by finite permutation models. A code realizing a state must conceal its logical information from every set of a prescribed positive fraction of the sites. The rate loss from this requirement tends to zero with the fraction, uniformly in the state and degree. At fixed degree the capacity plus the signed edge energy gives the upper limiting pressure of a random permutation graph, even when the optimizing states must satisfy local Gibbs identities. The dense pressure follows by the cut comparison of a related section. Assuming dense convergence, one may even require a common rate and energy on every sufficiently well-mixed simple regular graph of high degree. Both descriptions still require finite codes of unbounded size.
+\par\endgroup\smallskip
+
+
+\section{The state space and capacity}
+Let $d=2r$ with $r\ge1$. Take the Cayley tree of the free group $\mathbb F_r$ on generators $a_1,\ldots,a_r$, with the edges from $x$ to $xa_j$ carrying signs $\epsilon_{x,j}\in\{-1,1\}$. There is one qubit at each vertex. Write $o$ for the identity, $\Sop=\boldsymbol\sigma/2$ for the spin, and $V_{xy}=\Sop_x\cdot\Sop_y$ for distinct vertices. Set $V_{xx}=0$. A mark consists of a signing and a state $\omega$, meaning consistent density matrices on all finite sets. Let $\mu$ be a probability law of marks, invariant by left translation and with independent uniform signs as its signing marginal. We allow dependence of the state on the signs. Define
+\begin{equation}\label{eq:u}
+ u_d(\mu)=\frac1{\sqrt d}\sum_{j=1}^r\int\epsilon_{o,j}\,\omega(V_{o,a_j})\,\dd\mu.
+\end{equation}
+The space of such laws is compact for weak convergence on every finite ball by diagonal extraction.
+
+Here is the finite approximation condition used in the formula. On a finite nonempty set $X$ choose $r$ independent uniform permutations and give the directed generator edges independent fair signs. Call this a random model. Write $n=|X|$, so that a vertex $v$ determines a right action map $x\mapsto v x$ from the free group to $X$. Given a density matrix $\rho$ on the $n$ qubits and a radius $R\ge1$, take the empirical law over $v$ of the signs internal to the tree ball $B_R(o)$ and the reduced density of $\rho$ pulled back to that ball. At a root where the action map is not injective on the ball, record a cemetery symbol instead. Denote this empirical law by $\Pi_R(\rho)$, keeping the model implicit, and the radius-$R$ restriction of $\mu$ by $\mu_R$. On ball marks use the trace distance $\frac12\|\cdot\|_1$ for equal signings and distance one for different signings or the cemetery symbol versus a genuine mark. Write $W$ for the associated Wasserstein distance with cost this metric.
+
+For $0<\delta<1/2$ a code is a nonzero subspace with orthogonal projection $P$ satisfying
+\begin{equation}\label{eq:code}
+ PAP=c_A P\quad\text{for every operator supported on at most $\lfloor\delta n\rfloor$ sites}.
+\end{equation}
+Equivalently every unit vector of the code has the same density matrix on each of these sets, by polarization. This is the exact erasure correction condition for these sets. Write $\rho_P=P/\rk P$.
+
+Define the set $\cC_d(\delta)$ of pairs $(\mu,s)$, $0\le s\le\log2$, by the following requirement. For every integer $R\ge1$ and every $\eta>0$ there is a finite set $X$ such that with probability at least $1-\eta$ its random model admits a code as in \eqref{eq:code} with
+\begin{equation}\label{eq:model}
+ W(\Pi_R(\rho_P),\mu_R)\le\eta,\qquad
+ \log\rk P\ge n(s-\eta).
+\end{equation}
+The code may depend on the model. The set $X$ is a witness for the specified tolerance. No sequence of graphs is fixed. In particular injectivity on one ball forces $n\ge |B_R(o)|$ when $\eta<1$. Define
+\begin{equation}\label{eq:C}
+ \cC_d=\overline{\bigcup_{0<\delta<1/2}\cC_d(\delta)} .
+\end{equation}
+This is a tree-state version of a sofic entropy region. Both the law and the rate are optimized. The definition uses only finite codes, local states and random permutations. It contains neither a temperature nor a Hamiltonian.
+
+\section{Pressure formula}
+For the random model define
+\begin{equation}\label{eq:pressure}
+ H_X=\frac1{\sqrt d}\sum_{v\in X}\sum_{j=1}^r
+           \epsilon_{v,j} V_{v,va_j},\qquad
+ p_{d,n}(\beta)=\frac1n\E\log\Tr e^{\beta H_X}.
+\end{equation}
+For the fully connected system set
+\[
+ p_n(\beta)=\frac1n\E\log\Tr\exp\left(\frac{\beta}{\sqrt n}
+            \sum_{i<j} g_{ij}V_{ij}\right),\qquad p^+(\beta)=\limsup_n p_n(\beta),
+\]
+where the $g_{ij}$ are independent standard normals. Let $\cG_d(\beta)$ consist of laws supported on states obeying the linear Gibbs identities \eqref{eq:cuttest} below for their signing. For $\beta\ge0$ define
+\[
+ Q_d(\beta)=\max_{(\mu,s)\in\cC_d}\{s+\beta u_d(\mu)\}.
+\]
+\begin{theorem}\label{th:main}
+For every $d=2r$ and $\beta\ge0$,
+\begin{equation}\label{eq:main}
+ Q_d(\beta)=
+ \max_{\substack{(\mu,s)\in\cC_d\\ \mu\in\cG_d(\beta)}}\{s+\beta u_d(\mu)\}
+ =\limsup_n p_{d,n}(\beta).
+\end{equation}
+In either maximum replacing $\cC_d$ by $\cC_d(\delta)$ lowers the value by at most
+\begin{equation}\label{eq:loss}
+ b(\delta)=2\big(h_2(\delta)+\delta\log3\big),\qquad
+ h_2(x)=-x\log x-(1-x)\log(1-x).
+\end{equation}
+Using the cut comparison of \textup{[\BookPlace{O095}{O095}]}, for positive constants $c_\beta,C_\beta$,
+\begin{equation}\label{eq:dense}
+ |Q_d(\beta)-p^+(\beta)|\le C_\beta d^{-c_\beta}+100\beta^4/d.
+\end{equation}
+\end{theorem}
+
+For a single variational principle define the closed subset of the plane
+\begin{equation}\label{eq:region}
+ \cA=\bigcap_{D\ge1}\overline{\bigcup_{2r\ge D}
+ \{(u_{2r}(\mu),s):(\mu,s)\in\cC_{2r}\}} .
+\end{equation}
+Then
+\begin{equation}\label{eq:single}
+ \boxed{\displaystyle p^+(\beta)=\max_{(u,s)\in\cA}(s+\beta u).}
+\end{equation}
+Indeed $u_d$ is bounded uniformly on the feasible sets, as proved below, so the decreasing compact sets in \eqref{eq:region} give the limit of the maxima. Under the convergence theorem, $p^+$ is the thermodynamic pressure. The maximal ground energy per site is $\max_{\cA} u$ since $0\le s\le\log2$.
+
+The formula is free of a prescribed system size or an asymptotic choice of disorder realizations. Its constraint is global. A local consistency check on finitely many tree densities does not certify the existence of the codes in \eqref{eq:model}. No algorithm to evaluate the capacity with certified two-sided errors follows here. A second formula in Section~\ref{sec:robust} uses a universal quantifier over graphs in place of the accumulation set in \eqref{eq:region}.
+
+\section{From a bound on the largest eigenvalue to codes}
+Let $\cM_d$ be defined by the same requirements as $\cC_d(\delta)$, with an arbitrary density matrix $\rho$ in place of $\rho_P$ and $-\log\|\rho\|_{\op}$ in place of $\log\rk P$. In particular $\cM_d$ is closed by the triangle inequality with a small reduction of tolerance.
+
+\begin{theorem}\label{th:codes}
+For every $\delta\in(0,1/2)$,
+\[
+ (\mu,s)\in\cM_d\quad\Longrightarrow\quad
+ (\mu,\max(0,s-b(\delta)))\in\cC_d(\delta).
+\]
+Consequently $\cM_d=\cC_d$.
+\end{theorem}
+
+First we need two elementary subspace facts.
+\begin{lemma}\label{le:sub}
+Suppose $\rho$ is a density matrix on $n$ qubits with $D=1/\|\rho\|_{\op}\ge \exp(n^{1/2})$. Given at most $C n$ Hermitian contractions $A$ and fixed $\tau>0$, for all sufficiently large $n$ there is a subspace of dimension at least $c_\tau D$ on which every unit vector $x$ satisfies
+\[
+ |\av{x,Ax}-\Tr\rho A|\le\tau
+\]
+for all the listed operators. The threshold may depend on $C,\tau$.
+\end{lemma}
+\begin{proof}
+Let $T=\rho^{1/2}G$ where $G$ has $k=\lfloor c D\rfloor$ columns of independent standard complex Gaussian entries of variance one. For a fixed unit $z$ the centered quadratic form $z^*T^*ATz-\Tr\rho A$ has the law of
+$\sum_i \lambda_i(|g_i|^2-1)$, with $\lambda_i$ the eigenvalues of $\rho^{1/2}A\rho^{1/2}$. Here $\max|\lambda_i|\le1/D$ and $\sum|\lambda_i|\le1$ by Schatten H\"older. The exponential moment of $|g_i|^2$ is $(1-t)^{-1}$ for $t<1$. Thus for $|t|\le D/2$ the centered log moment is at most $2t^2/D$. For $0<\alpha<1$ the two-sided tail at $\alpha$ is at most $2e^{-c_0\alpha^2D}$ for an absolute $c_0>0$. Take a $1/4$-net of the unit sphere in $\mathbb C^k$ of size at most $9^{2k}$ by volume comparison. Include $I$ in the list and take $c$ small enough relative to $\alpha^2$. The union bound gives a realization with $\|T^*AT-(\Tr\rho A)I\|_{\op}\le2\alpha$ for every listed operator, since testing on the net loses at most a factor two. The test for $I$ makes $T$ injective. Dividing by $\|Tz\|^2$ on the range of $T$ proves the claim for sufficiently small $\alpha$.
+\end{proof}
+
+\begin{lemma}\label{le:compress}
+Let $L$ be a $D$-dimensional complex subspace and $A_1=I,A_2,\ldots,A_m$ Hermitian. There is a subspace of $L$ of dimension at least $D/m^2$ on which all compressions are scalar.
+\end{lemma}
+\begin{proof}
+Greedily choose $\ell=\lceil D/m\rceil$ unit vectors in $L$, each orthogonal to the images of the earlier ones by all $m$ operators. There are at most $m(j-1)<D$ constraints at step $j$. The vectors are orthonormal and all off-diagonal matrix entries vanish. Write $x_i\in\R^{m-1}$ for the diagonal entries of $A_2,\ldots,A_m$ at vector $i$.
+
+We include the elementary convex-geometric step. For $q=\lceil\ell/m\rceil\ge2$ take the first $(q-1)m+1$ of the $x_i$. Choose vertices $u_1,\ldots,u_q$ of a simplex in $\R^{q-1}$ centered at zero. Each set $\{u_j\otimes(x_i,1):1\le j\le q\}$ has zero in its convex hull. Select one point per set so that the distance of the convex hull of the selected points to zero is smallest. If its nearest point $y$ is nonzero, it belongs to the face in the supporting hyperplane $\av{y,z}=\|y\|^2$. By eliminating affine dependences in a convex representation, at most $(q-1)m$ of the selected points suffice to represent $y$. In the unused set choose a point with nonpositive inner product against $y$. Swapping the selection there permits a short step from $y$ toward this new point, contradicting minimality. Hence zero is attained. Group the coefficients of a convex representation of zero by the simplex vertex. Since the only linear dependence of the $u_j$ is proportional to their sum, the groups have equal total weight $1/q$ and the same normalized barycenter in the $x_i$ coordinates. For $q=1$ the conclusion is immediate.
+
+In each group take the linear combination of the original vectors with coefficients the square roots of the normalized weights. These $q$ combinations are orthonormal by disjoint supports. Their diagonal entries agree for each operator and their cross entries vanish. Finally $q\ge D/m^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:codes}]
+Take models witnessing $(\mu,s)\in\cM_d$ at increasing radii and decreasing tolerances. Their sizes diverge. At any fixed smaller radius the empirical law still approximates the target. Indeed the fraction of cemetery roots is at most the original tolerance, and on good roots restriction contracts trace distance.
+
+One may ensure a large $D$ even for $s=0$. Adjoin $k=\lceil n^{2/3}\rceil$ tracial qubits. Extend each permutation uniformly by inserting each new vertex either as a singleton cycle or immediately after one of the current vertices, all positions equally likely. Deleting in reverse order gives a bijection proving uniformity. Keep the old signs on old outgoing slots and sample new signs independently. The enlarged model is therefore uniform. Only $O_r(k)$ edges are changed, affecting a vanishing fraction of fixed-radius balls. The tensor product density has $D$ multiplied by $2^k$ and its normalized log $D$ changes by $o(1)$.
+
+For any desired fixed radius apply Lemma~\ref{le:sub} to all Pauli strings on the corresponding balls, at most a constant times the enlarged size $n'$ in number. With $\tau$ sufficiently small, every unit vector of the resulting subspace approximates the prescribed marginals in trace distance, by the Pauli expansion on the bounded number of qubits in a ball. Now apply Lemma~\ref{le:compress} to all Pauli strings of weight at most $\lfloor\delta n'\rfloor$, including the identity. Their number satisfies
+\[
+ m=\sum_{j\le\delta n'}\binom{n'}j3^j
+ \le \exp\{n'(h_2(\delta)+\delta\log3)\}.
+\]
+The subspace thus obtained satisfies \eqref{eq:code} and has log dimension per site at least $s-b(\delta)-o(1)$, and always at least zero. The uniform projection state also approximates the desired marginals by convexity. Since the construction succeeds for every good original model and every extension, the probability requirement holds on the enlarged random model. This proves the implication. Conversely a uniform projection state has $D=\rk P$, so closure and $\delta\downarrow0$ give equality.
+\end{proof}
+
+\section{Local Gibbs identities inside an energy strip}
+For a signed tree or finite signed graph put $K=\beta H$, using the interaction \eqref{eq:pressure}. For any finite vertex set $A$ let $B$ be minus the terms of $K$ crossing from $A$ to its complement. Write $\omega_A^0$ for the normalized Gibbs state with the internal terms of $A$ alone. We recall the local perturbation identity of quantum belief propagation \textup{[\BookPlace{O048}{O048}]}, \cite{H}. For a Hermitian perturbation $B$ of bounded support put
+\[
+ \Phi_L(B)=\int_\R \gamma(t)e^{itL}Be^{-itL}\,\dd t,
+ \qquad
+ \gamma(t)=\frac4\pi\sum_{\substack{j\ge1\\j\ {\rm odd}}}
+                         \frac{e^{-\pi j|t|}}j .
+\]
+Define $O=O_K(B)$ by the solution at $s=1$ of
+\[
+ O'(s)=\tfrac12\Phi_{K+sB}(B)O(s),\qquad O(0)=I.
+\]
+The even probability density $\gamma$ has Fourier transform $2\tanh(w/2)/w$. The arithmetic mean of two exponential weights times this multiplier at the difference of their logarithms equals their logarithmic mean. Differentiating in an eigenbasis of $K+sB$ therefore gives
+\[
+ e^{K+B}=Oe^KO^*,\qquad
+ \|O\|_{\op},\ \|O^{-1}\|_{\op}\le e^{\|B\|_{\op}/2}.
+\]
+For fixed strength, degree and initial support, $O$ is a uniform norm limit of operators computed on fixed neighborhoods. For completeness, if total incident norm is at most $J$, the order-$m$ term of the nested commutator expansion of $e^{itL}Xe^{-itL}$ for an $h$-site operator costs at most
+$\|X\|_{\op}(2J|t|)^m\binom{h+m-1}m$.
+This is because each commutation increases support size by at most one. For $|t|<1/(4J+1)$ truncate the series on a fixed neighborhood. For a bounded time interval iterate those short steps, preserving earlier errors by unitary conjugation. Truncating the integrable time tail and using stability of the differential equation proves the assertion. These facts, including the Fourier identity, are detailed in \textup{[\BookPlace{O048-s4}{O048}, Section 4]}. On an infinite tree all operators here are defined by this local limit.
+
+The cut identities defining $\cG_d(\beta)$ require almost surely, for every finite $A$, every $X$ on $A$ and every local $Y$ outside $A$,
+\begin{equation}\label{eq:cuttest}
+ \omega\big(O^*(X-\omega_A^0(X)I)Y O\big)=0.
+\end{equation}
+In finite volume they hold in $\rho=e^K/\Tr e^K$ by factorization after the cut. There is a countable determining list, taking Pauli strings and finite vertex addresses. Uniform locality implies that these are continuous tests of tree marks.
+
+\begin{lemma}\label{le:strip}
+Fix the degree, temperature, and a finite list of cut tests at a root. On any sequence of finite signed graphs as in \eqref{eq:pressure} with $n\to\infty$, there is a spectral interval of $K$ of width $\sqrt n$ with spectral projection $P$ such that
+\begin{align}
+ w=\Tr\rho P&\ge n^{-2},\qquad \theta=\rho P/w,\label{eq:mass}\\
+ -\log\|\theta\|_{\op}+\Tr\theta K&\ge \log\Tr e^K-\sqrt n-2\log n.\label{eq:cost}
+\end{align}
+For every listed test the average over roots of its absolute deficit in $\theta$ tends to zero, omitting roots where the test's addresses are ambiguous. The error tends to zero uniformly in the signed graph for the fixed list.
+\end{lemma}
+\begin{proof}
+Partition the real line into half-open strips of width $L=\sqrt n$ by a shift uniform on $[0,L)$. Let $P_b$ be the corresponding projections. For arbitrary $|c_b|\le1$ put $f=\sum_b c_bP_b$. For a local unitary $U$ we have
+\begin{equation}\label{eq:comm}
+ \E_{\rm shift}\sup_{c}\|\rho^{1/2}[f,U]\|_{\rm HS}^2
+ \le \frac4L\|[K,U]\|_{\op}.
+\end{equation}
+Indeed in an eigenbasis of $K$ the squared norm is bounded by
+$4\sum_{i,j}p_i|U_{ij}|^2\one_{\{i,j\ {\rm in\ different\ strips}\}}$
+with $p_i$ the eigenvalues of $\rho$. The crossing probability is at most $|K_i-K_j|/L$ for eigenvalues $K_i,K_j$. Cauchy--Schwarz gives \eqref{eq:comm}. For support of fixed size the commutator is uniformly bounded by the total incident strength times two.
+
+At a given root abbreviate $W=(X-\omega_A^0(X)I)Y$ for a test with contractions. Approximate $O$ by $O_R$ to precision $\alpha$ on a fixed finite set $D$ containing $A$ and the supports of $O_R,W$. Twirl $f$ off $D$ by setting
+\[
+ f_0=4^{-|D|}\sum_{U\ {\rm Pauli\ on}\ D} U f U^*.
+\]
+This is a contraction supported outside $D$. Since $f-U f U^*=[f,U]U^*$, Cauchy--Schwarz and \eqref{eq:comm} imply
+\[
+ \E_{\rm shift}\sup_c
+ \big|\Tr\rho(f-f_0)O^* W O\big|\le C_D L^{-1/2}.
+\]
+For the term with $f_0$ replace $O$ by $O_R$, move $f_0$ inside next to $Y$, and return to $O$. The cost is at most $C\alpha$. The resulting trace vanishes by the finite Gibbs identity applied to $Yf_0$, an exterior operator. Taking the supremum over $c$ gives
+\begin{equation}\label{eq:deficit}
+ \E_{\rm shift}\sum_b\big|\Tr\rho P_b O^*W O\big|
+ \le C\alpha+C_D L^{-1/2}.
+\end{equation}
+First send $n$ to infinity and then $\alpha$ to zero. The same estimate applies to an average over all eligible roots and the fixed list of tests. Equivalently, if the strip is sampled with its Gibbs probability, the mean total absolute deficit in the normalized strip state goes to zero.
+
+The spectrum lies in an interval of length $O_{d,\beta}(n)$, so the total mass of strips of weight below $n^{-2}$ tends to zero. Some shift and strip therefore satisfy \eqref{eq:mass} and all the deficit assertions. On this strip $-\log\|\theta\|_{\op}=\log\Tr e^K+\log w-\max_{i\in b}K_i$. Its average energy is within $L$ of the maximum, proving \eqref{eq:cost}.
+\end{proof}
+
+\section{Lifting the tree formula in both directions}
+We use a simple concentration observation about the random permutation model. Changing one sign or transposing two images of one permutation is called an edit. If a real function $F$ changes by at most $b$ under an edit, then
+\begin{equation}\label{eq:azuma}
+ \Pr(|F-\E F|\ge t)\le2\exp\big(-t^2/(4rnb^2)\big).
+\end{equation}
+Indeed expose signs and permutation entries sequentially and couple two possible completions of a permutation by exchanging two images. The bounded-increment martingale inequality gives the estimate. In particular $n^{-1}\log\Tr e^K$ concentrates at fixed $d,\beta$, since $b\le C\beta/(n\sqrt d)$. The log trace is Lipschitz in the operator norm by the finite-dimensional Gibbs variational principle. Also, if an event has probability at least $c>0$, its edit distance function is one-Lipschitz and zero on that event. By \eqref{eq:azuma} its expectation is at most $C_{r,c}\sqrt n$. With probability tending to one there is a model in the event at distance at most $n^{3/4}$.
+
+One edit can change the empirical radius-$R$ law for a fixed density matrix by at most $C_{R,d}/n$ in $W$. Indeed only roots within a fixed distance of the changed edges can be affected. These facts allow the probability of a common local approximation event to be increased from a fixed positive number to a number tending to one, without changing the state on the labelled qubits and with a vanishing tolerance cost at fixed $R$.
+
+\begin{proof}[Proof of \eqref{eq:main}]
+Take any $(\mu,s)\in\cM_d$ and models witnessing its conditions at growing radii with tolerances tending to zero. Along these sizes the normalized energy in the witnessing $\rho$ tends to $u_d(\mu)$ on the good event. The energy is a bounded local function at fixed $d$, and any edges at cemetery roots contribute a vanishing error. The von Neumann entropy $S(\rho)=-\Tr\rho\log\rho$ is at least $-\log\|\rho\|_{\op}$. Hence on this event
+\[
+ \frac1n\log\Tr e^K\ge \frac1n\big(S(\rho)+\Tr\rho K\big)
+             \ge s+\beta u_d(\mu)-o(1).
+\]
+Outside it the pressure is bounded in absolute value by a constant at fixed $d,\beta$. Taking expectations shows $s+\beta u_d(\mu)\le\limsup_n p_{d,n}(\beta)$.
+
+For the converse, choose for this proof sizes approaching the upper limit, denoted $p_*$. For every fixed radius, in the random permutation model the fraction of cemetery roots tends to zero in probability, and the empirical sign law tends to the independent signing on the tree. To see this, explore a fixed finite ball by revealing images and preimages of the permutations. Each new exposure can hit a previously exposed vertex with probability $O_{d,R}(1/n)$, apart from forced backtracking. The same argument for two independent uniform roots gives the second moment assertion. The resulting empirical sign patterns are independent on disjoint balls. By \eqref{eq:azuma} the normalized log trace tends to $p_*$ in probability.
+
+On each model choose a strip state $\theta$ according to Lemma~\ref{le:strip} for a list of tests growing sufficiently slowly to exhaust the countable family. Put $s_n=-n^{-1}\log\|\theta\|_{\op}$. The lemma and the Gibbs variational inequality give
+\begin{equation}\label{eq:equality}
+ s_n+\frac1n\Tr\theta K=p_*+o_{\Pr}(1).
+\end{equation}
+We explain the extraction since it is crucial for the probability requirement in \eqref{eq:model}. Consider the random tuple
+\[
+ \big(s_n,\Pi_1(\theta),\Pi_2(\theta),\ldots\big).
+\]
+Its ambient space is a countable product of compact metric spaces, including the cemetery symbols. Its laws have a weakly convergent subsequence. The limiting law is supported on tuples $(s,\mu_1,\mu_2,\ldots)$ with consistent ball laws and the required independent signing marginal, since the cemetery mass vanishes and ordinary restrictions agree on good roots. Such a tuple yields a law $\mu$ on consistent density matrices and signs by the extension theorem for a countable projective system. This law is invariant under translation, since moving the root by any generator permutes the finite root set and restriction from the next larger ball suffices away from cemetery roots. By the absolute deficit estimates and uniform locality, almost surely $\mu$ satisfies \eqref{eq:cuttest}. More explicitly, approximate each cut operator on a fixed large ball before taking the limit and then let the uniform approximation error decrease to zero. The limit of \eqref{eq:equality} is $s+\beta u_d(\mu)=p_*$. All these conditions form a closed set, so hold throughout the support of the limiting law.
+
+Choose a point of this support. For any fixed $R,\eta>0$, the probability of $|s_n-s|<\eta/2$ and $W(\Pi_R(\theta),\mu_R)<\eta/2$ is bounded below by a positive number along the extracted subsequence. By the edit-distance observation, with probability tending to one a random model is within $n^{3/4}$ edits of one satisfying both conditions. On this nearby model use the very same density matrix as on its good neighbor. The rate is unchanged and the radius-$R$ error increases by $o(1)$. For large enough size this proves the required witness in $\cM_d$. Thus $(\mu,s)\in\cM_d=\cC_d$ and $\mu\in\cG_d(\beta)$. This proves equality of the maxima. Each $\cC_d(\delta)$ is closed by reducing the tolerances in the definition. Theorem~\ref{th:codes} with the same $\mu$ proves the rate loss assertion even with the Gibbs constraint.
+\end{proof}
+
+\section{Transfer to the complete graph}
+\begin{proof}[Proof of \eqref{eq:dense} and \eqref{eq:single}]
+Let $A$ be the sum of the permutation matrices and their transposes, counting loops twice. Write $W=A/d$ and $P_n=\one\one^{\mathsf T}/n$. Both have row sums one and $\E W=P_n$. For the sign cut norm,
+\[
+ \|W-P_n\|_{\rm cut}=\frac1n
+ \max_{x,y\in\{-1,1\}^n}|x^{\mathsf T}(W-P_n)y|,
+ \qquad \E\|W-P_n\|_{\rm cut}\le C/\sqrt d .
+\]
+Indeed an image transposition changes $x^{\mathsf T}Ay$ by at most eight, so \eqref{eq:azuma} and a union bound over $4^n$ sign pairs yield the estimate by integration.
+
+Replacing the signs on the generator edges by independent Gaussians costs at most $100\beta^4/d$ in expected normalized log trace. For a Hermitian direction $V$, the fourth derivative of the log trace along $V$ is bounded by $26\|V\|_{\op}^4$ in absolute value, by differentiating the logarithm and applying Schatten H\"older to the ordered trace derivatives. Taylor expansion through order three matches the two laws, and summing the fourth-order costs over $rn$ terms proves the bound. The resulting Gaussian variances sum to $W_{ij}$ on each unordered pair. Apply the cut comparison of \textup{[\BookPlace{O095-t2.1}{O095}, Theorem 2.1]} conditionally on the graph, then use concavity of the exponent there. This gives the claimed bound uniformly in $n$, hence \eqref{eq:dense}.
+
+Finally the signed model has the same law under $H_X\mapsto-H_X$. Applying the upper-bound part of \eqref{eq:main} at unit coefficient to both signs shows $s+|u_d(\mu)|\le Q_d(1)$ for every feasible pair. The right side is uniformly bounded in $d$ by \eqref{eq:dense} and finiteness of $p^+(1)$. The latter also follows directly by successive Golden--Thompson bounds and Gaussian averaging, since each pair term has squared norm at most $1/n$ including its deterministic scale. The compactness argument following \eqref{eq:single} now applies.
+\end{proof}
+
+\section{Uniform realization with no preferred graph family}\label{sec:robust}
+With the dense convergence input, a stronger form of \eqref{eq:single} is possible. It has a single universal condition on finite codes. There is no choice of a subsequence even within the feasibility condition.
+
+For a finite simple regular graph $G$ of positive degree $d$ on $n$ vertices define
+\[
+ \lambda(G)=\frac1d+\left\|\frac{A_G}{d}-P_n\right\|_{\rm cut}.
+\]
+Give its undirected edges independent uniform signs. For an erasure code with projection $P$ record the statistic
+\[
+ U(G,\epsilon,P)=\frac1{n\sqrt d}\sum_{\{x,y\}\in G}
+                     \epsilon_{xy}\Tr(\rho_P V_{xy}).
+\]
+If the distance requirement covers two sites this value is shared by every unit vector in the code. Let $\cB$ consist of pairs $(u,s)\in\R\times[0,\log2]$ with the following property. For every $\eta>0$ there are $\delta>0$ and $\alpha>0$ such that for \emph{every} finite simple regular graph $G$ with $\lambda(G)<\alpha$, at least a fraction $1-\eta$ of its signings admit a code satisfying \eqref{eq:code} and
+\begin{equation}\label{eq:robustcode}
+ |U(G,\epsilon,P)-u|\le\eta,\qquad \log\rk P\ge n(s-\eta).
+\end{equation}
+Here one may always decrease $\alpha$ so that $\lfloor\delta n\rfloor\ge2$, since $n\ge d+1$. The graph test is nonvacuous for any $\alpha$, as seen from complete graphs. Neither the target pair nor the tolerated erasure fraction depends on which eligible graph is tested.
+
+\begin{theorem}\label{th:robust}
+Assume the pointwise existence of $p(\beta)=\lim_n p_n(\beta)$ on $[0,\infty)$ and the cut comparison of \textup{[\BookPlace{O095}{O095}]}. Then $\cB$ is compact and
+\[
+ \boxed{\displaystyle p(\beta)=\max_{(u,s)\in\cB}(s+\beta u)\qquad(\beta\ge0).}
+\]
+At every positive differentiability point, the pair $(p'(\beta),p(\beta)-\beta p'(\beta))$ belongs to $\cB$. At a positive corner both pairs obtained from the one-sided derivatives belong to $\cB$.
+\end{theorem}
+
+\begin{proof}
+Write $H_G=d^{-1/2}\sum_{\{x,y\}\in G}\epsilon_{xy}V_{xy}$ and $F_G(t)=n^{-1}\log\Tr e^{tH_G}$. For each fixed $t\ge0$,
+\[
+ |\E F_G(t)-p(t)|\le
+ C_t\lambda(G)^{c_t}+100t^4/d+|p_n(t)-p(t)|.
+\]
+This follows from the same replacement and cut estimates used above. Changing one sign changes $F_G(t)$ by at most $2t/(n\sqrt d)$. The bounded-difference inequality over the $nd/2$ signs implies that $F_G(t)$ tends in probability to $p(t)$ uniformly as $\lambda(G)$ tends to zero. This conclusion holds simultaneously for any fixed finite list of temperatures. The convergence assumption gives no effective threshold for $\lambda(G)$.
+
+For any pair in $\cB$ the projection state in \eqref{eq:robustcode} is a trial state for $F_G(\beta)$. Its entropy is exactly $\log\rk P$. Taking arbitrarily small tolerances and using the concentration statement gives $s+\beta u\le p(\beta)$. Applying the same argument to $-H_G$ at unit coefficient bounds $s+|u|$ by $p(1)$. Thus $\cB$ is bounded and is closed by decreasing the tolerance in its definition.
+
+Now fix $\beta>0$ where $p$ is differentiable, $u=p'(\beta)$ and $s=p(\beta)-\beta u$. The entropy bound $0\le s\le\log2$ follows by taking limits of $p_n(\beta)-\beta p'_n(\beta)$, which are expected normalized Gibbs entropies. Derivative convergence follows from the two secant inequalities for convex functions. Fix a small window $w>0$ and take $h\in(0,\beta)$ so that both secants at $\beta\pm h$ are within $w/4$ of $u$. With probability tending to one uniformly as $\lambda(G)\to0$, the two corresponding secants of $F_G$ are within $w/2$ of $u$ and $|F_G(\beta)-p(\beta)|\le w$. In the Gibbs spectral law at $\beta$, exponential Markov bounds give
+\[
+ \Pr_{\beta,G}\big(|H_G/n-u|>w\big)\le 2e^{-nhw/2}.
+\]
+For instance the upper tail is at most
+$\exp\{n(F_G(\beta+h)-F_G(\beta)-h(u+w))\}$.
+Therefore the spectral subspace for $[n(u-w),n(u+w)]$ has dimension $D$ with
+\[
+ \frac1n\log D\ge F_G(\beta)-\beta(u+w)-\frac{\log2}{n}
+ \ge s-(1+\beta)w-\frac{\log2}{n}
+\]
+for sufficiently small $\lambda(G)$. Lemma~\ref{le:compress} gives a subcode correcting erasures on $\lfloor\delta n\rfloor$ sites at an additional loss of at most $b(\delta)$ in rate. Every vector still has energy per site in the window. Given $\eta$, choose $w,\delta$ small and then $\alpha$ small. This proves membership in $\cB$ with the required uniform quantifiers.
+
+A finite convex function is differentiable on a dense subset of the interior. Approach any positive corner by differentiability points on either side and use closedness of $\cB$. Compactness and continuity give the value at zero by passage from positive temperatures. The asserted maximum follows.
+\end{proof}
+
+The set $\cB$ gives a temperature-independent operational description using two scalars and erasure codes. It uses arbitrarily large finite graphs through a universal test. It does not remove the need to analyze a many-body code capacity. The tree formulation has the additional information of the signed local states and their Gibbs identities, and \eqref{eq:main} does not assume dense convergence.
+
+\section{Energies between contact points}\label{sec:all}
+This section continues under the assumptions of Theorem~\ref{th:robust}. Extend $p$ evenly to the real line, as allowed by symmetry of the disorder. Set
+\[
+ e_*=\lim_{\beta\to\infty}p(\beta)/\beta=\max_{(u,s)\in\cB}|u|,
+ \qquad H(u)=\inf_{\beta\in\R}\{p(\beta)-\beta u\}.
+\]
+The set $\cB$ is symmetric in $u$ by reversing the signs. It is downward closed in $s$ within $s\ge0$. The Gibbs bound gives $s\le H(u)$.
+
+\begin{theorem}\label{th:star}
+For $0\le t\le1$,
+\begin{equation}\label{eq:star}
+ (u,s)\in\cB\qquad\Longrightarrow\qquad
+ (tu,(1-t)\log2+ts)\in\cB .
+\end{equation}
+In particular every $|u|<e_*$ has a positive achievable rate. With $h(u)=\max\{s:(u,s)\in\cB\}$ for $|u|\le e_*$, one has $h(u)=H(u)$ except possibly strictly between the distinct left and right derivatives at a corner of $p$. On a positive such interval $(u_-,u_+)$,
+\[
+ (1-u/u_+)\log2+(u/u_+)H(u_+)\le h(u)\le H(u).
+\]
+\end{theorem}
+\begin{proof}
+For a code witnessing $(u,s)$ let $\rho=P/\rk P$ and $s_0=n^{-1}\log\rk P$. Apply independent depolarization on every qubit,
+\[
+ \sigma=\Delta_{\sqrt t}^{\otimes n}(\rho),\qquad
+ \Delta_a(X)=aX+(1-a)\Tr(X)I/2 .
+\]
+Every edge term is a sum of products of two traceless factors, hence the mean energy per site is multiplied by $t$. Suppose $0<t<1$. For $q>1$ put $p_0=1+t(q-1)$. King's qubit hypercontractivity inequality \cite[Theorem 1 and (18)]{K} gives
+\[
+ 2^{-n/q}\|\sigma\|_q\le 2^{-n/p_0}\|\rho\|_{p_0}.
+\]
+The input is flat on its range. Taking logarithms yields
+\begin{equation}\label{eq:renyi}
+ -\frac{\log\Tr\sigma^q}{n(q-1)}
+ \ge \log2-\frac{qt}{p_0}(\log2-s_0).
+\end{equation}
+Given a small $\xi>0$, choose $q$ close enough to one to make this at least
+$a-\xi$, where $a=(1-t)\log2+t s_0$. Discard eigenvalues larger than $e^{-n(a-2\xi)}$. Their sum is at most $e^{-n(q-1)\xi}$ by \eqref{eq:renyi}. The renormalized remainder $\sigma'$ obeys
+\[
+ -n^{-1}\log\|\sigma'\|_{\op}\ge a-2\xi-o(1)
+\]
+and its normalized energy changes by $o(1)$ since $\|H_G/n\|_{\op}\le\sqrt n$ on a simple graph. Take $\xi<(1-t)\log2/4$ to ensure exponential effective dimension. Apply Lemma~\ref{le:sub} to the single contraction $H_G/n$ after division by its norm when nonzero. To obtain arbitrarily small error in the energy itself, one may instead use the tolerance $\xi/\sqrt n$ in the lemma. Its proof with this tolerance gives a subspace of dimension at least $c\xi^2/ (n\|\sigma'\|_{\op})$ for large $n$, by taking the net exponent proportional to $\xi^2/(n\|\sigma'\|_{\op})$. Thus the loss in rate tends to zero. Apply Lemma~\ref{le:compress} at a new erasure fraction chosen to make $b(\delta)<\xi$. Taking $\xi$ and the original code tolerance sufficiently small proves \eqref{eq:star}. The case $t=1$ is immediate and $t=0$ follows by closure.
+
+For every interior energy $|u|<e_*$ the infimum defining $H(u)$ is attained since $p(\beta)-\beta u$ diverges at both ends. At a minimizer $u$ lies between the two one-sided derivatives. Theorem~\ref{th:robust} gives equality for either endpoint, using symmetry and continuity also at zero. At $e_*$ use
+\[
+ H(e_*)=\lim_{\beta\to\infty}\max_{(v,s)\in\cB}\{s-\beta(e_*-v)\}=h(e_*),
+\]
+by compactness, and likewise at $-e_*$. The lower bound on an open interval follows by applying \eqref{eq:star} to its upper endpoint.
+\end{proof}
+
+\subsection{A register version with an exact region}
+One can fill the entire region if several quantum registers are allowed. In the definition of $\cB$ allow a positive integer $m$, chosen with the tolerance before specifying the graph. Use $m$ registers of $n$ qubits with the same graph and the same signing, measuring the energy by the sum of the $m$ copies of $H_G$ divided by $mn$. The log dimension is normalized by $mn$, and \eqref{eq:code} is imposed on any $\lfloor\delta mn\rfloor$ of the physical qubits. Write $\cB_{\rm reg}$ for this modified set. Then
+\begin{equation}\label{eq:reg}
+ \cB_{\rm reg}=\{(u,s): |u|\le e_*,\ 0\le s\le H(u)\}.
+\end{equation}
+Indeed the Gibbs inequality still gives the same upper bound since the register partition function is the $m$th power of the original one. For an energy strictly between derivatives at a corner, $H(u)$ interpolates the endpoint values linearly. Approximate the interpolation weight by a rational with denominator $m$. Both endpoint codes are available on a common set of signings of probability at least one minus the sum of the tolerances. Use the corresponding numbers of copies of the two codes in a tensor product. The rate and energy are the rational averages of the respective values. For the erasure fraction take the lesser of the two fractions divided by $m$. A Pauli string of the permitted weight then compresses to a scalar on each factor, which proves the required condition by linearity. All other boundary points are already attained with one register. Downward closure gives \eqref{eq:reg}.
+
+The single-register pressure in Theorem~\ref{th:robust} needs no enlargement of the region. Whether $h=H$ holds on every possible coexistence interval for a single register remains open in this argument.
+
+\section{A local upper bound on capacity}
+There is a useful purely local entropy test on any feasible pair. Give all tree vertices independent continuous uniform priorities $t_x\in[0,1]$, independent of the mark. Let $D_R=\{x\in B_R(o):t_x<t_o\}$. For disjoint sets use the quantum conditional entropy $S_\omega(A\mid B)=S(\omega_{A\cup B})-S(\omega_B)$, with $S(\omega_\varnothing)=0$. Then
+\begin{equation}\label{eq:local}
+ (\mu,s)\in\cC_d\qquad\Longrightarrow\qquad
+ s\le\inf_{R\ge1}\int \E_t S_\omega(o\mid D_R)\,\dd\mu.
+\end{equation}
+To prove this take the finite witnesses in $\cM_d$ with errors decreasing to zero. For each good model order its vertices by independent uniform priorities and let $D(v)$ consist of all vertices preceding $v$. By the chain rule and strong subadditivity,
+\[
+ S(\rho)=\sum_v S_\rho(v\mid D(v))
+ \le\sum_v S_\rho(v\mid D(v)\cap B_R(v)).
+\]
+For a fixed radius the conditional entropy averages are continuous functions of the ball states and bounded by $\log2$ in absolute value. Average over priorities and use empirical convergence, then take the infimum in $R$. This proves \eqref{eq:local}.
+
+For the strip witnesses in the proof of \eqref{eq:main}, the entropy per site exceeds the normalized negative log largest eigenvalue by at most $1/\sqrt n$. Indeed all nonzero eigenvalues of the strip state differ by a factor at most $e^{\sqrt n}$. Consequently the difference between the right side of \eqref{eq:local} and the maximizing rate obtained there is exactly the iterated limit of the mean conditional mutual information
+\[
+ \frac1n\sum_v\E_t
+ I_\theta\big(v\,;\,D(v)\setminus B_R(v)\mid D(v)\cap B_R(v)\big)
+\]
+along any sequence of strip witnesses converging to that point, first in size and then in $R$. Here the conditional mutual information is the difference of the two corresponding conditional entropies. Such a sequence exists by the support argument before edit enlargement. This identifies one source of slack in replacing the global code constraint by a local entropy bound. We have no general vanishing assertion for this term. Even vanishing at a maximizing law would still leave the task of excluding nonrealizable laws from the local optimization.
+
+\begin{thebibliography}{9}
+
+\bibitem{H} M. B. Hastings, \emph{Quantum belief propagation}, \href{https://arxiv.org/abs/0706.4094}{arXiv:0706.4094}.
+\bibitem{K} C. King, \emph{Hypercontractivity for semigroups of unital qubit channels}, \href{https://arxiv.org/abs/1210.8412}{arXiv:1210.8412}.
+
+\end{thebibliography}
+\end{document}

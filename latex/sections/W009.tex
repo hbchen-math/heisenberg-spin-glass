@@ -1,0 +1,309 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\title[Degree at low temperature]{Degree bounds at low temperature for the reflected spectral formula of the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{W009}\par\smallskip
+{\raggedright\Large\bfseries Degree bounds at low temperature for the reflected spectral formula of the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the Gaussian polynomial formula, the degree per spin required for bounded additive pressure error has order $\beta^2\log^2\beta$ as $\beta\to\infty$. This holds with the specified finite Taylor truncation of the spin trace. For the polynomial formula on a fixed semicircle orbit we prove the lower bound $c\beta\log\beta$ under the prescribed-means hypotheses of \BookPlace{S004}{S004}. The angular argument uses a rotation of a single plane chosen after observing the disorder. A polynomial evaluation bound on two-frames controls this choice. A one-variable logarithmic estimate then combines a continuum of angular scales.
+\par\endgroup\smallskip
+
+
+\section{The two degree costs}
+Use $S_i=\boldsymbol\sigma_i/2$ and set
+\begin{equation*}
+ H(W)=\sum_{i<j}W_{ij}S_i\cdot S_j,\qquad Z_\beta(W)=\Tr e^{\beta H(W)},\qquad
+ p_n(\beta)=\frac1n\E\log Z_\beta(J),
+\end{equation*}
+where $J$ is GOE with off-diagonal variance $1/n$ and diagonal variance $2/n$. Each bond acts on all three axes through its one real Gaussian coefficient. Write $p(\beta)=\lim_n p_n(\beta)$ using \textup{[\BookPlace{Ch04}{Chapter~4}]}.
+
+For a space of real polynomial tests and a positive weight $Y$ use the quotient
+\begin{equation}\label{e:quot}
+ \lambda(Y)=\inf_{2(\E P)^2>\E P^2}
+       \frac{\E[YP^2]}{2(\E P)^2-\E P^2}.
+\end{equation}
+By \textup{[\BookPlace{N019-t2.1}{N019}, Lemma 2.1]}, this is the only positive eigenvalue of the compression of multiplication by $Y$ followed by reflection fixing constants and negating their orthogonal complement. We use the following unnormalized weights.
+\begin{enumerate}
+\item For $\lambda^{\rm G}_{n,d}$ use polynomials in the independent bonds of total degree at most $d$ and
+\begin{equation*}
+ Y=\Tr f_r(\beta H(J)),\qquad
+ f_r(v)=\sum_{k=0}^r\frac{v^{2k}}{(2k)!},\qquad r=\lceil(1+\beta^2)n\rceil.
+\end{equation*}
+This eigenvalue equals $2^n$ times the one in \textup{[\BookPlace{N019}{N019}]}.
+\item For $\lambda^{\rm O}_{n,d}$ use polynomials of total degree at most $d$ in the entries of a Haar rotation $O\in\SO(n)$. Put $Y=Z_\beta(W)$ at $W=O\Lambda_nO^\top$ with $\Lambda_n$ the diagonal of decreasing midpoint semicircle quantiles, as in \textup{[\BookPlace{S001}{S001}]}.
+\end{enumerate}
+The parameter $d=\lfloor sn\rfloor$ below has a fixed ratio $s$ for the limit in $n$. Write
+\begin{equation*}
+ b_i(\beta,s)=\liminf_{n\to\infty}n^{-1}\log\lambda^i_{n,\lfloor sn\rfloor},
+ \qquad i\in\{{\rm G},{\rm O}\}.
+\end{equation*}
+
+\begin{theorem}\label{t:bounds}
+There are absolute constants $c,C>0$ such that for $s\ge0$,
+\begin{align}
+ b_{\rm G}(\beta,s)&\ge c\beta^2\exp\big(-C\sqrt{s}/\beta\big)
+                        &&(\beta\ge1),\label{e:g}\\
+ b_{\rm O}(\beta,s)&\ge p(\beta)+c\beta\exp\big(-Cs/\beta\big)
+                          -C\log(2+\beta+s) &&(\beta\ge10000).\label{e:o}
+\end{align}
+The angular bound uses the constrained pressure and cold maximizing law in \textup{[\BookPlace{S004-s2}{S004}, Sections 2 and 4]}, including the hypotheses stated there. The Gaussian lower bound needs no selection theorem. It adapts the one-dimensional sharpness argument of \textup{[\BookPlace{N004}{N004}]} to a common eigenvector of the actual bond operators.
+\end{theorem}
+
+In particular no fixed multiple of $\beta n$ suffices for the angular formula uniformly at low temperature, even for an error $o(\beta)$ after the volume limit. The $d=o(n)$ obstruction in \textup{[\BookPlace{S001}{S001}]} by itself concerns just one temperature at a time.
+
+\begin{corollary}\label{c:cost}
+For $i={\rm G},{\rm O}$ let $s_i(\beta)$ be the infimum of $s\ge0$ for which
+\begin{equation*}
+ \limsup_{n\to\infty}|n^{-1}\log\lambda^i_{n,\lfloor sn\rfloor}-p_n(\beta)|\le1.
+\end{equation*}
+With the inputs of Theorem~\ref{t:bounds}, for all sufficiently large $\beta$,
+\begin{align*}
+ c\beta^2\log^2\beta&\le s_{\rm G}(\beta)\le C\beta^2\log^2\beta,\\
+ c\beta\log\beta &\le s_{\rm O}(\beta)\le C\beta^2\log^2\beta .
+\end{align*}
+The orders are unchanged for any fixed positive tolerance, allowing its own constants.
+\end{corollary}
+\begin{proof}
+For the lower bounds take $s\le c_0\beta^2\log^2\beta$ in \eqref{e:g} and $s\le c_0\beta\log\beta$ in \eqref{e:o}, with $c_0$ sufficiently small that each exponential is at least $\beta^{-1/2}$. We have $p_n(\beta)\le\log2+C\beta$ by the GOE norm bound and $\|H(J)\|_{\op}\le 3n\|J\|_{\op}/4$, obtained separately on each commuting axis. Hence the lower bounds exceed the pressure by amounts tending to infinity. For the upper bounds in \textup{[\BookPlace{N019-t1.1}{N019}, Theorem 1.1]} and the transfer argument in \textup{[\BookPlace{S001-s3}{S001}, Section 3]} take the integer localization parameter $j$ so that $C\beta^2 2^{-j}$ is less than half the tolerance. The required Gaussian degree divided by $n$ is at most $C\beta^2(2j+13)^2$, with a further factor two for transfer to angular degree. The corresponding lower comparisons have vanishing error at each fixed $\beta$.
+\end{proof}
+
+\section{A logarithmic estimate away from the center}
+\begin{lemma}\label{l:poisson}
+For $0<h\le R/8$ there is a probability $\omega_{h,R}$ on $[h,R]$ such that for any polynomial $Q$ of degree at most $m$ with $Q(0)\ne0$,
+\begin{equation}\label{e:pois}
+ \log |Q(0)|\le Cmh/R+\int_h^R\log |Q(t^2)|\,\omega_{h,R}(\dd t).
+\end{equation}
+Its density is at least $c h/t^2$ for $2h\le t\le R/2$, and $\int t^2\,\omega_{h,R}(\dd t)\le C hR$.
+\end{lemma}
+\begin{proof}
+Set $a=(R^2+h^2)/2$, $b=(R^2-h^2)/2$ and $\rho=(R-h)/(R+h)$. Apply the subharmonic Poisson inequality to the polynomial $z^m Q(a-b(z+z^{-1})/2)$ at $z=\rho$, where the argument of $Q$ vanishes. The inequality follows also by factoring the polynomial and applying the disk Poisson inequality to each logarithm, including boundary zeros by integrability. The cost is $m\log(1/\rho)\le Cmh/R$. The law of $t=\sqrt{a-b\cos\theta}$ under the Poisson measure at $\rho$ has density
+\begin{equation*}
+ \frac{2hR}{\pi t\sqrt{(t^2-h^2)(R^2-t^2)}}\qquad (h<t<R).
+\end{equation*}
+This gives the lower bound, and the second moment is $a-b\rho=hR$.
+\end{proof}
+
+\section{A ferromagnetic direction in the Gaussian formula}
+
+\begin{proof}[Proof of \eqref{e:g}]
+Write $G_{ij}=\sqrt n J_{ij}$, $M=\binom n2$ and $X=M^{-1/2}\sum_{i<j}G_{ij}$. The fully polarized vector is an exact common eigenvector of $S_i\cdot S_j$ with eigenvalue $1/4$. Its eigenvalue for $\beta H(J)$ is $LX$, with $L=\beta\sqrt{(n-1)/32}$. All other eigenvalues of $f_r(\beta H(J))$ are positive. Thus
+\begin{equation*}
+ Y\ge f_r(LX), \qquad Y\ge 2^n .
+\end{equation*}
+Normalize an admissible polynomial $P$ to have $\E P=1$, so that $\E P^2<2$. Conditioning $P$ on $X$ gives a single-variable polynomial $q(X)$ of degree at most $d$, by Gaussian orthogonal decomposition. With $B=\log\E[YP^2]$,
+\begin{equation*}
+ \E q=1,\qquad \E q^2\le2,\qquad
+ \E[f_r(LX)q(X)^2]\le e^B,\qquad B\ge n\log2 .
+\end{equation*}
+There is a point $x_0\in[-4,4]$ with $|q(x_0)|\ge1/2$, by Cauchy--Schwarz on the complement.
+
+For $|x|\le L$, $f_r(Lx)\ge c e^{L|x|}$. Indeed the omitted tail of $\cosh(v)$ is at most $4^{-r}e^{2|v|}$, and $r\ge32 L^2$. Also for any polynomial $q$ of degree at most $d$,
+\begin{equation*}
+ |q(y)|^2\le C(d+1)^2\int_{y-1}^{y+1}q(x)^2\dd x.
+\end{equation*}
+Use the orthonormal Legendre polynomials on the translated interval. Here the squared norm of the evaluation vector is at most $\sum_{j=0}^d(2j+1)/2$ by the usual bound for Legendre polynomials on $[-1,1]$.
+Therefore for both signs, all $t\ge0$ and $n$ sufficiently large at fixed $\beta$,
+\begin{equation}\label{e:q}
+ \log |q(x_0\pm t)|^2
+ \le C\log(d+2)+C t^2
+ -\mathbf 1_{\{t\le L/2\}}\big(Lt-B-5L\big)_+ .
+\end{equation}
+Here the unweighted bound uses the minimum Gaussian density on the interval of radius one. For $t\le L/2$ the weighted bound uses also $L|x|\ge L(t-5)$ on that interval and $|x|\le L$.
+
+Set $R=L+\sqrt d$ and $h=8+B/L$. If $h\ge L/16$ then $B\ge L^2/16-8L$. Otherwise apply Lemma~\ref{l:poisson} to the polynomial in $t^2$ given by $q(x_0+t)^2q(x_0-t)^2$, of degree at most $2d$. By \eqref{e:q}, on $[2h,L/2]$ the positive part in that estimate is at least $Lt/2$. Hence
+\begin{equation*}
+ cLh\log(L/(4h))\le C\big(1+dh/R+hR+\log(d+2)\big).
+\end{equation*}
+For $d=\lfloor sn\rfloor$, $\log(d+2)/L\to0$ at fixed $\beta,s$. Dividing by $Lh$ and using $d/R\le R$ gives $h\ge cL\exp(-C\sqrt d/L)$ in either case. Thus $B\ge cL^2\exp(-C\sqrt d/L)-8L$. Since the denominator in \eqref{e:quot} is at most one after normalization, this proves \eqref{e:g}.
+\end{proof}
+
+
+\section{A plane of ascent for the angular formula}
+Let $\Delta_n$ denote the set of real $n\times3$ matrices $x$ with row norms at most $1/2$. Put $M_x=xx^\top/n$ and $h_W(x)=\tr(WM_x)/2$. In this section $\|\cdot\|$ denotes operator norm.
+
+\begin{lemma}\label{l:plane}
+Fix $d_0>0$. With Haar probability tending to one, for every $x\in\Delta_n$ with $\tr M_x\ge d_0$, there is a rotation $V_t$ through angle $t$ in a single plane such that
+\begin{equation}\label{e:ascent}
+ h_{V_t W V_t^\top}(x)\ge h_W(x)+a t,\qquad 0\le t\le t_0,
+\end{equation}
+where $a,t_0>0$ depend only on $d_0$.
+\end{lemma}
+\begin{proof}
+We first exclude approximate eigenvectors of $W$ with all coordinates bounded by $K/\sqrt n$, for each fixed $K$. There are constants $b,\eta>0$ such that, with probability tending to one, every unit vector in each spectral window of width at most $\eta$ has Euclidean distance at least $b$ from the cube $[-K/\sqrt n,K/\sqrt n]^n$. To see this, write a uniform unit vector as $G/|G|$ with iid standard normal coordinates. Except on an event of probability at most $Ce^{-cn}$, $|G|\le2\sqrt n$ and at least a fixed positive fraction of coordinates have $|G_i|>2(K+1)$, by the Gaussian square and binomial tail bounds. This proves the assertion for one vector with distance $2b$ for small enough $b$. The semicircle density is bounded. Thus every window contains at most $C\eta n+2$ consecutive indices. Cover the unit sphere on each such index set by a $b$-net of size at most $(1+2/b)^{C\eta n+2}$. There are at most $n^2$ nonempty index sets. After Haar rotation each net vector is uniform. Take $\eta$ small enough and use a union bound. Projecting any unit vector $v$ in the cube onto the window of radius $\eta/2$ around $z$ shows that
+\begin{equation}\label{e:noeig}
+ \|(W-zI)v\|_2\ge b\eta/4,\qquad z\in\R .
+\end{equation}
+Indeed a smaller residual puts $v$ within $b/2$ of its projection, and within $b$ of the normalized projection.
+
+For $n\ge4$, write the largest four eigenvalues of $M_x$ as $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4=0$. At least one gap $\lambda_j-\lambda_{j+1}$ is at least $d_0/9$, since $\lambda_1\ge d_0/3$. Let $\Pi$ project onto the first $j$ eigenvectors. We have $M_x\succeq (d_0/9)\Pi$ and $(M_x)_{ii}\le1/(4n)$, so each unit vector in the range of $\Pi$ belongs to the preceding cube with $K=3/(2\sqrt{d_0})$. Apply \eqref{e:noeig} to an eigenvector of $\Pi W\Pi$ in that range. It follows that $\|(I-\Pi)W\Pi\|\ge b\eta/4$. In an eigenbasis of $M_x$ each entry across this block is multiplied by a gap of magnitude at least $d_0/9$ in the commutator. Thus
+\begin{equation*}
+ \|[W,M_x]\|_{\rm F}\ge d_0 b\eta/36,\qquad
+ \|[W,M_x]\|\ge \|[W,M_x]\|_{\rm F}/\sqrt6,
+\end{equation*}
+by its rank bound. Choose a skew generator $A=uv^\top-vu^\top$ for an orthonormal pair, with sign and plane giving $\tr(A[W,M_x])/2=\|[W,M_x]\|$. This is the derivative of $h_{V_t W V_t^\top}(x)$ at zero for $V_t=e^{tA}$. Its second derivative is bounded in absolute value by $2\|W\|\tr M_x\le1$. This proves \eqref{e:ascent}. For measurable choices one can use the first plane in a countable dense list attaining half of the derivative bound.
+\end{proof}
+
+\begin{lemma}\label{l:trial}
+Using the inputs in \textup{[\BookPlace{S004-s2}{S004}, Sections 2 and 4]}, for every fixed $\beta\ge10000$ there are events $E_n$ with Haar probability tending to one and a measurable choice $V_t=V_t(O)$ as in Lemma~\ref{l:plane} such that on $E_n$,
+\begin{equation}\label{e:trial}
+ n^{-1}\log Z_\beta(V_t W V_t^\top)\ge p(\beta)+a\beta t-o_n(1),
+ \qquad 0\le t\le t_0 .
+\end{equation}
+Here $a,t_0$ are absolute positive constants and the error is deterministic and uniform in $t$ for fixed $\beta$.
+\end{lemma}
+\begin{proof}
+For clarity we specify how the prescribed-means estimates are used. Let $T_\beta(W,x)$ be the maximum, over quantum states $\rho$ with means $x_i=\Tr(\rho S_i)$, of
+\begin{equation*}
+ n^{-1}\mathcal S(\rho)+\frac{\beta}{2n}\sum_{i,j}W_{ij}\sum_{a=1}^3 c_{ij}^{aa},\qquad
+ c_{ij}^{ab}=\Tr\rho(S_i^a-x_i^a I)(S_j^b-x_j^b I),
+\end{equation*}
+with constraint $\sum_{i\ne j,a,b}|c_{ij}^{ab}|^2\le n^2/\log^2 n$ and von Neumann entropy $\mathcal S$. The estimate in \textup{[\BookPlace{S004-s2}{S004}, Section 2]} gives $\sup_x|T_\beta(W,x)-R_\beta(L_x)|=o(1)$ in probability, where $L_x$ is the empirical row law and $R_\beta$ is continuous. For $\beta\ge10000$, \textup{[\BookPlace{S004-s4}{S004}, Section 4, cold maximizer lemma]} supplies a single maximizing law $\nu$ with $\int |z|^2\nu(\dd z)>3/40$ and
+\begin{equation*}
+ p(\beta)=R_\beta(\nu)+\beta e(\nu),\qquad
+ e(\nu)=\lim_{L_y\to\nu}\E\max_{L_x=L_y}h_J(x).
+\end{equation*}
+The cited lemma uses the field, slope and stability of one selected optimizer. We use its conclusion for that same law.
+
+Take deterministic lists $y$ with $L_y\to\nu$. The maximum of $h_J(x)$ over $L_x=L_y$ has Gaussian Lipschitz constant $O(n^{-1/2})$ since $\tr M_x\le1/4$. Coupling the GOE to the fixed semicircle orbit as in \textup{[\BookPlace{S004-s2}{S004}, Section 2]} changes this maximum by $o(1)$ in probability. Choose a maximizing permutation for $W$, breaking ties by a fixed ordering. With probability tending to one this $x$ satisfies
+\begin{equation*}
+ T_\beta(W,x)+\beta h_W(x)\ge p(\beta)-o_n(1),\qquad \tr M_x\ge1/16.
+\end{equation*}
+The first error can be taken deterministic by convergence in probability. The constrained value remains accurate for all rotations in a single plane. Indeed $B=V_t W V_t^\top-W$ has rank at most four and norm at most four, hence bounded Frobenius norm. The constraint and Cauchy--Schwarz bound the change in the off-diagonal contribution of any feasible state by $C\beta/\log n$. For diagonal terms use $\sum_a c_{ii}^{aa}=3/4-|x_i|^2$ and $\sum_i |B_{ii}|\le\sqrt n\|B\|_{\rm F}$, giving $C\beta/\sqrt n$. Since $\tr W=0$ the Gibbs variational principle at the rotated matrix bounds its pressure from below by the rotated constrained value plus the mean energy. Use \eqref{e:ascent} with $d_0=1/16$ to conclude.
+\end{proof}
+
+\section{Polynomial cost of a selected rotation}
+
+For $u,v$ an orthonormal pair, let
+\begin{equation*}
+ V_t(u,v)=I+(\cos t-1)(uu^\top+vv^\top)+\sin t(uv^\top-vu^\top).
+\end{equation*}
+A polynomial of degree $m$ in the rotation entries, evaluated at $V_t(u,v)O$ for fixed $t,O$, is a polynomial of degree at most $2m$ in the $2n$ coordinates of the pair.
+
+\begin{lemma}\label{l:frame}
+Let $f\ge0$ be a polynomial of degree at most $m$ on $\SO(n)$. For any measurable choice of orthonormal pair $(u,v)$ depending on $O$,
+\begin{equation*}
+ \E f(V_t(u,v)O)\le \binom{2n+2m}{2n}\E f(O) .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+On uniform orthonormal pairs, the space of restrictions of polynomials through degree $2m$ has dimension $D\le\binom{2n+2m}{2n}$. Its orthogonal projection kernel has constant diagonal $D$ by transitivity, invariance of the space and its trace. The kernel therefore has absolute value at most $D$ by Cauchy--Schwarz. Reproduce the nonnegative polynomial at the selected pair using this kernel and integrate over $O$. For each fixed pair, $V_t(u,v)O$ is Haar. This gives the result.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:o}]
+For an admissible $P$ take $\E P=1$, so $\E P^2<2$, and put
+\begin{equation*}
+ B=n^{-1}\log\E[Z_\beta(W)P(O)^2],\qquad
+ b(t)=\E[\mathbf 1_{E_n}P(V_t(O)O)^2].
+\end{equation*}
+By Cauchy--Schwarz, $b(0)\ge1/4$ for all large $n$, uniformly in $P$. The function $b$ is a trigonometric polynomial of degree at most $2d$. Let $K=C\log(2+\beta+d/n)$ with an absolute $C$. Lemma~\ref{l:frame} gives
+\begin{equation}\label{e:b}
+ n^{-1}\log b(t)\le K\qquad (t\in\R).
+\end{equation}
+We also apply it to the product of $P^2$ with the polynomial spin trace in \textup{[\BookPlace{S001-t1.1}{S001}, Theorem 1.1]}. That approximation has angular degree at most $4\lceil10(1+\beta/4)n\rceil$ and relative error at most $e^{-n}$ everywhere on the orbit. Indeed $\|\beta H(W)\|\le 3\beta n/2$, so the Taylor tail through even order $m=2\lceil10(1+\beta/4)n\rceil$ is bounded after normalized spin trace by $2^{-m}e^{3\beta n}$, and the normalized trace is at least one. The approximant is positive. The log of the binomial in Lemma~\ref{l:frame} divided by $n$ is bounded by $K$ after increasing $C$. Using \eqref{e:trial} now gives
+\begin{equation}\label{e:b2}
+ n^{-1}\log b(t)\le K+B-p(\beta)-a\beta t+o_n(1),\qquad 0\le t\le t_0 .
+\end{equation}
+
+The even trigonometric polynomial $b(t)b(-t)$ equals $Q(z^2)$ with $z=\sin(t/2)$ and $Q$ of degree at most $4d$. Reduce $t_0$ if necessary so that $R=\sin(t_0/2)\in(0,1/2)$. For $0<h\le R/8$, apply Lemma~\ref{l:poisson}. On $0\le z\le R$, use \eqref{e:b2} at $t=2\arcsin z$ and \eqref{e:b} at $-t$. Since $t\ge2z$ and $\int z\,\omega_{h,R}(\dd z)\ge c h\log(R/(4h))$, we obtain
+\begin{equation*}
+ B-p(\beta)\ge c\beta h\log(R/(4h))-C(d/n)h-2K-o_n(1),
+\end{equation*}
+absorbing the fixed $a,R$ into the constants. Take $h=(R/8)\exp(-C_1 s/\beta)$ for a sufficiently large absolute $C_1$. The estimate is uniform in the test $P$. Passing to the infimum in \eqref{e:quot} and then the lower limit proves \eqref{e:o}.
+\end{proof}
+
+The argument does not require a density formula for the pushforward by the selected rotation. The finite dimensional bound applies before taking any logarithm. Its contribution $C\log(2+\beta+s)$ in \eqref{e:o} leaves open the behavior at large fixed $s$ for one specified temperature, including whether a finite ratio can give exact recovery.
+
+\section{A comparison for positive displacements}
+We treat intermediate levels. Write $F(O)=n^{-1}\log Z_\beta(O\Lambda_nO^\top)$, and let $\mu$ be Haar probability on $\SO(n)$.
+
+\begin{corollary}\label{c:tail}
+With the inputs for \eqref{e:o}, there are absolute $c,C,\delta_0>0$ such that for $\beta\ge10000$ and $0<\delta\le\delta_0$,
+\begin{align*}
+ -C\delta&\le\liminf_n n^{-1}\log\mu(F\ge p(\beta)+\beta\delta)\\
+ &\le\limsup_n n^{-1}\log\mu(F\ge p(\beta)+\beta\delta)\le-c\delta^2 .
+\end{align*}
+In particular $\liminf_n n^{-1}\log\E_O Z_\beta(W)^q>q p(\beta)$ whenever $q\beta>C$ and $q>0$.
+\end{corollary}
+\begin{proof}
+For the upper bound couple the GOE to $W$. The event of spectral distance at most $c_1\delta$ in maximum norm is independent of $O$ and has probability tending to one. On this event the pressure difference is at most $3\beta c_1\delta/4$. Apply Gaussian concentration to the GOE pressure, whose Lipschitz constant in standard Gaussians is at most $C\beta/\sqrt n$. 
+
+For the lower bound choose the maximizing permutation $x=x(O)$ of the fixed list in Lemma~\ref{l:trial}. Put
+\begin{equation*}
+ A_x(O)=\frac12[M_x,W],\qquad T_t(O)=e^{t A_x(O)}O .
+\end{equation*}
+The velocity $A_x(O)O$ is the orthogonal projection of the ambient gradient $M_xO\Lambda_n$ of $O\mapsto h_{O\Lambda_nO^\top}(x)$ onto the tangent space for the Frobenius metric. For fixed $x$ its directional derivative along this velocity equals $\|A_x(O)\|_{\rm F}^2$, bounded below by a positive constant on the events of Lemma~\ref{l:trial}, by the commutator bound of Lemma~\ref{l:plane}. The second derivative along $e^{tA_x(O)}O$ stays bounded since $\|A_x(O)\|\le1$. Also $\operatorname{rank} A_x(O)\le6$. The argument keeping the constrained state fixed in Lemma~\ref{l:trial} applies to this bounded-rank displacement as well. Consequently, for absolute $a_1,t_1>0$,
+\begin{equation}\label{e:adv}
+ F(T_t(O))\ge p(\beta)+a_1\beta t-o_n(1)\qquad(O\in E_n,\ 0\le t\le t_1).
+\end{equation}
+
+We show that for all sufficiently small $t>0$,
+\begin{equation}\label{e:jac}
+ \int f(T_t(O))\mu(\dd O)\le e^{Cnt}\int f(O)\mu(\dd O)
+ \qquad(f\ge0).
+\end{equation}
+Write $A_i=A_{x(O_i)}(O_i)$. By the bounded Hessian of each ambient quadratic and by maximality,
+\begin{equation}\label{e:mono}
+ \langle A_1 O_1-A_2 O_2,O_1-O_2\rangle_{\rm F}
+ \ge -C\|O_1-O_2\|_{\rm F}^2 .
+\end{equation}
+Indeed, expand each maximizing quadratic at its own point, evaluate at the other point and sum the two inequalities. Replacing an ambient gradient by its tangent component costs at most $C\|O_1-O_2\|_{\rm F}^2$, since its normal part is $S O_i$ with $S$ symmetric of bounded norm, and $\operatorname{sym}((O_1-O_2)O_i^\top)=\pm (O_1-O_2)(O_1-O_2)^\top/2$.
+
+If $T_t(O_1)=T_t(O_2)=U$, then $O_i=e^{-tA_i}U$. With $B=A_1-A_2$ we get
+\begin{align*}
+ O_1-O_2&=-tBU+O_{\rm F}(t^2\|B\|_{\rm F}),\\
+ A_1O_1-A_2O_2&=BU+O_{\rm F}(t\|B\|_{\rm F}),
+\end{align*}
+where the remainders are bounded in Frobenius norm by telescoping the matrix powers. Substitution in \eqref{e:mono} forces $B=0$ for small positive $t$, proving injectivity. On each fixed permutation branch, the derivative of $T_t$, after translating the target back by $e^{-t A_x(O)}$, is the identity plus an operator of norm at most $Ct$ and rank at most $3n$. Indeed the derivative of $A_x$ takes values in skew matrices with zero block on the orthogonal complement of the range of $M_x$, and the derivative of the exponential up to the time factor has norm at most one on skew matrices by its integral formula. The volume Jacobian is thus at least $(1-Ct)^{3n}$, by bounding the eigenvalues of the perturbation and counting the nonzero ones with multiplicity. Apply change of variables on the Borel partition by the chosen permutation, using disjointness of all the images and Haar invariance of the volume element. This gives \eqref{e:jac}.
+
+Taking $t=2\delta/a_1$ in \eqref{e:adv} and \eqref{e:jac} proves the lower bound for small enough $\delta$. Restricting the positive moment to this event proves the final assertion.
+\end{proof}
+
+\subsection{A sufficient condition at fixed degree ratio}
+The following conditional estimate isolates a distinction between the signs of the displacement. Use the same events, constants and maps as above, taking $t_1$ small enough for \eqref{e:jac}. Suppose that for the reverse map $T_{-t}$, with the optimizer still chosen at $O$, we have for $0<t<t_1$
+\begin{equation}\label{e:reverse}
+ \int_{E_n} P(T_{-t}(O))^2\mu(\dd O)
+ \le e^{n(Kt+o_n(1))}\int P(O)^2\mu(\dd O)
+\end{equation}
+uniformly over these $t$ and degree at most $\lfloor sn\rfloor$. If $a_1\beta>C+K$ for the constant in \eqref{e:jac}, then $b_{\rm O}(\beta,s)>p(\beta)$ for that finite $s$.
+
+Indeed let $P,B$ be as in the proof of \eqref{e:o}, and now take $b(z)=\int_{E_n}P(e^{z A_{x(O)}(O)}O)^2\mu(\dd O)$. This is entire with $|b(z)|\le C_{n,P}e^{2d|\Im z|}$ by the norm bound on the skew generators. On $[0,t_1]$, \eqref{e:adv} and \eqref{e:jac} bound $n^{-1}\log b(t)$ above by $B-p(\beta)-(a_1\beta-C)t+o_n(1)$. For $-t$ use \eqref{e:reverse}. For all real $t$, $n^{-1}\log b(t)\le C_s$ by the same reproducing kernel argument as in Lemma~\ref{l:frame}. In detail, write the rank-six motion as $I+U(D-I)U^\top$ with $U$ an orthonormal six-frame and $D\in\SO(6)$, completing lower ranks arbitrarily. Under independent uniform $U,D$ the polynomial space of degree at most $6d$ in $6n+36$ coordinates has invariant projection kernel with constant diagonal bounded by $\binom{6n+36+6d}{6n+36}$. For fixed $U,D$ the resulting motion preserves Haar measure. This bounds the integral even when both are chosen from $O$.
+
+Write $b(z)b(-z)=Q(z^2)$ with $Q$ entire. For $0<h<t_1/4$ the function $e^{-4dw}Q(h^2-w^2)$ is bounded and analytic on the right half-plane, since $z^2=h^2-w^2$ implies $|\Im z|\le\Re w$ there. Apply the logarithmic Poisson inequality at $w=h$ to obtain
+\begin{equation*}
+ 2\log b(0)\le4dh+\int_h^\infty\log(b(t)b(-t))\,\frac{2h\dd t}{\pi t\sqrt{t^2-h^2}}.
+\end{equation*}
+The mass above $t_1$ is $O(h/t_1)$ and the first moment on $[h,t_1]$ is bounded below by $c h\log(t_1/(2h))$. Thus, if $B-p(\beta)$ could approach zero or a negative limit, division by $n$ and passage to the limit would give
+\begin{equation*}
+ 0\le4sh+C_s' h-c(a_1\beta-C-K)h\log(t_1/(2h)).
+\end{equation*}
+This fails for sufficiently small $h$. As before $b(0)\ge1/4$ uniformly, so the conclusion follows by \eqref{e:quot}. The proof of injectivity used positive time in \eqref{e:mono}. At negative time, distinct maximizing branches can have overlapping images. We have no estimate of the form \eqref{e:reverse} with a sufficiently small $K$.
+
+
+
+\end{document}

@@ -1,0 +1,496 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\title[A uniform bound on the candidate entropy]{A uniform bound on the entropy expression of scalar candidates for the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A164}\par\smallskip
+{\raggedright\Large\bfseries A uniform bound on the entropy expression of scalar candidates for the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We prove that the difference between the value of a zero-source scalar candidate and $g$ times its candidate slope is bounded in absolute value by a numerical constant, uniformly over $g=\beta/4\ge17/8$. A separate result bounds the entropy difference between a spin coupled to an oscillator bath and the free bath by a constant times one plus the connected static spin susceptibility. We center each oscillator coupling by the mean spin and use a finite-dimensional approximation of a resolvent on each frequency interval. The estimate depends on the integrated interaction and holds with arbitrarily many oscillators. The scalar thermal equation bounds the average susceptibility and reduces a remaining correction to a Riemann sum of bounded variation. Every absolutely continuous selection satisfying the slope condition consequently differs from a linear function by a bounded amount.
+\par\endgroup\smallskip
+
+
+\section{Statement}\label{sec:result}
+Let $(c,e,\xi)$ be a zero-source scalar candidate in the Pauli convention of \textup{[\BookPlace{P158-t1.1}{P158}, Definition 1.1]}, $g=\beta/4\ge17/8$. Write $q$ for the quantile of $\xi$, $\mathsf v_g$ for the value of this candidate and
+\begin{equation*}
+ \mathsf d_g=\frac{3g}2\left(\int_0^1 c(t)^2\dd t-\int_0^1 q(a)^2\dd a\right).
+\end{equation*}
+We call $\mathsf d_g$ the candidate slope and $\mathsf v_g-g\mathsf d_g$ the entropy expression. These are numerical quantities at the candidate. No assertion on differentiability or physical selection is part of this notation.
+
+\begin{theorem}\label{thm:main}
+Uniformly over all these candidates,
+\begin{equation}\label{eq:main}
+ |\mathsf v_g-g\mathsf d_g|\le C
+\end{equation}
+with a numerical $C<\infty$.
+\end{theorem}
+
+\begin{corollary}\label{cor:selection}
+Suppose a locally absolutely continuous function $p$ on $[g_0,\infty)$ with $g_0\ge17/8$ satisfies $(p(g),p'(g))=(\mathsf v_g,\mathsf d_g)$ for some scalar candidate at almost every $g$. Then there exists $E_p\in\R$ such that
+\begin{equation*}
+ |p(g)-g E_p|\le C\qquad(g\ge g_0).
+\end{equation*}
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:main}, $|(p(g)/g)'|\le C/g^2$ almost everywhere. This is integrable and its integral from $g$ to infinity is bounded by $C/g$. Integrate and take $E_p=\lim_{g\to\infty}p(g)/g$.
+\end{proof}
+
+The corollary is conditional on the slope identity for a selection. In particular it does not say that different selections have the same $E_p$. Theorem~\ref{thm:main} strengthens the asymptotic virial identity of \textup{[\BookPlace{A026-t1.1}{A026}, Theorem 1.1]} and has a different proof. We work at fixed finite $g$.
+
+\section{A derivative in the time length}\label{sec:length}
+In the notation of \textup{[\BookPlace{A089-s1}{A089}, Section 1]} use the circle of length $g$ and the physical kernel
+\begin{equation*}
+ B(s)=c(s/g)-e=\int k_{g,x}(s)\eta(\mathrm d x),\qquad k_{g,x}(s)=\frac{e^{-xs}+e^{-x(g-s)}}{1+e^{-gx}}\quad(0\le s\le g).
+\end{equation*}
+Write $a_g(x)=2\tanh(gx/2)/x$ with $a_g(0)=g$, $\nu(\mathrm d x)=a_g(x)\eta(\mathrm d x)$ and $\chi=\nu([0,\infty))=\int_0^g B$. The candidate has $\eta([0,\infty))=1-e\le1$ and $\chi\le1$. Until Section~\ref{sec:final} we allow any such positive measures with these two bounds.
+
+It is convenient to use the kernels of integral one,
+\begin{equation*}
+ j_{l,x}(s)=\frac{x(e^{-xs}+e^{-x(l-s)})}{2(1-e^{-lx})}\quad(x>0),\qquad
+ j_{l,0}(s)=1/l\quad(0\le s\le l).
+\end{equation*}
+At each length $l$ set $B_l(s)=\int j_{l,x}(s)\nu(\mathrm d x)$, keeping $\nu$ fixed. In particular $B_g=B$. The differentiated kernel $D$ on $[0,g]$ is
+\begin{equation}\label{eq:D}
+ D(s)=\int d_{g,x}(s)\nu(\mathrm d x),\qquad
+ d_{g,x}(s)=\left.\partial_a\big(a^2 j_{ag,x}(as)\big)\right|_{a=1}.
+\end{equation}
+We have $d_{g,0}=1/g$ and, for $x>0$,
+\begin{equation}\label{eq:dmode}
+ d_{g,x}(s)=\frac{x}{2(1-e^{-gx})}
+ \sum_{u=s,g-s} e^{-xu}\left(2-xu-\frac{gx}{e^{gx}-1}\right),
+\end{equation}
+where the sum has two terms including when $s=g/2$. Integration gives $\int_0^g d_{g,x}=1$ and $\|d_{g,x}\|_1\le C$ uniformly. The same bounds up to a constant apply to the derivative in \eqref{eq:D} for $a$ near one, by replacing $x$ by $ax$. Consequently the differentiation is valid in $L^1([0,g])$.
+
+Write $Z_{l,J}(y)$ for the ordinary ordered Pauli trace in constant field $y$ with pair coefficient $J/2$ on the circle of length $l$. At order $m$ this integrates $m$ pairs of marks, summing a common axis in each pair and dividing by $m!$. Define $\Phi(B,y)=\log Z_{g,B}(y)$ and
+\begin{align}
+ \mathcal S_g(\nu,y)
+ &=\log Z_{g,B}(y)-\left.\partial_a\log Z_{ag,B_{ag}}(y)\right|_{a=1}\notag\\
+ &=\Phi(B,y)-y\cdot\nabla_y\Phi(B,y)-\partial_B\Phi(B,y)[D].\label{eq:S}
+\end{align}
+Indeed changing time to $[0,g]$ gives field $ay$ and kernel $a^2 B_{ag}(a\,\cdot)$. The ordered series and its derivatives converge absolutely on bounded $L^1$ sets at fixed $g,y$, by integrating the absolute pair weights and bounding the product of the field propagator norms by $e^{g|y|}$.
+
+Let $p(y)=\Phi(B,y)/g$, $m=\nabla p(y)$ and $X=\tr\nabla^2 p(y)$. Write $C_a(s)$ for the normalized ordered two-mark function in field $y$ on axis $a$, minus $m_a^2$. The one-spin response representation \textup{[\BookPlace{P161-t6.1}{P161}, Lemma 6.1]}, after the change of time from $1$ to $g$, gives a nonnegative measure $\nu_a$ such that
+\begin{equation}\label{eq:cond}
+ C_a(s)=\int j_{g,z}(s)\nu_a(\mathrm d z),\qquad
+ X_a:=\nu_a([0,\infty))=\int_0^g C_a(s)\dd s=\partial_{y_a}^2p(y),\qquad X=\sum_a X_a .
+\end{equation}
+The value at zero is $C_a(0)=1-m_a^2$. For the integral normalization, insert the two marks by constant-field differentiation and use time translation.
+
+\begin{theorem}\label{thm:imp}
+For every $g\ge17/8$, every positive susceptibility measure $\nu$ of mass $\chi\le1$ arising from the physical kernels above, and every real constant field $y$,
+\begin{equation}\label{eq:uniform}
+ |\mathcal S_g(\nu,y)|\le C(1+X).
+\end{equation}
+\end{theorem}
+
+We will prove Theorem~\ref{thm:imp} first for a finite sum $\nu=\sum_{j=1}^n b_j\delta_{x_j}$ with $b_j>0$, $x_j>0$ and $\sum b_j\le1$. The proof uses a finite number cutoff for the oscillators. Only ordinary finite-dimensional entropy inequalities will be needed. The constants will be independent of $n$ and of the nodes.
+
+\section{Centered oscillator representation}\label{sec:oscillator}
+Use three oscillator registers for each $j$, one for each axis $a$. A register has basis $|k\rangle$ with $k$ a nonnegative integer and lowering operator $A|k\rangle=\sqrt{k}|k-1\rangle$, zero on $|0\rangle$. Write $A_{ja}$ for the operator in that register. On finite number vectors put $v_j=\sqrt{b_j x_j/2}$ and define
+\begin{align}
+ H&=\sum_{j,a}x_j A_{ja}^* A_{ja},\qquad
+ W=\sum_{j,a}v_j(\sigma^a-m_a I)(A_{ja}+A_{ja}^*),\notag\\
+ G&=(y+\chi m)\cdot\s-\tfrac12\chi |m|^2 I-H+W.\label{eq:G}
+\end{align}
+Use the projection onto total occupation $\sum_{j,a}k_{ja}\le N$, and let $G_N$ be the compression to this space including the spin. An observable in the state $\rho_N=e^{gG_N}/\Tr e^{gG_N}$ acts by compression, with expectation denoted by $\langle\cdot\rangle_N$. The free partition function, with no spin and no cutoff, and its entropy are
+\begin{equation*}
+ Z^0(l)=\prod_{j=1}^n(1-e^{-l x_j})^{-3}
+ \quad\text{and}\quad S^0=\log Z^0(g)+3g\sum_j x_j n_g(x_j),\qquad n_g(x)=(e^{gx}-1)^{-1}.
+\end{equation*}
+Let $S(\rho)=-\Tr\rho\log\rho$.
+
+\begin{lemma}\label{lem:representation}
+For each $l>0$ with $m$ in \eqref{eq:G} held fixed,
+\begin{equation}\label{eq:part}
+ \lim_{N\to\infty}\Tr e^{lG_N}=Z^0(l) Z_{l,B_l}(y)
+ \quad\text{and}\quad
+ \mathcal S_g(\nu,y)=\lim_{N\to\infty}\big(S(\rho_N)-S^0\big).
+\end{equation}
+Write $\omega_k=2\pi k/g$ for $k\in\Z$, $D_0=\diag(x_j)$ on the one-register index space $\R^n$, $v=(v_j)_j$ and $w(\omega)=(D_0-\ii\omega I)^{-1}v$. For each axis $a$, the matrix of number expectations has the limit
+\begin{equation}\label{eq:number}
+ \lim_{N\to\infty}(\langle A_{ia}^* A_{ja}\rangle_N)_{ij}=n_g(D_0)+E_a,\qquad
+ E_a=\frac1g\sum_{k\in\Z}\left(\int\frac{z^2}{z^2+\omega_k^2}\nu_a(\mathrm d z)\right)
+ w(\omega_k)w(\omega_k)^\top .
+\end{equation}
+The fraction at $z=\omega_k=0$ is one. The transpose in this formula has no conjugation. For a set of indices $L$, let $W_L$ be the terms of $W$ with $j\in L$. Then
+\begin{equation}\label{eq:linear}
+ \lim_{N\to\infty}\langle W_L\rangle_N
+ =\sum_{j\in L,a} b_j\int_0^g j_{g,x_j}(s) C_a(s)\dd s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand in $W$ by ordered integration of its times. For each fixed word the unnormalized register traces are nonnegative sums over number paths. As $N$ increases they increase to the infinite sums, since all ladder matrix elements are nonnegative and the free propagation is diagonal. For a register of frequency $x$ set $Q(s)=e^{-xs}A+e^{xs}A^*$ and $q=e^{-lx}$. The infinite ordered trace divided by the free partition function is an expectation of these operators in decreasing time order with geometric weights $(1-q)q^k$. For a polynomial word $U$, cyclic summation and $[A,A^*]=I$ give
+\begin{equation*}
+ \langle AU\rangle=(1-q)^{-1}\langle[A,U]\rangle
+ \quad\text{and}\quad
+ \langle A^*U\rangle=-q(1-q)^{-1}\langle[A^*,U]\rangle .
+\end{equation*}
+The sums converge absolutely since the entries grow at most polynomially in the occupation number. Commuting through the word pairs the leftmost $Q(s)$ with each $Q(u)$ at $u\le s$ with coefficient
+\begin{equation}\label{eq:osc}
+ \frac{e^{-x(s-u)}+e^{-x(l-s+u)}}{1-e^{-lx}} .
+\end{equation}
+This proves the Gaussian pairing rule by induction. Separate registers factor. Multiplication by $v_j^2$ makes \eqref{eq:osc} equal to $b_j j_{l,x_j}(s-u)$ on the circle. The spin traces at order $k$ are bounded by $2^{k+1}\exp(l(|y|+2\chi))$ since $|\sigma^a-m_a I|_{\op}\le2$. Summing the dominating pairings with the time integrals gives a bound $2Z^0(l)\exp(l(|y|+2\chi)+6l\chi)$, using $\int_0^l j_{l,x_j}=1$. The factorials for $2p$ marks give $1/(2^p p!)$ in unordered pair integrals. The same argument with one or two prescribed ladder operators at time zero costs at most a polynomial in the order times a fixed exponential series, since a prescribed operator contracts either with another prescribed operator or with one of the inserted ones and all frequencies are fixed and positive. Thus all expansions used here pass to the limit at fixed $l$.
+
+In the spin trace the pair insertions are now the centered marks $\sigma^a-m_a I$. Expanding the two factors of each pair, a singleton has coefficient $-\chi m_a$ since the other time integrates to $\chi$ for $B_l$. The identity pairs supply $\exp(l\chi|m|^2/2)$. Summing these two types of terms cancels the two shifts in \eqref{eq:G}. The remaining trace is exactly $Z_{l,B_l}(y)$, and the cancellation holds in the presence of fixed spin marks as well. This proves the partition function limit in \eqref{eq:part}. The convex functions $l\mapsto\log\Tr e^{lG_N}$ converge pointwise to a differentiable function by this limit and \eqref{eq:S}. Bounding the derivatives between two difference quotients proves convergence of the derivatives at $g$. Apply $1-g\partial_l$ at $l=g$ to obtain the entropy equality.
+
+Inserting $W_L$ at zero pairs its register with one at time $s$. The two centered spin marks give $C_a(s)$ because $m$ is the spin mean at $l=g$. This yields \eqref{eq:linear}. With the ordered insertion $A_{ia}^*A_{ja}$ at zero, pairing the two inserted operators together gives $\delta_{ij}n_g(x_j)$. The other terms pair them separately at times $s,u$. The latter contribution is
+\begin{equation*}
+ \int_0^g\int_0^g
+ \frac{v_i e^{-x_i s}}{1-e^{-gx_i}}\frac{v_j e^{-x_j(g-u)}}{1-e^{-gx_j}}
+ C_a(s-u)\dd s\dd u .
+\end{equation*}
+Indeed $\langle Q(s)A^*\rangle=e^{-xs}/(1-q)$ and $\langle Q(u)A\rangle=e^{-x(g-u)}/(1-q)$. Inserting the Fourier series in \eqref{eq:cond} gives \eqref{eq:number}. Both denominator factors are $x_j-\ii\omega_k$ with the respective indices, because the two register kernels have opposite time orientation. The sum is absolutely convergent at fixed positive frequencies and is real by pairing $k,-k$.
+\end{proof}
+
+\section{Estimates for frequency intervals}\label{sec:est}
+We use the trace norm $\|\cdot\|_{\mathrm{tr}}$, including for complex matrices. Separate the low indices $L=\{j:gx_j<1\}$ and the intervals
+\begin{equation*}
+ I_k=\{j:R_k\le g x_j<2R_k\},\qquad R_k=2^k,\qquad h_k=R_k/g,\qquad k=0,1,\ldots .
+\end{equation*}
+Use $b_L=\sum_{j\in L}b_j$ and $b_{I_k}=\sum_{j\in I_k}b_j$. Within one nonempty $I_k$ use $R=R_k$, $h=h_k$, $I_*=I_k$, $D_*=\diag(x_j)_{j\in I_*}$ and $v_*=(v_j)_{j\in I_*}$. For a matrix acting on all indices the subscript $I_*$ means compression to this interval. On this space let $Q_d$ be the orthogonal projection on the complement of
+\begin{equation}\label{eq:spaces}
+ \operatorname{span}\{v_*,D_*v_*,\ldots,D_*^{d-1}v_*\},\qquad d\ge0,
+\end{equation}
+where $Q_0=I$. For each axis define
+\begin{equation*}
+ t_{k,a}=\int\min\{z/h_k,h_k/z\}\nu_a(\mathrm d z)+(R_k^{-1}+R_k e^{-R_k})X_a ,
+\end{equation*}
+with zero integrand at $z=0$. In particular $\sum_{k\ge0} t_{k,a}\le C X_a$ by the geometric series on the two sides of $h_k=z$.
+
+\begin{lemma}\label{lem:error}
+For the low indices,
+\begin{equation}\label{eq:low}
+ g\sum_{j\in L,a} x_j |(E_a)_{jj}|+g\left|\lim_{N\to\infty}\langle W_L\rangle_N\right|\le C b_L X .
+\end{equation}
+On each nonempty interval and for every $d,e'\ge0$,
+\begin{equation}\label{eq:tail}
+ \|Q_d (E_a)_{I_*} Q_{e'}\|_{\mathrm{tr}}\le C3^{-d-e'}b_{I_*}X_a
+ \quad\text{and}\quad
+ \|(E_a)_{I_*}\|_{\mathrm{tr}}\le C b_{I_*} t_{k,a}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $gx_j<1$ the bound
+\begin{equation*}
+ g x_j |(E_a)_{jj}|\le\frac{b_j X_a}{2}\sum_{n\in\Z}\frac{x_j^2}{x_j^2+\omega_n^2}\le C b_j X_a
+\end{equation*}
+follows from \eqref{eq:number} by summing $1/n^2$ off zero. Also $g j_{g,x_j}(s)\le C$ for these frequencies. Equations \eqref{eq:linear} and \eqref{eq:cond} give \eqref{eq:low}.
+
+On $I_*$ we have $\|v_*\|^2\le h b_{I_*}$. Set $w_*(\omega)=(D_*-\ii\omega I)^{-1}v_*$. Expanding the resolvent about $3h/2-\ii\omega$ to degree $d-1$ and keeping the exact remainder gives
+\begin{equation*}
+ \|Q_d w_*(\omega)\|\le
+ \left(\frac{h/2}{|3h/2-\ii\omega|}\right)^d\|w_*(\omega)\|
+ \le 3^{-d}\frac{\|v_*\|}{\sqrt{h^2+\omega^2}} .
+\end{equation*}
+Indeed every term before the remainder lies in \eqref{eq:spaces}. Use the rank-one trace norm of the products in \eqref{eq:number} and $g^{-1}\sum_n(h^2+\omega_n^2)^{-1}\le C/h$ since $gh\ge1$. This proves the first part of \eqref{eq:tail}.
+
+For the other bound consider a fixed mode $z$ of $\nu_a$ in \eqref{eq:number}. If $0\le z\le h$, its trace norm contribution per unit mass is at most
+\begin{equation*}
+ \frac{\|v_*\|^2}{h^2}\frac1g\sum_{n\in\Z}\frac{z^2}{z^2+\omega_n^2}
+ \le C b_{I_*}(z/h+R^{-1}).
+\end{equation*}
+For $z>h$ write the fraction as $1-\omega_n^2/(z^2+\omega_n^2)$. The second term costs at most
+\begin{equation*}
+ \frac{\|v_*\|^2}g\sum_{n\in\Z}\frac{\omega_n^2}{(z^2+\omega_n^2)(h^2+\omega_n^2)}
+ \le C b_{I_*} h/z .
+\end{equation*}
+For the term one we use the transpose in \eqref{eq:number}. Put $u(s)_j=v_j e^{-x_j s}/(1-e^{-gx_j})$ on $I_*$. Fourier expansion gives
+\begin{equation*}
+ \frac1g\sum_{n\in\Z}w_*(\omega_n)w_*(\omega_n)^\top
+ =\int_0^g u(s)u(g-s)^\top\dd s .
+\end{equation*}
+The trace norm is bounded by $g e^{-gh}\|v_*\|^2/(1-e^{-gh})^2\le C b_{I_*}R e^{-R}$. Integrating the bounds against $\nu_a$ proves \eqref{eq:tail}.
+\end{proof}
+
+For each nonempty interval let $U_k=\ker Q_{k+1}$ and $V_k=\ran Q_{k+1}$, and write $U,V$ for their orthogonal direct sums. Thus $\dim U_k\le k+1$. We use these decompositions on each of the three axes. A real orthogonal change of the register coordinates within each interval is implemented by the same change of the creation and annihilation operators. In detail, apply the transformed creation operators to the vacuum with the usual normalization by the square roots of the factorials. The canonical commutators make those vectors orthonormal and their number at each occupation equals the dimension of that occupation space. This gives an orthonormal basis preserving the total cutoff, in which the registers split into $L,U,V$. All high-frequency interaction terms in $W$ act in $U$ since $v_*\in U_k$. In this basis
+\begin{equation}\label{eq:decomp}
+ H=H_L+H_U+H_V+H_{UV}.
+\end{equation}
+Here the diagonal parts are the free number Hamiltonians of $D_0$ compressed to the indicated spaces. The last part has the two off-diagonal blocks of $D_0$ between $U$ and $V$. Explicitly the number Hamiltonian of a real symmetric matrix $D$ in its register basis is $\sum_{a,i,j} D_{ij} A_{ia}^* A_{ja}$.
+
+Use superscript $0$ for the free thermal energy $E^0$ and entropy $S^0$ at inverse temperature $g$, and subscripts $L,V$ when only the indicated compressed spaces are kept. For example $E_V^0=3\tr(D_V n_g(D_V))$, where $D_V$ is the compression of $D_0$ to $V$. Put $S_{\rm high}^0=S^0-S_L^0$. Write $\langle H_T\rangle=\lim_{N\to\infty}\langle H_T\rangle_N$ for each part of \eqref{eq:decomp}, which exists by \eqref{eq:number}.
+
+\begin{lemma}\label{lem:passive}
+Uniformly over the finite set of frequencies,
+\begin{align}
+ &|S_{\rm high}^0-S_V^0|\le C,\label{eq:free}\\
+ &g|\langle H_V\rangle-E_V^0|+g|\langle H_{UV}\rangle|
+ +g|\langle H_L\rangle-E_L^0|+g|\langle W_L\rangle|\le C(1+X).\label{eq:passive}
+\end{align}
+Here and below $\langle W_L\rangle$ denotes the limit in \eqref{eq:linear}.
+\end{lemma}
+\begin{proof}
+The free entropy of one register of scaled frequency $u=gx$ is
+\begin{equation*}
+ s_0(u)=-\log(1-e^{-u})+\frac{u}{e^u-1}.
+\end{equation*}
+Both $s_0(u)$ and the scaled mean excitation energy $u/(e^u-1)$ are decreasing and bounded by $C(1+R)e^{-R}$ for $u\ge R\ge1$. Compression in $I_k$ to $V_k$ removes at most $k+1$ dimensions. Eigenvalue interlacing bounds the change in the sum of either decreasing nonnegative function by $C(k+1)(1+R)e^{-R}$. Summing gives \eqref{eq:free} and the corresponding estimate for $g$ times the difference of the mean excitation energy in the free high-frequency registers and $E_V^0$.
+
+In the high free state before compression, the contributions of $H_U,H_{UV}$ to the scaled energy on this interval are at most $C(k+1)R e^{-R}$ in absolute value. The corresponding operators on the index space have ranks at most $2(k+1)$ and norms at most $4h$, and $\|n_g(D_*)\|\le C e^{-R}$. Thus the free part of $\langle H_V\rangle$ differs from $E_V^0$ by at most $C/g$, and the free part of $g\langle H_{UV}\rangle$ is bounded as well. The correction from $E_a$ in \eqref{eq:number} to the scaled contributions of $H_V,H_{UV}$ is at most $CR\,3^{-(k+1)} b_{I_k} X_a$ on axis $a$ by the first part of \eqref{eq:tail}. Use $R=2^k$ and $\sum_k b_{I_k}\le1$ to sum. The low terms of \eqref{eq:passive} follow from \eqref{eq:low}.
+\end{proof}
+
+\section{Upper and lower entropy bounds}\label{sec:entropy}
+For $x\ge0$ put $s(x)=(1+x)\log(1+x)-x\log x$, with $s(0)=0$. The Gibbs entropy inequality against the geometric distribution of mean $x$ bounds the entropy of a register of mean occupation $x$ by $s(x)$. At zero mean the register is in the vacuum. We will use $s(x)\le C x^{2/3}$, which follows from the asymptotics at zero and infinity.
+
+\begin{lemma}\label{lem:active}
+There is an orthonormal basis of $U$ in which the sum over its registers of $s$ applied to the limiting mean occupations is at most $C(1+X)$.
+\end{lemma}
+\begin{proof}
+In $U_k$ use Gram--Schmidt in the order $v_*,D_*v_*,\ldots,D_*^k v_*$. If a vector is dependent on the previous ones, the span is invariant under $D_*$ and the construction stops. The vector at step $d$, numbered from zero, belongs to $\ran Q_d$. Its limiting mean occupation on axis $a$ is bounded by
+\begin{equation*}
+ C e^{-R_k}+ C b_{I_k}\min\{3^{-2d}X_a,t_{k,a}\}
+ \le C e^{-R_k}+ C b_{I_k}3^{-d}\sqrt{X_a t_{k,a}}
+\end{equation*}
+by \eqref{eq:number} and both bounds in \eqref{eq:tail}. Raise this to power $2/3$ and sum over $d$ and $k$. The first terms sum to at most $C\sum_k(k+1)e^{-2R_k/3}<\infty$. For the second use the geometric series in $d$ and
+\begin{equation*}
+ X_a^{1/3}\sum_k b_{I_k}^{2/3}t_{k,a}^{1/3}
+ \le X_a^{1/3}\left(\sum_k b_{I_k}\right)^{2/3}\left(\sum_k t_{k,a}\right)^{1/3}
+ \le C X_a^{2/3}.
+\end{equation*}
+Summing over the three axes gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:imp}]
+For a fixed finite list of positive frequencies use the state $\rho_N$ of Section~\ref{sec:oscillator}, viewed as a state on the tensor product with zero extension outside the total cutoff. Entropy subadditivity bounds $S(\rho_N)$ by the spin entropy, the sum of individual entropies in the basis of Lemma~\ref{lem:active}, and the joint entropy in the remaining registers $L,V$. The spin entropy is at most $\log2$. In $L,V$ compare to the free Gibbs state. The entropy of the restriction there is at most
+\begin{equation*}
+ S_L^0+S_V^0+g\big(\langle H_L+H_V\rangle_N-E_L^0-E_V^0\big).
+\end{equation*}
+One may use the Gibbs inequality on its finite number support and enlarge the free trace to the unrestricted one. The means of all the finitely many registers converge by \eqref{eq:number}. Subtract $S^0$ and pass to the limit. Lemmas~\ref{lem:passive} and~\ref{lem:active} give
+\begin{equation*}
+ \limsup_{N\to\infty}(S(\rho_N)-S^0)\le C(1+X).
+\end{equation*}
+
+For the lower bound write $G=G_U-H_L-H_V-H_{UV}+W_L$, where $G_U$ acts on the spin and $U$ only. The supremum $b$ of its energy over finite number unit vectors is finite by the quadratic form bound on a linear coupling. In detail, $D_U$ is positive definite when $U$ is nonzero. For each ladder term the modulus of its expectation is bounded by a constant times the square root of the corresponding number expectation, since the spin factors have norm at most two. Absorb these terms in half the negative number energy plus a constant depending on the fixed list. Also $\langle G_U\rangle_N\le b$ by reduction to these registers. For $\eps>0$ choose an energy at least $b-\eps$ in a unit vector supported at occupation at most $M$ on $U$. For $N>M$ use this vector tensored with the free Gibbs state in $L,V$ truncated to their joint total occupation at most $N-M$. This trial state is within the total cutoff $N$, and the cross terms $H_{UV},W_L$ have expectation zero since the truncated free state is invariant under the common number phase. The Gibbs variational inequality gives
+\begin{equation*}
+ \log\Tr e^{gG_N}\ge g\langle G_U\rangle_N-g\eps+\log Z^0_{L,V,N-M}(g),
+\end{equation*}
+where the last quantity is the log partition function of the indicated truncated registers. Subtract $g\langle G\rangle_N$ and $S^0$, let $N\to\infty$ and then $\eps\downarrow0$. We obtain
+\begin{align*}
+ \liminf_{N\to\infty}(S(\rho_N)-S^0)
+ &\ge S_V^0-S_{\rm high}^0\\
+ &\quad+g\big(\langle H_L+H_V+H_{UV}-W_L\rangle-E_L^0-E_V^0\big)
+ \ge -C(1+X)
+\end{align*}
+by Lemma~\ref{lem:passive}. Together with \eqref{eq:part} this proves \eqref{eq:uniform} for all finite lists. The case of the empty list is the ordinary spin entropy.
+
+For a general measure at fixed $g$, both $x\mapsto j_{g,x}$ and $x\mapsto d_{g,x}$ are continuous in $L^1([0,g])$ on $[0,\infty)$, including zero by \eqref{eq:dmode}, with uniformly bounded norms. Truncate at large $x$ and approximate on compact intervals by finite sums at positive nodes, preserving the bound on the total mass. The two resulting kernels converge to $B,D$ in $L^1$. The ordered series bound following \eqref{eq:S} gives continuity of $\mathcal S_g$ and of the field Hessian for these approximations, at fixed $y,g$, since the real limiting trace is positive. The uniform bound therefore passes to the limit.
+\end{proof}
+\section{The frequency sum and the candidate}\label{sec:final}
+For $y>0$ use the scalar transform
+\begin{equation*}
+ R(y)=\int_{(0,\infty)}\frac{x^2}{x^2+y^2}\,\nu(\mathrm d x)
+\end{equation*}
+and put $R(0)=\chi$, including any atom at zero. Extend evenly to negative arguments. In expressions containing $yR'(y)$ use zero at $y=0$.
+
+\begin{lemma}\label{lem:sum}
+For $D$ from \eqref{eq:D},
+\begin{equation*}
+ \left|g\int_0^g\big(B(s)D(s)-\tfrac32 B(s)^2\big)\dd s\right|\le C .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+At $y_n=2\pi n/g$ the unnormalized Fourier coefficients $\int_0^g B(s)e^{-\ii y_n s}\dd s$ are $R(y_n)$ by direct integration. The coefficients of $a^2 B_{ag}(a\,\cdot)$ are $aR(y_n/a)$, so those of $D$ are $R(y_n)-y_nR'(y_n)$. Parseval gives
+\begin{equation*}
+ g\int_0^g\big(BD-\tfrac32 B^2\big)\dd s=-\tfrac12\sum_{n\in\Z} h(y_n),\qquad
+ h(y)=R(y)^2+2yR(y)R'(y).
+\end{equation*}
+For $y>0$ we have $h(y)=(yR(y)^2)'$ and $\int_0^\infty h=0$. Indeed $R\le1$ and $R(y)\le 1/y$ since $x^2 a_g(x)\le2x$ and $\eta$ has mass at most one. Also $0\le-yR'(y)\le2R(y)$, which gives integrability of $h$. For its total variation on the positive axis note that $\int_0^\infty |R'|\le1$ by monotonicity and $\int_0^\infty y|R''(y)|\dd y\le C$ by integrating the second derivative of each mode with the substitution $y=xu$. In fact $\int_0^\infty u|(\mathrm d^2/\mathrm d u^2)(1+u^2)^{-1}|\dd u<\infty$. Thus
+\begin{equation*}
+ \int_0^\infty |h'(y)|\dd y
+ \le\int_0^\infty (4R|R'|+2y|R'|^2+2yR|R''|)\dd y\le C .
+\end{equation*}
+Subtract the average of $h$ over $[y_{n-1},y_n]$ from $h(y_n)$ for each $n\ge1$. The total absolute error is at most the variation on $(0,\infty)$, and the averages sum to zero. Including the negative frequencies and $h(0)=\chi^2$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Return to a scalar candidate. Put $\alpha(t)=g\xi([0,t])$ for $0\le t<e$, $I=\int_0^e t\alpha(t)\dd t$ and $A=\int_0^g B(s)^2\dd s$. Let $Y$ be the rescaled terminal field with mean spin $m=\nabla_y\Phi(B,Y)/g$. In the scaled recursion of \textup{[\BookPlace{A052-s1}{A052}, Section 1]}, the cut conditions, control formula and product rule give
+\begin{equation}\label{eq:terminal}
+ \E\Phi(B,Y)=g F_0(0)+\tfrac{3g}2 I\quad\text{and}\quad
+ \E Y\cdot m=3e\chi+6I ,
+\end{equation}
+where $F_0$ uses the scaled terminal function $\Phi(B,\cdot)/g$. To verify these identities directly, put $M(t)=\E|\nabla F_t(Y_t)|^2$ and $U(t)=\E\Delta F_t(Y_t)$. The scalar first variation in \textup{[\BookPlace{P158-s2}{P158}, Section 2]} gives $\int_z^e (M(t)-3t)\dd t=0$ for $z\in\supp\xi$, since the support is in the minimum set and contains $e$. Integrating against $g\xi$ yields $\int_0^e\alpha(t)M(t)\dd t=3I$. The expected drift of $F_t(Y_t)$ equals $\alpha(t)M(t)/2$, and that of $Y_t\cdot\nabla F_t(Y_t)$ equals $\alpha(t)M(t)+U(t)$. The Hessian equation gives $U'=-\alpha M'$ almost everywhere and $U(e)=3\chi$ by thermal stationarity. Hence
+\begin{equation*}
+ \int_0^e U(t)\dd t=3e\chi+\int_0^e t\alpha(t)M'(t)\dd t=3e\chi+3I.
+\end{equation*}
+For the second equality, integrate $t\alpha(t)(M-3t)'$ by parts. The boundary terms and the integral against $t\mathrm d\alpha$ vanish by the cut moments, and $\int\alpha(M-3t)=0$ as just proved. This gives \eqref{eq:terminal} without needing full support. The thermal equation identifies the averaged uncentered scalar two-mark function with $B(s)+e$. Differentiating the pair kernel in \eqref{eq:S} hence gives
+\begin{equation*}
+ \E\partial_B\Phi(B,Y)[D]=\frac{3g}2\int_0^g (B(s)+e)D(s)\dd s
+ =\frac{9g}4 A+\frac{3g}2 e\chi+O(1)
+\end{equation*}
+by Lemma~\ref{lem:sum} and $\int_0^g D=\chi$. On the other hand, $g(e^2-\int_0^1 q(a)^2\dd a)=2I$, so the definition of the candidate value gives
+\begin{equation*}
+ \mathsf v_g-g\mathsf d_g=g F_0(0)-\tfrac{9g}4(A+2e\chi+2I).
+\end{equation*}
+Substituting \eqref{eq:terminal} into \eqref{eq:S} and using the last two displays proves $\mathsf v_g-g\mathsf d_g=\E\mathcal S_g(\nu,Y)+O(1)$. The thermal identity gives $\E X=3\chi\le3$ for the susceptibility trace $X$ of \eqref{eq:cond} at $Y$. Apply Theorem~\ref{thm:imp} to conclude \eqref{eq:main}.
+\end{proof}
+
+
+
+\section{An entropy bound uniform in the external field}
+Theorem~\ref{thm:imp} bounds the entropy difference by a function of the susceptibility in the given field. We now remove that dependence at the cost of a power of $\log g$. This also gives a simultaneous positive quadrature for the original kernel and its length derivative, including a possible atom at zero. Take $g\ge17/8$ throughout.
+\begin{lemma}\label{separate:lem:continuity}
+Consider two positive measures $\nu,\widetilde\nu$ of masses at most one, with bounded continuous kernels $B,\widetilde B$ and $D,\widetilde D$ given by \eqref{eq:D}. Then
+\begin{equation*}
+ |\mathcal S_g(\nu,y)-\mathcal S_g(\widetilde\nu,y)|
+ \le Cg^2(\|B-\widetilde B\|_1+\|D-\widetilde D\|_1)
+\end{equation*}
+uniformly over $y\in\R^3$.
+\end{lemma}
+\begin{proof}
+Interpolate the two kernels linearly. Throughout this interpolation the exchange expansion \textup{[\BookPlace{A089}{A089}, Equation (2.1)]} is a positive sum with scalar prefactor $e^{-g\int_0^g B/2}$. Its term with $m$ interchanges has the factor $\prod_j2\cosh(rl_j)$ where $r=|y|$ and the $l_j$ are the lengths of at most $m+1$ circles with total length $g$. Inserting one additional interchange changes this factor by a ratio in $[1/4,4]$ by \textup{[\BookPlace{A089-t2.1}{A089}, Lemma 2.1]}. A derivative of the sum without the prefactor in direction $E$, divided by that sum, is therefore bounded by $4g\|E\|_1$. Two insertions give a bound $16g^2\|E\|_1\|H\|_1$. Including the scalar term and taking logarithms yields
+\begin{equation}\label{separate:eq:der}
+ |\partial_B\Phi[E]|\le5g\|E\|_1\quad\text{and}\quad
+ |\partial_B^2\Phi[E,H]|\le32g^2\|E\|_1\|H\|_1 .
+\end{equation}
+For the field derivative first divide the sum by $e^{rg}$. On each product the logarithmic derivative $r\partial_r$ of the divided product has absolute value
+\begin{equation*}
+ \sum_j rl_j(1-\tanh(rl_j))\le m+1 ,
+\end{equation*}
+using $u(1-\tanh u)\le1$ on $u\ge0$. The expected $m$ in the normalized sum is at most $4g\int_0^g B\le4g$ by inserting an interchange with weight $B$. With one prescribed extra interchange the derivative of the divided product has the bound $m+2$ times that product. Taking the derivative of the ratio for $\partial_B\Phi[E]$ thus gives $|r\partial_r\partial_B\Phi[E]|\le Cg^2\|E\|_1$, also true at zero. Now use $\|D\|_1,\|\widetilde D\|_1\le C$ in \eqref{separate:eq:der} and integrate the three derivative bounds along the segment.
+\end{proof}
+
+\subsection{Positive quadrature and oscillator entropy}\label{separate:sec:quad}
+\begin{lemma}\label{separate:lem:quadrature}
+Suppose $\eta([0,\infty))\le1$ and $\nu([0,\infty))\le1$. There is a positive measure $\widetilde\nu$ of mass at most one supported on at most $C(1+\log g)^2$ points of $[g^{-8}/2,2g^8]$ such that
+\begin{equation*}
+ \|B-\widetilde B\|_1+\|D-\widetilde D\|_1\le Cg^{-6}.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Use $M=\lceil 8\log_2 g\rceil$. Drop the mass above $2^M$, which is at most $2^{1-M}$ by $a_g(x)\le2/x$. Move all mass below $2^{-M}$ to $2^{-M}$. In coordinates $t=s/g$, both $g j_{g,x}(gt)$ and $g d_{g,x}(gt)$ are smooth functions of $gx\in[0,1]$ uniformly in $0\le t\le1$, with the singularity at zero removed by the expansions of the exponentials. The resulting $L^1$ error is at most $Cg2^{-M}$.
+
+On each dyadic interval $[b,2b]$ between the two cutoffs, consider the complex disk $|z-3b/2|\le b$. The functions $j_{g,z},d_{g,z}$ are analytic there as $L^1$ functions and satisfy
+\begin{equation*}
+ \|j_{g,z}\|_1+\|d_{g,z}\|_1\le C.
+\end{equation*}
+Indeed $\Re z\ge b/2$, $|z|\le5b/2$, $|1-e^{-gz}|\ge1-e^{-gb/2}$ and $|gz/(e^{gz}-1)|\le C$. Integrate $C b e^{-bu/2}(1+bu)/(1-e^{-gb/2})$ over $0\le u\le g$ in \eqref{eq:dmode} and in the formula for $j$. The Taylor polynomials of degree $M$ at $3b/2$ have errors at most $C2^{-M}$ on $[b,2b]$ by the Cauchy bounds.
+
+Assign the interval endpoints to only one interval each. By the finite-dimensional convex hull theorem applied to $(x,x^2,\ldots,x^M)$ on the closed interval, the restriction of $\nu$ on each part has a positive quadrature on at most $M+1$ points with the same moments of orders zero through $M$. A part of zero mass needs no points. The Taylor errors are multiplied by at most twice the mass on the corresponding interval. Summing gives $C2^{-M}$ for this step, proving the assertion.
+\end{proof}
+
+\begin{lemma}\label{separate:lem:entropy}
+If $\nu=\sum_{j=1}^m b_j\delta_{x_j}$ with $b_j>0$, $x_j>0$ and $\sum_j b_j\le1$, then for every $y$,
+\begin{equation}\label{separate:eq:entropy}
+ |\mathcal S_g(\nu,y)|\le C\left(1+\sum_{j=1}^m\log\frac1{1-e^{-x_j/2}}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the registers of Lemma~\ref{lem:representation}, with each occupation separately bounded by $N$, and use zero as the centering vector in the generator. Thus $H_N$ denotes the compressed free Hamiltonian of the registers and
+\[
+ G_N=y\cdot\s-H_N+\sum_{j,a}\sqrt{b_j x_j/2}\,\sigma^a(A_{ja}+A_{ja}^*).
+\]
+As in the proof of \eqref{eq:part},
+\begin{equation}\label{separate:eq:fock}
+ \lim_{N\to\infty}\frac{\Tr e^{lG_N}}{\Tr e^{-lH_N}}=Z_{l,B_l}(y)\qquad(l>0).
+\end{equation}
+Indeed the cancellation of the two shifts there holds for any fixed centering vector. For separate occupation cutoffs the same nonnegative number paths exhaust the registers monotonically, with the same pairing majorant. The free trace is over registers alone.
+
+Let $P_N(l)=\log\Tr e^{lG_N}$ and $Q_N(l)=\log\Tr e^{-lH_N}$. Their pointwise limits are finite and differentiable on $(0,\infty)$ by \eqref{separate:eq:fock}, the explicit free trace and differentiability of the rescaled ordered series. Both functions are convex, so their derivatives converge at each fixed $l>0$ by bounding between two difference quotients. By \eqref{eq:S},
+\begin{equation*}
+ \mathcal S_g(\nu,y)=\lim_{N\to\infty}\big(P_N(g)-gP_N'(g)-Q_N(g)+gQ_N'(g)\big).
+\end{equation*}
+
+For any finite Hermitian $G$ and $P(l)=\log\Tr e^{lG}$, put $U(l)=P(l)-l\lambda_{\max}(G)\ge0$. The entropy of the normalized exponential of $gG$ is $P(g)-gP'(g)$. Convexity of $U$ yields
+\begin{equation*}
+ 0\le P(g)-gP'(g)\le\frac{gU(1)-U(g)}{g-1}\le2 U(1).
+\end{equation*}
+The top eigenvalue of $G_N$ is at least $|y|$ by the vacuum and a spin eigenvector. The form bound
+\begin{equation*}
+ G_N\preceq (|y|+3\sum_j b_j)I-\tfrac12 H_N
+\end{equation*}
+follows for each interaction by $2\sqrt{b_j x_j/2}\|A_{ja}v\|\|v\|\le (x_j/2)\|A_{ja}v\|^2+b_j\|v\|^2$. Hence by eigenvalue comparison
+\begin{equation*}
+ P_N(1)-\lambda_{\max}(G_N)\le\log2+3+3\sum_{j=1}^m\log\frac1{1-e^{-x_j/2}} .
+\end{equation*}
+For the free register exponent the top eigenvalue is zero and $Q_N(1)$ is bounded by the last sum with its factor three. These uniform estimates for the two entropies give \eqref{separate:eq:entropy} on passing to the limit.
+\end{proof}
+
+Combining Lemmas~\ref{separate:lem:continuity}, \ref{separate:lem:quadrature} and~\ref{separate:lem:entropy} gives
+\begin{equation}\label{separate:eq:uniform}
+ |\mathcal S_g(\nu,y)|\le C(1+\log g)^3
+\end{equation}
+for every original measure under the two mass bounds and every field $y$. Indeed there are at most $C(1+\log g)^2$ positive quadrature nodes, each with $\log(1/(1-e^{-x_j/2}))\le C(1+\log g)$. The approximation cost in \eqref{eq:S} is at most $Cg^{-4}$. In particular \eqref{separate:eq:uniform} permits an atom at frequency zero.
+
+The last identity of the proof of Theorem~\ref{thm:main} therefore also gives the estimate $|\mathsf v_g-g\mathsf d_g|\le C(1+\log g)^3$ without using the final susceptibility average. Under the hypotheses of Corollary~\ref{cor:selection}, integrating $(1+\log s)^3/s^2$ over $s\ge g$ gives the corresponding error $C(1+\log g)^3$ in $p(g)-gE_p$.
+
+
+
+\end{document}

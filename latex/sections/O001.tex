@@ -1,0 +1,367 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.9in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={A Hamilton--Jacobi upper bound for the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\avg}[1]{\overline{#1}}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O001}\par\smallskip
+{\raggedright\Large\bfseries A Hamilton--Jacobi upper bound for the quantum Heisenberg spin glass\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We use the same-replica factorization and auxiliary-spin estimates of the related section \textup{[\BookPlace{O052}{O052}]} to bound the upper limit of the pressure by a Hamilton--Jacobi solution. We include the full imaginary-time correlation as one coordinate and the matrix overlap path as the other. We test the reverse inequality in the argument of Chen, Issa and Mourrat. On a restricted set of initial data the best single-slope comparison costs $\beta^2/96+O(\beta)$ as $\beta\to\infty$. The Hamilton--Jacobi value itself is $O(\beta)$. A family of slopes satisfying a pairwise quadratic inequality gives a sufficient condition for convergence. We have not proved the sharp form of that condition.
+\par\endgroup\smallskip
+
+\section{The comparison}
+
+Let $g_{ij}$ be independent standard Gaussians and let $\sigma^a$ be the Pauli matrices. We use the ordinary trace and set
+\[
+ S^a=\sigma^a/2,\qquad H_N=-\frac1{\sqrt N}\sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,\qquad
+ p_N=\frac1N\E\log\Tr e^{-\beta H_N},\qquad a=\frac{\beta^2}{2}>0.
+\]
+Write $p_-$ and $p_+$ for the lower and upper limits. In the convention of \cite{CIM}, the Hamilton--Jacobi bound is a lower bound on the negative pressure. Here it gives an upper bound. The classical Gaussian model of \cite{Mou} has a positive measure on vector configurations. Its theorem does not apply directly to the trace of the exponential of noncommuting bonds.
+
+\paragraph{The two coordinates.}
+Work first over the reals. Let $E$ be the Hilbert space of pairs of square-integrable symmetric $3$ by $3$ matrix functions on $[0,1]$. Put
+\[
+ [x,y]=\langle Jx,y\rangle=\int_0^1 C:D-\int_0^1 q:r,\qquad
+ x=(C,q),\quad y=(D,r),\quad Jx=(C,-q),
+\]
+with $C:D=\sum_{ij}C_{ij}D_{ij}$. A bath is a finite-mass positive mixture of the modes
+\[
+ K_{\lambda,e}(s)=\frac{\cosh(\lambda(1/2-s))}{\cosh(\lambda/2)}ee^{\mathsf T},
+ \qquad \lambda\ge0,\quad e\in\mathbb S^2 .
+\]
+Here and below mixtures include integrals. The mass $|B|_{\rm m}$ equals $\Tr B(0)$. The path $q$ is positive semidefinite and nondecreasing, with $q_*=q(1-)$ and the right-continuous representative on $[0,1)$. We take the set of velocities
+\begin{equation}\label{vel}
+ \V=\{(C,q): C=B+q_*,\ B\text{ a bath},\
+     \Tr q_*\le 1/4,\ |B|_{\rm m}+\Tr q_*\le 3/4\}.
+\end{equation}
+The zero bath is allowed. This is an outer bound on possible responses. Convexity is immediate. For compactness, the unit modes form a compact set in $L^2$ after adjoining zero at infinite frequency. Extract weak limits of the mixing measures on the compactified mode space and discard mass at infinity. The integrals converge in $L^2$ by uniform finite-dimensional approximation. Bounded monotone paths have subsequences converging a.e.\ and in $L^2$ by scalar Helly selection on a finite spanning set of quadratic forms. If the old endpoints converge to $Q$, then $Q-q_*\succeq0$ is absorbed as a zero-frequency bath.
+
+\paragraph{The initial condition.}
+Use the single-spin log trace with bath $B$ from \textup{[\BookPlace{O052-t2.1}{O052}, Lemma 2.1]}. For $B=\sum_j b_jK_{\lambda_j,e_j}$ with finitely many modes, define
+\begin{align*}
+ A_L(h)&=\beta h\cdot\boldsymbol S+
+ \sum_j\sum_{\ell=1}^L\left(\frac{\lambda_j}2 Z_{j\ell}
+ +\beta\sqrt{b_j/L}\,(e_j\cdot\boldsymbol S)X_{j\ell}\right),\\
+ f_B(h)&=\lim_{L\to\infty}\left\{\log\Tr\exp A_L(h)
+ -L\sum_j\log(2\cosh(\lambda_j/2))\right\}.
+\end{align*}
+Each auxiliary qubit has its own Pauli matrices $X,Z$. The extension to mixtures is by continuity. On a grid $0=s_0<\cdots<s_{k+1}=1$ let $q=Q_j$ on $[s_j,s_{j+1})$ and set $w_j=s_{j+1}-s_j$. With independent $z_j\sim\mathcal N(0,Q_j-Q_{j-1})$, $Q_{-1}=0$, put
+\[
+ F_k=f_B\Big(\sum_{j=0}^kz_j\Big),\qquad
+ F_{j-1}=s_j^{-1}\log\E_j e^{s_j F_j}\ (j=k,\ldots,1),\qquad
+ \Phi(C,q)=\Psi(C-q_*,q)=\E_0 F_0.
+\]
+Using the total covariance $C=B+q_*$ cancels the endpoint derivatives. Section~\ref{quantum} verifies the Lipschitz extension to $\V$.
+
+\paragraph{The Hamiltonian.}
+Define the following operators with both controls in $\V$,
+\begin{align}
+ T_h f(x)&=\sup_u\inf_v\left\{ f\left(x+h\frac{u+v}{2}\right)-\frac{ha}{2}[u,v]\right\},\label{game}\\
+ \HH(z)&=\sup_u\inf_v\left\{\left\langle z,\frac{u+v}{2}\right\rangle-\frac a2[u,v]\right\}.
+ \label{ham}
+\end{align}
+They use only positive additions of baths and covariance increments. For every $w\in\V$,
+\begin{equation}\label{exact}
+ \HH(aJw)=\frac a2[w,w].
+\end{equation}
+Indeed, setting $u=w$ makes the expression constant in $v$, and setting $v=w$ makes it constant in $u$. Thus $\HH$ is a Lipschitz extension of the desired quadratic Hamiltonian on the response slopes.
+
+\begin{theorem}\label{main}
+Assume the auxiliary-spin and same-replica estimates of \textup{[\BookPlace{O052-t2.1}{O052}, Lemmas 2.1, 3.2 and 5.1]}. Then
+\begin{equation}\label{bound}
+ p_+\ \le\ U(1,0):=\lim_{n\to\infty} T_{1/n}^{\,n}\Phi(0)\
+ \le\ \log 2+\frac{\beta}{\sqrt{2\pi}} .
+\end{equation}
+For any Lipschitz extension of $\Phi$ to $E$, the limit $U(t,x)=\lim_nT_{t/n}^{\,n}\Phi(x)$ solves $\partial_t U=\HH(\nabla U)$ with the extended initial condition in the viscosity sense. The value at $(1,0)$ is independent of the extension. With the extension \eqref{mcs} below the same $U$ solves
+\begin{equation}\label{quadratic}
+ \partial_t U=\frac1{\beta^2}\left(\|\nabla_C U\|_2^2-\|\nabla_q U\|_2^2\right).
+\end{equation}
+\end{theorem}
+
+For $z\in\V$ define
+\[
+ \cP(z)=\Phi(z)-\tfrac a2[z,z],\qquad
+ L(z)=\sup_{u\in\V}\left\{\Phi\left(\frac{z+u}{2}\right)-\frac a2[z,u]\right\}.
+\]
+The cavity selection in \textup{[\BookPlace{O052-t11.1}{O052}, Theorem 11.1]} gives $\cP(z_-)\le p_-\le p_+=\cP(z_+)$, allowing complex time correlations as explained below.
+\begin{theorem}\label{failure}
+For every $z\in\V$ the following bounds hold.
+\begin{equation}\label{floor}
+ U(1,0)\le L(z),\qquad 
+ \frac{\beta^2}{96}\le\inf_{v\in\V} L(v)
+ \le \frac{\beta^2}{96}+\log 2+\frac{\beta}{\sqrt{2\pi}}.
+\end{equation}
+Consequently, for a real lower selection $z_-$ the supporting inequality
+\begin{equation}\label{support}
+ \Phi(y)\le\Phi(z_-)+a[z_-,y-z_-]\qquad (y\in(z_-+\V)/2)
+\end{equation}
+would prove convergence to $\cP(z_-)$. It is false whenever $\beta^2/96>\log 2+\beta/\sqrt{2\pi}$.
+\end{theorem}
+The obstruction concerns a single slope. Section~\ref{many} gives a comparison with a family of slopes that avoids the quadratic lower bound.
+
+\section{Existence of the Hamilton--Jacobi value}\label{exist}
+
+Use a Lipschitz extension of $\Phi$ on $E$ and let $R=\max_{\V}\|u\|$. The operator $T_h$ preserves the Lipschitz constant $K$, commutes with addition of constants and is monotone. Its iterates differ in consecutive steps by at most $hM$, with $M=KR+aR^2/2$. At $(1,0)$ every terminal point belongs to $\V$ by convexity.
+
+We give a direct convergence proof. Write $f_i=T_h^i\Phi$, $g_j=T_\ell^j\Phi$, and restrict both time variables to $[0,T]$. For $\delta,A>0$ take an $\eta$-approximate maximum over the two grids and $E^2$ of
+\begin{equation*}
+ f_i(x)-g_j(y)-\frac{\|x-y\|^2+(ih-j\ell)^2}{2\delta}-A(ih+j\ell).
+\end{equation*}
+The supremum is finite by the preceding bounds. If both indices are positive, compare first with $(i-1,x+h(u+v)/2)$ in the first variables and then with $(j-1,y+\ell(u+v)/2)$ in the second. Apply the two recursions separately. With $p=(x-y)/\delta$, $b=(ih-j\ell)/\delta$, and $c=(1+R^2)/2$ this gives
+\[
+ A\le\HH(p)-b+ch/\delta+\eta/h,\qquad
+ A\le-\HH(p)+b+c\ell/\delta+\eta/\ell .
+\]
+Taking $A=2c(h+\ell)/\delta$ excludes this case for sufficiently small $\eta$. If one index is zero, the space and time Lipschitz bounds give a supremum at most $(K^2+M^2)\delta/2$ in the limit $\eta\downarrow0$. Interchanging the grids and choosing $\delta=\sqrt{h+\ell}$ proves the uniform Cauchy estimate $O_T(\sqrt{h+\ell})$ for the piecewise constant time interpolations.
+
+The limit is a viscosity solution. For example, at a local upper contact at $(t,x)$ with $t>0$, add the squared distance to $(t,x)$ to the test function. On a sufficiently small closed space-time ball select grid points within $h^2$ of the supremum of the iterate minus this test. They converge to $(t,x)$ by the strict quadratic penalty and uniform convergence. The preceding time step with every control stays in the ball. Monotonicity and the first-order expansion there give $\partial_t\varphi\le\HH(\nabla\varphi)$ at the contact, since the controls are bounded. The lower-contact argument reverses the inequalities. This construction does not require a comparison theorem on the boundary of the cone.
+
+\paragraph{The quadratic equation.}
+Write $D=aJ\V$ and $\sigma_D(h)=\sup_{p\in D}\langle p,h\rangle$. Section~\ref{quantum} shows that $\Phi(x)-\Phi(y)\le\sigma_D(x-y)$ on $\V$. Thus the function
+\begin{equation}\label{mcs}
+ \Phi^e(x)=\inf_{y\in\V}\big(\Phi(y)+\sigma_D(x-y)\big),\qquad x\in E,
+\end{equation}
+agrees with $\Phi$ on $\V$ and satisfies the same increment inequality everywhere by subadditivity. Translation invariance and monotonicity of $T_h$ preserve this inequality, so it holds for $U(t,\cdot)$. At every lower contact it gives $\langle\nabla\varphi,h\rangle\le\sigma_D(h)$ in each direction. At an upper contact use the reverse increment in direction $-h$ to obtain the same conclusion. Thus every test gradient belongs to the compact convex set $D$ by separation. Equation~\eqref{exact} gives $\HH(p)=[p,p]/(2a)$ there, proving \eqref{quadratic}.
+
+\section{From the quantum derivatives to the game}\label{quantum}
+
+Fix a finite grid of path levels and a finite list of bath modes. A position is represented by its nonnegative bath coefficients and positive semidefinite path increments. Write $x=(C,q)$ for their image, with $C=B+q_*$. The coefficients are kept separately whenever finite auxiliary spins are used. Let $P_N(t,x,y)$ be the hierarchical pressure with bond exponent $-\beta\sqrt t H_N$, fields $\beta\sum_i h_i\cdot\boldsymbol S_i$ with independent copies of the Gaussian increments at the sites, and $L$ auxiliary qubits per mode and site. Use the recursion defining $\Phi$, now with the full log trace, average also over the bonds, divide by $N$, and subtract all free auxiliary log traces per site.
+
+Add the first $r$ tests of \textup{[\BookPlace{O052-s3}{O052}, Section 3]} at each site. Each uses a separate qubit and contributes $\nu Z/2+\eps S_i^bX+\eps^2 y_j S_i^d P$ with $P=X$ or $Y$ and $\nu$ a nonnegative integer. Define
+\[
+ P_N^*(t,x)=\max_{1<y_j<2}\{P_N(t,x,y)-D_\eps(y)\},
+ \qquad
+ D_\eps(y)=\eps^4\sum_{j\le r}\big((2-y_j)^{-1}+(y_j-1)^{-1}\big).
+\]
+The change from the pressure without tests is $O(r\eps)$ by the operator norm bound and evaluation at the midpoint. We use the maximizing version of the concentration estimate.
+
+\paragraph{The response.}
+Use the initial expectation and then successive field kernels tilted by the factors $\exp(s_j(F_j-F_{j-1}))$, denoting the resulting expectation by $\widehat\E$. Let $\rho$ be the terminal density matrix, $\rho_j$ its conditional mean through level $j$, and put
+\begin{align*}
+ G_{bd}(\tau)&=\frac1N\sum_i\widehat\E\Tr(\rho^{1-\tau} S_i^b\rho^\tau S_i^d),\qquad X=\operatorname{Re}G,\\
+ M_j&=\frac1N\sum_i\widehat\E\,m_{ij}m_{ij}^{\mathsf T},\qquad
+ m_{ij}=\Tr(\rho_j\boldsymbol S_i),\qquad M|_{[s_j,s_{j+1})}=M_j.
+\end{align*}
+Then $w=(X,M)\in\V$. The conditional means are a martingale and have norm at most $1/2$. In a spectral expansion of $\rho$, the diagonal terms after subtraction of $M_k$ give a positive constant covariance, and every off-diagonal pair gives a mode with a positive matrix weight, of frequency the absolute log ratio of the eigenvalues. Also $X(0)=I_3/4$ by the Pauli relations.
+
+\begin{lemma}\label{der}
+At every maximizing $y$, with derivatives taken at this fixed $y$, we have
+\begin{equation}\label{derivs}
+ \partial_t P_N\le \tfrac a2[w,w]+e,\qquad
+ |D_xP_N[d]-a[w,d]|\le c_\beta/L .
+\end{equation}
+Here $d$ is any added velocity from \eqref{vel} represented on the finite grid and mode list. The first error tends uniformly to zero with bath list, grid and $L$ fixed, as $N$ tends to infinity with a sufficiently slowly increasing test list and $r\eps\to0$. The assertions apply to positions of mass at most $3/4$ and $0\le t\le1$.
+\end{lemma}
+
+\begin{proof}
+For clarity we detail the use of the inputs from \textup{[\BookPlace{O052}{O052}]}. For a scalar Gaussian coefficient of a Hermitian observable $A$ added at level $j$, variance differentiation gives half the difference
+\[
+ \widehat\E\int_0^1\Tr(\rho^{1-\tau}A\rho^\tau A)\,\dd\tau
+ -\sum_{l=j}^k w_l\widehat\E(\Tr\rho_l A)^2 .
+\]
+Indeed the successive logarithmic Gaussian averages contribute conditional variances with weights $s_l$, which telescope with the terminal squared mean and the level-$j$ exponential weight. For $d=(D,r')$ with $D=B'+r'_*$, polarization and summation over the increments give the field derivative
+\[
+ a\left(\int_0^1 X:r'_*-\int_0^1 M:r'\right).
+\]
+The bath derivative is $a\int_0^1 X:B'+O_\beta(1/L)$ by \textup{[\BookPlace{O052-t2.1}{O052}, Lemma 2.1]}, uniformly in the fields. This proves the second assertion. Without tests at $t=0$ the derivative argument works in both directions on the interior of any segment, now with error bounded by $c_\beta/L$ times the sum of the absolute coefficient differences. Integrating and passing to the limit gives
+\[
+ \Phi(x)-\Phi(x')\le\sup_{w\in\V}a[w,x-x']=\sigma_D(x-x')\le aR\|x-x'\|.
+\]
+Indeed one can take a common grid and union of the two mode lists. At every point on the segment the response belongs to $\V$, so the supremum bounds the integrand after removal of the auxiliary error. Approximation gives the continuous extension, since cell averaging approximates monotone paths and any drop in the endpoint can be assigned to the static bath.
+
+For the bonds set $A_{il}=\boldsymbol S_i\cdot\boldsymbol S_l$. The diagonal terms cancel since $A_{ii}=3I/4$. Thus $2\partial_tP_N/a$ equals
+\[
+ \frac1{N^2}\sum_{i,l}\widehat\E\int_0^1\Tr(\rho^{1-\tau}A_{il}\rho^\tau A_{il})\,\dd\tau
+ -\sum_j\frac{w_j}{N^2}\sum_{i,l}\widehat\E(\Tr\rho_j A_{il})^2 .
+\]
+The first term is $\int_0^1\sum_{b,d}G_{bd}(\tau)^2\,\dd\tau+o(1)$ by the same-replica factorization in \textup{[\BookPlace{O052-t3.2}{O052}, Lemmas 3.2 and 5.1, equation (6.4)]}. The contraction is bilinear, hence bounded above by $\|X\|_2^2$. Uniformity used here is on fixed compact parameter sets. The concentration estimates at a maximum use only variations of $y$ at fixed $(t,x)$, with bounds uniform for the indicated bond variances and field increments. A failure of uniformity would give a sequence of maximizers to which the same diagonal choice of tests, moment bounds and factorization apply. For each $j$ the second square average dominates $|M_j|^2$ by Jensen applied to $N^{-1}\sum_i S_i^b\otimes S_i^d$ in the averaged two-copy state $\widehat\E\rho_j^{\otimes2}$, summed over $b,d$. This proves the first assertion. No concentration of the cross-replica overlap was used.
+\end{proof}
+
+\begin{proof}[Proof of the first inequality of Theorem~\ref{main}]
+Fix a grid. Choose a finite $\gamma$-net for the unit bath modes in $L^2$, including the zero kernel for discarded mass at infinite frequency. Replacing the residual bath of $w$ by a mixture on this net gives a velocity $\widetilde w$ with the same $M$, without increasing mass and with $\|\widetilde w-w\|\le 3\gamma/4$. Denote by $T_h^{\rm fin}$ the operator on the finite list and grid. Select a maximizing $y$ at $(t,x)$. For each finite velocity $v$ apply \eqref{derivs} to $d=(\widetilde w+v)/2$. Then
+\[
+ -\partial_t P_N+D_xP_N[d]-\tfrac a2[\widetilde w,v]
+ \ge -e-c_\beta(\gamma+1/L).
+\]
+This is where the same $w$ must occur in both derivatives. Evaluate the next pressure with the old maximizing $y$, which gives a lower bound for its new maximum. A first-order expansion gives
+\begin{equation}\label{step}
+ P_N^*(t,x)\le T_h^{\rm fin}P_N^*(t-h,\cdot)(x)
+       +h\big(e+c_\beta(\gamma+1/L)+o(1)\big).
+\end{equation}
+Here we chose $u=\widetilde w$ before taking the infimum over $v$. At fixed finite parameters the Taylor error divided by $h$ tends to zero uniformly as $h\downarrow0$. Indeed the maximizing test parameters stay in a compact subbox, Gaussian covariance derivatives extend continuously to the boundary by the displayed variance identity, and auxiliary traces are even analytic functions of each coupling amplitude by qubit conjugation. At fixed size the trace derivative bounds and Gaussian tails justify the differentiations through the recursion. Only feasible segments occur.
+
+Take $h=1/n$ and iterate from $(1,0)$. After $j$ steps the position belongs to $(j/n)\V$ on the finite list. At $t=0$ the sites decouple, including through the hierarchical recursion, so the terminal error from $\Phi$ is at most $O_\beta(r\eps+1/L)$ by the bath approximation. The starting error from $p_N$ is $O(r\eps)$. First take $n\to\infty$ at fixed model, then $N\to\infty$ with the test selection of Lemma~\ref{der}, then $L\to\infty$. The Taylor error need not be uniform in $N$. At the terminal time the ideal payoff depends only on the image of the coefficients, so the finite recursion for this payoff is exactly the game on the image.
+
+Finally for a $K$-Lipschitz payoff, replacing either control set within Hausdorff distance $\eta$ costs at most $h(K+aR)\eta/2$ per step. The estimate is uniform in $n$. The finite mode error is $O(\gamma)$. On a grid of mesh $\Delta$, taking cell averages of $q$ has $L^2$ error $O(\sqrt\Delta)$ by bounded total variation. Keep $C$ fixed by moving the endpoint loss to the constant bath before the finite mode approximation. This preserves the mass bound. Sending $\gamma,\Delta\to0$ yields $p_+\le U(1,0)$.
+\end{proof}
+
+\section{One slope and a family of slopes}\label{many}
+
+For $x=(C,q)$ put $\chi(x)=\int_0^1 C-\int_0^1 q$ and $c=1/4$. We will use
+\begin{equation}\label{one}
+ ac\,\lambda_{\max}(\chi(x))\le\Phi(x)\le
+ ac\,\lambda_{\max}(\chi(x))+\log 2+\beta/\sqrt{2\pi},\qquad x\in\V.
+\end{equation}
+
+\begin{proof}[Proof of \eqref{one}]
+We recall the argument of \textup{[\BookPlace{O046-t16.2}{O046}, Lemma 16.2]}, retaining the trace cap in \eqref{vel}. Compress the physical spin to the $+1$ eigenvector of $e\cdot\boldsymbol\sigma$ for a unit vector $e$. Scalar Jensen in the eigenbasis of the compression bounds its partition function by the full one. For a mode of mass $b$, frequency $\lambda$ and direction $d$, the contribution of its auxiliaries to the compressed log trace is
+\[
+ L\log\frac{\cosh\big(\tfrac12\sqrt{\lambda^2+\beta^2 b(e\cdot d)^2/L}\big)}
+                  {\cosh(\lambda/2)}
+ \longrightarrow \frac{\beta^2 b}{8}(e\cdot d)^2
+                    \frac{2\tanh(\lambda/2)}{\lambda}.
+\]
+Use the continuous value at zero. Thus $f_B(h)\ge \beta e\cdot h/2+ac\,e^{\mathsf T}(\int B)e$. Applying the recursion to this affine function adds $ac\,e^{\mathsf T}(q_*-\int q)e$ and proves the lower bound.
+
+For the upper bound, a real bath is the covariance of a real stationary Gaussian field $Y$ on the time circle. Expansion of the ordered exponential and Gaussian pairing give the bath trace as the expected ordered trace. Bounding its norm by the product of the exponential norms yields
+\[
+ f_B(h)\le\log2+\log\E_Y\exp\left(\frac{\beta}2\int_0^1|Y(s)+h|\,\dd s\right).
+\]
+First use a finite Fourier projection including the constant mode. The Gaussian increments are now on a Euclidean space of functions with the $L^2$ norm. Their covariances $A_j$ are the field increments on constants, followed by the bath covariance at level $s_{k+1}=1$. Write $A(t)=A_j$ and $m(t)=s_j$ on $[j,j+1)$ for $0\le j\le k+1$. For $g(h)=(\beta/2)\int|h|$, the recursive value after removing $\log 2$ is
+\[
+ \sup_z \E\left[g\left(G+\int m A^{1/2}z\,\dd t\right)
+                    -\tfrac12\int m |z|^2\,\dd t\right],
+ \qquad G=\int A^{1/2}\,\dd W.
+\]
+The supremum is over bounded adapted controls. To verify it, smooth $g$, apply It\^o's formula to the remaining Gaussian recursion $f$ along the diffusion with drift $mA^{1/2}z$, and use
+$\partial_t f+\tfrac12 A:\nabla^2 f+\tfrac m2 |A^{1/2}\nabla f|^2=0$ on each interval. Completing the square gives equality at the bounded feedback $z=A^{1/2}\nabla f$. Uniform approximation removes the smoothing.
+
+The squared norm of the drift integral is bounded by $\|\sum_j s_j A_j\|_{\rm op}\int m|z|^2$ by duality. On constants the sum is $\chi(x)$, and every other Fourier block is between zero and $\int B$ in semidefinite order, by the Fourier coefficients of each scalar mode. Using the $\beta/2$ Lipschitz constant and optimizing gives the term $ac\,\lambda_{\max}(\chi(x))$ plus $\E g(G)$. At each time the Gaussian covariance has trace at most $3/4$. Its expected length is at most that of a standard three-dimensional Gaussian divided by two, by concavity and symmetry in the three covariance eigenvalues. Hence $\E g(G)\le\beta/\sqrt{2\pi}$. Fourier projections converge in $L^2$ and their norms are dominated by the full Gaussian norm, which has every linear exponential moment. Passing to the limit and approximating paths proves \eqref{one}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{failure}]
+Use $v=z$ at every step of \eqref{game}. The average of the maximizing controls belongs to $\V$ and the accumulated cost is bilinear in this average and $z$. This gives $U(1,0)\le L(z)$. Taking $u=z$ gives $L(z)\ge\cP(z)$, with equality precisely under the supporting inequality at $z$ on the midpoint domain.
+
+Write $z=(C,q)$. Take $e$ a unit eigenvector for the smallest eigenvalue of $\int q$, and $u=(cee^{\mathsf T},0)$. By the lower half of \eqref{one},
+\begin{align*}
+ L(z)&\ge \frac{ac}{2}\left(c+e^{\mathsf T}\chi(z)e\right)
+        -\frac{ac}{2}e^{\mathsf T}\left(\int C\right)e\\
+     &=\frac{ac}{2}\left(c-e^{\mathsf T}\left(\int q\right)e\right)
+       \ge \frac{ac^2}{3}=\frac{\beta^2}{96}.
+\end{align*}
+The static correlation cancels exactly. If $C(0)=I_3/4$ is imposed on the trial velocities, add modes at arbitrarily high frequency of total matrix weight $c(I_3-ee^{\mathsf T})$ to the test and pass to the $L^2$ limit. We use the test in the comparison domain and make no claim that it satisfies the cavity equations.
+
+For a matching estimate take the constant pair $z_0=(cI_3,cI_3/3)$. We have $\chi(z_0)=2cI_3/3$ and $[z_0,u]\ge c\Tr\chi(u)\ge c\lambda_{\max}(\chi(u))$ since $\chi(u)\succeq0$. The upper estimate of \eqref{one} now gives
+\[
+ L(z_0)\le \log2+\frac{\beta}{\sqrt{2\pi}}
+       +\frac{ac}{2}\frac{2c}{3}.
+\]
+Finally, \eqref{support} gives $p_+\le U(1,0)\le L(z_-)=\cP(z_-)\le p_-$. The bound in \eqref{floor} contradicts this equality in the stated range by \eqref{bound}.
+\end{proof}
+
+\begin{theorem}\label{family}
+Let $\Gamma$ be a nonempty compact subset of $\V$ with
+\begin{equation}\label{pair}
+ [z-z',z-z']\ge0\qquad(z,z'\in\Gamma).
+\end{equation}
+Write $K_\Gamma=\operatorname{cl\,conv}(\Gamma)$ and define
+\[
+ W(t,x)=\sup_{z\in\Gamma}a\left([z,x]+\frac{t-1}{2}[z,z]\right).
+\]
+Then
+\begin{equation}\label{familybound}
+ U(1,0)\le \sup_{x\in(\V+K_\Gamma)/2}\{\Phi(x)-W(0,x)\}.
+\end{equation}
+In particular, if the right side is bounded by the lower cavity value $\cP(z_-)$ for some such $\Gamma$, the pressures converge to this value.
+\end{theorem}
+
+\begin{proof}
+Restrict the minimizing controls to $K_\Gamma$, increasing the game value. All terminal positions now lie in the set in \eqref{familybound}. For a finite subset $\{z_i\}_{i=1}^m\subset\Gamma$ take the smooth maximum
+\[
+ W_\delta(t,x)=\delta\log\sum_i
+ \exp\left(\frac{a}{\delta}\left([z_i,x]+\frac{t-1}{2}[z_i,z_i]\right)\right).
+\]
+With normalized exponential weights $\pi_i$ and $b=\sum_i\pi_i z_i$ we have $\nabla W_\delta=aJb$ and
+\[
+ \partial_tW_\delta-\tfrac a2[b,b]
+ =\frac a4\sum_{i,j}\pi_i\pi_j[z_i-z_j,z_i-z_j]\ge0.
+\]
+Choosing $v=b$ gives, for every $u$,
+\[
+ W_\delta(t,x+h(u+b)/2)-\tfrac{ha}{2}[u,b]
+ \le W_\delta(t+h,x)+O_\beta(h^2/\delta).
+\]
+The second derivatives have norm $O_\beta(1/\delta)$ by bounded slopes. Choose the finite set to be a $\gamma$-net in $\Gamma$. At $t=0$ on the terminal set, $W(0,x)\le W_\delta(0,x)+O_\beta(\gamma)$. By monotonicity, iteration contributes at most $O_\beta(1/(n\delta))$ to the error and ends with $W_\delta(1,0)=\delta\log m$. Take $n\to\infty$, then $\delta\downarrow0$, then $\gamma\downarrow0$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Take $\Gamma=\{(cee^{\mathsf T},cee^{\mathsf T}): |e|=1\}$, with constant paths. Every difference is null for $[\cdot,\cdot]$ and $W(0,x)=ac\,\lambda_{\max}(\chi(x))$. The conclusion follows from \eqref{one} and \eqref{familybound}. Equivalently the minimizer can respond to each $u$ by choosing $v=(cee^{\mathsf T},cee^{\mathsf T})$ in a top eigendirection of $\chi(u)$. Then $\chi(v)=0$ and the cost cancels the upper estimate for the eigenvalue term by subadditivity of $\lambda_{\max}$.
+\end{proof}
+
+\paragraph{How recentering enters.}
+In \cite[proof of Theorem 1.1, equations (8.17)--(8.22)]{CIM}, convexity yields a single supporting plane for the initial datum in the negative-pressure convention. Here \textup{[\BookPlace{O077-t3.2}{O077}, Theorem 3.2]} gives, for real kernels, a representation $\Phi=\sup_\theta\mathcal F_\theta$ in lifted coordinates, where $\theta$ prescribes a magnetization law and a measure on the bath modes. Each constrained functional is concave in the corresponding coordinates. At a real lower selection $z_-$, one label $\theta_-$ has
+\[
+ \mathcal F_{\theta_-}(x)\le\Phi(z_-)+a[z_-,x-z_-],\qquad
+ \mathcal F_{\theta_-}(z_-)=\Phi(z_-).
+\]
+Here $x$ in a constrained functional carries its bath representation. The upper bound for this one label does not bound the supremum. Theorem~\ref{failure} measures the loss.
+
+A sufficient replacement is to find slopes $z_\theta=(C_\theta,q_\theta)\in\V$ with
+\begin{align*}
+ \|q_\theta-q_{\theta'}\|_2&\le\|C_\theta-C_{\theta'}\|_2,\\
+ \mathcal F_\theta(x)&\le \cP(z_-)+a[z_\theta,x]-\tfrac a2[z_\theta,z_\theta].
+\end{align*}
+The second inequality need only hold for labels attaining $\Phi(x)$ at each terminal point of \eqref{familybound}, with $\Gamma$ the closure of the chosen slopes. Taking the supremum and using Theorem~\ref{family} proves convergence. The first line ensures that the smooth maximum remains a supersolution. The second controls the intercepts. Both assertions remain open for a family attaining the lower cavity value.
+
+\clearpage
+\paragraph{Complex correlations.}
+For completeness, the one-sided game construction also works with Hermitian time correlations and complex unit directions $d$ for the residual modes, which take the form
+\[
+ \frac{e^{\lambda(1/2-s)}dd^*+
+       e^{-\lambda(1/2-s)}\bar d d^{\mathsf T}}{2\cosh(\lambda/2)} .
+\]
+Use the real Hilbert product on Hermitian kernels and $J(C,q)=(\overline C,-q)$, where the bar here means entrywise conjugation. The resulting pairing is the bilinear contraction. In \eqref{derivs} use $G$ in place of $X$ and keep the full bilinear square. Indeed the spectral expansion gives precisely these modes, and the complex bath derivative is \textup{[\BookPlace{O052-t2.1}{O052}, Lemma 2.1]} with $d=d_1-\mathrm i d_2$ and auxiliary interaction $(d_1\cdot\boldsymbol S)X+(d_2\cdot\boldsymbol S)Y$. The same compression replaces $(e\cdot d)^2$ by $|e\cdot d|^2$. Hence the lower estimate in \eqref{one} and the floor for $L$ still hold. The real Gaussian representation used to prove the upper estimate in \eqref{one} only gives us the linear upper bound for the real game. The real game already bounds the original pressure regardless of the reality of the cavity selections. In particular the complex single-slope comparison also cannot be sharp at sufficiently large $\beta$.
+
+\begin{thebibliography}{9}
+\bibitem{CIM} H.-B. Chen, V. Issa and J.-C. Mourrat.
+\emph{Free energy of non-convex multi-species spin glasses with centered Ising spins}.
+\href{https://arxiv.org/abs/2606.16636}{arXiv:2606.16636}.
+\bibitem{Mou} J.-C. Mourrat. \emph{Free energy upper bound for mean-field vector spin glasses}.
+\href{https://arxiv.org/abs/2010.09114}{arXiv:2010.09114}.
+
+
+
+\end{thebibliography}
+\end{document}
+

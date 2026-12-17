@@ -1,0 +1,1072 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.9in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={A classical minimizing path at a quantum optimizer}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\avg}[1]{\overline{#1}}
+
+\newcommand{\Rs}{R^{\rm c}}
+\newcommand{\scrT}{\mathsf T}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O014}\par\smallskip
+{\raggedright\Large\bfseries A classical minimizing path at a quantum optimizer\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We recover a classical path minimum at a selected centered thermal kernel from the constrained classical formula and the field equation for a maximizing law of the spin means. We identify the part of the integrated overlap lost at infinity with the static susceptibility. A Gaussian field integrated at mass one then bounds the time interval of the path. We obtain quantitative uniqueness of the law at fixed kernel, and reality of the selected kernel for $0<\beta\le8$. At fixed parameters the candidate kernel and its value are determined by the second moment and finitely many Fourier coefficients of the kernel. This argument uses no tagged quantum cascade or quantum synchronization theorem. It relies on earlier results for convergence, targeting, absolute continuity, the classical constrained formula and a four-point bound. The choice among different thermal kernels remains open.
+\par\endgroup\smallskip
+\section{Statement and inputs}\label{sec:bridgeintro}
+Let $\boldsymbol S_i$ consist of the three Pauli matrices divided by two at site $i$, and let $g_{ij}$ be independent standard Gaussian variables for $i<j$. For $\beta>0$ put $a=\beta^2/2$ and
+\begin{equation*}
+ p(\beta)=\lim_{N\to\infty}\frac1N\E\log\Tr\exp\left(\frac{\beta}{\sqrt N}
+ \sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j\right).
+\end{equation*}
+Write $K=\{x\in\R^3:|x|\le1/2\}$ and $D_\mu=\int xx^{\mathsf T}\,\dd\mu(x)$. For a prescribed empirical law converging to $\mu$, $e(\mu)$ is the limiting classical maximum per site of $\sum_{i<j}g_{ij}x_i\cdot x_j/\sqrt N$. The residual $R_\beta(\mu)$ of \textup{[\BookPlace{Ch04-t4.1.2}{Chapter~4}, Theorem~4.1.2]} uses prescribed site means, centered bonds and a vanishing bound on the normalized Frobenius norm of the off-site connected correlations. Thus $p(\beta)=\max_\mu\{\beta e(\mu)+R_\beta(\mu)\}$.
+
+\paragraph{Thermal source.}
+A physical kernel is a positive mixture of finite mass of the modes
+\begin{equation*}
+ K_{\omega,v}(u)=
+ \frac{e^{\omega(1/2-u)}vv^*+e^{-\omega(1/2-u)}\bar v v^{\mathsf T}}{2\cosh(\omega/2)}
+ \qquad(\omega\ge0,\ v\in\mathbb C^3,\ |v|=1).
+\end{equation*}
+Put $M_B=\int_0^1 B(u)\,\dd u$ and $[B,B']=\int_0^1\sum_{i,j}B^{ij}(u)(B')^{ij}(u)\,\dd u$. The latter contraction is bilinear. A physical source $A$ includes the full coefficient multiplying an ordered pair of uncentered spins, as in \textup{[\BookPlace{O024-s3}{O024}, Section~3]}. Let $R^A(\mu)$ be the corresponding prescribed-law residual and
+\begin{equation}\label{eq:brpressure}
+ P(A)=\max_\mu\{\beta e(\mu)+R^A(\mu)\}.
+\end{equation}
+Thus $P(0)=p(\beta)$. Write $\mathcal O(A)$ for the set of optimizers. An optimizer is maximal in convex order if no distinct member of $\mathcal O(A)$ dominates it on all continuous convex tests. This includes every optimizer of largest $\Tr D_\mu$ by testing $|x|^2\pm\epsilon q(x)$ for polynomials $q$ and small $\epsilon$.
+
+\paragraph{One spin.}
+For a physical $Q$ let $Z_0(Q,h)$ be the ordered one-spin trace with field $h$ and pair coefficient $Q$, as in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]} with $aC$ there replaced by $Q$. More explicitly, expand in pairs of insertions with weight $Q^{ij}((u-v)\bmod 1)$ and marks $S^i,S^j$ at $u,v\in[0,1]$. Integrate all times, sum the axes and divide the term with $k$ pairs by $k!$. Order the marks by decreasing time with factors $\exp(s h\cdot\boldsymbol S)$ in gaps of length $s$ and take the ordinary trace. For a centered physical kernel $B$ define
+\begin{equation*}
+ Q=A+aB,\quad f(z)=\log Z_0(Q,\beta z),\quad I(x)=\sup_{z\in\R^3}\{\beta z\cdot x-f(z)\},\quad
+ \mathfrak f_x(Q)=-I(x)-x^{\mathsf T}M_Q x .
+\end{equation*}
+The enforcing field in the centered convention is $h_x(Q)=-\nabla_x\mathfrak f_x(Q)$ for $|x|<1/2$. The ordered two-mark function of $\boldsymbol S-xI_2$ in the state with that prescribed mean is $\mathfrak T_x(Q)$, with $\chi_x(Q)=M_{\mathfrak T_x(Q)}$. In particular $\nabla^2 I(x)=\chi_x(Q)^{-1}$ by field conjugacy. At a pure mean $\mathfrak f_x$ and $\mathfrak T_x$ are zero by \textup{[\BookPlace{Ch04-s4.11}{Chapter~4}, Section~4.11]}.
+
+\paragraph{Paths.}
+Let $\mathcal A_D$ consist of increasing right-continuous positive semidefinite paths $q$ on $[0,\infty)$ starting at $q(0-)=0$ and tending to $D$, with $\int_0^\infty\Tr(D-q)<\infty$. Put $\mathcal A_D^1=\{q\in\mathcal A_D:q(1)=D\}$. For a step path, $\mathsf R_q f$ integrates independent Gaussian increments of the field with covariances $\Delta q(u)$ at masses $u$ in reverse order by $u^{-1}\log\E\exp(u\,\cdot)$, with expectation at zero. We extend by approximation as in Section~\ref{sec:pathend}. Put
+\begin{equation*}
+ \mathcal V_D(q)=\mathsf R_q f-\frac a2\int_0^\infty(|D|^2-|q(u)|^2)\,\dd u .
+\end{equation*}
+For $q\in\mathcal A_D^1$ write $Z_q$ for the terminal field with each increment tilted by the exponential used in its recursion, normalized conditionally on the previous increments. A jump at one is allowed.
+
+\begin{theorem}\label{thm:brmain}
+Under the inputs below, for any physical source $A$ and \emph{every} $\nu$ maximal in convex order in $\mathcal O(A)$ there is a centered physical kernel $B$ satisfying \eqref{eq:brdata}--\eqref{eq:brfield} below. With $D=D_\nu$ and $f,I$ as above,
+\begin{align}
+ \beta e(\nu)-\nu(I)
+ &=\max_{\mu:D_\mu=D}\{\beta e(\mu)-\mu(I)\}
+   =\min_{q\in\mathcal A_D}\mathcal V_D(q),\label{eq:brhalf}\\
+ P(A)&=\beta e(\nu)-\nu(I)-\tfrac a2\big([B+D,B+D]-|D|^2\big).\label{eq:brvalue}
+\end{align}
+Here matrices in the kernel pairing are constant functions of time.
+
+Suppose $A$ has a positive definite constant summand and $J\mapsto P(A+J)$ in the six symmetric static directions is differentiable at $J=0$. For every such $\nu$, the last minimum in \eqref{eq:brhalf} is attained by a path in $\mathcal A_D^1$. This differentiability holds at almost every positive definite static addition to any fixed physical source.
+
+For every $A$, including zero, there is at least one optimizing law with a kernel and a minimizing path in $\mathcal A_D^1$, obtained as a limit through these points. For these selections
+\begin{align}
+ P(A)&=\min_{q\in\mathcal A_D^1}\left\{\mathsf R_q f-
+ \frac a2\left([B+D,B+D]-\int_0^1|q(u)|^2\,\dd u\right)\right\},\label{eq:brmin}\\
+ \nu&=\mathcal L(\beta^{-1}\nabla f(Z_q))\quad\text{at the selected path}.\label{eq:brlaw}
+\end{align}
+If $A$ is real and $0<\beta\le8$, the selected kernels in all these assertions are real. Compactness alone does not ensure that a limit of maximal laws is maximal in convex order.
+\end{theorem}
+
+The point of \eqref{eq:brmin} is to use the same kernel as in the field equation and the stability test. The quantum cascade input in \textup{[\BookPlace{O069}{O069}]} is avoided. Neither \eqref{eq:brhalf} nor \eqref{eq:brmin} supplies an extremization over $B$. For both minima the law on the moment slice will be unique, with quantitative bounds in Section~\ref{sec:slicerigidity}.
+
+\subsection{The inputs from the other sections}
+
+We assume the prescribed-law convergence and the classical comparison in \textup{[\BookPlace{Ch04}{Chapter~4}]}, the extensions with sources in \textup{[\BookPlace{O024}{O024}]}, the volume estimates in \textup{[\BookPlace{O037}{O037}]}, and the classical constrained formula of \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1]}. The latter uses the constrained theorem of Chen, Ho and Issa \cite{CHI} and the convexity of the constrained initial condition in \textup{[\BookPlace{C001}{C001}]}. Reality alone will use the additional estimate of \textup{[\BookPlace{O075}{O075}]}. We detail two adaptations, to a fixed thermal source and to a Gaussian field integrated before the logarithm.
+
+For a law maximal in convex order, apply the penalty of \textup{[\BookPlace{O024-t3.5}{O024}, Theorem~3.5]} at the given $A$. The proof there was stated at zero source, but the penalty is applied to the law after taking the source limit. More explicitly add $-\epsilon\sum_j c_j(\nu(q_j)-\mu(q_j))_+^2$ for the dense convex tests and summable weights of that proof. The first derivative is integration against a convex function of $C^2$ norm $O(\epsilon)$ and the remainder is bounded by $\epsilon W_1(\mu,\mu')^2$. Hence the comparison at a mixture of packets in \textup{[\BookPlace{O024-t3.5}{O024}, Theorem~3.5]} holds without change at each finite auxiliary exponent for $A$. The penalty increases under refinement. Take the auxiliary limit using the uniform estimates of \textup{[\BookPlace{O024-t3.1}{O024}, Theorem~3.1]}. The target $\nu$ has no penalty. Each penalized optimum therefore also maximizes the original objective and dominates $\nu$, and thus equals $\nu$. Removing the penalty gives, with $M=M_B$ and $D=D_\nu$,
+\begin{align}
+ P(A)&=\beta e(\nu)+\nu(\mathfrak f_\cdot(Q))+ M_A:D-\tfrac a2[B,B],\nonumber\\
+ B&=\int\mathfrak T_x(Q)\,\dd\nu(x),\qquad
+ \beta^2\int\Tr(L\chi_x(Q)L\chi_x(Q))\,\dd\nu(x)\le |L|^2
+ \quad(L=L^{\mathsf T}),\label{eq:brdata}\\
+ \beta Y&=h_X(Q)-2M_A X=\nabla I(X)+\beta^2 M X,\qquad X\sim\nu .\label{eq:brfield}
+\end{align}
+Here $(X,Y)$ is a field law in the sense of \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}, obtained by classical arrays of near maximizers. We have $\nu(\partial K)=0$ by the entropy gain under an inward variation as in \textup{[\BookPlace{O024-t3.1}{O024}, Theorem~3.1]}. The slice maximum in \eqref{eq:brhalf} and \eqref{eq:brvalue} follow by the translation of the source pairs and the slice comparison in that theorem. At a source with a positive definite static summand the support in the square roots of amplitudes, tested in both directions, gives
+\begin{equation}\label{eq:brder}
+ \partial_J P(A+J)|_{J=0}=D+M
+\end{equation}
+whenever the static differential exists. Indeed for a given unit vector one can separate a small constant rank-one mode in that direction before varying its coefficient. The support is simultaneous for all comparisons.
+
+To see that the density conclusion of \textup{[\BookPlace{O037}{O037}]} applies here, take classical arrays on the typical matrix events of its Lemmas~2.1 and~3.1 during the preceding selection, as in its Corollary~6.1. In the proof there replace the centered payoff $f_x(B)$ by $\mathfrak f_x(Q)+x^{\mathsf T}M_A x=-I(x)-a x^{\mathsf T}M x$. Its negative Hessian is $\chi_x(Q)^{-1}+\beta^2 M$, exactly the one used for the determinant estimate. The maximizer over the spin ball in $E=\operatorname{range}D$ against a finite field is interior because the centered term dominates the qubit entropy and is zero at the sphere, and the other terms are Lipschitz. The projection argument, the determinant bound, the volume comparison and the Jacobian calculation thus give the entropy bound of \textup{[\BookPlace{O037-t1.1}{O037}, Theorem~1.1]} with $Z=Y-\beta M X$ on $E$ and with compression of $M$ at first. In particular $\nu$ has a density on $E$. The proof of \textup{[\BookPlace{O037-t4.1}{O037}, Corollary~4.1]} applies as well. In fact $\nabla I(x)+\beta^2 Mx$ lies in $E$ first almost surely by \eqref{eq:brfield} and then everywhere on the open ball in $E$ by analyticity. Its transverse component has zero derivative along tangent directions. The same block inverse computation and stability bound there force $M$ and $\chi_x(Q)$ to preserve $E$. Therefore $Z$ is given by the same formula in ambient coordinates and $X=\beta^{-1}\nabla f(Z)$. The conjugacy map between the open ball in $E$ and $E$ is onto in both directions by strict convexity and the inward variation argument. In particular restricting the conjugate to $E$ gives the same $I$ on $K\cap E$, also at the sphere by radial limits. If $D=0$, the field is zero and the same response identity holds at zero.
+
+\begin{lemma}\label{lem:brstatic}
+For $J\succeq0$ and the path $b$ with the single increment $J$ at mass one, the classical value $G(\nu,b)$ in \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1]} satisfies
+\begin{equation}\label{eq:brstatic}
+ P(A+aJ)\ \ge\ R^A(\nu)+G(\nu,b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a fixed finite auxiliary system for $A$. An independent Gaussian field of covariance $J$ at each site, entering the exponent with coefficient $\beta$ and averaged inside the log, is the static source $aJ$ by Wick pairing. At fixed volume the interchange follows by the exponential moments of the fields. The finite auxiliaries for the static source converge to this average uniformly per spin by the single-site replacement of \textup{[\BookPlace{O024-t3.1}{O024}, Theorem~3.1]}. This argument uses the normalized trace bound for arbitrary fixed exponents at the other sites and so also holds when those sites carry the integrated fields, by positive averaging.
+
+For any empirical approximations to $\nu$ and every realization of the field, test the Gibbs variational principle on the hard states at every assignment of the given empirical law. The log trace before field integration is at least the maximum of the classical energy plus field payoff on the orbit, plus $N$ times the prescribed quantum residual, up to an error bounded in absolute expectation by $o(N)$ uniformly over assignments. Indeed the cap gives the Gaussian Lipschitz constant $O(1/(\sqrt N\log N))$ for each normalized hard value, and there are at most $N!$ permutations. Their expectations agree and converge by \textup{[\BookPlace{O024-t3.2}{O024}, Lemma~3.2]}. The error is independent of the field and hence survives integration with the same bound. Exponentiate, integrate, take the logarithm and average over the bonds. The classical term per site converges to $G(\nu,b)$ by \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1]}. Passage to the source limit is uniform as above, proving \eqref{eq:brstatic}.
+\end{proof}
+
+\section{The classical field at a fixed law}\label{sec:fielduniq}
+
+Let $K$ be the closed ball of radius $1/2$ in $\mathbb R^3$ and let $\nu$ be a probability on $K$. Write
+\begin{equation*}
+ D=\int xx^{\mathsf T}\,\mathrm d\nu(x),\qquad E=\operatorname{range} D,\qquad
+ K_E^\circ=\{x\in E:|x|<1/2\}.
+\end{equation*}
+We assume $E\ne\{0\}$ and that $\nu$ has a density on $E$. Thus $\nu(K_E^\circ)=1$. We use the classical energy $e$ and the field laws of \textup{[\BookPlace{Ch04-s4.2}{Chapter~4}, Sections~4.2 and~4.13]}. In particular the near maximizers realizing a field law satisfy the uniform classical profile bound and the operator norm bound in that definition. We also use concavity of $e$ on each slice of fixed second moment, proved in \textup{[\BookPlace{Ch04-t4.11.1}{Chapter~4}, Theorem~4.11.1]}.
+
+\begin{theorem}\label{thm:fielduniq}
+Every field law at $\nu$ is supported on the graph of a measurable function $y:K_E^\circ\to E$. Given two such laws with functions $y_1,y_2$, there is a symmetric matrix $T$ on $E$ with
+\begin{equation}\label{eq:fielduniq}
+ y_1(x)-y_2(x)=Tx\quad\text{for $\nu$-almost every $x$},\qquad
+ \operatorname{Tr}(TD)=0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. A transport estimate.}
+For $X\sim\nu$ and any bounded random vector $V$ in $E$, with arbitrary dependence on $X$, we have
+\begin{equation}\label{eq:fieldmix}
+ W_2\left(\tfrac12\mathcal L(X+tV)+\tfrac12\mathcal L(X-tV),\nu\right)=o(t)
+ \qquad(t\downarrow0).
+\end{equation}
+First suppose $V=v$ is constant and $\nu$ has density $\rho$. Use the coupling sending half the mass at $x$ to each of $x\pm tv$. Between $x$ and $x+tv$, remove the same amount $\min(\rho(x),\rho(x+tv))\,\mathrm dx/2$ in each direction and leave the two removed masses at their starting points. Both marginals are unchanged. The resulting squared cost is
+\begin{equation*}
+ \frac{t^2|v|^2}2\int_E|\rho(x)-\rho(x+tv)|\,\mathrm dx=o(t^2)
+\end{equation*}
+by continuity of translations in $L^1$. For finite-valued $V$ each conditional law of $X$ given an atom of $V$ has a density. Mix the corresponding couplings to prove \eqref{eq:fieldmix}. Approximating $V$ in $L^2$ by a finite-valued vector $V'$ costs at most $t\|V-V'\|_{L^2}$ in $W_2$ by keeping $X$ and the random sign the same. This proves the estimate.
+
+\smallskip
+\noindent\emph{Step 2. A lower bound under displacement.}
+For a field law $(X,Y)$ at $\nu$ and any joint extension by $Z\in K$, we have
+\begin{equation}\label{eq:fieldmove}
+ e(\mathcal L(Z))\ge e(\nu)+\mathbb E[Y\cdot(Z-X)]-\mathbb E|Z-X|^2 .
+\end{equation}
+Indeed this is the full replacement case of the thinning estimate in \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}. To recall the argument, couple the near maximizing empirical pairs $(x_i,(Jx)_i)$ with $(X,Y)$ in $W_1$. Append $Z$ by its conditional law given $(X,Y)$, then draw $z_i$ independently with the resulting conditional laws at the sites. The empirical law of the $z_i$ converges to $\mathcal L(Z)$ in probability by the variance bound for each continuous test and compactness. The expected linear energy change per site converges to $\mathbb E[Y\cdot(Z-X)]$ by boundedness of the spins, the coupling and the uniform second moment bound on the fields. The quadratic change is bounded below by $-\|J\|_{\rm op}\sum_i|z_i-x_i|^2/(2N)$. The uniform profile bound and $\limsup\|J\|_{\rm op}\le2$ imply \eqref{eq:fieldmove}. The same norm bound shows $Y\in E$ almost surely, since projecting the spin array onto $E^\perp$ gives squared norm $o(N)$ and projection commutes with $J$. Applying \eqref{eq:fieldmove} in both directions, with an optimal transport coupling between the spin laws, gives a uniform Lipschitz estimate for $e$ in $W_2$. Here we use $\mathbb E|Y|^2\le4\operatorname{Tr}D\le1$ and the existence of a field law for every prescribed law.
+
+\smallskip
+\noindent\emph{Step 3. Variations on the moment slice.}
+Couple two field laws by taking $Y_1,Y_2$ conditionally independent given their common spin $X$. Write
+\begin{equation*}
+ \mathcal T V=\mathbb E(XV^{\mathsf T}+VX^{\mathsf T}).
+\end{equation*}
+Take first a bounded $E$-valued $V$ on this probability space, zero when $|X|$ is close to $1/2$, with $\mathcal T V=0$. We construct $Z_\pm=X\pm tV+O(t^2)$ with values in $K\cap E$ and second moment exactly $D$. Choose a compact inner ball whose indicator $a(X)$ satisfies $D_a=\mathbb E[a(X)XX^{\mathsf T}]\succ0$ on $E$, possible by convergence to $D$. For symmetric $L$ on $E$ put $V_L=a(X)LD_a^{-1}X/2$. Then $\mathcal T V_L=L$. In the second moment of $X\pm tV+V_L$ the derivative in $L$ at $(t,L)=(0,0)$ is the identity and that in $t$ is zero. The implicit function theorem gives $L_\pm(t)=O(t^2)$ attaining $D$. The correction is uniformly $O(t^2)$, and all displacements stay inside the ball for small $t$.
+
+Put $\nu_\pm=\mathcal L(Z_\pm)$. Apply \eqref{eq:fieldmove} to $(X,Y_1,Z_+)$ and $(X,Y_2,Z_-)$ and use concavity on the common moment slice. This gives
+\begin{equation*}
+ e(\nu)+\tfrac t2\mathbb E[(Y_1-Y_2)\cdot V]-O(t^2)
+ \le\tfrac12(e(\nu_+)+e(\nu_-))
+ \le e\big(\tfrac12(\nu_++\nu_-)\big)
+ =e(\nu)+o(t).
+\end{equation*}
+The last equality uses \eqref{eq:fieldmix} and the Lipschitz estimate. Replacing $V$ by $-V$ proves orthogonality of $Y_1-Y_2$ to these variations. They are dense in $\ker\mathcal T$ on $L^2$. To see this, truncate the vector and its support and subtract $V_L$ with $L$ equal to the resulting moment error. Hence $Y_1-Y_2$ lies in the range of the adjoint of $\mathcal T$, the vectors $TX$ with $T$ symmetric. Since $\mathbb E[X\cdot Y_i]=2e(\nu)$, the trace condition follows. Taking two copies of the same law gives $Y_1-Y_2=0$ by conditioning on $X$. Conditional independence now forces the conditional variance to vanish, proving the graph assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:potentialuniq}
+Fix $\beta>0$ and use the centered one-spin functions $f_x(B)$ and enforcing fields $h_x(B)$ of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Sections~4.6 and~4.13]}. Suppose $B_1,B_2$ are physical kernels such that each $(X,\beta^{-1}h_X(B_i))$ is a field law at $\nu$. Then
+\begin{equation}\label{eq:potuniq}
+ h_x(B_1)=h_x(B_2)\quad(x\in K_E^\circ),\qquad
+ f_x(B_1)=f_x(B_2)\quad(x\in K\cap E).
+\end{equation}
+In particular these conclusions apply to any two such selections at the same nonzero optimizer maximal in convex order, by \textup{[\BookPlace{O024-t3.5}{O024}, Theorem~3.5]} and \textup{[\BookPlace{O037-t6.1}{O037}, Corollary~6.1]}.
+\end{corollary}
+
+\begin{proof}
+The fields are real analytic in $x$ on the open ball by the translation identity, the positive definite field Hessian and the analytic implicit function theorem in \textup{[\BookPlace{Ch04}{Chapter~4}]}. The equality $h_x(B_1)-h_x(B_2)=\beta Tx$ from Theorem~\ref{thm:fielduniq} therefore holds on $K_E^\circ$, since it holds on a set of positive Lebesgue measure there. We used the identity theorem for real analytic functions, by Fubini on boxes followed by continuation. By $\nabla_x f_x(B)=-h_x(B)$,
+\begin{equation*}
+ f_x(B_1)-f_x(B_2)=c-\tfrac\beta2 x^{\mathsf T}Tx\qquad(x\in K_E^\circ).
+\end{equation*}
+Both functions extend continuously with value zero at every pure mean. Thus $T$ is scalar on $E$ and $\operatorname{Tr}(TD)=0$ forces $T=0$. The boundary value gives $c=0$.
+\end{proof}
+
+\section{Variation of the prescribed classical law}\label{sec:pvar}
+
+We identify the classical field by varying the law and covariance path together. Keeping all increments, including the one at the inverse temperature, gives the physical field. Keeping only bounded masses and then sending the bound to infinity gives another field. Their difference will be a linear function of the spin.
+
+Let $X\sim\nu$, $D=\E XX^{\mathsf T}\ne0$ and use orthonormal coordinates on $E=\operatorname{range}D$. All laws and paths in this section are restricted to $E$, so $D\succ0$. Assume $\nu$ has a density on $E$ and is carried by the ball $K$ of radius $1/2$. Suppose $(X,Y)$ is a field law at $\nu$ as in \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}, with $Y$ a measurable function of $X$. For every smooth vector field $w$ compactly supported in the open ball in $E$ and all sufficiently small $\delta$ of either sign,
+\begin{equation}\label{eq:pvarlower}
+ e(\mathcal L(X+\delta w(X)))\ge e(\nu)+\delta\E Y\cdot w(X)-\delta^2\E |w(X)|^2 .
+\end{equation}
+Indeed apply the replacement $x_i\mapsto x_i+\delta w(x_i)$ in a realizing array. The linear term converges by the field law, and $\limsup\|J\|_{\rm op}\le2$ bounds the quadratic loss. The uniform classical comparison on those arrays gives \eqref{eq:pvarlower}. Here $\mathcal L(X)$ denotes distribution.
+
+\subsection{The soft classical problem}
+
+Use $\mathsf R_p$ for successive Gaussian recursions with covariance increments $\Delta p_j$ at masses $0=u_0<\cdots<u_m=\lambda$, where $\lambda>1$. Integrate the increments backwards by $u_j^{-1}\log\E\exp(u_j\,\cdot)$ and expectation at zero. Paths start at zero just before mass zero and are right-continuous. Fix $\beta>0$ and write $a=\beta^2/2$. For a finite law $\mu$, $D_\mu=\mu(xx^{\mathsf T})$, set
+\begin{align}
+ \mathcal L_{\mu,\lambda}(p)
+ &=\inf_h\left\{\mathsf R_p\left(z\mapsto
+ \lambda^{-1}\log\int e^{\lambda(\beta z\cdot x+h(x))}\,\dd\mu(x)\right)-\mu(h)\right\},\label{eq:pvarL}\\
+ \mathcal J_{\mu,\lambda}(r;b)
+ &=\mathcal L_{\mu,\lambda}(r+b)
+ -\frac{\beta^2}4\int_0^\lambda (|D_\mu|^2-|r(u)|^2)\,\dd u .\label{eq:pvarJ}
+\end{align}
+The tilt ranges over all functions on the support. Write $G_{\mu,\lambda}^{\rm grid}(b)$ for the minimum over increasing positive semidefinite grid paths with $r(\lambda)=D_\mu$.
+
+We use three consequences of \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1, Steps~2--4]}. At zero field or with a single jump at one the grid minimum tends to the classical enriched value $G(\mu,b)$ as the mesh tends to zero and then $\lambda\to\infty$, with $G(\mu,0)=\beta e(\mu)$. The error after the grid limit is at most $C(1+\log\lambda)/\lambda$ uniformly at bounded covariance, hence at any mesh the grid value is at least $G(\mu,b)$ minus this error. The value $G(\mu,b)$ is continuous in $\mu$ for a fixed such $b$ by the orbit comparison in that proof. Finally,
+\begin{equation*}
+ p\longmapsto a\lambda p(\lambda):D_\mu-\mathcal L_{\mu,\lambda}(p)
+\end{equation*}
+is convex on the grid. Rational relative lengths follow by subdivision, and arbitrary lengths by continuity at a fixed grid.
+
+Take finite laws $\nu_n\to\nu$ with moments $D_n$, $\lambda_n\to\infty$ satisfying $\lambda_n^{-1}\log|\operatorname{supp}\nu_n|\to0$ and grids of mesh tending to zero containing mass one. Use external covariances such that
+\begin{equation}\label{eq:pvarprobes}
+ \Delta b_{n,j}\succ0,\qquad
+ \sum_{j=0}^{m_n}(1+u_{n,j})\Tr\Delta b_{n,j}\longrightarrow0,\qquad
+ G_{\nu_n,\lambda_n}^{\rm grid}(b_n)\longrightarrow\beta e(\nu).
+\end{equation}
+One may first approximate at zero field and then use continuity on each finite grid. Write $r_n$ for any grid minimizer, $p_n=r_n+b_n$. Suppress $n$ when writing grid values $r_j=r_n(u_j)$, $r_{-1}=0$, and increments $\Delta r_j=r_j-r_{j-1}$.
+
+The optimizer in \eqref{eq:pvarL} exists, since after normalizing $\max h=0$ the objective tends to infinity as $\min h\to-\infty$. Let $f_m$ be its terminal function. Obtain $f_{j-1}$ by integrating the Gaussian increment $\zeta_j$ of covariance $\Delta p_j$ at mass $u_j$. Write $z_j=\sum_{i\le j}\zeta_i$ and $z_{-1}=0$. Under the tilted law the conditional density of $\zeta_j$ relative to its Gaussian is $\exp(u_j(f_j(z_j)-f_{j-1}(z_{j-1})))$. Given these increments sample $X_n$ from the final Gibbs distribution. By stationarity in $h$, $\mathcal L(X_n)=\nu_n$. Write $\E$ for tilted expectation in this section and put
+\begin{equation*}
+ v_j=\beta^{-1}\nabla f_j(z_j)=\E[X_n\mid\zeta_0,\ldots,\zeta_j],
+ \qquad \chi_j=\beta^{-2}\nabla^2 f_j(z_j).
+\end{equation*}
+
+\begin{theorem}\label{thm:pvar}
+At every grid minimum,
+\begin{equation}\label{eq:pvarself}
+ r_j=\E v_jv_j^{\mathsf T}\quad(0\le j<m),\qquad
+ r_m=D_n,\qquad \sup_n\int_0^{\lambda_n}\Tr(D_n-r_n(u))\,\dd u<\infty .
+\end{equation}
+Along a subsequence there is an increasing right-continuous path $r$ tending to $D$ and a matrix $S\succeq0$ such that $r_n\to r$ at all positive continuity points and
+\begin{equation}\label{eq:pvarescape}
+ \int_0^{\lambda_n}(D_n-r_n(u))\,\dd u
+ \longrightarrow \int_0^\infty(D-r(u))\,\dd u+S .
+\end{equation}
+Along every such subsequence $(X_n,z_m)\to (X,Y)$ in law. Choose indices $k=k_n<m$ with $u_k\to\infty$ and
+\begin{equation}\label{eq:pvarcut}
+ u_{k+1}\Tr(D_n-r_k)\to0,\qquad
+ \sum_{j\le k}u_j\Delta r_j\ \longrightarrow\ \int_0^\infty(D-r(u))\,\dd u .
+\end{equation}
+Such choices exist. For each such choice,
+\begin{equation}\label{eq:pvarZ}
+ (X_n,z_k)\ \longrightarrow\ (X,Z),\qquad Z=Y-\beta S X,
+\end{equation}
+in law. The field $Z$ has full support on $E$.
+\end{theorem}
+\subsection{Stationarity and the mass bound}
+
+For any trial define $R_j=\E v_jv_j^{\mathsf T}$ for $j<m$ and $R_m=D_\mu$ with the tilted data of that trial. The Hessian recursion gives
+\begin{equation}\label{eq:pvarhess}
+ \E\chi_j=\sum_{\ell=j+1}^m u_\ell(R_\ell-R_{\ell-1}),\qquad 0\le j<m .
+\end{equation}
+Indeed $\E\chi_m=\lambda(D_\mu-\E v_m v_m^{\mathsf T})$ and each preceding step adds $u_\ell(\E v_\ell v_\ell^{\mathsf T}-\E v_{\ell-1}v_{\ell-1}^{\mathsf T})$. Differentiating the Gaussian convolution at level $j$ and the preceding recursions, the derivative at fixed optimal tilt in $\Delta p_j$ is
+\begin{equation}\label{eq:pvarinc}
+ a\E(\chi_j+u_jv_jv_j^{\mathsf T})
+ =a\left(u_jD_\mu+\int_{u_j}^\lambda(D_\mu-R(u))\,\dd u\right).
+\end{equation}
+The fixed tilt gives a differentiable minorant touching the corrected convex function above, so it gives a lower support. Summing over increments, its slope is $aR$ in the integral pairing on $[0,\lambda)$. Substituting $R$ for $r$ gives
+\begin{equation}\label{eq:pvarslope}
+ \mathcal J_{\mu,\lambda}(R;b)
+ \le\mathcal J_{\mu,\lambda}(r;b)-\frac a2\int_0^\lambda |R-r|^2\,\dd u .
+\end{equation}
+The trial $R$ is admissible by the martingale property. This proves the equalities in \eqref{eq:pvarself}.
+
+For the minimizing path Gaussian integration by parts under each conditional tilt gives
+$\E X_n\zeta_j^{\mathsf T}=\beta \E(\chi_j+u_jv_jv_j^{\mathsf T})\Delta p_j$.
+The matrix multiplying $\beta\Delta p_j$ equals $u_jr_j+\sum_{\ell>j}u_\ell\Delta r_\ell$ by \eqref{eq:pvarhess}, also at $j=m$ by the terminal formula. Thus
+\begin{align}
+ \E X_n z_m^{\mathsf T}
+ &=\beta\sum_j u_j(r_j\Delta r_j+\Delta r_j r_{j-1})+F_n
+ =\beta\int_0^\lambda(D_n^2-r_n(u)^2)\,\dd u+F_n,\label{eq:pvaribp}\\
+ |F_n|&\le C_\beta \left(\sum_j(1+u_j)\Tr\Delta b_j\right)
+ \left(1+\int_0^\lambda\Tr(D_n-r_n(u))\,\dd u\right).\nonumber
+\end{align}
+The second term inside the sum comes from interchanging the indices, and $r_j\Delta r_j+\Delta r_j r_{j-1}=r_j^2-r_{j-1}^2$. The bound uses $\sum_j u_j\Delta r_j=\int_0^\lambda(D_n-r_n)$.
+
+Write $\pi$ for a joint law of the spin $\xi$ and all increments $\zeta$, imposing the spin marginal $\mu$ and the untilted marginal for $\zeta_0$. Denote the centered Gaussian of covariance $\Delta p_j$ by $\gamma_j$. Then
+\begin{align}
+ \mathcal L_{\mu,\lambda}(p)
+ &=\max_\pi\{\beta\E_\pi \xi\cdot z_m-\mathcal C(\pi)\},\label{eq:pvardual}\\
+ \mathcal C(\pi)&=
+ \sum_{j=1}^m u_j^{-1}\E_\pi
+ \operatorname{Ent}(\pi(\dd\zeta_j\mid\zeta_{<j})\mid\gamma_j)
+ +\lambda^{-1}\E_\pi
+ \operatorname{Ent}(\pi(\dd\xi\mid\zeta)\mid\mu).\nonumber
+\end{align}
+For each tilt successive entropy inequalities bound the right side by the tilted objective, the tilt terms canceling by the marginal constraint. At the optimizing tilt the tilted law attains equality.
+
+For this law the last term is at most $\lambda^{-1}\log|\operatorname{supp}\nu_n|$. The Gaussian logarithmic Sobolev inequality bounds the contribution of level $j$ by $a u_j\Delta p_j:\E v_jv_j^{\mathsf T}$ since the log density gradient is $u_j\beta v_j$. Thus $\E v_jv_j^{\mathsf T}\preceq D_n$ gives
+\begin{equation*}
+ \mathcal C(\pi)\le a\int_0^\lambda D_n:(D_n-r_n(u))\,\dd u+o(1).
+\end{equation*}
+Put $I_n=\int_0^\lambda(|D_n|^2-|r_n(u)|^2)\,\dd u$. Then $I_n\ge\int_0^\lambda D_n:(D_n-r_n(u))\,\dd u$ by positivity. As $D_n\to D\succ0$, the integral of $\Tr(D_n-r_n)$ is at most a fixed multiple of $I_n$ for large $n$. Taking the trace in \eqref{eq:pvaribp} and substituting in \eqref{eq:pvardual} and \eqref{eq:pvarJ} gives
+\begin{equation*}
+ G_{\nu_n,\lambda}^{\rm grid}(b_n)\ge \tfrac{\beta^2}4 I_n-o(1)(1+I_n).
+\end{equation*}
+Boundedness in \eqref{eq:pvarprobes} proves \eqref{eq:pvarself}, and $F_n\to0$.
+
+Monotone compactness and Fatou's lemma give \eqref{eq:pvarescape} since each tail integral is positive semidefinite and the integrable decreasing defect $D-r$ tends to zero. At a fixed positive continuity point $T$ of $r$, take the last grid mass at most $T$. The weighted sum through this index converges to $\int_0^T(D-r)-T(D-r(T))$ by summation by parts. Since $T\Tr(D-r(T))\to0$ by integrability and monotonicity, a diagonal choice gives \eqref{eq:pvarcut}.
+
+\subsection{Limit of the partial fields}
+
+Under the tilted law one can couple the increments to independent centered Gaussians $g_j$ of covariance $\Delta p_j$ so that
+\begin{equation}\label{eq:pvarsde}
+ \zeta_j=g_j+\beta u_j\Delta p_j\int_0^1 v_j(s)\,\dd s .
+\end{equation}
+Here $v_j(s)$ is the conditional mean of the final spin when fraction $s$ of the Gaussian variance at level $j$ has been revealed, and $g_j$ is independent of the past at the start of the level. Indeed under the original Gaussian law use a Brownian motion of covariance $\Delta p_j$ per unit time for that increment. Its density martingale is the heat extension of $\exp(u_j f_j)$ divided by its starting value. The gradient of its logarithm is $u_j\beta v_j(s)$ by differentiation of the heat extension. The Brownian change of drift formula gives \eqref{eq:pvarsde}, since this gradient is bounded at fixed grid. Successive independent innovations give the coupling. The same proof applies if the spin in the interaction is replaced by a bounded function of the spin label, with the corresponding conditional mean in the drift. In particular all field moments are uniformly bounded whenever the covariance mass and its first moment are bounded, since the drift is bounded by a constant times this first moment.
+
+Fix indices as in \eqref{eq:pvarcut}. By \eqref{eq:pvarself} and \eqref{eq:pvarsde},
+\begin{equation}\label{eq:pvarterminal}
+ \E |X_n-v_k|^2\to0,\qquad
+ z_m-z_k-\beta S X_n\longrightarrow0\quad\text{in }L^2 .
+\end{equation}
+Indeed the innovations after $k$ have total variance tending to zero, the weighted covariance after $k$ tends to $S$ by \eqref{eq:pvarescape}--\eqref{eq:pvarcut}, and the mean square error of each later conditional mean for $X_n$ is at most $\Tr(D_n-r_k)$. With $i=i_n(T)$ the last index at most a fixed continuity point $T$,
+\begin{equation}\label{eq:pvarprefix}
+ \lim_{T\to\infty}\limsup_n\E |z_k-z_i|^2=0 .
+\end{equation}
+Indeed the variance between the indices tends to $\Tr(D-r(T))$, and the weighted mass there tends to $\int_T^\infty\Tr(D-r)+T\Tr(D-r(T))$.
+
+Pass to a further subsequence with $(X_n,z_k)$ tending in law to $(X,Z)$. By \eqref{eq:pvarterminal} this is also the limit of $(v_k,z_k)$. It is supported on a cyclically monotone graph since $v_k$ is the gradient of the convex function $f_k/\beta$. One may pass to the limit using finitely many independent samples and the closed inequalities for all permutations. The pair in reversed order is cyclically monotone as well. Consequently the joint law is determined by its marginals and $Z$ is a measurable function of $X$, by the quadratic optimal transport theorem for an absolutely continuous first marginal. The measures have finite second moments by \eqref{eq:pvarsde}.
+
+The marginal of $Z$ has full support. For fixed $T$ with $r(T)\succ0$, $z_i$ has uniformly positive probability in each fixed ball of positive radius for large $n$. Indeed the relative entropy of the untilted Brownian law through $i$ with respect to the tilted law is at most $\beta^2T^2\Tr p_i/8$ by the bounded drift in standard Brownian coordinates. The original endpoint is Gaussian of covariance $p_i\to r(T)$. Applying the entropy inequality to the two-set partition of a ball and its complement gives the positive bound. Given any radius, take $T$ so large that the uniform bound on the drift from $i$ through $k$ is less than one quarter of the radius by \eqref{eq:pvarprefix} and its proof. The innovations there are independent of the past through $i$ and have probability bounded below to have norm less than one quarter of the radius. Starting in the concentric ball of one quarter of the radius thus gives positive limiting mass in the given open ball, by weak convergence applied to the closed ball of three quarters of the radius.
+
+\subsection{Identifying the full field}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:pvar}]
+Fix $w$ as in \eqref{eq:pvarlower}, let $T_\delta x=x+\delta w(x)$ and let $\nu_n'=(T_\delta)_\#\nu_n$. Take $\delta=\delta_n\to0$ sufficiently slowly of either fixed sign. We use
+\begin{equation}\label{eq:pvarslow}
+ \left|G_{\nu_n,\lambda}^{\rm grid}(b_n)-\beta e(\nu)\right|
+ +\left| e(\nu_n')-e((T_\delta)_\#\nu)\right|
+ +(1+\log\lambda)/\lambda=o(|\delta|).
+\end{equation}
+This is possible by taking fixed displacements tending to zero and using continuity and \eqref{eq:pvarprobes} at each one. The map $T_\delta$ is injective for small $|\delta|$ by the Lipschitz bound.
+
+Let $L_n=(D_{\nu_n'})^{1/2}D_n^{-1/2}=I+\delta A_n+O(\delta^2)$, with $A_n$ uniformly bounded, using $D_n\to D\succ0$. Use trial paths
+\begin{equation*}
+ r'=L_n r_n L_n^{\mathsf T},\qquad b'=L_n b_n L_n^{\mathsf T}.
+\end{equation*}
+The equality $D_{\nu_n'}=L_n D_n L_n^{\mathsf T}$ ensures admissibility. In the variational formula \eqref{eq:pvardual} for this trial pull the spin back by $T_\delta$ and each increment by $L_n$. Entropies are unchanged under the bijections onto the new supports. Thus the constraints and costs are identical, and the interaction changes from $\beta \xi\cdot z_m$ to $\beta T_\delta(\xi)\cdot L_n z_m$. Use $\pi_n$ for the original optimal joint law and $\pi_n'$ for the pulled back optimal law. Under either law all moments of $z_m$ are bounded by \eqref{eq:pvarsde}, using the bounded spin $L_n^{\mathsf T}T_\delta(\xi)$ in the second case. In particular the change of the optimal value in \eqref{eq:pvardual} is $O(|\delta|)$, and $\pi_n'$ has deficit $O(|\delta|)$ in the original problem. The integral penalty changes by $O(|\delta|)$ using \eqref{eq:pvarself}. More precisely,
+\begin{equation}\label{eq:pvarcost}
+ \frac{\beta^2}4\int_0^\lambda
+ \big(|D_{\nu_n'}|^2-|r'|^2-|D_n|^2+|r_n|^2\big)\,\dd u
+ =\delta\beta^2\int_0^\lambda\Tr\big(A_n(D_n^2-r_n^2)\big)\,\dd u+O(\delta^2).
+\end{equation}
+The second-order remainder in $|L_n P L_n^{\mathsf T}|^2$ is a quadratic form in $P$ of norm $O(\delta^2)$, so its difference is bounded by $C\delta^2|D_n-r_n|$ on this bounded set.
+
+We show that the joint endpoint limit under $\pi_n'$ is the same as under $\pi_n$. First, the deficit of $\pi_n'$ in \eqref{eq:pvardual} is the sum of its conditional relative entropies with respect to the optimizing transitions of $\pi_n$, with the same weights as in $\mathcal C$. Indeed insert the log densities of the optimizing transitions, including the terminal Gibbs law. The log recursions cancel, and the tilt cancels by the shared spin marginal. Hence for each fixed $T>0$ the relative entropy of the marginal through $i_n(T)$ with respect to its counterpart under $\pi_n$ is $O(T|\delta|)$ by the entropy chain rule. The two prefix laws converge to one another in total variation by Pinsker's inequality. Estimate \eqref{eq:pvarprefix} holds also under $\pi_n'$ by the same drift bound in the pulled back coordinates. Consequently the limiting marginal law of $z_k$ is unchanged.
+
+Second, the perturbed trial has $o(1)$ deficit from the perturbed grid minimum. Indeed its value tends to $\beta e(\nu)$ by the comparison just given. The minimum is bounded below by the zero-field grid minimum, by \eqref{eq:pvarinc} or Gaussian convexity for every fixed tilt. This last minimum is at least $\beta e(\nu_n')-C(1+\log\lambda)/\lambda$. Thus, with $R'$ the path of conditional second moments for the perturbed trial, \eqref{eq:pvarslope} gives
+\begin{equation*}
+ \int_0^\lambda |R'(u)-r'(u)|^2\,\dd u\to0.
+\end{equation*}
+For fixed large $T$, bound $\Tr(D_{\nu_n'}-R'_k)$ by the average of the same nonnegative decreasing defect over $[T,T+1]$ once $u_k>T+1$. Letting $n$ and then $T$ go to infinity gives $\Tr(D_{\nu_n'}-R'_k)\to0$. Hence under $\pi_n'$ the variable $L_n^{\mathsf T}T_\delta(\xi)$ differs from its conditional expectation through $k$ by $o(1)$ in mean square. This expectation is again the gradient of a convex function of the pulled back $z_k$, namely the perturbed log recursion composed with $L_n$ and divided by $\beta$. Thus the limit of $(\xi,z_k)$ is the same cyclically monotone coupling of the same marginals by absolute continuity of $\nu$. Formula \eqref{eq:pvarterminal} follows under $\pi_n'$ as well, with $\xi$ replacing $X_n$, since $L_n^{\mathsf T}T_\delta$ converges uniformly to the identity. In particular, writing $\widehat Z=Z+\beta S X$, both laws of $(\xi,z_m)$ tend to $(X,\widehat Z)$ with convergence of first moments.
+
+For an upper bound on the change of \eqref{eq:pvardual}, test the unperturbed objective at $\pi_n'$. This gives
+\begin{align*}
+ \mathcal L_{\nu_n',\lambda}(r'+b')-\mathcal L_{\nu_n,\lambda}(p_n)
+ &\le \delta\beta\E_{\pi_n'}\big(w(\xi)\cdot z_m+\xi\cdot A_n z_m\big)+O(\delta^2)\\
+ &=\delta\beta\E w(X)\cdot\widehat Z
+   +\delta\beta\E_{\pi_n} X_n\cdot A_n z_m+o(|\delta|).
+\end{align*}
+By \eqref{eq:pvaribp} the second term cancels \eqref{eq:pvarcost}, up to $o(|\delta|)$. Here $D_n^2-r_n^2$ is symmetric. Combining the resulting upper bound on the perturbed trial with its zero-field lower bound, \eqref{eq:pvarslow} and \eqref{eq:pvarlower} gives
+\begin{equation*}
+ \delta\beta\E Y\cdot w(X)\le\delta\beta\E\widehat Z\cdot w(X)+o(|\delta|).
+\end{equation*}
+Testing both signs proves equality of the pairings. Both fields are functions of $X$ and the boundary has zero mass, so $Y=\widehat Z$ almost surely. This identifies every further subsequential limit and proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:pvarslope}
+For a fixed matrix $J\succeq0$ on $E$, let $b^t$ be the path with single increment $tJ$ at one. Given any sequence $t_n\downarrow0$ of positive numbers one can make the choices in Theorem~\ref{thm:pvar} with $b_n=b^{t_n}$ plus arbitrarily small positive increments. Along an extracted subsequence one has
+\begin{equation}\label{eq:pvarslopecor}
+ \liminf_n\frac{G(\nu,b^{t_n})-\beta e(\nu)}{t_n}
+ \ge a J:\left(D+S+\int_1^\infty(D-r(u))\,\dd u\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use continuity in the law, then the soft and grid approximations at the two paths $0,b^{t_n}$ so all errors are $o(t_n)$. Add positive definite increments at all levels to both paths with total weighted trace $o(t_n)$ and value error $o(t_n)$ by finite-grid continuity. Condition \eqref{eq:pvarprobes} holds by continuity in the external field at zero, which follows also from the Gaussian field comparison of \textup{[\BookPlace{O040-s2}{O040}, Section~2]}. Use the minimizing trial at the larger path to bound the smaller value from above. The upper supporting differential for $\mathcal L_{\nu_n,\lambda}$ in \eqref{eq:pvarinc} bounds that smaller trial from above by the original value minus
+\begin{equation*}
+ t_n a J:\left(D_n+\int_1^\lambda(D_n-r_n(u))\,\dd u\right).
+\end{equation*}
+Divide by $t_n$ and use \eqref{eq:pvarescape}.
+\end{proof}
+
+\section{Identification of the mass at infinity}\label{sec:fisher}
+
+We identify the part of the integrated classical overlap that can escape to infinite time. The main estimate is a bound on the Fisher information of the field stopped at a large time $s$. It allows us to differentiate the relation between the field and the spin mean even though this relation has only been obtained in distribution.
+
+Work in orthonormal coordinates on $E=\operatorname{range}D$, where $D=\int xx^{\mathsf T}\,\dd\nu(x)$, and assume $E\ne\{0\}$. The assertion on the compression to $E$ is vacuous when $E=\{0\}$. Write $K_E^\circ=\{x\in E: |x|<1/2\}$ and let $M$ and $\chi_x$ denote the restrictions of the integrated centered kernel and the susceptibility to $E$. We recall the properties needed below. The law $\nu$ is absolutely continuous on $E$ and is supported in the sense that $\nu(K_E^\circ)=1$. The physical field is $Y=y(X)$ for $X\sim\nu$, where $y:K_E^\circ\to E$ is smooth and satisfies
+\begin{equation}\label{eq:fishy}
+ \beta\,\nabla y(x)=\chi_x^{-1}+\beta^2 M,\qquad 0\prec\chi_x\preceq I/4,\qquad \int\chi_x\,\dd\nu(x)=M .
+\end{equation}
+Here and below $\nabla y$ has entries $\partial_j y_i$. In \eqref{eq:fishy} we use that the full susceptibility preserves $E$, so that inversion commutes with restriction. The stability bound reads
+\begin{equation}\label{eq:fishat}
+ \beta^2\int\Tr(L\chi_x L\chi_x)\,\dd\nu(x)\le |L|^2
+\end{equation}
+for every symmetric $L$ on $E$, with the Frobenius norm. These are precisely the field and susceptibility identities used here.
+
+\paragraph{A strict bound on the integrated kernel.}
+In fact $\beta M\prec I$, and the same statement holds on the full spin space when the full fixed point and stability equations are used. For any unit vector $v$ there, the full directional susceptibility $x\mapsto v^{\mathsf T}\chi_x v$ restricted to $K_E^\circ$ is strictly positive and real analytic. It tends to zero as $|x|\uparrow1/2$ by the bound on the integrated centered correlations at a pure mean. Thus it cannot be constant on a set of positive Lebesgue measure in $E$. Indeed a level set of positive measure for an analytic function on a connected open set would force constancy by the one-variable identity theorem and Fubini's theorem on boxes, followed by analytic continuation. Since $\nu$ has a density, strict Jensen and stability at $vv^{\mathsf T}$ give
+\begin{equation*}
+ \beta^2(v^{\mathsf T}M v)^2<\beta^2\int (v^{\mathsf T}\chi_x v)^2\,\dd\nu(x)\le1 .
+\end{equation*}
+
+\paragraph{The classical approximations.}
+For clarity we state the precise inputs concerning the approximations, suppressing $n$ on the finite grid $0=u_0<\cdots<u_m=\lambda_n$. Use $r_{-1}=0$, $r_j=r_n(u_j)$, $\Delta r_j=r_j-r_{j-1}$ and $r_m=D_n$, with $r_n$ constant between consecutive grid points and equal to $D_n$ after $\lambda_n$. Put $\Delta p_j=\Delta r_j+\Delta b_j$, $p_j=\sum_{i\le j}\Delta p_i$. We use $\Delta b_j\succ0$ for $j<m$ and $\sum_j(1+u_j)\Tr\Delta b_j\to0$ as $n\to\infty$. The meshes tend to zero on bounded intervals and $\lambda_n\to\infty$. Before tilting the increments $\zeta_j$ are independent centered Gaussians of covariances $\Delta p_j$. Put $z_j=\sum_{i\le j}\zeta_i$. Under the successive tilts with terminal soft maximum $f_m$ and logarithmic averages $f_j$, write $\widehat\E$ for expectation and $\widehat\E_j$ for conditioning through level $j$. Let $X_n$ be the terminal Gibbs spin and put
+\begin{equation*}
+ v_j:=\beta^{-1}\nabla f_j(z_j)=\widehat\E_j X_n,\qquad \chi_j:=\beta^{-2}\nabla^2 f_j(z_j),\qquad r_j=\widehat\E v_j v_j^{\mathsf T}\quad(j<m).
+\end{equation*}
+The same notation $v_m,\chi_m$ applies to the soft maximum itself. The endpoint second moment $D_n=\widehat\E X_n X_n^{\mathsf T}$ need not equal $\widehat\E v_m v_m^{\mathsf T}$. Assume that $(X_n,z_m)$ converges in law to $(X,y(X))$, that $r_n\to r$ almost everywhere and that
+\begin{equation}\label{eq:fishescape}
+ \lim_{n\to\infty}\int_0^{\lambda_n}(D_n-r_n(u))\,\dd u=\int_0^\infty(D-r(u))\,\dd u+S
+\end{equation}
+with finite integrals and $S\succeq0$. The right-continuous representative is used for $r$.
+
+\begin{proposition}\label{prop:fisher}
+Under these assumptions, $S=M$. In particular the field just before the escaping part of the integrated overlap has the form $y(X)-\beta MX$ in the sense of the converging cuts constructed below.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Conditional regression and the susceptibility at a cut.}
+Differentiating the logarithmic averages twice and using the Gibbs covariance at the last level gives
+\begin{equation}\label{eq:fishrec}
+ \chi_{j-1}=\widehat\E_{j-1}\chi_j+u_j\operatorname{Cov}_{j-1}(v_j),\qquad
+ \chi_m=\lambda_n\operatorname{Cov}_m(X_n).
+\end{equation}
+In particular, for $k<m$, summing over the later increments gives
+\begin{equation}\label{eq:fishmean}
+ \widehat\E\chi_k=\sum_{j>k}u_j\Delta r_j
+ =u_k(D_n-r_k)+\int_{u_k}^{\lambda_n}(D_n-r_n(u))\,\dd u .
+\end{equation}
+At the last level the two covariance terms in \eqref{eq:fishrec} combine to give $\lambda_n(D_n-r_{m-1})$ in expectation. By monotonicity, \eqref{eq:fishescape} bounds $\Tr\widehat\E\chi_k$ uniformly.
+
+Fix $1\le j\le m$, let $J=\Delta p_j$, $K_j=\widehat\E_{j-1}\chi_j$ and $\xi_j=\zeta_j-\beta u_j Jv_j$. The conditional density of $\zeta_j$ relative to its Gaussian law is $\exp(u_j(f_j(z_j)-f_{j-1}(z_{j-1})))$. Gaussian integration by parts gives
+\begin{align}
+ \widehat\E_{j-1}\xi_j&=0,\qquad \widehat\E_{j-1}\xi_j\xi_j^{\mathsf T}=J-\beta^2u_j J K_j J,\label{eq:fishnoise}\\
+ \widehat\E_{j-1}(v_j-v_{j-1})\xi_j^{\mathsf T}&=\beta K_j J .\nonumber
+\end{align}
+Indeed, for a smooth vector test $g$ the conditional expectation of $g(z_j)\xi_j^{\mathsf T}$ equals $\widehat\E_{j-1}[\nabla g(z_j)]J$. The functions in \eqref{eq:fishnoise} have at most linear growth and bounded derivatives at each fixed grid. No inverse of $J$ is used in these identities. For $j<m$, take the conditional second moment of $v_j-v_{j-1}-\beta K_j\xi_j$. It gives
+\begin{equation*}
+ \Delta r_j\succeq \beta^2\widehat\E K_j J K_j + \beta^4u_j\widehat\E K_j J K_j J K_j \succeq\beta^2\widehat\E K_j J K_j .
+\end{equation*}
+Thus the order-preserving map $L\mapsto\beta^2\widehat\E K_j L K_j$ sends $J$ below $J$. Since $J\succ0$ for $j<m$, this map contracts the norm $\inf\{c\ge0:-cJ\preceq L\preceq cJ\}$. It is self-adjoint in the Frobenius inner product, so its eigenvalues have absolute value at most one. In particular,
+\begin{equation}\label{eq:fishK}
+ \beta^2\widehat\E\Tr(LK_j LK_j)\le |L|^2,\qquad \beta^2\widehat\E|K_j|^2\le\dim E .
+\end{equation}
+The second inequality uses $L=I$. Neither bound deteriorates if a limiting overlap increment vanishes.
+
+\smallskip
+\noindent\emph{Step 2. Fisher information of the partial field.}
+Let $\varrho_k$ be the density of $z_k$ for $k<m$ with $p_k\succ0$. We show, uniformly when $\|p_k^{-1}\|_{\rm op}$ is bounded, that
+\begin{equation}\label{eq:fishinfo}
+ \widehat\E|\nabla\log\varrho_k(z_k)|^2\le C(1+u_k).
+\end{equation}
+For a unit $w\in E$, shift each $\zeta_i$, $i\le k$, at velocity $\Delta p_i p_k^{-1}w$. The partial sum $z_i$ then has velocity $w_i=p_i p_k^{-1}w$ and $w_k=w$. Denote this directional derivative on the product space by $\partial$. Apart from a constant, the log density of the prefix relative to the product Gaussian law is
+\begin{equation*}
+ u_k f_k(z_k)-\sum_{i<k}(u_{i+1}-u_i)f_i(z_i).
+\end{equation*}
+If $\ell$ is the log density including the Gaussian factor on the product of the supports of the increments, the conditional expectation of $\partial\ell$ given $z_k$ is $\partial_w\log\varrho_k(z_k)$ by integration by parts against tests of $z_k$. All derivatives can be integrated at fixed grid since the tilt has at most exponential growth in the norms of the increments, with bounded first and second log derivatives. Jensen's inequality and a second integration by parts give
+\begin{align*}
+ \widehat\E|\partial_w\log\varrho_k(z_k)|^2
+ &\le\widehat\E|\partial\ell|^2=-\widehat\E\partial^2\ell\\
+ &\le w^{\mathsf T}p_k^{-1}w+\beta^2\sum_{i<k}(u_{i+1}-u_i)w_i^{\mathsf T}(\widehat\E\chi_i)w_i .
+\end{align*}
+We dropped the nonpositive term from $f_k$. The Gaussian term is the sum of the squared norms of the shift velocities in their Gaussian metrics, which equals $w^{\mathsf T}p_k^{-1}w$ also for singular increments. Since $0\preceq p_i\preceq p_k$ and $p_k$ stays bounded, \eqref{eq:fishmean} proves \eqref{eq:fishinfo}.
+
+\smallskip
+\noindent\emph{Step 3. Choosing cuts and approximating the field.}
+Choose continuity points $s\to\infty$ of $r$ and use the grid index $k$ with $u_k\le s<u_{k+1}$. At fixed $s$, $r_k\to r(s)$ by monotonicity and almost everywhere convergence, and both adjacent times tend to $s$. Since $u\mapsto\Tr(D-r(u))$ is nonnegative, nonincreasing and integrable, $s\Tr(D-r(s))\to0$ by integrating on $[s/2,s]$. By \eqref{eq:fishescape} and \eqref{eq:fishmean}, a sufficiently slow diagonal choice $k=k(n)$ with $k+1<m$ gives
+\begin{equation}\label{eq:fishdiag}
+ u_k\to\infty,\quad u_{k+1}\Tr(D_n-r_k)\to0,\quad p_k\to D,\quad T_k:=\sum_{j>k}u_j\Delta p_j\to S .
+\end{equation}
+In this choice we may impose also $u_k\sum_i\Tr\Delta b_i\to0$. All limits along the diagonal are as $n\to\infty$.
+
+We specify a further requirement on this choice. Let $\eta_l$ be smooth cutoffs with compact support in $K_E^\circ$, equal to one on increasing closed balls exhausting $K_E^\circ$. For each fixed $l$ we require
+\begin{equation}\label{eq:fishtrack}
+ u_k\widehat\E\big[|\eta_l(X_n)|^2 |y(X_n)-z_m|^2\big]\to0 ,
+\end{equation}
+extending the product by zero off the support. For this it suffices that $|z_m|^2$ be uniformly integrable. To verify it, the conditional Gaussian translation formula and the bound $|\nabla f_i|\le\beta/2$ imply for $a\in E$
+\begin{equation*}
+ \widehat\E_{i-1} e^{a\cdot\zeta_i}\le\exp\big(a^{\mathsf T}\Delta p_i a/2+\beta u_i|\Delta p_i a|/2\big).
+\end{equation*}
+The initial increment has the same bound without conditioning. Iteration gives a uniform bound for every fixed $a$ by \eqref{eq:fishescape} and the assumption on $\Delta b_i$. Thus the expectation in \eqref{eq:fishtrack} tends to zero before multiplication by $u_k$, by joint convergence at the terminal level. Slowing the choice of $s$ gives \eqref{eq:fishtrack} for this countable family.
+
+The variables $\xi_j$ in \eqref{eq:fishnoise} are martingale differences. Hence
+\begin{align}
+ \widehat\E|z_m-z_k-\beta T_k v_k|^2
+ &\le 2\sum_{j>k}\Tr\Delta p_j
+       +2\beta^2(\Tr T_k)^2\Tr(D_n-r_k)=o(1/u_k).\label{eq:fishdrift}
+\end{align}
+Indeed the remaining drift is $\beta\sum_{j>k}u_j\Delta p_j(v_j-v_k)$ and $\widehat\E|v_j-v_k|^2\le\widehat\E|X_n-v_k|^2=\Tr(D_n-r_k)$. This proves joint convergence of $(v_k,z_k)$ to $(X,y(X)-\beta SX)$ in law. Also, by \eqref{eq:fishrec} and \eqref{eq:fishdiag},
+\begin{equation}\label{eq:fishreplace}
+ \widehat\E|\chi_k-K_{k+1}|\le u_{k+1}\Tr\Delta r_{k+1}=o(1).
+\end{equation}
+In particular $\chi_k$ is uniformly integrable by \eqref{eq:fishK}.
+
+\smallskip
+\noindent\emph{Step 4. Differentiating the field relation.}
+Extract a joint weak limit $(X,Z,K_*)$ of $(v_k,z_k,K_{k+1})$ and set $H(X)=\E[K_*\mid X]$. Then $Z=y(X)-\beta S X$. By \eqref{eq:fishmean}, \eqref{eq:fishdiag}, \eqref{eq:fishreplace} and uniform integrability, $\E H(X)=S$. For every $L\succeq0$,
+\begin{equation}\label{eq:fishH}
+ \beta^2\E\Tr(LH(X)LH(X))\le |L|^2 .
+\end{equation}
+Indeed $K\mapsto|L^{1/2}KL^{1/2}|^2$ is convex and nonnegative, so conditional Jensen and lower semicontinuity apply to \eqref{eq:fishK}.
+
+Take any smooth scalar test $\eta$ compactly supported in $K_E^\circ$ and a smooth scalar test $\rho$ compactly supported in $E$. Regard $v_k$ as a function of $z_k$. For the vector test
+\begin{equation*}
+ G(z_k):=\rho(z_k)\eta(v_k)\big(y(v_k)-z_k-\beta T_k v_k\big)
+\end{equation*}
+we claim $\widehat\E|G(z_k)|^2=o(1/u_k)$. Replacing $v_k$ by $X_n$ throughout costs $o(1/u_k)$ in mean square since $\eta y$, $\eta$ and $x\mapsto\eta(x)x$ are Lipschitz after extension by zero, $z_k$ lies in a compact set on the support of $\rho$, and $\widehat\E|X_n-v_k|^2=\Tr(D_n-r_k)$. With $X_n$ in place of $v_k$, the claim follows from \eqref{eq:fishtrack} with a cutoff equal to one on the support of $\eta$, and \eqref{eq:fishdrift} with $v_k$ replaced by $X_n$.
+
+Integration by parts and \eqref{eq:fishinfo} give $|\widehat\E\nabla G(z_k)|\le(\widehat\E|G(z_k)|^2)^{1/2}(C(1+u_k))^{1/2}=o(1)$. In differentiating $G$, the terms from $\rho$ and $\eta$ tend to zero. For $\rho$ this follows from joint convergence and boundedness on the indicated supports. For $\eta$ the same argument applies after truncating $\chi_k$ and then using its uniform integrability, since $\nabla v_k=\beta\chi_k$. Therefore \eqref{eq:fishreplace} and joint convergence yield
+\begin{equation*}
+ \E\Big[\rho(Z)\eta(X)\big((\beta\nabla y(X)-\beta^2 S)H(X)-I\big)\Big]=0 .
+\end{equation*}
+Here we used that $Z$ is a function of $X$. We may choose $\rho$ equal to one on the image of the support of $\eta$ under $x\mapsto y(x)-\beta Sx$. Since $\eta$ is arbitrary, \eqref{eq:fishy} implies
+\begin{equation}\label{eq:fishinverse}
+ H(X)=(\chi_X^{-1}+\beta^2(M-S))^{-1}\succ0\qquad\text{almost surely}.
+\end{equation}
+Indeed the product of the displayed inverse argument with $H(X)\succeq0$ is the identity on $E$.
+
+\smallskip
+\noindent\emph{Step 5. Uniqueness of the integrated response.}
+Write $T=S-M$, $\chi=\chi_X$ and $H=H(X)$. Expanding the inverse difference twice in \eqref{eq:fishinverse} and taking expectations gives
+\begin{equation*}
+ T=\beta^2\E\chi T\chi+\beta^4\E\chi T H T\chi .
+\end{equation*}
+Let $P,N\succeq0$ be the positive and negative parts of $T=P-N$. Taking the inner product with $N$ and using \eqref{eq:fishat} gives
+\begin{equation*}
+ -|N|^2\ge -|N|^2+\beta^4\E|H^{1/2}T\chi N^{1/2}|^2 .
+\end{equation*}
+If $N\ne0$, the square is strictly positive, since $H$ is invertible and the compression of $\chi$ to the range of $N$ is positive definite. Thus $S\succeq M$. Exchanging $H$ and $\chi$, replacing $T$ by $-T$ and applying \eqref{eq:fishH} at $P$ gives $M\succeq S$. The expectations are finite by \eqref{eq:fishK} and boundedness of $\chi$. This proves $S=M$.
+\end{proof}
+
+\section{The classical minimum at the prescribed law}\label{sec:pathend}
+
+Let $E,D,\nu,r$ be as in Theorem~\ref{thm:pvar}. Write $f(z)=\log Z_0(A+aB,\beta z)$ on $E$, with $A+aB$ the full ordered pair coefficient of the one-site series. Let
+\begin{equation*}
+ I(x)=\sup_{z\in E}\{\beta z\cdot x-f(z)\},\qquad x\in K\cap E .
+\end{equation*}
+We use the translation identity for the one-spin problem, in the form
+\begin{equation}\label{eq:pendspin}
+ X=\beta^{-1}\nabla f(Y-\beta M X),\qquad X\sim\nu .
+\end{equation}
+In particular, by Proposition~\ref{prop:fisher} one has $X=\beta^{-1}\nabla f(Z)$ for the pair in \eqref{eq:pvarZ}. The function $f$ is convex and smooth with gradient bounded by $\beta/2$ and Hessian bounded by $\beta^2 I_E/4$ by the Duhamel estimate. It differs from the free-spin log trace by a bounded function, by the ordered expansion and the lower free trace bound. Thus $I$ is bounded on the spin ball in $E$.
+
+Let $\mathcal A_D$ be the increasing right-continuous positive semidefinite paths $p$ on $[0,\infty)$ tending to $D$ with $\int_0^\infty\Tr(D-p)<\infty$. We define $\mathsf R_p f$ by stopping at a finite time and then sending this time to infinity. Let
+\begin{equation}\label{eq:pendV}
+ \mathcal V_D(p)=\mathsf R_p f-\frac{\beta^2}4\int_0^\infty(|D|^2-|p(u)|^2)\,\dd u.
+\end{equation}
+
+\begin{theorem}\label{thm:pathend}
+Under the hypotheses of Theorem~\ref{thm:pvar}, Proposition~\ref{prop:fisher} and \eqref{eq:pendspin},
+\begin{equation}\label{eq:pendmin}
+ \max_{\mu:\,D_\mu=D}\{\beta e(\mu)-\mu(I)\}
+ =\beta e(\nu)-\nu(I)=\mathcal V_D(r)
+ =\min_{p\in\mathcal A_D}\mathcal V_D(p).
+\end{equation}
+The same infimum is obtained among paths eventually equal to $D$. If $r(u)=D$ for all $u\ge1$, this path realizes the minimum over paths with that restriction, including a possible jump at one. Under the successive exponential tilts for $\mathsf R_r f$, writing $z(u)$ for the partial field and $\mathcal F_u$ for its history through $u$, one then has
+\begin{equation}\label{eq:pendmart}
+ \mathcal L\big(\beta^{-1}\nabla f(z(1))\big)=\nu,\qquad
+ r(u)=\E m(u)m(u)^{\mathsf T},\quad
+ m(u)=\E[\beta^{-1}\nabla f(z(1))\mid\mathcal F_u],\quad 0\le u<1 .
+\end{equation}
+\end{theorem}
+
+\subsection{Continuity of the tilted recursions}
+
+We give the details used below. For a step path stopped at a fixed $T$, the recursion of any convex $L$-Lipschitz payoff $F$ is convex and $L$-Lipschitz in the starting field by H\"older's inequality and monotonicity. If the Hessian of $F$ is bounded by $C I_E$, every intermediate Hessian is bounded by $(C+T L^2)I_E$ by iterating the conditional covariance identity of \eqref{eq:pvarhess}. For a smooth such $F$, differentiating the recursion in an increment at $u_j$ gives
+\begin{equation*}
+ \tfrac12\E\left(\nabla^2 F(z(T))+T\,\nabla F(z(T))\nabla F(z(T))^{\mathsf T}
+ -\int_{u_j}^T m_F(v)m_F(v)^{\mathsf T}\,\dd v\right),
+\end{equation*}
+where $m_F(v)$ is the conditional mean of the final gradient. This follows by the same calculation as \eqref{eq:pvarinc}, without a final Gibbs draw. Thus interpolation between two step paths bounds the change by a constant depending on $C,L,T$ and dimension times their $L^1[0,T]$ distance plus the endpoint distance. Singular increments follow by adding positive definite increments and taking limits. Mollification gives continuity also for Lipschitz terminal functions, with the uniform error bounded by the uniform mollification error. For terminal functions converging locally uniformly with a common Lipschitz bound, interpolate in the terminal functions. The derivative is the tilted expectation of their difference, and \eqref{eq:pvarsde} gives uniform field moment bounds for bounded initial fields. Consequently the output converges locally uniformly. These arguments apply as well to the part after a time $s$, with covariances measured from the value at $s$. In particular convergence holds at continuity points of the limiting path. The limiting gradients converge locally uniformly wherever the limiting recursion is continuously differentiable, by convexity and secants. For $F=f$ this regularity follows from the common Hessian bound.
+
+For clarity, the law of the fields under the successive tilts at time $T$ admits a convenient expression. Write $F_s$ for the log recursion over the part strictly after $s$ with starting argument $z$. Relative to the centered Gaussian process with independent increments and covariance path $p$, the density is
+\begin{equation}\label{eq:penddensity}
+ \exp\left(T F(z(T))-\int_0^T F_s(z(s))\,\dd s\right).
+\end{equation}
+This is the telescoping product of the conditional densities on step paths. The process at general paths can be taken right-continuous, for example by integrating a square root of the matrix measure density with respect to its trace clock, revealing an entire clock jump at its assigned time. For step approximations converging in $L^1$ and at the endpoint, finite Gaussian marginals converge at continuity times and at $T$. The integral in \eqref{eq:penddensity} can be approximated by the average over independent uniform times, multiplied by $T$, with mean square error $O(1/l)$ for $l$ times by the common linear growth. The density and these approximations have uniformly bounded moments of every fixed positive order by Jensen's inequality and the Gaussian exponential moments of the individual field norms. Thus \eqref{eq:penddensity} has mean one in the limit, and the tilted finite marginals converge at the indicated times. At any specified extra times one can take approximations converging also at those times. Testing against bounded continuous functions of finitely many prior values and passing to the limit gives the conditional gradient formula at these times, and then for the whole history by the monotone class theorem. For $F=f$ the second moment of the conditional gradient is right-continuous in time by the same tail recursion continuity, the Hessian bound and right continuity of the Gaussian field.
+
+For $p\in\mathcal A_D$ the covariance mass after $T$ tends to zero and so does its first moment,
+\begin{equation*}
+ \int_{(T,\infty)}u\,\Tr\dd p(u)=T\Tr(D-p(T))+\int_T^\infty\Tr(D-p(u))\,\dd u .
+\end{equation*}
+For a convex Lipschitz payoff the recursion over a finite tail differs from the payoff uniformly by at most
+$L\sqrt{\sum\Tr\Delta p_j}+L^2\sum u_j\Tr\Delta p_j$
+with sums on that tail. Indeed the lower bound follows by Jensen. For the upper bound drop the nonnegative relative entropy costs in the variational representation of that recursion and apply \eqref{eq:pvarsde} with the conditional gradient in place of $\beta v_j(s)$. Approximation gives the same estimate on every finite interval. This proves the existence of the recursion in \eqref{eq:pendV}. Stopping at $T$ and adding the missing increment $D-p(T)$ there also converges to the same value, since $T\Tr(D-p(T))\to0$. The integral cost converges by integrability of the defect.
+
+\subsection{Matching the two bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pathend}]
+Fix indices $k$ as in \eqref{eq:pvarcut}. We first claim that
+\begin{equation}\label{eq:pendconv}
+ f_k-f_k(0)\longrightarrow f-f(0)\quad\text{locally uniformly on }E .
+\end{equation}
+Indeed the normalized functions are convex and uniformly $\beta/2$-Lipschitz. For a cluster limit $g$ use $\nabla f_k(z_k)=\beta v_k$ and \eqref{eq:pvarterminal} to pass to the limit in the supporting inequalities, obtaining $\beta X\in\partial g(Z)$ almost surely. By \eqref{eq:pendspin} and Proposition~\ref{prop:fisher} this reads $\nabla f(Z)\in\partial g(Z)$. Since $Z$ has full support and $\nabla f$ is continuous, $\nabla f(z)\in\partial g(z)$ everywhere. Applying the support at both endpoints of a small segment shows that $g$ is differentiable with this gradient. Normalization proves \eqref{eq:pendconv}.
+
+Use \eqref{eq:pvardual} at the optimum and split the entropy costs at $k$. The costs through $k$ sum to $\E f_k(z_k)-f_{-1}(0)$ by telescoping. The remaining costs are bounded above by $a\sum_{j>k}u_j\Delta p_j:D_n+o(1)$ by the same logarithmic Sobolev estimate as before. Hence
+\begin{equation*}
+ \mathcal L_{\nu_n,\lambda}(p_n)
+ \ge f_{-1}(0)-\E f_k(z_k)+\beta\E X_n\cdot z_k+a S:D+o(1)
+\end{equation*}
+by \eqref{eq:pvarterminal} and $\beta^2=2a$. On the other hand,
+\begin{equation*}
+ \int_0^\lambda(|D_n|^2-|r_n(u)|^2)\,\dd u
+ \longrightarrow \int_0^\infty(|D|^2-|r(u)|^2)\,\dd u+2D:S .
+\end{equation*}
+Indeed use $2D_n:(D_n-r_n)-|D_n-r_n|^2$ and \eqref{eq:pvarescape}. The squared defects have uniformly vanishing tails by the uniform integrated trace bound and monotonicity.
+
+By the recursion continuity above,
+$f_{-1}(0)-f_k(0)\to\mathsf R_r f-f(0)$.
+In detail, the path through $k$ converges on fixed intervals at continuity endpoints, and the omitted tail between a large continuity time $T$ and $k$ has vanishing covariance and first moment in the successive limits, as shown in \eqref{eq:pvarprefix}. Thus one can use the finite-time continuity with payoff $f_k-f_k(0)$ and then the tail bound. The convergence of the remaining marked terms follows from \eqref{eq:pvarZ}, \eqref{eq:pendconv} and the field moment bounds. The two terms in $S:D$ cancel in \eqref{eq:pvarJ}, giving
+\begin{equation*}
+ \beta e(\nu)\ge \mathcal V_D(r)+\E\big(\beta Z\cdot X-f(Z)\big)
+ =\mathcal V_D(r)+\nu(I).
+\end{equation*}
+
+Conversely, for $D_\mu=D$ the law $\mu$ is supported on $E$. For any path $p$ eventually equal to $D$ use in the classical fixed-law formula of \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1]} the trial $p$ and the continuous tilts
+\begin{equation*}
+ h_l(x)=\min_{|y|\le l,\,y\in E}\{f(y)-\beta y\cdot x\}.
+\end{equation*}
+They decrease to $-I$. The functions $\max_{x\in K\cap E}(\beta z\cdot x+h_l(x))$ agree with $f(z)$ for $|z|\le l$, by the choice $y=z$ for the upper bound and $x=\nabla f(z)/\beta$ for the lower bound. They have a common Lipschitz bound. Recursion continuity therefore gives $\beta e(\mu)-\mu(I)\le\mathcal V_D(p)$. Approximating any path in $\mathcal A_D$ by paths eventually equal to $D$ proves \eqref{eq:pendmin}.
+
+Finally suppose $r$ is constant from one onwards. At any fixed $T>1$ the entire tail from $T$ through $k$ has vanishing covariance and first moment by \eqref{eq:pvarcut}. Hence the normalized recursion at the last index $i$ through $T$, with the constant $f_k(0)$ subtracted, converges locally uniformly to $f-f(0)$ by the tail bound. The path through $T$ converges in $L^1$ and at $T$. Formula \eqref{eq:penddensity} shows that $z_i$ tends in law to the terminal tilted field of this limiting recursion, which equals $z(1)$. Since $z_i-z_k\to0$ in mean square, \eqref{eq:pendspin} gives the terminal law in \eqref{eq:pendmart}. At each continuity point $u\in(0,1)$ the same argument and convergence of the tail gradients show that $v_j$, for the last index $j$ through $u$, converges in law to $m(u)$. The variables are uniformly bounded. Thus \eqref{eq:pvarself} gives the prescribed second moment there. Right continuity gives it at every $0\le u<1$, including after jumps.
+\end{proof}
+
+\section{The pressure and the endpoint at one}\label{sec:brclose}
+\begin{proof}[Proof of Theorem~\ref{thm:brmain}]
+\emph{Step 1. The half-line.}
+For a law maximal in convex order take the selection of Section~\ref{sec:bridgeintro}. If $D=0$, then $\nu=\delta_0$, $Y=0$ and $\nabla f(0)=0$, and the only path is zero. In particular $-I(0)=f(0)$. For $D\ne0$ use Theorem~\ref{thm:pvar} with the classical realization in \eqref{eq:brfield}. The hypotheses of Proposition~\ref{prop:fisher} hold by Section~\ref{sec:bridgeintro}, including the invariance of $E$. We obtain $S=M|_E$ and \eqref{eq:pendspin}. Theorem~\ref{thm:pathend} now gives \eqref{eq:brhalf}, with \eqref{eq:brvalue} already obtained from \eqref{eq:brdata}.
+
+\smallskip
+\noindent\emph{Step 2. Comparing two derivatives.}
+Suppose $P$ is differentiable in the static additions at the stated source, and $D\ne0$. Take $J$ to be the orthogonal projection onto $E$. Use the trials of Corollary~\ref{cor:pvarslope} with the jump $t_n J$ at mass one. On $E$ this is the identity direction, and the field of covariance $t_nJ$ is supported on $E$. Restricting the classical orbit to $E$ does not alter its value since its empirical approximations may be taken there. By \eqref{eq:brstatic} and optimality at $A$,
+\begin{align*}
+ a J:(D+M)
+ &=\lim_n\frac{P(A+at_nJ)-P(A)}{t_n}\\
+ &\ge\liminf_n\frac{G(\nu,b^{t_n})-\beta e(\nu)}{t_n}
+ \ge a\Tr_E\left(D+S+\int_1^\infty(D-r(u))\,\dd u\right)
+\end{align*}
+along the extracted subsequence. By Proposition~\ref{prop:fisher} the first two terms on the right already exhaust the left side. Positivity and right continuity imply $r(u)=D$ at every $u\ge1$. Thus \eqref{eq:pendmin} and \eqref{eq:pendmart} give \eqref{eq:brmin}--\eqref{eq:brlaw}. In particular \eqref{eq:brlaw} uses the ambient gradient by the response invariance in Section~\ref{sec:bridgeintro}. The differentiability assertion follows from local Lipschitz continuity of $P$ in \textup{[\BookPlace{O024-t3.1}{O024}, Theorem~3.1]} and finite-dimensional Rademacher differentiability.
+
+\smallskip
+\noindent\emph{Step 3. Removing the static addition.}
+Choose differentiability points $A_n=A+J_n$ with $J_n\succ0$, $J_n\to0$. Choose maximal optimizers $\nu_n$ and data $B_n,q_n$ from the previous steps. By compactness pass to $\nu_n\to\nu$, $D_n\to D$, $B_n\to B$ in $L^2$ for the kernels, and $q_n\to q$ in $L^1[0,1]$ and at one. The path convergence follows by scalar monotone subselection on a dense set of quadratic tests, followed by polarization and bounded convergence. Set $q(1)=D$, allowing a jump there. The source estimates in \textup{[\BookPlace{O024-t3.1}{O024}, Theorem~3.1]} and continuity in the law imply $\nu\in\mathcal O(A)$. The one-spin data converge by the ordered series and the estimates up to the sphere in that theorem. In particular $I_n(x)\to I(x)$ uniformly on $K$ by translation. The field laws pass to a classical realization by the diagonal choice in \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}, retaining the typical events of \textup{[\BookPlace{O037}{O037}]}. Pass first in the local maximizing condition with payoff $-I_n(x)-a x^{\mathsf T}M_{B_n}x+\beta y\cdot x$. Its continuous gap is nonnegative and tends to zero in the limiting law, by truncating to bounded fields. This excludes pure means and yields \eqref{eq:brfield}. Thus \eqref{eq:brdata}, the density and invariance conclusions, and \eqref{eq:brvalue} persist.
+
+The functions $f_n$ converge locally uniformly with common bounds on the gradients and Hessians. Finite-time continuity in Section~\ref{sec:pathend} gives convergence of the values at $q_n$ to the value at $q$, including the convergence of terminal laws by \eqref{eq:penddensity}. Here we work in the ambient space even if the ranks change. This gives equality at $q$ in \eqref{eq:brmin} and proves \eqref{eq:brlaw}. The weak duality proof of \eqref{eq:pendmin} applies to any competitor at this limiting $D$ and $f$, so the path is minimizing also on the half-line.
+
+\smallskip
+\noindent\emph{Step 4. Reality.}
+Assume $A$ real. Write $B=B_0+\mathrm i L$ with $B_0,L$ real. For $-1\le w\le1$ use $B_w=B_0+\mathrm i wL$ and let $f_w,I_w$ be the corresponding functions in the ambient spin space. Fix a minimizing half-line path $r$ from Step~1 or Step~3. Set
+\begin{equation*}
+ U(w)=\mathsf R_r f_w-\tfrac a2\int_0^\infty(|D|^2-|r(u)|^2)\,\dd u,\qquad
+ c_*=\sqrt{0.0622}.
+\end{equation*}
+By the fixed-field estimate in the proof of \textup{[\BookPlace{O075-t1.1}{O075}, Theorem~1.1]}, applied to the physical kernel $B+A/a$, each $f_w(z)+c_*\beta^4 w^2\|L\|_2^2/64$ is convex in $w$. The marked-trace proof of that estimate is pointwise in the field and precedes use of any sign symmetry. Each logarithmic average at any nonnegative mass preserves convexity by H\"older, and commutes with addition of constants. Step approximation and the tail limit preserve convexity. Time reversal gives $f_{-w}(-z)=f_w(z)$, so $U$ is even. Consequently
+\begin{equation*}
+ \liminf_{w\uparrow1}\frac{U(1)-U(w)}{1-w}\ge
+ -\frac{c_*\beta^4}{32}\|L\|_2^2 .
+\end{equation*}
+By weak duality $U(w)\ge\beta e(\nu)-\nu(I_w)$ with equality at one. For this inequality use the ambient spin ball and the full conjugate in the trial tilt in the proof of \eqref{eq:pendmin}, so no invariance is needed for $w<1$. Differentiating the right side at one gives
+\begin{equation*}
+ -\left.\frac{\dd}{\dd w}\nu(I_w)\right|_{1-}
+ =a\int [\mathrm i L,\mathfrak T_x(Q)+xx^{\mathsf T}]\,\dd\nu(x)
+ =-a\|L\|_2^2 .
+\end{equation*}
+Indeed the maximizer for the conjugate at each interior mean is unique, and the pair derivative is uniformly bounded in the field by the normalized marked-trace bound. The last equality uses \eqref{eq:brdata} and antisymmetry. This derivative bounds the upper left difference quotient of $U$ from above. Since $c_*\beta^2<16$ for $\beta\le8$, we have $L=0$ in that range.
+\end{proof}
+
+\begin{corollary}\label{cor:even}
+For a real source and $\beta\le8$ the law in \eqref{eq:brlaw} is invariant under $x\mapsto-x$. If $D\ne0$ then $\beta M_B\prec I_3$ and the field $Y-\beta M_B X$ cannot have law $\mathcal N(0,D)$.
+\end{corollary}
+\begin{proof}
+Time reversal makes $f$ even, the successive tilts preserve joint sign symmetry, and the gradient is odd. Strictness follows from Section~\ref{sec:fisher}. The strict Gaussian Poincar\'e argument of \textup{[\BookPlace{O037-t5.1}{O037}, Corollary~5.1]} applies to $x(z)=\nabla f(z)/\beta$ with derivative $\beta\chi_{x(z)}(Q)$ on $E$. Indeed, if the stated Gaussian law held, the variance of $D^{1/2}x(D^{1/2}g)$ for standard $g$ on $E$ would be $|D|^2$, while its gradient would have mean squared norm at most $|D|^2$ by \eqref{eq:brdata} tested on $D$. Equality requires an affine function and is impossible for this bounded nonconstant response.
+\end{proof}
+
+\section{Uniqueness and quantitative stability on a moment slice}\label{sec:slicerigidity}
+
+We show that the maximum over laws at fixed second moment has a unique optimizer once equality holds with a path on $[0,1]$. All minimizing paths then give the same law. We also control the distance to this law by the gap in the variational problem.
+
+Use the conventions of Section~\ref{sec:pathend}, now working throughout in the ambient space $E=\R^3$ even if $D$ is singular. Write $a=\beta^2/2$, $f(z)=\log Z_0(A+aB,\beta z)$ for the uncentered one-spin log trace with full pair coefficient $A+aB$, and set
+\begin{equation*}
+ x(z):=\beta^{-1}\nabla f(z),\qquad I(x):=\sup_{z\in E}\{\beta z\cdot x-f(z)\},\quad x\in K\cap E.
+\end{equation*}
+Here $K$ is the closed ball of radius $1/2$ and $A+aB$ is physical. For $D\succeq0$ of trace at most $1/4$, take any increasing positive semidefinite right-continuous path $q$ starting at zero just before time zero and equal to $D$ from time one onwards. An increment at one is allowed. Recall that
+\begin{equation*}
+ \mathcal V_D(q)=\mathsf R_q f-\frac a2\int_0^1(|D|^2-|q(u)|^2)\,\dd u .
+\end{equation*}
+Let $\nu_q$ be the law of $x(z)$ at the terminal field $z$ under the successive tilts for $\mathsf R_q f$. We justify this definition for general paths below. Write $W_p$ for the Wasserstein distance with cost $|x-y|^p$, taking the $p$th root.
+
+\begin{theorem}\label{thm:slicerigidity}
+For every $\mu\in\mathcal P(K)$ with $D_\mu=D$,
+\begin{align}
+ \mathcal V_D(q)-\beta e(\mu)+\mu(I)
+ &\ge\max\big\{W_1(\mu,\nu_q)^2,\ c_D W_2(\mu,\nu_q)^2\big\},\label{eq:slicegap}\\
+ c_D&:=\left(\frac12+\frac{\beta^2}8\|D\|_{\rm op}\exp\left(\frac{\beta^2}2\Tr D\right)\right)^{-1}.\nonumber
+\end{align}
+In particular, if $\nu$ with $D_\nu=D$ and $q$ satisfy $\mathcal V_D(q)=\beta e(\nu)-\nu(I)$, then $\nu$ is the unique maximizer of $\beta e(\mu)-\mu(I)$ on this slice. For any other path $q'$ with the same endpoint and value, $\nu_{q'}=\nu$. More generally every sequence of such paths with values tending to $\mathcal V_D(q)$ has terminal laws converging to $\nu$ in $W_2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. The one-spin and recursion estimates.}
+The one-spin estimates of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Sections~4.6 and~4.11]} give
+\begin{equation}\label{eq:slicehess}
+ |\nabla f|\le\beta/2,\qquad 0\preceq\nabla^2 f\preceq (\beta^2/4)I_E-\nabla f\nabla f^{\mathsf T}.
+\end{equation}
+Indeed the directional Hessian divided by $\beta^2$ is a connected Duhamel variance, bounded by the equal-time variance. As in Section~\ref{sec:pathend}, $I$ is bounded. By the upper bound on the Hessian in \eqref{eq:slicehess}, evaluating the supremum defining $I(y)$ at $z+4(y-x(z))/\beta$ gives
+\begin{equation}\label{eq:slicequad}
+ \beta z\cdot y-I(y)\le f(z)-2|y-x(z)|^2,\qquad y\in K\cap E.
+\end{equation}
+
+At every step with mass $u\in[0,1]$ the gradient of the logarithmic average is the tilted mean gradient and its Hessian is the tilted mean Hessian plus $u$ times the gradient covariance. Thus \eqref{eq:slicehess} holds throughout the recursion, including at a partial Gaussian increment. For any bounded terminal perturbation $g$, differentiation of $\mathsf R_q(f+tg)$ at a step path gives the tilted mean of $g$. Its second derivative is the sum of the expected squared increments of the martingale of conditional means of $g$, weighted by their masses. Indeed one differentiation at each step gives the conditional mean, and the second gives the conditional mean of the second derivative plus the mass times the conditional variance of the first derivative. Since all masses are at most one, this second derivative is at most $\operatorname{Var}_{\rm tilt}(g)\le(\sup g-\inf g)^2/4$ at every $t$.
+
+For clarity, on paths of common endpoint and any Lipschitz terminal payoff $F$,
+\begin{equation*}
+ |\mathsf R_q F-\mathsf R_{q'}F|\le\frac12\operatorname{Lip}(F)^2\int_0^1|q(u)-q'(u)|\,\dd u .
+\end{equation*}
+For smooth $F$ with bounded first and second derivatives, interpolate the two paths on a common grid. Write $F_j$ for the payoff just after the increment at $u_j$. The increment derivative is half the tilted expectation of $\nabla^2 F_j+u_j\nabla F_j\nabla F_j^{\mathsf T}$ by Gaussian differentiation. The Hessian recursion shows that the derivative for a change of the path value on $[u_j,u_{j+1})$ is $-(u_{j+1}-u_j)/2$ times the tilted expectation of $\nabla F_j\nabla F_j^{\mathsf T}$. This proves the estimate, with degenerate increments obtained by continuity. Uniform mollification suffices for Lipschitz $F$ since the recursion preserves constants and order. For $g=w\circ x$ with $w$ Lipschitz on $K\cap E$, apply this estimate to $f+tg$. The uniform second derivative bound gives convergence of derivatives at zero by secants along any step approximation of $q$ in $L^1$ preserving the endpoint. Thus the terminal laws converge weakly to a common $\nu_q$ by compactness of $K\cap E$. It suffices to prove \eqref{eq:slicegap} for step paths.
+
+\smallskip
+\noindent\emph{Step 2. Perturbing the classical tilt.}
+For $c>0$ and Lipschitz $w:K\cap E\to\R$, put $Q_c w(x):=\max_{y\in K\cap E}(w(y)-c|x-y|^2)$. Use the trial path $q$ and tilt $-I+w$ in the fixed-law classical formula of \textup{[\BookPlace{O040-t2.1}{O040}, Theorem~2.1]}. To justify the tilt, first use $h_l+w$ with $h_l$ from the proof of Theorem~\ref{thm:pathend}. The continuous functions $h_l$ decrease to $-I$ on the compact spin ball, so their integrals converge and the maxima in the terminal payoff decrease to the corresponding maximum with $-I$. For the latter assertion take a convergent subsequence of maximizing spins and test every fixed earlier $h_{l'}$ at its limit. All payoffs have the same Lipschitz bound in the field and uniformly bounded values at zero, which suffices to pass through the recursion. This bounds $\beta e(\mu)$ above by the recursion with payoff $\max_{y\in K\cap E}\{\beta z\cdot y-I(y)+w(y)\}$, minus $\mu(-I+w)$ and the same integral cost as in $\mathcal V_D(q)$. By \eqref{eq:slicequad},
+\begin{equation}\label{eq:slicetest}
+ \mathcal V_D(q)-\beta e(\mu)+\mu(I)\ge \mu(w)-\big(\mathsf R_q(f+(Q_2w)\circ x)-\mathsf R_q f\big).
+\end{equation}
+Take $w=t h$ with $\operatorname{Lip}(h)\le1$. Then $Q_2(th)\le th+t^2/8$ by maximizing $|t|r-2r^2$. The second derivative bound in Step~1 and $\operatorname{diam}(K\cap E)\le1$ imply that the right side of \eqref{eq:slicetest} is at least $t(\mu(h)-\nu_q(h))-t^2/4$. Optimizing first in $t$ and then in $h$ proves the $W_1$ estimate by transport duality.
+
+For the second estimate observe that
+\begin{equation}\label{eq:slicelog}
+ \mathsf R_q(f+g)-\mathsf R_q f\le\log\widehat\E e^{g(z)}
+\end{equation}
+for every bounded $g$, where $\widehat\E$ is the successive tilt for $f$. At a single step the difference propagates as the logarithmic average of the next difference with respect to the transition tilted by the unperturbed payoff. Replacing its mass by one increases this average by Jensen's inequality. Induction gives \eqref{eq:slicelog}.
+
+\smallskip
+\noindent\emph{Step 3. An estimate for the tilted terminal law.}
+We show for Lipschitz $g$ on $K\cap E$ that
+\begin{equation}\label{eq:slicetrans}
+ \log\nu_q(e^g)\le\nu_q(Q_{1/(2L^2)}g),\qquad L:=\frac{\beta}4\|D\|_{\rm op}^{1/2}\exp\left(\frac{\beta^2}4\Tr D\right).
+\end{equation}
+When $D=0$ the terminal field is deterministic and we interpret $Q_\infty g=g$.
+
+First let $G$ be a standard Gaussian vector of any finite dimension. For bounded Lipschitz $h$ on its space we have
+\begin{equation}\label{eq:slicegauss}
+ \log\E e^{h(G)}\le\E\sup_y\{h(y)-|y-G|^2/2\}.
+\end{equation}
+To see this, first take $h$ smooth with bounded derivatives. The function $U(t,z)=\log\E\exp h(z+\sqrt{1-t}\,G)$ solves $\partial_t U+(\Delta U+|\nabla U|^2)/2=0$. Let $W$ be a standard Brownian motion and let $Z_t=W_t+\int_0^t\nabla U(s,Z_s)\,\dd s$, which exists by bounded Lipschitz drift. It\^o's formula gives
+\begin{equation*}
+ U(0,0)=\E\left[h(Z_1)-\frac12\int_0^1|\nabla U(s,Z_s)|^2\,\dd s\right]\le\E\big[h(Z_1)-|Z_1-W_1|^2/2\big].
+\end{equation*}
+This proves \eqref{eq:slicegauss}, with uniform approximation giving the Lipschitz case. Applying \eqref{eq:slicegauss} to $g$ composed with any $L$-Lipschitz map into $K\cap E$ gives \eqref{eq:slicetrans} for its pushforward of the Gaussian law. This passes to weak limits since $Q_{1/(2L^2)}g$ is continuous.
+
+We realize $\nu_q$ as such a weak limit. For each increment of covariance $J$ at mass $u$, run an independent standard Brownian motion $W$ for one unit of time starting the field at the preceding endpoint. With $F$ the payoff just after this increment, define
+\begin{equation*}
+ \Phi(t,z):=u^{-1}\log\E\exp\big(uF(z+\sqrt{1-t}\,J^{1/2}G)\big),\qquad
+ \dd Z_t=J^{1/2}\,\dd W_t+uJ\nabla\Phi(t,Z_t)\,\dd t ,
+\end{equation*}
+using ordinary averaging at $u=0$. Its endpoint has the tilted transition law. Indeed for a smooth bounded test $l$, the ratio of the Gaussian averages of $l e^{uF}$ and $e^{uF}$ at the remaining covariance $(1-t)J$ solves the backward equation with drift $uJ\nabla\Phi$ and diffusion matrix $J$. This follows by differentiating the product of the ratio and denominator. Applying It\^o's formula to the bounded ratio gives the assertion, also for singular $J$.
+
+Replace each Brownian motion by its piecewise linear interpolation on a uniform partition of mesh $1/m$, keeping the drift integral unchanged. The endpoints converge almost surely by uniform convergence of the drivers and Gronwall's inequality, since $\|\nabla^2\Phi\|_{\rm op}\le\beta^2/4$ by Step~1. The driving paths now depend on independent standard Gaussian vectors, one for each subinterval. For a change of all these vectors by an array $b$, the difference of the cumulative driving sums through any time has norm at most $\|D\|_{\rm op}^{1/2}|b|$. In fact the linear map forming each sum has matrix times transpose bounded by $\sum J=D$, since a subinterval contributes coefficient $J^{1/2}/\sqrt m$ times a number in $[0,1]$. The sum of the drift Lipschitz constants over the unit intervals is bounded by $\beta^2\Tr D/4$. Gronwall's inequality over the concatenated intervals and $\operatorname{Lip}(x)\le\beta/4$ prove the required Lipschitz estimate $L$ for the terminal spin map. This proves \eqref{eq:slicetrans}.
+
+\smallskip
+\noindent\emph{Step 4. The quadratic transport bound.}
+Combining \eqref{eq:slicetest}, \eqref{eq:slicelog} and \eqref{eq:slicetrans} bounds the gap below by
+\begin{equation*}
+ \mu(w)-\nu_q(Q_{1/(2L^2)}Q_2w)=\mu(w)-\nu_q(Q_{c_D}w).
+\end{equation*}
+Indeed minimizing the sum of the two quadratic costs over their intermediate point gives reciprocal coefficient $2L^2+1/2$, and the minimizing point belongs to the segment joining the endpoints in $K\cap E$. The supremum over Lipschitz $w$ equals $c_DW_2(\mu,\nu_q)^2$.
+
+For completeness, the transport dualities used in Steps~2 and~4 follow by finite approximation. For cost $c|x-y|^p$, $p=1,2$, project the two laws onto a common finite $\delta$-net. Finite linear programming duality gives potentials $w(y),v(x)$ maximizing $\mu(w)-\nu_q(v)$ on the net subject to $w(y)-v(x)\le c|x-y|^p$. Replace $w$ by $\min_x(v(x)+c|x-y|^p)$ over the net, extending it to $K\cap E$. Then take $v(x)=\max_{y\in K\cap E}(w(y)-c|x-y|^p)$. These operations cannot decrease the objective on the net and both functions are $pc$-Lipschitz. For $p=1$ one has $v=w$. Projection changes the two integrals and the optimal transport cost by $O(c\delta)$ by the Lipschitz bound, lifting a net coupling by the conditional laws in each cell for the reverse comparison. Sending $\delta$ to zero gives the asserted dualities since the constraint bounds the objective by the cost of every coupling.
+
+Finally, equality for one $\nu,q$ forces $\nu=\nu_q$ by \eqref{eq:slicegap}. The same inequality applied to every competitor on the slice and then to $\nu$ with other trial paths proves all the assertions.
+\end{proof}
+
+\subsection{Uniqueness when the masses are unbounded}
+
+\begin{proposition}\label{prop:brhalf}
+In \eqref{eq:brhalf} the maximizing law is unique, including when only a minimizing path on the half-line is known. In particular all maximal laws in Theorem~\ref{thm:brmain} are centrally symmetric if the source is real and $\beta\le8$.
+\end{proposition}
+\begin{proof}
+Let $r$ be a minimizing path in \eqref{eq:brhalf}. Approximate $r$ by finite step paths $r_n$ of endpoint $D$ by moving each increment at $u$ to $\min(n,\lfloor nu\rfloor/n)$. Then $\mathcal V_D(r_n)\to\mathcal V_D(r)$ by the finite-time continuity and first moment bounds of Section~\ref{sec:pathend}. For $T>0$ put
+\begin{equation*}
+ d_T=\Tr(D-r(T)),\qquad j_T=\int_{(T,\infty)}u\,\Tr\dd r(u).
+\end{equation*}
+These numbers dominate the corresponding quantities for all the approximations and tend to zero. Pass to a subsequence along which the terminal spin laws for $f$ converge to some $\nu_*$.
+
+For $h$ of Lipschitz constant one on $K$, put $g=h\circ x$ and take $0<t\le1$. Write $P_t$ for the law of the increments on the grid of $r_n$ under the tilts for $f+tg$. The variational identity for each logarithmic average gives
+\begin{equation*}
+ \mathsf R_{r_n}(f+tg)-\mathsf R_{r_n} f
+ =t\E_{P_t}g(z_{\rm end})-H,\quad
+ H=\sum_{u_i>0}\frac1{u_i}\E_{P_t}
+ \operatorname{Ent}\big(P_t(\dd\zeta_i\mid\zeta_{<i})\mid P_0(\dd\zeta_i\mid\zeta_{<i})\big).
+\end{equation*}
+Indeed the log ratios telescope upon averaging, with the same untilted increment at zero. By the chain rule and Pinsker's inequality the total variation distance between the two laws through $T$ is at most $\sqrt{TH/2}$. For both laws
+\begin{equation*}
+ \E |z_{\rm end}-z(T)|\le\sqrt{d_T}+(3\beta/4) j_T .
+\end{equation*}
+This follows from the drift representation \eqref{eq:pvarsde}, with the gradient of the intermediate recursion bounded by the terminal Lipschitz constant, at most $3\beta/4$ by \eqref{eq:slicehess}. For a nonsmooth terminal function one may mollify and pass to the limit on each finite grid by dominated convergence. Now $g$ has oscillation at most one and Lipschitz constant at most $\beta/4$. Comparing it at the two terminal fields via the fields at $T$ and using $t\sqrt{TH/2}-H\le Tt^2/8$ yields
+\begin{equation*}
+ \mathsf R_{r_n}(f+tg)-\mathsf R_{r_n} f
+ \le t\E_{P_0}g(z_{\rm end})+
+ t\frac{\beta}2\left(\sqrt{d_T}+\frac{3\beta}4 j_T\right)+Tt^2/8 .
+\end{equation*}
+The trial-tilt argument of \eqref{eq:slicetest} holds for arbitrary finite positive masses with the corresponding integral cost. Apply it with $w=th$ and $Q_2(th)\le th+t^2/8$. Pass to the limit along our subsequence and take the supremum over $h$. For any law $\mu$ of second moment $D$ the result is
+\begin{equation*}
+ W_1(\mu,\nu_*)\le
+ \frac{\mathcal V_D(r)-\beta e(\mu)+\mu(I)}{t}
+ +\frac\beta2\left(\sqrt{d_T}+\frac{3\beta}4 j_T\right)+\frac{(T+1)t}{8}.
+\end{equation*}
+For any optimizer the gap vanishes. Sending first $t$ to zero and then $T$ to infinity proves uniqueness. When $A$ and $B$ are real the payoff $I$ is even and reflection preserves the classical energy and the second moment. Use Step~4 of Theorem~\ref{thm:brmain} to conclude.
+\end{proof}
+
+\subsection{Two uniqueness consequences}
+
+\begin{corollary}\label{cor:brdet}
+Under the classical inputs of Section~\ref{sec:bridgeintro}, a law with density on its nonzero span has exactly one classical field law in the sense of \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]}. For a fixed such optimizer $\nu$ at a fixed source, all selections satisfying the field and stability conditions with invariant responses as above have the same $M_B$ and $\chi_x(Q)$ on $E$, and the same $I$ there.
+\end{corollary}
+\begin{proof}
+Field laws exist by \textup{[\BookPlace{Ch04-s4.13}{Chapter~4}, Section~4.13]} and are deterministic given the spin by Theorem~\ref{thm:fielduniq}. Use the same classical grid sequence in Theorem~\ref{thm:pvar} for two field laws. It is chosen from $\nu$ independently of the realizing arrays. Along the same subsequence the limiting joint law of $(X_n,z_m)$ must equal both field laws, proving uniqueness. In particular \eqref{eq:brfield} determines the same function $y$ on a set of positive measure, hence on the entire open ball of $E$ by analyticity. Proposition~\ref{prop:fisher} applied to the same subsequence gives identical $M_B$ on $E$ since both equal $S$. Then \eqref{eq:fishy} gives identical susceptibilities. The potentials have the same gradient by \eqref{eq:brfield} and agree at the sphere by $I(x)=-x^{\mathsf T}M_Q x$ there. This proves the assertion by continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:brorder}
+Suppose two selections in \eqref{eq:brmin}--\eqref{eq:brlaw} at the same source have a common uncentered kernel $C=B_i+D_i$. If $D_1\preceq D_2$, then $\nu_1$ is dominated by $\nu_2$ in convex order. In particular if $\nu_1$ is maximal in convex order then $\nu_1=\nu_2$ and $B_1=B_2$. At sources with the static differentiability of Theorem~\ref{thm:brmain} and the countable thermal derivatives of \textup{[\BookPlace{O024-t3.3}{O024}, Corollary~3.3]}, distinct maximal laws therefore have incomparable second moments.
+\end{corollary}
+\begin{proof}
+Take a minimizing path for the first selection. Add $D_2-D_1$ at mass one, and use $B_2$ as the centered kernel. Integrating the last independent Gaussian of covariance $D_2-D_1$ inside the one-spin trace adds $a(D_2-D_1)$ to its pair coefficient, giving the first payoff. This also holds when there was a jump at one, by splitting it into successive integrations at the same mass. The integral over $[0,1]$ and the full kernel $C$ in \eqref{eq:brmin} are unchanged. Thus the new path also attains the minimum for the second selection. By Theorem~\ref{thm:slicerigidity} its terminal mean has law $\nu_2$. Its conditional mean before the added jump is the first response, by differentiating the mass-one logarithmic integral. The earlier field transitions are unchanged. This gives a martingale coupling and proves the claimed order. The last statement uses the amplitude supports in \textup{[\BookPlace{O024-t3.1}{O024}, Theorem~3.1]}, which identify $C$ by the countable separating family whenever the indicated derivatives exist. Only the thermal part of that derivative argument is needed.
+\end{proof}
+
+\section{Finitely many coordinates for the candidate values}\label{sec:proj}
+
+We now compare candidates without knowing which value is the pressure. The comparison uses the classical law of one candidate against the minimizing path of the other. The real and imaginary parts of the kernel difference enter on opposite sides of this comparison.
+
+\subsection{The candidate set}
+
+Write $\phi(Q,h)=\log Z_0(Q,h)$ and use the following equations, which do not involve the unknown pressure or residual. For given $(\beta,A)$ take a physical $B$, a law $\nu$ with $\nu(\partial K)=0$ and a path $q\in\mathcal A_D^1$, with $D=D_\nu$, $Q=A+aB$, $C=B+D$, $f(z)=\phi(Q,\beta z)$ and $I$ as in Section~\ref{sec:bridgeintro}. We call the triple a candidate if
+\begin{align}
+ B&=\nu(\mathfrak T_\cdot(Q)),\qquad
+ \nu=\mathcal L(\beta^{-1}\nabla f(Z_q)),\label{eq:projfixed}\\
+ q(u)&=\E m(u)m(u)^{\mathsf T}\quad\text{for almost every }0<u<1,\qquad
+ \Lambda:=\beta e(\nu)-\nu(I)=\mathcal V_D(q),\label{eq:projdual}
+\end{align}
+where $m$ is the conditional mean in \eqref{eq:pendmart}. Its value is
+\begin{equation*}
+ v=\Lambda-\frac a2\big([C,C]-|D|^2\big).
+\end{equation*}
+Theorem~\ref{thm:brmain} gives a candidate of value $P(A)$. Indeed, in Step~3 of its proof the identity for $q$ passes at all common continuity points by \eqref{eq:penddensity} and the convergence of tail gradients, as in the proof of \eqref{eq:pendmart}. At an arbitrary candidate the gap estimate of Theorem~\ref{thm:slicerigidity} applies. In particular all paths giving equality for a fixed $B$ give the same law, since $D=I_3/4-\operatorname{Re}B(0+)$. The reality argument of Step~4 of Theorem~\ref{thm:brmain} also applies to any candidate.
+
+Let $\Pi_l$ denote orthogonal projection in the real $L^2$ space of Hermitian kernels with time reflection onto the Fourier modes of frequencies $|j|\le l$ on the unit circle. We use $\Delta$ for the second quantity minus the first and write $L_i=D_i^{1/2}$. All kernel norms below are in $L^2$, and $|\cdot|$ on matrices denotes the Frobenius norm.
+
+\begin{theorem}\label{thm:finiteproj}
+Fix a compact interval of positive inverse temperatures and a finite upper bound on the mass of the physical sources. There exist $l<\infty$ and $c<\infty$ such that for any two candidates in these ranges, setting
+\begin{equation*}
+ d=|\Delta\beta|+\|\Delta A\|_2+|\Delta L|+\|\Pi_l\Delta B\|_2 ,
+\end{equation*}
+one has
+\begin{align}
+ \|\Delta B\|_2+W_2(\nu_1,\nu_2)&\le c d,\label{eq:projLip}\\
+ \left|\Delta v-[C_1,\Delta A]-
+ \left(e(\nu_1)+\tfrac{\beta_1}2[B_1,B_1]\right)\Delta\beta\right|
+ &\le c d^2 .\label{eq:projWhit}
+\end{align}
+The constants are uniform even across changes of rank of $D$.
+\end{theorem}
+
+Thus at fixed parameters the kernel, law and value of a candidate are determined by $L$ and finitely many Fourier coefficients of $B$. This does not assert that the path is unique. On any rectifiable curve of these finite coordinates in the candidate set the value is constant. Indeed sum \eqref{eq:projWhit} along partitions with maximum displacement tending to zero. This reduces the remaining selection question to an image in a finite-dimensional space. We do not know that this image is rectifiably connected or that all its values coincide.
+
+\subsection{Two estimates on the one-spin function}
+
+We use $D_Q\phi$ for derivatives with respect to the full kernel coefficient and $\nabla_h$ for field derivatives. The first two derivatives in both variables, including mixed derivatives, are bounded uniformly over real fields and our bounded physical coefficients, with the $L^2$ norm in the kernel directions. Indeed one derivative inserts a pair against the direction or a single field mark, and a second derivative subtracts products of single derivatives. Normalized traces with fixed marks are bounded by products of operator norms as in \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}. Differentiation can be done in the ordered series at each field even for directions outside the physical cone, since the series converges locally uniformly in $L^1$ and the unmarked trace is positive at the base point.
+
+First, there are constants $\epsilon_l\to0$ such that, when $\Pi_l H=0$ and $\|H\|_2\le1$,
+\begin{equation}\label{eq:projhigh}
+ |D_Q\phi[H]|+|\nabla_h D_Q\phi[H]|+
+ \sup_{\|J\|_2\le1}|D_Q^2\phi[H,J]|\le\epsilon_l .
+\end{equation}
+Indeed, the families of normalized ordered trace functions of up to four marked times, allowing all real fields and all the physical coefficients in question, are relatively compact in $L^2$ of the time cube. In a finite auxiliary realization each is a trace of the marks separated by complex powers of the density matrix with exponents summing to one. It is bounded by the product of the mark norms whenever all real gaps are positive, by Schatten H\"older. On regions where consecutive times and the two ends are separated by at least $\eta$, varying one time in a complex disc of radius $\eta/2$ gives uniform derivative bounds by Cauchy's formula. These estimates pass to the physical limits for real times. Compactness on the separated regions and the uniform bound on the discarded sets prove the claim. Finite sums and products on disjoint sets of times retain this property. Changing from the two times in each pair to its separation and starting point modulo one preserves Lebesgue measure. Integrating out the starting points and any single mark time is continuous in $L^2$. Hence the representing functions of the linear derivatives and the integral kernels of the bilinear derivatives are relatively compact in the respective $L^2$ spaces. Apply Fourier truncation in the first separation variable, uniformly on these compact closures. Equivalently one may first take entrywise Fourier projections, which preserve the reflection and Hermitian symmetries. This proves \eqref{eq:projhigh}.
+
+Second, with positive constants uniform in these ranges,
+\begin{equation}\label{eq:projcoercive}
+ \nabla_h^2\phi(Q,h)\succeq c_0 e^{-c_1|h|} I_3 .
+\end{equation}
+Fix a unit direction $b$ and put $S=b\cdot\boldsymbol S$. In the finite auxiliary approximation use an eigenvector of $S$ times any vector in the product eigenbasis of the free auxiliary exponents. The couplings to the auxiliary spins have zero diagonal there. Jensen's inequality for each diagonal element of the exponential, followed by summation and division by the free auxiliary partition function, gives at least $e^{-|h|/2}$ for the trace compressed to either spin eigenline. Passing to the limit with this projection inserted and using $Z_0(Q,h)\le c e^{|h|/2}$, both marginal probabilities are at least $c^{-1} e^{-|h|}$. The equal-time variance is their product, at least $(2c)^{-1}e^{-|h|}$.
+
+The connected two-point function at separation $s$ differs from this variance by at most $c(1+|h|)s$. Indeed compare the ordered series with one $S$ moved from zero to $s$. At order $j$ in pairs, the region where a pair endpoint is crossed has volume at most $2js$. Elsewhere differentiating the adjacent free propagators costs at most a factor $2|h|$ in the product-of-norms majorant. The kernels are bounded pointwise by their mass, and after division by the free trace lower bound the majorants sum with weights $c^j/j!$. At equal times use $S^2=I_2/4$. This proves the estimate. The connected function is nonnegative at every separation, by the eigenbasis formula with both marks centered in finite systems and passage to the limit. Integrating on an interval of length proportional to $e^{-|h|}/(1+|h|)$ now gives \eqref{eq:projcoercive}.
+
+\subsection{Changing the endpoint and the terminal function}
+
+For the second candidate use the path
+\begin{equation*}
+ U(u)=L_2^\dagger q_2(u)L_2^\dagger+\one_{\{u\ge1\}}P_{\ker D_2},
+\end{equation*}
+where the dagger denotes the inverse on the range and zero on the kernel. It ends at $I_3$, and $L_2 U L_2^{\mathsf T}=q_2$ since $q_2\preceq D_2$. For $L$ a real matrix put $q^L=LUL^{\mathsf T}$. For a Lipschitz function $\Phi$ of the field $h$ write
+\begin{equation*}
+ \mathcal J(b,L,\Phi)=
+ \mathsf R_U\big(w\mapsto\Phi(bLw)\big)
+ -\frac{b^2}4\int_0^1\big(|LL^{\mathsf T}|^2-|q^L(u)|^2\big)\,\dd u .
+\end{equation*}
+This is the path objective with $q^L$ by Gaussian pushforward. Denote by $W$ the terminal variable for $U$ under the tilts of $\phi(Q_2,\beta_2L_2 w)$, and write $\E_2$ for its expectation. The transformed fields have exactly the tilted law of $q_2$, and their conditional mean martingale is unchanged by revealing the full increments before transformation. These assertions hold first on grids and then by \eqref{eq:penddensity}. The terminal variables for $U$ have uniformly bounded exponential moments of every fixed linear order for all the uniformly Lipschitz payoffs used below. This follows from \eqref{eq:pvarsde}, with the gradient of the payoff in place of $\beta$ times the spin, since $U$ ends at $I_3$ and all masses are at most one.
+
+At $b=\beta_2,L=L_2,\Phi=\phi(Q_2,\cdot)$ the value is $\Lambda_2$ and the first variations are
+\begin{align}
+ \partial_b\mathcal J&=e(\nu_2),\quad
+ \partial_L\mathcal J[V]=a_2 M_{B_2}:(VL_2^{\mathsf T}+L_2V^{\mathsf T}),\quad
+ \partial_\Phi\mathcal J[G]=\E_2 G(\beta_2L_2W).\label{eq:projder}
+\end{align}
+The last identity follows from differentiating the recursion, with integrability as above. For the first identity, weak duality gives $\mathcal J(b,L_2,\Phi)\ge b e(\nu_2)-\nu_2(I_2)$ for all $b>0$, with equality at $\beta_2$. Here $I_2$ denotes the conjugate of the second candidate, independent of $b$ in the $h$ variable. For the middle identity the covariance derivative of the recursion in Section~\ref{sec:pathend} is
+\begin{equation*}
+ a_2\left((M_{B_2}+D_2):\delta D-\int_0^1 q_2(u):\delta q(u)\,\dd u\right)
+\end{equation*}
+by \eqref{eq:projfixed}--\eqref{eq:projdual}. The cost cancels the path integral and the $D_2$ term. This derivative holds along the amplitude variation also at singular endpoints. Indeed one can first differentiate on a grid by Gaussian integration by parts in the original increments for $U$. The derivatives pass to the limit by the convergence of the gradients of the tail recursions and the tilted marginals at continuity points, using bounded convergence in the time integral. The derivative on the amplitude side passes by its formula as an expectation of the terminal gradient paired with $VW$ times $\beta_2$.
+
+Write
+\begin{equation*}
+ s=|\Delta\beta|+\|\Delta A\|_2+|\Delta L|,\qquad
+ r=s+\|\Delta B\|_2 .
+\end{equation*}
+For $K'$ a kernel direction of norm at most $c r$, put $\Phi_*=\phi(Q_1,\cdot)+D_Q\phi(Q_1,\cdot)[K']$. Then
+\begin{align}
+ \mathcal J(\beta_1,L_1,\Phi_*)\le\ 
+ &\Lambda_2-e(\nu_2)\Delta\beta+a_2 M_{B_2}:(D_1-D_2)
+ +[C_2,K'-\Delta Q]+\mathcal E .\label{eq:projupper}
+\end{align}
+We can take $|\mathcal E|\le c r^2$. Moreover for $K'=a_1\mathrm i\operatorname{Im}\Delta B$ we can take, for each $\eta>0$ and sufficiently large $l$,
+\begin{equation}\label{eq:projsmall}
+ |\mathcal E|\le\eta\|\Delta B\|_2^2+c_\eta(s^2+\|\Pi_l\Delta B\|_2^2).
+\end{equation}
+To verify this, expand the terminal difference
+$g(w)=\Phi_*(\beta_1 L_1w)-\phi(Q_2,\beta_2L_2w)$
+to first order in $b,L,Q$ at the second data. Keep the perturbation $K'$ to first order there too. The expected linear terms together with the first variation of the cost give \eqref{eq:projupper} by \eqref{eq:projder}, since
+$\E_2 D_Q\phi(Q_2,\beta_2 L_2W)[J]=[C_2,J]$
+by the translated pair formula. Replacing the linear change of $D$ by $D_1-D_2$ costs $O(|\Delta L|^2)$. The cost has bounded second derivatives in $(b,L)$.
+
+More precisely the terminal Taylor remainder is bounded by $cr^2(1+|w|^2)$ using the derivative bounds on the physical segment between $Q_1,Q_2$. For the special $K'$ split $\Delta Q=a_1\Delta B+\Delta A+(a_2-a_1)B_2$ and split $\Delta B$ at frequency $l$. By \eqref{eq:projhigh} the pure kernel terms involving a high mode are bounded by $c\epsilon_l r^2$, including the mixed term with $K'$. The terms involving a field change are bounded by $c s r(1+|w|^2)$. Thus the remainder has bound \eqref{eq:projsmall} times $1+|w|^2$ after changing constants. In both cases the recursion is bounded above by its old value plus $\log\E_2 e^{g(W)}$ by \eqref{eq:slicelog}, extended by truncation. The excess over $\E_2 g(W)$ is at most $\E_2(g(W)^2 e^{|g(W)|})/2$. We have $|g(w)|\le cr(1+|w|)$, and in the special case
+\begin{equation*}
+ |g(w)|\le c\big(s+\|\Pi_l\Delta B\|_2+\epsilon_l\|\Delta B\|_2\big)(1+|w|).
+\end{equation*}
+The exponential moment bound gives both asserted errors.
+
+\subsection{Proof of the finite-coordinate comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finiteproj}]
+\emph{Step 1. Comparing laws before projecting.}
+Set $K'=0$ in \eqref{eq:projupper}. The left side exceeds $\Lambda_1$ by a nonnegative gap $G_{12}$ by Theorem~\ref{thm:slicerigidity}. Interchange the candidates for $G_{21}$, using the corresponding path constructed from the first candidate. Adding gives
+\begin{equation}\label{eq:projgap}
+ 0\le G_{12}+G_{21}\le c r^2+|\Delta\beta|\,|\Delta e|,\qquad
+ \Delta e=e(\nu_2)-e(\nu_1).
+\end{equation}
+Indeed the terms with $\Delta Q$ and $\Delta D$ are multiplied by differences of bounded responses of size at most $cr$. We have $|\Delta e|\le c W_2(\nu_1,\nu_2)$ by empirical approximation of an optimal coupling and the operator norm estimate on the classical bonds. Specifically, carry the paired spins along with an optimizing permutation of one list. The normalized energy change is bounded by the operator norm times the root mean square displacement times the sum of the two root mean square radii, divided by two. Reverse the comparison and pass to the limit.
+
+Let $\widetilde\nu_1$ be the terminal spin law for the first data with path $q^{L_1}$ built from $U$ of the second data. Then $W_2(\nu_1,\widetilde\nu_1)^2\le cG_{12}$ by \eqref{eq:slicegap}. We claim $W_2(\widetilde\nu_1,\nu_2)\le cr$. Work first on a step approximation of $U$ ending at $I_3$. Write $P_i$ for the tilted increment law with payoff $\phi(Q_i,\beta_i L_i w)$ and $x_i(w)=\nabla_h\phi(Q_i,\beta_iL_iw)$. Under $P_1$ the mean square of the difference of these two spin functions at $W$ is at most $cr^2$ by the first derivative bounds on the responses. The relative entropy of $P_1$ with respect to $P_2$ is also at most $cr^2$. Indeed its chain rule terms are dominated by the same terms with weights $1/u_j$ since all positive masses are at most one and the zero-mass law is unchanged. The weighted sum is the recursion difference for the second payoff minus the first, less the mean of the terminal difference under $P_1$, by telescoping. This is bounded by $cr^2$ by the same log moment bound used for \eqref{eq:projupper}.
+
+Write $\mu_i$ for the law of $x_2(W)$ under $P_i$. The entropy bound and \eqref{eq:slicetrans} for $\mu_2$ imply $W_2(\mu_1,\mu_2)\le cr$. In detail for some uniform $c'>0$,
+\begin{equation*}
+ \mu_1(w)-\mu_2(Q_{c'} w)\le \mu_1(w)-\log\mu_2(e^w)\le cr^2
+\end{equation*}
+for Lipschitz $w$, using transport duality after taking the supremum. The proof of \eqref{eq:slicetrans} applies because $\mu_2$ is the terminal spin law for the transformed step path ending at $D_2$. Combining the two bounds and passing to the path limit gives the claim. Consequently \eqref{eq:projgap} gives
+\begin{equation}\label{eq:projpre}
+ W_2(\nu_1,\nu_2)+|\Delta e|\le cr
+\end{equation}
+by absorbing the product using the quadratic inequality.
+
+\smallskip
+\noindent\emph{Step 2. A lower bound at the first law.}
+Use $H=\operatorname{Re}\Delta B$, $J=\mathrm i\operatorname{Im}\Delta B$, $K'=a_1J$. In this step use the terminal field $h=\beta_1 Z_{q_1}$ and spin $x=\nabla_h\phi(Q_1,h)$ under the first candidate. Write $G=D_Q\phi(Q_1,\cdot)[K']$. By \eqref{eq:projhigh},
+\begin{equation*}
+ \|G\|_\infty+\|\nabla_hG\|_\infty
+ \le c\big(\|\Pi_l\Delta B\|_2+\epsilon_l\|\Delta B\|_2\big)=:m .
+\end{equation*}
+For $|h'-h|\le1$, the tangent error of $\phi(Q_1,\cdot)$ at $h$ is at least $\lambda(h)|h'-h|^2/2$ with $\lambda(h)=c_0e^{-c_1(|h|+1)}$ by \eqref{eq:projcoercive}. For $|h'-h|\ge1$ it is at least $\lambda(h)/2$ by convexity along the ray. The change of $G$ is bounded by $m\min(|h'-h|,2)$. Therefore
+\begin{equation*}
+ \inf_{h'}\{\Phi_*(h')-h'\cdot x\}
+ \ge -I_1(x)+G(h)-2m^2/\lambda(h).
+\end{equation*}
+The expectation of $1/\lambda(h)$ is uniformly bounded by the terminal field estimate.
+
+For any such $\Phi_*$ put $l_*(x)=\inf_{h'}(\Phi_*(h')-h'\cdot x)$. This function is bounded on $K$, since $\Phi_*$ differs by a bounded amount from the free spin log trace. The weak duality argument of Section~\ref{sec:pathend} gives
+$\beta_1 e(\nu_1)+\nu_1(l_*)\le\mathcal J(\beta_1,L_1,\Phi_*)$.
+For this argument approximate the infimum by continuous tilts restricting $|h'|\le n$. The corresponding terminal maxima decrease to a function bounded above by $\Phi_*$ since every affine function $h'\mapsto h'\cdot x+l_*(x)$ lies below it. The common Lipschitz and growth bounds allow passage through the recursion. Thus we need no convexity of $\Phi_*$ or physical realization of a kernel formed by mixing the two parts. We obtain
+\begin{equation}\label{eq:projlower}
+ \mathcal J(\beta_1,L_1,\Phi_*)\ge
+ \Lambda_1+[C_1,K']-c m^2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. The two signs.}
+Combine \eqref{eq:projlower} and \eqref{eq:projupper}. Use $\Delta Q=\Delta A+a_1\Delta B+(\Delta a)B_2$ and
+$\Lambda_i=v_i+a_i[B_i,B_i]/2+a_i[B_i,D_i]$. On moving all the linear terms to the left this gives
+\begin{align*}
+ &v_1-v_2+e(\nu_2)\Delta\beta+[C_2,\Delta A]+\tfrac{\Delta a}2[B_2,B_2]\\
+ &\quad+\tfrac{a_1}2[\Delta B,\Delta B]-a_1[\Delta B,J]
+       +[\Delta D,a_1\Delta B+(\Delta a)B_2]
+ \le \mathcal E+c m^2 .
+\end{align*}
+Here $[\Delta D,J]=0$. Since $[H,J]=0$ and $[J,J]=-\|J\|_2^2$, the two pure quadratic terms give $a_1\|\Delta B\|_2^2/2$. The mixed $\Delta D$ term is bounded in absolute value by $c s r$. By \eqref{eq:projsmall} and Young's inequality, for all sufficiently large $l$ there are uniform constants $c_2>0,c_3<\infty$ such that
+\begin{equation}\label{eq:projone}
+ v_1-v_2+e(\nu_2)\Delta\beta+[C_2,\Delta A]+\tfrac{\Delta a}2[B_2,B_2]
+ +c_2\|\Delta B\|_2^2\le c_3 d^2 .
+\end{equation}
+Interchange the candidates and add. By \eqref{eq:projpre} the uncanceled terms outside the kernel square are at most $c s r$ in absolute value. Absorption proves $\|\Delta B\|_2\le c d$ and hence \eqref{eq:projLip}. Finally \eqref{eq:projone} in the two directions, \eqref{eq:projpre} and $\Delta a=\beta_1\Delta\beta+(\Delta\beta)^2/2$ give \eqref{eq:projWhit}.
+\end{proof}
+
+In particular, along any absolutely continuous curve of candidate coordinates at a fixed source and varying inverse temperature, the value is absolutely continuous and has derivative almost everywhere given by the coefficient of $\Delta\beta$ in \eqref{eq:projWhit} times the velocity of $\beta$. This conclusion uses neither prior differentiability of the pressure nor a choice of a maximizing law in \eqref{eq:brpressure}.
+
+\begin{corollary}\label{cor:projHJ}
+At every candidate,
+\begin{equation}\label{eq:projHJ}
+ e(\nu)+\frac\beta2[B,B]
+ =\frac\beta2\left([C,C]-\int_0^1|q(u)|^2\,\dd u\right).
+\end{equation}
+In particular the integral of the squared path norm is determined by the finite coordinates of Theorem~\ref{thm:finiteproj} at fixed parameters and is Lipschitz in those coordinates. If $t=\beta^2/2$, then between any two candidates in the ranges of that theorem,
+\begin{equation*}
+ \Delta v=[C_1,\Delta A]+\frac{\Delta t}{2}
+ \left([C_1,C_1]-\int_0^1|q_1(u)|^2\,\dd u\right)+O(d^2).
+\end{equation*}
+\end{corollary}
+\begin{proof}
+In the derivative with respect to $b$ in \eqref{eq:projder}, varying $b$ at $\beta$ is equivalent in the recursion to multiplying the covariance path and its endpoint by $(b/\beta)^2$. The derivative of the recursion at $\beta$ is therefore
+\begin{equation*}
+ \beta\left((M_B+D):D-\int_0^1 |q(u)|^2\,\dd u\right).
+\end{equation*}
+Subtracting the derivative $\frac\beta2(|D|^2-\int_0^1 |q(u)|^2\,\dd u)$ of the cost gives $e(\nu)$ by the touching argument in \eqref{eq:projder}. Expanding $[C,C]$ proves \eqref{eq:projHJ}. The remaining statements follow from \eqref{eq:projLip}, the classical energy comparison in Step~1, and \eqref{eq:projWhit}.
+\end{proof}
+
+This identity specifies the scalar contribution of the overlap path to the Hamilton--Jacobi equation. The finite-coordinate estimate controls differences between candidates, including ones of different value. It does not show that an arbitrary solution of \eqref{eq:projfixed}--\eqref{eq:projdual} gives the physical pressure.
+
+\begin{thebibliography}{9}
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa. \emph{A formula for the free energy of non-convex vector spin glasses}. \href{https://arxiv.org/abs/2610.18744}{arXiv:2610.18744}.
+
+
+
+
+
+
+
+\end{thebibliography}
+\end{document}

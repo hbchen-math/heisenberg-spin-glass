@@ -1,0 +1,445 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\widehat{\mathbb E}}
+\newcommand{\PP}{\widehat{\mathbb P}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sop}{\boldsymbol S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\newcommand{\CC}{\mathbb C}
+\newcommand{\SSph}{\mathbb S^2}
+\newcommand{\ee}{e_{\mathrm{vec}}}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\ddotg}{\mathcal D}
+\newcommand{\cb}{\mathcal C}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\calL}{\mathcal L}
+\hypersetup{pdftitle={An entropy obstruction for Brownian trial states}}
+\numberwithin{equation}{section}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ii}{\mathrm i}
+\title[An entropy obstruction for Brownian trial states]{An entropy obstruction for Brownian trial states\\ in the quantum Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O022}\par\smallskip
+{\raggedright\Large\bfseries An entropy obstruction for Brownian trial states in the quantum Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We bound the high-temperature performance of unitary Brownian two-site controls on product inputs. Even with arbitrary deterministic coupling schedules and a fixed finite ancilla at each site, the trial pressure misses a strictly positive fraction of the quadratic term if one credits the initial entropy less the full ancilla capacity. The proof bounds the skew information of backwards spin observables by local entropy production. For centered qubit controls with a common noise schedule we obtain the explicit coefficient $1/24$, compared with $3/64$ for the pressure.
+\par\endgroup\smallskip
+
+
+\section{Setup and result}
+Let $A_{ij}=\sum_{a=1}^3\sigma_i^a\sigma_j^a/4$, with the Pauli matrices acting on the physical qubit, and write
+\[
+ H_N=N^{-1/2}\sum_{i<j}g_{ij}A_{ij},\qquad
+ p_N(\beta)=N^{-1}\E\log\Tr\exp(\beta H_N).
+\]
+Here $g_{ij}$ are independent standard real Gaussians, the trace is ordinary on the physical system, and $\beta\ge0$. For an auxiliary construction allow each site to be $\CC^2\otimes\CC^{r_i}$ with $d_i=2r_i\le d$, where $d$ is fixed. All physical observables are extended by identities.
+
+Start from a deterministic product state $\rho_0=\bigotimes_i\gamma_i(0)$. On $[0,1]$ let
+\[
+ \dd U=N^{-1/2}\sum_{i<j,\alpha} K_{ij}^{\alpha}(s)U\circ\dd B_{ij}^{\alpha}(s),\qquad
+ g_{ij}=\sum_\alpha\int_0^1 w_{ij}^{\alpha}(s)\,\dd B_{ij}^{\alpha}(s).
+\]
+The equation is Stratonovich with $U(0)=I$, independent standard Brownian motions and deterministic anti-Hermitian two-site matrices $K$. Take finitely many channels and piecewise continuous controls, with $\sup_{N,i,j,s}\sum_\alpha\|K_{ij}^\alpha(s)\|^2<\infty$ within each sequence. The real deterministic functions $w$ have $\sum_\alpha\int (w_{ij}^\alpha)^2=1$ separately on each edge. Deterministic local unitary changes of frame can be absorbed in the matrices and inputs.
+
+Define $\calD_K X=[K,[K,X]]/2$. Use the deterministic equations
+\begin{equation}\label{eq:flow}
+ \dot\gamma_i=\Lambda_i\gamma_i,\qquad
+ \Lambda_i X=N^{-1}\sum_{j\ne i,\alpha}\Tr_j\calD_{K_{ij}^\alpha}(X\otimes\gamma_j).
+\end{equation}
+We use either ordering of an edge with the tensor factors reordered accordingly. For fixed environmental densities these are trace-preserving completely positive evolutions. Indeed a single generator is the derivative of applying the pair semigroup with a fresh environment and taking the partial trace. Products of the resulting channels give the evolution. The coupled flow exists uniquely by local Lipschitz continuity and invariance of the compact product of density spaces, also seen by this same time discretization. For a sharper qubit estimate only, we say the controls are centered if on each edge, channel and time
+\begin{equation}\label{eq:center}
+ \Tr_j K_{ij}^{\alpha}(I\otimes\gamma_j)=0,\qquad
+ \Tr_i K_{ij}^{\alpha}(\gamma_i\otimes I)=0.
+\end{equation}
+It suffices that the displayed partial traces commute with $\gamma_i,\gamma_j$, respectively.
+
+Write $\calS$ for von Neumann entropy, $\rho_1=U(1)\rho_0U(1)^*$, and
+\[
+ D(s)=N^{-1}\sum_i(\log d_i-\calS(\gamma_i(s))),\quad
+ D_0=D(0),\qquad E_N=N^{-1}\E\Tr H_N\rho_1.
+\]
+The variational bound with entropy credited separately to each trajectory is
+\[
+ p_N(\beta)\ge \log2-D_0+\beta E_N .
+\]
+This is the Gibbs inequality on the enlarged system after subtracting $N^{-1}\sum_i\log r_i$. The following is an upper bound on the \emph{trial value}.
+
+\begin{theorem}\label{th:main}
+Without any centering assumption, for every fixed $d$ there is $\eta_d>0$, independent of the control bound and schedules, such that
+\begin{equation}\label{eq:main}
+ E_N\le \sqrt{(3/16-\eta_d)D_0}+o_N(1).
+\end{equation}
+Consequently the supremum over such sequences of the limiting upper trial pressures is at most $\log2+(3/64-\eta_d/4)\beta^2$. For centered qubit controls without ancillas and with $\sum_\alpha(w_{ij}^\alpha(s))^2$ independent of the edge, one may take $\eta_2=1/48$ in this restricted class. In comparison,
+\[
+ p_N(\beta)=\log2+(1-1/N)\frac{3\beta^2}{64}+O(\beta^3)\qquad (0\le\beta\le1)
+\]
+uniformly in $N$.
+\end{theorem}
+
+The same obstruction at quadratic order holds if one adds a classical permutation bonus using the final physical means $x_i=\Tr\gamma_i(1)\boldsymbol\sigma_i/2$. Indeed with $J_{ij}=g_{ij}/\sqrt N$ symmetric and zero on the diagonal,
+\[
+ N^{-1}\E\max_\pi\sum_{i<j}J_{ij}x_{\pi(i)}\cdot x_{\pi(j)}
+ \le \frac{\E\|J\|}{2N}\sum_i|x_i|^2\le C D_0.
+\]
+The last bound follows from Pinsker's inequality and $D(1)\le D_0$ proved below. The Gaussian matrix norm has uniformly bounded expectation by the usual sphere net estimate (each fixed unit quadratic form has variance at most $2/N$). Replacing $-D_0$ by $-(1-C\beta)D_0$ only adds $O(\beta^3)$ to the optimized bound near zero. This observation does not require a construction attaining the bonus.
+
+The theorem concerns deterministic controls and the stated entropy credit. Taking the entropy of a mixture of trajectories conditional on the couplings, or using a better bound after tracing out an ancilla, can give additional entropy. The result leaves these routes open, as well as unbounded local dimension and adaptive controls.
+
+\section{Mean energy and entropy production}
+Let $T_i(s,t)$ be the propagator of $\Lambda_i$ in \eqref{eq:flow}. Write
+\[
+ X_i^a(s)=T_i(s,1)^*\sigma_i^a,\qquad
+ O_{ij}(s)=\frac14\sum_a X_i^a(s)\otimes X_j^a(s),\qquad
+ S_{ij}^\alpha=[K_{ij}^\alpha,\gamma_i\otimes\gamma_j].
+\]
+The adjoint is in trace duality. We have $-I\le X_i^a\le I$ and $\dot X_i^a=-\Lambda_i^*X_i^a$.
+
+\begin{lemma}\label{lem:source}
+With $t_{ij}^\alpha=\Tr S_{ij}^\alpha O_{ij}$,
+\begin{equation}\label{eq:energy}
+ E_N=\frac1{N^2}\sum_{i<j,\alpha}\int_0^1 w_{ij}^{\alpha}(s)t_{ij}^{\alpha}(s)\,\dd s+o_N(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The averaged density $\bar\rho_s=\E U(s)\rho_0 U(s)^*$ evolves by $\calL=N^{-1}\sum_{i<j,\alpha}\calD_{K_{ij}^\alpha}$, with propagator $P(s,t)$. The product rule with the stochastic integral defining $g_{ij}$ gives \eqref{eq:energy} exactly with $t_{ij}^\alpha$ replaced by
+\[
+ \Tr A_{ij}P(s,1)[K_{ij}^\alpha(s),\bar\rho_s].
+\]
+Here are details justifying the replacement. For the supremum $b_k$ of trace norm errors of $k$-site marginals of $\bar\rho$ against $\bigotimes\gamma_i$, partial tracing the equation gives
+\[
+ b_k(t)\le b_k(u)+C\int_u^t(k b_{k+1}(v)+k^2/N)\,\dd v .
+\]
+Disjoint edges vanish, internal edges and their local comparison terms cost $Ck^2/N$, and crossing edges give the first term. The bounds use $\|\calD_K\|_{1\to1}\le2\|K\|^2$. Iterate on intervals of length $h$ with $Ch<1$. After $m$ steps the remainder is bounded by $2(Ch)^m\binom{k+m-1}{m}$. First let $N$ tend to infinity for fixed $m$, then $m$ to infinity, and continue through finitely many intervals. Thus $b_k=o(1)$ uniformly in time for fixed $k$.
+
+For the inserted signed density, restrict to subsets containing $i,j$ and compare its marginals from $s$ onward with those of
+\[
+ ((T_i(s,v)\otimes T_j(s,v))S_{ij}^\alpha(s))
+       \otimes\bigotimes_{l\ne i,j}\gamma_l(v).
+\]
+The same inequality holds since every crossing edge sees a fresh factor in the comparison. Initial errors are bounded by $2\|K_{ij}^\alpha(s)\|b_k(s)$, and the trace norm bounds scale by $2\|K_{ij}^\alpha(s)\|$. The iteration gives an error $\|K_{ij}^\alpha(s)\|o(1)$ uniformly in the insertion. Cauchy--Schwarz with the schedule normalization proves the claim.
+\end{proof}
+
+We may now work with positive definite local states. These remain positive definite along the flow by the no-jump term of the local Lindblad evolution, or by the differential inequality for the least eigenvalue obtained from $\calD_K$ in \eqref{eq:flow}. For singular inputs, approximate by positive definite inputs at fixed $N$ and fixed matrices. The deterministic energy on the right of \eqref{eq:energy} and endpoint entropies are continuous. The general estimate below does not use centering. In the common-schedule qubit estimate one can use the centered observables specified there before passing to the limit.
+
+Use a pair eigenbasis of $\gamma=\gamma_i\otimes\gamma_j$ with eigenvalues $p_b$. Suppress the edge and channel indices and let
+\[
+ L(p,q)=\frac{p-q}{\log p-\log q},\quad L(p,p)=p,\qquad
+ q_{ij}^\alpha=\sum_{b,c}\frac{|S_{bc}|^2}{L(p_b,p_c)},\qquad
+ \calQ=\frac1{N^2}\sum_{i<j,\alpha}\int_0^1 q_{ij}^\alpha.
+\]
+The entropy derivative, using $\log\gamma=\log\gamma_i\otimes I+I\otimes\log\gamma_j$, gives
+\begin{equation}\label{eq:q}
+ \calQ=2(D_0-D(1))\le2D_0,\qquad
+ |\Tr S F|^2\le q_{ij}^\alpha\sum_{b,c} L(p_b,p_c)|F_{bc}|^2
+ \le q_{ij}^\alpha\Tr\gamma F^2
+\end{equation}
+for $F$ Hermitian. Indeed $-\Tr(\calD_K\gamma)\log\gamma=q_{ij}^\alpha/2$, and the last estimate uses the arithmetic mean bound on $L$.
+
+\section{Two estimates for backwards spin observables}
+Set
+\[
+ G_i^{ab}=\Re\Tr\gamma_i X_i^aX_i^b,\qquad
+ R_i=3-\tr G_i,\qquad
+ \Gamma_{ij,i}^\alpha=\sum_a\Tr(\gamma_i\otimes\gamma_j)
+                 [K_{ij}^\alpha,X_i^a]^2 .
+\]
+Commutators here are Hermitian. Channel contraction applied to $\sum_a v_a\sigma^a$ gives $0\preceq G_i\preceq I$. The product rule for $\calD_K$ shows
+\begin{equation}\label{eq:clock}
+ R_i(1)=0,\qquad -\dot R_i=N^{-1}\sum_{j\ne i,\alpha}\Gamma_{ij,i}^\alpha.
+\end{equation}
+In particular the integral of this last rate over times with $R_i\le\delta$ is at most $\delta$.
+
+For a density $\gamma$ and Hermitian $Y$ define a multiple of the symmetric logarithmic derivative information
+\begin{equation}\label{eq:skew}
+ W(\gamma,Y)=\sup_{A=A^*}\Tr\gamma(2\ii[A,Y]-2A^2)
+  =\sum_{b,c}\frac{(p_b-p_c)^2}{p_b+p_c}|Y_{bc}|^2.
+\end{equation}
+Indeed the maximizing $A$ solves $\{\gamma,A\}=\ii[Y,\gamma]$, with braces denoting the anticommutator. Define
+\[
+ F_i(s)=\sum_a W(\gamma_i(s),X_i^a(s)),\qquad F_i^*=\sup_{0\le s\le1}F_i(s).
+\]
+The following estimate controls physical coherence even if entropy is redistributed among the ancillas.
+\begin{lemma}\label{lem:skew}
+For a constant depending only on $d$,
+\begin{equation}\label{eq:F}
+ \frac1N\sum_i F_i^*\le C_d D_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider a single edge and channel in the derivative of $W(\gamma_i,Y_i)$ for $Y_i=X_i^a$. Put $\gamma=\gamma_i\otimes\gamma_j$, $Y=Y_i\otimes I$ and let $A$ be the optimizer in \eqref{eq:skew} tensored with the identity on site $j$. It is also the pair optimizer. Apart from the common factor $1/N$, the derivative can be computed on the pair with variations $\delta\gamma=\calD_K\gamma$, $\delta Y=-\calD_KY$. This follows directly by partial tracing the differential of the variational expression at its optimizer. The differential in $Y$ uses the environmental expectation in $\Lambda_i^*$.
+
+Use primes in this paragraph only for commutators with $K$, so $\gamma'=S$. Write $H=\ii[Y,S]-\{S,A\}$. Commuting the optimizer equation with $K$ gives $\{\gamma,A'\}=\ii[Y',\gamma]+H$. Hence the pair contribution to the derivative is
+\begin{align*}
+ &\Tr [K,S](\ii[A,Y]-A^2)-\ii\Tr\gamma[A,[K,Y']]\\
+ &\quad=-\Tr S(\ii[A',Y]-\{A',A\})+\ii\Tr\gamma[A',Y']\\
+ &\quad=\Tr A'(\{\gamma,A'\}-2H)
+ \ \ge\ -\sum_{b,c}\frac{|H_{bc}|^2}{p_b+p_c}.
+\end{align*}
+The two terms involving $\Tr S[A,Y']$ cancel in the first step.
+
+To bound the last sum write $H=(\ii Y-A)S-S(\ii Y+A)$. The first factor has entries $2\ii p_bY_{bl}/(p_b+p_l)$, while $(\ii Y+A)_{lc}=2\ii p_cY_{lc}/(p_l+p_c)$. The elementary bound
+\[
+ \frac{p_b^2}{(p_b+p_l)^2}(p_l+p_c)\le p_b+p_c
+\]
+and its transpose, with Cauchy--Schwarz and $\|Y\|\le1$, bound the sum by $C_d\sum_{b,c}|S_{bc}|^2/(p_b+p_c)\le C_d q_{ij}^\alpha$. Thus
+\[
+ F_i^*\le F_i(1)+\frac{C_d}{N}\sum_{j\ne i,\alpha}\int_0^1 q_{ij}^\alpha .
+\]
+Finally $W(\gamma,Y)\le C_d(\log d_i-\calS(\gamma))$ for $\|Y\|\le1$ on site $i$. Near the maximally mixed density this follows from the formula with $p_b+p_c$ bounded below and Pinsker's inequality. Outside a fixed neighborhood use $W\le2$ and the positive lower bound on the entropy deficit. Summing and using \eqref{eq:q} proves the claim.
+\end{proof}
+
+\section{A strict loss with arbitrary schedules}
+We give details of the uniformity in the schedules. Call a site good if $F_i^*\le\varepsilon$. By \eqref{eq:F}, the fraction of excluded sites is at most $C_dD_0/\varepsilon$. For the moment consider edges with both sites good. Fix $0<\delta<1$. At time $s$ call an edge late if $R_i,R_j\le\delta$, and early otherwise.
+
+For early edges, with $\gamma=\gamma_i\otimes\gamma_j$,
+\begin{equation}\label{eq:early}
+ |t_{ij}^\alpha|^2\le \frac{3-\delta+C_d\varepsilon}{16}\,q_{ij}^\alpha .
+\end{equation}
+Indeed the real parts in $16\Tr\gamma O_{ij}^2$ contribute $\tr G_iG_j\le3-\delta$. The imaginary parts of each $\Tr\gamma_i X_i^a X_i^b$ are bounded by $C\sqrt{F_i}$ by \eqref{eq:skew} and Cauchy--Schwarz applied to $\Tr[\gamma_i,X_i^a]X_i^b$. Now apply \eqref{eq:q}.
+
+\begin{lemma}\label{lem:late}
+There is $C_d'<\infty$ such that, for all sufficiently small $\delta,\varepsilon>0$ depending only on $d$, on late good edges one has
+\begin{equation}\label{eq:late}
+ |t_{ij}^{\alpha}|^2
+ \le \frac1{16}q_{ij}^\alpha
+ + C_d'\big(F_i^*\Gamma_{ij,i}^\alpha+F_j^*\Gamma_{ij,j}^\alpha\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an axis $a$ and write $Y_i=X_i^a\otimes I$, $Y_j=I\otimes X_j^a$, $q=q_{ij}^\alpha$, $\Gamma_i=\Gamma_{ij,i}^\alpha$ and similarly for $j$. Choose $c\in(0,1/(4d^2))$, to be fixed small. In the interval $[c,2c]$ choose a threshold at distance at least $c/(2(d^2+1))$ from the spectrum of $\gamma$ by using the midpoint of a largest gap. Let $P$ be the projection above this threshold and $Q=I-P$. Write $K_P=PKP$, $\gamma_P=P\gamma P$ as matrices on the range of $P$. Constants denoted by $C_{d,c}$ below may change between occurrences.
+
+First, replacing $Y_iY_j$ by $PY_iY_jP$ in $\Tr S Y_iY_j$ costs at most $a_d(c)\sqrt q$ where $a_d(c)\to0$ as $c\downarrow0$. Every omitted matrix entry has at least one index of eigenvalue at most $2c$. Apply the middle inequality in \eqref{eq:q} and the bound $L(p_b,p_l)\le L(2c,1)$ there, using monotonicity of the logarithmic mean. Moreover,
+\begin{equation}\label{eq:off}
+ \|QY_iP\|_{\HS}\le C_{d,c}\sqrt{F_i^*},
+ \qquad \|QKP\|_{\HS}\le C_{d,c}\sqrt q .
+\end{equation}
+These follow from the spectral gap at the threshold and the Hilbert--Schmidt bounds on $[\gamma,Y_i]$ and $[\gamma,K]$ from \eqref{eq:skew} and \eqref{eq:q}. The first bound uses $W(\gamma,Y_i)=W(\gamma_i,X_i^a)$.
+
+On the range of $P$ put $B_i=PY_iP$. Since $I-Y_i^2\ge0$ and $\Tr\gamma(I-Y_i^2)\le\delta$,
+\[
+ \|P-B_i^2\|\le\delta/c+\|QY_iP\|^2\le C_{d,c}(\delta+\varepsilon).
+\]
+Take $\delta,\varepsilon$ sufficiently small at fixed $c$ so that the spectrum of $B_i$ avoids $(-1/2,1/2)$, and put $V_i=\operatorname{sgn} B_i$, a self-adjoint unitary on the range of $P$. Use the same definitions for $j$. We have
+\[
+ \|PY_iY_jP-V_iV_j\|\le C_{d,c}(\delta+\varepsilon).
+\]
+Indeed $B_i$ differs from $V_i$ by at most $\|P-B_i^2\|$ and the product compression error is bounded by $\|PY_iQ\|\|QY_jP\|$. This replacement costs $C_{d,c}(\delta+\varepsilon)\sqrt q$ in the trace, by $\|S\|_{\HS}\le\sqrt q$.
+
+The sign function is $2$-Lipschitz on these spectra, so in Hilbert--Schmidt norm $\|[V_i,L]\|_{\HS}\le2\|[B_i,L]\|_{\HS}$ for any $L$, by diagonalizing $B_i$. It follows that
+\begin{align*}
+ \|[\gamma_P,V_i]\|_{\HS}&\le C_d\sqrt{F_i^*},\\
+ \|[V_i,V_j]\|_{\HS}&\le C_{d,c}\sqrt{F_i^* F_j^*},\\
+ \|[V_i,K_P]\|_{\HS}&\le C_{d,c}(\sqrt{\Gamma_i}+\sqrt q).
+\end{align*}
+The second line uses the sign estimate twice, $[Y_i,Y_j]=0$ and \eqref{eq:off}. For the third, the compression of $[Y_i,K]$ has Hilbert--Schmidt norm at most $\sqrt{\Gamma_i/c}$, and the omitted cross terms are controlled by \eqref{eq:off}.
+
+Finally
+\[
+ \Tr [K_P,\gamma_P]V_iV_j
+   =\Tr V_j\gamma_P[V_i,K_P]+\Tr\gamma_P V_i[V_j,K_P].
+\]
+Since conjugation by $V_i$ negates $[V_i,K_P]$, in the first term one may replace $V_j\gamma_P$ by $(V_j\gamma_P-V_iV_j\gamma_P V_i)/2$. Its Hilbert--Schmidt norm is at most $C_{d,c}\sqrt{F_i^*}$ by the first two commutator estimates. Use $V_j$ for the second term. Summing over the three axes with weight $1/4$ now gives
+\[
+ |t_{ij}^\alpha|\le
+ \big(a_d(c)+C_{d,c}(\delta+\varepsilon+\sqrt\varepsilon)\big)\sqrt q
+ + C_{d,c}\big(\sqrt{F_i^*\Gamma_i}+\sqrt{F_j^*\Gamma_j}\big),
+\]
+enlarging $a_d$ if needed. Fix $c$ small first and then restrict $\delta,\varepsilon$ so that the coefficient of $\sqrt q$ is at most $1/8$. Squaring proves the result with $C_d'$ fixed independently of further reductions in $\delta,\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:main}]
+On good edges, Cauchy--Schwarz using $N^{-2}\sum_{i<j,\alpha}\int(w_{ij}^\alpha)^2\le1/2$ bounds the square of their contribution to \eqref{eq:energy} by
+\begin{equation}\label{eq:combine}
+ \frac12\left[\frac{3-\delta+C_d\varepsilon}{16}\calQ_{\rm early}
+       +\frac1{16}\calQ_{\rm late}+C_d'\delta D_0\right],
+\end{equation}
+where the $\calQ$ terms are the respective parts of \eqref{eq:q} and $C_d'$ was enlarged. The last term follows from \eqref{eq:clock} and \eqref{eq:F}. To get a strict gain despite this term, retain also the elementary bound
+\[
+ |t_{ij}^\alpha|^2\le (3+C_d\varepsilon)q_{ij}^\alpha/16
+\]
+on late good edges. Use \eqref{eq:late} only with a fixed weight $\theta\in(0,1)$ in convex combination with this bound. Then in \eqref{eq:combine} the late coefficient becomes at most $(3-2\theta+C_d\varepsilon)/16$ and the last term is multiplied by $\theta$. Choose $\theta$ so small that $\theta C_d'\le1/32$, then take $\delta\le\theta$ satisfying the lemma, and finally $\varepsilon$ sufficiently small that $C_d\varepsilon\le\delta/4$. Since $\calQ\le2D_0$, the square of the good contribution is at most $(3/16-\delta/32)D_0$.
+
+On the excluded edges $\|O_{ij}\|\le3/4$ and the squared schedule mass divided by $N^2$ is at most $C_dD_0/\varepsilon$. Using \eqref{eq:q} gives an additional $C_{d,\varepsilon} D_0$ in absolute value. This proves a strict coefficient for all sufficiently small $D_0$.
+
+For completeness, the strict thermal estimate proved in Section~\ref{sec:thermal} extends the result to the remaining range $D_0\in[b_d,\log d]$ for any fixed $b_d>0$. Use the Gibbs inequality for the trial with the auxiliary inverse temperature $z=8\sqrt{D_0/3}$. Then
+\[
+ E_N\le D_0/z+3z/64-c\min(z^4,1)/z+O_d(1/N)
+ =\sqrt{3D_0/16}-c\min(z^4,1)/z+O_d(1/N).
+\]
+On this compact range the subtracted term is at least a positive constant times $\sqrt{D_0}$. This proves \eqref{eq:main}, decreasing $\eta_d$ if necessary. Optimizing $-D_0+\beta\sqrt{(3/16-\eta_d)D_0}$ proves the stated trial pressure bound.
+\end{proof}
+
+\section{An explicit coefficient for qubits}
+Assume $d=2$, centering as in \eqref{eq:center} and a common schedule $\sum_\alpha(w_{ij}^\alpha(s))^2=w(s)^2$. The source $S$ has zero partial traces by centering. Hence in the pairing $\Tr S O_{ij}$ one can remove the scalar part of each $X_i^a$. Write the remaining triple as $M_i\boldsymbol\sigma_i$, where $M_i$ is a real contraction by trace distance contraction on differences of qubit states. The resulting observable is
+\[
+ O_B=\tfrac14\sum_{a,b}B_{ab}\sigma_i^a\otimes\sigma_j^b,\qquad
+ B=M_i^{\mathsf T}M_j .
+\]
+For positive definite approximations of singular inputs, use this pairing even if the approximations lose centering. It converges to the original one.
+
+Choose unit vectors $n_i,n_j$ along the Bloch vectors of the local densities, with arbitrary choices at zero. We claim
+\begin{equation}\label{eq:transverse}
+ |\Tr S O_B|^2\le \frac{q_{ij}^\alpha}{16}
+ \big(\|B\|_{\HS}^2-(n_i^{\mathsf T}B n_j)^2\big).
+\end{equation}
+Work in the associated product eigenbasis. The diagonal of $S$ vanishes. In the logarithmic-mean bound in \eqref{eq:q} the off-diagonal entries of $O_B$ may be weighted at the uniform value $1/4$ for an upper estimate. Indeed for entries flipping only one spin the modulus is independent of the other spin's sign, so the arithmetic mean bound suffices after summing. For entries flipping both, with Bloch lengths $r,s$, the two logarithmic means are
+\[
+ \frac{r\pm s}{4(\operatorname{arctanh}r\pm\operatorname{arctanh}s)}
+ \le\frac14,
+\]
+with continuous interpretation. This follows since the derivative of $\operatorname{arctanh}$ is at least one. The uniform squared norm of the off-diagonal part is exactly the factor multiplying $q_{ij}^\alpha$ in \eqref{eq:transverse}.
+
+At fixed time, the sum over $i<j$ of the parentheses in \eqref{eq:transverse} is separately convex in the $M_i$, being a sum of squares of bilinear forms. Each contraction is a convex combination of orthogonal matrices by singular value decomposition. It suffices to bound the sum for orthogonal $M_i$. Put $u_i=M_i n_i$ and use
+\[
+ \sum_{i,j}(u_i\cdot u_j)^2
+   =\tr\left(\sum_i u_i u_i^{\mathsf T}\right)^2\ge N^2/3 .
+\]
+The desired sum is at most $4N^2/3$. By \eqref{eq:energy}, \eqref{eq:q}, \eqref{eq:transverse} and Cauchy--Schwarz,
+\[
+ E_N\le \sqrt{\calQ\cdot\frac1{12}\int_0^1 w(s)^2\,\dd s}+o_N(1)
+ \le\sqrt{D_0/6}+o_N(1).
+\]
+This yields the claimed coefficient $1/24$.
+
+\section{A strict thermal estimate}\label{sec:thermal}
+Here we need only the physical system. We give a finite-size proof in order to keep the obstruction independent of a thermodynamic limit.
+\begin{lemma}\label{lem:thermal}
+For universal $c,C>0$ and every $\beta\ge0$,
+\begin{equation}\label{eq:thermal}
+ p_N(\beta)\le\log2+3\beta^2/64-c\min(\beta^4,1)+C\beta^2/N.
+\end{equation}
+For $0\le\beta\le1$ we have $p_N(\beta)=\log2+(1-1/N)3\beta^2/64+O(\beta^3)$ uniformly in $N$.
+\end{lemma}
+\begin{proof}
+Write $\langle\cdot\rangle$ for the Gibbs expectation, $\omega$ for its density and
+\[
+ (A,A)_\beta=\int_0^1\Tr\omega^{1-u}A\omega^u A\,\dd u,\qquad
+ \Delta_A=\langle A^2\rangle-(A,A)_\beta .
+\]
+Gaussian integration by parts gives
+\begin{equation}\label{eq:thermder}
+ p_N'(\beta)=\frac{\beta}{N^2}\sum_{i<j}
+ \E\left[\langle A_{ij}^2\rangle-\langle A_{ij}\rangle^2-\Delta_{A_{ij}}\right].
+\end{equation}
+Since $A_{ij}^2=3I/16-A_{ij}/2$ and $\sum_{i<j}A_{ij}\ge-3NI/8$ by positivity of total spin squared,
+\begin{equation}\label{eq:slope}
+ p_N'(\beta)\le 3\beta/32+C\beta/N-\frac\beta{N^2}\sum_{i<j}\E\Delta_{A_{ij}}.
+\end{equation}
+In the eigenbasis of $H_N$, the deficit is a sum with weights $(\omega_b+\omega_l)|A_{bl}|^2/2$ and multiplier $1-\tanh x/x$ where $x=\beta(E_b-E_l)/2$ for eigenvalues $E_b,E_l$. In particular it is nonnegative, so $p_N(\beta)-\log2\le C\beta^2$. Also
+\[
+ \E(N\log2-\calS(\omega))=N(\log2-p_N(\beta)+\beta p_N'(\beta))\le CN\beta^2
+\]
+by \eqref{eq:slope} and $p_N(\beta)\ge\log2$. By entropy subadditivity on disjoint blocks of $k$ spins, exchangeability and Pinsker's inequality, for each fixed set $I$ of $k$ spins
+\[
+ \E\|\omega_I-2^{-k}I_{2^k}\|_1^2\le C_k\beta^2\qquad (N\ge k).
+\]
+This controls the first two terms in \eqref{eq:thermder} to $O(\beta)$ inside the expectation at small $\beta$.
+
+For $A=A_{12}$ and $m=1,2$ define
+\[
+ M_{2m}=\E\left\langle(\operatorname{ad}_{H_N}^{m} A)^*
+          (\operatorname{ad}_{H_N}^{m} A)\right\rangle,\qquad
+ \operatorname{ad}_H A=[H,A].
+\]
+The elementary bounds $c_1x^2-C_1x^4\le1-\tanh x/x\le C_1 x^2$ on the real line give
+\begin{equation}\label{eq:mom}
+ c_2\beta^2 M_2-C_2\beta^4 M_4\le \E\Delta_A\le C_2\beta^2 M_2 .
+\end{equation}
+We verify $M_2,M_4\le C$ for $\beta\le1$ and $M_2\ge c_3>0$ for all $N\ge3$ and all sufficiently small $\beta$.
+
+For any deterministic matrix $L$ of bounded norm, $l$ successive derivatives of $\langle L\rangle$ in arbitrary Gaussian coordinates are bounded by $C_l\|L\|(\beta/\sqrt N)^l$. Indeed differentiate the numerator by the ordered exponential formula, using Schatten H\"older on products of Gibbs powers with total exponent one and bounded insertions. The same applies to derivatives of the denominator divided by the denominator itself. The quotient rule gives the stated bound.
+
+Expand $M_{2m}$ into words with $2m$ marked edges, overall factor $N^{-m}$ and Gibbs expectation of a bounded matrix times a Gaussian monomial. Each half-word grows from the root pair, since a commutator with a disjoint edge vanishes. With $k$ distinct edges there are at most $C_m N^k$ choices, as every new edge introduces at most one new vertex. Repeated Gaussian integration by parts pairs $r$ disjoint pairs of identical coordinates and differentiates the Gibbs expectation in the other $2m-2r$ coordinates, summed over partial pairings. Necessarily $r\le2m-k$. Each contribution after counting is at most
+\[
+ C_m N^{k-m}(\beta/\sqrt N)^{2m-2r}\le C_m
+ \qquad (0\le\beta\le1).
+\]
+For $M_2$, the unpaired contributions are $O(\beta^2)$. Pairing leaves
+\[
+ \frac1N\sum_{e:\,|e\cap\{1,2\}|=1}
+ \E\left\langle[A_e,A]^*[A_e,A]\right\rangle.
+\]
+Each expectation is a common positive normalized tracial value up to $O(\beta)$ by the three-spin estimate. The tracial value is strictly positive as overlapping swaps do not commute and $A_e$ is half the swap minus a scalar. There are $2(N-2)$ such edges. This proves the moment assertions.
+
+Now \eqref{eq:mom} and \eqref{eq:thermder} yield the expansion by integration. For $N\ge3$ the lower bound in \eqref{eq:mom} is at least $c_4\beta^2$ on a fixed small interval $[0,\beta_0]$, and elsewhere the deficit is nonnegative. Integrating \eqref{eq:slope} proves \eqref{eq:thermal}, enlarging $C$ for $N<3$.
+\end{proof}
+
+
+\section{A quartic term without a convergence assumption}
+The preceding moment bounds can also determine the next term by controlling two ordinary spin moments.
+\begin{corollary}
+Uniformly for $N\ge1$ and $0\le\beta\le1$,
+\[
+ p_N(\beta)=\log2+3\beta^2/64-\beta^4/512+O(\beta^6+\beta^2/N).
+\]
+\end{corollary}
+\begin{proof}
+Write $b(\beta)=\log2+3\beta^2/64$, $h=b-p_N$, and introduce
+\[
+ U=N^{-2}\sum_{i<j}\E\langle A_{ij}\rangle,\qquad
+ V=N^{-2}\sum_{i<j}\E\langle A_{ij}\rangle^2.
+\]
+We claim
+\begin{equation}\label{eq:uv}
+ |U|+V\le C h+C'/N
+\end{equation}
+for sufficiently small $\beta$. For $m=1,2$ use $m$ copies with the same disorder. On one copy put $B_{ij}=A_{ij}$ and on two put $B_{ij}=A_{ij}^{(1)}A_{ij}^{(2)}$. Consider
+\[
+ P_m(\beta,\lambda)=N^{-1}\E\log\Tr\exp\left(
+ \beta\sum_{a=1}^m H_N^{(a)}+\frac\lambda N\sum_{i<j} B_{ij}\right).
+\]
+At zero inverse temperature, $P_m(0,\lambda)\le m\log2+C/N$ uniformly for $0\le\lambda\le\lambda_0$ with $\lambda_0>0$ absolute. Indeed
+\[
+ B_{ij}=4^{-m}\sum_{a=1}^{3^m} L_i^a L_j^a
+\]
+for tensor products $L_i^a$ of Pauli matrices. Convexity of the log trace exponential bounds the excess by the average of single-axis bounds with the coefficient multiplied by $3^m$. Under the normalized trace for one axis the variables are independent symmetric signs. For $0\le t<1$ the normalized trace of $\exp(t(\sum_i L_i^a)^2/(2N))$ is bounded by $(1-t)^{-1/2}$ by Gaussian linearization and $\cosh x\le e^{x^2/2}$.
+
+Gaussian integration by parts as in \eqref{eq:thermder}, bounding each Duhamel square by the equal-time square and dropping the squared means, gives
+\[
+ \partial_\beta P_m\le 3m\beta/32+C\beta/N
+  +\mathbf{1}_{\{m=2\}}2\beta\,\partial_\lambda P_m .
+\]
+Here the last term comes from the cross term in $(A_{ij}^{(1)}+A_{ij}^{(2)})^2$. For $m=2$ integrate along $(s,\lambda+\beta^2-s^2)$ for $0\le s\le\beta$, and for $m=1$ keep $\lambda$ fixed. Thus $P_m(\beta,\lambda_0/2)\le mb(\beta)+C/N$ when $\beta^2\le\lambda_0/2$. At $\lambda=0$ the pressure equals $mp_N$ and its $\lambda$-derivative is $U$ for one copy, $V$ for two. Convexity and $U\ge-3/(8N)$ give \eqref{eq:uv}.
+
+By \eqref{eq:thermder}, \eqref{eq:mom} and \eqref{eq:uv}, one has
+\[
+ h'(\beta)\le C\beta(h(\beta)+1/N+\beta^2).
+\]
+Integration gives $h(\beta)\le C(\beta^4+\beta^2/N)$ and $|U|+V\le C(\beta^4+1/N)$. Finally the tracial squared commutator for an overlapping edge is $3/32$, since the commutator is a sum of six distinct Pauli strings with coefficient of modulus $1/8$. For this deterministic three-site observable $L$, the disorder-averaged local expectation differs from the normalized tracial value by $O(\beta^2)$. To see this, interpolate the variances of all coordinates incident to the three sites from zero to one. At zero the sites are decoupled. Differentiating the Gaussian average gives one half the sum of averaged second derivatives in these coordinates. Each derivative costs $C\beta^2/N$ by the quotient estimate in Lemma~\ref{lem:thermal}, and there are at most $3N$ coordinates. Thus the paired and unpaired calculation in that lemma gives $M_2=3/16+O(\beta^2+1/N)$. The multiplier $1-\tanh x/x=x^2/3+O(x^4)$ with a global remainder bound now yields
+\[
+ \E\Delta_{A_{12}}=\beta^2 M_2/12+O(\beta^4 M_4)
+     =\beta^2/64+O(\beta^4+\beta^2/N).
+\]
+Substituting in \eqref{eq:thermder} gives $p_N'=3\beta/32-\beta^3/128+O(\beta^5+\beta/N)$ for $N\ge2$. Integrate from zero. Increasing the absolute constant covers $N=1$ and the remaining compact interval by Lemma~\ref{lem:thermal}.
+\end{proof}
+\end{document}

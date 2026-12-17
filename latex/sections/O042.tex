@@ -1,0 +1,386 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=0.9in,letterpaper]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,65,97}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={A spectral test for the quantum Heisenberg spin glass}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bfx}{\boldsymbol x}
+\newcommand{\bfy}{\boldsymbol y}
+\newcommand{\bfz}{\boldsymbol z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\ts}{t_*}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\avg}[1]{\overline{#1}}
+
+\newcommand{\Rs}{R^{\rm c}}
+\newcommand{\scrT}{\mathsf T}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{O042}\par\smallskip
+{\raggedright\Large\bfseries A spectral test for the quantum Heisenberg spin glass\par}\medskip
+
+
+
+\begingroup\small\noindent\ignorespaces
+We iterate the one-spin construction with several correlated auxiliary fields. This gives a matrix frequency inequality directly from a thermal fixed point. Combining the equal-time identity and the energy identity in a single concavity estimate excludes every zero-overlap solution with squared static response at most three when $\beta\ge17/2$. Under the annealed formula and the constant-path comparison of the preceding sections, the quenched pressure is then strictly smaller than the annealed pressure. The same estimate improves the earlier threshold for positive variance of the unperturbed centered overlap from $12.6$ to $8.5$. We also obtain a quantitative test on classical minimizing paths. The inputs to these conclusions are specified separately.
+\par\endgroup\smallskip
+
+\section{Statement}
+
+Let $\boldsymbol S_i$ denote the three Pauli matrices divided by two on site $i$. For independent standard Gaussian $g_{ij}$ put
+\begin{equation*}
+ H_N=-N^{-1/2}\sum_{i<j}g_{ij}\boldsymbol S_i\cdot\boldsymbol S_j,\quad
+ Z_N=\Tr e^{-\beta H_N},\quad \rho_N=e^{-\beta H_N}/Z_N,\quad
+ p_N=N^{-1}\E\log Z_N .
+\end{equation*}
+Set $f_{ij}=\Tr(\rho_N\boldsymbol S_i\cdot\boldsymbol S_j)$ and $P_N=I_N-N^{-1}\one\one^{\mathsf T}$, where $\one$ is the all-ones vector.
+
+We recall the one-spin notation for $a=\beta^2/2$ and $\beta>0$. A physical kernel with $m$ coordinates has a representation
+\begin{equation}\label{eq:spectral}
+ K(u)=\int_{\R} e^{u\omega}\mu(\dd\omega),\qquad
+ \mu(-\dd\omega)=e^\omega\mu(\dd\omega)^{\mathsf T},\qquad 0<u<1 ,
+\end{equation}
+for a finite positive Hermitian matrix measure. We use
+\begin{equation*}
+ \bar K=\int_0^1 K(u)\,\dd u,\qquad [K,L]=\int_0^1\sum_{i,j}K^{ij}(u)L^{ij}(u)\,\dd u
+\end{equation*}
+with no conjugation. The symbol $|\cdot|$ on matrices denotes the Frobenius norm. Matrices added to kernels are constant in time.
+
+For a three-coordinate physical $B$, use the ordered one-spin partition function $Z_0(aB,h)$ of \textup{[\BookPlace{O014-s1}{O014}, Section~1]}. It is the trace in field $h$ expanded in ordered pairs of marks $S^i,S^j$ at $s,t$ with coefficient $a B^{ij}((s-t)\bmod 1)$, integrating all times on the unit interval and dividing by the factorial of the number of pairs. The unmarked time gaps of length $s$ carry $e^{s h\cdot\boldsymbol S}$. Denote by $x(h)=\nabla_h\log Z_0(aB,h)$ the spin mean and by $T_h$ the normalized two-time function with the mean product $x(h)x(h)^{\mathsf T}$ subtracted. The state and both functions admit the auxiliary approximations of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}.
+
+Let $\gamma$ be a probability law on fields $h\in\R^3$ with finite first moment. Our main hypothesis on this law and kernel is
+\begin{equation}\label{eq:self}
+ B=\int T_h\,\dd\gamma(h),\qquad
+ D=\int x(h)x(h)^{\mathsf T}\,\dd\gamma(h),\qquad C=B+D .
+\end{equation}
+In particular $\operatorname{Re}C(0+)=I_3/4$ by the spin anticommutator. We call \eqref{eq:self} with $\gamma=\delta_0$ and $x(0)=0$ a zero-field solution.
+
+\begin{theorem}\label{thm:main}
+For every $\beta\ge17/2$ the following conclusions hold.
+\begin{enumerate}
+\item Every zero-field solution satisfies $\beta^2|\bar B|^2>3$.
+\item Under the one-replica annealed formula of \textup{[\BookPlace{O046-s3}{O046}, Section~3]} and the constant-path Guerra inequality of \textup{[\BookPlace{O052-t4.1}{O052}, Theorem~4.1]},
+\begin{equation}\label{eq:gap}
+ \limsup_N p_N<\lim_N N^{-1}\log\E Z_N .
+\end{equation}
+\item Under the unperturbed thermal mixture and frequency estimates in \textup{[\BookPlace{O046-s2}{O046}, Sections~2 and~12--14]},
+\begin{equation}\label{eq:over}
+ \liminf_N N^{-2}\E |P_N f P_N|^2>0 .
+\end{equation}
+\item Under the inputs of \textup{[\BookPlace{O014-t1.1}{O014}, Theorem~1.1]}, the pressure selection there with path $q$ satisfying $q(1)=D$ can be taken with
+\begin{equation}\label{eq:order}
+ w:=\Tr\int_0^1 q(s)\,\dd s>6\cdot10^{-6}.
+\end{equation}
+In addition $\liminf_{\beta\to\infty}w\ge 0.0755$. Both bounds hold for any choice of candidates of \textup{[\BookPlace{O014-s8}{O014}, Section~8]} with $\beta(\bar C-\int_0^1 q)\preceq I_3$. Every candidate satisfying only the terminal stability inequality $\beta\bar B\preceq I_3$ must have $D\ne0$.
+\end{enumerate}
+\end{theorem}
+
+The last two assertions about paths distinguish the integrated and terminal conditions. The proof of \eqref{eq:gap} does not require a quenched limit, the classical constrained formula or any quantum overlap selection. The strict gap also separates the values of the unrestricted candidates in \textup{[\BookPlace{O014-s8}{O014}, Section~8]}. Indeed an annealed maximizer gives one such candidate with $D=0$, as we show in Section~\ref{sec:applications}.
+
+\section{A frequency inequality from one spin}\label{sec:bath}
+
+For \eqref{eq:spectral} define
+\begin{equation*}
+ F_K(z)=\int_{\R}\frac{e^\omega-1}{\omega-\mathrm i z}\,\mu(\dd\omega),\qquad
+ \operatorname{Re}z>0 .
+\end{equation*}
+At $z=2\pi n$, $n\ge1$, this is the Fourier coefficient with weight $e^{-2\pi\mathrm i n u}$. The static atom contributes zero at every $z$. The spectral formula gives a real matrix for positive real $z$, and
+$\operatorname{Im}(\mathrm i z F_K(z))\succeq0$ with $\operatorname{Im}A=(A-A^*)/(2\mathrm i)$, since the scalar imaginary part in the integral is $\omega(e^\omega-1)\operatorname{Re}z/|\omega-\mathrm i z|^2$. For $K=C$ or $B$ in \eqref{eq:self} let
+\begin{equation*}
+ D_1=\frac1\beta\int \omega(e^\omega-1)\mu(\dd\omega),
+ \qquad X(t)=\operatorname{sym}\big(\beta F_B(\beta t)\big),\quad t>0 ,
+\end{equation*}
+with $\operatorname{sym} M=(M+M^{\mathsf T})/2$. These quantities coincide for $C$ and $B$.
+
+\begin{proposition}\label{pr:freq}
+For every solution of \eqref{eq:self},
+\begin{align}
+ \Tr D_1&\le\frac2\beta\left(\beta^2[B,C]+\int h\cdot x(h)\,\dd\gamma(h)\right),\label{eq:d1}\\
+ 0\preceq X(t)&\prec I_3,\qquad
+ t^2\Tr\big(X(t)(I_3-X(t))^{-2}\big)\le\Tr D_1 .\label{eq:dy}
+\end{align}
+No static stability or reality condition is needed.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. The first moment.}
+In the auxiliary realization let the exponent be
+$G=G_{\rm aux}+\beta\boldsymbol S\cdot Y+h\cdot\boldsymbol S$,
+where the free two-time kernel of $Y$ tends to $B$. In the eigenbasis of $G$ the spectral moment with weight $\omega(e^\omega-1)$, summed over the three spin directions, equals the expectation of
+$\sum_j[S^j,[S^j,G]]=2(\beta\boldsymbol S\cdot Y+h\cdot\boldsymbol S)$.
+Centering the spin changes only the atom at zero. To evaluate the interaction multiply it by a real parameter $s$. The one-spin coefficient becomes $s^2 a B$ in the limit. Differentiation at $s=1$ thus gives $\beta^2[B,T_h+x(h)x(h)^{\mathsf T}]$ by the marked series. The series and its first derivative converge locally uniformly by the pairing majorant of \textup{[\BookPlace{Ch04-s4.6}{Chapter~4}, Section~4.6]}. The spectral measures converge on bounded frequency intervals against continuous compactly supported tests. Indeed compactify the frequency line using the measure $(1+e^\omega)\mu$ of bounded mass. Interior-time transforms determine the finite-frequency part uniquely by analytic continuation to $\operatorname{Re}u=1/2$ and Fourier uniqueness. Lower semicontinuity of the nonnegative moment, followed by integration over $\gamma$, proves \eqref{eq:d1}. The marked trace bound and the first moment of $\gamma$ give integrability.
+
+\smallskip
+\noindent\emph{Step 2. Extending the bath.}
+For every $m\ge0$ we construct a physical block kernel $K$ with blocks indexed by $0,\ldots,m$, each of size three, with $K_{00}=B$. Write $*$ for matrix convolution on the time circle in the displayed factor order. Starting at $m=0$ we enlarge a kernel by the rule
+\begin{align}
+ K'_{00}&=B,\qquad
+ K'_{0,j+1}=\beta B*K_{0j},\qquad K'_{i+1,0}=\beta K_{i0}*B,\nonumber\\
+ K'_{i+1,j+1}&=K_{ij}+\beta^2 K_{i0}*B*K_{0j}.\label{eq:add}
+\end{align}
+To prove physicality, use joint auxiliary fields $Y_0,\ldots,Y_m$ with free two-time function tending to $K$, and couple only $Y_0$ to the spin in the exponent $G$. For a finite sum of modes a single mode of frequency $\omega\ge0$ and complex vector $v=b-\mathrm i c\in\mathbb C^{3(m+1)}$ gives
+\begin{equation*}
+ \frac{e^{\omega(1/2-u)}vv^*+e^{-\omega(1/2-u)}\bar v v^{\mathsf T}}{2\cosh(\omega/2)} .
+\end{equation*}
+Use $l$ independent auxiliary qubits with free exponent $\omega\sigma^3/2$ each and contribution $l^{-1/2}\sum_{k=1}^l(b_j\sigma^1_k+c_j\sigma^2_k)$ to coordinate $j$. Sum independent registers for different modes. General physical kernels follow by decomposing the positive matrix measure into rank-one modes and approximating with finite sums of bounded total mass. The free traces have the stated orientation since the upper off-diagonal entry is $b_j-\mathrm i c_j$.
+
+At fixed $h$ take the centered two-time matrix of $(\boldsymbol S,Y_0,\ldots,Y_m)$ in the coupled state. This is physical in each finite realization by the spectral formula. In the limit the auxiliary occurrences, including up to two marked occurrences, pair by their free time kernel. Indeed each auxiliary qubit index occurs an even number of times for a nonvanishing free trace, and at even degree $2k$ only assignments with $k$ distinct indices survive as $l\to\infty$. For $n$ interaction terms and $j\le2$ extra field marks the absolute bound after free normalization is $2 e^{|h|/2}c^{n+j}(n+j-1)!!/n!$ at even total degree, with $c$ depending only on $\beta$ and the total mass. This follows by summing over pairings of the auxiliary occurrences and bounding the free ordered traces by products of mark norms. The denominator is at least $2\cosh(|h|/2)$ by reversing the sign of all couplings and convexity. Thus the bounds also give uniform diagonal masses, including equal-time marks, and justify approximation in the modes by dominated convergence. Physicality of the limiting two-time kernel on $0<u<1$ follows by the compactification in Step~1.
+
+In a mixed mark the free field must pair with an interaction occurrence. Its integral against the spin two-point function gives the convolution in \eqref{eq:add}, with $T_h$ in place of the middle spin kernel $B$ after centering. For two field marks the direct pairing gives $K_{ij}$. Pairing both with interactions gives
+\begin{equation*}
+ \beta^2\int_{[0,1]^2}K_{i0}(u-s)T_h(s-t)K_{0j}(t)\,\dd s\,\dd t ,
+\end{equation*}
+since the factor from the two spin means is exactly the product of the two field expectations. Centering is at fixed $h$ throughout. Averaging over $\gamma$ yields \eqref{eq:add} by \eqref{eq:self} and preserves physicality. This averaging is justified also by first taking finite approximations to the field law, using the uniform bounds and continuity of the marked ratios in $h$.
+
+\smallskip
+\noindent\emph{Step 3. Powers of the transform.}
+Put $g(z)=\beta F_B(z)$. At positive Fourier frequencies, induction using \eqref{eq:add} gives
+\begin{equation}\label{eq:power}
+ \beta F_{K_{ij}}(z)=\sum_{k=0}^{\min(i,j)} g(z)^{i+j+1-2k},
+ \qquad 0\le i,j\le m .
+\end{equation}
+Here the transform of a block means the corresponding block in the full transform. All entries are analytic and bounded on each half-plane $\operatorname{Re}z>\epsilon>0$, for fixed $m$. Hence the equality extends throughout $\operatorname{Re}z>0$. To see uniqueness, map the smaller half-plane to the disk taking a real point of nonvanishing to the origin. The images of the sufficiently large $2\pi n$ have divergent sum of distances to the circle, contradicting Jensen's formula for a bounded analytic function.
+
+For real $t\to\infty$, $g(t)=O(t^{-1})$. Thus by \eqref{eq:power}, $t^2\operatorname{sym} F_{K_{jj}}(t)\to\beta D_1$ for every $j$. By the spectral formula the left side increases to the moment with weight $\omega(e^\omega-1)$ of that diagonal block, so all these moments are identical. For $j\ge1$, $t F_{K_{0j}}(t)\to0$, giving
+$\int(e^\omega-1)\mu_{0j}(\dd\omega)=0$
+by dominated convergence. Subtract the term $\mathrm i/z$ from $(\omega-\mathrm i z)^{-1}$ in this off-diagonal transform. By positivity of the full spectral measure and Cauchy--Schwarz,
+\begin{equation*}
+ \|g(z)^{j+1}\|_{\rm op}
+ =\beta\|F_{K_{0j}}(z)\|_{\rm op}
+ \le \frac{\beta^2\Tr D_1}{|z|\operatorname{Re}z}.
+\end{equation*}
+This holds for every $j\ge1$ by constructing a sufficiently large block kernel. It gives $\rho(g(z))\le1$ for the spectral radius.
+
+\smallskip
+\noindent\emph{Step 4. From positivity to the matrix bound.}
+For $0<r<1$ test the positive matrix $\operatorname{Im}(\mathrm i z\beta F_K(z))$ on the block vector with entries $r^j v$, $j=0,\ldots,m$. Send $m$ to infinity in the quadratic form using the uniform bound on powers at fixed $z$. By \eqref{eq:power} the sum of the transforms is $(1-r^2)^{-1}g(z)(I_3-rg(z))^{-2}$, obtained by setting $i=k+i'$, $j=k+j'$ in each summand. Hence
+\begin{equation}\label{eq:pick}
+ \operatorname{Im}\big(\mathrm i z\, g(z)(I_3-rg(z))^{-2}\big)\succeq0 .
+\end{equation}
+For positive real $z\downarrow0$ the matrix $g(z)$ converges to the positive symmetric matrix $\beta(\bar B-\mu_B(\{0\}))$ by the spectral formula. The spectral radius bound gives an upper bound $I_3$ there. On the range of this limit $X(t)$ is strictly smaller for every $t>0$ and strictly positive, since each nonzero frequency has strictly decreasing positive scalar weight in the symmetric transform. On the orthogonal complement both the transform and its transpose vanish.
+
+For precision we give the remaining matrix argument of \textup{[\BookPlace{O046-t13.1}{O046}, Theorem~13.1, Steps~2--3]}. Work on this common range. Write $g=r\beta F_B(\beta t)$, $R=g(I-g)^{-2}$, $U=\operatorname{sym}R$, $V=R-U$, and $M=\mathrm i\int(e^\omega-1)\mu_B(\dd\omega)$, a real skew matrix. The expansion is
+\begin{equation*}
+ R(t)=rM/t+(rD_1+2r^2M^2)/t^2+o(t^{-2}),
+\end{equation*}
+by the finite moment and dominated convergence. By \eqref{eq:pick} the function $G(\zeta)=\zeta R(-\mathrm i\zeta)$ in the upper half-plane has positive semidefinite imaginary part. Thus the two-point kernel $(G(z)-G(w)^*)/(z-\bar w)$ is positive semidefinite. Indeed apply the Cayley transform $(G-\mathrm iI)(G+\mathrm iI)^{-1}$ in disk coordinates. Multiplication by this contractive analytic matrix is contractive on square-summable vector power series by integration on circles. Testing its adjoint on evaluation vectors gives the positive disk kernel, and undoing both transforms gives the assertion by congruence. At the points $\mathrm it,\mathrm iT$ scale the second block by $T$ and take $T\to\infty$. This yields
+\begin{equation*}
+ \begin{pmatrix}
+ U & tR-rM\\ (tR-rM)^{\mathsf T}&rD_1+2r^2M^2
+ \end{pmatrix}\succeq0 .
+\end{equation*}
+We have $U\succ0$. Indeed $U\succeq0$ for every $r$, and by congruence $\operatorname{sym}(g^{-1}+g)\succeq2I$. Applying the latter at $r=1$ by continuity and using $\operatorname{sym}g\preceq rI$ improves it to $(r+r^{-1})I$ at $r<1$. By the Schur complement and minimization of the quadratic terms in $rM$ without a skew constraint,
+\begin{align*}
+ rD_1&\succeq t^2U+(tV-rM)^{\mathsf T}U^{-1}(tV-rM)+2r^2 M^{\mathsf T}M\\
+ &\succeq t^2\left(U+V^{\mathsf T}(U+I/2)^{-1}V\right)
+ =t^2\left((\operatorname{sym}((R+I/2)^{-1}))^{-1}-I/2\right).
+\end{align*}
+The last identity uses $(\operatorname{sym}(P^{-1}))^{-1}=\operatorname{sym}P+(\operatorname{skew}P)^{\mathsf T}(\operatorname{sym}P)^{-1}\operatorname{skew}P$ for $\operatorname{sym}P\succ0$, by multiplication.
+
+Write $g=X_r+Y$, $g^{-1}=A+L$ as symmetric and skew parts. Then $A\succeq I$, $LX_r=-AY$. For a unit eigenvector $v$ of $X_r$ with eigenvalue $x>0$,
+\begin{align*}
+ v^{\mathsf T}(L+Y)^{\mathsf T}(A+X_r)^{-1}(L+Y)v
+ &\le x^{-2}(Yv)^{\mathsf T}(A-xI)A^{-1}(A-xI)Yv\\
+ &\le x^{-2}(Yv)^{\mathsf T}A Yv=v^{\mathsf T}L^{\mathsf T}A^{-1}Lv .
+\end{align*}
+With $J=\operatorname{sym}((g^{-1}+g)^{-1})$ the inverse identity now gives $v^{\mathsf T}J^{-1}v\le x+x^{-1}$. Since $\operatorname{sym}((R+I/2)^{-1})=2I-4J$, apply $v^{\mathsf T}P^{-1}v\ge1/(v^{\mathsf T}Pv)$ first to $P=J^{-1}$ and then to $2I-4J$. We obtain
+$r v^{\mathsf T}D_1 v\ge t^2((2-4/(x+x^{-1}))^{-1}-1/2)=t^2 x/(1-x)^2$.
+Sum on an eigenbasis and take $r\uparrow1$ to get \eqref{eq:dy}.
+\end{proof}
+
+\section{Combining two frequency sums}\label{sec:sums}
+
+We give a common estimate for a single kernel or a distribution of kernels. In the latter case all expectations in this section average over that distribution. Assume $C$ is physical with $\operatorname{Re}C(0+)=I_3/4$ and \eqref{eq:dy} holds for its transform with $\E\Tr D_1\le4y$. Let $q$ be a bounded path of positive semidefinite matrices, $\bar q=\int_0^1q(s)\,\dd s$, and assume
+\begin{align}
+ y&=\frac\beta2\E\left([C,C]-\int_0^1|q(s)|^2\,\dd s\right),\nonumber\\
+ \E\Tr\bar C&\le 3/\beta+w,\qquad
+ \frac\beta2\E\left(|\bar C|^2-\int_0^1|q(s)|^2\,\dd s\right)
+ \le \frac3{2\beta}+w .\label{eq:zero}
+\end{align}
+These last two bounds hold with $w=\E\Tr\bar q$ when $0\preceq\beta(\bar C-\bar q)\preceq I_3$, by expanding the square and using $\int|q|^2\ge|\bar q|^2$. For the zero path they hold with $w=0$ under the weaker condition $\beta^2\E|\bar C|^2\le3$, by Cauchy--Schwarz.
+
+For $s\ge0$ write $x(s)$ for the solution of $x/(1-x)^2=s$ in $[0,1)$. Here this scalar function is distinct from the spin mean. For $d\ge0$ set
+\begin{equation*}
+ x_n=x\left(\frac{\beta^2 d}{4\pi^2n^2}\right),\qquad
+ T_\beta(d)=\frac1\beta\left(1+2\sum_{n\ge1} x_n\right),\qquad
+ P_\beta(d)=\frac1\beta\left(1+2\sum_{n\ge1} x_n^2\right).
+\end{equation*}
+The letters $P_\beta$ and $P_N$ refer to the scalar sum and the spatial projection respectively.
+
+\begin{lemma}\label{lem:sums}
+Under the assumptions above, $d=4y/3\ge0$ satisfies
+\begin{equation}\label{eq:both}
+ \frac14\le T_\beta(d)+\frac{w}{3},\qquad
+ \frac d2+\frac18\le P_\beta(d)+\frac12 T_\beta(d)+\frac56w .
+\end{equation}
+If $\beta\ge17/2$, then $w>6\cdot10^{-6}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. The two sums.}
+Let $X_n=X(2\pi n/\beta)$ and $g_n=\beta F_C(2\pi n)$. The trace of $C$ is continuous periodically including the endpoint and has nonnegative Fourier coefficients. Abel summation and monotone convergence therefore give
+\begin{equation*}
+ \frac34=\E\Tr\bar C+\frac2\beta\sum_{n\ge1}\E\Tr X_n .
+\end{equation*}
+Parseval in the bilinear contraction pairs $g_n$ with $g_n^{\mathsf T}$, giving $\Tr g_n^2\le\Tr X_n^2$. Consequently
+\begin{equation*}
+ y\le\frac3{2\beta}+w+\frac1\beta\sum_{n\ge1}\E\Tr X_n^2 .
+\end{equation*}
+The averaging is permitted by boundedness of the kernel entries from the equal-time masses. The functions $x(s)$ and $x(s)^2+x(s)/2$ are increasing and concave. Indeed $x'(s)=(1-x)^3/(1+x)$ and the derivative of $(2x+1/2)(1-x)^3/(1+x)$ in $x$ equals $-3x(3+2x)(1-x)^2/(1+x)^2$. Apply Jensen first to the eigenvalues after taking $x\mapsto x/(1-x)^2$, and also average over $C$. By \eqref{eq:dy} the mean of the transformed eigenvalues is at most $d/(2\pi n/\beta)^2$. Hence
+\begin{equation*}
+ \frac13\E\Tr X_n\le x_n,\qquad
+ \frac13\E\Tr\big(X_n^2+X_n/2\big)\le x_n^2+x_n/2 .
+\end{equation*}
+Divide the trace identity by three, and add half the resulting identity to two thirds of the energy inequality for the second estimate. With \eqref{eq:zero} these give \eqref{eq:both}.
+
+\smallskip
+\noindent\emph{Step 2. Monotonicity in temperature.}
+Both sums are decreasing in $\beta$ at fixed $d$. For $d=0$ this is immediate. For $d>0$ use the probability density $\rho(\lambda)=\sqrt{\lambda(4-\lambda)}/(2\pi)$ on $[0,4]$. At $z>0$ we have
+\begin{equation*}
+ \int_0^4\frac{\rho(\lambda)}{z+\lambda}\,\dd\lambda
+ =\frac{2+z-\sqrt{z^2+4z}}{2}=x(1/z),\qquad
+ \int_0^4\frac{(2-\lambda)\rho(\lambda)}{z+\lambda}\,\dd\lambda=x(1/z)^2 .
+\end{equation*}
+The first follows by setting $\lambda=2-2\cos\theta$ and integrating with $\tan(\theta/2)$, and the second by multiplication by $2+z$ and subtraction of one. Both integrals are one at $z=0$. Use $z=(2\pi n/\beta)^2/d$ and sum over all integers. The result is
+\begin{equation*}
+ \binom{T_\beta(d)}{P_\beta(d)}
+ =\int_0^4\binom{1}{2-\lambda}
+ \frac{\sqrt d}{2\sqrt\lambda}\coth\!\left(\frac{\beta\sqrt{d\lambda}}2\right)\rho(\lambda)\,\dd\lambda .
+\end{equation*}
+Indeed the scalar sum follows by expanding $\cosh(a(1/2-u))/(2a\sinh(a/2))$ in the Fourier series with coefficients $((2\pi n)^2+a^2)^{-1}$ at $u=0$, with $a=\beta\sqrt{d\lambda}$. Absolute integrability follows from the first component. Differentiation in $\beta$ is justified locally by domination by $c\rho(\lambda)/\lambda$. The derivative of the common scalar weight is $-d/(4\sinh^2(\beta\sqrt{d\lambda}/2))$. For the second component its integral against $(2-\lambda)\rho(\lambda)$ is nonpositive since $2-\lambda$ and the squared reciprocal hyperbolic sine are both decreasing, and $2-\lambda$ has mean zero.
+
+\smallskip
+\noindent\emph{Step 3. A numerical inequality with rational bounds.}
+Set $b=17/2$, $d_*=0.27648$. We use
+\begin{equation}\label{eq:cert}
+ T_b(d_*)<0.249993,\qquad
+ P_b(d_*)+\tfrac12T_b(d_*)<0.263235=\frac{d_*}2+\frac18-0.000005 .
+\end{equation}
+For verification put $c=b^2d_* /(4\cdot3.1415926^2)$, $U=10^{10}$, and $k_j$ the least integer in $[0,U]$ with $j^2 k_j U\ge c(U-k_j)^2$. Thus $x_j\le k_j/U$. The integer sums through $32$ are
+\begin{equation*}
+ \sum_{j=1}^{32} k_j=5468973704,\qquad
+ \sum_{j=1}^{32} k_j^2=8750958272496259130 .
+\end{equation*}
+They can be checked with the following integer loop, using $c=N/M$.
+\begin{verbatim}
+N = 17**2 * 27648 * 10**14
+M = 4 * 100000 * 4 * 31415926**2
+U = 10**10
+S = T = 0
+for j in range(1,33):
+    l, h = 0, U
+    while h-l > 1:
+        k = (l+h)//2
+        if M*j*j*k*U >= N*(U-k)**2: h = k
+        else: l = k
+    S += h
+    T += h*h
+print(S,T)
+\end{verbatim}
+Since $x_j\le c/j^2$, the remaining two sums are bounded by $c/32.5$ and $c^2/(3\cdot32.5^3)$ respectively, by convexity on unit intervals centered at integers. Substitution gives \eqref{eq:cert}.
+
+If $d\le d_*$ then the first inequality in \eqref{eq:both} and monotonicity give $w>3\cdot0.000007$. For $d\ge d_*$ the function $P_b+T_b/2$ is concave and its right derivative at zero is $b/24<1/2$ by $\sum n^{-2}=\pi^2/6$. Thus the deficit in the second inequality at $\beta=b$ increases with $d$, and Step~2 can only increase it further at $\beta\ge b$. We get $5w/6>0.000005$.
+\end{proof}
+
+\begin{corollary}\label{cor:cold}
+For any family satisfying \eqref{eq:both} with $0\le w\le1/4$ we have $\liminf_{\beta\to\infty}w\ge0.0755$.
+\end{corollary}
+\begin{proof}
+Using $0\le\coth u-1\le 1/u$ in Step~2 of the proof gives, uniformly in $d\ge0$,
+\begin{equation*}
+ T_\beta(d)=\frac{4\sqrt d}{3\pi}+O(\beta^{-1}),\qquad
+ P_\beta(d)=\frac{8\sqrt d}{15\pi}+O(\beta^{-1}).
+\end{equation*}
+The constants follow by integrating $\sqrt{4-\lambda}/(4\pi)$ and $(2-\lambda)\sqrt{4-\lambda}/(4\pi)$ on $[0,4]$. The second inequality in \eqref{eq:both} bounds $d$ uniformly for $\beta\ge1$. For any joint limit with $\sqrt d\to u$ the limit of $w$ is at least
+\begin{equation*}
+ \max\left\{\frac34-\frac{4u}{\pi},\ \frac65\left(\frac{u^2}2+\frac18-\frac{6u}{5\pi}\right)\right\}.
+\end{equation*}
+The first function decreases, and the second increases for $u>6/(5\pi)$. The unique positive intersection $u_*$ solves $3u_*^2/5+64u_* /(25\pi)=3/5$. It is between $0.52970$ and $0.52972$, giving $3/4-4u_*/\pi>0.0755$ by $3.14159<\pi<3.14160$.
+\end{proof}
+
+\section{Applications}\label{sec:applications}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Step 1. Zero field.}
+At a zero-field solution take $q=0$, $y=\beta[B,B]/2$. By \eqref{eq:d1} we have $\Tr D_1\le4y$. If $\beta^2|\bar B|^2\le3$, then \eqref{eq:zero} holds with $w=0$. The conclusion of Lemma~\ref{lem:sums} is impossible.
+
+\smallskip
+\noindent\emph{Step 2. The annealed comparison.}
+Write $\mathcal K$ for real physical kernels with $\Tr B(0+)\le3/4$, and put $\Phi(B)=\log Z_0(aB,0)-\beta^2[B,B]/4$. By the hypotheses of part 2, for standard Gaussian $g$ in $\R^3$ and every $s\ge0$,
+\begin{align*}
+ \lim_N N^{-1}\log\E Z_N&=\max_{B\in\mathcal K}\Phi(B),\\
+ \limsup_N p_N&\le
+ \max_{B\in\mathcal K}\left\{\E\log Z_0(aB,\beta\sqrt s\,g)
+ -\frac{\beta^2}4\big([B+sI,B+sI]-3s^2\big)\right\}=:G(s).
+\end{align*}
+Every maximizer of $\Phi$ is a zero-field solution. Indeed for real $B$ spin time reversal makes the trace even in $h$, and $T_0$ real. The spectral formula and the spin anticommutator give $T_0\in\mathcal K$. Differentiating along $T_0-B$ gives $a\|T_0-B\|_2^2$, hence $T_0=B$ at any maximum. The same argument applies when the allowed trace mass is enlarged to one, so that enlargement preserves the maximum. These compactness statements use the $L^2$ topology. Compactify the spectral measures as in Step~1 of Proposition~\ref{pr:freq}, use dominated convergence for interior times and discard any mass lost at infinite frequency. Continuity of the trace and integrated marks follows by the ordered expansion.
+
+We include the relevant expansion from \textup{[\BookPlace{O011-s9}{O011}, Section~9]}. Put $F_B(g)=\log Z_0(aB,\beta\sqrt s\,g)$. Wick pairing gives $\log\E e^{F_B}=\log Z_0(a(B+sI),0)$. Uniformly for $B\in\mathcal K$,
+\begin{equation*}
+ \log\E e^{F_B}-\E F_B=\frac{\beta^4s^2}{4}|\overline{T_0}|^2+O_\beta(s^3).
+\end{equation*}
+Indeed $F_B(g)-F_B(0)$ equals $(\beta^2s/2)g^{\mathsf T}\overline{T_0}g+O_\beta(s^2|g|^4)$ by evenness and the uniform bounds on the first four derivatives from normalized marked traces. The logarithmic difference is half the variance up to $O_\beta(s^3)$ by the bound $|F_B(g)-F_B(0)|\le c_\beta s|g|^2$ and Gaussian integration. The variance of the quadratic form is $2|\overline{T_0}|^2$.
+
+For $s\le1/12$ we have $\Phi(B+sI)\le G(0)$ by the enlarged maximum. Any cluster point of maximizers at $s\downarrow0$ maximizes $\Phi$ since the objectives converge uniformly. Consequently
+\begin{equation*}
+ \limsup_{s\downarrow0}\frac{G(s)-G(0)}{s^2}
+ \le\frac{\beta^2}4
+ \left(3-\min_{B\in\operatorname{argmax}\Phi}\beta^2|\bar B|^2\right)<0
+\end{equation*}
+by Step~1 and compactness. Taking a small $s>0$ proves \eqref{eq:gap}. The annealed maximizer, paired with the law $\delta_0$ of spin means and the zero path, satisfies the candidate equations of \textup{[\BookPlace{O014-s8}{O014}, Section~8]}. The classical ground energy is zero on this law, and the convex even log trace has its minimum at zero, so the required equality in the fixed-law comparison holds. Its value is $\Phi(B)$. Thus, when the candidate of physical value from \BookPlace{O014}{O014} is available, the set of candidate values contains at least two different numbers for every $\beta\ge17/2$.
+
+\smallskip
+\noindent\emph{Step 3. The unperturbed state.}
+Suppose the quantity in \eqref{eq:over} tends to zero along a subsequence. We specify the exact input from \textup{[\BookPlace{O046-s14}{O046}, Section~14, proof of Theorem~14.1, Step~1]}. Along a further subsequence there is a mixture of physical kernels $C$ with $\operatorname{Re}C(0+)=I_3/4$ and $\beta\bar C\preceq I_3$ almost surely. The energy derivatives converge to $y=\beta\E[C,C]/2$, and the moments $D_1$ satisfy $\E\Tr D_1\le4y$. The bound \eqref{eq:dy} holds almost surely for the symmetric transform of $C$ by the frequency estimate in that proof. These facts there use the reduction from the centered to the full overlap, the zero-frequency computation and the bond chain argument. They precede the numerical threshold estimate and require no assumed lower bound on $\beta$. Therefore Lemma~\ref{lem:sums} applies with $q=0$ and $w=0$, a contradiction.
+
+\smallskip
+\noindent\emph{Step 4. The path and the static inequality.}
+For a candidate at zero source use the notation of \textup{[\BookPlace{O014-s8}{O014}, Section~8]}. The path $q$ increases in the positive semidefinite order from $q(0-)=0$ to $q(1)=D$. The terminal field $Z_q$ is the endpoint of successive Gaussian increments of covariances $\dd q(s)$ under the exponential tilts of masses $s$ with terminal payoff $f(z)=\log Z_0(aB,\beta z)$. Use $\gamma=\mathcal L(\beta Z_q)$ in \eqref{eq:self}. The first moment is finite by the bounded drift representation of \textup{[\BookPlace{O014-s7}{O014}, Section~7]}. The conditional mean $m(s)$ of $x(\beta Z_q)$ given the increments through $s$ satisfies $\E m(s)m(s)^{\mathsf T}=q(s)$ almost everywhere. We have
+\begin{equation}\label{eq:fieldterm}
+ \int h\cdot x(h)\,\dd\gamma(h)
+ =\beta^2\left(\bar C:D-\int_0^1|q(s)|^2\,\dd s\right).
+\end{equation}
+Indeed multiply the field in the payoff by $1+\delta$ and differentiate the Gaussian recursion at zero. The derivative is the left side. Equivalently multiply $q$ and $D$ by $(1+\delta)^2$ and differentiate as in \textup{[\BookPlace{O014-s8}{O014}, Section~8, proof of Corollary~8.2]}. The covariance derivative at $(D,q)$ is $a\bar C:\delta D-a\int_0^1 q(s):\delta q(s)\,\dd s$, since $\beta^{-2}\E\nabla^2 f(Z_q)=\bar B$ and the conditional gradient divided by $\beta$ is $m(s)$. This proves \eqref{eq:fieldterm}, including jumps at one. Substitution in \eqref{eq:d1} gives $\Tr D_1\le4y$ with $y=\beta([C,C]-\int_0^1|q|^2)/2$.
+
+Thus if $0\preceq\beta(\bar C-\bar q)\preceq I_3$, Lemma~\ref{lem:sums} gives \eqref{eq:order} and Corollary~\ref{cor:cold} applies since $w\le\Tr D\le1/4$. Positivity follows already from $\bar C-\bar q=\bar B+\int_0^1(D-q(s))\,\dd s$. When $D=0$ the candidate necessarily has $q=0$, $Z_q=0$, $x(0)=0$. The terminal inequality $\beta\bar B\preceq I_3$ then contradicts Step~1.
+
+It remains to obtain the integrated inequality in the construction of \textup{[\BookPlace{O014-t1.1}{O014}, Theorem~1.1]}. At a static differentiability point use the classical grids of Sections~3--4 there on $E=\operatorname{range}D$. Assume first that $E$ is nonzero. With the notation of those sections the mass-zero increment has covariance $p_0=r_0+\Delta b_0\succ0$, with $\Delta b_0\succ0$, and law $\mathcal N(0,p_0)$ since its mass is zero. Its conditional spin mean $v_0$ satisfies
+\begin{equation*}
+ r_0=\E v_0 v_0^{\mathsf T},\qquad
+ \nabla v_0=\beta\chi_0,\qquad
+ H_0:=\E\chi_0=\int_0^{\lambda_n}(D_n-r_n(u))\,\dd u .
+\end{equation*}
+The last equality is the grid Hessian recursion. By Gaussian integration by parts the second moment of $v_0-\beta H_0 z_0$ is $r_0-\beta^2 H_0 p_0 H_0\succeq0$, where $z_0$ denotes the initial increment. Since $p_0\succeq r_0$ and $p_0\succ0$, testing on each eigenvector of $H_0$ gives $\beta H_0\preceq I_E$. The limit of $H_0$ is $\bar B|_E+\int_0^1(D-q(u))\,\dd u$ by the identification of the escaping moment with $\bar B|_E$ and the cutoff at one in \textup{[\BookPlace{O014-s4}{O014}, Sections~4 and~6]}. The matrix $\bar B$ preserves $E$ by Section~1 there, and $\beta\bar B\preceq I_3$ by testing the terminal stability inequality on rank-one projections and using Jensen. This proves the desired bound also on $E^\perp$, covering $D=0$ as well. The inequality passes under the source removal by $L^2$ convergence of $B$, convergence of $D$ and $L^1$ convergence of $q$. This proves part~4.
+\end{proof}
+
+
+\end{document}

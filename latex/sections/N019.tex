@@ -1,0 +1,169 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sinc}{sinc}
+\numberwithin{equation}{section}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\He}{\mathrm{He}}
+\raggedbottom
+\title[One positive eigenvalue for the Heisenberg glass]{The quenched pressure of the quantum Heisenberg glass from one positive eigenvalue}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N019}\par\smallskip
+{\raggedright\Large\bfseries The quenched pressure of the quantum Heisenberg glass from one positive eigenvalue\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We give a deterministic matrix polynomial in the squared inverse temperature, of polynomial degree linear in the number of sites on each compact temperature interval. Change the sign of every row except the one indexed by the empty graph. The resulting matrix has a unique positive eigenvalue. Its exponential rate gives the quenched pressure at every finite temperature. Without the sign change the empty entry gives the annealed pressure. We give a uniform comparison with the finite-volume quenched pressure. The dimension, indexed by graphs with growing edge counts, can be large.
+\par\endgroup\smallskip
+
+
+\section{The formula}
+
+Use independent standard real Gaussians $G_e$ on the unordered pairs of $n\ge2$ sites. With one physical spin $\sigma/2$ per site put
+\begin{equation*}
+ V_{ij}=\frac14\sum_{a=1}^3\sigma_i^a\sigma_j^a,\qquad
+ H=\frac1{\sqrt n}\sum_{i<j}G_{ij}V_{ij},\qquad
+ p_n(\beta)=\frac1n\E\log\Tr e^{\beta H}.
+\end{equation*}
+Write $\tau=2^{-n}\Tr$. Use the Gaussian polynomial space $\cP_d$ of total degree at most $d$ with scalar product $\langle P,Q\rangle=\E[PQ]$. Its constant unit vector is denoted by $\1$. For $0\le\beta\le B$ take $r=\lceil (1+B^2)n\rceil$. Form the matrix $C$ by
+\begin{equation}\label{eq:C}
+ \langle P,CQ\rangle
+  =\sum_{k=0}^r\frac{\beta^{2k}}{(2k)!}\E[PQ\,\tau H^{2k}],
+ \qquad
+ \cR=2|\1\rangle\langle\1|-\Id .
+\end{equation}
+The expectation here is a finite contraction rule given in Section~\ref{sec:entries}. The scalar parameter $B$ can be taken equal to the temperature parameter $\beta$ if only one value is needed.
+
+\begin{theorem}\label{thm:main}
+The matrix $\cR C$ has exactly one positive eigenvalue $\lambda_{n,d}(\beta)$, simple. All other eigenvalues are strictly negative. With $L=\max(1,3B\sqrt{n/2}/4)$ and $J$ a nonnegative integer satisfying
+\begin{equation}\label{eq:d}
+ 2^J\le L^2,\qquad d\ge[16L(2J+13)]^2,
+\end{equation}
+we have, uniformly for $0\le\beta\le B$,
+\begin{equation}\label{eq:error}
+ -4L-3\le \log\lambda_{n,d}(\beta)-n(p_n(\beta)-\log2)
+ \le L^2 2^{-J}+5L+\log(2\cdot10^5(J+2)^2).
+\end{equation}
+The lower bound holds for all $d$. For every $d_n/n\to\infty$, using pressure convergence from \textup{[\BookPlace{Ch04-t4.1.1}{Chapter~4}, Theorem 4.1.1]},
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle p(\beta)=\log2+\lim_{n\to\infty}\frac1n
+                           \log\lambda_{n,d_n}(\beta).}
+\end{equation}
+For $d_n=o(n)$ the same expression gives the annealed pressure whenever it exists. The eigenvalue decreases weakly with $d$.
+\end{theorem}
+
+For example $d_n=\lceil n\log^2(2n)\rceil$ works at every fixed finite $\beta$, with no tuning of a degree constant. For $B>0$, choosing $J$ proportional to $\log n$ with a sufficiently small coefficient depending on $B$ gives an algebraic rate in \eqref{eq:error} after division by $n$. This error compares two quantities at the same size. No estimate for $|p_n-p|$ is assumed or obtained. The free energy per spin is $-p(\beta)/\beta$ for $\beta>0$.
+
+\section{Why the sign change selects the typical value}
+
+We use two estimates proved in \textup{[\BookPlace{N004-s2}{N004}, Sections 2 and 3]}. For a real $L$-Lipschitz function $F$ in any finite number of Gaussian variables and any polynomial $P\in\cP_d$,
+\begin{equation}\label{eq:tilt}
+ \E[e^F P^2]\ge e^{-\pi L\sqrt d}\E e^F\,\E P^2 .
+\end{equation}
+Under \eqref{eq:d}, for $h\ge\E F$ there exists a real polynomial $P\in\cP_d$ such that
+\begin{equation}\label{eq:test}
+ \E P=\PP(F\le h),\quad \E P^2\le1,\quad
+ \E[e^F P^2]\le10^5(J+2)^2 e^{h+L^2 2^{-J}}.
+\end{equation}
+Indeed in the cited proof the test is the indicator of $\{F\le h\}$ acted on by a self-adjoint contraction fixing constants. A compactly supported multiplier of the square root of the Gaussian number operator bounds the degree. Finite propagation controls its weighted tail. This is the only polynomial localization input.
+
+\begin{lemma}\label{lem:pencil}
+For $C$ the compression of any positive weight $e^F$ with finite polynomial moments,
+\begin{equation}\label{eq:pencil}
+ \lambda_{n,d}
+ =\max\{t\ge0:C+t\Id-2t|\1\rangle\langle\1|\succeq0\}
+ =\inf_{2(\E P)^2>\E P^2}\frac{\E[e^F P^2]}{2(\E P)^2-\E P^2},
+\end{equation}
+where the polynomials in the infimum belong to $\cP_d$. If $F$ is $L$-Lipschitz and $\mu=\E F$, then under \eqref{eq:d},
+\begin{equation}\label{eq:abstract}
+ \mu-4L-\log 5\le\log\lambda_{n,d}
+ \le \mu+4L+L^2 2^{-J}+\log(2\cdot10^5(J+2)^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By positive definiteness, $\cR C$ is similar to $C^{1/2}\cR C^{1/2}$, which has the same inertia as $\cR$. The positive eigenvalue is the reciprocal of the positive eigenvalue of $C^{-1/2}\cR C^{-1/2}$. Conjugating $C-t\cR$ by $C^{-1/2}$ proves the maximum in \eqref{eq:pencil}. Testing its quadratic form proves the infimum and monotonicity in $d$.
+
+Normalize any admissible polynomial to $\|P\|_2=1$ and choose its sign so that $\E P>1/\sqrt2$. On $A=\{F\ge\mu-4L\}$, Cauchy--Schwarz and the Gaussian Poincar\'e inequality give
+\begin{equation*}
+ \|\1_A P\|_2\ge \E P-\sqrt{\PP(A^c)}
+ \ge 1/\sqrt2-1/4>1/\sqrt5 .
+\end{equation*}
+Thus the numerator in \eqref{eq:pencil} is at least $e^{\mu-4L}/5$ and the denominator is at most one. This uses no condition on $d$. For the upper bound take $h=\mu+4L$ in \eqref{eq:test}. Now $\E P\ge15/16$ by the same variance bound. The denominator is at least $2(15/16)^2-1>1/2$. Substitution proves \eqref{eq:abstract}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $f_r(x)=\sum_{k=0}^r x^{2k}/(2k)!$, $Y=\tau f_r(\beta H)$ and $F=\log Y$. We have $|f_r'|\le f_r$. On $x\ge0$ this follows because $f_r(x)-f_r'(x)$ is the even Taylor truncation of $e^{-x}$ and bounds it from above by the integral remainder. Use symmetry on $x<0$. Differentiating a trace of a polynomial and using cyclicity gives
+\begin{equation*}
+ |\partial_{G_{ij}}F|
+ =\frac{\beta|\tau(f_r'(\beta H)V_{ij})|}{\sqrt n Y}
+ \le\frac{3\beta}{4\sqrt n}.
+\end{equation*}
+Thus $F$ has Lipschitz constant at most $L$.
+
+Write $Y_\infty=\tau\cosh(\beta H)$ and $Z_\pm=\tau e^{\pm\beta H}$. Since $Y\ge1$,
+\begin{equation}\label{eq:tail}
+ 0\le\E(\log Y_\infty-\log Y)\le\E(Y_\infty-Y)
+ \le4^{-r}\E\tau\cosh(2\beta H)\le e^{-n}.
+\end{equation}
+For the last step, the Gaussian integration by parts bound in \textup{[\BookPlace{N006-s2}{N006}, Section 2]} gives $\log\E\tau e^{bH}\le3b^2(n+1)/64$. It follows directly by bounding the Duhamel square by the ordinary square and using $\sum_{i<j}V_{ij}^2\preceq 3n(n+1)I/32$. Use $b=2B$, symmetry and the definition of $r$. The two log traces have the same mean $n(p_n-\log2)$ and standard deviations at most $L$ by the trace derivative bound and Gaussian Poincar\'e. Hence
+\begin{equation*}
+ 0\le \E\log Y_\infty-\E\log Z_+
+ \le \tfrac12\E|\log Z_+-\log Z_-|\le L .
+\end{equation*}
+Here the pointwise lower comparison uses the arithmetic and geometric means, and the upper uses the larger trace. Lemma~\ref{lem:pencil} proves \eqref{eq:error}. For $B>0$ fix $J$, send $n\to\infty$, and then send $J\to\infty$. At $B=0$ the weight is one.
+
+Finally \eqref{eq:tilt} in \eqref{eq:pencil} and the constant competitor give
+\begin{equation*}
+ \log\E Y-\pi L\sqrt d\le\log\lambda_{n,d}\le\log\E Y.
+\end{equation*}
+By \eqref{eq:tail}, $|\log\E Y-\log\E Z_+|\le e^{-n}$, using symmetry and $\E Y\ge1$. This proves the last limiting assertion.
+\end{proof}
+
+\section{A rational matrix indexed by graphs}\label{sec:entries}
+
+For explicit entries use the unnormalized probabilists' Hermite basis $\He_\alpha$ given by products of the coefficients in $e^{tx-t^2/2}=\sum_j\He_j(x)t^j/j!$. Write $\alpha!=\prod_e\alpha_e!$. The coordinate matrix of $C$ is
+\begin{equation*}
+ C_{\alpha\delta}=\sum_{k=0}^r
+ \frac{\beta^{2k}}{\alpha!\,(2k)!\,n^k}
+ \sum_{e_1,\ldots,e_{2k}}\tau(V_{e_1}\cdots V_{e_{2k}})
+ \prod_{e}\E[\He_{\alpha_e}(X)\He_{\delta_e}(X)X^{m_e}],
+\end{equation*}
+where $m_e$ is the number of appearances of $e$ in the list and $X$ is standard normal. Empty products are one. The scalar moments use only $(2j-1)!!$ and zero odd moments. In the spin trace replace $V_e$ by $(2\,\mathrm{Swap}_e-I)/4$, expand in order, and replace each permutation by $2^{\#\mathrm{cycles}-n}$, counting fixed points. Thus every coefficient is rational. In particular there is no integration or spin diagonalization in this presentation. The same Gaussian is used for all three axes on each bond.
+
+Both matrices commute with permutations of the sites and total parity. The positive eigenvector of $\cR C$ has nonzero constant coordinate by $C v=\lambda_{n,d}\cR v$ and $C\succ0$. Normalize its constant coordinate to one. Simplicity forces invariance under both actions. Hence one need only retain orbit sums over loopless unlabeled multigraphs with no isolated vertices, at most $n$ vertices and even total edge count at most $d$, including the empty graph. Edge multiplicities are the Hermite indices. Sum the displayed columns over the input orbit, using a fixed representative row of the output orbit. This is still a rational polynomial matrix. Negate every nonempty row. In this nonorthonormal basis the inertia proof is understood in the original Gaussian inner product.
+
+One can check the first nontrivial volume directly. For $n=2$ the two eigenvalues of $V_{12}$ are $1/4$ and $-3/4$ with multiplicities three and one. Thus the weight is $[3f_r(\beta X/(4\sqrt2))+f_r(3\beta X/(4\sqrt2))]/4$. Only even Hermite degrees survive in the invariant sector. At $d=0$ the eigenvalue is the arithmetic Gaussian expectation of this weight.
+
+
+\end{document}

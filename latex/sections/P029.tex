@@ -1,0 +1,730 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I_3}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\title[The classical permutation input]{A direct cavity proof of the classical permutation formula with a positive or zero bottom mass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P029}\par\smallskip
+{\raggedright\Large\bfseries A direct cavity proof of the classical permutation formula with a positive or zero bottom mass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the finite-alphabet classical problem used in the quantum
+Heisenberg pressure comparison, we prove a formula with a bottom
+power of the disorder, including the usual quenched value.
+With a soft terminal maximum we add the square of the empirical
+second moment to compensate the diagonal covariance.
+The upper bound follows by Gaussian interpolation. For the reverse
+bound we select a good increment on a size interval approaching the
+lower limit of the normalized pressure. The limiting increment
+is the same trial function evaluated at the overlap path.
+A positive bottom power gives concentration under the sampled
+line law. Convexity and a uniform upper bound on second differences
+in a finite-dimensional tilt then allow passage to a prescribed
+empirical law. The quenched result follows by sending the bottom
+power to zero. This proof uses overlap synchronization and the
+ultrametric representation. It does not require a constrained
+finite-alphabet convergence theorem.
+\par\endgroup\smallskip
+
+
+\section{Statement and scaling}
+Write $K$ for the closed unit ball in $\R^3$. Fix a finite alphabet
+$\mathcal X\subset K$, a probability $\mu$ with full support on it,
+$g>0$, $s=g^2$ and powers $0\le p<1<\lambda$.
+Let $b$ be a nondecreasing positive semidefinite matrix step path
+with finitely many increments on $[p,1]$, extended by zero before
+$p$ and constantly from one onwards. Matrix order is positive
+semidefinite order. All paths are taken right continuous.
+At each site use independent Gaussian field increments of covariance
+$\Delta b(u)$ at their respective masses $u$, writing $z_i$ for
+the sum at site $i$. Draw the independent standard normal bonds
+$G_{ij}$ at mass $p$.
+Use $\RR$ for the recursion from the last increments backwards.
+At mass $u$ it maps $f$ to $u^{-1}\log\E e^{u f}$ over all independent
+variables at that level, with ordinary expectation at zero.
+At a single site $\RR_A$ denotes the corresponding recursion in a
+field with increasing covariance path $A$, starting from zero.
+
+For $x=(x_1,\ldots,x_n)$ of empirical law $L_x$, write
+\[
+ H_n(x)=\frac g{\sqrt n}\sum_{i<j}G_{ij}x_i\cdot x_j+
+                          \sum_i z_i\cdot x_i,\qquad
+ D_\nu=\int x x^\top\nu(\dd x),\qquad D_x=D_{L_x}.
+\]
+For laws $\mu_n$ of lists of length $n$ on $\mathcal X$ with
+$\mu_n\to\mu$ let $\Omega_n=\{x:L_x=\mu_n\}$. Put
+\begin{align}
+ G_{n,p,\lambda}(\mu_n,b)&=\frac1n\RR
+ \left(\frac1\lambda\log\left(\frac1{|\Omega_n|}
+                \sum_{x\in\Omega_n}e^{\lambda H_n(x)}\right)\right),
+ \label{eq:soft}\\
+ G_{n,p}(\mu_n,b)&=\frac1n\RR\max_{x\in\Omega_n} H_n(x).
+ \label{eq:hard}
+\end{align}
+For a finite increasing covariance path $A$ define
+\[
+ \cL_{\mu,\lambda}(A)=
+  \inf_{h:\mathcal X\to\R}\left\{\RR_A
+  \left(z\mapsto\lambda^{-1}\log\sum_{x\in\mathcal X}
+      \mu(x)e^{\lambda(z\cdot x+h(x))}\right)-\mu(h)\right\}.
+\]
+A trial $q$ is an increasing positive semidefinite step path
+on $[p,\lambda]$, zero before $p$, with $q(\lambda)=D_\mu$.
+A jump at $\lambda$ is allowed. We use Frobenius norm $|\cdot|$
+and contraction $A:B=\Tr A^\top B$.
+
+\begin{theorem}\label{th:main}
+For all the above parameters,
+\begin{equation}\label{eq:formula}
+ \lim_n G_{n,p,\lambda}(\mu_n,b)=
+ \inf_q\left\{\cL_{\mu,\lambda}(b+s q)
+     -\frac s4\int_0^\lambda\big(|D_\mu|^2-|q(u)|^2\big)\dd u\right\}.
+\end{equation}
+The limit $G_{g,p}(\mu,b)=\lim_n G_{n,p}(\mu_n,b)$ exists.
+The right side of \eqref{eq:formula} lies in
+\[
+ [G_{g,p}(\mu,b)-(\log|\mathcal X|)/\lambda,\ G_{g,p}(\mu,b)].
+\]
+Grid minima on grids containing the prescribed levels and
+$\lambda$ and having mesh tending to zero converge to this infimum.
+In particular the penalty in \eqref{eq:formula} includes the
+interval $[0,p)$.
+\end{theorem}
+
+The hard limit extends to arbitrary laws on $K$ along arbitrary
+lists converging to the law, by a uniform continuity estimate below.
+At $p=0$ this proves the convergence and formula input of
+\textup{[\BookPlace{P030}{P030}]} after converting its coordinates by
+$\beta=4g$, $x_{\rm there}=x/2$, $b_{\rm there}=b/(4g^2)$,
+$q_{\rm there}=q/4$. For concavity of $\cL_{\mu,\lambda}$ we
+continue to use the separate finite-dimensional argument of
+\textup{[\BookPlace{P030-s2}{P030}, Sections 2--3]}, whose proof does not use the
+constrained convergence theorem. The analogous assertions in one or two
+dimensions follow by embedding the ball in $\R^3$, since the endpoint
+constraint forces each trial to stay on the span of the alphabet.
+The external overlap results
+used in the present proof are Panchenko's vector synchronization
+\cite[Theorems 3--4]{Pan} and the ultrametric scalar cascade
+representation \cite[Theorems 2.13 and 2.17]{PanBook}, also
+used in \cite[proof of Proposition 6.10]{CM}.
+
+\section{The compensated pressure}
+First take $p>0$. Use the unrestricted alphabet and the terminal
+payoff
+\begin{equation}\label{eq:grand}
+ \frac1\lambda\log\sum_{x\in\mathcal X^n}\mu^{\otimes n}(x)
+ \exp\left(\lambda\left(H_n(x)+\sum_i h(x_i)
+                          -\frac{s\lambda n}{4}|D_x|^2\right)\right).
+\end{equation}
+Let $F_n(h)$ be its value after the indicated recursion, divided
+by $n$. For this part allow a positive semidefinite increasing
+step path $q$ from zero before $p$ to an arbitrary
+$R=q(\lambda)$ with $\Tr R\le1$. Define
+\begin{align}
+ f_{h,R}(z)&=\frac1\lambda\log\sum_{x\in\mathcal X}\mu(x)
+      \exp\left(\lambda\left(z\cdot x+h(x)
+                         -\frac{s\lambda}2 R:xx^\top\right)\right),
+       \label{eq:terminal}\\
+ V(h,q)&=\RR_{b+s q} f_{h,R}+\frac s4\int_p^\lambda |q(u)|^2\dd u .
+ \label{eq:value}
+\end{align}
+Increasing $R$ by a jump at mass $\lambda$ leaves
+\eqref{eq:value} unchanged by Gaussian integration.
+
+\begin{theorem}\label{th:grand}
+With $0<p<1$, the limit $F(h)=\lim_n F_n(h)=\inf_q V(h,q)$
+exists for every $h$. It is convex and continuously differentiable
+in $h$. If $\nabla F(h)=\nu$, the infimum is unchanged by requiring
+$q(\lambda)=D_\nu$.
+\end{theorem}
+
+\subsection{Gaussian derivatives and the upper bound}
+We give details of the finite-depth sampling convention.
+At the masses $u<\lambda$ of the common refinement, including $p$,
+use a Poisson cascade of indices $u/\lambda$ with independent
+marks at each node, shared by descendants. At index $a\in(0,1)$
+the points have intensity $a t^{-1-a}\dd t$ and the leaf weights
+are proportional to products of these points along lineages.
+At a leaf multiply its weight by the terminal partition sum
+inside the logarithm, normalize globally, then sample configurations
+with the terminal Gibbs probabilities. Replicas are independent
+given this weighted system. Denote the averaged sampled law by
+$\widehat\E$. A variance increment at exactly $\lambda$ can first
+be integrated into the terminal payoff.
+
+The expected log of the weighted partition average divided by
+$\lambda$ is the value of the nested recursion. The probability
+of two replicas agreeing through the node at $u$ is $1-u/\lambda$.
+Write $L^u_{12}$ for that indicator. Given the genealogy, marks
+along each line follow the forward transitions with density
+$e^{u(f_+-f_-)}$ against the Gaussian at that level, with common
+transitions at shared nodes and independent continuations on
+separated branches. These facts follow by the Poisson change of
+variables multiplying a point by its positive mark. The mark law
+is tilted by the index power, and the rescaled point process has
+its original intensity, independent of the new marks.
+One applies this from the leaves to the root. The descendant sum
+at index $a'$ has a finite moment of order the previous index
+$a<a'$ by its Laplace transform $\exp(-\Gamma(1-a')t^{a'})$.
+This also justifies the log averages. Conditional on the observed
+partition and its sampled marks the next of $k+1$ replicas joins a
+given size-$j$ cluster through $u$ with probability
+$(j-u/\lambda)/k$. For the elementary gamma-integral derivation
+and the marked version see \textup{[\BookPlace{P092-s4.2}{P092}, Section 4.2]}, applied to the
+masses divided by $\lambda$.
+
+For a Gaussian variance at mass $u$ multiplying a real observable
+$A$ in the energy inside the parentheses of \eqref{eq:grand},
+the derivative of the unnormalized recursive value is
+\begin{equation}\label{eq:gauss}
+ \frac{\lambda}2\widehat\E\big((A^1)^2-L^u_{12}A^1 A^2\big).
+\end{equation}
+This follows by Gaussian integration by parts in the marked tree,
+or by telescoping conditional variances as in
+\textup{[\BookPlace{P092-s4.3}{P092}, Section 4.3]}. At mass $\lambda$ the second term is
+absent. If $A$ is the derivative of the energy in a linear
+parameter, its first derivative is $\widehat\E A$.
+The second derivative is the sum of conditional variance increments
+of the conditional mean of $A$, multiplied by the respective
+masses, including the final sampling step at mass $\lambda$.
+Thus it lies between $p\widehat{\mathrm{Var}}(A)$ and
+$\lambda\widehat{\mathrm{Var}}(A)$, where $\widehat{\mathrm{Var}}$ means variance
+including the terminal sample and the forward tilted line.
+This follows directly by two differentiations at each positive
+logarithmic average. It holds also for an observable depending on
+the Gaussian marks at a node.
+
+For the upper bound vary the bond variance from $a=0$ to $a=s$,
+using the compensation $-a\lambda n |D_x|^2/4$ instead of
+$-s\lambda n|D_x|^2/4$ in the energy. Include additional site fields
+of covariance path $(s-a)q$ and the energy correction
+$-(s-a)\lambda n R:D_x/2$. For a jump at $\lambda$ use the Gaussian
+cancellation in \eqref{eq:terminal}.
+In two samples write $R_{12}=n^{-1}\sum_i x_i^1(x_i^2)^\top$.
+The covariance of the standard bond sum divided by $\sqrt n$
+at these configurations is
+$n |R_{12}|^2/2-(2n)^{-1}\sum_i|x_i^1|^2|x_i^2|^2$.
+Using \eqref{eq:gauss}, the diagonal derivatives cancel the two
+compensations up to $O(\lambda/n)$ per spin. Conditioned on the
+genealogy of a pair, write $q_{12}$ for the path value at the last
+shared increment, zero if they split at the first level.
+The derivative of the interpolating per-spin pressure is
+\begin{align*}
+ &-\frac\lambda4\widehat\E\left(
+                L^p_{12}|R_{12}|^2-2 q_{12}:R_{12}\right)
+                      +O(\lambda/n)\\
+ &\qquad=\frac14\int_p^\lambda |q(u)|^2\dd u
+       -\frac\lambda4\widehat\E
+                 L^p_{12}|R_{12}-q_{12}|^2+O(\lambda/n).
+\end{align*}
+Here $\lambda\widehat\E |q_{12}|^2=\int_p^\lambda|q|^2$.
+At zero bonds the sites factor at every level. Consequently
+$\limsup_n F_n(h)\le\inf_q V(h,q)$.
+The pressure is bounded for fixed parameters, by the product
+trial and a Gaussian upper bound or by the common field and
+bond norm bounds below.
+
+For later use, at a fixed terminal covariance the recursion in
+\eqref{eq:value} changes by at most half the $L^1$ norm of the
+change of its covariance path. Indeed on a common step grid
+vary the cumulative covariance at a cut with successive masses
+$u,u'$. The thermal second derivatives in the two increments cancel,
+and the remaining derivative is $(u-u')/2$ times the moment
+of the conditional mean spin at the cut, of norm at most one.
+At the last cut this includes $u'=\lambda$ and the fixed endpoint.
+Use Gaussian differentiation along the segment, including limits
+at singular increments. These bounds define the continuous
+extension to general bounded increasing paths by approximation,
+and apply also to $\cL_{\mu,\lambda}$ after the infimum in $h$.
+Moving the jumps of a competing step path to the next points of a
+fine grid at the same endpoint now proves the grid assertion in
+Theorem~\ref{th:main} by inclusion in the opposite direction.
+On each fixed grid the path domain with prescribed endpoint is
+compact and the trial is continuous in these coordinates.
+
+\section{A lower bound by a good increment}
+We prove the reverse bound of Theorem~\ref{th:grand}.
+Only a finite grid of the physical fields $b$, including $p$,
+is used for the perturbations. Additional mass points of the
+limiting spin overlap arise from synchronization.
+
+\subsection{Perturbations and choice of size}
+Add to the energy in parentheses in \eqref{eq:grand} the terms
+\[
+ \eps\sum_i y_{x_i}+
+       \delta\sqrt n\sum_{\theta,u} c_\theta y_{\theta,u}
+                         H_{\theta,u}(x),\qquad 1\le y_\bullet\le2 .
+\]
+Use one independent block $H_{\theta,u}$ of normalized Gaussian
+observables at every indicated node $u$, with covariance
+\[
+ P_\theta(R_{12})=9^{-l}\prod_{j=1}^l
+               v_j^\top R_{12}^{\circ k}v_j .
+\]
+Here $k,l\ge1$ are integers, $\circ k$ denotes entrywise power
+and $v_j\in[-1,1]^3$ are rational vectors. Put $d=kl$.
+To construct it, sum independent standard Gaussians over all
+ordered $d$-tuples of sites, with repetitions allowed, giving the
+tuple $(i_{jt})$ coefficient
+\[
+ n^{-d/2}\prod_{j=1}^l
+ \left(\tfrac13\sum_{a=1}^3 (v_j)_a\prod_{t=1}^k (x_{i_{jt}})_a\right).
+\]
+Thus the covariance is exact and the squared coefficient sum is
+at most one. Use $c_\theta=2^{-i(\theta)-d^2}$ in an enumeration,
+truncate to a finite list, then send its length to infinity and
+$\eps,\delta$ to zero arbitrarily slowly. All variables in different
+Gaussian blocks are independent. Write $A_n(y)$ for the perturbed
+unnormalized expected recursive value.
+
+Uniformly on the parameter box the perturbation costs
+$O(\eps+\delta^2)$ per spin by \eqref{eq:gauss}, summing over
+the fixed levels. Also $|A_{n+1}(y)-A_n(y)|\le C$.
+Indeed the squared coefficients of the ordinary incident row
+and the sum of variance changes among old edges are bounded.
+For each degree-$d$ test block the incident squared coefficients
+and change of old squared coefficients in the tuple normalization
+cost $O(d\delta^2 c_\theta^2)$ by the tuple count. The deterministic
+second-moment compensation changes by a bounded amount since
+$|x_i|\le1$. Adding the free spin with its fields costs a
+bounded one-site value. We use the bulk on $n$ sites with
+bond denominator $\sqrt{n+1}$ and compensation
+\[
+ -\frac{s\lambda}{4(n+1)}
+      \left|\sum_{i=1}^n x_i x_i^\top\right|^2 .
+\]
+The perturbations on the bulk have their usual size-$n$
+normalization. Its normalized pressure differs from $F_n(h)$
+by $O(\eps+\delta^2+1/n)$.
+
+Take a subsequence $N\to\infty$ realizing
+$L=\liminf_n F_n(h)$ and let $M=\lfloor N/2\rfloor$.
+Then
+\begin{equation}\label{eq:avg}
+ \frac1{N-M}\sum_{n=M}^{N-1}(A_{n+1}(y)-A_n(y))
+ \le L+o(1)+O(\eps+\delta^2)
+\end{equation}
+by telescoping at fixed $y$ and using $F_M(h)\ge L-o(1)$.
+We will choose a good bulk and an increment no greater than the
+right side up to $o(1)$.
+
+For the bulk at each fixed finite list use the second-derivative
+bounds following \eqref{eq:gauss}. The integral over a coordinate
+of the corresponding pure second derivative of the per-spin
+pressure is bounded by a constant independent of $n$.
+Indeed the endpoint first derivatives are bounded, for each
+Gaussian test by \eqref{eq:gauss} and for the alphabet term by
+its norm. Thus after averaging uniformly in $y$,
+\[
+ \E_y\widehat{\mathrm{Var}}(L_x(\{a\}))\le \frac C{p n\eps^2},\qquad
+ \E_y\frac{\widehat{\mathrm{Var}}(H_{\theta,u})}{n\delta^2}
+            \le\frac{C}{p n\delta^4 c_\theta^2}
+\]
+for each letter $a$ and retained test. Taking volume thresholds
+sufficiently large at each list, these quantities without the
+$y$-average tend to zero for all fixed tests off sets of vanishing
+relative measure in $(n,y)$, where $n$ is uniform in the window.
+Because the increments are bounded, discarding the exceptional set
+changes the averaged left side of \eqref{eq:avg} by $o(1)$.
+Choose one remaining pair $(n,y)$ with
+\begin{equation}\label{eq:inc}
+ A_{n+1}(y)-A_n(y)\le L+o(1)
+\end{equation}
+in these successive limits. Only concentration in its bulk is
+needed. Extract a subsequence where the mean empirical law and
+the joint arrays below converge. The sampled empirical law then
+tends in mean square to a deterministic $\nu$, so $D_x\to D_\nu$.
+
+\subsection{The bulk overlap}
+At the selected bulk use replicas sampled with the global weights
+described after \eqref{eq:value}. Set
+\[
+ \widetilde R_{ij}=L^p_{ij}\,n^{-1}\sum_a x_a^i(x_a^j)^\top .
+\]
+The mask by the first-level indicator is important. Rows will be
+independent between different children at that level.
+The masked block array is positive semidefinite using orthogonal
+summands for distinct first-level children. Append to it all the
+indicators $L^u$ as separate diagonal coordinates. The enlarged
+array is bounded, weakly exchangeable and positive semidefinite,
+with deterministic limiting diagonal $\operatorname{diag}
+(D_\nu,1,\ldots,1)$.
+
+For $r$ replicas, a bounded polynomial $f$ of their overlaps
+and indicators, and $Y_{ij}=L^u_{ij}P_\theta(\widetilde R_{ij})$,
+Gaussian integration by parts at the first replica's node gives
+\begin{align*}
+ \frac{\widehat\E H_{\theta,u}^1 f}
+      {\lambda\delta\sqrt n c_\theta y_{\theta,u}}
+   =\widehat\E f\left(P_\theta(D_{x^1})+
+            \sum_{j=2}^r Y_{1j}-rY_{1,r+1}\right).
+\end{align*}
+In fact differentiating the terminal exponential of a sampled
+replica inserts in it precisely when it shares the node. The
+normalizing sum inserts at an additional sample. The identities
+can first be proved on finite truncations of the tree. Terms
+after differentiation are bounded by fixed constants times
+sample probabilities. For the left side at fixed size use uniform
+integrability by the same identity with an additional Gaussian
+factor, or by bounding the weighted sum from below by the
+exponential of its unweighted average log and using the finite
+Gaussian exponential moments on a line. The argument applies to
+\eqref{eq:gauss} as well.
+
+By the bulk variance estimate, the left side factors into its
+value at $f=1$ times $\widehat\E f$, up to $o(1)$. The first term
+on the right has the same property by convergence of the diagonal.
+This proves the Ghirlanda--Guerra identities for all $Y_{ij}$
+in the limiting array. Each indicator alone satisfies them by the
+conditional extension rule. Products of quadratic forms of any
+common entrywise power of the augmented overlap expand into
+the indicated tests, single indicators and constants by nestedness.
+Repetition, polynomial approximation, and a monotone class
+argument give the identities of \cite[Theorem 3]{Pan}.
+By \cite[Theorem 4]{Pan} the augmented array is a nondecreasing
+matrix function of the scalar trace. The scalar cascade law
+\cite[Theorems 2.13 and 2.17]{PanBook}, using the trace quantile,
+therefore gives on distinct replicas
+\begin{equation}\label{eq:sync}
+ \widetilde R_{ij}=q(U_{ij}),\qquad L^u_{ij}=\mathbf1_{\{U_{ij}\ge u\}}
+                         \quad\text{in law}.
+\end{equation}
+Here $U_{ij}/\lambda$ is the uniform cascade overlap array,
+with each off-diagonal entry uniform on $[0,1]$.
+The indicator formula follows from monotonicity and its known
+mean. The deterministic increasing positive semidefinite
+$q$ is zero below $p$ and $q(\lambda-)\preceq D_\nu$ by block
+positivity on two replicas. Extend it at $\lambda$ by
+$q_+=q(\lambda-)$. Finite step approximation is sufficient for
+all uses of this representation.
+
+\subsection{The two insertions}
+The common bulk gives the two log ratios in
+\eqref{eq:inc}. In the plus insertion add one spin, its field
+column, and the independent incident bond row at level $p$.
+In the minus insertion restore the old normalization by an
+independent family of bonds of variance $s/(n(n+1))$, also at
+$p$. Use the same old weights and old perturbations.
+The discrepancies from changing the test normalization on the
+plus side, adding the new test interactions and omitting the new
+letter perturbation cost $O(\delta^2+\eps)$ in unnormalized
+units by the same coefficient bounds. Thus the desired increment
+is the difference of the two expected log ratios divided by
+$\lambda$, up to $o(1)$.
+
+At each sampled bulk leaf and configuration the plus factor
+is, with $z_{\rm new}$ the new field column,
+\[
+ \sum_{y\in\mathcal X}\mu(y)
+ \exp\left(\lambda\left[
+ h(y)+y\cdot\left(z_{\rm new}+
+      \frac g{\sqrt{n+1}}\sum_{i=1}^n G_i x_i\right)
+       -\frac{s\lambda n}{2(n+1)} D_x:yy^\top+O(1/n)\right]\right).
+\]
+The $O(1/n)$ is the new squared self term. The minus factor is
+\[
+ \exp\left(\lambda\left[
+ \frac g{\sqrt{n(n+1)}}\sum_{i<j\le n}G'_{ij}x_i\cdot x_j
+       -\frac{s\lambda n}{4(n+1)}|D_x|^2\right]\right).
+\]
+The ratio in each case is the conditional average of the
+corresponding factor over the bulk samples, with fresh marks
+attached to their nodes. This is exact before the indicated
+vanishing test errors by using the same unweighted Poisson tree
+in the original and modified partition sums.
+
+Replace these conditional averages by the empirical averages
+over $M'$ independent bulk samples given the tree and old disorder,
+independent of the fresh marks. The mean squared errors are
+$O(1/M')$ uniformly in $n$, by conditioning also on the fresh
+marks and then using bounded Gaussian exponential moments of
+the added fields and bonds on a line. At fixed $M'$ the added
+Gaussian vectors, conditionally on the sampled configurations
+and labels, converge by \eqref{eq:sync} and $D_x\to D_\nu$.
+Between distinct indices their covariance limits are respectively
+\[
+ b(U_{ij})+s q(U_{ij}),\qquad \tfrac s2|q(U_{ij})|^2 .
+\]
+The corresponding diagonal limits are
+$b(1)+s D_\nu$ and $s|D_\nu|^2/2$.
+The diagonal correction for omitting the repeated-site terms
+in the bond covariance of the minus factor is $O(1/n)$.
+
+In the plus factor the independent residual of covariance
+$s(D_\nu-q_+)$ integrates into the exponent, replacing $D_\nu$
+by $q_+$ in the deterministic quadratic term. The resulting
+expected log ratio divided by $\lambda$ is
+$\RR_{b+s q} f_{h,q_+}$. In the minus factor the independent
+residual similarly leaves the deterministic term
+$-s\lambda |q_+|^2/4$ in the payoff. The scalar Gaussian
+of increasing variance $s|q(u)|^2/2$ contributes
+\[
+ \frac s4\int_{[p,\lambda)}u\,\dd |q(u)|^2
+  =\frac s4\left(\lambda|q_+|^2-\int_p^\lambda|q(u)|^2\dd u\right)
+\]
+by the recursion at each step. Thus the total minus contribution
+is $-s\int_p^\lambda|q|^2/4$.
+
+For detail on the last passage, in an empirical average the
+independent residuals can be integrated separately at cost
+$O(1/M')$ in mean square by the repeated-index count.
+The remaining fields at fixed $M'$ have exactly the limiting
+cascade covariances just displayed. Approximate $q$ by steps on
+grids containing the physical levels and converging almost
+everywhere and at the endpoint. The empirical errors are uniform
+over the grids by the same moment bounds. At finite grid the
+expected log of the weighted average is exactly its log recursion
+times $\lambda$. Thus one can send $M'$ to infinity and then
+remove the grid approximation by the path continuity already
+proved, or use the step-law limit at fixed $M'$ first.
+For logarithms, the ratios have bounded second moments by
+conditional Jensen. For the negative part, in the plus factor
+keep one fixed letter of positive mass and lower bound the log of
+the bulk average by the bulk average of the log. This gives a
+constant lower bound plus a conditional centered Gaussian of
+bounded variance since every row coefficient vector has bounded
+norm. The same argument works in the minus factor and for the
+empirical averages. Uniform integrability of the logarithms follows.
+
+Consequently the selected increment in \eqref{eq:inc} converges to
+$V(h,q)$ at this very path. We obtain
+\[
+ \inf_{q'} V(h,q')\le V(h,q)\le L=\liminf_n F_n(h).
+\]
+This proves equality with the upper bound for every $h$.
+
+\subsection{Tilt differentiability and the endpoint}
+The limit $F$ is convex in $h$ by the finite systems.
+At a fixed path, $V(h,q)$ has directional second derivative
+bounded by $\lambda\|l\|_\infty^2$ in direction $l$ by the
+conditional variance formula after \eqref{eq:gauss}, applied
+to the one-site terminal draw. Taking the infimum preserves
+this upper bound on second differences. Equivalently
+$F(h)-\lambda|h|^2/2$ is concave for the Euclidean tilt norm.
+Together with convexity this gives continuous differentiability
+by comparing the supporting affine functions in each direction,
+then taking limits of subgradients.
+
+The bulk pressure in the selected increment converges to $F$
+also at every fixed nearby $h'$ by the uniform perturbation cost
+and normalization comparison above. Its first derivative in $h$
+is the mean empirical law. Thus by convex secants the law $\nu$
+in \eqref{eq:sync} is $\nabla F(h)$. The selected path satisfies
+$q_+\preceq D_\nu$, so we can append a jump at $\lambda$ to
+$D_\nu$ at no cost and approximate by step paths with this endpoint.
+This proves Theorem~\ref{th:grand}.
+\qed
+
+\section{Recovering the orbit}
+For the target $\mu$, take a minimizer $h$ of $F(h)-\mu(h)$.
+It exists modulo constants. Indeed the all-one-letter trial and
+the expectation lower bound at all levels give
+$F(h)\ge\max_x h(x)-C$ with finite $C$ at the fixed parameters.
+The objective is coercive on $\max h=0$ since the target law has
+full support on this finite alphabet. At the minimizer
+$\nabla F(h)=\mu$.
+
+\subsection{Concentration under the line law}
+Use the tilted transitions of the recursion in \eqref{eq:grand}
+and the final Gibbs draw, with no perturbations. For a nonnegative
+function $W$ of that line and the terminal configuration let $\|W\|_*$
+be its iterated conditional power mean with these tilted transitions,
+terminal order $\lambda$ and the preceding orders equal to their
+masses down to $p$. If the terminal Gibbs weights are multiplied
+by $W^\lambda$, the change of the unnormalized recursive log value
+is exactly $\log\|W\|_*$ by division of the two recursions.
+All orders are at least $p>0$, so by conditional Jensen iterated,
+\begin{equation}\label{eq:norm}
+ \|W\|_* \ge (\widehat\E W^p)^{1/p}.
+\end{equation}
+Apply this with $W=\exp(t n L_x(l))$ for a bounded letter
+function $l$. It gives
+\[
+ \widehat\E\exp(p t n L_x(l))
+       \le \exp\big(p n(F_n(h+t l)-F_n(h))\big).
+\]
+The convergence and differentiability of $F$ at $h$ imply
+exponential concentration of $L_x$ about $\mu$ for every
+fixed positive tolerance, by the signed Chernoff bounds in
+a finite basis.
+
+We also record a uniform bound on the bond and field norms used
+below. Write $J_{ij}=G_{ij}/\sqrt n$ for $i\ne j$ with $J$
+symmetric and $J_{ii}=0$. Write $z^{(u)}$ for the vector of all
+increments at $u$ across sites. For a sufficiently large
+fixed $K_0$,
+\begin{equation}\label{eq:bounded}
+ \widehat{\PP}\left(\|J\|_{\op}+\sum_u |z^{(u)}|/\sqrt n>K_0\right)
+                      \le C e^{-c n}.
+\end{equation}
+At the bond level the unnormalized continuation payoff is
+convex in the bond block and changes by at most
+$g n\|J\|_{\op}/2$ from its value at zero. This follows from
+the quadratic form bound and the monotone log recursion.
+Freezing the other variables drawn at that level, Jensen bounds
+the conditional tilted density in the bonds by
+$\exp(p g n\|J\|_{\op}/2)$. For the fields at $u$ the
+corresponding bound is $\exp(u\sqrt n |z^{(u)}|)$.
+The ordinary Gaussian tails of $\|J\|_{\op}$ and
+$|z^{(u)}|/\sqrt n$ above a sufficiently large $t$ are bounded
+by $C\exp(-c n t^2)$ at fixed bounded covariances.
+For the first bound use a $1/4$ net of the unit sphere of
+cardinality at most $9^n$ and the variance at most $2/n$ of
+each unit quadratic form. For the second use the norm of a
+standard Gaussian vector in $3n$ variables. These bounds prove
+\eqref{eq:bounded} since the number of levels is fixed.
+The same reasoning holds for the hard maximum, the restricted
+soft problem, or interpolations between lists, since only
+convexity in the Gaussian coordinates and the displayed
+oscillation bounds are needed.
+
+\subsection{Changing the empirical law}
+Fix a small $\eta>0$. In \eqref{eq:norm} take $W$ to be the
+indicator of the norm bound in \eqref{eq:bounded} and
+$|L_x-\mu_n|_1\le 2\eta$. Under the tilted line law its
+probability tends to one. Hence restricting \eqref{eq:grand}
+and its Gaussian averages to this event changes its normalized
+value by $o(1)$. Equivalently, put zero weight on all excluded
+configurations and Gaussian histories in the iterated positive
+power means. This uses $p>0$.
+
+At each retained history change at most $\eta n$ letters of
+a retained configuration to obtain a member of $\Omega_n$.
+The number of preimages of any member is bounded by
+$\sum_{j\le\eta n}\binom nj|\mathcal X|^j$, whose log divided
+by $n$ tends to zero as $\eta\downarrow0$, uniformly in the
+upper limit in $n$. Since every letter has positive prior
+probability, the log of the ratio of the prior weights is
+$O(\eta n)$. The energy and tilt including the compensation
+change by at most $C_{K_0,h,\lambda}n\sqrt\eta$. Indeed the two
+configuration matrices differ by at most $2\sqrt{\eta n}$ in
+Frobenius norm and each has norm at most $\sqrt n$. Apply
+the quadratic form bound to $J$, Cauchy--Schwarz to the field,
+and $|D_x-D_{\mu_n}|\le2\eta$ for the adjustment of means.
+These comparisons bound the restricted partition sum above
+by the exact orbit sum with the prior weights, tilt and
+compensation, times $\exp(n o_\eta(1)+o(n))$.
+On excluded histories the inequality holds with left side zero.
+It passes through the positive homogeneous power means.
+Conversely the exact orbit is already a subset of the unrestricted
+configurations. The prior probability of that orbit is
+\[
+ c_n=|\Omega_n|\prod_{x\in\mathcal X}\mu(x)^{n\mu_n(x)},
+                     \qquad n^{-1}\log c_n\longrightarrow0
+\]
+by Stirling and $\mu_n\to\mu$.
+Letting $\eta\downarrow0$ therefore gives
+\begin{equation}\label{eq:dual}
+ \lim_n G_{n,p,\lambda}(\mu_n,b)
+       =F(h)-\mu(h)+\frac{s\lambda}4|D_\mu|^2 .
+\end{equation}
+
+In the infimum formula for $F(h)$ at this minimizing $h$,
+Theorem~\ref{th:grand} allows the prescribed endpoint $D_\mu$.
+At every other tilt the restricted infimum is no smaller than
+the unrestricted one. Therefore the right side of \eqref{eq:dual}
+is also the joint infimum over all tilts and the paths with this
+prescribed endpoint. In \eqref{eq:terminal} absorb
+$-s\lambda D_\mu:xx^\top/2$ by shifting the free tilt.
+Its mean cost is $-s\lambda |D_\mu|^2/2$.
+Combining with \eqref{eq:dual} and \eqref{eq:value} leaves exactly
+\eqref{eq:formula}, including the constant penalty on $[0,p)$.
+
+\subsection{Removing the bottom power}
+Take next $p=0$ and a fixed $b$ with a possible mass-zero
+increment. Use a positive $p$ below every strictly positive mass
+of $b$, moving only the initial increment and the bonds from
+zero to $p$. The per-spin pressure in \eqref{eq:soft} changes
+by $O(p)$ uniformly in $n$ by Gaussian concentration.
+In fact the unnormalized log recursion after all higher levels
+has Lipschitz constant $O(\sqrt n)$ in the standard normal coordinates
+of these two blocks by the bound on each spin and the covariance
+norm. The same estimate holds for the hard maximum.
+On the right of \eqref{eq:formula}, the shifted $b$ costs
+$O(p)$ by the path Lipschitz estimate at fixed endpoint in
+Section 2. Restricting a competing path to be zero below $p$
+also costs $O(p)$ by that estimate and the penalty bound, since
+$\Tr D_\mu\le1$. Thus the positive-power result gives
+\eqref{eq:formula} at zero without a direct zero-mass concentration
+argument.
+
+For any $p$ the orbit maximum differs from its normalized soft
+log sum by at most $n(\log|\mathcal X|)/\lambda$. This passes
+to the recursive values by monotonicity and invariance under
+constant translations. Taking upper and lower limits in $n$,
+then sending $\lambda$ to infinity, proves the hard assertions
+of Theorem~\ref{th:main}.
+\qed
+
+\subsection{Lists on the full ball}
+For completeness the hard limit extends to every probability
+$\nu$ on $K$. For two lists of size $n$ match their entries by a
+permutation minimizing mean squared distance. The square root
+of this minimum equals $W_2$ of their empirical laws by the
+assignment principle. Each permutation in one orbit has a
+corresponding permutation in the other, so the difference of the
+two maxima per site is at most
+\[
+ (g\|J\|_{\op}+|z|/\sqrt n)\,W_2 .
+\]
+The two recursions differ by at most the expectations of the
+absolute leaf difference under one of their own tilted line laws.
+Use convexity of each recursive operator in its payoff and its
+derivative given by the tilted expectation, or differentiate
+along the segment of the two payoffs. The uniform moments in
+\eqref{eq:bounded} show that the difference of the final
+per-site values is at most $C W_2$ at fixed field grid and bounded
+parameters. These bounds are unchanged at $p=0$ by the unweighted
+initial expectation. For finite target laws one may first
+approximate them by lists on their exact support and then use
+this estimate for all convergent lists. Approximation by finite
+laws now gives the claimed extension. On a bounded box of field
+amplitudes the same method, matching the fields by using common
+standard normal vectors at each level, gives a uniform Lipschitz
+bound in those amplitudes, independent of the list.
+
+\begin{thebibliography}{9}
+
+
+\bibitem{Pan} D. Panchenko,
+\emph{Free energy in the mixed $p$-spin models with vector spins},
+\href{https://arxiv.org/abs/1512.04441}{arXiv:1512.04441}.
+\bibitem{PanBook} D. Panchenko, \emph{The Sherrington--Kirkpatrick Model},
+Springer, 2013.
+\bibitem{CM} H.-B. Chen and J.-C. Mourrat,
+\emph{On the free energy of vector spin glasses with non-convex interactions},
+\href{https://arxiv.org/abs/2311.08980}{arXiv:2311.08980}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,306 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I_3}
+\DeclareMathOperator{\Tr}{tr}
+\newcommand{\D}{\mathrm D}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\up}{\sigma_+}
+\newcommand{\dn}{\sigma_-}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\whf}{\widehat f}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ee}{\mathsf e}
+\newcommand{\iiT}{^{\mathsf T}}
+\newcommand{\Ex}{\mathbf E}
+\newcommand{\anote}[1]{\texttt{Heisenberg\_#1\_v1.tex}}
+\title[Transport on cut spin loops]{A transport formula for the transverse twist variance of a Pauli impurity}
+\date{}
+\raggedbottom
+\allowdisplaybreaks
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A044}\par\smallskip
+{\raggedright\Large\bfseries A transport formula for the transverse twist variance of a Pauli impurity\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The transverse twist variance is the expectation of a sum of squared currents on the spin loops cut by the field. We integrate out all switches on the cut trajectories, conditional on the uncut loops. A rank-one determinant identity replaces the random wiring on the remaining support by a linear transport equation. Its second derivative accounts for both the cut trajectories and the current of one additional closed loop with the needed weight two. The result is a sum of squares with one term for each available switch and one term for each cut. The contribution with no uncut loops admits an explicit Fourier product and by itself gives a lower bound uniform in the lag profile of the twist.
+\par\endgroup\smallskip
+
+
+\section{A Fourier product bound}
+
+On $\T=\R/\Z$ use Pauli matrices $X,Y,Z$, $\up=(X+\ii Y)/2$, $\dn=(X-\ii Y)/2$. Let $z$ be strictly positive, continuous and even, and let $\theta$ be continuous, real and odd. The trace $\ZZ(r,u)$ has field $rX$, $r\ge0$, and ordered pairs
+\[
+ z(t-s)\left(Z(t)Z(s)+
+ 2 e^{u\theta(t-s)}\up(t)\dn(s)+
+ 2 e^{-u\theta(t-s)}\dn(t)\up(s)\right)\dd t\dd s,\qquad t>s .
+\]
+At each degree integrate over all pairs, divide by the factorial of their number, order later marks on the left and use field propagators on the gaps. Write
+\[
+   Z_r=\ZZ(r,0),\qquad Q_r=\partial_u^2\log\ZZ(r,0),\qquad
+   m_r=\partial_r\log Z_r,\qquad I=\frac12\int_\T z\theta^2 .
+\]
+The first twist derivative is zero by a half turn about $X$. The question of interest in \textup{[\BookPlace{A112}{A112}, \BookPlace{A187}{A187}]} is the comparison $Q_r\ge m_r^2 I$, sufficient for the transverse part of the centered odd curvature test.
+
+Put $\bar z=\int_\T z$ and $\wh z_k=\int_\T z(t)e^{-2\pi\ii k t}\dd t$.
+\begin{theorem}\label{th:lower}
+For every $r>0$ put
+\begin{equation}\label{eq:pi}
+ \pi_r=\frac{2 e^{-\bar z/2}\sinh r}{Z_r}
+       \prod_{k=1}^\infty
+         \frac{(r+\bar z-\wh z_k)^2+\pi^2 k^2}{r^2+\pi^2 k^2}.
+\end{equation}
+The product converges, and
+\begin{equation}\label{eq:bound}
+       Q_r\ \ge\ \pi_r I+ e^{-r}\frac{Z_0}{Z_r} Q_0 .
+\end{equation}
+Both terms are nonnegative. In particular the desired comparison holds if $\pi_r\ge m_r^2$. For each fixed bath it holds strictly for nonzero $\theta$ at every sufficiently small positive $r$.
+\end{theorem}
+The small-field assertion follows since $\pi_r$ is bounded below by a positive multiple of $r$ near zero and $m_r=O(r)$ by evenness and analyticity. We give a representation for the other terms discarded in \eqref{eq:bound}. We have not proved that the lower bound alone suffices at arbitrary field.
+
+\section{Switches and cuts}
+
+The untwisted scalar pair is $z(2\mathsf P-I)$ where $\mathsf P$ interchanges incoming spin lines at two distinct times. For nonzero $u$ use $2z$ times the same interchange with opposite factors $e^{\pm u q Z}$ on its two outgoing lines, and the same scalar subtraction. For the direction from $x$ to $y$ the exponent coefficient is $q_{xy}=\theta(y-x)/2$ up to a common sign. Changing this common sign has no effect on the second derivative. These assertions follow by evaluating the operators on the four spin basis states. At zero twist trace the interchanges along time, placing cuts from the field expansion
+\[
+ e^{arX}=e^{-ar}\left(I+(e^{2ar}-1)\frac{I+X}{2}\right)
+\]
+on an interval of length $a$. Each cut inserts the rank-one projection on the positive eigenspace of $X$. Equivalently the reference law has independent Poisson interchanges of intensity $2z(x-y)\dd x\dd y$ for $x<y$ and Poisson cuts of intensity $2r\dd x$. Write $L$ for the number of loops without cuts. The trace identities are
+\begin{align}
+   Z_r&=e^{\bar z/2+r}\Ex\, 2^L,\label{eq:Z}\\
+   Q_r&=\E_r\left(\sum_{\text{cut paths }P} J_P^2+
+                   \sum_{\text{uncut loops }C}J_C^2\right).
+                                                       \label{eq:loop}
+\end{align}
+Here $\Ex$ refers to the reference law and $\E_r$ to its tilt by $2^L$. Each cut path starts at a cut and ends at the next cut on that loop. Its $J$ is the sum of all directed coefficients $q$ encountered on the path. The same definition applies to a loop without cuts. Indeed on an uncut loop the perturbed trace is $2\cosh(uJ)$ and between successive projections the matrix element is $\cosh(uJ)$. This also proves the positivity of $Q_0$. Under the tilt, the probability that there are no cuts is $e^{-r}Z_0/Z_r$, and these configurations supply the second term of \eqref{eq:bound}.
+
+We use a finite approximation to \eqref{eq:loop}. Take $n$ successive blocks on the time circle, represented by $t_i=i/n$ modulo one. For each distinct unordered pair $i,j$ give it one private slot in each of its two blocks, with any fixed order of slots within each block. Allow a switch between the two slots with probability
+\[
+   p_{ij}=\frac{w_{ij}}{1+w_{ij}},\qquad
+   w_{ij}=\frac{2z(t_i-t_j)}{n^2}.
+\]
+If present, the switch exchanges the two successors. Its directed coefficients from block $i$ to block $j$ and conversely are $q_{ij}=\theta(t_j-t_i)/2$ and $-q_{ij}$. Allow a cut at the start of each block with probability $1-e^{-2r/n}$. All choices are independent before tilting by $2^L$. The cut is on the gap immediately before the first slot of that block. Write $\E_{r,n}$ for the tilted expectation. The partition factors, probabilities of no uncut loops and the current expectations converge to their Poisson versions. Indeed all fixed degrees in the switch and cut counts give Riemann sums. Coincidences of integrated block indices have vanishing weight at fixed degree. The number of uncut loops is at most one plus the number of switches, and the sum of absolute currents is at most $2\|q\|_\infty$ times the number of switches. The reference counts have uniformly bounded exponential moments of every fixed order. These observations justify convergence including the stated weight and current factors.
+
+\section{The transport equation}
+
+Given a realization, retain all the cuts and the complete trajectories of the uncut loops. Call these loops passive. The remaining arcs are called active. An arc here is an interval between successive slots on the original circle, assigned to the slot at its end. At a switch location where at least one incoming arc is passive, the state of the switch is determined by the passive trajectories. At every other location the switch is free. Both outgoing arcs at a free location are active. Conditional on the retained data the free switches have the original independent probabilities conditioned on the absence of further uncut loops. This is because the tilt is constant once the complete passive collection has been specified.
+
+Use the active arcs as states. Let $\cC$ be the states immediately after cuts, and let $C$ be the diagonal matrix of their indicator. A transition from an incoming arc goes to its successor at the end slot, either continuing straight with coefficient zero or switching to the other line with the appropriate $q$. Let $P(u)$ be the matrix of transitions after multiplying each transition weight by $e^{u q}$ and averaging each free switch at its independent probability, without the acyclicity conditioning. At a fixed switch use its prescribed transition. The matrix $P(0)$ is doubly stochastic as it is an average of permutation matrices. Use
+\[
+       K(u)=P(u)(I-C),\qquad c=C\bm 1,\qquad
+       t(u)=(I-K(u))^{-1}P(u)c .
+\]
+Here and below an empty active set gives zero energy. On a nonempty active set the inverse exists near $u=0$. In fact one realization of the free switches has no additional uncut loop. Every state can therefore reach a cut with positive probability under $P(0)$, and $K(0)$ has spectral radius less than one. In particular $t(0)=\bm 1$.
+
+Put $h=t'(0)$, $\widetilde h=(I-C)h$. Thus
+\begin{equation}\label{eq:transport}
+        h=P'(0)\bm 1+K(0)h .
+\end{equation}
+For a free switch $e$ between two slots, let $x',y'$ be their two outgoing arcs in original order, and let $q_e$ be the coefficient from the first slot to the second. Define the nonnegative energy
+\begin{equation}\label{eq:energy}
+    \cE_n=\sum_{e\ \text{free}} 2p_e(1-p_e)
+            (q_e+\widetilde h_{y'}-\widetilde h_{x'})^2
+                   +\sum_{i\in\cC} h_i^2 .
+\end{equation}
+
+\begin{theorem}\label{th:rep}
+The full transverse twist variance is
+\begin{equation}\label{eq:rep}
+       Q_r=e^{-r}\frac{Z_0}{Z_r} Q_0
+                           +\lim_{n\to\infty}\E_{r,n}\cE_n .
+\end{equation}
+Conditional on the retained data, for every $i\in\cC$ the value $h_i$ is the expected current from arc $i$ to the next cut in the original law of the wiring on the active arcs.
+\end{theorem}
+
+\begin{lemma}\label{le:energy}
+The energy is $(c^\top t)''(0)$.
+\end{lemma}
+\begin{proof}
+Differentiate the equation $t=P((I-C)t+c)$ twice. Sum over incoming arcs and use that the column sums of $P(0)$ equal one. This gives
+\[
+   c^\top t''(0)=\sum_i\left[\sum_j P(0)_{ij}
+                    (q_{ij}+\widetilde h_j)^2-\widetilde h_i^2\right].
+\]
+Here the summation over $j$ means over transitions with their own directed coefficients. By \eqref{eq:transport} the mean inside the square in row $i$ is $h_i$. Thus the result is the sum of the row variances and the squared $h_i$ on the cut states. A fixed transition has zero variance. The two rows at every free switch give the first sum of \eqref{eq:energy}.
+\end{proof}
+
+\section{A determinant and the missing loop}
+
+Fix retained data admitting at least one wiring without additional closed loops. In this section $\Ex_*$ is the independent law of the free switches with the retained data fixed, before conditioning on no additional loop. For a free wiring $v$, let $L_v$ be its number of additional loops and let
+\[
+  d_v(u)=\prod_{\ell=1}^{L_v}(1-e^{u J_\ell}),\qquad
+  a_v(u)=\sum_{P} e^{u J_P},
+\]
+where $P$ ranges over the $k=|\cC|$ cut paths in that wiring. Write $d(u)=\det(I-K(u))$ and $\mu(u)=c^\top t(u)$.
+
+\begin{lemma}\label{le:det}
+Near zero
+\begin{equation}\label{eq:det}
+       d(u)=\Ex_* d_v(u),\qquad
+       d(u)\mu(u)=\Ex_* d_v(u)a_v(u).
+\end{equation}
+In particular $d(0)=\Pr_*(L_v=0)>0$. Moreover
+\begin{equation}\label{eq:missing}
+ d(0)\mu''(0)=
+    \Ex_*\left[\ind_{\{L_v=0\}}\sum_P J_P^2+
+                 2\ind_{\{L_v=1\}}J_1^2\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a fixed wiring, the determinant kills the cut paths and gives one factor $1-e^{uJ_\ell}$ per closed loop. More precisely the cut paths form transient blocks of determinant one in $I-K_v(u)$, while each directed cycle has that displayed determinant. For the second identity use the bordered determinant
+\[
+    \det\begin{pmatrix}
+                I-K(u)&-P(u)c\\ c^\top&0
+             \end{pmatrix}.
+\]
+At a fixed wiring every cut path contributes its transmission $e^{uJ_P}$, and the cycle blocks again factor. This is valid even if a cycle has identically zero current, by the block decomposition without an inverse on the cycle. At the averaged matrix the formula follows by taking the Schur complement.
+
+Both determinants are affine separately in each switch probability. Indeed the two-by-two change from no switch to a switch on its two outgoing arcs is
+\[
+           \begin{pmatrix}-1&e^{u q}\\ e^{-u q}&-1\end{pmatrix},
+\]
+of rank one. The change remains of rank at most one after the common multiplication of the affected columns for either determinant. Multilinearity therefore gives \eqref{eq:det} by successive averaging.
+
+The total current of all active trajectories, denoted by $\alpha$, is independent of $v$ since each free switch contributes opposite coefficients on its two lines. Thus $\sum_P J_P=\alpha$ when $L_v=0$, and $\sum_P J_P=\alpha-J_1$ when $L_v=1$. At $u=0$ all $a_v(0)=k$. Subtract $kd(u)$ from the second identity of \eqref{eq:det} and differentiate once to get $\mu'(0)=\alpha$. Differentiating twice gives
+\begin{align*}
+   d(0)\mu''(0)+2d'(0)\alpha
+     &=\Ex_*\left[\ind_{\{L_v=0\}}\sum_P J_P^2
+          -2\ind_{\{L_v=1\}} J_1(\alpha-J_1)\right].
+\end{align*}
+Since $d'(0)=-\Ex_*[\ind_{\{L_v=1\}}J_1]$, this proves \eqref{eq:missing}.
+
+Replacing $c^\top$ in the border by $e_i^\top$ gives the analogous formula for transmission from arc $i$, with no contribution if the arc belongs to a cycle. On a cycle the terminal column is zero there. When $L_v=1$ and the arc lies on that cycle the derivative of the numerator therefore omits its $-J_1$ term. Accordingly, for a general individual starting arc the first derivative of the quotient includes the correction
+\begin{equation}\label{eq:arc}
+ h_i=\Ex_*[J_{i\to\mathrm{cut}}\mid L_v=0]
+      +\frac{\Ex_*[\ind_{\{L_v=1,\ i\ \mathrm{on\ loop}\}}J_1]}{d(0)} .
+\end{equation}
+For starts immediately after cuts this correction is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rep}]
+Sum \eqref{eq:missing} over the retained data. To check the counting, a specified collection of $l$ passive trajectories fixes some switches as well as all cuts. Weight it by the reference probability of these fixed choices times $2^l$. Its probability before the common normalization is this weight times $d(0)$. By Lemma~\ref{le:energy} the left side thus gives the integrated energy. The first term on the right counts each realized graph once with all its uncut loops passive and pays exactly its squared currents on the cut paths.
+
+For the second term consider a realized graph with $L$ uncut loops and designate one of them. Retain the other $L-1$ loops. If the resulting retained data admit a wiring with no further uncut loop, the contribution on the right counts the squared current of the designated loop with the factor $2\cdot2^{L-1}=2^L$. If there is no such wiring this contribution is absent. When there are no cuts no nonempty set of active arcs admits an acyclic wiring. Thus those configurations contribute exactly the separate term in \eqref{eq:rep} in the limit.
+
+With at least one cut, the total contribution absent for this reason tends to zero. To see it first fix a bound on the number of realized switches and cuts. Outside a set of reference probability tending to zero the block indices of all their endpoints and cuts are separated cyclically by more than three blocks. Given one designated uncut loop, there is an entire block of slots strictly inside a gap on that loop and another entire block inside a gap of some cut path. The unused switch between these blocks is free after retaining just the other loops. Turning it on joins the designated loop to the cut path and creates no additional loop. All switch probabilities are strictly positive. This gives the required acyclic realization. Finally let the bound on the counts tend to infinity, using the uniform exponential moments in Section~2. This proves \eqref{eq:rep}. The conditional mean assertion follows from \eqref{eq:arc}.
+\end{proof}
+
+\section{The term with all arcs active}
+
+On the event of no uncut loop, all switches are free. There is at least one cut. We show that in this case
+\begin{equation}\label{eq:uniform}
+                   \cE_n=I+o(1)
+\end{equation}
+uniformly over the cut positions. Write $T_0$ for the straight successor matrix without switches, $K_0=T_0(I-C)$ and $b=P'(0)\bm 1$. On every block the sum of $b_i$ is zero, since the weights $p_{ij}$ are even in the lag and the $q_{ij}$ odd. Also $\|b\|_\infty=O(n^{-2})$. Hence $\phi=(I-K_0)^{-1}b$ is $O(1/n)$ in supremum norm, by summing along the straight circle up to the next cut. Only the initial partial block can contribute.
+
+For $K=K(0)$ the probability to continue straight up to a cut within $n(n-1)$ transitions is bounded below by a constant depending only on $\|z\|_\infty$, since every switch probability is $O(n^{-2})$. Thus $\|(I-K)^{-1}\|_{\infty\to\infty}=O(n^2)$. Also $\|K-K_0\|_{\infty\to\infty}=O(n^{-2})$. It follows that
+\[
+       h=\phi+(I-K)^{-1}(K-K_0)\phi,\qquad
+                    \|h\|_\infty=O(1/n).
+\]
+The at most $n$ cut terms in \eqref{eq:energy} now sum to $O(1/n)$. The switch terms are $\sum_e 2p_e(1-p_e)q_e^2+O(1/n)$, proving \eqref{eq:uniform} by the Riemann sum. Since all other terms are squares, it remains to identify the probability of no uncut loop.
+
+\section{The determinant with all cuts averaged}
+
+Let $D_n$ denote the probability of no uncut loop under the untilted finite reference law. The full matrix of straight successors on the $n(n-1)$ slots is $T_0$. For each available switch $e$ let $v_e$ be the difference of the two coordinate vectors of its slots. With
+\[
+ V_n=\big(\sqrt{p_e}\,v_e\big)_e,\qquad
+ R_n=T_0\,\operatorname{diag}(\lambda_j),
+ \quad
+ \lambda_j=\begin{cases}e^{-2r/n}&\text{at a block start},\\1&\text{otherwise},\end{cases}
+\]
+one has
+\begin{equation}\label{eq:D}
+ \begin{split}
+ D_n&=\det\big(I-(I-V_n V_n^\top)R_n\big)\\
+    &=(1-e^{-2r})\det(I+K_n),\qquad
+ K_n=V_n^\top R_n(I-R_n)^{-1}V_n .
+ \end{split}
+\end{equation}
+Indeed at zero twist the determinant is the indicator of no uncut loop. Each switch changes the transition by rank one, and the independent cut variables can then be averaged by multilinearity in columns. The second equality uses the cyclic determinant $\det(I-R_n)=1-e^{-2r}$ and the rectangular determinant identity.
+
+For $0<t<1$ put
+\[
+       g(t)=\frac{e^{-2rt}}{1-e^{-2r}},\qquad
+       g(0)=\frac1{e^{2r}-1},
+\]
+and extend periodically. Write $G f(x)=\int_\T g(y-x)f(y)\dd y$. On $\Delta=\{(x,y):0<x<y<1\}$ use Lebesgue measure, and define
+\[
+ H:L^2(\T)\longrightarrow L^2(\Delta),\qquad
+             Hf(x,y)=\sqrt{2z(x-y)}\,\big(f(x)-f(y)\big).
+\]
+Then $H^*H=2(\bar z I-z*)$, where $z*$ denotes convolution. The finite matrices $K_n$ converge in Hilbert--Schmidt norm after the step-function embedding to $K=HGH^*$. To check this, identify each coordinate $i<j$ with $n$ times the indicator of its mesh square in $\Delta$, setting the operator to zero on the orthogonal complement. The entries of $R_n(I-R_n)^{-1}$ are sums over strictly positive forward distances on the circle of slots, with factor $e^{-2r/n}$ per block start encountered. For distinct blocks $i,j$ this gives precisely $g(t_j-t_i)$, with the block start counted on arrival. The diagonal gives $g(0)$ and all entries are bounded uniformly in $n$. Thus the four terms in the embedded kernel obtained from the slot differences converge almost everywhere to the four terms of $HGH^*$, with a uniform bound, since $n\sqrt{p_{ij}}\to\sqrt{2z(x-y)}$ along converging distinct block times. The diagonal trace instead has the limit
+\begin{equation}\label{eq:trace}
+         \lim_n\Tr K_n
+            =\frac{2\bar z}{e^{2r}-1}
+                         -2\int_\T z(t)g(t)\dd t .
+\end{equation}
+
+For clarity, the regularized determinant
+$\det_2(I+K)=\prod_j(1+\lambda_j)e^{-\lambda_j}$ over nonzero eigenvalues is continuous in Hilbert--Schmidt norm \cite[Chapter 9]{SI}. In this application one can also see the convergence directly. The finite entire functions $\det(I+sK_n)e^{-s\Tr K_n}$ are bounded by $\exp(|s|^2\|K_n\|_{\HS}^2/2)$ by triangularization and $|1+w|\le e^{\operatorname{Re} w+|w|^2/2}$. Their logarithmic series near zero from degree two onward converge by the Hilbert--Schmidt convergence of the matrices. Analytic continuation by the normal family theorem gives convergence everywhere. The limiting series is obtained by cyclically moving $H^*$ in each trace and diagonalizing $GH^*H$ in Fourier modes. Its eigenvalues are
+\[
+       \lambda_k=\frac{2(\bar z-\wh z_k)}{2r-2\pi\ii k},
+                                      \qquad k\in\Z .
+\]
+The paired sum satisfies
+\begin{equation}\label{eq:pair}
+  \sum_{k\ge1}(\lambda_k+\lambda_{-k})
+          =\bar z\coth r - 2\int_\T z(t)g(t)\dd t .
+\end{equation}
+Indeed the symmetrized kernel $(g(t)+g(-t))/2$ has an absolutely summable Fourier series with value $\coth(r)/2$ at zero by continuous extension. The Fourier coefficient of $z$ at zero cancels in $\lambda_0=0$. Subtracting \eqref{eq:pair} from \eqref{eq:trace} leaves $-\bar z$. Consequently
+\[
+       \lim_n D_n=(1-e^{-2r})e^{-\bar z}
+               \prod_{k=1}^\infty |1+\lambda_k|^2 .
+\]
+The factors are $1+O(k^{-2})$ and positive. Dividing by the normalizing factor $\Ex\,2^L$ from \eqref{eq:Z} proves that the tilted probability of no uncut loop is \eqref{eq:pi}. This completes the proof of Theorem~\ref{th:lower} by \eqref{eq:rep} and \eqref{eq:uniform}.
+
+For example, at a constant $z=b$ the untilted probability simplifies to
+\[
+                  \frac r{r+b}(1-e^{-2(r+b)})
+\]
+by the hyperbolic sine product. The remaining issue for \eqref{eq:rep} concerns the configurations with at least one cut and at least one uncut loop. On these configurations the free switch set no longer fills the circle. The drift in \eqref{eq:transport} includes both the missing switches and the forced transitions along the retained trajectories.
+
+\begin{thebibliography}{9}\raggedright
+
+
+\bibitem{SI} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Mathematical Surveys and Monographs \textbf{120}, American Mathematical Society, 2005.
+\end{thebibliography}
+\end{document}

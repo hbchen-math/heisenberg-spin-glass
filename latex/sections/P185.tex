@@ -1,0 +1,599 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{I_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\checker}{\texttt{verify\_scalar\_fock}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\pair}[2]{[#1,#2]}
+\newcommand{\D}{\mathrm D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KK}{\mathbb B}
+\newcommand{\diam}{\operatorname{diam}}
+\title[The pressure and a field near mass one]{Convergence of the quantum Heisenberg pressure by a Gaussian field near mass one}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P185}\par\smallskip
+{\raggedright\Large\bfseries Convergence of the quantum Heisenberg pressure by a Gaussian field near mass one\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We deduce the thermodynamic limit at every positive inverse temperature from the tagged-site, size-selection and classical comparison inputs of the related sections. A Gaussian field at mass $1-\delta$ forces a positive definite jump of the moment path. Grouping the paths by their values just before the jump permits the exchange of their final segments. The resulting error in the score is $O(\delta)$, uniformly over the endpoints. Thermal derivatives in a finite-dimensional span of physical sources then give an $O(\delta)$ bound on the joint volume of sources and selected scores. A failure of convergence would give a fixed set of positive volume for every sufficiently small $\delta$. The proof allows complex thermal kernels and does not assume convergence of a quantum pressure at prescribed spin means. The limit has a one-spin representation with a minimizing path at its own endpoint. Uniqueness of the one-spin value among all stationary solutions is a separate question.
+\par\endgroup\smallskip
+
+
+\section{The limit and the additional field}\label{sec:intro}
+Let $\s=(\sigma^1,\sigma^2,\sigma^3)$ be the Pauli matrices, $g=\beta/4$, $\la=g^2$ and $a=\la/2$. For independent standard real Gaussians $G_{ij}$ put
+\begin{equation}
+ p_n(g):=\frac1n\E\log\Tr\exp\left(\frac g{\sqrt n}\sum_{i<j}G_{ij}\s_i\cdot\s_j\right).
+ \label{eq:model}
+\end{equation}
+The trace is ordinary. We give a deduction from the finite-system inputs specified below. In particular all statements referring to a selected pair are under those inputs.
+
+\begin{theorem}\label{thm:limit}
+For every $g>0$, $\lim_{n\to\infty}p_n(g)$ exists. Convergence is locally uniform in $g$. The same conclusion holds with any fixed physical pair source and bounded nondecreasing positive semidefinite Gaussian field covariance path in the convention of \eqref{eq:enriched} below.
+\end{theorem}
+
+We use the following real Hilbert space $\cH$ of matrix kernels on the unit circle. Its elements are square-integrable Hermitian $3\times3$ matrix functions with $C(1-t)=C(t)^{\mathsf T}$. For such kernels put
+\begin{equation*}
+ [C,L]:=\int_0^1\sum_{j,k} C^{jk}(t)L^{jk}(t)\dd t
+ \quad\text{and}\quad \ip C L:=[C,\overline L],
+\end{equation*}
+where the bar means complex conjugation. Thus $[C,C]=\|\Rea C\|^2-\|\Ima C\|^2$. Write $X:Y=\tr(XY)$ and $|X|^2=X:X$ for real symmetric matrices. Physical kernels are positive mixtures of finite mass of the modes
+\begin{equation}
+ M_{\omega,v}(t):=\frac{e^{\omega(1/2-t)}vv^*+e^{-\omega(1/2-t)}\overline v v^{\mathsf T}}{2\cosh(\omega/2)}
+ \qquad(\omega\ge0,\ v\in\mathbb C^3,\ |v|=1).
+ \label{eq:modes}
+\end{equation}
+Use the right limit at lag zero. The mass is the trace of the real part there.
+
+For a physical kernel $S$ add the ordered pair coefficient $\la S/2$ to every site. Thus each pair inserts Pauli marks $\sigma^j,\sigma^k$ at that site with weight $\la S^{jk}(t-u)\dd t\dd u/2$, summed over the axes. Integrate the times over the unit square, use decreasing time order with the exponent in \eqref{eq:model} and field $\sum_i h_i\cdot\s_i$ on the intervening gaps, and sum over counts with reciprocal factorial. Denote the resulting trace by $Z_n(\la S,h)$. For a nondecreasing positive semidefinite covariance path $b$ on $[0,1)$, bounded and right continuous with $b(0-)=0$, set
+\begin{equation}
+ p_n(g,S,b):=\frac1n\E_G \mathsf R_b^{(n)}\log Z_n(\la S,\cdot).
+ \label{eq:enriched}
+\end{equation}
+The backward log recursion uses independent field columns at the sites. At mass $u$ integrate the centered Gaussian increment of covariance $\Delta b(u)$ at each site by $f\mapsto u^{-1}\log\E e^{uf}$, with expectation at zero. Use step approximation as in \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. All covariance paths are extended constantly after one unless otherwise stated.
+
+For $n=1$ write $\phi_B(h):=\log Z_1(\la B,h)$, so differentiation of $\phi_B$ in $B$ already includes the factor $\la$. A trial consists of $C\in\cH$ with $\Rea C(0+)=I_3$ and a path $Q$ as for $b$, with $D:=Q(1-)$, $\tr D\le1$ and $C-D$ physical. A real symmetric matrix also denotes a constant kernel. Set
+\begin{align}
+ K&:=C+S,\qquad f:=\phi_{K-D},\qquad A:=b+\la Q,\nonumber\\
+ v&:=P_{g,S,b}(C,Q):=\mathsf R_A f-\tfrac a2\big([C,C]-\|Q\|^2\big),
+ \qquad \|Q\|^2:=\int_0^1 |Q(u)|^2\dd u .
+ \label{eq:score}
+\end{align}
+Along the forward transitions tilted by the recursion let $H_u$ be the field after all increments through $u$ and $m_u$ the gradient there of the remaining function. Thus each transition is weighted by $\exp(u(f_+-f_-))$ for its two remaining functions. Denote the terminal field by $H$ and put $\nu:=\law(\nabla f(H))$, a probability on the closed Euclidean unit ball $\KK\subset\R^3$.
+
+For a probability $\nu$ on $\KK$, $G_g(\nu,b)$ denotes the classical value of \textup{[\BookPlace{P136-s3}{P136}, Sections 3--4]} in Pauli units. At lists $(x_i)_{i\le n}$ of empirical laws tending to $\nu$, take the per-site expectation of the recursion $\mathsf R_b^{(n)}$ of
+\begin{equation*}
+ \max_{\pi}\left\{\frac g{\sqrt n}\sum_{i<j}G_{ij} x_{\pi(i)}\cdot x_{\pi(j)}+\sum_i h_i\cdot x_{\pi(i)}\right\}
+\end{equation*}
+over permutations $\pi$, and then the limit. For a payoff $f$ write $I_f(x):=\sup_h(h\cdot x-f(h))$.
+
+\begin{definition}\label{def:pair}
+For a finite field grid call a trial admissible for the comparison if
+\begin{align}
+ \D_K\mathsf R_A\phi_{K-D}[L]&=a[C,L]\qquad (L\in\cH),\label{eq:thermal}\\
+ Q(u)&=\E m_u m_u^{\mathsf T}\qquad(0\le u<1),\qquad D=\int xx^{\mathsf T}\nu(\mathrm d x),\label{eq:cuts}\\
+ G_g(\nu,b)-\nu(I_f)&=\mathsf R_A f-\tfrac a2\int_0^1(|D|^2-|Q(u)|^2)\dd u .
+ \label{eq:dual}
+\end{align}
+In \eqref{eq:thermal} the path and endpoint are held fixed. The moment equation includes the corresponding left limits.
+\end{definition}
+
+In particular \eqref{eq:dual} is an equality with an external field at \emph{all} its levels. It implies minimization of the path objective on its own endpoint slice by the weak duality proved in Section~\ref{sec:weak}. A physical external field need not be absorbed into either $Q$ or $C$ in this equality.
+
+\begin{corollary}\label{cor:one}
+For each $g>0$ there is an admissible pair at $S=b=0$ such that, writing $p(g)$ for the limit in Theorem~\ref{thm:limit},
+\begin{equation*}
+ p(g)=P_{g,0,0}(C,Q)\quad\text{and}\quad
+ \tfrac g2\left([C,C]-\|Q\|^2\right)\in\partial p(g).
+\end{equation*}
+The pair may be taken with the full tagged equations, all cut stabilities and the minimum on the half-line in \textup{[\BookPlace{P136-t1.1}{P136}, Definition 1.1]}. In particular at differentiability points the displayed slope is $p'(g)$.
+\end{corollary}
+
+\subsection{Inputs and the issue addressed here}
+We use the ordered word, synchronized tagged-site and two-site inputs in \textup{[\BookPlace{P183-s2}{P183}, Sections 2--4]} and \textup{[\BookPlace{P136-s1}{P136}, Sections 1--3]}, including their hypotheses on the perturbations and the vector overlap theorem. We use the uniform finite-size comparison with a prescribed list of spin means in \textup{[\BookPlace{P188-s2}{P188}, Section 2]} and \textup{[\BookPlace{P136-s3}{P136}, Section 3]}. For the limit of the \emph{classical} maximum we use \textup{[\BookPlace{P030-t1.1}{P030}, Theorem 1.1 and Sections 3--4]}, with the finite-alphabet constrained theorem of Chen, Ho and Issa there. We use the exact upper-support construction of \textup{[\BookPlace{P064-t1.1}{P064}, Theorem 1.1]}. Sections~\ref{sec:finite}--\ref{sec:weak} give the required modifications, including a fixed nonzero external field and complex physical sources. These are dependencies on the cited research proofs. We make no assumption about a thermodynamic limit for states of prescribed quantum means or uniqueness of the one-spin data.
+
+The comparison at fixed terminal law in \textup{[\BookPlace{O014-s8}{O014}, Section 8]} shows how to use weak duality when the two signs in $[C,C]$ differ. The changing endpoint there costs additional finite coordinates. Our use of a field jump near one permits the two paths to exchange their tails. No estimate on how close the two endpoints are is then required. In the final argument, $\delta$ tends to zero \emph{after} the field strength and the thermal source span have been fixed.
+
+\section{A selection at a fixed external field}\label{sec:finite}
+Write $p^-(g,S,b)$ and $p^+(g,S,b)$ for the lower and upper limits of \eqref{eq:enriched}.
+
+\begin{proposition}\label{prop:interval}
+Fix $g>0$, a finite physical sum $S$ in \eqref{eq:modes}, and a step path $b$ with finitely many positive definite jumps at masses below one. The zero path is included. Every
+\begin{equation}
+ \alpha\in(p^-(g,S,b),p^+(g,S,b))
+ \label{eq:gap}
+\end{equation}
+is the score of some pair in Definition~\ref{def:pair}.
+\end{proposition}
+
+\subsection{Complex physical modes in the finite-size comparison}
+The physical input to \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1]} is $(\la,\la S+b(1-),b)$. In particular the residual in that notation is $\la S$. The construction in \textup{[\BookPlace{P183-s2}{P183}, Section 2]} allows all the complex directions of \eqref{eq:modes}. In the finite approximation use auxiliary qubits of free exponents $\omega_l Z_{il}/2$ at site $i$ and the onsite exponent
+\begin{equation*}
+ B_i:=\sum_{j=1}^3 \sigma_i^j Y_i^j,\qquad
+ Y_i^j:=\sum_l\left((\Rea v_l^j)X_{il}-(\Ima v_l^j)Y_{il}\right)
+\end{equation*}
+with Pauli auxiliary marks $X_{il},Y_{il},Z_{il}$. The weights in $v_l$ include the coupling and the inverse square root of the multiplicity, with $\sum_l |v_l|^2\le M$ fixed. Divide by the free auxiliary trace. The pairing limit and uniform convergence of normalized log traces, also in field recursions, are those of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. For one or two tagged sites the finite bath travels with its site. The marked estimates there are uniform in the multiplicities. In particular the two fresh rows in \textup{[\BookPlace{P136-t2.1}{P136}, Lemma 2.1]} remain independent and their two tilted one-site recursions factor.
+
+Here is the extension of the finite-size residual estimate of \textup{[\BookPlace{P188-t2.2}{P188}, Lemma 2.2]}. In the free auxiliary state $\gamma$ each \emph{single} component $Y_i^j$ is a sum of independent centered symmetric signs with coefficients of sum of squares at most $M$. The terms for fixed $j$ commute. For some $\kappa>0$, integration of their scalar exponential bound against a centered Gaussian gives
+\begin{equation*}
+ \Tr\gamma \exp\left(\kappa\sum_i(Y_i^j)^2\right)\le C^n\qquad(j=1,2,3).
+\end{equation*}
+Apply the entropy variational principle and Golden--Thompson separately in the three directions, then average. For every state $\rho$,
+\begin{equation*}
+ \Ent(\rho\mid 2^{-n}I\otimes\gamma)
+ \ge \tfrac\kappa3\sum_{ij}\Tr\rho(Y_i^j)^2-Cn,\qquad
+ B_i^2\preceq3\sum_j (Y_i^j)^2 .
+\end{equation*}
+The last inequality follows by applying Cauchy--Schwarz to the three vectors $\sigma_i^j Y_i^j v$ for any vector $v$. Thus no joint commutation of the $Y_i^j$ is used.
+
+For clarity let $T_{n,\eta}(G,x)$ be the supremum per spin of
+\begin{equation*}
+ n\log2-\Ent(\rho\mid 2^{-n}I\otimes\gamma)+\sum_i\Tr\rho B_i+
+ \frac g{\sqrt n}\sum_{i<j}G_{ij}\sum_{l=1}^3 c_{ij}^{ll}
+\end{equation*}
+where $c_{ij}^{lk}:=\Tr\rho\,\sigma_i^l\sigma_j^k-x_i^l x_j^k$ for $i\ne j$ and $c_{ii}=0$. The constraints are $\Tr\rho\,\s_i=x_i$ and $|c|\le\eta n$. The product trial with free auxiliaries gives a nonnegative lower bound. The new entropy estimate, Cauchy--Schwarz and the Gram bound on the centered bonds give $\sum_{ij}\Tr\rho(Y_i^j)^2\le Cn(1+\|\mathsf J\|_{\op})$ at a maximizer, for $\mathsf J_{ij}=G_{ij}/\sqrt n$ off diagonal and zero on diagonal. Indeed the coupling term is bounded by $\sqrt{3n\sum_{ij}\Tr\rho(Y_i^j)^2}$ and the bond term by $Cgn\|\mathsf J\|_{\op}$. The upper bound on the objective holds at every state even without the cap.
+
+The rest of \textup{[\BookPlace{P188-t2.2}{P188}, Lemma 2.2, Steps 2--3]} uses each component separately. The replacement channel at site $i$ preserves the bath marginal. Its change in each mixed term is bounded using that $Y_i^j$ commutes with the original spin, together with the second moment just obtained. The bound on the change of $T_{n,\eta}$ is $C(1+\|\mathsf J\|_{\op})(n^{-1}\sum_i|x_i-y_i|)^{1/2}$. At fixed means the Gaussian Lipschitz constant is at most $C_g\eta/\sqrt n$ by the cap. Thus with $\mu_x$ the empirical law and $t_{n,\eta}(\mu_x):=\E T_{n,\eta}(G,x)$, the list net of mesh $\eta^2$ gives
+\begin{equation*}
+ \limsup_n\E\sup_x |T_{n,\eta}(G,x)-t_{n,\eta}(\mu_x)|\le C\eta\sqrt{\log(C/\eta)}.
+\end{equation*}
+All bounds hold before taking the auxiliary limit. In particular the finite-size term cancels in comparisons at the same size and with the same bath realization, as in \textup{[\BookPlace{P188-s2}{P188}, Section 2, proof of Proposition 2.1, Step 2]}.
+
+\subsection{The upper support in size}
+We spell out the simultaneous use of the selection and the classical comparison. Fix $\alpha$ in \eqref{eq:gap} and choose intervals $[m_j,k_j]$ tending to infinity with both endpoint pressures below $\alpha-\eta_0$ and an interior pressure above $\alpha+\eta_0$, for some $\eta_0>0$. On these intervals maximize $n(p_n(g,S,b)-\alpha)$ at $N_j$. The change of this expression in one step is bounded by a fixed constant $L$, by the free-site and variance estimates of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. These bounds apply also with the fixed bath and fields, since the free-site cost includes just their bounded one-site value. Hence $N_j-m_j\ge\eta_0 m_j/L$ and $k_j-N_j\ge\eta_0 k_j/L$. Extract the limiting logarithmic size profiles centered at $N_j$. With $S,g$ fixed, denote the profile at fields $b'$ by $F(\tau,b')$. Work on countably many finite grids containing the jumps of $b$, the root and successively dense extra levels. The compactness and uniformity in the amplitudes on each such grid follow from \textup{[\BookPlace{P183-t1.1}{P183}, Theorem 1.1 and Section 2]}. In particular $e^\tau(F(\tau,b)-\alpha)\le F(0,b)-\alpha$ near zero. Thus $d:=\alpha-F(0,b)$ is an upper supporting slope in size.
+
+For $l>0$ use the envelope
+\begin{equation}
+ \begin{split}
+ \gamma_l&:=l+2\sup_{0<|\tau|\le l}
+ \frac{(F(\tau,b)-F(0,b)-d\tau)_+}{|\tau|},\\
+ H_l(b')&:=\max_{|\tau|\le l}\{F(\tau,b')-\chi_l(\tau)\},
+ \qquad \chi_l(\tau):=d\tau+\gamma_l|\tau|.
+ \end{split}
+ \label{eq:envelope}
+\end{equation}
+It is convex in the increment amplitudes and $\lim_{l\downarrow0}\gamma_l=0$. At $b$ the loss on the annulus $l/2\le|\tau|\le l$ is at least $\gamma_l l/4$. Hence sufficiently small changes of all fields preserve interior maximization. The uniform field change bound here is $C\sum_i|\Delta B_i|$ for changes of the increment matrices, by \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. It applies to perturbations at the original positive jumps as well.
+
+At positive definite perturbed increments $B_i'$ on a fixed grid, use the good-parameter maximum of \textup{[\BookPlace{P064-t1.1}{P064}, Theorem 1.1, Steps 1--2]} with the penalty $\chi_l$. It yields a size $\tau_*$ maximizing \eqref{eq:envelope} at $b'$ and a tagged pair $(C',Q')$, before the later removal of the probe increments, such that
+\begin{equation}
+ \left|P_{g,S,b'}(C',Q')-F(\tau_*,b')-d\right|\le\gamma_l .
+ \label{eq:margin}
+\end{equation}
+Here the pair satisfies the two tagged equations \eqref{eq:thermal}--\eqref{eq:cuts} with the indicated inputs. To verify the fixed-input change, the test-parameter barrier and the size penalty are independent of the bath and fixed fields. At the common good point of the cube of radius $n^{-2/3}$, the normalized maximum loss is $O_{\rm list}(n^{-4/3})$ by convexity in those test parameters and the bounded second derivatives of the barrier at fixed list. Both neighboring sizes can be tested there. After multiplication by the neighboring sizes the errors are $O_{\rm list}(n^{-1/3})$. The estimates of the common tagged increment from \textup{[\BookPlace{P183-s3}{P183}, Sections 3--4]} thus give the two bounds $\pm\gamma_l$ on its difference from the base per-spin pressure plus $d$ in the limit. The extra two-site good conditions are those of \textup{[\BookPlace{P136-t2.1}{P136}, Lemma 2.1]}, with the unchanged local bath as above. This gives \eqref{eq:margin} at the same selection as the tagged equations. The lower supports in the amplitudes pass to $H_l$ by maximizing at $\tau_*$. In particular where $H_l$ is differentiable the derivative for adding $Y$ to $B_i'$ and subtracting it from $B_j'$ at masses $u_i<u_j$ is
+\begin{equation}
+ -\tfrac12\int_{u_i}^{u_j}Y:Q'(v)\dd v .
+ \label{eq:transfer}
+\end{equation}
+Indeed the two thermal terms cancel in the increment formula of \textup{[\BookPlace{P183-s2}{P183}, Section 2]}.
+
+At any grid cut $u_m$ let $\nu'_m$ be the law of the corresponding gradient under this same selection. By the finite-size comparison of \textup{[\BookPlace{P136-t3.1}{P136}, Proposition 3.1]}, with the residual estimate above, we have
+\begin{equation}
+ H_l(b'')-H_l(b')\ge G_g(\nu'_m,b'')-G_g(\nu'_m,b')-C_k\sum_{i>m}\sqrt{\tr B_i'} .
+ \label{eq:contact}
+\end{equation}
+In this notation $k+1$ is the number of levels. Indeed the first inequality tests the maximizing permutation of a list converging to $\nu'_m$ in the quantum variational formula at $b''$. The reverse estimate at $b'$ uses the equal mixture of the sampled lines sharing their prefix through $u_m$ and separating in the following band. By \textup{[\BookPlace{P136-t2.1}{P136}, Lemma 2.1 and Proposition 3.1, Step 1]}, their spin means approach $\nu'_m$ and their squared connected covariance divided by $n^2$ tends to zero in the indicated successive limits. Keep the source qubits in the state and trace out only the vanishing tests. Relative entropy against the free auxiliary state replaces spin entropy in the leaf comparison, as in \textup{[\BookPlace{P188-s2}{P188}, Section 2, proof of Proposition 2.1, Step 2]}. The fields before and at $u_m$ agree on the lines, so the field loss in the mixture uses only the displayed sum. The entropy chain rule for the conditioning has vanishing cost per site at fixed grid and fixed replica count. Subtracting the two estimates cancels $t_{n,\eta}$ at the same sizes. After letting $\eta$ decrease to zero, subtract the fixed size penalty on the maximizing slice. The competitor at $b''$ may use that slice, giving the direction in \eqref{eq:contact}. Both classical values in \eqref{eq:contact} still contain all their field increments.
+
+\subsection{Keeping the fixed increments in the transfer}
+Let $B_j:=\Delta b(u_j)$, where $0=u_0<\cdots<u_k<1$ include all original masses. Use \eqref{eq:contact} only at indices $m$ such that $B_j=0$ for all $j>m$. As in \textup{[\BookPlace{P136-s5}{P136}, Section 5]} put $\rho_{j+1}=\rho_j^6$, with $\rho_0$ sufficiently small. Independently in each symmetric matrix coordinate cube of diameter $c\rho_j$ choose a uniform amplitude $U'_j$ centered at $B_j^{1/2}$ if $B_j\ne0$ and at $\rho_j\Id$ otherwise. Set $B'_j=(U'_j)^2$. For small $c$ and small $\rho_0$ all amplitudes are bounded below by $\rho_j\Id/2$. At fixed $k,l$ choose the scale small enough for all maximizing slices to be interior. This choice accounts for the $O_k(\rho_0)$ change in the original positive increments.
+
+In any coordinate of $U'_j$ the expected difference between the forward and backward secant slopes of $H_l$, at distance $h_j:=\rho_j^3$, is at most $C_k h_j/\rho_j$. This follows by integrating along the coordinate and using the local Lipschitz bound and convexity in amplitudes. Choose a point of differentiability with all differences at most $C_k\rho_0^{-1/2}h_j/\rho_j$, by Markov's inequality. The function $G_g(\nu'_m,\cdot)$ is convex in the amplitudes and differentiable at this positive grid by \textup{[\BookPlace{P136-t4.1}{P136}, Lemma 4.1]}. At the selected point compare its lower supporting plane with \eqref{eq:contact} in both coordinate directions for $j\le m$, holding $\nu'_m$ fixed. The error in the respective amplitude derivatives is bounded by
+\begin{equation*}
+ C_k\left(\rho_0^{-1/2}h_j/\rho_j+h_j^{-1}\rho_m^6\right)
+\end{equation*}
+because only probes occur after $u_m$. The inverse of $V\mapsto U'_jV+VU'_j$ on symmetric matrices has norm at most $1/\rho_j$. Thus the errors in covariance derivatives for $j\le m$ are at most $C_k(\rho_0^{-1/2}\rho_j+\rho_j^2)$. This applies also at every original jump of $b$.
+
+For a finite law $\mu$ on $\KK$ put $D_\mu:=\int xx^{\mathsf T}\mu(\mathrm d x)$. Use the classical notation with $\Lambda>2$ the soft parameter,
+\begin{align*}
+ \cL_{\mu,\Lambda}(A)
+ &:=\inf_h\left\{\RR_A\!\left(z\mapsto
+  \Lambda^{-1}\log\int e^{\Lambda(z\cdot x+h(x))}\mu(\mathrm d x)\right)-\mu(h)\right\},\\
+ \cJ_{\mu,\Lambda}(r;b')
+ &:=\cL_{\mu,\Lambda}(b'+\la r)
+ -\tfrac a2\int_0^\Lambda (|D_\mu|^2-|r(u)|^2)\dd u .
+\end{align*}
+Here $h$ ranges over arbitrary functions on the finite support. The nondecreasing positive semidefinite path $r$ reaches $D_\mu$ at or before $\Lambda$. The same log recursion uses masses up to $\Lambda$. The classical input \textup{[\BookPlace{P030-t1.1}{P030}, Theorem 1.1]} in the units of \textup{[\BookPlace{P136-t4.1}{P136}, Lemma 4.1]} gives
+\begin{equation}
+ G_g(\mu,b')-\Lambda^{-1}\log|\supp\mu|\le
+ \inf_r\cJ_{\mu,\Lambda}(r;b')\le G_g(\mu,b').
+ \label{eq:soft}
+\end{equation}
+
+Take grids with vanishing mesh including the final interval to one, and $l\downarrow0$. At each grid choose $\rho_0$ so small that the covariance errors above vanish uniformly over the needed indices as $k\to\infty$. Also require $G_g(\mu,b')-G_g(\mu,b)\to0$ uniformly in $\mu$, possible by the fixed-grid amplitude continuity of \textup{[\BookPlace{P030-s4}{P030}, Section 4]}. The transfer formula \eqref{eq:transfer} and \textup{[\BookPlace{P136-t4.1}{P136}, Lemma 4.1]} then give finite laws $\mu_{k,m}$, parameters $\Lambda_{k,m}\to\infty$ and step paths $r_{k,m}$ such that, omitting the subscripts on this triple,
+\begin{align}
+ W_2(\mu,\nu'_m)+\Lambda^{-1}\log|\supp\mu|&\longrightarrow0,\nonumber\\
+ \cJ_{\mu,\Lambda}(r;b')-G_g(\nu'_m,b')&\longrightarrow0,\nonumber\\
+ \max_{i<j\le m}\left|\int_{u_i}^{u_j}(r-Q')\dd u\right|&\longrightarrow0.
+ \label{eq:agree}
+\end{align}
+Here $W_2$ is quadratic Wasserstein distance. At each $k$ these approximations are made after the quantum selection, for finitely many $m$.
+
+\subsection{Limiting cut and calibration}
+Extract along the grids so that $C'\to C$ in $\cH$, $Q'\to Q$ in $L^1$ and at continuity points, and $Q'(1-)\to D'\succeq D:=Q(1-)$. This uses compactness of physical kernels of bounded mass by compactifying the frequency line with a zero kernel at infinity, and Helly selection of bounded monotone paths. The kernels $C-D'$ and $C-D$ are physical. The possible extra jump $\la(D'-D)$ at mass one is absorbed into the terminal kernel. Indeed Gaussian averaging of the trace at this jump adds the constant pair kernel by Wick pairing, also in the presence of fixed thermal marks. This replaces $C+S-D'$ by $C+S-D$ in the remaining log recursion. The fixed $b$ has no increment at one. The limiting tagged equations are \eqref{eq:thermal}--\eqref{eq:cuts} and $\Rea C(0+)=\Id$ follows by the Pauli anticommutator in \eqref{eq:thermal}. At the end take the limit of the cut equation from below. By \eqref{eq:margin}, the score tends to $F(0,b)+d=\alpha$.
+
+For these passages one may use the mass rounding proof of \textup{[\BookPlace{P136-s5}{P136}, Section 5]}. At every continuity cut $v\in(0,1)$ of $Q,b$, the laws $\nu'_m$ with $u_m\to v$ converge to $\law(m_v)$. Indeed use the moving cut as a partition boundary and choose all other interior boundaries among continuity points. At fixed mesh one has convergence of the grouped covariance increments and their square roots. Gaussian averages, marked derivatives and tilted gradients then converge by linear growth of log traces and bounded normalized marks. The last jump is absorbed as stated above. The approximation error tends to zero uniformly by \textup{[\BookPlace{P183-s2}{P183}, Section 2]}. The same argument gives the equations at all cuts by right continuity. The additional finite $b$ enters only in the grouped covariances and $S$ in the terminal kernel.
+
+Choose continuity cuts $v_i\uparrow1$ past all original masses of $b$, and at each one a sufficiently late grid and $u_m$ close enough to obtain convergence of the chosen laws to $\nu=\law(\nabla f(H))$. This uses convergence in mean square of the conditional gradients to the terminal gradient. Write $b_i,\mu_i,\Lambda_i,r_i$ for the chosen perturbed fields and classical data. Then by \eqref{eq:agree},
+\begin{equation*}
+ \mu_i\to\nu,\qquad D_i:=D_{\mu_i}\to D,\qquad
+ \cJ_{\mu_i,\Lambda_i}(r_i;b_i)\to G_g(\nu,b).
+\end{equation*}
+Integrals of $r_i$ on every compact subinterval of $(0,1)$ converge to those of $Q$ by the transfers in \eqref{eq:agree} and boundedness. Hence $r_i\to Q$ in $L^1(0,1)$ by Helly compactness, and $r_i(u)\to D$ for $u>1$ by monotonicity and the upper bound $D_i$.
+
+Write $\cL_{\mu}$ for the infimum defining $\cL_{\mu,\Lambda}$ with the soft terminal payoff replaced by $\max_{x\in\supp\mu}(z\cdot x+h(x))$. The change costs at most $\Lambda^{-1}\log|\supp\mu|$ by shifting $h(x)$ by $-\Lambda^{-1}\log\mu(\{x\})$ in the soft infimum. Stop $r_i$ just after the increments at two, writing $r_i^-$ for the result and $D_i^-:=r_i(2)$. In every later average, testing with the same fixed spin $x$ and then maximizing adds at least the affine tilt $a u\,\Delta r_i(u):xx^{\mathsf T}$. Absorbing the tilts in the infimum gives
+\begin{equation*}
+ \cL_{\mu_i}(b_i+\la r_i)\ge\cL_{\mu_i}(b_i+\la r_i^-)
+ +a\sum_{u>2}u\,\Delta r_i(u):D_i .
+\end{equation*}
+All increments of $b_i$ are retained before two. The penalty lost on stopping, including the change of endpoint even before two, is
+\begin{equation*}
+ \tfrac a2\sum_{u>2}u\,\Delta r_i(u):(r_i(u)+r_i(u-))
+ \le a\sum_{u>2}u\,\Delta r_i(u):D_i .
+\end{equation*}
+Consequently with $A_i:=b_i+\la r_i^-$,
+\begin{equation}
+ G_g(\nu,b)\ge\liminf_i\left(\cL_{\mu_i}(A_i)
+ -\tfrac a2\int_0^2(|D_i^-|^2-|r_i^-(u)|^2)\dd u\right).
+ \label{eq:stopped}
+\end{equation}
+
+Let $Z_i$ be the terminal field for $A_i$ under the tilt of $f$. The bounded-horizon approximation of \textup{[\BookPlace{P136-s6}{P136}, Section 6]} gives $Z_i\Rightarrow H$ with uniformly bounded second moments and $\RR_{A_i}f\to\RR_A f$ since $D_i^-\to D$. Couple $X_i:=\nabla f(Z_i)$ to $Y_i$ of law $\mu_i$ with $\E|X_i-Y_i|^2\to0$. This is possible since both laws converge to $\nu$ on a compact ball. The log recursion is convex in the terminal payoff and its derivative at $f$ is expectation under the tilted transitions. For every $h$ we get
+\begin{align*}
+ \RR_{A_i}\max_{y\in\supp\mu_i}(z\cdot y+h(y))-\mu_i(h)
+ &\ge\RR_{A_i}f+\E\big(Z_i\cdot Y_i-f(Z_i)\big)\\
+ &\longrightarrow\RR_A f+\nu(I_f).
+\end{align*}
+The lower bound is independent of $h$, and the convergence uses Cauchy--Schwarz and the Fenchel equality at $\nabla f(H)$. Thus \eqref{eq:stopped} gives the greater-than-or-equal direction in \eqref{eq:dual}. The reverse follows from Lemma~\ref{lem:weak} below at $\Phi=f$ and $r=Q$. This completes the proof of Proposition~\ref{prop:interval}.
+
+\section{Weak duality at all the field levels}\label{sec:weak}
+For a Lipschitz function $\Phi$ differing from $|\cdot|$ by a bounded amount set
+\begin{equation*}
+ l_\Phi(x):=\inf_z(\Phi(z)-z\cdot x),\qquad x\in\KK .
+\end{equation*}
+This is bounded on $\KK$. In particular $l_f=-I_f$.
+
+\begin{lemma}\label{lem:weak}
+For any probability $\nu$ on $\KK$, let $D:=D_\nu$. For every bounded positive semidefinite nondecreasing path $r$ reaching $D$ at a finite horizon $T\ge1$ and constant thereafter, and every step field $b$ as in \eqref{eq:enriched},
+\begin{equation}
+ \RR_{b+\la r}\Phi-\tfrac a2\int_0^T(|D|^2-|r(u)|^2)\dd u
+ \ge G_g(\nu,b)+\nu(l_\Phi).
+ \label{eq:weak}
+\end{equation}
+The function $\Phi$ need not be convex.
+\end{lemma}
+
+\begin{proof}
+Take $h_M(x):=\min_{|z|\le M}(\Phi(z)-z\cdot x)$, a continuous function decreasing to $l_\Phi$. Then $\Phi_M(z):=\max_{x\in\KK}(z\cdot x+h_M(x))$ is one-Lipschitz and bounded above by $\Phi(z)$ for $|z|\le M$. The differences $\Phi_M(z)-|z|$ are uniformly bounded. Approximate $\nu$ by finite laws $\nu_j$. Write $r=D^{1/2}r_0D^{1/2}$ with $0\preceq r_0\uparrow\preceq\Id$ and $r_0(T)=\Id$ by inverting on the range and adding the complementary projection at $T$. Use $D_{\nu_j}^{1/2}r_0D_{\nu_j}^{1/2}$ in \eqref{eq:soft}, with tilt $h_M$ and parameter beyond $T$ tending to infinity faster than $\log|\supp\nu_j|$. The terminal soft payoff is at most $\Phi_M$. Taking the limit gives \eqref{eq:weak} with $\Phi_M$ on the left and $h_M$ in place of $l_\Phi$ on the right. Fixed-horizon continuity at $\Phi_M$ follows by uniform smoothing and the mass rounding estimates in \textup{[\BookPlace{P136-s6}{P136}, Section 6]}.
+
+Finally $\Phi_M\le\Phi+C\one_{\{|z|>M\}}$. The excess in the recursion tends to zero by interpolation between $\Phi$ and $\Phi_M$ and the uniform second moment of the tilted terminal field. For a direct bound valid also for the Lipschitz interpolations, in each increment of covariance $J$ the tilted conditional exponential moment of $v\cdot Z$ is at most
+\begin{equation}
+ \exp\left(\tfrac12 v^{\mathsf T}Jv+T L|Jv|\right)
+ \label{eq:drift}
+\end{equation}
+by shifting the Gaussian, where $L$ bounds the Lipschitz constants. The remaining functions have the same bound. Iterate using the bounded total trace, then pass by approximation. Bounded convergence on $\KK$ proves the claim.
+\end{proof}
+
+\section{A positive jump and thermal estimates}\label{sec:bounds}
+Fix $g>0$. In this and the next section work with an upper bound on the mass of $S$ and on $\tr b(1-)$. Constants may depend on these bounds and $g$. In particular $K-D$ has mass bounded by the source bound plus three. All fields below are real.
+
+\begin{lemma}\label{lem:bounds}
+For every bounded range of physical kernels $B$ as measured by their mass,
+\begin{equation}
+ \|\nabla\phi_B\|_\infty\le1,\qquad
+ \nabla^2\phi_B(h)\succeq c e^{-C|h|}\Id .
+ \label{eq:hess}
+\end{equation}
+There are uniform bounds on field derivatives of each fixed positive order. Define
+\begin{equation}
+ m(L):=\sup_{B,h}\left(
+ |\D_B\phi_B(h)[L]|+
+ |\nabla\D_B\phi_B(h)[L]|+
+ \sup_{\|J\|\le1}|\D_B^2\phi_B(h)[L,J]|\right)
+ \label{eq:modulus}
+\end{equation}
+on this same physical range. Then $m(L)\le C\|L\|$. For every $\zeta>0$ there is a finite-dimensional real span $E$ of modes \eqref{eq:modes}, closed under conjugation, such that for its orthogonal projection $\PP$ in $\cH$,
+\begin{equation}
+ m(L)\le \zeta\|L\|+C\|\PP L\|.
+ \label{eq:high}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We recall the estimates of \textup{[\BookPlace{O014-s8.2}{O014}, Section 8.2]} with Pauli marks. The gradient is a spin mean. Normalized traces with fixed Pauli marks have modulus at most one, and derivatives of log traces are sums of products of such traces integrated against the inserted directions. This proves the stated upper bounds. A signed direction $L\in\cH$ can be inserted by expanding the trace around a physical kernel. At coefficient $t^j$ the ratio to the base trace is bounded by $(C\|L\|)^j/j!$ by the normalized mark bound. The ratio is real for real $t$ by taking the adjoint and reversing times, using $\overline{L(1-u)}=L(u)$. In particular it is strictly positive on a uniform neighborhood of zero for $\|L\|\le1$. The same expansion is valid with any fixed additional marks.
+
+For a unit vector $v$ use spin eigenvectors of $v\cdot\s$ and the product eigenbasis of the free auxiliary exponents. The coupling has zero diagonal there. By Jensen on each diagonal entry of the exponential, the trace compressed to either spin eigenline, divided by the free auxiliary partition function, is at least $e^{-|h|}$. The full trace is at most $Ce^{|h|}$ by the pair expansion. Both probabilities are therefore at least $ce^{-2|h|}$, giving the same lower bound up to constants for the equal-time variance. The connected two-point function of $v\cdot\s$ is nonnegative at every separation by the spectral representation in the finite auxiliary systems with centered marks. At separation $s$ it differs from the equal-time variance by at most $C(1+|h|)s$. Indeed in each term of order $j$ of the pair series moving the second mark crosses an endpoint on a set of volume at most $2js$. Elsewhere differentiation of the two adjacent free propagators costs at most $2|h|$ in the product-of-norms majorant. Divide by the trace, at least $2\cosh|h|$, and sum the majorants $C^j/j!$ using the mass bound. Integrating the connected function on an interval of length $ce^{-2|h|}/(1+|h|)$ proves the second assertion of \eqref{eq:hess}.
+
+For \eqref{eq:high}, normalized trace functions of at most four marked times are relatively compact in $L^2$ on the time cube, uniformly in all fields and physical kernels in the stated range. In a finite auxiliary system the normalized trace is a product trace with powers of the density matrix in the gaps. Complex variation of a time preserves the unit modulus bound by Schatten H\"older as long as all real gap lengths stay positive. Cauchy's formula bounds derivatives uniformly on every region separated from coincident times and the boundary. Pass to the physical limit at real times, then discard the regions of small volume by the unit bound. This gives relative compactness. Products on disjoint sets of times have the same property. Replace paired times by their difference and starting point modulo one, integrate out the starting points and any single mark times, and symmetrize. These are continuous operations in $L^2$. The representing functions of the linear forms in \eqref{eq:modulus} and the Hilbert--Schmidt kernels of the bilinear forms thus range over relatively compact sets.
+
+The real span of \eqref{eq:modes} is dense in $\cH$. Real polarizations give every symmetric direction times the even hyperbolic cosine, and polarization with a relative imaginary phase and subtraction of its conjugate gives the imaginary antisymmetric directions times the odd hyperbolic sine. Varying $\omega$ spans densely the even and odd functions respectively by differentiation at zero and polynomial density. Take increasing finite spans including all conjugates and with dense union. Projecting in the first variable of the representing functions converges uniformly on the compact closures just obtained. Cauchy--Schwarz proves \eqref{eq:high}.
+\end{proof}
+
+\begin{lemma}\label{lem:jump}
+Suppose $b$ has a jump $\eps\Id$ at some $\theta\in(0,1)$, where $\eps>0$. There is $\kappa>0$, independent of $\theta$, such that every pair satisfying \eqref{eq:cuts} obeys
+\begin{equation}
+ Q(\theta)-Q(\theta-)\succeq\kappa\Id .
+ \label{eq:jump}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $J:=\eps\Id+\la(Q(\theta)-Q(\theta-))$, so $J\succeq\eps\Id$. At the jump, conditionally on the earlier field $H_-$, the increment $Z$ has law proportional to $e^{\theta F_+(H_-+Z)}$ times the Gaussian of covariance $J$, with $F_+$ the remaining function. Write $m_+:=\nabla F_+(H_-+Z)$ and $L_+:=\nabla^2 F_+(H_-+Z)$. The earlier gradient $m_-$ is the conditional expectation of $m_+$. The Hessian recursion is conditional expectation of the later Hessian plus the mass times the conditional covariance of the later gradient. In particular
+\begin{equation*}
+ \E L_+\succeq \E\nabla^2 f(H)\succeq c\Id
+\end{equation*}
+by \eqref{eq:hess} and \eqref{eq:drift}. The formulas hold at arbitrary paths by step approximation retaining both sides of the jump.
+
+For every unit $v$, integration by parts in $Z$ gives
+\begin{equation*}
+ \E\left[(v\cdot(m_+-m_-))\big(v\cdot(J^{-1}Z-\theta m_+)\big)\right]
+ =\E[v^{\mathsf T} L_+v]\ge c .
+\end{equation*}
+The second factor has bounded second moment depending on $\eps$ by \eqref{eq:drift}, bounded total covariance and the gradient bound. The first factor has second moment $v^{\mathsf T}(Q(\theta)-Q(\theta-))v$ by \eqref{eq:cuts}. Apply Cauchy--Schwarz.
+\end{proof}
+
+Write
+\begin{equation*}
+ R(K,q):=\RR_{b+\la q}\phi_{K-q(1-)} .
+\end{equation*}
+For this notation allow any bounded nondecreasing positive semidefinite $q$ with $\tr q(1-)\le1$ and $K-q(1-)$ physical in our fixed range. A derivative in $K$ is taken at fixed $q$ and includes all the tilts.
+
+\begin{lemma}\label{lem:segment}
+Let $(K_t,q_t)=(K_0+tL,q_0+tk)$ join two such points, for $0\le t\le1$. Then
+\begin{align}
+ \left|R(K_1,q_1)-R(K_0,q_0)-\D_K R(K_0,q_0)[L]\right|
+ &\le C\left(m(L)\|L\|+\|k\|_{L^1}\right),\label{eq:segment}\\
+ \left|(\D_K R(K_1,q_1)-\D_K R(K_0,q_0))[J]\right|
+ &\le C\left(m(L)+\|k\|_{L^1}\right)\|J\|.
+ \label{eq:segment1}
+\end{align}
+There is no error term involving $|q_1(1-)-q_0(1-)|$.
+\end{lemma}
+
+\begin{proof}
+First take common finite grids. Along the segment put $F=\phi_{K_t-q_t(1-)}$ and write $M_u=\E m_um_u^{\mathsf T}$ for the actual conditional moment of this recursion. It need not equal $q_t$. Gaussian differentiation gives \textup{[\BookPlace{P183-s2}{P183}, Section 2]}
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dt}R(K_t,q_t)
+ =\D_K R(K_t,q_t)[L]-a\int_0^1 M_u:k(u)\dd u .
+ \label{eq:compensated}
+\end{equation}
+Indeed variation of the increment at $u$ contributes $a\,\Delta k(u):\E(\nabla^2 F_u+m_um_u^{\mathsf T}u)$ with $F_u$ the remaining function. By the Hessian recursion the matrix in this expectation averages to
+\begin{equation*}
+ \E\left(\nabla^2 F(H)+\nabla F(H)\nabla F(H)^{\mathsf T}\right)
+ -\int_u^1 M_v\dd v .
+\end{equation*}
+The first term cancels the terminal variation $-k(1-)$ because insertion of a constant pair equals the second ordinary field derivative of the trace times $a$. Summation proves \eqref{eq:compensated}. At singular covariances the same formula follows by Gaussian convolution with a vanishing positive covariance. It remains valid after a small signed addition $sJ$ to $K_t$ by the marked expansion in Lemma~\ref{lem:bounds}, the constant pair identity and the same Gaussian differentiation. This addition is used only to differentiate at $s=0$.
+
+For clarity, let $N_{u,J}$ be the conditional mean of the terminal derivative $\D_B\phi_{K_t-q_t(1-)}[J]$ through $u$. It is a martingale, and $\D_KR[J]$ is its initial expectation. The derivative of the log density of the full tilted walk in this direction is
+\begin{equation*}
+ \sum_u u\,(N_{u,J}-N_{u-,J}).
+\end{equation*}
+By orthogonality of martingale differences its $L^2$ norm is at most $m(J)$. Conditionally from any cut the same bound applies to the future transitions. Hence the derivative of $m_u$, as a function of its fixed prefix, is bounded by $2m(J)$ using the terminal mixed derivative and the conditional density derivative. It follows that $|\D_K M_u[J]|\le C\|J\|$. Similarly,
+\begin{equation*}
+ |\D_K^2 R[L,J]|\le m(L)\|J\|+m(L)m(J)
+\end{equation*}
+by differentiating the terminal derivative in $L$ and its tilted expectation. The constants are independent of the grid. Differentiate \eqref{eq:compensated} after the addition $sJ$ and integrate in $t$ to obtain \eqref{eq:segment1}. Use \eqref{eq:segment1} on subsegments with $J=L$ and $|M_u|\le1$ in \eqref{eq:compensated} to obtain \eqref{eq:segment}, absorbing the bounded $\|L\|$ in the second term. All kernels on the segment are in the physical range by convexity. Finally approximate each path by steps with its own endpoint preserved. The values and fixed marked derivatives converge by \textup{[\BookPlace{P183-s2}{P183}, Section 2]}, and the right sides converge by $L^1$ approximation.
+\end{proof}
+
+\section{Exchanging path tails}\label{sec:chart}
+Let $b$ be fixed, with a jump $\eps\Id$ at $\theta=1-\delta$, $0<\delta<1$. Partition all pairs of Definition~\ref{def:pair} for this $b$ and the allowed sources into classes according to a finite cover of $Q(\theta-)$ by sets of diameter at most $\kappa/2$. Here $\kappa$ is from Lemma~\ref{lem:jump}. Assign a point in an overlap to the first possible class. The number of classes is bounded independently of $\delta$ because $Q(\theta-)$ has trace at most one.
+
+For any two pairs in one class, possibly at different sources $S_1,S_2$, write $\Delta$ for the first quantity minus the second. The path
+\begin{equation}
+ q_*(u):=\begin{cases}
+ Q_2(u),&0\le u<\theta,\\
+ Q_1(u),&\theta\le u<1
+ \end{cases}
+ \label{eq:exchange}
+\end{equation}
+is nondecreasing. Indeed $Q_2(\theta-)\preceq Q_1(\theta-)+\kappa\Id/2\preceq Q_1(\theta)$ by \eqref{eq:jump}. It ends at $D_1$ and $\|q_*-Q_2\|_{L^1}\le2\delta$. The exchanged path is feasible also with the roles reversed. No ordering of $D_1,D_2$ is needed.
+
+\begin{proposition}\label{prop:chart}
+One may choose a finite-dimensional span $E$ as in Lemma~\ref{lem:bounds} and a constant $L_0<\infty$ independent of $\delta$ so that within each class,
+\begin{align}
+ \tfrac a2\|\Delta K\|^2
+ &\le a\ip{\Delta S}{\Delta K}
+       +L_0\|\PP\Delta K\|^2+L_0\delta,\label{eq:chart}\\
+ \left|\Delta v-a[C_2,\Delta S]\right|
+ &\le L_0\left(\|\Delta K\|^2+\|\Delta S\|^2+\delta\right).
+ \label{eq:value}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Set $B_i:=K_i-D_i$, $f_i:=\phi_{B_i}$ and
+\begin{equation*}
+ J:=-\ii\Ima\Delta K,\qquad G:=\D_B\phi_{B_1}[J],\qquad \Phi:=f_1+G .
+\end{equation*}
+This is a real Lipschitz payoff. In particular $\|G\|_\infty+\|\nabla G\|_\infty\le 2m(J)$. For $x=\nabla f_1(h)$, the tangent error of $f_1$ from $h$ to any $h'$ is at least
+\begin{equation*}
+ c e^{-C(|h|+1)}\min\{|h'-h|^2,1\}
+\end{equation*}
+by \eqref{eq:hess} in the unit ball about $h$ and convexity along each ray beyond that ball. The change of $G$ is bounded by $2m(J)\min\{|h'-h|,1\}$. Completing the square shows
+\begin{equation*}
+ l_\Phi(x)+I_{f_1}(x)\ge G(h)-C e^{C|h|}m(J)^2 .
+\end{equation*}
+Integrating at the first tilted terminal field, using \eqref{eq:drift} and \eqref{eq:thermal}, gives
+\begin{equation}
+ \nu_1(l_\Phi+I_{f_1})\ge a[C_1,J]-C m(J)^2 .
+ \label{eq:tilt}
+\end{equation}
+
+Apply \eqref{eq:weak} with $\nu_1$, $b$, $\Phi$, $r=q_*$ and $T=1$. Use \eqref{eq:dual} at the first pair to cancel $G_g(\nu_1,b)$. Thus for
+\begin{equation*}
+ \cV_i:=R(K_i,Q_i)-\tfrac a2\left([K_i,K_i]-\|Q_i\|^2\right)
+\end{equation*}
+we get
+\begin{equation}
+ \cV_1+a[C_1,J]\le
+ \RR_{b+\la q_*}\Phi-\tfrac a2\left([K_1,K_1]-\|q_*\|^2\right)+C m(J)^2 .
+ \label{eq:lower}
+\end{equation}
+The endpoint terms in the penalties cancel because $q_*(1-)=D_1$. In particular no field of $b$ has been removed from the right side.
+
+For an upper bound expand the recursion in the bounded terminal change $G$. Its first derivative is the expectation under the original tilt and the second derivative is at most $\|G\|_\infty^2$. Indeed it is the sum of the masses times the expected squared martingale increments of the conditional means of $G$ under the interpolated tilt. This follows by differentiating twice on a grid, and the inequality passes by approximation. Hence
+\begin{equation*}
+ \RR_{b+\la q_*}\Phi
+ \le R(K_1,q_*)+\D_KR(K_1,q_*)[J]+C m(J)^2 .
+\end{equation*}
+Use Lemma~\ref{lem:segment} between $(K_2,Q_2)$ and $(K_1,q_*)$. The terminal kernels on this segment are convex combinations of $B_2,B_1$. Since $\|J\|\le\|\Delta K\|$ and $|\|q_*\|^2-\|Q_2\|^2|\le4\delta$, substituting in \eqref{eq:lower} gives
+\begin{equation}
+ \cV_1+a[C_1,J]\le\cV_2-a[S_2,\Delta K]
+ -\tfrac a2[\Delta K,\Delta K]+a[C_2,J]+\mathcal E ,
+ \label{eq:upper}
+\end{equation}
+with
+\begin{equation*}
+ \mathcal E\le C\big(m(\Delta K)\|\Delta K\|+m(J)^2+\delta\big).
+\end{equation*}
+We used \eqref{eq:thermal} at the second pair in both first derivatives. For any $\eta>0$ choose $\zeta$ sufficiently small in \eqref{eq:high}. Since the projection commutes with conjugation, $\|\PP J\|\le\|\PP\Delta K\|$, and we can take
+\begin{equation}
+ \mathcal E\le\eta\|\Delta K\|^2+C_\eta\|\PP\Delta K\|^2+C\delta .
+ \label{eq:error}
+\end{equation}
+
+By the choice of $J$, $\Delta K+2J=\overline{\Delta K}$. Consequently \eqref{eq:upper} is
+\begin{equation}
+ \Delta\cV\le -a[S_2,\Delta K]-\tfrac a2\|\Delta K\|^2
+               +a[\Delta S,J]+\mathcal E .
+ \label{eq:sign}
+\end{equation}
+Adding its reverse gives $a\|\Delta K\|^2\le a\ip{\Delta S}{\Delta K}+2\mathcal E$ with the common error bound \eqref{eq:error}. Take $\eta=a/4$ to obtain \eqref{eq:chart}. Finally
+\begin{equation*}
+ v_i=\cV_i+a[S_i,K_i]-\tfrac a2[S_i,S_i].
+\end{equation*}
+Inserting this identity into \eqref{eq:sign} cancels the term $-a[S_2,\Delta K]$. It leaves $\Delta v-a[C_2,\Delta S]$ bounded above by
+\begin{equation*}
+ -\tfrac a2\|\Delta K\|^2+a[\Delta S,\Delta K+J]
+ -\tfrac a2[\Delta S,\Delta S]+\mathcal E .
+\end{equation*}
+Reverse the indices and use $\|\Delta C\|\le\|\Delta K\|+\|\Delta S\|$ for the other direction. This proves \eqref{eq:value}.
+\end{proof}
+
+\section{Joint volume and convergence}\label{sec:volume}
+Fix a finite physical sum $S_0$ and a step path $b_0$ as in Proposition~\ref{prop:interval}. For $\delta$ small enough that $\theta:=1-\delta$ exceeds every jump mass of $b_0$, put
+\begin{equation*}
+ b_\delta:=b_0+\eps\Id\one_{[\theta,1)} .
+\end{equation*}
+Hold $\eps>0$ fixed. Work with upper bounds on source mass and field trace exceeding those of $S_0,b_\delta$ by at least one. Choose $E$ and $L_0$ by Proposition~\ref{prop:chart} on these bounds. Pick a basis $M_1,\ldots,M_d$ of $E$ consisting of physical modes. For $0<r<1$ define the open set in $E$
+\begin{equation*}
+ W_r:=\left\{\sum_{j=1}^d t_j M_j:\quad t_j>0,\ \sum_j t_j<r\right\}.
+\end{equation*}
+We allow enlargement of $E$ by a mode and its conjugate if needed to have $d\ge1$. In particular $W_r$ has positive $d$-dimensional Lebesgue measure.
+
+\begin{proposition}\label{prop:volume}
+Let $\cA_\delta\subset E\times\R$ consist of $(w,v)$ for $w\in W_r$ and $v$ the score of any pair in Definition~\ref{def:pair} at $(g,S_0+w,b_\delta)$. There is a constant $C$ independent of $\delta$ such that its $(d+1)$-dimensional Lebesgue outer measure is at most $C\delta$.
+\end{proposition}
+
+\begin{proof}
+For each class of Section~\ref{sec:chart} use the coordinate
+\begin{equation*}
+ z:=w+\rho\PP K\in E,\qquad \rho>2 L_0/a .
+\end{equation*}
+These coordinates lie in a fixed bounded ball. Since $\Delta S=\Delta w\in E$, \eqref{eq:chart} implies
+\begin{equation*}
+ \|\Delta w\|^2+\rho\|\Delta K\|^2+
+ (\rho^2-2\rho L_0/a)\|\PP\Delta K\|^2
+ \le \|\Delta z\|^2+2\rho L_0\delta/a .
+\end{equation*}
+Cover the ball by $O(\delta^{-d/2})$ cubes of side $\sqrt\delta$. At a nonempty cube in this class choose any representative with coordinates $w_*,C_*,v_*$. Then \eqref{eq:value} gives throughout that cube and class
+\begin{equation*}
+ \|w-w_*\|\le C\sqrt\delta,\qquad
+ |v-v_*-a[C_*,w-w_*]|\le C\delta .
+\end{equation*}
+The set on the right in $(w,v)$ has volume at most $C'\delta^{d/2+1}$ by integrating over $w$. Sum over the cubes and the bounded number of classes. No regularity of a selection in $w$ is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+Suppose $p^-(g,S_0,b_0)<p^+(g,S_0,b_0)$ and choose a closed interval $I$ of positive length in the open gap. By the order-independent finite-size estimate of \textup{[\BookPlace{P183-s2}{P183}, Section 2]},
+\begin{equation*}
+ |p_n(g,S_0+w,b_\delta)-p_n(g,S_0,b_0)|
+ \le C_g(\|w\|+\eps).
+\end{equation*}
+This follows in the total kernel coordinates $(\la S+b(1-),b)$, including the change of the endpoint of $b$. Choose $\eps>0$ small and then take $r$ sufficiently small that $I$ remains strictly in the gap for all $w\in W_r$ and all sufficiently small $\delta$. The choices are possible since $\|w\|\le r$. Hold $\eps$, $E$, and $r$ fixed as $\delta\downarrow0$. By Proposition~\ref{prop:interval},
+\begin{equation*}
+ W_r\times I\ \subseteq\ \cA_\delta .
+\end{equation*}
+The left side has fixed positive measure. Proposition~\ref{prop:volume} gives a contradiction.
+
+This proves convergence for finite physical sums and finite step fields with positive definite jumps. Approximate general physical $S$ by finite sums in $L^2$, and $b$ by step paths in $L^1$ with converging endpoints, adding arbitrarily small positive definite increments to the nonzero jumps if needed. The same estimate of \textup{[\BookPlace{P183-s2}{P183}, Section 2]} is uniform in $n$ and gives convergence at the limit of these inputs. Its bond and pair bounds give local uniformity in $g$ by equicontinuity. The case $g=0$ for \eqref{eq:model} has value $\log 2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:one}]
+Every limiting logarithmic size profile of the model without sources now equals $p(g)$ for every size parameter. Apply \textup{[\BookPlace{P064-t1.1}{P064}, Theorem 1.1]} with upper supporting slope zero. The simultaneous selection there includes the equality \eqref{eq:dual} by Step 3 of its proof and \textup{[\BookPlace{P136-s6}{P136}, Section 6]}. The derivative formula, stabilities and minimizing property follow from the same selection.
+\end{proof}
+
+\begin{remark}
+The volume argument distinguishes convergence from a formula that specifies a unique number using only one-spin data. The pressure is a score with the prescribed equalities and a supporting slope. The proof does not rule out a second continuing branch of such scores. It also does not show that the pressure is the largest or smallest stationary score.
+\end{remark}
+
+
+\end{document}

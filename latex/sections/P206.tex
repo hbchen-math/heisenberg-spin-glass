@@ -1,0 +1,98 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Static curvature]{Removing a negative mode in the scalar thermal curvature estimate}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P206}\par\smallskip
+{\raggedright\Large\bfseries Removing a negative mode in the scalar thermal curvature estimate\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+The static scalar second derivative has a substantial negative direction. A positive rank-one addition in an explicit polynomial direction decreases the Hilbert--Schmidt bound on its quadratic form. On the sector where the thermal variation has small mean, subtracting a multiple of the mean projection gives a further improvement. For a constant split between $1.20$ and $1.70$ on the grid of mesh $.005$ the centered coefficient is at most $.103$.
+\par\endgroup\smallskip
+
+
+\section{Statement}
+Use the scalar setup of \textup{[\BookPlace{P057-t2.2}{P057}, Lemma 2.2]}. Thus $Z$ is the ordered one-spin trace at zero field and nonnegative Pauli pair input $wI_3/2$, $f$ is a real even square integrable perturbation of $w$ and
+\[
+ p=p(f)=\begin{cases}
+ .324& |\bar f|\le .54\|f-\bar f\|,\\
+ .340& |\bar f|>.54\|f-\bar f\|.
+ \end{cases}
+\]
+For a constant split $v\le\min w$ write $p_0$ for the probability of no residual swaps and
+\[
+ \mathcal H(w,f)=\frac23\left(
+ D_f^2\log Z+(D_f\log Z-\tfrac32 p\bar f)^2\right).
+\]
+All decimals in this section denote exact rationals.
+\begin{theorem}
+Suppose $v\in[.50,1.70]$ is a multiple of $.005$. For any column of the table with $v\ge V$ one has
+\[
+ \mathcal H(w,f)\le\left(.216-p_0(.216-H)\right)\|f\|^2.
+\]
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+$V$&$.50$&$.60$&$.70$&$.80$&$.90$&$1.00$&$1.10$\\
+$H$&$.150$&$.140$&$.133$&$.127$&$.121$&$.114$&$.108$\\ \hline
+$V$&$1.20$&$1.28$&$1.40$&$1.50$&$1.60$&$1.70$&\\
+$H$&$.103$&$.100$&$.096$&$.093$&$.090$&$.087$&
+\end{tabular}
+\end{center}
+\end{theorem}
+The probability $p_0$ may use the lower bound of \textup{[\BookPlace{P044}{P044}]} whenever its hypotheses hold.
+
+\begin{proof}
+By the configuration estimate of \textup{[\BookPlace{P032-t1.2}{P032}, Theorem 1.2]} and the conditioning in \textup{[\BookPlace{P057-t2.2}{P057}, Lemma 2.2]}, it suffices to show $\mathcal H(v,f)\le H\|f\|^2$ for the pure constant input. Work on the shorter lags $0\le x\le y\le1/2$, with variables $u=1-2x$, $s=1-2y$. The probability measure $2\,\mathrm dx$ becomes Lebesgue measure on the unit interval. Set
+\[
+ K(u)=\frac{1+vu^2}{1+v}\exp\big(v(u^2-1)/2\big).
+\]
+The symmetric kernel $A$ of $\mathcal H(v,\cdot)$ for fixed $p$, written on $0\le s\le u\le1$, is
+\begin{align*}
+ 6A(u,s)={}&1-6p+9p^2+(4u-2-6p)(K(u)+K(s))\\
+ &+2(u+s)K(u+s-1)+2(u-s)K(u-s-1).
+\end{align*}
+This is the kernel in \textup{[\BookPlace{P057-t2.2}{P057}, Lemma 2.2]} after the change of variables. The evenness of $K$ was used in the last term.
+
+Let $e=1$ on $[0,1]$ and put $\eta=.05$ if $p=.324$, $\eta=0$ otherwise. Write $\widetilde A$ for the polynomial approximation obtained by truncating the exponential in $K$ after degree nine in its argument. The error in $K$ is bounded by $(v/2)^{10}/10!$ since its prefactor is at most one. Hence $\|A-\widetilde A\|_{\rm HS}\le3(v/2)^{10}/10!$ by the displayed kernel. Put $B=\widetilde A-\eta e\otimes e$. For $p=.324$ we have $\bar f^2/\|f\|^2\le .54^2/(1+.54^2)<.226$ when $f\ne0$. Consequently
+\[
+ \mathcal H(v,f)\le\ip f{Bf}+
+ \left(.226\eta+3(v/2)^{10}/10!\right)\|f\|^2.
+\]
+
+Use the following polynomials $q$ in $u^2$, given by their coefficient vectors in ascending order,
+\begin{align*}
+ &(10,-15,-3),\quad(5,-7),\quad(1,0,-2),\\
+ &(10,-4,-13,-4),\quad(5,0,-5,-3),\quad(10,0,-15,-6).
+\end{align*}
+Let $r$ be the minimum of zero and the six values $\ip q{Bq}/\|q\|^2$. Let $\psi$ be the normalized minimizing polynomial if $r<0$, and any unit function if $r=0$. Since $B\preceq B-r\psi\otimes\psi$ and the squared Hilbert--Schmidt norm of this latter operator is $\|B\|_{\rm HS}^2-r^2$, we obtain
+\[
+ \mathcal H(v,f)\le
+ \left(\sqrt{\|B\|_{\rm HS}^2-r^2}+.226\eta+
+       3(v/2)^{10}/10!\right)\|f\|^2.
+\]
+
+The file \texttt{verify\_static\_projection.py} checks the resulting table by rational arithmetic for both centers. For each $v=j/200$, $100\le j\le340$, expand $6B$ and clear its denominators. The moment of $u^i s^j$ on the triangle with symmetry factor two is $2/((j+1)(i+j+2))$. These moments evaluate the squared kernel norm and the six quadratic tests. The upper bound on $\sqrt{x}$ is $(1+\lfloor\sqrt{\lfloor10^{24}x\rfloor}\rfloor)10^{-12}$. For the columns in table order, the calculated maxima rounded up in units of $10^{-6}$ are
+\[
+ \begin{gathered}
+ 148912,\ 139890,\ 132648,\ 126642,\ 119954,\ 113329,\ 107556,\\
+ 102776,\ 99550,\ 95535,\ 92749,\ 89587,\ 86183 .
+ \end{gathered}
+\]
+This proves the bounds.
+\end{proof}
+
+\end{document}

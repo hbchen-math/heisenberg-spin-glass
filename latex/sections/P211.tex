@@ -1,0 +1,258 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\bs}{\boldsymbol S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\numberwithin{equation}{section}
+\title[Gaussian tags and spin marks]{A Gaussian measurement of the two-time kernel and its square in finite spin blocks}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P211}\par\smallskip
+{\raggedright\Large\bfseries A Gaussian measurement of the two-time kernel and its square in finite spin blocks\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A classical Gaussian variable at each spin controls a weak interaction with a private qubit. We show that concentration of the average classical variable gives concentration of an empirical quantum mark. For a family of such probes the latter property determines the two-time kernel and the Duhamel square of an exchange at a uniformly chosen pair of sites. The concentration hypothesis follows from the related conditional entropy estimate at a maximizer with small early overlap. We also state the additional information needed to compare two different systems.
+\par\endgroup\smallskip
+
+
+\section{Gaussian variables attached to private qubits}\label{sec:tag}
+Write $\bs=\boldsymbol\sigma/2$. At positions $1\le j\le n$, let $Y_j^a=S_j^a-x_j^a\one$ with $|x_j|\le1/2$. Write $X,Y,Z$ for Pauli matrices on an auxiliary qubit. A probe has indices $(a,b,\omega,P)$ with $a,b\in\{1,2,3\}$, $\omega\in\{0,1,\ldots\}$ and $P\in\{X,Y\}$. Use independent private qubits for distinct probes and sites. For one probe suppress its indices. At site $j$ add to a Hermitian exponent the terms
+\begin{equation}\label{eq:probe}
+ \frac\omega2 Z_j+\eps Y_j^b X_j+\eps^2\sin(t_j)\,Y_j^aP_j .
+\end{equation}
+Here $0<\eps\le 1$ and the real variable $t_j$ has reference law $\mathcal N(0,\tau^2)$ for $0<\tau\le1$. The reference laws are independent. Neither the qubit nor $t_j$ appears elsewhere in the quantum exponent. Write $K$ for the resulting exponent, including all other interactions. Put $\rho=e^K/\Tr e^K$. Other variables, including other families of tags, may be random. Write $\E$ for the full classical expectation and $\Gamma(A)=\E\Tr(\rho A)$.
+
+We assume that the conditional law of the list $(t_j)_{j\le n}$ given all other classical variables has density proportional to
+\begin{equation}\label{eq:g}
+ (\Tr e^K)\exp\left(-\frac1{2\tau^2}\sum_j t_j^2-dn(\bar t-m)^2\right),
+ \quad \bar t=\frac1n\sum_j t_j,\quad m=\E\bar t,\quad d\ge0 .
+\end{equation}
+This is the terminal classical law at an optimized center in the problem of \textup{[\BookPlace{P210}{P210}]}. The coefficient $d$ is held fixed when taking the limit of the block size. We first give bounds at any fixed parameters. Let
+\begin{equation*}
+ U=\frac1n\sum_jY_j^aP_j,\qquad
+ U_c=\frac1n\sum_j\cos(t_j)Y_j^aP_j
+ \quad\text{and}\quad W=\tau^{-2}\bar t+2d(\bar t-m).
+\end{equation*}
+
+\begin{theorem}\label{thm:tag}
+Assume \eqref{eq:g}. Then $|m|\le\tau^2\eps^2$ and
+\begin{equation}\label{eq:mean}
+ \left|\eps^{-1}\Gamma(U)-\frac{m}{\tau^2\eps^3}\right|\le C\tau^2/\eps .
+\end{equation}
+For every sigma-field $\cG$ of the other classical variables define the conditional variance of an observable $A$ to be
+$\Var_\Gamma(A\mid\cG)=\Gamma(A^2\mid\cG)-\Gamma(A\mid\cG)^2$.
+For the mark $U_c$ we have
+\begin{equation}\label{eq:variance}
+ \eps^4\E\Var_\Gamma(U_c\mid\cG)
+ \le (\tau^{-2}+2d)^2\E\Var(\bar t\mid\cG)+\frac{\eps^2}n
+  +\eps^4\Gamma([U_c,[U_c,K]]) .
+\end{equation}
+In addition, $\Gamma((U-U_c)^2)\le C\tau^2$. The constants are independent of $d,\omega$ and of all other interactions.
+\end{theorem}
+
+\begin{proof}
+Denote by $\partial=\sum_j\partial_{t_j}$ the derivative for a common translation. Then $\partial K=n\eps^2 U_c$ and $\|\partial^2 K\|_{\op}\le n\eps^2$. Differentiating the Gaussian weight with the centered quadratic gives $-nW$ times the weight. One integration by parts yields
+\begin{equation}\label{eq:ibp}
+ \eps^2\Gamma(U_c\mid\cG)=\E[W\mid\cG].
+\end{equation}
+In particular $\tau^{-2}m=\eps^2\Gamma(U_c)$. At fixed other variables all the integrations by parts are justified by Gaussian tails, since the dependence of the quantum exponent on the tags is bounded. To bound the second moment of the tags, integrate by parts once in each $t_j$ with a factor $t_j$. The result after summation and averaging is
+\begin{equation*}
+ \frac1{n\tau^2}\sum_j\E t_j^2+2d\Var(\bar t)
+ =1+\frac{\eps^2}n\sum_j\Gamma(t_j\cos(t_j)Y_j^aP_j)
+ \le 1+\eps^2\left(\frac1n\sum_j\E t_j^2\right)^{1/2}.
+\end{equation*}
+The moments are integrable also without conditioning, by comparison in \eqref{eq:g} to the Gaussian part, with a ratio bounded by $e^{2n\eps^2}$ for fixed $m,n$. Thus $n^{-1}\sum_j\E t_j^2\le4\tau^2$. Apply $1-\cos t\le t^2/2$ in the first moment and $(1-\cos t)^2\le t^2$ in the second to obtain \eqref{eq:mean} and the last assertion.
+
+Two integrations by parts using $\partial$ give
+\begin{align*}
+ \eps^4\E\left[\int_0^1\Tr\rho^{1-u}U_c\rho^u U_c\dd u\ \middle|\ \cG\right]
+ =\E[W^2\mid\cG]-\frac{\tau^{-2}+2d}{n}
+ -\frac1{n^2}\Gamma(\partial^2 K\mid\cG).
+\end{align*}
+Indeed the two derivatives on the weight yield $n^2W^2-n(\tau^{-2}+2d)$, and the two derivatives of the trace give the Duhamel integral and the term with $\partial^2 K$. For every Hermitian $V$ we use the estimate
+\begin{equation*}
+ 0\le \Tr\rho V^2-\int_0^1\Tr\rho^{1-u}V\rho^u V\dd u
+ \le \Tr\rho[V,[V,K]] .
+\end{equation*}
+For a pair of eigenvalues $p\ge q>0$ of $\rho$, the difference of the two coefficients on the left is $p+q-2(p-q)/\log(p/q)$, with zero used at equality. It is nonnegative and bounded above by $(p-q)\log(p/q)$, as follows from the arithmetic, logarithmic and harmonic mean inequalities and $\log(p/q)\ge (p-q)/(p+q)$. The corresponding coefficient on the right is $2(p-q)\log(p/q)$. Subtract the square of \eqref{eq:ibp}, use the upper estimate and average to obtain \eqref{eq:variance}.
+\end{proof}
+
+For local applications a sufficient condition for the double commutator in \eqref{eq:variance} to vanish is that $K$ be a sum of local terms $K_D$ such that $n^{-2}\sum_D |D|^2\E\|K_D\|_{\op}\to0$, with $D$ counting the positions and private registers met by the term. Indeed each term meets at most $|D|^2$ ordered pairs in the double commutator, and every summand is bounded by $4\|K_D\|_{\op}/n^2$.
+
+\section{Concentration at a variational maximizer}\label{sec:cond}
+Here we check the replacement of bounded classical marks by the variables in \eqref{eq:g}. Suppose the state satisfies the assumptions of \textup{[\BookPlace{P210-t1.1}{P210}, Theorem~1.1]}, except that the first mark is now $B_1=\bar t$, and assume \eqref{eq:g}. The conclusion $\E\Var(\bar t\mid\cG_h)\to0$ holds as $n\to\infty$ at each fixed $h,d,\tau,\eps>0$ if the variational loss per site tends to zero and the local and stability bounds are uniform. If the additional assumptions of the unconditional criterion in \textup{[\BookPlace{P210-s5}{P210}, Section~5]} hold, including $\lim_{h\downarrow0}\limsup_n q_h=0$, the same conclusion holds for $\Var(\bar t)$.
+
+To see this, at fixed $\eps,\tau,d$ we first bound $\E|\bar t|^4$ independently of $n$. Condition on the centered coordinates $t_j-\bar t$ and all other variables. The density of $u=\bar t$ is proportional to
+\begin{equation*}
+ \exp\left(-\frac{nA}{2}(u-u_0)^2+F(u)\right),\quad
+ A=\tau^{-2}+2d,\quad u_0=\frac{2dm}{A},\quad |F'(u)|\le n\eps^2 .
+\end{equation*}
+This follows by completing the square and using the first derivative of the log trace. Integrating by parts against $(u-u_0)^3$ gives
+\begin{equation*}
+ A\E(u-u_0)^4\le\frac3n\E(u-u_0)^2+\eps^2\E|u-u_0|^3.
+\end{equation*}
+Since $A\ge1$ and $|u_0|\le1$, the fourth moment bound follows by H\"older's inequality.
+
+For $R>1$ let $V_R=\max(-R,\min(\bar t,R))$. Use $Z=(V_R-\E[V_R\mid\cG_h])/(2R)$ in the binary observation in \textup{[\BookPlace{P210-s2}{P210}, Section~2]}. The reduction of the variance in that proof is exactly $(\E Z\bar t)^2$. All other estimates are unchanged since $|Z|\le1$. Thus at fixed $R$, $\E\Cov(V_R,\bar t\mid\cG_h)\to0$. The difference from $\E\Var(\bar t\mid\cG_h)$ is bounded by $(\E(V_R-\bar t)^2\E\bar t^2)^{1/2}\le C/R$. This proves the conditional assertion by sending $R$ to infinity. The same argument with the unconditional centering and the coupling in \textup{[\BookPlace{P210-s5}{P210}, Section~5]} proves the unconditional assertion.
+
+\section{Recovering the exchange square}\label{sec:reconstruction}
+For clarity we give the thermal computation without any assumption on the origin of the classical law except for the stated measurement estimates. Put
+\begin{equation*}
+ C_n^{ab}(u)=\frac1n\sum_j\E\Tr(\rho^{1-u}Y_j^a\rho^u Y_j^b)
+ \quad\text{and}\quad V_{jl}=\sum_{a=1}^3Y_j^aY_l^a\quad(j\ne l).
+\end{equation*}
+Use bilinear contraction $[C,C]=\int_0^1\sum_{a,b}C^{ab}(u)^2\dd u$, without complex conjugation.
+
+\begin{theorem}\label{thm:reconstruction}
+Consider systems with $n\to\infty$, $\eps\to0$ and $n\eps\to\infty$. Suppose every fixed probe in \eqref{eq:probe} is eventually present. Assume that for every such probe
+\begin{equation}\label{eq:moment}
+ \Var_\Gamma(U)=o(\eps^2)
+\end{equation}
+and that for each axis $a$ one has $\sup_n n^{-1}\sum_j \Gamma([K,Y_j^a]^*[K,Y_j^a])<\infty$. Then
+\begin{equation}\label{eq:square}
+ \frac1{n^2}\sum_{j\ne l}\E\int_0^1\Tr(\rho^{1-u}V_{jl}\rho^u V_{jl})\dd u
+ =[C_n,C_n]+o(1).
+\end{equation}
+If \eqref{eq:g} also holds with $\tau=\eps^2$, then for every fixed probe
+\begin{equation}\label{eq:readout}
+ \frac{m}{\tau^2\eps^3}
+ =\int_0^1 k_{P,\omega}(t)\, C_n^{ba}(t)\dd t+o(1)
+\end{equation}
+where
+\begin{equation*}
+ k_{X,\omega}(t)=\frac{\cosh((1/2-t)\omega)}{\cosh(\omega/2)}
+ \quad\text{and}\quad
+ k_{Y,\omega}(t)=\ii\frac{\sinh((1/2-t)\omega)}{\cosh(\omega/2)}.
+\end{equation*}
+\end{theorem}
+
+The calculation below adapts the probe removal of \textup{[\BookPlace{Ch04}{Chapter~4}]}. The rate in \eqref{eq:moment} is only a variance bound of order $o(\eps^2)$. In particular, under the unconditional conclusion of Section~\ref{sec:cond} and the double commutator bound after Theorem~\ref{thm:tag}, it follows by taking $n\to\infty$ at fixed finite probe list and $\eps,\tau,d$, then taking $\tau=\eps^2$ and sending $\eps$ to zero along a diagonal sequence. The commutator bound of Theorem~\ref{thm:reconstruction} must hold along this sequence.
+
+\begin{proof}
+Fix $a,b,c,e$ and $0<u<1$. For $j\ne l$ use the ordered trace of $Y_j^b$ at $t$, $Y_l^c$ at $u$, and $Y_j^aY_l^e$ at zero. For $u\le t\le1$ this is
+\begin{equation*}
+ \Tr(\rho^{1-t}Y_j^b\rho^{t-u}Y_l^c\rho^u Y_j^aY_l^e).
+\end{equation*}
+Interchange the middle two marks and use the corresponding gaps for $0\le t\le u$. Write $F_n(t,u)$ for the sum of the expectations divided by $n^2$. The two expressions coincide at $t=u$ by commutation at different sites. The functions $F_n(\cdot,u)$ are bounded by one and equicontinuous on each interval $[\eta,1-\eta]$ with $0<\eta<1/2$. We recall the estimate of \textup{[\BookPlace{Ch04-s4.7}{Chapter~4}, Section~4.7]}. If $A$ is Hermitian of norm at most one and $0<h<c\le1/2$, then
+\begin{equation}\label{eq:inter}
+ \|\rho^{c-h}A\rho^h-\rho^c A\|_{1/c}
+ \le C_c\big(h^2\Tr\rho[K,A]^*[K,A]\big)^c .
+\end{equation}
+For completeness put $v=h/c$ and interpolate the analytic family
+$e^{z^2}(\rho^{(1-v)z/2}A\rho^{vz/2}-\rho^{z/2}A)$
+between the operator norm at $\Re z=0$ and the Hilbert--Schmidt norm at $\Re z=1$, evaluating at $z=2c$. The former is bounded by two. For the latter, in an eigenbasis of $\rho$ with weights $p_l$ and exponent eigenvalues $k_l$, use
+\begin{equation*}
+ p_l|e^{vz(k_m-k_l)/2}-1|^2
+ \le v^2|z|^2(k_m-k_l)^2(p_l+p_m)/4.
+\end{equation*}
+Indeed integrate the derivative along the segment and bound the modulus by its maximum at an endpoint. Sum against $|A_{lm}|^2$ and use the Gaussian decay of $e^{z^2}$ on the line. Hermitian symmetry makes the two weighted sums equal, giving \eqref{eq:inter} by Schatten interpolation. This interpolation follows also by scalar three-lines applied to a dual pairing, replacing each positive singular value $s$ of a norm-one dual matrix of exponent $1/(1-c)$ by $s^{(1-z/2)/(1-c)}$ and keeping the singular vectors fixed.
+
+When $t\ge u$ the gap to the left of the mark at $t$ in the displayed trace has length $1-t\ge\eta$. Allocate a length $c=\eta/2$ there and use \eqref{eq:inter}, taking adjoints or reversing the two comparison times as needed. When $t\le u$ use the gap of length $t\ge\eta$ on the other side. Trace H\"older for the remaining gaps and Jensen's inequality give the claimed equicontinuity by the assumed average commutator bound. For a crossing of $u$ use the common value at $u$. The same argument for two marks uses the longer of the two available gaps and gives equicontinuity of $C_n^{ba}$ up to both endpoints.
+
+Insert the centered probe $U-\Gamma(U)\one$ at zero in the two-mark trace at $l$. Its expectation averaged over $l$ is $o(\eps)$. Indeed for $D=U-\Gamma(U)\one$, a term has the form
+\begin{equation*}
+ \E\Tr(\rho^{1-u}Y_l^c\rho^u Y_l^e D).
+\end{equation*}
+If $1-u\ge1/2$, move $D$ to the front by cyclicity and use $\|D\rho^{1/2}\|_2^2=\Tr\rho D^2$, then trace H\"older and Jensen. Otherwise commute $D$ past $Y_l^e$ at cost at most $2/n$ in operator norm and use $\|\rho^{1/2}D\|_2$ against the gap of length $u$. These bounds tend to zero after division by $\eps$, by \eqref{eq:moment} and $n\eps\to\infty$.
+
+In the summand at $j$ of the uncentered probe, omit $j=l$ at cost at most $1/n$ after averaging. At fixed classical variables remove the last two terms of \eqref{eq:probe} at $j$ and use the ordered exponential expansion to first order in $\eps$. The zeroth order vanishes because the free expectation of $P_j$ is zero. The term of order one gives the additional mark $Y_j^b$ at time $t$, integrated with weight $k_{P,\omega}(t)$. Indeed for the free qubit $R=e^{\omega Z/2}/\Tr e^{\omega Z/2}$ the factor is $\Tr(R^{1-t} X R^t P)$, giving the displayed functions. The error is $O(\eps^2)$ uniformly in the classical variables and $n$. To verify it, at order $r$ before normalization, trace H\"older and the simplex integrals bound the absolute value by $(\eps+\eps^2)^r/r!$ times the unperturbed trace. The denominator divided by the unperturbed trace is $1+O(\eps^2)$ since the linear term vanishes. Restoring the interactions in the remaining spin trace changes its value by $O(\eps)$, which is multiplied by $\eps$. The same computation with no marks at $l$ gives
+\begin{equation*}
+ \Gamma(U)=\eps\int_0^1 k_{P,\omega}(t) C_n^{ba}(t)\dd t+O(\eps^2).
+\end{equation*}
+This proves \eqref{eq:readout} by \eqref{eq:mean}.
+
+Subtracting the contribution of the probe mean from the inserted expression and dividing by $\eps$ now yields
+\begin{equation*}
+ \int_0^1 k_{P,\omega}(t)\big(F_n(t,u)-C_n^{ba}(t)C_n^{ce}(u)\big)\dd t=o(1).
+\end{equation*}
+The complex span of the kernels over all the probes contains the polynomials in $e^t$, and these are uniformly dense in continuous functions on $[0,1]$. Uniform boundedness and local equicontinuity in $0<t<1$ imply that the expression in parentheses tends locally uniformly to zero there for this fixed $u$. Otherwise one could extract a subsequence with a nonzero continuous limit on the open interval. By dominated convergence all the tests would annihilate it, contradicting density. Evaluate at $t=u$, take $c=b,e=a$, sum over $a,b$ and integrate over $u$. The result is \eqref{eq:square} by bounded convergence.
+\end{proof}
+
+\section{A scalar test for the overlap contribution}\label{sec:ward}
+We use the field calculation in \textup{[\BookPlace{P190}{P190}]}. Let the Gaussian variables in a finite recursion be $g_{jl}$ of covariance $R_l$ at mass $a_l$, independent before tilting. Put
+\begin{equation*}
+ g_j=\sum_l g_{jl},\qquad r(u)=\sum_{a_l\le u}R_l,\qquad
+ \Delta=\sum_l R_l\quad\text{and}\quad D=\sum_l a_l R_l .
+\end{equation*}
+Use $K=K_{\rm det}+b\sum_j g_j\cdot\bs_j$ with $b>0$, with $K_{\rm det}$ independent of the Gaussian vectors, allowed to depend on the tags. Integrate the tags at the terminal trace with centers fixed as in \eqref{eq:g}, followed by the Gaussian recursion in \textup{[\BookPlace{P210-s1}{P210}, Section~1]} with its forward tilts. Denote by $v_j(u)$ the expectation of $\Tr(\rho Y_j)$ conditional on all the increments through mass $u$. Define
+\begin{equation*}
+ Q(u)=\frac1n\sum_j\E v_j(u)v_j(u)^{\mathsf T},\qquad
+ Z_g=\frac1n\sum_j(g_j-bDx_j)\cdot Y_j
+ \quad\text{and}\quad
+ L=\frac1{2n}\sum_{j,a}\Gamma([S_j^a,[S_j^a,K_{\rm det}]]) .
+\end{equation*}
+All paths here are at fixed parameters. We use the Frobenius product $A:B=\sum_{a,b}A^{ab}B^{ab}$ and $\langle r,Q\rangle=\int_0^1r(u):Q(u)\dd u$.
+
+\begin{proposition}\label{pr:ward}
+For finite systems with finite expectations,
+\begin{align}
+ \langle r,Q\rangle&=\Delta:\int_0^1 C_n(u)\dd u-\Gamma(Z_g)/b,\label{eq:ibpg}\\
+ b\Gamma(Z_g)&=-\tr C_n'(0+)-L-\frac{b^2}n\sum_j x_j^{\mathsf T}D(x_j+2\Gamma(Y_j)).\label{eq:ward}
+\end{align}
+\end{proposition}
+\begin{proof}
+For an increment at level $l$ the derivative of the terminal integrated log trace in that increment is the conditional expectation of $b\Tr(\rho\bs_j)$ given all the increments. This follows by differentiating the trace and the tag integration. Its Hessian divided by $b^2$ is the conditional average of the Duhamel matrix of $Y_j$ less the outer square of the conditional mean. At a Gaussian step the derivative of the log integral is the tilted average of the derivative. A second derivative adds to the tilted average of the next Hessian the mass times the conditional covariance of the next gradient.
+
+More explicitly, let $v_{jl}$ be the conditional mean after level $l$ and include $v_{j0}$ before the first level. The log density of the Gaussian tilt has derivative in $g_{jl}$ equal to
+\begin{equation*}
+ b\Big(a_l(x_j+v_{jl})+\sum_{m>l}a_m(v_{jm}-v_{j,m-1})\Big).
+\end{equation*}
+Taking expectations gives $\E g_j=bD(x_j+\Gamma(Y_j))$ by Gaussian integration by parts. When a terminal expectation of $Y_j$ is present, differentiation of this expectation supplies the integrated Duhamel term and the subtraction of $v_{jk}v_{jk}^{\mathsf T}$, with $k$ the last level. In the derivative of the tilt, products with $v_{jm}$ may be replaced in expectation by $v_{jm}v_{jm}^{\mathsf T}$ by conditioning. The deterministic term $ba_l x_j$ is canceled by the subtraction in $Z_g$. The remaining matrix for level $l$ is
+\begin{equation*}
+ -v_{jk}v_{jk}^{\mathsf T}+a_l v_{jl}v_{jl}^{\mathsf T}
+ +\sum_{m>l}a_m(v_{jm}v_{jm}^{\mathsf T}-v_{j,m-1}v_{j,m-1}^{\mathsf T})
+ =-\int_{a_l}^1 v_j(u)v_j(u)^{\mathsf T}\dd u .
+\end{equation*}
+Contract with $R_l$, sum over $l$ and average over sites. This gives \eqref{eq:ibpg}. Degenerate covariances follow by writing the increments as linear images of standard Gaussian vectors. All field differentiations are justified by bounded spin insertions at fixed size.
+
+Differentiating the Gibbs powers yields
+\begin{equation*}
+ -\tr C_n'(0+)=\frac1{2n}\sum_{j,a}\Gamma([S_j^a,[S_j^a,K]])
+ = L+\frac bn\sum_j\Gamma(g_j\cdot\bs_j),
+\end{equation*}
+using $\sum_a[S^a,[S^a,S^c]]=2S^c$. Substitute the formula for $\E g_j$ and expand $Z_g$ to obtain \eqref{eq:ward}.
+\end{proof}
+
+\begin{corollary}\label{co:compare}
+Consider two sequences at common $b,r,x$ at each size, with $b$ bounded above and away from zero and $\tr\Delta$ bounded. Assume the hypotheses of Theorem~\ref{thm:reconstruction} with \eqref{eq:g} and $\tau=\eps^2$ on both sequences. Suppose the following conditions hold.
+\begin{enumerate}
+\item For each fixed probe, the centers differ by $o(\tau^2\eps^3)$.
+\item The sums of $L$ and the last term subtracted in \eqref{eq:ward}, with the positive sign in this sum, differ by $o(1)$.
+\item The two quantities $n^{-1}\sum_{j,a}\Gamma([K,Y_j^a]^*[K,Y_j^a])$ are uniformly bounded.
+\end{enumerate}
+Then $\|C_n-C_n'\|_\infty\to0$ and $\langle r,Q-Q'\rangle\to0$, where the primes denote the second system. The exchange averages in \eqref{eq:square} differ by $o(1)$.
+\end{corollary}
+\begin{proof}
+The first hypothesis and \eqref{eq:readout} give vanishing differences against all the kernels $k_{P,\omega}$. Use the compactness and density argument at the end of the proof of Theorem~\ref{thm:reconstruction} to obtain uniform convergence of the difference. The third hypothesis bounds the second derivative of $\tr C_n(u)$ on $[0,1]$. Indeed in the eigenbasis of $K$ the second derivative is a sum of nonnegative coefficients times exponentials, is convex and takes the indicated equal values at zero and one. Thus the right derivatives at zero differ by $o(1)$, by using a common positive difference quotient and then sending its step to zero. Now apply \eqref{eq:ward}, \eqref{eq:ibpg} and \eqref{eq:square}.
+\end{proof}
+
+The first hypothesis of Corollary~\ref{co:compare} requires control of the centers under the perturbation. Concentration at each center alone gives no such control. The second hypothesis includes the energy of every deterministic interaction, including any private bath that acts on the physical spin. The corollary makes no assumption of a pressure formula and gives no identification of the limit free energy by itself.
+
+\end{document}

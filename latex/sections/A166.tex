@@ -1,0 +1,353 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\Grad}{\nabla_{\!c}}
+\newcommand{\SSS}{\mathsf S}
+\DeclareMathOperator{\ran}{ran}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\D}{\mathrm D}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\suppT}{\operatorname{supp}}
+\title[An obstruction for scale mixtures]{An obstruction to preserving scale mixtures under a radial logarithmic Gaussian average}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{A166}\par\smallskip
+{\raggedright\Large\bfseries An obstruction to preserving scale mixtures under a radial logarithmic Gaussian average\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+We consider cones of radial functions in three dimensions whose derivative in squared radius is a positive scale mixture of one fixed Laplace transform. No such cone can contain even a single Stieltjes resolvent and be preserved by logarithmic Gaussian averaging on all its convex Lipschitz inputs. We prove the obstruction from three necessary moment inequalities. They force a sharp bound on the logarithmic decay of the generating density at the edge of its support. The convolution of the density with itself then contradicts the third inequality. We discuss the consequence for a proposed reduction of the quantum Heisenberg glass to mixtures of tilted Gaussian fields.
+\par\endgroup\smallskip
+
+
+\section{Generators and statement}
+
+Write $x=|h|^2/2$ for $h\in\R^3$. Given a probability law $\rho$ on $[0,\infty)$, let
+\[
+ L_\rho(x)=\int e^{-sx}\rho(\dd s),\qquad
+ \CC_\rho=\left\{p(x)=\int_{[0,\infty)} L_\rho(vx)\,\mu(\dd v):
+               \mu\text{ finite and nonnegative}\right\}.
+\]
+Thus the Laplace measure of a member of this cone is a positive mixture of scale copies of $\rho$. Consider the step
+\begin{equation}\label{eq:step}
+ f_t(|h|^2/2)=\log \E\exp f(|h+\sqrt t\,G|^2/2),\qquad G\sim N(0,I_3).
+\end{equation}
+
+\begin{theorem}\label{th:main}
+Suppose that $1/(1+x)\in\CC_\rho$. There is a smooth convex radial function $h\mapsto f(|h|^2/2)$ with bounded gradient, with $f'\in\CC_\rho$, and a $t>0$ such that $f_t'\notin\CC_\rho$. One may impose any fixed positive upper bound on the gradient.
+\end{theorem}
+
+Equivalently, permitting all scales and all positive linear combinations of the proposed generator is too broad for the indicated preservation argument. The same conclusion holds for any single fixed positive mass in the Gaussian average by scalar multiplication of the input and output. The bound on the gradient follows once the unrestricted bounded-gradient assertion is proved. Indeed replacing $h$ by $\epsilon h$ and $t$ by $t/\epsilon^2$ preserves both membership and nonmembership up to a positive dilation and a positive multiple.
+
+For the application, at a nonnegative scalar bath the terminal radial log trace of a Pauli spin has
+\[
+ f'(x)=\sum_j\frac{1}{x+\alpha_j^2/2},
+\]
+where $\ii\alpha_j$ run through the positive imaginary field zeros, by \textup{[\BookPlace{O103-s2}{O103}, Sections 2--3]}. A cone as in the theorem containing one resolvent contains this series, by dilations and summation of the finite masses at zero. Preservation in such a cone would prove a sufficient condition for the Gaussian precision representation in \textup{[\BookPlace{A145-s4}{A145}, Section 4]}. That representation is used in the variance estimates of \textup{[\BookPlace{A136}{A136}, \BookPlace{A102}{A102}]}. The theorem rules out this particular argument, even when one restricts the preservation step to convex fields. It does not preclude a proof exploiting the spacing of the zeros or a smaller set of inputs generated by physical baths. For example the sufficient generator in \textup{[\BookPlace{A145}{A145}]} proportional to $s^{-1/3}$ on $(0,1)$ does not satisfy the resolvent hypothesis.
+
+\section{Three necessary inequalities}\label{sec:tests}
+Assume throughout the proof by contradiction that the preservation property holds.
+
+Let $Z$ have law $\rho$. By uniqueness of Laplace transforms the hypothesis gives a product $ZV$ of independent variables with the exponential law of mean one. In particular $Z>0$ almost surely and
+\begin{equation}\label{eq:mom}
+          \E Z^u<\infty\qquad(-1<u<\infty).
+\end{equation}
+
+We may take the upper endpoint of $\rho$ to be one. To see boundedness, use $p(x)=(1+x)^{-1/2}$, a positive mixture of dilations of the given resolvent by the beta integral with parameters $(1/2,1/2)$. Its radial primitive is convex with bounded gradient, since the two Hessian eigenvalues are $p$ and $p+2xp'=(1+x)^{-3/2}$. Apply \eqref{eq:step} to a small positive multiple of the primitive and divide back by that multiple. The derivatives in $x$ converge pointwise including at zero to the heat evolution of $p$ with generator $x\partial_x^2+(5/2)\partial_x$. This follows by dominated convergence in the first two field derivatives and differentiation of the radial heat equation. The cone is closed in such a limit when the limiting derivative is continuous at zero. Indeed the masses converge and the product measures are tight by the Laplace continuity theorem. Since $Z>0$ and each mixing variable is independent of $Z$, their laws are tight as well. The heat evolution sends $e^{-sx}$ to
+\[
+ (1+ts)^{-5/2}\exp\{-sx/(1+ts)\}
+\]
+as follows by substitution, or by the Gaussian heat average in dimension five. Hence the evolved Laplace measure is supported in $[0,1/t]$ and has positive mass off zero. This is impossible for unbounded $\rho$. A dilation now gives the claimed normalization.
+
+Write $H_u=\E Z^u$ and let $\Delta a(n)=a(n+1)-a(n)$. In particular $H_0=1$ and $H_n/H_{n-1}\to1$, by log convexity and the upper endpoint of the support.
+
+\begin{lemma}\label{le:tests}
+For $n\ge1$ put
+\begin{align}
+ F(n)&=(n+3/2)H_n/H_{n-1}, &
+ M(n)&=n(n+1) H_{n-1}/H_n,\label{eq:FM}\\
+ B(n)&=(n+1)\E (Z+Z')^n/H_n, \label{eq:B}
+\end{align}
+where $Z'$ is independent of $Z$ with the same law. Each of the following sequences, starting at $j=0$, is the moment sequence of a finite nonnegative measure on the indicated interval:
+\[
+ -\Delta^2 F(j+2)\text{ on }[0,1],\qquad
+ \Delta^2 M(j+3)\text{ on }[0,1],\qquad
+ \Delta^2 B(j+1)\text{ on }[0,2].
+\]
+\end{lemma}
+
+\begin{proof}
+For an input derivative $p$ write $m_n=(-1)^n p^{(n)}(0)/H_n$. These are precisely the mixing moments. The same holds for the output if the derivatives exist, by monotone convergence at zero. For the flow $p_t=f_t'$ the equation $\partial_t f_t=x f_t''+(3/2) f_t'+x(f_t')^2$ yields
+\begin{equation}\label{eq:vel}
+ \dot m_n=-F(n+1)m_{n+1}
+    +\frac{n+1}{H_n}\sum_{j=0}^n\binom{n}{j}H_j H_{n-j}m_jm_{n-j}.
+\end{equation}
+Whenever $P(s)=\sum P_n s^n$ is nonnegative on the positive half-line and vanishes on the starting mixing support, we have $\sum P_n\dot m_n\ge0$ by right differentiation of the nonnegative moment test.
+
+
+Here is the precise scope of this tangent inequality. We can use it on an arbitrary finite positive combination of nonzero scales, with $P$ vanishing also at zero. To enforce convexity first add
+\[
+ p_\epsilon(x)=C\int_0^1 L_\rho(\epsilon u^2 x)\dd u.
+\]
+Its longitudinal Hessian eigenvalue $p_\epsilon+2x p_\epsilon'$ is $C L_\rho(\epsilon x)$, by integration in $u$. Each scale $v>0$ has longitudinal eigenvalue bounded in absolute value by a numerical constant times $L_\rho(vx/2)$, by $(1+2y)e^{-y}\le C_0e^{-y/2}$. Thus for small $\epsilon$ a fixed sufficiently large $C$ works. The primitive has bounded gradient at each $\epsilon>0$, since $r p_\epsilon(r^2/2)$ is bounded by a constant times $\epsilon^{-1/2}\E Z^{-1/2}$, and the other scales obey the same type of bound. The functions are smooth and their spatial derivatives of positive orders are bounded for fixed $\epsilon$, by the Gaussian formula and \eqref{eq:mom}.
+
+Let $\epsilon\downarrow0$ at fixed small $t$ before taking the tangent inequality. The limit replaces $p_\epsilon$ by the constant $C$. The initial functions, normalized to vanish at zero, have a common quadratic upper bound, so the output derivatives of each order at zero converge by differentiating the Gaussian kernel at $t>0$ small. Thus every nonnegative moment test passes to this limiting evolution. The initial data with the constant are smooth with derivatives of at most polynomial growth. The Gaussian heat equation and differentiation up to $t=0$ apply by the quadratic bound, giving \eqref{eq:vel}. In particular the inequality at the limiting input holds for the indicated tests.
+
+
+Multiply all starting weights including $C$ by any positive number. By taking it first small and then large, we obtain the tangent inequality for the two terms in \eqref{eq:vel} separately. The constant contributes only in degree zero or, in the mixed quadratic term, by a multiple of $(n+1)v^n$ at each positive scale $v$. These contributions vanish in the test because $P(0)=0$ and every positive root of $P$ is at least double.
+
+Take unit weight at $v=1$ and $P(s)=s(s-1)^2 Q(s)$ for any polynomial $Q$ nonnegative on the half-line. The two tests give positivity against $Q$ of the first and third sequences of the lemma. For the middle sequence take unit weight at one, weight $r^{-3/2}$ at $r\in(0,1)$ and
+\[
+ P_r(s)=s(s-r)^2(s-1)^2 Q(s).
+\]
+The self contribution from $r$ to the quadratic velocity against $P_r$ is $O(1)$ because the coefficient at degree $n$ is multiplied by $r^{n-3}$ and its lowest three coefficients at positive degrees are $O(r^2),O(r),O(1)$. The other self contribution is bounded. The mixed term at degree $n\ge1$ equals
+\[
+ 2r^{-3/2}\left((n+1)+r H_1 M(n)+O_n(r^2)\right).
+\]
+The first part vanishes in the test at the double root one. Multiply the inequality by $r^{1/2}$ and pass to the limit, using $P_0(s)=s^3(s-1)^2Q(s)$. This gives the remaining positivity assertion.
+
+By the Stieltjes moment theorem these three tests give representing measures on the half-line. Since $H_n^{1/n}\to1$, the upper exponential growth rates of the sequences are at most $1,1,2$, respectively. This proves the support statements.
+\end{proof}
+
+
+\section{Constraints on the scale generator}
+
+We will use Laplace transforms $\widehat\gamma(u)=\int_0^\infty e^{-uv}\gamma(\dd v)$ of nonnegative measures. A useful elementary fact is that a transform converging at large positive arguments converges throughout any real interval reached by real analytic continuation of that transform. Indeed, if the first finite abscissa of convergence were interior, take a point just to its right in a disk of continuation across it. Taylor expansion towards the left has nonnegative terms, by differentiation under the integral. Summing by monotone convergence gives convergence beyond the putative boundary.
+
+\begin{lemma}\label{le:structure}
+There are $1\le A\le 3/2$ and a nonnegative measure $\zeta$ on $(0,1)$ such that
+\begin{equation}\label{eq:structure}
+ \frac{nH_{n-1}}{H_n}=n+A-\int_0^1 s^n\zeta(\dd s)\quad(n\ge1),
+ \qquad \int_0^1 s^{-1}\zeta(\dd s)\le A-1 .
+\end{equation}
+Moreover $H_n=n^{-A+o(1)}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{le:tests} the sequence $F(n)-n$ is concave from $n=2$ on. It is bounded above by $3/2$ and is $o(n)$, so increases to some finite $c\le3/2$. Write $A=3/2-c$. Then
+\[
+ \frac{H_n}{H_{n-1}}=1-\frac{A+o(1)}{n},\qquad
+ M(n)=n^2+(1+A)n+o(n).
+\]
+Summing logarithms gives the asserted estimate on $H_n$.
+
+
+The last test of Lemma~\ref{le:tests} gives $\Delta^2 B(n)=O(2^n)$, hence $B(n)=O(2^n)$. For even $n$ the arithmetic-geometric mean inequality gives
+\[
+ 2^{-n}B(n)\ge (n+1)\frac{H_{n/2}^2}{H_n}=n^{1-A+o(1)}.
+\]
+Thus $A\ge1$ and $c\le1/2$.
+
+Next $\Delta^2 M(n)$ is a decreasing nonnegative sequence for $n\ge3$. Its limit must be two, by two summations and the leading term of $M$. Subtracting the atom of mass two at one in its measure shows that $M(n)-n^2-(1+A)n$ is convex and sublinear, hence nonincreasing. It is bounded below in the limit by $A(1-c)>0$, since
+\[
+ M(n)=\frac{n(n+1)(n+3/2)}{F(n)}
+      \ \ge\ \frac{n(n+1)(n+3/2)}{n+c}
+\]
+for large $n$. Denote its limit by $k$.
+
+We claim there are nonnegative measures $\gamma,\nu$ on $(0,\infty)$ with
+\begin{equation}\label{eq:lap}
+ F(u)=u+c-\widehat\gamma(u),\qquad
+ M(u)=u^2+(1+A)u+k+\widehat\nu(u)
+ \qquad(u>0)
+\end{equation}
+where the left sides are defined by \eqref{eq:FM} for real $u$. First take large integers $u$. For either decreasing convex error sequence $D(n)$ tending to zero, sum
+\[
+ D(n)=\sum_{j\ge0}(1+j)\Delta^2D(n+j).
+\]
+
+
+The error sequences here are $n+c-F(n)$ and $M(n)-n^2-(1+A)n-k$. In each case $\Delta^2 D$ is a moment sequence on $[0,1]$ from a fixed index on. Summation divides its measure by $(1-s)^2$ after accounting for that index. Any atom at zero disappears for large indices. Substitution $s=e^{-v}$ gives the desired representation at large integers.
+
+For large real arguments the same identities follow by multiplying through by $H_{u-1}$ and $H_u$, respectively. Indeed, for $\Re u$ sufficiently large all transforms in these multiplied identities are bounded holomorphic functions, apart from polynomial factors. Divide by $(1+u)^3$. A bounded holomorphic function on a half-plane vanishing at all sufficiently large positive integers is zero, by the disk zero condition after a fractional linear change of variable. Now $H_{u-1}$ and $H_u$ are positive and real analytic for $u>0$ by \eqref{eq:mom}. The continuation fact preceding the lemma proves \eqref{eq:lap} on that interval.
+
+Since $F(u)>0$, the first measure has mass at most $c$, giving $c\ge0$, $A\le3/2$ and $F(u)\ge u$. It follows that $M(u)\le(u+1)(u+3/2)$. The second measure has finite mass, and $M(0+)\ge k>0$ implies $F(0+)=0$. Therefore $\gamma$ has mass $c$, and
+\begin{equation}\label{eq:prod}
+ U(u):=\frac{F(u)}u=1+\int_0^\infty e^{-uv}\gamma((v,\infty))\dd v,\qquad
+ U(u)M(u)=(u+1)(u+3/2).
+\end{equation}
+
+
+
+We next extract a fourth test from widely separated scales. This step will show that $\rho$ necessarily has a nonincreasing density. For an integer $l>1$ take $r=1/l$, and assign weights $1$ and $D_l=l^{l/2}$ to scales $1,r$. In the quadratic velocity use the test
+\[
+ P_l(s)=s^l(s^l-1)^2(s^l-r^l)^2 Q(s^l)
+\]
+for any polynomial $Q$ nonnegative on the half-line. As in Lemma~\ref{le:tests} these tests apply under the assumed preservation for convex inputs. Divide the inequality by $2l D_l$. At each degree $n=jl$ occurring in the test, $j\ge1$ is fixed as $l$ varies. Both self terms tend to zero after division, since their original coefficients are $B(jl)$ and $D_l^2 r^{jl} B(jl)$, and $B(jl)=O(2^{jl})$. The remaining coefficient after division equals
+\[
+  \frac{jl+1}{l}\frac{\E(Z+r Z')^{jl}}{H_{jl}}
+                 \longrightarrow j\,\E e^{j Z}.
+\]
+Indeed the part on $Z\le1/2$ is exponentially small compared with $H_{jl}$. On $Z>1/2$ use the probability tilted by $Z^{jl}/H_{jl}$. The first coordinate tends to one under this tilt and $(1+rZ'/Z)^{jl}$ is bounded by $e^{2j}$. The polynomial coefficients in the variable $s^l$ converge to those of $x^3(x-1)^2Q(x)$. The resulting inequality is
+\[
+       \int \frac{\dd}{\dd v}
+             \left(e^{3v}(e^v-1)^2Q(e^v)\right)\rho(\dd v)\ \ge0 .
+\]
+
+This holds with the expression in parentheses replaced by any smooth nonnegative test supported in $(0,\infty)$. In fact divide the test by the fixed positive factor away from zero, express it in $x=e^v$, add a positive constant and approximate the square root in $C^1([1,e])$ by polynomials. Square them and send the constant to zero. Thus the negative distributional derivative of $\rho$ on $(0,\infty)$ is nonnegative. It follows by taking a local primitive of this measure that $\rho$ has a nonnegative nonincreasing density $h$ on $(0,\infty)$, zero above one. There is no atom at zero by \eqref{eq:mom}.
+
+Let $E=-\dd h$ on $(0,1]$, including a possible jump at one. For $u>0$ we have $uH_{u-1}=\int s^u E(\dd s)$ by Tonelli. Hence \eqref{eq:prod} gives
+\begin{equation}\label{eq:extend}
+     U(u)\int s^u E(\dd s)=(u+3/2)H_u,\qquad u>0.
+\end{equation}
+The left side is the Laplace transform of a nonnegative measure, using the additive coordinate $-\log s$. The right side is analytic on the real interval $(-1,\infty)$ by \eqref{eq:mom}. By the continuation fact both factors on the left are finite and the identity holds throughout this interval.
+Consequently $M(u)=(u+1)(u+3/2)/U(u)$ extends real analytically to $-1<u<\infty$ and tends to zero at $-1$, since $U(u)\ge1$. Applying the same fact to $\widehat\nu$ in \eqref{eq:lap} and then monotone convergence gives
+\[
+              \int e^v\nu(\dd v)=A-k .
+\]
+
+
+Finally for $u>-1$,
+\[
+ \frac{M(u)}{u+1}=u+A-\int\frac{e^v-e^{-uv}}{1+u}\nu(\dd v)
+                =u+A-\int s^u\zeta(\dd s),
+\]
+where $\zeta$ is the image under $w\mapsto e^{-w}$ of
+$e^{-w}\int_{(w,\infty)}e^v\nu(\dd v)\dd w$ on $w>0$. Since $M(u)/(u+1)$ is positive on this interval, monotone convergence as $u\downarrow-1$ gives the required inverse moment bound. This proves the lemma.
+\end{proof}
+
+\section{The contradiction at equal scales}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Retain the notation $h,E$ from Lemma~\ref{le:structure}. The density $h$ is positive on $(0,1)$, and bounded since \eqref{eq:extend} at $u=0$ gives $E((0,1])<\infty$. Let $\eta=A-1\in[0,1/2]$. Multiplying \eqref{eq:structure} by $H_n$ gives the equality of measures
+\begin{equation}\label{eq:density}
+ (1-s)E(\dd s)=
+       \eta h(s)\dd s-(\zeta *_\times\rho)(\dd s)
+           \qquad (0<s<1),
+\end{equation}
+where the last term is the image under multiplication of the two measures. Indeed the $n$th moment of the left side on $(0,1]$ is $nH_{n-1}-(n+1)H_n$ for $n\ge1$, and these moments determine the measure off zero.
+
+
+Thus $h$ is locally absolutely continuous there. Write $e(s)=-h'(s)\ge0$. If $\eta=0$, the density is constant, hence uniform. Otherwise $h(1-)=0$ by $H_n=n^{-A+o(1)}$ and $A>1$. In this latter case
+\begin{equation}\label{eq:bound}
+ 0\le(1-s)e(s)\le\eta h(s),\qquad
+               \frac{(1-s)e(s)}{h(s)}\longrightarrow\eta
+                 \quad(s\uparrow1).
+\end{equation}
+Indeed the density subtracted in \eqref{eq:density} is bounded by $h(s)\int_{[s,1)} r^{-1}\zeta(\dd r)$, by monotonicity. It is continuous on the interior by dominated convergence since $\zeta$ has a density. We use the continuous version of $e$. In particular $e$ is bounded near zero by the first inequality, and $e$ is integrable.
+
+We now use the last test of Lemma~\ref{le:tests} again. Let $k_2=h*h$ be the ordinary additive convolution, extending by zero outside $[0,1]$. We claim that on $1<s<2$ the function
+\[
+                 g(s)=-s k_2'(s)
+\]
+is nonincreasing. In fact it is itself a positive mixture of the scale copies of $h$ there.
+
+To verify the claim, let $\tau$ be the measure representing $\Delta^2 B(j+1)$ and define the distribution
+\[
+ \mathcal L(P)=B(1)P(1)+(B(2)-B(1))P'(1)
+       +\int_{[0,2]}\frac{P(r)-P(1)-(r-1)P'(1)}{(r-1)^2}\tau(\dd r)
+\]
+on $C^2([0,2])$, with the continuous interpretation at one. Then $\mathcal L(r^n)=B(n+1)$ for $n\ge0$ by finite differences.
+
+
+It follows that
+\[
+ \left\langle -s^2 k_2'(s),P(s)\right\rangle
+      =\mathcal L\left(r\mapsto\int zP(rz)\rho(\dd z)\right).
+\]
+Indeed the two moments at index $n$ are $(n+2)\E(Z+Z')^{n+1}$ and $B(n+1)H_{n+1}$. Use distributional differentiation on the left and polynomial approximation in $C^2$ on both sides. Restrict the test to a compact subinterval of $(1,2)$, where the two subtractions at one disappear. Changing variables gives
+\begin{equation}\label{eq:mix}
+       g(s)=\int_{[s,2]} h(s/r)\frac{\tau(\dd r)}{r^2(r-1)^2}
+                            \qquad(1<s<2).
+\end{equation}
+The identity holds almost everywhere, hence the continuous $g$ on the open interval is nonincreasing, by monotonicity of $h$ extended by zero. If $h$ is uniform, $g(s)=s$ here, already a contradiction.
+
+Suppose now $\eta>0$. At the right of one the first two derivatives of the convolution have the limits
+\[
+ -k_2'(1+)=J:=\int_0^1 e(v)h(1-v)\dd v>0,\qquad
+ k_2''(1+)=K:=\int_0^1 e(v)e(1-v)\dd v .
+\]
+For $1<s<2$ the same formulas use $s-v$ in place of $1-v$ and domain $(s-1,1)$. They follow by distributional differentiation, since $h(1-)=0$ and the boundary at zero gives no term there. For the limits, $e$ is bounded near zero and integrable near one. Split the convolution at $s/2$ and use dominated convergence. Positivity of $J$ follows from \eqref{eq:bound} near one and positivity of $h$.
+
+
+The right derivative is
+\[
+ g'(1+)=J-K,\qquad
+ K=2\int_0^1 v e(v)e(1-v)\dd v\le 2\eta J
+\]
+by symmetry and \eqref{eq:bound}. Thus $g'(1+)>0$ unless $\eta=1/2$ and equality holds in this last estimate. In the equality case $e(v)>0$ for $v$ sufficiently near one forces
+$(1-s)e(s)=\eta h(s)$ for $s$ sufficiently near zero, hence $\zeta=0$ by \eqref{eq:density} and positivity of $h$. It follows that $h(s)=(3/2)\sqrt{1-s}$ on $(0,1)$. But \eqref{eq:mix} now gives, for $1<u<v<2$,
+\[
+        g(v)\le\sqrt{\frac{2-v}{2-u}}\,g(u)
+\]
+by taking the ratio of each pair of densities. Hence $g'(1+)\le-J/2<0$, contradicting equality. This completes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+The obstruction concerns a sufficient cone for a single averaging step. It does not assert failure of complete monotonicity along a Parisi path starting from the one-spin trace. A condition on the aggregate of the poles can avoid the hypothesis of the theorem. A family with different generators at different covariance times is another possibility.
+
+
+\end{document}
+

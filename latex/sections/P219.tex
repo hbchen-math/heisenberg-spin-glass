@@ -1,0 +1,287 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,bm,microtype,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\av}[2]{\langle #1,#2\rangle_N}
+\newcommand{\nrm}[1]{\|#1\|_N}
+\newcommand{\mmse}{\mathrm{mmse}}
+\newcommand{\wE}{\widehat{\mathbb E}}
+\newcommand{\wP}{\widehat{\mathbb P}}
+\newcommand{\topT}{^{\mathsf T}}
+\newcommand{\arname}[1]{\texttt{Heisenberg\_#1.tex}}
+
+\newcommand{\s}{\boldsymbol\sigma}
+\newcommand{\Id}{\id_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\la}{\lambda}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\up}{\sigma^+}
+\newcommand{\dn}{\sigma^-}
+\newcommand{\obs}[1]{\langle #1\rangle}
+\newcommand{\obsr}[1]{\langle #1\rangle_r}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ttt}{\mathbb T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Hup}{\mathbb H}
+\newcommand{\bF}{\mathsf F}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\yy}{\mathsf Y}
+\newcommand{\zz}{\mathsf Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\aat}{\mathsf a}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\Pxy}{P}
+\newcommand{\Pz}{P_3}
+\newcommand{\Lt}{\mathcal L}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+
+\title[Tilted overlaps and a static source]{Concentration and a singular source limit for quantum overlaps under the partition function tilt}
+\date{}
+\raggedbottom
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{P219}\par\smallskip
+{\raggedright\Large\bfseries Concentration and a singular source limit for quantum overlaps under the partition function tilt\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For the shorter interpolations of the tilted disorder entropy, we determine the empirical second moment of spin means and prove concentration of the measured two-copy overlap on the range of a static source. The argument reveals an extra Gaussian field over a short interval under the partition function tilt. Convexity controls the mean, and the submartingale of squared spin means controls fluctuations. A bound on the growth of the field Hessian passes from directional derivatives to equal-time overlaps. Above the rank transition the order of taking the volume and source limits matters. With no static source we prove a positive lower bound on the squared thermal overlap, also at the original endpoint.
+\par\endgroup\smallskip
+
+
+\section{Tilted systems and observables}
+Use $g_c<g=\beta/4\le7/4$, $\la=g^2$. Write $R=r_g\Id$ for the real zero-field solution, $m=\int_0^1 r_g$, $x=gm$, $\eps=x-1$, and $j_3$ for the positive scalar fixed refinement of \textup{[\BookPlace{P207-t1.1}{P207}, Theorem 1.1]}. Use Pauli coordinates $\s$. Fix $0<t<1$ and a real symmetric source
+\begin{equation}\label{eq:W}
+ 0\preceq W\prec j_3\Id,\qquad c=(1-t)\la .
+\end{equation}
+The upper bound is strict. On $N$ sites take independent standard Gaussian bonds $G_{ij}$ for $i<j$ and independent site fields $h_i\sim\mathcal N(0,c W)$, independent of the bonds. Let $Y_N$ be the ordered trace with exponent on the gaps
+\begin{equation}\label{eq:model}
+ \sqrt{\frac{\la t}N}\sum_{i<j}G_{ij}\s_i\cdot\s_j+\sum_i h_i\cdot\s_i
+\end{equation}
+and site pair coefficient $c(R-W)/2$. All these pair coefficients are physical since $j_3\Id\preceq J(R)$. Use $\Gamma_0$ for the joint Gaussian law and
+\begin{equation*}
+ \Gamma_1=\frac{Y_N}{\E_{\Gamma_0}Y_N}\,\Gamma_0 .
+\end{equation*}
+The trace and tilt agree with \textup{[\BookPlace{P061-t1.2}{P061}, Theorem 1.2]} at the parameters of \textup{[\BookPlace{P187-s1}{P187}, Section 1]}. In particular $\E_{\Gamma_0}Y_N$ is independent of $W$ by pairing.
+
+Write $\ang{\cdot}$ for the normalized thermal state on the physical spins. It is obtained by marking the ordered trace or by reduction of the auxiliary equilibrium approximations of \textup{[\BookPlace{P061-s2}{P061}, Section 2]}. Put
+\begin{equation}\label{eq:means}
+ y_i=\ang{\s_i}=\nabla_{h_i}\log Y_N,\qquad
+ D_N=N^{-1}\sum_i y_i y_i\topT .
+\end{equation}
+Given the disorder and fields, use two independent copies of the state and write $\ang{\cdot}_2$ for their product state. For real unit vectors $a,b$ let
+\begin{equation}\label{eq:overlap}
+ Q_{ab}=\frac1N\sum_i (a\cdot\s_i)\otimes(b\cdot\s_i).
+\end{equation}
+This is an observable with $\ang{Q_{ab}}_2=a\topT D_N b$. The different $Q_{ab}$ are tested separately. No joint distribution for noncommuting observables is assumed.
+
+Let $I(t,W)$ be the entropy in \textup{[\BookPlace{P187}{P187}, Equation (1.2)]}. Denote its unique maximizing matrix by $D_*(t,W)$, abbreviating it to $D_*$. It satisfies
+\begin{equation*}
+ D_*=\cA((1-t)W+tD_*),
+\end{equation*}
+where $\cA$ is the one-site response in \textup{[\BookPlace{P207}{P207}]}. Let $E=\operatorname{ran}W$, $P$ its orthogonal projection. For singular sources let $t_*(W)$ denote the threshold of \textup{[\BookPlace{P187-t1.1}{P187}, Theorem 1.1]}.
+\begin{theorem}\label{thm:tilt}
+In the systems above,
+\begin{equation}\label{eq:limit}
+ \lim_{N\to\infty}\E_{\Gamma_1}|D_N-PD_*P|^2=0 .
+\end{equation}
+For $a,b\in E$ we have
+\begin{equation}\label{eq:q}
+ \lim_{N\to\infty}\E_{\Gamma_1}
+ \ang{(Q_{ab}-a\topT D_* b)^2}_2=0 .
+\end{equation}
+If $W$ is singular and $t\le t_*(W)$, then \eqref{eq:q} holds for every $a,b$. If $W$ is singular and $t>t_*(W)$ then, for a unit $e\perp E$ and $W_\delta=W+\delta\Id$,
+\begin{equation}\label{eq:double}
+ \lim_{\delta\downarrow0}\lim_{N\to\infty}
+ \E_{\Gamma_1(W_\delta)}\ang{Q_{ee}}_2=e\topT D_*e>0,\qquad
+ \lim_{N\to\infty}\lim_{\delta\downarrow0}
+ \E_{\Gamma_1(W_\delta)}\ang{Q_{ee}}_2=0 .
+\end{equation}
+\end{theorem}
+
+For the unforced model $W=0$, also allow $t=1$, where \eqref{eq:model} is the original Hamiltonian exponent with no site pair or field. Define the mean squared overlap by
+\begin{equation}\label{eq:sum}
+ \mathcal O_N(t)=\sum_{a,b=1}^3\E_{\Gamma_1}\ang{Q_{e_a e_b}^2}_2
+  =\frac1{N^2}\sum_{i,j=1}^N\E_{\Gamma_1}\ang{\s_i\cdot\s_j}^{\,2},
+\end{equation}
+where $e_1,e_2,e_3$ are the coordinate vectors. The equality follows by expanding each square. At $t=1$ use $I(1,0)$ for the limiting specific entropy in \textup{[\BookPlace{P061-t1.3}{P061}, Theorem 1.3]}.
+\begin{theorem}\label{thm:positive}
+For $W=0$ and $0<t\le x^{-2}$ we have $\mathcal O_N(t)\to0$. For $x^{-2}<t<1$, write $D_*(t,0)=d(t)\Id$. Then
+\begin{equation}\label{eq:sandwich}
+ 0<\frac{4I(t,0)}{\la t}
+ \le\liminf_N\mathcal O_N(t)\le\limsup_N\mathcal O_N(t)\le3d(t)^2 .
+\end{equation}
+At the original endpoint,
+\begin{equation}\label{eq:original}
+ \liminf_N\mathcal O_N(1)\ge\frac{4 I(1,0)}{\la}>0 .
+\end{equation}
+As $g\downarrow g_c$ the right side of \eqref{eq:original} is $(8\eps^3+O(\eps^4))/\la$.
+\end{theorem}
+These limits concern disorder weighted by the partition function. In particular \eqref{eq:original} does not determine the overlap under the original Gaussian law.
+
+\section{Revealing fields and the spin means}
+Let $I_N(W)=\Ent(\Gamma_1\mid\Gamma_0)/N$, suppressing $t$. By \textup{[\BookPlace{P061-t1.2}{P061}, Theorem 1.2]} and the normalization of \textup{[\BookPlace{P187-s1}{P187}, Section 1]},
+\begin{equation}\label{eq:entropy}
+ I_N(W)\longrightarrow I(t,W).
+\end{equation}
+We also need concentration of the log trace. Write $P_{N,p}=(pN)^{-1}\log\E_{\Gamma_0}Y_N^p$ for $p>0$ and $Q_{N,p}=(P_{N,p}-P_{N,1})/(p-1)$ for $p\ne1$. At $p=1+z>0$,
+\begin{equation*}
+ N^{-1}\log\E_{\Gamma_1}\exp\{z(\log Y_N-N P_{N,1}-N I(t,W))\}
+ =z((1+z)Q_{N,1+z}-I(t,W)).
+\end{equation*}
+The expression in parentheses on the right tends to zero in the successive limits of \textup{[\BookPlace{P061-t1.2}{P061}, Theorem 1.2]}, first the upper limit of its absolute value in $N$, then $z\to0$ from either side. For any fixed positive deviation choose a small fixed $z$ of the appropriate sign. Exponential Markov bounds give
+\begin{equation}\label{eq:concentration}
+ N^{-1}\log Y_N-P_{N,1}\ \longrightarrow\ I(t,W)
+ \quad\text{in $\Gamma_1$ probability}.
+\end{equation}
+
+Fix a unit vector $a$ and vary $W_s=W+saa\topT$ for small $s\ge0$ within \eqref{eq:W}. Use all original variables and independent real Brownian motions $B_i$ for the added fields $\sqrt c\,a B_i(s)$. At $s$ change the site pair coefficient as prescribed by $W_s$. Denote the ordered trace by $Y(s)$. At fixed sample $Y(s)/Y(0)$ is a positive martingale in the added Gaussian fields by pairing the future increments and restoring the subtracted covariance. Tilt the joint Gaussian law up to a fixed final time by $Y$ at that time divided by its mean. At every earlier time the effective bonds and fields then have law $\Gamma_1(W_s)$. Under this law, writing $z_i(s)=a\cdot y_i(s)$ and $L_{ij}(s)$ for the Hessian of $\log Y$ in the $N$ field coordinates along $a$,
+\begin{align}
+ \dd\log Y(s)&=\sqrt c\sum_i z_i(s)\dd\widetilde B_i(s)
+    +\tfrac c2\sum_i z_i(s)^2\dd s,\label{eq:log}\\
+ \dd z_i(s)&=\sqrt c\sum_j L_{ij}(s)\dd\widetilde B_j(s).\label{eq:mean}
+\end{align}
+Here $\widetilde B_i$ are Brownian motions under the tilt. Indeed $Y$ satisfies the backward heat equation by pair insertion. Its logarithmic gradient is bounded by one per coordinate, so the Gaussian change of drift applies. Differentiating the heat equation gives \eqref{eq:mean}. All differentiations at fixed $N$ are justified by the marked trace bounds of \textup{[\BookPlace{P061-s2}{P061}, Section 2]}, including at a singular starting covariance.
+
+Put $R_N(s)=N^{-1}\sum_i z_i(s)^2$, $r_N(s)=\E_{\Gamma_1(W_s)} R_N(s)$. From \eqref{eq:log}--\eqref{eq:mean} we have
+\begin{align}
+ \frac{\dd}{\dd s} I_N(W_s)&=\tfrac c2 r_N(s),\label{eq:finite}\\
+ r_N'(s)&=\frac cN \E_{\Gamma_1(W_s)}\tr L(s)^2\ge0 .\label{eq:increasing}
+\end{align}
+For the first identity the normalization is constant along the whole variation. In particular the entropy is convex on this line. By uniqueness of its limiting maximizer, $D_*(t,W)$ depends continuously on $W$ by compactness. The one-site entropy derivative $\nabla\mathcal H=\la\cA/2$ in \textup{[\BookPlace{P187}{P187}, Equation (2.2)]} and the envelope rule give
+\begin{equation}\label{eq:envelope}
+ \frac{\dd}{\dd s}I(t,W_s)=\frac c2\,a\topT D_*(t,W_s)a .
+\end{equation}
+For a one-sided derivative use the maximizers at the two endpoints in the two secant bounds.
+
+Suppose $a\in E$. Then both signs of small $s$ are feasible. By convexity and \eqref{eq:entropy}--\eqref{eq:envelope}, the derivative at zero converges, that is,
+\begin{equation}\label{eq:meanlimit}
+ r_N(0)\longrightarrow \rho:=a\topT D_* a .
+\end{equation}
+The same conclusion holds when $a\notin E$ but $D_*=P D_*P$. Indeed all spin means lie in $E$ at each realization. To see this, take any missing direction as the imaginary Pauli axis with the other two real. All bond and pair terms are invariant under complex conjugation and the original fields have no imaginary-axis component. Reflection of the missing field coordinate therefore leaves the real partition function invariant. This applies in an eigenbasis of $W$, with any orthonormal basis of its kernel. Thus only the projection of $a$ onto $E$ matters for the means. The assertion follows by rescaling in \eqref{eq:meanlimit}.
+
+For concentration of $R_N(0)$ fix $l>0$ small. By \eqref{eq:mean}, $R_N(s)$ is a submartingale. The martingale term of \eqref{eq:log} divided by $N$ has quadratic variation at most $cl/N$ on this interval. Applying \eqref{eq:concentration} at its two endpoints yields
+\begin{equation}\label{eq:average}
+ \frac1l\int_0^l R_N(s)\dd s\ \longrightarrow\
+ C_l:=\frac{2}{cl}(I(t,W_l)-I(t,W))
+\end{equation}
+in probability and hence in $L^1$ since $0\le R_N(s)\le1$. By conditional Jensen for the increasing convex function $(u-\rho)_+$ we obtain
+\begin{equation*}
+ \limsup_N\E_{\Gamma_1(W)}(R_N(0)-\rho)_+\le (C_l-\rho)_+ .
+\end{equation*}
+Take $l\downarrow0$ using \eqref{eq:envelope}. Together with \eqref{eq:meanlimit} this proves $L^1$ convergence of $R_N(0)$ to $\rho$ whenever \eqref{eq:meanlimit} holds. Boundedness gives $L^2$ convergence. Applying the result to a basis of $E$ and normalized pairwise sums proves \eqref{eq:limit} by polarization. For $W_\delta$ the projection in \eqref{eq:limit} is the identity. Continuity of $D_*$ and the rank assertion of \textup{[\BookPlace{P187-t1.1}{P187}, Theorem 1.1]} give the first limit of \eqref{eq:double}. For the second use continuity at fixed volume by Gaussian domination, then the exact vanishing of the missing mean.
+
+\section{From the field Hessian to equal-time correlations}
+Fix any $a$ for which \eqref{eq:meanlimit} holds. We claim
+\begin{equation}\label{eq:smallL}
+ N^{-2}\E_{\Gamma_1(W)}\tr L(0)^2\longrightarrow0 .
+\end{equation}
+The estimate is pointwise in the source. Let $T$ be the third derivative with respect to the same $N$ field coordinates. As in \textup{[\BookPlace{P009-s2}{P009}, Section 2]}, applying the tilted derivative in \eqref{eq:increasing} gives
+\begin{equation*}
+ r_N''(s)=\frac{c^2}N\E_{\Gamma_1(W_s)}\left(|T|^2-2\tr L(s)^3\right)
+ \ge -2c N r_N'(s).
+\end{equation*}
+Indeed the drift of $L$ is $-c L^2$. The matrix $L$ is positive semidefinite with diagonal entries at most one, by convexity and the thermal covariance bound for Hermitian traces, passing to the auxiliary limit. Hence $\|L\|_{\op}\le N$. For fixed small $l>0$ and large $N$ this gives
+\begin{equation*}
+ r_N(l)-r_N(0)\ge\int_0^{1/N}e^{-2cNs}r_N'(0)\dd s
+ =\frac{1-e^{-2c}}{2N^2}\E_{\Gamma_1(W)}\tr L(0)^2 .
+\end{equation*}
+Since $a\in\operatorname{ran}W_l$, the left side tends to $a\topT(D_*(t,W_l)-D_*)a$, which vanishes as $l\downarrow0$. This proves \eqref{eq:smallL}.
+
+Write $X_i=a\cdot\s_i$ and let $K_a$ be the ordinary equal-time covariance matrix of the commuting list $X_i$ in the thermal state at $W$. Its entries and those of $L(0)$ admit a joint representation
+\begin{equation}\label{eq:physical}
+ K_a=\int_{[0,\infty)}\nu(\dd\omega),\qquad
+ L(0)=\int_{[0,\infty)} \frac{2\tanh(\omega/2)}{\omega}\,\nu(\dd\omega)
+\end{equation}
+for a real positive semidefinite matrix measure, with ratio one at zero. This is the real part of the centered thermal representation. Indeed use any real linear combination of the $X_i$ in the equilibrium eigenbasis formula and polarize. The field Hessian is the integral in imaginary time of the centered two-mark function. The finite auxiliary approximations give the same identities in the physical limit. At fixed volume, continuity of the diagonal ordered two-mark functions as time decreases to zero precludes loss of spectral mass there, by the ordered series. The equal-time entries are real since the list commutes.
+
+We check tightness as the volume changes. The deterministic measure $N^{-1}\E_{\Gamma_1}\tr\nu$ is dominated by the corresponding uncentered measure, which has mass one. Its thermal kernel converges in $L^2$ to $r_g$ by \textup{[\BookPlace{P061-t3.1}{P061}, Proposition 3.1]}, with the Pauli factor four. Every subsequential weak limit of these uncentered measures on $[0,\infty]$ therefore has restriction to finite frequencies equal to the representing measure of $r_g$. In fact the mode kernel extends continuously in $L^2$ by zero at infinity, and the finite measure representation is unique. Since $r_g(0)=1$, this leaves no mass at infinity. Thus
+\begin{equation*}
+ \lim_{M\to\infty}\limsup_N N^{-1}\E_{\Gamma_1}\tr\nu((M,\infty))=0 .
+\end{equation*}
+
+For each finite $M$ the low part $\nu([0,M])$ in \eqref{eq:physical} is bounded in matrix order by a constant times $L(0)$. The norm of the tail is bounded by its trace, itself at most $N$. Using \eqref{eq:smallL}, then sending $M\to\infty$, gives
+\begin{equation}\label{eq:smallK}
+ N^{-2}\E_{\Gamma_1}|K_a|^2\longrightarrow0 .
+\end{equation}
+Apply this to $a,b$ separately. Write $z^a_i=\ang{a\cdot\s_i}$, and likewise for $b$. The conditional variance of $Q_{ab}$ equals
+\begin{equation*}
+ N^{-2}\left(\tr(K_a K_b)+(z^a)\topT K_b z^a+(z^b)\topT K_a z^b\right)
+\end{equation*}
+by independence of the two copies. Its expectation tends to zero by \eqref{eq:smallK} and $|z^a|,|z^b|\le\sqrt N$. Together with \eqref{eq:limit} this proves \eqref{eq:q}, since $D_*=P D_*P$ when $t\le t_*(W)$ for singular $W$. This completes Theorem~\ref{thm:tilt}.\qed
+
+\section{Squared overlap at zero source}
+\begin{proof}[Proof of Theorem~\ref{thm:positive}]
+At $W=0$ the threshold is $x^{-2}$ and $D_*=0$ through that value by \textup{[\BookPlace{P187-t1.1}{P187}, Theorem 1.1]}. The vanishing assertion follows from Theorem~\ref{thm:tilt}. Above the threshold the limiting entropy $I(t,0)$ is strictly positive. Indeed the zero trial in \textup{[\BookPlace{P187}{P187}, Equation (1.2)]} has value zero and is no longer maximizing. At $t=1$ use \textup{[\BookPlace{P073-t1.3}{P073}, Corollary 1.3]}, which also gives the stated expansion.
+
+For every $0<t\le1$ at $W=0$, the only original randomness consists of standard Gaussian bonds. The Gaussian logarithmic Sobolev inequality applied to their tilt gives
+\begin{align*}
+ I_N(0)
+ &\le\frac1{2N}\E_{\Gamma_1}|\nabla_G\log Y_N|^2\\
+ &=\frac{\la t}{2N^2}\sum_{i<j}\E_{\Gamma_1}\ang{\s_i\cdot\s_j}^{\,2}
+ \le\frac{\la t}{4}\mathcal O_N(t).
+\end{align*}
+The bond derivative inserts a single mark integrated over time, whose expectation equals the equal-time bond expectation by time translation. This proves the two lower bounds by entropy convergence.
+
+For the upper bound in \eqref{eq:sandwich}, let $t<1$ and add a source $W_\delta=\delta\Id$ for small $\delta>0$. Under the tilted law, conditioning on the bonds restores the no-source expectation of every physical mark by Gaussian pairing, since the denominator of the normalized mark cancels against the tilt. In particular by conditional Jensen,
+\begin{equation*}
+ \mathcal O_N(t)
+ \le N^{-2}\sum_{i,j}\E_{\Gamma_1(W_\delta)}
+      \ang{\s_i\cdot\s_j}^{\,2}
+ =\sum_{a,b}\E_{\Gamma_1(W_\delta)}\ang{Q_{e_a e_b}^2}_2 .
+\end{equation*}
+By Theorem~\ref{thm:tilt} the right side tends to $|D_*(t,W_\delta)|^2$. Letting $\delta\downarrow0$ gives $|D_*(t,0)|^2=3d(t)^2$ by continuity.
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,220 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\raggedbottom
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title[Analytic thermal words]{Analyticity of limiting local thermal words and quantitative comparison of variance graphs in the Heisenberg glass}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{T013}\par\smallskip
+{\raggedright\Large\bfseries Analyticity of limiting local thermal words and quantitative comparison of variance graphs in the Heisenberg glass\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+For two-site Gaussian interactions of bounded variance row sum and vanishing maximal variance, the limiting local two-point functions are analytic across the ends of the time interval. The proof removes an entire row at each differentiated site. Pairings in the removed row create at most two differentiated marks at each fresh site, up to a quantified collision error. In particular the limiting local transition measures have an exponential moment. At finite degree the estimate improves the comparison with a sparse expander to a rate of order $\exp(-c\log d/\log\log d)$. This is a comparison at the same volume.
+\par\endgroup\smallskip
+
+
+\section{A bound for products of commutators}
+Consider a tensor product of qubits with Hermitian exponent
+\begin{equation}\label{e:H}
+ H=\sum_{i<j}\sqrt{W_{ij}}G_{ij}L_{ij}+
+ \sum_{i<j}D_{ij}B_{ij}+\sum_i U_i.
+\end{equation}
+The $G_{ij}$ are independent real standard Gaussians. The matrices $W,D$ are symmetric, nonnegative, zero on the diagonal, have row sums at most one, and entries at most $\delta\le1$. The indicated deterministic Hermitian two-site and one-site operators have norm at most $b\ge1$. The exchange interaction with a single real bond and its version with prescribed spin centers are both allowed. Put $Z=\Tr e^H$ and $\rho=e^H/Z$. Constants in the first theorem depend only on $b$.
+
+A word $Y$ consists of any finite ordered product of the following factors:
+\begin{itemize}
+\item deterministic contractions, including arbitrary spectator operators,
+\item $e^{xH}$ for real $x\ge0$, with all such lengths summing to $1/2$,
+\item active factors $A_i[m]=(\ad_H)^m(A_i)/m!$, where $A_i$ is a one-site contraction at $i$ and $m\ge1$. Different factors at the same site may use different matrices.
+\end{itemize}
+Write $k$ for the sum of active orders, and set
+\[
+ \mathcal N(Y)=\left(\E Z^{-1}\Tr Y^*Y\right)^{1/2},
+ \qquad w_j=(1+j)^{-2}.
+\]
+\begin{theorem}\label{t:main}
+If each site has at most two active factors, then for $k\ge1$
+\begin{equation}\label{e:main}
+ \mathcal N(Y)\le C^k\prod_{\rm active} w_m+
+                \sqrt{\delta}\,[C(1+k)]^{Ck}.
+\end{equation}
+When $k=0$ the norm is at most one. All bounds are uniform in the volume, deterministic spectators and subdivision of the exponential lengths.
+\end{theorem}
+The single-row expansion of \textup{[\BookPlace{P227}{P227}]} controls real-time interchanges. Here the challenge is to expand higher derivatives at newly encountered sites. The first term of \eqref{e:main} gives an analytic estimate with size taken first. The second permits a growing number of derivatives. Bounding every derivative of the normalized Gibbs density separately gives an extra factorial as in \textup{[\BookPlace{T066}{T066}, \BookPlace{O018}{O018}]}.
+
+\subsection{Two preliminary estimates}
+Even with unrestricted multiplicities,
+\begin{equation}\label{e:rough}
+ \mathcal N(Y)\le [C(1+k)]^{Ck}\qquad(k\ge1).
+\end{equation}
+Any active factor here may have selected terms of its commutator expansion omitted. In particular it can be computed with specified bonds removed while all exponentials and the denominator still use $H$.
+
+Expand the two copies of the commutators in $\Tr Y^*Y$. After separating scalar weights, each remaining normalized word has deterministic marks and exponential lengths summing to one. A Gaussian derivative of order $r$ of this normalized word is bounded by
+\[
+ r!(2b)^r\prod_{\nu=1}^r\sqrt{W_{e_\nu}}
+\]
+times the product of the mark norms. For both unnormalized numerator and denominator the derivative divided by $Z$ costs at most $b^r\prod\sqrt{W_{e_\nu}}$ times the respective mark norms by ordered insertions and trace H\"older. The quotient bound follows by the product rule as in \textup{[\BookPlace{T066}{T066}]}. Use Gaussian integration by parts on the explicit Gaussian factors. Sum over partial pairings, differentiating the remaining normalized word once for each singleton. Each pair has equal labels and contributes $W_e$, and each singleton also contributes $W_e$. This identity allows equal labels at positions not paired together.
+
+
+Read edges in commutator order, starting with the innermost commutator of each factor. A new edge must touch its current support. A paired second occurrence is fixed. At each other step the sum of the weights for one kind of edge is at most $1+2k$ by the row bounds, including one-site terms with unit weight. All deterministic operator factors from commutators cost at most $(2b)^{2k}$. The choices of kinds of edges, partial pairings and derivative factorial are bounded by $[C(1+k)]^{Ck}$. This gives \eqref{e:rough}, also for any deterministic restrictions of the labels.
+
+Now fix an active site $i$ and let $H_0$ remove every term meeting $i$, including $U_i$. In the active factors at all other sites replace $H$ by $H_0$. Denote the result by $Y'$, retaining the original exponential factors. Then
+\begin{equation}\label{e:hit}
+ \mathcal N(Y-Y')\le\sqrt{\delta}\,[C(1+k)]^{Ck}.
+\end{equation}
+Indeed the difference is restricted to terms in which the expansion of some other active factor reaches $i$. Initialize the explored set with all active sites. Unless a freely chosen two-site edge ends with both vertices already explored, the discovered graph is a forest with at most one initial site per component. A forced repeat cannot merge components. A path reaching $i$ from another active site is thus impossible without such a free choice. At the first such choice the total weight is at most $(3k)^2\delta$, and there are at most $2k$ possible positions. Apply the preceding count to the squared norm. No distinctness of the other active sites from one another is needed.
+
+\subsection{Removing the row}
+Write $V=H-H_0$, $Z_0=\Tr e^{H_0}$ on the original space, and $\rho_0=e^{H_0}/Z_0$. The Gibbs variational inequality gives
+\[
+ Z\ge Z_0\exp(\Tr\rho_0 V)
+ \ge Z_0\exp\left(-2b+\sum_{j\ne i}a_jG_{ij}\right),
+ \qquad a_j=\sqrt{W_{ij}}\Tr(\rho_0 L_{ij}).
+\]
+We use symmetric indexing. In the exchange case $a_j=0$. In general apply this bound to the nonnegative squared norm \emph{before} expanding in the row. Condition on the remaining bonds and translate the independent Gaussians by $-a_j$, paying at most $e^{2b+b^2/2}$ on the squared norm. The additional row terms in the numerator have deterministic weight $W_{ij}$ times a scalar bounded by $b$ and the fixed matrix $L_{ij}$. The scalar can depend on the remaining disorder. It will be bounded in absolute value after the row pairing, before any other comparison of words. In what follows $V$ in the numerator includes this shift. The deletion cost is paid once for the entire word.
+
+Expand each of the one or two active factors based at $i$ separately. As a formal power series,
+\[
+ e^{zH} A_i e^{-zH}=U(z)A_i U(z)^{-1},
+ \quad U(z)=e^{zH}e^{-zH_0},\quad
+ U'(z)=U(z)e^{zH_0}V e^{-zH_0}.
+\]
+The inverse satisfies the corresponding left equation with the opposite sign. The coefficient of $z^m$ is $A_i[m]$. For $q_a$ insertions on the two sides of root factor $a$ of order $m_a$, one has $1\le q_a\le m_a$. If the two counts are $q_a^+,q_a^-$ the ordered integrations have total volume $1/(q_a^+!q_a^-!)$ on scaling the integration variables by $z$. At each insertion with scaled time $u\in[0,1]$ select a coefficient
+\[
+ u^j(\ad_{H_0})^j(V)/j!,\qquad
+ j\ge0,\qquad \sum_{\text{factor }a} j=m_a-q_a .
+\]
+Decompose two-site operators into products of one-site contractions with total coefficient magnitude at most $16b$ in the Pauli basis, before the scalar weights. The matrix at $i$ is now a spectator, and the other endpoint carries an active factor of order $j$ if $j>0$. A one-site term of $V$ has only $j=0$.
+
+Finally expand every $e^{xH}$ about $H_0$ by the ordered Duhamel formula. For $r$ additional row insertions the sum of simplex volumes is $(1/2)^r/r!$, regardless of the number of gaps. All new marks from this step are spectators. The total order remaining is $k-q$, where $q$ is the sum of the $q_a$ over the root factors. Exponential lengths still sum to $1/2$.
+
+
+\subsection{Pairing and induction}
+Apply the triangle inequality over insertion counts, positions, integrated times, choices of Pauli matrices and allocations of derivative orders. Keep the sums over row endpoints \emph{inside} the squared norm. At fixed choices, integrate out the independent row Gaussians. In the two copies there are at most $2(q+r)$ Gaussian slots, hence at most $(2(q+r)-1)!!$ complete pairings, each pair contributing one free endpoint with weight $W_{ij}$. Non-Gaussian two-site insertions each contribute one free endpoint with weight $D_{ij}$ or $W_{ij}$ up to bounded coefficients. In each pairing the sum of these products of weights is at most one for fixed types. Bound the translation coefficients in absolute value. Cauchy--Schwarz on the two remaining words, in Hilbert--Schmidt space and in the remaining Gaussian variables with normalization $Z_0^{-1}$, bounds the contribution by the product of their $\mathcal N$ bounds for $H_0$.
+
+Call a choice exceptional if two different free endpoints coincide, or if a free endpoint belongs to the previous set of active sites. Its total weight for any one pairing is at most $C(k+r)^2\delta$ by revealing the free endpoints successively. In the complementary terms every new endpoint occurs at most twice in the two copies together. Hence in either word every site carries at most two active factors, including all old active factors away from the root. This is why a bound including multiplicity two closes. On exceptional terms use \eqref{e:rough} instead. Taking square roots costs at most $C(k+r)\sqrt{\delta}$ times the rough bound in addition to the estimate on the complementary choices.
+
+Suppose for orders $l<k$ the bound is
+\[
+ B^l\prod w_m+\sqrt\delta\, E_l,\qquad E_0=0.
+\]
+For fixed $q_a$, fixed ordered derivative allocations $(j)$ and fixed $r$, the counts and the preceding square root give a multiplier bounded by
+\[
+ C^{1+q+r}\frac{\sqrt{(2(q+r)-1)!!}}{q!\,r!}.
+\]
+Indeed the split between at most four sides costs at most $4^q/q!$ after their simplex volumes are included. All choices of edge types and local components cost at most a constant per insertion. This multiplier acts on
+\[
+ B^{k-q}\left(\prod_{\text{other factors}}w_m\right)
+                 \left(\prod_{\text{root insertions}}w_j\right)
+ +\sqrt\delta\left(E_{k-q}+C(k+r)[C(1+k)]^{Ck}\right).
+\]
+Here $w_0=1$. The coefficients are summable in $r$ even with the additional factor $1+r$. Indeed $(2l-1)!!\le 2^l l!$ and $(q+r)!\le 2^{q+r}q!r!$. Thus after summation the multiplier is bounded by $C_1^{1+q}$ allowing $k+r$ to be replaced by $k+1$. These estimates justify summing in the indicated norm, or one can first sum at fixed finite volume using Gaussian integrability.
+
+
+For each root factor use
+\[
+ \sum_{j_1+\cdots+j_{q_a}=m_a-q_a}\prod_l w_{j_l}
+ \le C_2^{q_a}w_{m_a-q_a}\le C_3^{q_a}w_{m_a}.
+\]
+The first inequality follows from $(w*w)_m\le C_2 w_m$ by splitting at $m/2$. The second follows from $(1+q_a)^2\le4^{q_a}$. Including the at most $q+1$ splits of $q$ between the two root factors, the main term is at most
+\[
+ B^k\prod w_m\ \sum_{q\ge1} C_4^{1+q} B^{-q}.
+\]
+Take $B$ sufficiently large. For the errors, the number of allocations without weights is bounded by $(k+1)^q$ for each split. Including \eqref{e:hit}, it suffices to choose
+\[
+ E_k=[C_5(1+k)]^{C_5k}
+       +\sum_{q=1}^k[C_5(1+k)]^{C_5q}E_{k-q}.
+\]
+Expanding the recursion uses at most $2^k$ compositions and bounds $E_k$ by $[C_6(1+k)]^{C_6k}$. The initial bound is trace H\"older. This proves Theorem~\ref{t:main}.
+
+The same argument allows multiplicity at most any fixed $p\ge2$ by using at most $2p$ sides in the root expansion and changing constants. In the complementary terms new active sites still have multiplicity at most two. The number of splits of $q$ is bounded by $p^q$.
+
+\section{Consequences for time derivatives}
+For fixed $p$ let $A_1,\ldots,A_p$ be deterministic contractions on sets of at most $a$ sites each, and let $x_1(u),\ldots,x_p(u)$ be affine, nonnegative on an interval, with sum one and sum of absolute slopes bounded by $L$. Put
+\[
+ f(u)=\E\Tr\left(\rho^{x_1(u)}A_1\cdots\rho^{x_p(u)}A_p\right).
+\]
+\begin{corollary}\label{c:der}
+Uniformly up to one-sided endpoints, for $j\ge1$,
+\[
+ |f^{(j)}(u)|/j!\le C^j+\sqrt\delta\,[C(1+j)]^{Cj},
+\]
+with $C=C(b,p,a,L)$. Thus any pointwise limit as $\delta\to0$ on a fixed nondegenerate interval extends analytically across both finite endpoints.
+\end{corollary}
+
+
+\begin{proof}
+Commute insertions of $H$ from derivatives of the gaps to one chosen gap. The terms reaching it cancel since the slopes sum to zero. Repeating yields the multinomial expansion with each $A_l$ replaced by a normalized commutator and a power of a partial sum of slopes. Equivalently use conjugations $e^{c_l zH}A_l e^{-c_l zH}$ with $|c_l|\le L$ and take the coefficient at $z^j$. Split each local operator in a Pauli basis, then apply the normalized Leibniz formula to products of individual Pauli factors. The absolute coefficient cost and the number of allocations are bounded by $C^{1+j}$ at fixed $p,a,L$.
+
+Cut the thermal circle into two arcs with exponential lengths $1/2$ each, subdividing exponentials as needed. Apply Cauchy--Schwarz for the trace and the disorder expectation. Use Theorem~\ref{t:main} with multiplicity at most $\max(p,2)$ on each arc. The product of two errors is absorbed using $\delta\le1$. For fixed derivative order the next derivative is uniformly bounded. On compact subintervals including finite endpoints one obtains convergence of derivatives along further subsequences by compactness. The limiting derivative bounds and Taylor's theorem prove analytic extension.
+\end{proof}
+
+For a fixed-support Hermitian contraction $A$, write $\lambda_l$ for the eigenvalues of $H$, $p_l=e^{\lambda_l}/Z$, and use the positive averaged measure
+\[
+ \mu=\E\sum_{l,m}p_l|A_{lm}|^2\delta_{\lambda_l-\lambda_m}.
+\]
+Its mass is at most one. Even moments of order $2j$ are the endpoint derivatives of the corresponding two-point function. Thus any weak limit along $\delta\to0$ has a finite exponential moment of $|\omega|$ at a common positive parameter, by the power series of $\cosh$. Moreover, put
+\[
+ L_\delta=\frac{\log(1/\delta)}{\log(2+\log(1/\delta))}\quad(0<\delta<1).
+\]
+For $T\ge1$,
+\begin{equation}\label{e:tail}
+ \mu\{|\omega|>T\}\le C\exp[-c\min(T,L_\delta)].
+\end{equation}
+Indeed when $2j\le c_1 L_\delta$ for sufficiently small $c_1$, the error in Corollary~\ref{c:der} is bounded by one. Take $j=\lfloor c_2\min(T,L_\delta)\rfloor$ and use the moment bound $(2j)!(C^{2j}+1)T^{-2j}$ with $c_2$ small. Enlarge the prefactor when $j=0$. This proves the estimate. In particular the tail in the even commutator series for the Duhamel integral after order $2K$ is bounded by $C\exp[-c\min(K,L_\delta)]$, by splitting at $|\omega|=K/2$ as in \textup{[\BookPlace{T066-t2.1}{T066}, Corollary 2.1]}. On the inner interval the omitted terms of $\sinh(\omega/2)/(\omega/2)$ divided by $\cosh(\omega/2)$ are bounded by the exponential Taylor tail starting at degree $2K+2$ with argument $K/4$.
+
+
+\section{Pressure on deterministic expanders}
+Use $V_{ij}=\sigma_i\cdot\sigma_j/4$ and ordinary trace. Let $p_n(\beta)$ be the Gaussian quenched log trace per spin with exponent $\beta\sum_{i<j}G_{ij}V_{ij}/\sqrt n$. Let $p_G^\pm(\beta)$ denote the corresponding value with independent signs on the edge copies of a deterministic $d$-regular multigraph $G$, normalized by $\sqrt d$. Loops contribute centered scalars. Write $P=\mathbf1\mathbf1^\top/n$ and count loops twice on the adjacency diagonal.
+\begin{corollary}
+For $3\le d\le n$ and $\|A_G/d-P\|_{\op}\le C_0d^{-1/2}$, uniformly for $0\le\beta\le B$,
+\[
+ |p_n(\beta)-p_G^\pm(\beta)|\le
+ C\exp\left(-c\frac{\log d}{\log(2+\log d)}\right).
+\]
+Constants may depend on $B,C_0$. More generally the same argument works with a fixed positive power of $d^{-1}$ in the spectral hypothesis, with constants depending on that power.
+\end{corollary}
+\begin{proof}
+Interpolate Gaussian variances between $A_G/d$ and $P$, deleting diagonal entries from the exponent. Off-diagonal variances on the segment are bounded by $\delta=1/n+C_0/\sqrt d$, using the operator bound on each entry. Apply the Fourier cutoff estimate of \textup{[\BookPlace{O018-s2}{O018}, Section 2]} with \eqref{e:tail} in place of the moment lemma there. In detail, the derivative is $\beta^2/(4n)$ times the pairing of the difference of variance matrices with the expected Duhamel covariance of each $V_{ij}$ with itself. On the diagonal that covariance vanishes. The static square is a Gram matrix with bounded diagonal. For the thermal term with frequencies cut off smoothly at $R$, the function
+\[
+ \chi(\omega/R)\int_{-1/2}^{1/2}e^{s\omega}\dd s
+\]
+has Fourier norm at most $Ce^R$ by two integrations by parts for a fixed smooth cutoff supported in $[-3/2,3/2]$, between zero and one and equal to one on $[-1,1]$. Each Fourier character, with the middle weight $\sqrt{p_l p_m}$, gives a Gram matrix of bounded diagonal by applying the maps $T_i^{ab}(X)=\sigma_i^a X\sigma_i^b/4$ to $\rho^{1/2-it}$ and summing over $a,b$. The discarded part is bounded entrywise in expectation by \eqref{e:tail} by the arithmetic mean bound on the logarithmic mean. Thus, for large $d$, the absolute pressure difference before changing the bond law is bounded by
+\[
+ C\big(e^R d^{-1/2}+\exp[-c\min(R,L_\delta)]\big)
+\]
+using the row sum bounds. Choose $R=\tfrac14\log d$. Finally split parallel copies into independent Gaussian bonds and replace one bond at a time by a sign. Three moments match and the fourth derivative of the pressure per spin in that coordinate is bounded by $C_B/(nd^2)$ by the normalized derivative estimate. The total cost is $O_B(d^{-1})$. The same proof with $R$ half the spectral exponent times $\log d$ gives the general version.
+\end{proof}
+The result quantifies the error of the sign model relative to the dense pressure at the same size. It supplies no upper estimate on increases between two sizes. Likewise, the analytic continuation gives stronger control from short-time data, while the size of the signed thermal contrast itself remains an independent issue.
+
+
+\end{document}

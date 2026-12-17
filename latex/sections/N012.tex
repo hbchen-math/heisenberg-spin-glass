@@ -1,0 +1,91 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\op}{op}
+\title[An obstruction to local entropy bounds]{A collective entropy cost invisible to all sublinear marginals of a Heisenberg trial state}
+\date{}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{reset,papersize={536pt,755pt},textwidth=450pt,textheight=640pt,centering,headheight=12pt,headsep=15pt,footskip=27pt}
+\newcommand{\BookPlace}[2]{\href{https://book.invalid/#1}{#2}}
+\hypersetup{colorlinks=true,allcolors=blue,bookmarksnumbered=true}
+\begin{document}
+\emergencystretch=4em\pagestyle{empty}\thispagestyle{empty}
+
+\noindent\textsc{Section} \textsf{N012}\par\smallskip
+{\raggedright\Large\bfseries A collective entropy cost invisible to all sublinear marginals of a Heisenberg trial state\par}\medskip
+
+\begingroup\small\noindent\ignorespaces
+A separable qubit state can have vanishing entropy deficit per spin on every sublinear subset and a positive exchange energy per spin. The example gives a strict error for a relaxation of the entropy constraint in the exchange martingale formula, even for certain subsets of size proportional to the volume. All marginals are obtained from a single state.
+\par\endgroup\smallskip
+
+
+\section{The entropy test}
+Use $A_{ij}:=\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j$, $g:=\beta/4$ and $H(G):=n^{-1/2}\sum_{i<j}G_{ij}A_{ij}$, with one independent standard real Gaussian per pair. Write $P_n(g):=n^{-1}\E\log\Tr e^{g H(G)}$ and $b:=\log2$. For a density matrix $\rho$ on $n$ qubits let $S(\rho)$ be its von Neumann entropy, $\rho_I$ its restriction to $I$, and
+\begin{equation*}
+ R_I(\rho):=b-\frac{S(\rho_I)}{|I|}\quad(\varnothing\ne I\subseteq[n]),\qquad
+ R_k^*(\rho):=\max_{1\le |I|\le k}R_I(\rho).
+\end{equation*}
+One valid lower bound on $R_{[n]}$ is the maximum of $\sum_{I\in\pi}|I|R_I/n$ over partitions $\pi$ into sets of size at most $k$, by subadditivity. We challenge even the stronger test $R_k^*$, which need not be below $R_{[n]}$ for arbitrary states. Every strict excess proved below persists for the partition lower bound.
+
+\begin{theorem}\label{th:counter}
+Fix $0<c<1/8$ and put $a:=c\sqrt{2/\pi}/\pi$. There are measurable separable states $\rho(G)$, invariant under simultaneous spin rotations, with
+\begin{align}
+ R_k^*(\rho(G))&\le \frac{c^2(k-1)}{4n(1-8c)}\qquad(1\le k\le n),\label{eq:local}\\
+ \lim_{n\to\infty}\frac1n\E\Tr H(G)\rho(G)&=a,\qquad
+ \liminf_{n\to\infty}\E R_{[n]}(\rho(G))\ge a^2/3.\label{eq:global}
+\end{align}
+If $\limsup_{n\to\infty}k_n/n<8(1-8c)/(3\pi^3)$, then at $g=2a/3$,
+\begin{equation}\label{eq:gap}
+ \liminf_{n\to\infty}\left(\E\max_{\rho}\left\{b-R_{k_n}^*(\rho)+\frac{g}{n}\Tr H(G)\rho\right\}-P_n(g)\right)>0.
+\end{equation}
+The maximum in \eqref{eq:gap} can even be restricted to rotation-invariant separable states.
+\end{theorem}
+\begin{proof}
+Let $B$ be the symmetric zero-diagonal matrix with $B_{ij}=\operatorname{sgn}(G_{ij})$ above the diagonal. On $\mathcal A:=\{\|B\|_{\op}\le8\sqrt n\}$ let $\Sigma:=I+cB/\sqrt n$, and take $\Sigma:=I$ elsewhere. For a fixed unit vector $v$, the log moment generating function of $v^\top Bv$ is bounded above by $t^2$, since $\sum_{i<j}(2v_i v_j)^2\le2$ and $\cosh x\le e^{x^2/2}$. A $1/4$-net of the sphere of size at most $9^n$ approximates the operator norm within a factor two by the triangle inequality. Hence $\mathbb P(\mathcal A^c)\le 2\exp((\log9-4)n)$.
+
+For each $G$, draw $Z$ with law $\mathcal N(0,\Sigma)$. Take the mixture of product eigenstates of $\sigma^3$ with signs $\operatorname{sgn}Z_i$. Average this density over simultaneous rotations to obtain $\rho(G)$. Rotation preserves every $A_{ij}$ and increases each marginal entropy weakly. Before the rotation average, the entropy deficit on $I$ times $|I|$ is the relative entropy of the sign law with respect to independent fair signs. By the log-sum inequality on the orthants this is at most the relative entropy of the Gaussian marginal with respect to the standard Gaussian on $I$. For $D:=\Sigma_{I,I}-I$ the latter is
+\begin{equation*}
+ -\tfrac12\log\det(I+D)
+ \le \frac{\tr D^2}{4(1-8c)}
+ \le \frac{c^2 |I|(|I|-1)}{4n(1-8c)} .
+\end{equation*}
+Here $\tr D=0$, $\|D\|_{\op}\le8c$, and expansion of the logarithm bounds the terms starting at order two by a geometric series. This proves \eqref{eq:local} for every subset at once.
+
+By the uniform angle of a planar standard Gaussian, two signs from unit vectors at angle $\theta$ differ with probability $\theta/\pi$. It follows that
+\begin{equation*}
+ \Tr\rho(G) A_{ij}=\frac2\pi\arcsin(\Sigma_{ij})
+ =\mathbf 1_{\mathcal A}\frac2\pi B_{ij}\arcsin(c/\sqrt n).
+\end{equation*}
+The absolute values of the $G_{ij}$ are independent of $\mathcal A$ and have expectation $\sqrt{2/\pi}$. Since there are $n(n-1)/2$ pairs, this proves the energy limit in \eqref{eq:global}.
+
+For completeness, $P_n(g)\le b+3(1+1/n)g^2/4$. Indeed Gaussian integration by parts gives $P'_n(g)$ as $g/n^2$ times the expected sum of the centered logarithmic-mean variances of $A_{ij}$ in the Gibbs density. By the arithmetic-mean bound these are at most their ordinary second moments. The identity $A_{ij}^2=3I-2A_{ij}$ yields $\sum_{i<j}A_{ij}^2\preceq 3n(n+1)I/2$ by positivity of the total spin square. Integrate from zero. The Gibbs variational inequality now implies
+\begin{equation*}
+ \liminf_{n\to\infty}\E R_{[n]}(\rho(G))\ge ga-3g^2/4=a^2/3
+\end{equation*}
+at $g=2a/3$. At this $g$ the left side of \eqref{eq:gap} is bounded below by $a^2/3-\limsup_n c^2 k_n/(4n(1-8c))$, which is strictly positive by assumption.
+\end{proof}
+
+\section{The martingale version}
+In the exchange martingale problem replace the body of globally admissible entropy bounds by
+\begin{equation*}
+ K_{n,k}:=\{(x,r):\ \exists\,\rho,\ x_e=\Tr\rho A_e\ \text{for every pair }e,\ R_k^*(\rho)\le r\le b\}.
+\end{equation*}
+This body is compact and convex by entropy concavity. Use continuous martingales $(M,D)$ in $K_{n,k}$ with $\mathrm d\langle M\rangle_t=V_t\dd t$ and $D_0\le r$. Denote the supremum of $n^{-3/2}\E\int_0^1\tr\sqrt{V_t}\dd t$ by $\mathcal E_{n,k}(r)$. Set $r_n:=c^2(k_n-1)/(4n(1-8c))$, using $\min(r_n,b)$ if necessary. Then
+\begin{equation*}
+ \liminf_{n\to\infty}\mathcal E_{n,k_n}(\min(r_n,b))\ge a.
+\end{equation*}
+Indeed take independent standard Brownian motions $W^e$ with $G=W_1$, set $D_t:=\min(r_n,b)$ and $M_t:=\E[(\Tr\rho(W_1) A_e)_e\mid W_t]$. These belong to $K_{n,k_n}$ by \eqref{eq:local} and convexity. Heat extension gives $\mathrm dM_t=C_t\dd W_t$ for $t<1$, with finite integrated second moment by boundedness. The version extends continuously to one by martingale convergence, since $W_1$ is measurable before the endpoint in the completed left-limit filtration. The product rule and singular value inequality give
+\begin{equation*}
+ \E W_1\cdot M_1=\E\int_0^1\tr C_t\dd t
+ \le \E\int_0^1\tr\sqrt{C_tC_t^\top}\dd t .
+\end{equation*}
+Now apply \eqref{eq:global}. In particular for $k_n=o(n)$ the tested budget tends to zero, whereas the full entropy constraint gives an upper bound $\sqrt{3(1+1/n)r_n}$ by the coupling in Section~2 of the related section \emph{A martingale variational principle and an entropy bound for the quantum Heisenberg glass}. That coupling realizes $\E\int\tr\sqrt{V_t}\dd t$ as $\E W_1\cdot M_1$ using a Brownian motion built by the predictable pseudoinverse of the square-root bracket and independent noise on its null space. Applying the Gibbs inequality to $(M_1,D_1)$ under the full entropy constraint and optimizing the quadratic pressure bound yields the stated estimate. These examples do not rule out an entropy representation using conditional entropies on extensive random subsets or information about the whole process.
+\end{document}
